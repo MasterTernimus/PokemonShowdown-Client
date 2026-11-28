@@ -6,6 +6,6 @@ describe("Conqueror's Will client parity", () => {
   assert.deepEqual(Dex.species.get('kingambit').abilities, {0:'Defiant',1:"Conqueror's Will",H:'Pressure'});
   assert.deepEqual(Dex.species.get('kingambit').passives, ['supremeoverlord']);
   assert.deepEqual([...Dex.getAbilityEffects('conquerorswill')].sort(), ['conquerorswill','unnerve']);
-  assert.equal(Dex.abilities.get('conquerorswill').shortDesc, 'Kowtow Cleave breaks opposing screens.');
+  assert.equal(Dex.abilities.get('conquerorswill').shortDesc, 'Unnerve. Kowtow Cleave breaks screens and heals 1/8 HP once per entry.');
  });
 });
