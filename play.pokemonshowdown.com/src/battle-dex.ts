@@ -78137,8 +78137,8 @@ const CUSTOM_ABILITY_UPDATES: {[id: string]: AnyObject} = {
 	},
 	unstableevo: {
 		name: 'Unstable Evo',
-		desc: "Eevee-Starter's IVs carry through form changes. Before a Let's Go partner move, it becomes its matching evolution and uses that form's stats, typing, and Speed. It keeps Unstable Evo, Filter, and Self Sufficient, and gains both of that evolution's built-in Ability effects. Switching out restores Eevee-Starter. It cannot use battle gimmicks or hold Eevium Z.",
-		shortDesc: "Filter + Self Sufficient; Let's Go moves change form and grant two Ability effects; no gimmicks.",
+		desc: "Eevee-Starter's IVs carry through form changes. Before a Let's Go partner move, it becomes its matching evolution and uses that form's stats, typing, and Speed. It keeps Unstable Evo, Filter, and Self Sufficient, and gains both of that evolution's built-in Ability effects. Switching out restores Eevee-Starter. Its battle forms can use Eevium Z.",
+		shortDesc: "Filter + Self Sufficient. Let's Go moves change form and grant two Ability effects.",
 	},
 	schooling: {
 		name: 'Schooling',
@@ -105933,8 +105933,8 @@ for (const [id, update] of Object.entries({
 			"spe": 125,
 		},
 		"types": [
+			"Ghost",
 			"Fighting",
-			"Steel",
 		],
 		"passives": [
 			"infiltrator",
@@ -132537,7 +132537,7 @@ const CUSTOM_SHARED_PASSIVE_DESCRIPTIONS: {[id: string]: {passive: string; desc:
 	"perfectego": {
 		"passive": "noguard",
 		"shortDesc": "Never misses; ignores abilities; heals and gains stats in combat.",
-		"desc": "Moves ignore bypassable abilities. After dealing HP damage, heals 1/16 max HP once per turn. Each entry, turns when this Pokémon deals or takes direct attack damage to or from a foe count toward Ultra Ego. At the end of the first such turn and every other one afterward, it gains +1 Attack and Sp. Atk. Heals once per incoming attack: 1/16 max HP, then 1/20 until the holder attacks. On Ashen Beach and Fairy Tale, the first qualifying physical and special hits also give +1 Defense and Sp. Def respectively. In those fields, a qualifying hit at half HP or less instead heals 1/4 max HP once per activation; blocked healing does not spend it. These effects stop on Bewitched Woods, Haunted and Holy Field. Moves cannot miss, including on the suppressing fields. Ultra Ego cannot bypass active Ultra Instinct, including as part of another ability. Against an Ultra Instinct foe, the attacker ignores its own negative Attack or Sp. Atk stages. If Ultra Ego deals the first opposing attack damage to that foe each turn, the entire move deals 40% less damage and ignores the attacker's positive Attack or Sp. Atk stages. Bewitched Woods, Haunted and Holy Field disable this rivalry.",
+		"desc": "Moves ignore bypassable abilities. Each entry, gain +1 Attack and Sp. Atk at the end of the first, third and fifth turns spent dealing or taking direct attack damage against a foe. After taking such damage, heal 1/16 max HP at turn end. On Ashen Beach and Fairy Tale, the first qualifying physical and special hits also give +1 Defense and Sp. Def respectively. Once per entry on these fields, the heal is 1/8 instead if at half HP or less. These effects stop on Bewitched Woods, Haunted and Holy Field. Moves cannot miss, including on the suppressing fields. Ultra Ego cannot bypass active Ultra Instinct, including as part of another ability. Against an Ultra Instinct foe, the attacker ignores its own negative Attack or Sp. Atk stages. If Ultra Ego deals the first opposing attack damage to that foe each turn, the entire move deals 40% less damage and ignores the attacker's positive Attack or Sp. Atk stages. Bewitched Woods, Haunted and Holy Field disable this rivalry.",
 	},
 	"echosense": {
 		"passive": "frisk",
@@ -134341,7 +134341,7 @@ Object.assign(CUSTOM_ABILITY_UPDATES, {
 		"name": "Burning Ego",
 		"num": 10256,
 		"gen": 9,
-		"desc": "Contact attackers have a 30% burn chance, or 60% on Volcanic. On Infernal Eclipse, Flame Body grants +1 Defense and Sp. Def on entry; Cold Eclipse disables contact burns. Prevents freezing outside Cold Eclipse and cures freeze. Incoming Water and Ice attacks use half the attacker's offensive stat. Dragon's Den and Infernal Eclipse block Fire moves. On Dragon's Den, Volcanic or Infernal Eclipse entry, gains +1 Defense and Sp. Def. Moves ignore bypassable abilities. After dealing HP damage, heals 1/16 max HP once per turn. Each entry, turns when this Pokémon deals or takes direct attack damage to or from a foe count toward Ultra Ego. At the end of the first such turn and every other one afterward, it gains +1 Attack and Sp. Atk. Heals once per incoming attack: 1/16 max HP, then 1/20 until the holder attacks. On Ashen Beach and Fairy Tale, the first qualifying physical and special hits also give +1 Defense and Sp. Def respectively. In those fields, a qualifying hit at half HP or less instead heals 1/4 max HP once per activation; blocked healing does not spend it. These effects stop on Bewitched Woods, Haunted and Holy Field. On Infernal Eclipse, the two entry effects together give +2 Defense and Sp. Def. Ultra Ego cannot bypass active Ultra Instinct, including as part of another ability. Against an Ultra Instinct foe, the attacker ignores its own negative Attack or Sp. Atk stages. If Ultra Ego deals the first opposing attack damage to that foe each turn, the entire move deals 40% less damage and ignores the attacker's positive Attack or Sp. Atk stages. Bewitched Woods, Haunted and Holy Field disable this rivalry.",
+		"desc": "Contact attackers have a 30% burn chance, or 60% on Volcanic. On Infernal Eclipse, Flame Body grants +1 Defense and Sp. Def on entry; Cold Eclipse disables contact burns. Prevents freezing outside Cold Eclipse and cures freeze. Incoming Water and Ice attacks use half the attacker's offensive stat. Dragon's Den and Infernal Eclipse block Fire moves. On Dragon's Den, Volcanic or Infernal Eclipse entry, gains +1 Defense and Sp. Def. Moves ignore bypassable abilities. Each entry, gain +1 Attack and Sp. Atk at the end of the first, third and fifth turns spent dealing or taking direct attack damage against a foe. After taking such damage, heal 1/16 max HP at turn end. On Ashen Beach and Fairy Tale, the first qualifying physical and special hits also give +1 Defense and Sp. Def respectively. Once per entry on these fields, the heal is 1/8 instead if at half HP or less. These effects stop on Bewitched Woods, Haunted and Holy Field. On Infernal Eclipse, the two entry effects together give +2 Defense and Sp. Def. Ultra Ego cannot bypass active Ultra Instinct, including as part of another ability. Against an Ultra Instinct foe, the attacker ignores its own negative Attack or Sp. Atk stages. If Ultra Ego deals the first opposing attack damage to that foe each turn, the entire move deals 40% less damage and ignores the attacker's positive Attack or Sp. Atk stages. Bewitched Woods, Haunted and Holy Field disable this rivalry.",
 		"shortDesc": "Contact attackers have a 30% burn chance, or 60% on Volcanic.",
 		"rating": 4,
 		"flags": {},
@@ -140604,7 +140604,7 @@ Object.assign(CUSTOM_ABILITY_UPDATES, {
 		"name": "Perfect Ego",
 		"num": 10116,
 		"gen": 9,
-		"desc": "Moves ignore bypassable abilities. After dealing HP damage, heals 1/16 max HP once per turn. Each entry, turns when this Pokémon deals or takes direct attack damage to or from a foe count toward Ultra Ego. At the end of the first such turn and every other one afterward, it gains +1 Attack and Sp. Atk. Heals once per incoming attack: 1/16 max HP, then 1/20 until the holder attacks. On Ashen Beach and Fairy Tale, the first qualifying physical and special hits also give +1 Defense and Sp. Def respectively. In those fields, a qualifying hit at half HP or less instead heals 1/4 max HP once per activation; blocked healing does not spend it. These effects stop on Bewitched Woods, Haunted and Holy Field. Moves cannot miss, including on the suppressing fields. Ultra Ego cannot bypass active Ultra Instinct, including as part of another ability. Against an Ultra Instinct foe, the attacker ignores its own negative Attack or Sp. Atk stages. If Ultra Ego deals the first opposing attack damage to that foe each turn, the entire move deals 40% less damage and ignores the attacker's positive Attack or Sp. Atk stages. Bewitched Woods, Haunted and Holy Field disable this rivalry.",
+		"desc": "Moves ignore bypassable abilities. Each entry, gain +1 Attack and Sp. Atk at the end of the first, third and fifth turns spent dealing or taking direct attack damage against a foe. After taking such damage, heal 1/16 max HP at turn end. On Ashen Beach and Fairy Tale, the first qualifying physical and special hits also give +1 Defense and Sp. Def respectively. Once per entry on these fields, the heal is 1/8 instead if at half HP or less. These effects stop on Bewitched Woods, Haunted and Holy Field. Moves cannot miss, including on the suppressing fields. Ultra Ego cannot bypass active Ultra Instinct, including as part of another ability. Against an Ultra Instinct foe, the attacker ignores its own negative Attack or Sp. Atk stages. If Ultra Ego deals the first opposing attack damage to that foe each turn, the entire move deals 40% less damage and ignores the attacker's positive Attack or Sp. Atk stages. Bewitched Woods, Haunted and Holy Field disable this rivalry.",
 		"shortDesc": "Never misses; ignores abilities; heals and gains stats in combat.",
 		"rating": 5,
 		"flags": {},
@@ -141041,7 +141041,7 @@ Object.assign(CUSTOM_ABILITY_UPDATES, {
 		"name": "Terra Ascendant",
 		"num": 10419,
 		"gen": 9,
-		"desc": "Moves ignore bypassable abilities. After dealing HP damage, heals 1/16 max HP once per turn. Each entry, turns when this Pokémon deals or takes direct attack damage to or from a foe count toward Ultra Ego. At the end of the first such turn and every other one afterward, it gains +1 Attack and Sp. Atk. Heals once per incoming attack: 1/16 max HP, then 1/20 until the holder attacks. On Ashen Beach and Fairy Tale, the first qualifying physical and special hits also give +1 Defense and Sp. Def respectively. In those fields, a qualifying hit at half HP or less instead heals 1/4 max HP once per activation; blocked healing does not spend it. These effects stop on Bewitched Woods, Haunted and Holy Field. Ultra Ego cannot bypass active Ultra Instinct, including as part of another ability. Against an Ultra Instinct foe, the attacker ignores its own negative Attack or Sp. Atk stages. If Ultra Ego deals the first opposing attack damage to that foe each turn, the entire move deals 40% less damage and ignores the attacker's positive Attack or Sp. Atk stages. Bewitched Woods, Haunted and Holy Field disable this rivalry. Hospitality heals each adjacent ally by 1/4 max HP on entry.",
+		"desc": "Moves ignore bypassable abilities. Each entry, gain +1 Attack and Sp. Atk at the end of the first, third and fifth turns spent dealing or taking direct attack damage against a foe. After taking such damage, heal 1/16 max HP at turn end. On Ashen Beach and Fairy Tale, the first qualifying physical and special hits also give +1 Defense and Sp. Def respectively. Once per entry on these fields, the heal is 1/8 instead if at half HP or less. These effects stop on Bewitched Woods, Haunted and Holy Field. Ultra Ego cannot bypass active Ultra Instinct, including as part of another ability. Against an Ultra Instinct foe, the attacker ignores its own negative Attack or Sp. Atk stages. If Ultra Ego deals the first opposing attack damage to that foe each turn, the entire move deals 40% less damage and ignores the attacker's positive Attack or Sp. Atk stages. Bewitched Woods, Haunted and Holy Field disable this rivalry. Hospitality heals each adjacent ally by 1/4 max HP on entry.",
 		"shortDesc": "Ultra Ego + Hospitality.",
 		"rating": 4,
 		"flags": {},
@@ -142667,8 +142667,8 @@ Object.assign(CUSTOM_ABILITY_UPDATES, {
 		"name": "Scale Rhythm",
 		"num": 11507,
 		"gen": 9,
-		"desc": "After a sound attack damages a foe directly, raises Defense by 1 stage if still active and alive. Activates once per attack, even with multiple hits or targets. For Clanging Scales, this happens after its Defense drop. Substitute-only damage does not count. Normal stat-change rules apply.",
-		"shortDesc": "Damaging a foe with a sound attack raises Defense by 1 stage after the attack.",
+		"desc": "After a sound attack damages a foe’s HP, the user gains 1 Defense stage, up to twice per entry. Each move can grant one boost across all hits and targets. Clanging Scales lowers Defense before this boost.",
+		"shortDesc": "Sound attacks that damage a foe raise Defense by 1, up to twice per entry.",
 		"rating": 3,
 		"flags": {},
 		"isNonstandard": null,
@@ -145687,8 +145687,8 @@ Object.assign(CUSTOM_ABILITY_UPDATES, {
 		"name": "Ultra Ego",
 		"num": 10012,
 		"gen": 9,
-		"desc": "Moves ignore bypassable abilities. After dealing HP damage, heals 1/16 max HP once per turn. Each entry, turns when this Pokémon deals or takes direct attack damage to or from a foe count toward Ultra Ego. At the end of the first such turn and every other one afterward, it gains +1 Attack and Sp. Atk. Heals once per incoming attack: 1/16 max HP, then 1/20 until the holder attacks. On Ashen Beach and Fairy Tale, the first qualifying physical and special hits also give +1 Defense and Sp. Def respectively. In those fields, a qualifying hit at half HP or less instead heals 1/4 max HP once per activation; blocked healing does not spend it. These effects stop on Bewitched Woods, Haunted and Holy Field. Ultra Ego cannot bypass active Ultra Instinct, including as part of another ability. Against an Ultra Instinct foe, the attacker ignores its own negative Attack or Sp. Atk stages. If Ultra Ego deals the first opposing attack damage to that foe each turn, the entire move deals 40% less damage and ignores the attacker's positive Attack or Sp. Atk stages. Bewitched Woods, Haunted and Holy Field disable this rivalry.",
-		"shortDesc": "Ability bypass; healing from damage dealt/taken; attack boosts and field bonuses.",
+		"desc": "Moves ignore bypassable abilities. Each entry, gain +1 Attack and Sp. Atk at the end of the first, third and fifth turns spent dealing or taking direct attack damage against a foe. After taking such damage, heal 1/16 max HP at turn end. On Ashen Beach and Fairy Tale, the first qualifying physical and special hits also give +1 Defense and Sp. Def respectively. Once per entry on these fields, the heal is 1/8 instead if at half HP or less. These effects stop on Bewitched Woods, Haunted and Holy Field. Ultra Ego cannot bypass active Ultra Instinct, including as part of another ability. Against an Ultra Instinct foe, the attacker ignores its own negative Attack or Sp. Atk stages. If Ultra Ego deals the first opposing attack damage to that foe each turn, the entire move deals 40% less damage and ignores the attacker's positive Attack or Sp. Atk stages. Bewitched Woods, Haunted and Holy Field disable this rivalry.",
+		"shortDesc": "Bypasses abilities. +1 Atk/SpA on combat turns 1, 3 and 5. Heals at turn end after taking a hit.",
 		"rating": 3,
 		"flags": {},
 		"isNonstandard": null,
@@ -145821,7 +145821,7 @@ Object.assign(CUSTOM_ABILITY_UPDATES, {
 		"name": "Unleashed Ego",
 		"num": 10287,
 		"gen": 9,
-		"desc": "Ultra Ego + Levitate + Raging Storm. Airborne unless grounded. Each entry, turns when this Pokémon deals or takes direct attack damage to or from a foe count toward Ultra Ego. At the end of the first such turn and every other one afterward, it gains +1 Attack and Sp. Atk. Heals once per incoming attack: 1/16 max HP, then 1/20 until the holder attacks. Dealing attack damage heals 1/16 once per turn. Ashen Beach and Fairy Tale add once-per-entry Defense/Sp. Def boosts for physical/special hits and a one-use 1/4-HP pinch heal. Royal Decree or Empress enables 1.3x power (except against Battle Bond) and 0.7x incoming damage unless Neutralization is active. Bewitched Woods, Haunted and Holy fields disable Ultra Ego effects. Raging Storm bypasses abilities, screens, Substitute and defensive stat stages; +1 critical-hit ratio. Attack KOs splash 60% of the recorded hit damage onto remaining foes. Incoming priority damage is halved. Immune to hail; cannot be suppressed. Ultra Ego cannot bypass active Ultra Instinct, including as part of another ability. Against an Ultra Instinct foe, the attacker ignores its own negative Attack or Sp. Atk stages. If Ultra Ego deals the first opposing attack damage to that foe each turn, the entire move deals 40% less damage and ignores the attacker's positive Attack or Sp. Atk stages. Bewitched Woods, Haunted and Holy Field disable this rivalry.",
+		"desc": "Ultra Ego + Levitate + Raging Storm. Airborne unless grounded. Each entry, gain +1 Attack and Sp. Atk at the end of the first, third and fifth turns spent dealing or taking direct attack damage against a foe. After taking such damage, heal 1/16 max HP at turn end. On Ashen Beach and Fairy Tale, the first qualifying physical and special hits also give +1 Defense and Sp. Def respectively. Once per entry on these fields, the heal is 1/8 instead if at half HP or less. Royal Decree or Empress enables 1.3x power (except against Battle Bond) and 0.7x incoming damage unless Neutralization is active. Bewitched Woods, Haunted and Holy fields disable Ultra Ego effects. Raging Storm bypasses abilities, screens, Substitute and defensive stat stages; +1 critical-hit ratio. Attack KOs splash 60% of the recorded hit damage onto remaining foes. Incoming priority damage is halved. Immune to hail; cannot be suppressed. Ultra Ego cannot bypass active Ultra Instinct, including as part of another ability. Against an Ultra Instinct foe, the attacker ignores its own negative Attack or Sp. Atk stages. If Ultra Ego deals the first opposing attack damage to that foe each turn, the entire move deals 40% less damage and ignores the attacker's positive Attack or Sp. Atk stages. Bewitched Woods, Haunted and Holy Field disable this rivalry.",
 		"shortDesc": "Ultra Ego boosts/healing; airborne; bypasses defenses; KO splash.",
 		"rating": 5,
 		"flags": {
@@ -145893,8 +145893,8 @@ Object.assign(CUSTOM_ABILITY_UPDATES, {
 		"name": "Unstable Evo",
 		"num": 10363,
 		"gen": 9,
-		"desc": "Eevee-Starter's IVs carry through form changes. Before using a Let's Go move, it changes into the matching evolution and uses that form's stats, typing, and Speed. It keeps Unstable Evo, Filter, and Self Sufficient, and gains both of the evolution's listed Ability effects. Switching out restores Eevee-Starter. It cannot use battle gimmicks or hold Eevium Z.",
-		"shortDesc": "Let's Go moves change form and grant two Ability effects; no gimmicks.",
+		"desc": "Eevee-Starter's IVs carry through form changes. Before using a Let's Go move, it changes into the matching evolution and uses that form's stats, typing, and Speed. It keeps Unstable Evo, Filter, and Self Sufficient, and gains both of the evolution's listed Ability effects. Switching out restores Eevee-Starter. Its battle forms can use Eevium Z.",
+		"shortDesc": "Let's Go moves change form and grant two Ability effects.",
 		"rating": 5,
 		"flags": {
 			"breakable": 1,
@@ -146940,7 +146940,7 @@ Object.assign(CUSTOM_ABILITY_UPDATES, {
 		"name": "Z Protean",
 		"num": 438,
 		"gen": 9,
-		"desc": "Before each attack other than Struggle, it changes to the move's type and gains STAB. If it is Eevee-Starter, its battle sprite shifts to the matching Eeveelution until it leaves battle.",
+		"desc": "Before each attack other than Struggle, it changes to the move's type and gains STAB. Starter Eevee takes the matching evolution's appearance. After Terastallizing, its attacks still gain STAB and its Tera typing stays in effect.",
 		"shortDesc": "Before each attack, changes type and battle sprite to match its move.",
 		"rating": 4,
 		"flags": {},
@@ -185038,9 +185038,11 @@ const SERVER_GEN9_LEARNSET_EXCLUSIONS: {[id: string]: readonly string[]} = {
 	],
 	"nidoking": [
 		"shoreup",
+		"dragondance",
 	],
 	"nidoqueen": [
 		"shoreup",
+		"dragondance",
 	],
 	"rhyperior": [
 		"shoreup",
@@ -185096,15 +185098,27 @@ const SERVER_GEN9_LEARNSET_EXCLUSIONS: {[id: string]: readonly string[]} = {
 	],
 	"raichu": [
 		"sing",
+		"freezedry",
+		"iciclecrash",
+		"petaldance",
 	],
 	"raichualola": [
 		"sing",
+		"freezedry",
+		"iciclecrash",
+		"petaldance",
 	],
 	"raichumegax": [
 		"sing",
+		"freezedry",
+		"iciclecrash",
+		"petaldance",
 	],
 	"raichumegay": [
 		"sing",
+		"freezedry",
+		"iciclecrash",
+		"petaldance",
 	],
 	"absol": [
 		"tachyoncutter",
@@ -185129,9 +185143,11 @@ const SERVER_GEN9_LEARNSET_EXCLUSIONS: {[id: string]: readonly string[]} = {
 	],
 	"altaria": [
 		"bleakwindstorm",
+		"dragonascent",
 	],
 	"altariamega": [
 		"bleakwindstorm",
+		"dragonascent",
 	],
 	"aurorus": [
 		"diamondstorm",
@@ -185145,16 +185161,19 @@ const SERVER_GEN9_LEARNSET_EXCLUSIONS: {[id: string]: readonly string[]} = {
 		"magicpowder",
 		"spectralthief",
 		"meteormash",
+		"sacredsword",
 	],
 	"banettemega": [
 		"magicpowder",
 		"spectralthief",
 		"meteormash",
+		"sacredsword",
 	],
 	"banettemegaz": [
 		"magicpowder",
 		"spectralthief",
 		"meteormash",
+		"sacredsword",
 	],
 	"beautifly": [
 		"magicpowder",
@@ -185340,6 +185359,74 @@ const SERVER_GEN9_LEARNSET_EXCLUSIONS: {[id: string]: readonly string[]} = {
 	"volcarona": [
 		"blueflare",
 	],
+	"eeveestarter": [
+		"tidyup",
+	],
+	"eeveestarteralt": [
+		"tidyup",
+	],
+	"mandibuzz": [
+		"spikes",
+	],
+	"druddigon": [
+		"accelerock",
+	],
+	"druddigonrejuv": [
+		"accelerock",
+	],
+	"exeggutoralola": [
+		"ficklebeam",
+	],
+	"salazzle": [
+		"boomburst",
+	],
+	"salazzletotem": [
+		"boomburst",
+	],
+	"salazzlemega": [
+		"boomburst",
+	],
+	"jynx": [
+		"eeriespell",
+		"psychoboost",
+	],
+	"jynxalt": [
+		"eeriespell",
+		"psychoboost",
+	],
+	"metagross": [
+		"tachyoncutter",
+	],
+	"metagrossmega": [
+		"tachyoncutter",
+	],
+	"ariados": [
+		"spikes",
+	],
+	"ariadosmega": [
+		"spikes",
+	],
+	"glalie": [
+		"freezeshock",
+	],
+	"glaliemega": [
+		"freezeshock",
+	],
+	"sandslashalola": [
+		"spikecannon",
+	],
+	"electivire": [
+		"meteormash",
+	],
+	"basculegion": [
+		"swordsdance",
+	],
+	"basculegionf": [
+		"swordsdance",
+	],
+	"exploud": [
+		"risingvoltage",
+	],
 	"lilligantrift": [
 		"fierydance",
 	],
@@ -185354,12 +185441,157 @@ const SERVER_GEN9_LEARNSET_EXCLUSIONS: {[id: string]: readonly string[]} = {
 	],
 	"marowak": [
 		"sacredfire",
+		"dragondance",
+		"shoreup",
+		"wish",
+		"spikes",
 	],
 	"marowakalola": [
 		"sacredfire",
+		"dragondance",
+		"shoreup",
+		"wish",
+		"spikes",
 	],
 	"marowakalolatotem": [
 		"sacredfire",
+		"dragondance",
+		"shoreup",
+		"wish",
+		"spikes",
+	],
+	"pidgeot": [
+		"wildboltstorm",
+		"sandsearstorm",
+	],
+	"pidgeotmega": [
+		"wildboltstorm",
+		"sandsearstorm",
+	],
+	"maractus": [
+		"quiverdance",
+		"sizzlyslide",
+	],
+	"masquerain": [
+		"quiverdance",
+	],
+	"grapploct": [
+		"surgingstrikes",
+	],
+	"vanilluxe": [
+		"glaciallance",
+	],
+	"rotomfrost": [
+		"freezyfrost",
+	],
+	"mismagius": [
+		"springtidestorm",
+	],
+	"mismagiusmega": [
+		"springtidestorm",
+	],
+	"weavile": [
+		"psyblade",
+	],
+	"weavilemega": [
+		"psyblade",
+	],
+	"walrein": [
+		"flipturn",
+	],
+	"quagsire": [
+		"landswrath",
+	],
+	"clodsire": [
+		"landswrath",
+	],
+	"coalossal": [
+		"steameruption",
+	],
+	"coalossalgmax": [
+		"steameruption",
+	],
+	"cloyster": [
+		"shoreup",
+	],
+	"kilowattrel": [
+		"wildboltstorm",
+	],
+	"slowbrogalar": [
+		"chillyreception",
+	],
+	"ursaring": [
+		"ragefist",
+	],
+	"ursaluna": [
+		"ragefist",
+	],
+	"yanmega": [
+		"quiverdance",
+	],
+	"noctowl": [
+		"moongeistbeam",
+	],
+	"noctowlmega": [
+		"moongeistbeam",
+	],
+	"torkoal": [
+		"hydrosteam",
+	],
+	"magnezone": [
+		"thunderclap",
+	],
+	"magnezonepulse": [
+		"thunderclap",
+	],
+	"oricorio": [
+		"revivalblessing",
+	],
+	"oricoriopompom": [
+		"revivalblessing",
+	],
+	"oricoriopau": [
+		"revivalblessing",
+	],
+	"oricoriosensu": [
+		"revivalblessing",
+	],
+	"cyclizar": [
+		"collisioncourse",
+		"electrodrift",
+	],
+	"swampert": [
+		"auroraveil",
+	],
+	"swampertmega": [
+		"auroraveil",
+	],
+	"sirfetchd": [
+		"poltergeist",
+	],
+	"kingler": [
+		"tripledive",
+	],
+	"kinglergmax": [
+		"tripledive",
+	],
+	"persianalola": [
+		"lusterpurge",
+	],
+	"donphan": [
+		"voltswitch",
+	],
+	"donphanrejuv": [
+		"voltswitch",
+	],
+	"arcanine": [
+		"wideguard",
+	],
+	"arcaninealt": [
+		"wideguard",
+	],
+	"arcaninebattlebond": [
+		"wideguard",
 	],
 	"glaceon": [
 		"earthpower",
@@ -185416,6 +185648,7 @@ const SERVER_GEN9_LEARNSET_EXCLUSIONS: {[id: string]: readonly string[]} = {
 		"meteormash",
 	],
 	"hitmonchan": [
+		"headlongrush",
 		"meteormash",
 		"surgingstrikes",
 	],
@@ -185439,9 +185672,11 @@ const SERVER_GEN9_LEARNSET_EXCLUSIONS: {[id: string]: readonly string[]} = {
 	],
 	"golurk": [
 		"meteormash",
+		"machpunch",
 	],
 	"golurkmega": [
 		"meteormash",
+		"machpunch",
 	],
 	"heatmor": [
 		"meteormash",
@@ -185455,9 +185690,11 @@ const SERVER_GEN9_LEARNSET_EXCLUSIONS: {[id: string]: readonly string[]} = {
 	],
 	"roserade": [
 		"earthpower",
+		"quiverdance",
 	],
 	"roserademega": [
 		"earthpower",
+		"quiverdance",
 	],
 	"staraptor": [
 		"extremespeed",
@@ -185467,9 +185704,11 @@ const SERVER_GEN9_LEARNSET_EXCLUSIONS: {[id: string]: readonly string[]} = {
 	],
 	"zangoose": [
 		"bellydrum",
+		"bulletpunch",
 	],
 	"zangoosemega": [
 		"bellydrum",
+		"bulletpunch",
 	],
 	"chatot": [
 		"torchsong",

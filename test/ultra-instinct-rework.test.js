@@ -45,9 +45,11 @@ describe('Ultra Ego combat-turn descriptions', () => {
    const texts = [ability.desc];
    if (id === 'perfectego') texts.push(Dex.getAbilityDisplayDetails(ability, ['noguard']).desc);
    for (const text of texts) {
-    assert.match(text, /end of the first such turn and every other one afterward/i);
-    assert.match(text, /deals or takes direct attack damage to or from a foe/i);
-    assert.match(text, /gains \+1 Attack and Sp\. Atk/i);
+    assert.match(text, /first, third and fifth turns/i);
+    assert.match(text, /dealing or taking direct attack damage against a foe/i);
+    assert.match(text, /gain \+1 Attack and Sp\. Atk/i);
+    assert.match(text, /after taking such damage, heal 1\/16 max HP at turn end/i);
+    assert.match(text, /heal is 1\/8 instead if at half HP or less/i);
     assert.doesNotMatch(text, /first and every other opposing attack/i);
    }
   });

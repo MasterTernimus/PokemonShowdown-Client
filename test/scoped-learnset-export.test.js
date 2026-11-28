@@ -16,6 +16,21 @@ describe('Scoped Gen9 movepool removal export and ancestor search',()=>{
   assert(raw.meowstic.learnset.revivalblessing);
   assert(raw.meowsticf.learnset.revivalblessing);
  });
+ it('keeps Quiver Dance on Roselia while excluding it from both ordinary Roserade forms', () => {
+  for (const [species, allowed] of [['roselia', true], ['roserade', false], ['roserademega', false]]) {
+   const search = new BattleMoveSearch('move', 'gen9doublesrockyfield', {species, moves: []});
+   assert.equal(search.canLearn(species, 'quiverdance'), allowed, species);
+   assert.equal(search.getBaseResults().some(row => row[0] === 'move' && row[1] === 'quiverdance'), allowed, species);
+  }
+ });
+ it('keeps Pikachu’s Freeze-Dry without showing it on Raichu or its forms', () => {
+  for (const species of ['pikachu', 'raichu', 'raichualola', 'raichumegax', 'raichumegay']) {
+   const search = new BattleMoveSearch('move', 'gen9dragonsden', {species, moves: []});
+   const allowed = species === 'pikachu';
+   assert.equal(search.canLearn(species, 'freezedry'), allowed, species);
+   assert.equal(search.getBaseResults().some(row => row[0] === 'move' && row[1] === 'freezedry'), allowed, species);
+  }
+ });
 });
 
 describe('Rift Opening client learnset export',()=>{
