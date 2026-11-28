@@ -1,8 +1,8 @@
 {
-	"sourceHead": "bdd06dd4b4eaf277676711fe61f19543d0d98ccf",
+	"sourceHead": "6f152044b39bbd5619cadac6af3ea347b2f07734",
 	"base": "b39e0566021b8c841fdcbc753a9107eafd5d65d4",
-	"builtSourceFingerprint": "855425e116ea8077e158602e03a428e7ff2ffc1198aa39fde826b001a8262d50",
-	"sourceDataSHA256": "98c3f85f67a7a697089344d7e6ca05c7eb2d3d61e5d4a8f8f5b3707b53534090",
+	"builtSourceFingerprint": "1a1043d0146d2494e86fdfc3156b6c84b058b1daac7adb0de7b2d990e22513e8",
+	"sourceDataSHA256": "5ee75fa415075f502abecb027249dde5a4d6f564a755cc5fd83ea0e61d23fa2f",
 	"files": [
 		"data/abilities.ts",
 		"data/ability-components.ts",
@@ -14,6 +14,7 @@
 		"data/absorption.ts",
 		"data/aliases.ts",
 		"data/approved-signatures.ts",
+		"data/approved-support-reworks.ts",
 		"data/audit-reworks-approved.ts",
 		"data/banked-pressure.ts",
 		"data/base-guardian-reworks.ts",
@@ -24,13 +25,16 @@
 		"data/conditions.ts",
 		"data/dune-carver.ts",
 		"data/empoleon-megas.ts",
+		"data/field-guide-presentation.ts",
 		"data/field-guide-reference-details.ts",
 		"data/field-guide-reviewed-reference-data.ts",
 		"data/field-guide.ts",
 		"data/field-setter-reductions.ts",
 		"data/fire-emblem-signatures.ts",
 		"data/form-signatures.ts",
+		"data/galar-rising.ts",
 		"data/gmax-selected-abilities.ts",
+		"data/goodra-armor-reworks.ts",
 		"data/items.ts",
 		"data/jirachi-approved.ts",
 		"data/kalos-ripostes.ts",
@@ -53,6 +57,8 @@
 		"data/mods/gen8/pokedex.ts",
 		"data/moves.ts",
 		"data/nov16-balance-descriptions.ts",
+		"data/november-roster.ts",
+		"data/ordinary-approved-reductions.ts",
 		"data/passive-ability-cleanup.ts",
 		"data/plasma-eruption.ts",
 		"data/pokedex.ts",
@@ -61,12 +67,17 @@
 		"data/queued-abilities-approved.ts",
 		"data/reborn-character-moves.ts",
 		"data/rival-support-descriptions.ts",
+		"data/room-setters.ts",
 		"data/roster-expansion-text.ts",
+		"data/roster-expansion-wave2.ts",
+		"data/roster-expansion-wave4.ts",
 		"data/roster-expansion.ts",
 		"data/rulesets.ts",
 		"data/samurott-shogun.ts",
 		"data/sand-dream-descriptions.ts",
 		"data/seasonal-strikers.ts",
+		"data/selected-mega-simplification-data.ts",
+		"data/selected-mega-simplifications.ts",
 		"data/signature-move-summaries.ts",
 		"data/signature-passive-data.ts",
 		"data/species-passives.ts",
@@ -82,6 +93,7 @@
 		"data/ultra-instinct-rework.ts",
 		"data/ultra-rivalry-description.ts",
 		"data/unstable-evo.ts",
+		"data/warned-moves.ts",
 		"data/warning-descriptions.ts",
 		"data/yang-signature-moves-a.ts",
 		"sim/dex-species.ts"
@@ -509,8 +521,7 @@
 				"selfsufficient"
 			],
 			"fortressshell": [
-				"proficient",
-				"dualwield"
+				"proficient"
 			],
 			"draconicforce": [
 				"proficient"
@@ -1259,8 +1270,8 @@
 			},
 			"glacialmass": {
 				"passive": "thickfat",
-				"desc": "Doubles weight and halves physical attack damage. On entry to Factory Field, Defense rises one stage and Speed falls one stage.",
-				"shortDesc": "Double weight and half physical attack damage; field effects."
+				"desc": "Doubles weight and halves physical attack damage. On entry to Factory Field, Defense rises one stage and Speed falls one stage. The first Heavy Slam each entry that damages a lighter foe clears the user’s negative Attack stages.",
+				"shortDesc": "Double weight and half physical damage. A Heavy Slam against a lighter foe can clear Attack drops."
 			},
 			"apexarmor": {
 				"passive": "roughskin",
@@ -1624,8 +1635,8 @@
 			},
 			"toxicrenewal": {
 				"passive": "regenerator",
-				"shortDesc": "Adaptability + Poison Touch.",
-				"desc": "Uses full local Adaptability for same-type moves, including its higher-STAB interaction. Contact hits have a 30% chance to poison; Shield Dust and Covert Cloak block this effect."
+				"shortDesc": "Adaptability. Each entry, the first eligible single-target Poison hit poisons its foe.",
+				"desc": "Strengthens same-type attacks with Adaptability. Once per entry, a single-target Poison attack that damages an unstatused foe poisons it. An immune foe leaves the effect ready."
 			},
 			"gigavolt": {
 				"passive": "static",
@@ -18361,7 +18372,7 @@
 				"abilities": {
 					"0": "Wild Spirit",
 					"1": "Inexorable",
-					"H": "Analytic"
+					"H": "Shed Scales"
 				},
 				"baseStats": {
 					"hp": 100,
@@ -22847,7 +22858,7 @@
 			"mukalola": {
 				"abilities": {
 					"0": "Mold Breaker",
-					"1": "Gluttony",
+					"1": "Poison Touch",
 					"H": "Power of Alchemy"
 				},
 				"baseStats": {
@@ -39251,8 +39262,8 @@
 				"name": "Apocalyptic Flame",
 				"num": 11454,
 				"gen": 9,
-				"desc": "Steel moves deal 1.3x damage to Flying or Dragon targets. A single-target attack that damages a foe weakens its next single-target physical hit by 25%. Gigaton Hammer also lowers the higher of Attack and Sp. Atk by 1 stage (Attack on ties). The mark lasts through the following turn. Spread moves skip the mark.",
-				"shortDesc": "Single-target hits weaken the foe's next physical hit. Steel deals 1.3x to Flying or Dragon foes.",
+				"desc": "Steel moves deal 1.3x damage to Flying or Dragon targets. A damaging single-target hit marks the foe through the following turn. Its next damaging attack deals 30% less damage to every target on every hit, then the mark clears. Gigaton Hammer also lowers the foe’s higher attacking stat by 1 stage (Attack on ties).",
+				"shortDesc": "Single-target hits weaken the foe’s next attack by 30%. Steel deals 1.3x to Flying or Dragon foes.",
 				"rating": 3.5,
 				"flags": {},
 				"isNonstandard": null
@@ -39679,8 +39690,8 @@
 				"name": "Mineral Grip",
 				"num": 11527,
 				"gen": 9,
-				"desc": "Full local Suction Cups. On each genuine switch-in, absorbs and removes Stealth Rock from its own side before it causes entry damage. Other hazards remain. Ability restarts do not activate it, and suppression prevents removal.",
-				"shortDesc": "Suction Cups; removes own-side Stealth Rock before taking entry damage.",
+				"desc": "Full local Suction Cups. On each genuine switch-in, absorbs and removes Stealth Rock from its own side before it causes entry damage. Removing the stones restores 1/8 of its maximum HP.",
+				"shortDesc": "Suction Cups. Removing Stealth Rock on entry heals 1/8 max HP.",
 				"rating": 4,
 				"flags": {
 					"breakable": 1
@@ -39760,8 +39771,8 @@
 				"name": "Battle Spoils",
 				"num": 11492,
 				"gen": 9,
-				"desc": "Once per turn, heals 1/16 max HP after a contact attack damages a foe directly, if still active and alive. Healing happens after the entire attack, even if it hits multiple times. Substitute-only damage does not count, and normal healing restrictions apply.",
-				"shortDesc": "Damaging a foe with a contact attack heals 1/16 HP, once per turn.",
+				"desc": "Once per turn, restores 1/16 max HP after its contact attack or an adjacent ally’s Steel attack damages a foe’s HP. Healing occurs after the whole move.",
+				"shortDesc": "Own contact hits or an adjacent ally’s Steel hits heal 1/16 HP once per turn.",
 				"rating": 3,
 				"flags": {},
 				"isNonstandard": null
@@ -39822,7 +39833,7 @@
 				"name": "Bewitching Majesty",
 				"num": 10045,
 				"gen": 9,
-				"desc": "Protects its side from opposing priority moves. Entry creates 5-turn Bewitched Aura: Psychic/Fairy attacks gain 20% power, once even with both types. G-Max Smite damaging a foe already confused before the attack can convert the field into Bewitched Woods for 5 turns if the holder survives. Respects field locks; consumes the Aura only on success and cannot extend an existing matching field. Later entries can create the Aura again; ability restarts cannot. Suppression stops new triggers and protections; an existing Aura persists.",
+				"desc": "Protects its side from opposing priority moves. Entry creates 5-turn Bewitched Aura: Psychic/Fairy attacks gain 20% power, once even with both types. G-Max Smite damaging a foe already confused before the attack can convert the field into Bewitched Woods for 5 turns if the holder survives. On conversion, cures one major status, preferring an adjacent ally over the user. Respects field locks; consumes the Aura only on success and cannot extend an existing matching field. Later entries can create the Aura again; ability restarts cannot. Suppression stops new triggers and protections; an existing Aura persists.",
 				"shortDesc": "Queenly Majesty; creates Bewitched Aura. Smite can create Bewitched Woods.",
 				"rating": 5,
 				"flags": {
@@ -40052,8 +40063,8 @@
 				"name": "Bore Tunnel",
 				"num": 10427,
 				"gen": 9,
-				"desc": "Absorbs other Pokemon's Ground moves, healing 1/4 max HP instead of being hit. Heals 1/16 max HP each turn on Cave and Desert. The first Ground-type move it absorbs each switch-in also removes Spikes, Toxic Spikes, Stealth Rock, Sticky Web, and G-Max Steelsurge from its own side.",
-				"shortDesc": "First Ground absorption each switch-in clears own-side hazards.",
+				"desc": "Absorbs other Pokemon's Ground moves, healing 1/4 max HP instead of being hit. Heals 1/16 max HP each turn on Cave and Desert. The first Ground-type move it absorbs each switch-in also removes Spikes, Toxic Spikes, Stealth Rock, Sticky Web, and G-Max Steelsurge from its own side. A Dig that hits a foe or its Substitute can also clear one layer of its own Spikes once per entry.",
+				"shortDesc": "First Ground absorption clears hazards. Dig clears one Spikes layer per entry.",
 				"rating": 4,
 				"flags": {
 					"breakable": 1
@@ -40375,8 +40386,8 @@
 				"name": "Caustic Chamber",
 				"num": 11261,
 				"gen": 9,
-				"desc": "Own Tempo prevents and cures confusion and blocks Intimidate Attack drops. Shell Side Arm ignores positive Defense or Sp. Def stages for damage, while retaining its normal Physical/Special selection, negative stages and all other effects.",
-				"shortDesc": "Shell Side Arm ignores positive defensive stages without changing its category selection.",
+				"desc": "Own Tempo prevents and cures confusion and blocks Intimidate Attack drops. Shell Side Arm ignores positive Defense or Sp. Def stages for damage, and keeps its normal category selection. Damaging a foe with Shell Side Arm primes its opposite category for 1.2× power on the next matching hit this entry.",
+				"shortDesc": "Shell Side Arm bypasses defensive boosts. Alternating categories gives 1.2× power.",
 				"rating": 4,
 				"flags": {
 					"breakable": 1
@@ -40489,7 +40500,7 @@
 				"name": "Cheek Capacitor",
 				"num": 12195,
 				"gen": 9,
-				"desc": "The first Electric attack each entry that damages an opposing Pokémon raises the user’s Speed by 1 stage.",
+				"desc": "The first Electric attack each entry that damages an opposing Pokémon raises Speed by 1. When this raises Starter Pikachu’s Speed, its next Splishy Splash or Floaty Fall that damages a foe has 1.2× power. Switching clears the charge.",
 				"shortDesc": "First Electric hit on a foe each entry raises Speed by 1.",
 				"rating": 3,
 				"flags": {},
@@ -40791,8 +40802,8 @@
 				"name": "Conqueror's Will",
 				"num": 11236,
 				"gen": 9,
-				"desc": "Unnerve prevents opposing Pokemon from eating Berries or using field Seeds. On Cold Eclipse entry, lowers each foe's Speed one stage unless behind Substitute. Kowtow Cleave removes opposing Reflect, Light Screen and Aurora Veil before damage, even through Substitute; protection, a miss or immunity prevents removal. Suppression disables these active effects.",
-				"shortDesc": "Kowtow Cleave breaks opposing screens.",
+				"desc": "Unnerve prevents opposing Pokémon from eating Berries or using field Seeds. On Cold Eclipse entry, lowers each foe's Speed one stage unless behind Substitute. Kowtow Cleave removes opposing Reflect, Light Screen and Aurora Veil before damage, even through Substitute. The first screen removal each entry restores 1/8 max HP.",
+				"shortDesc": "Unnerve. Kowtow Cleave breaks screens and heals 1/8 HP once per entry.",
 				"rating": 4.5,
 				"flags": {},
 				"isNonstandard": null
@@ -40957,8 +40968,8 @@
 				"name": "Cradle Ward",
 				"num": 11266,
 				"gen": 9,
-				"desc": "Sweet Veil prevents sleep and Yawn for itself and allies, including Rest, without curing sleep. Successfully setting Trick Room also sets normal five-turn Safeguard on its own side. Turning Trick Room off does not count.",
-				"shortDesc": "Setting Trick Room also sets five-turn Safeguard on its side.",
+				"desc": "Sweet Veil prevents sleep and Yawn for itself and allies, including Rest, without curing sleep. Starting Trick Room sets five-turn Safeguard. Once per entry, starting Trick Room also cures one adjacent ally’s major status before Safeguard.",
+				"shortDesc": "Starting Trick Room sets Safeguard and can cure an ally’s status.",
 				"rating": 4,
 				"flags": {
 					"breakable": 1
@@ -41177,7 +41188,7 @@
 				"name": "Cursed Body",
 				"num": 130,
 				"gen": 5,
-				"desc": "Damaging attacks have a 30% chance to be disabled, guaranteed on Haunted and disabled on Holy Field. Excludes Max moves, delayed attacks and Struggle. On fainting, active foes are cursed for two end-of-turn ticks of 1/8 max HP each, then the curse ends.",
+				"desc": "Once per entry, Kantonian Ninetales gets double Hex power against a foe disabled by its Cursed Body. Damaging attacks have a 30% chance to be disabled, guaranteed on Haunted and disabled on Holy Field. Excludes Max moves, delayed attacks and Struggle. On fainting, active foes are cursed for two end-of-turn ticks of 1/8 max HP each, then the curse ends.",
 				"shortDesc": "30% chance to disable attacks; on faint, two 1/8-HP curse ticks.",
 				"rating": 2,
 				"flags": {},
@@ -41359,8 +41370,8 @@
 				"name": "Deadwater",
 				"num": 10584,
 				"gen": 9,
-				"desc": "Foes receive half their normal passive end-of-turn healing. Absorbs the HP actually prevented, capped at 1/8 of its max HP per turn. Excludes healing moves, Wish, draining, Leech Seed and switching recovery. Multiple Deadwater holders do not stack.",
-				"shortDesc": "Halves foes' passive end-turn healing and absorbs up to 1/8 HP per turn.",
+				"desc": "Halves foes' passive end-of-turn healing. Absorbs the HP prevented, up to 1/8 of its max HP per turn. At full HP, passes this healing to the adjacent ally with the lowest HP percentage.",
+				"shortDesc": "Halves passive foe healing. Absorbs up to 1/8 HP or shares it while full.",
 				"rating": 4,
 				"flags": {},
 				"isNonstandard": null
@@ -41401,8 +41412,8 @@
 				"name": "Deep Resonance",
 				"num": 11263,
 				"gen": 9,
-				"desc": "Has Soundproof. After Psychic Noise damages a foe directly, lowers its Attack by 1 stage if it survives. Activates once per target per move. Normal stat-drop protection applies, and Psychic Noise keeps its usual effects.",
-				"shortDesc": "Soundproof; Psychic Noise also lowers the foe's Attack by 1 stage.",
+				"desc": "Has Soundproof. After Psychic Noise damages a foe directly, lowers its higher attacking stat by 1 stage if it survives (Attack on a tie). Activates once per target per move. Normal stat-drop protection applies, and Psychic Noise keeps its usual effects.",
+				"shortDesc": "Soundproof; Psychic Noise lowers the foe's higher attacking stat.",
 				"rating": 4,
 				"flags": {
 					"breakable": 1
@@ -41664,7 +41675,7 @@
 				"name": "Dozing Giant",
 				"num": 10528,
 				"gen": 9,
-				"desc": "Oblivious. While actually asleep, takes 25% less Special attack damage and opponents cannot force it to switch. Voluntary switching still works. Sleep Talk cannot select Rest.",
+				"desc": "Oblivious. While actually asleep, takes 25% less Special attack damage and opponents cannot force it to switch. Sleep Talk excludes Rest and restores 1/8 max HP if it calls Order Up and damages a foe.",
 				"shortDesc": "While asleep, takes 25% less special damage and cannot be forced out; Sleep Talk excludes Rest.",
 				"rating": 1.5,
 				"flags": {
@@ -41716,8 +41727,8 @@
 				"name": "Dread Jaw",
 				"num": 10510,
 				"gen": 9,
-				"desc": "Gains +1 Attack for each Pokemon knocked out by its move. A move KO also stores one charge that lowers the next opposing entrant's Attack by 1 stage. Charges do not stack and end when the holder leaves.",
-				"shortDesc": "A move KO lowers the next opposing entrant's Attack.",
+				"desc": "Moxie. A move KO prepares one charge. When the next foe enters, its Attack falls by 1. Reveals its held item if its Attack falls. Switching out clears the charge.",
+				"shortDesc": "Moxie. After a KO, lowers the next foe's Attack and reveals its item on a drop.",
 				"rating": 3,
 				"flags": {},
 				"isNonstandard": null
@@ -41772,7 +41783,7 @@
 				"name": "Dream Refuge",
 				"num": 11269,
 				"gen": 9,
-				"desc": "Telepathy; acts while asleep. Rest makes foes drowsy. Dream Eater hits awake targets.",
+				"desc": "Includes Telepathy. The user can act while asleep. Rest makes foes drowsy, and Dream Eater can hit awake targets. When draining an actually sleeping foe, half the excess recovery heals the most injured adjacent ally, up to 1/8 of that ally’s max HP.",
 				"shortDesc": "Telepathy; acts while asleep. Rest makes foes drowsy. Dream Eater hits awake targets.",
 				"rating": 4,
 				"flags": {
@@ -42426,8 +42437,8 @@
 				"name": "Masquerade Bloom",
 				"num": 10591,
 				"gen": 9,
-				"desc": "Its first damaging Flower Trick against a surviving foe each entry attempts Leech Seed; Grass immunity and Substitute still apply. Includes full local Magician: when itemless, steals a removable item after an eligible damaging move, respecting normal theft restrictions. Fairy Tale, Bewitched Woods, Haunted, Misty and New World entry grant +1 Sp. Atk; on Psychic Terrain, incoming status moves with numeric accuracy use 50 accuracy. Damaging a foe with Flower Trick heals 1/16 HP once per turn.",
-				"shortDesc": "Magician; first Flower Trick hit each entry attempts Leech Seed.",
+				"desc": "Once per entry, Flower Trick plants Leech Seed on an eligible surviving foe. Grass types, Substitutes and already-seeded foes preserve the use. Includes full local Magician: when itemless, steals a removable item after an eligible damaging move, respecting normal theft restrictions. Fairy Tale, Bewitched Woods, Haunted, Misty and New World entry grant +1 Sp. Atk; on Psychic Terrain, incoming status moves with numeric accuracy use 50 accuracy. Damaging a foe with Flower Trick heals 1/16 HP once per turn.",
+				"shortDesc": "Magician. Flower Trick plants Leech Seed once per entry on an eligible foe.",
 				"rating": 4,
 				"flags": {},
 				"isNonstandard": null
@@ -42730,8 +42741,8 @@
 				"name": "Tidal Crown",
 				"num": 10025,
 				"gen": 9,
-				"desc": "Stalwart bypasses redirection and Substitute, and gives +1 Sp. Atk on New World, Starlight Arena, Fairy Tale or Chessboard entry. Guardian Presence boosts allies move power by 1.3x, or 1.5x on Haunted, Bewitched Woods, Holy and Psychic fields, and reduces their attack damage by 25%; neither applies to the holder. During Electric Aura or Electric Terrain, Murkwater Surface, Water Surface, Underwater, Midnight Zone, Factory and Short-Circuit, redirects and absorbs Electric moves for +1 Attack and Sp. Atk. Existing Fairy Tale, New World, Cold Eclipse and Starlight Arena entry/terrain bonuses give +1 Defense and Sp. Def; the latter three retain 1.5x move power. All moves have 1.1x accuracy.",
-				"shortDesc": "Stalwart + Guardian Presence; field bonuses and Electric absorption; 10% accuracy.",
+				"desc": "Includes Tidal Monarch: Dual Wield strikes twice with eligible attacks, Shell Armor prevents critical hits and reduces incoming attack damage by 20% outside its restricted fields, and all moves gain 10% accuracy. Shell Armor grants +1 Defense on Fairy Tale and Dragon’s Den entry and +2 Sp. Def after an opposing stat drop. Stalwart bypasses redirection and Substitute, and gives +1 Sp. Atk on New World, Starlight Arena, Fairy Tale or Chessboard entry. Guardian Presence boosts allies move power by 1.3x, or 1.5x on Haunted, Bewitched Woods, Holy and Psychic fields, and reduces their attack damage by 25%. During Electric Aura or Electric Terrain, Murkwater Surface, Water Surface, Underwater, Midnight Zone, Factory and Short-Circuit, redirects and absorbs Electric moves for +1 Attack and Sp. Atk. Fairy Tale, New World, Cold Eclipse and Starlight Arena grant +1 Defense and Sp. Def; the latter three grant 1.5x move power.",
+				"shortDesc": "Tidal Monarch + Stalwart + Guardian Presence; field bonuses and Electric absorption.",
 				"rating": 4.5,
 				"flags": {
 					"breakable": 1
@@ -42848,8 +42859,8 @@
 				"name": "Frill Flash",
 				"num": 11274,
 				"gen": 9,
-				"desc": "Dazzling. When its Electrify actually converts an opposing move from another type to Electric, attempts to Disable that converted move after it finishes, through the end of the following turn. Normal Disable eligibility and protection apply. No bonus for failed Electrify, inability to act, an already-Electric move, or an allied move.",
-				"shortDesc": "Its Electrify conversion Disables the opposing move after execution through next turn.",
+				"desc": "Dazzling. When its Electrify actually converts an opposing move from another type to Electric, attempts to Disable that converted move after it finishes, through the end of the following turn. Once per entry, the holder heals 1/8 max HP if its own Ground typing stops that converted attack.",
+				"shortDesc": "Electrify Disables the converted move. Its Ground immunity can also restore 1/8 HP.",
 				"rating": 4,
 				"flags": {
 					"breakable": 1
@@ -42998,8 +43009,8 @@
 				"name": "Gale Revel",
 				"num": 12321,
 				"gen": 9,
-				"desc": "The first wind move that damages a foe each entry lowers that foe’s accuracy by one stage.",
-				"shortDesc": "First damaging wind hit each entry lowers the foe’s accuracy by 1.",
+				"desc": "The first wind move each entry that damages an opponent clears Sticky Web and one layer of Spikes from the user’s side.",
+				"shortDesc": "First damaging wind hit each entry clears allied Sticky Web and one Spikes layer.",
 				"rating": 3,
 				"flags": {},
 				"isNonstandard": null
@@ -43064,8 +43075,8 @@
 				"name": "Gentle Embrace",
 				"num": 12087,
 				"gen": 9,
-				"desc": "Contact attacks deal 20% less damage. Cures major status at turn end in effective rain or on Water Surface, Underwater and Midnight Zone.",
-				"shortDesc": "Takes 20% less contact damage. Hydration.",
+				"desc": "Contact attacks deal 20% less damage. Cures major status at turn end in effective rain or on Water Surface, Underwater and Midnight Zone. The first Life Dew each entry also cures burns on the user and adjacent allies.",
+				"shortDesc": "Hydration. Takes 20% less contact damage. First Life Dew each entry also cures burns.",
 				"rating": 3,
 				"flags": {
 					"breakable": 1
@@ -43160,7 +43171,7 @@
 				"name": "Glacial Mass",
 				"num": 10388,
 				"gen": 9,
-				"desc": "Heavy Metal + Thick Fat: doubles weight, halves physical attack damage, and halves the attacking stat of Fire- and Ice-type moves. Immune to hail damage. On entry to Factory Field, Defense rises one stage and Speed falls one stage.",
+				"desc": "Heavy Metal + Thick Fat: doubles weight, halves physical damage and the attacking stat of Fire and Ice moves, and prevents hail damage. On entry to Factory Field, Defense rises one stage and Speed falls one stage. The first Heavy Slam each entry that damages a lighter foe clears the user’s negative Attack stages after damage.",
 				"shortDesc": "Halves physical and Fire/Ice damage; hail immunity.",
 				"rating": 4.5,
 				"flags": {
@@ -43298,7 +43309,7 @@
 				"name": "Grand Striker",
 				"num": 32506,
 				"gen": 9,
-				"desc": "Striker boosts kicks and G-Max Fireball by 1.4x. Defiant grants +2 Attack when an opponent lowers its stats. Once per switch-in, damaging a foe with Fire grants +1 Speed; shared with Rising Striker.",
+				"desc": "Striker boosts kicks and G-Max Fireball by 1.4x. Defiant grants +2 Attack when an opponent lowers its stats. Once per switch-in, damaging a foe with Fire grants +1 Speed; shared with Rising Striker. The first G-Max Fireball each entry to damage a foe clears the user’s negative Attack stages after damage.",
 				"shortDesc": "Striker + Defiant + Rising Striker; G-Max Fireball also gains 1.4x power.",
 				"rating": 4,
 				"flags": {},
@@ -43362,8 +43373,8 @@
 				"name": "Gravity Well",
 				"num": 11989,
 				"gen": 9,
-				"desc": "Starts Gravity when the holder enters, using its normal duration and battle effects. Does not refresh or end an existing Gravity. The effect remains after the holder switches out.",
-				"shortDesc": "Starts Gravity on entry. Does not refresh an active effect.",
+				"desc": "Starts Gravity when the holder enters, using its normal duration and battle effects. Does not refresh or end an existing Gravity. The effect remains after the holder switches out. Once per entry, Solrock’s Solar Pledge lowers Defense by one stage after damaging a foe that Gravity grounds from Flying or Levitate.",
+				"shortDesc": "Starts Gravity on entry. Solrock’s Solar Pledge can lower Defense.",
 				"rating": 4,
 				"flags": {},
 				"isNonstandard": null
@@ -43639,8 +43650,8 @@
 				"name": "Heat Reservoir",
 				"num": 10525,
 				"gen": 9,
-				"desc": "Once per switch-in, Armor Cannon’s own stat drop lowers only Defense. Later uses lower both Defense and Sp. Def as usual.",
-				"shortDesc": "Preserves Sp. Def on the first Armor Cannon stat drop each entry.",
+				"desc": "Once per entry, Armor Cannon lowers only Defense and protects Armarouge from hazard damage the next time it enters. Sticky Web and Toxic Spikes still apply.",
+				"shortDesc": "First Armor Cannon preserves Sp. Def and shields the next entry from hazard damage.",
 				"rating": 4,
 				"flags": {},
 				"isNonstandard": null
@@ -44670,8 +44681,8 @@
 				"name": "Layered Shell",
 				"num": 10467,
 				"gen": 9,
-				"desc": "Prevents critical hits and takes 20% less attack damage. Gains +1 Defense on Fairy Tale or Dragon's Den entry and +2 Sp. Def when a foe lowers its stats. Once per switch-in, its first opposing special hit deals a further 25% less damage.",
-				"shortDesc": "The first special hit each entry deals 25% less damage.",
+				"desc": "Includes Shell Armor. Each entry, the first opposing special attack to hit its HP deals a further 35% less damage, including every hit.",
+				"shortDesc": "Shell Armor. Takes 35% less from its first special attack each entry.",
 				"rating": 1,
 				"flags": {
 					"breakable": 1
@@ -45511,7 +45522,7 @@
 				"name": "Misty Surge",
 				"num": 228,
 				"gen": 7,
-				"desc": "On entry, creates Misty Terrain for 5 turns, or 8 with Amplifield Rock, subject to field and Aura rules.",
+				"desc": "On entry, creates Misty Terrain for 5 turns, or 8 with Amplifield Rock, subject to field and Aura rules. Galarian Weezing’s first Strange Steam in Misty Terrain each entry clears the target’s positive evasion stages before accuracy is checked.",
 				"shortDesc": "Creates Misty Terrain on entry.",
 				"rating": 3.5,
 				"flags": {},
@@ -45621,8 +45632,8 @@
 				"name": "Motor Drive",
 				"num": 78,
 				"gen": 4,
-				"desc": "It is immune to Electric-type moves and raises its Speed by 1 stage when hit by an Electric-type move.",
-				"shortDesc": "Its Speed is raised 1 stage if hit by an Electric move; Electric immunity.",
+				"desc": "Absorbs Electric moves for +1 Speed, or +2 on Factory or Short Circuit. Electric Terrain grants +1 Speed at turn end. On Revavroom, absorbing an Electric move also reduces its next Spin Out Speed drop this entry to one stage.",
+				"shortDesc": "Absorbs Electric moves for Speed. On Revavroom, also softens the next Spin Out drop.",
 				"rating": 3,
 				"flags": {
 					"breakable": 1
@@ -46588,8 +46599,8 @@
 				"name": "Petal Rhythm",
 				"num": 32599,
 				"gen": 9,
-				"desc": "The first time the holder successfully uses a dance move after switching in, it restores 1/8 of its maximum HP. Dances copied by Dancer count.",
-				"shortDesc": "The first successful dance each entry restores 1/8 max HP.",
+				"desc": "On its first successful dance each entry, Petal Dance avoids the lock and ending confusion. Any other dance restores 1/8 max HP. Copied dances count.",
+				"shortDesc": "First dance each entry: Petal Dance avoids locking in; other dances heal 1/8 HP.",
 				"rating": 2,
 				"flags": {},
 				"isNonstandard": null
@@ -47535,8 +47546,8 @@
 				"name": "Raised Quills",
 				"num": 10530,
 				"gen": 9,
-				"desc": "Successfully using a status move prepares one poison retaliation. The next foe to damage it directly is poisoned if possible, even without contact. That hit spends the retaliation even if poison is blocked. Repeated status moves do not stack it; switching clears it.",
-				"shortDesc": "After using a status move, poisons the next foe that damages it.",
+				"desc": "Successfully using a status move prepares one poison retaliation. The next foe to damage it directly is poisoned if possible, even without contact. The charge lasts until it successfully poisons an attacker. Repeated status moves do not stack it; switching clears it.",
+				"shortDesc": "After a status move, poisons the next eligible foe that damages it.",
 				"rating": 4,
 				"flags": {},
 				"isNonstandard": null
@@ -47698,8 +47709,8 @@
 				"name": "Relentless Hunt",
 				"num": 10003,
 				"gen": 9,
-				"desc": "Rough Skin. Damaging moves up to 60 base power gain +1 priority, or up to 80 on Cold Eclipse. Attacks have 1.5x power on Dragon’s Den, Fairy Tale, Rocky, Big Top, Mountain, Snowy Mountain and Cold Eclipse; 1.3x on Desert, Forest, Burning, Superheated, Ashen Beach, Water Surface, Cave, Starlight Arena and New World. Each ability bonus applies once.",
-				"shortDesc": "Rough Skin; weak attacks gain priority; field power 1.3x–1.5x.",
+				"desc": "Rough Skin. Damaging moves up to 60 base power gain +1 priority, or up to 80 on Cold Eclipse. Attacks have 1.3x power on Dragon’s Den, Fairy Tale, Rocky, Big Top, Mountain, Snowy Mountain, Cold Eclipse, Desert, Forest, Burning, Superheated, Ashen Beach, Water Surface, Cave, Starlight Arena and New World. Each ability bonus applies once.",
+				"shortDesc": "Rough Skin; weak attacks gain priority; field power 1.3x.",
 				"rating": 4,
 				"flags": {},
 				"isNonstandard": null
@@ -48438,8 +48449,8 @@
 				"name": "Salt Crust",
 				"num": 10563,
 				"gen": 9,
-				"desc": "Prevents opposing stat drops. While Defense is positively boosted, opponents cannot remove its held item. Does not prevent its boosts being reset, stolen or ignored.",
-				"shortDesc": "While Defense is boosted, its held item cannot be removed.",
+				"desc": "Prevents opposing stat drops. A positive Defense stage protects its item. Once per entry, Garganacl’s first Wide Guard block cures an adjacent ally’s major status.",
+				"shortDesc": "Clear Body. Protects its item with raised Defense. Wide Guard can cure its ally.",
 				"rating": 2,
 				"flags": {
 					"breakable": 1
@@ -48947,6 +48958,16 @@
 				"flags": {},
 				"isNonstandard": null
 			},
+			"shedscales": {
+				"name": "Shed Scales",
+				"num": 33611,
+				"gen": 9,
+				"desc": "When a foe attacks and damages its HP before it moves, its next Dragon or Poison attack that damages a foe that turn restores 1/8 max HP. Once per turn.",
+				"shortDesc": "After a foe hits first, a Dragon or Poison hit heals 1/8 HP once that turn.",
+				"rating": 3,
+				"flags": {},
+				"isNonstandard": null
+			},
 			"shedskin": {
 				"name": "Shed Skin",
 				"num": 61,
@@ -49094,8 +49115,8 @@
 				"name": "Siege Magnet",
 				"num": 11264,
 				"gen": 9,
-				"desc": "Magnet Pull. Once per entry, the first Electric attack to damage a foe also attempts Heal Block on that foe for this turn and the following turn. Normal volatile-status protection applies; Heal Block is not shortened. Misses, protection and Substitute-only hits preserve the charge.",
-				"shortDesc": "First Electric attack damage each entry applies two-turn Heal Block.",
+				"desc": "Magnet Pull. Once per entry, the first Electric attack to damage a foe also attempts Heal Block on that foe for this turn and the following turn. If Volt Switch applies this Heal Block and the user pivots out, its side loses Sticky Web before the replacement enters. An existing Heal Block is not shortened. Misses, protection and Substitute-only hits preserve the charge.",
+				"shortDesc": "First Electric hit applies two-turn Heal Block. A successful Volt Switch handoff clears Sticky Web.",
 				"rating": 4,
 				"flags": {},
 				"isNonstandard": null
@@ -49832,8 +49853,8 @@
 				"name": "Spring Fur",
 				"num": 10430,
 				"gen": 9,
-				"desc": "Fur Coat. Once per genuine entry, after an opposing damaging move breaks its Substitute and the whole attack finishes, the living user attempts +1 Attack. Consumed even if blocked or capped. Self-removal, Tidy Up and bypassing the Substitute do not qualify; ability restarts do not reset it.",
-				"shortDesc": "Fur Coat; once per entry, a foe breaking its Substitute grants +1 Attack after the move.",
+				"desc": "Fur Coat. Once per genuine entry, after an opposing damaging move breaks its Substitute and the whole attack finishes, the living user clears negative Speed stages and attempts +1 Attack. Consumed even if blocked or capped. Self-removal, Tidy Up and bypassing the Substitute do not qualify; ability restarts do not reset it.",
+				"shortDesc": "Fur Coat. First opposing Substitute break grants +1 Attack and clears Speed drops.",
 				"rating": 4,
 				"flags": {
 					"breakable": 1
@@ -51229,8 +51250,8 @@
 				"name": "Toxic Renewal",
 				"num": 10155,
 				"gen": 9,
-				"desc": "Uses full local Adaptability for same-type moves, including its higher-STAB interaction. Contact hits have a 30% chance to poison; Shield Dust and Covert Cloak block this effect.",
-				"shortDesc": "Adaptability + Poison Touch.",
+				"desc": "Strengthens same-type attacks with Adaptability. Once per entry, a single-target Poison attack that damages an unstatused foe poisons it. An immune foe leaves the effect ready.",
+				"shortDesc": "Adaptability. Each entry, the first eligible single-target Poison hit poisons its foe.",
 				"rating": 4.5,
 				"flags": {},
 				"isNonstandard": null
@@ -51296,7 +51317,7 @@
 				"name": "Transfixing Gaze",
 				"num": 11255,
 				"gen": 9,
-				"desc": "Frisk: removes opposing Illusions, reveals their held items, and each revealed item holder has a 30% chance of Embargo. While it remains active with its ability functioning, opposing moves cannot switch their user out. Damage, stat changes and other move effects still occur. Manual switching, forced switching and item-triggered switches remain allowed. If it faints, leaves or loses its ability before the move finishes, the pivot succeeds.",
+				"desc": "Frisk: removes opposing Illusions, reveals their held items, and each revealed item holder has a 30% chance of Embargo. While it remains active with its ability functioning, opposing moves cannot switch their user out. The first pivot it stops each entry is also Disabled through the following turn. Manual, forced and item-triggered switches still work.",
 				"shortDesc": "Opposing moves cannot pivot while it stays active.",
 				"rating": 1.5,
 				"flags": {},
@@ -51514,8 +51535,8 @@
 				"name": "Twin Focus",
 				"num": 32501,
 				"gen": 9,
-				"desc": "Damaging Psychic moves ignore positive Defense and Sp. Def stages on their target. Negative stages still apply. Other move types are unchanged.",
-				"shortDesc": "Psychic attacks ignore the target’s Defense and Sp. Def boosts.",
+				"desc": "Damaging Psychic moves ignore positive Defense and Sp. Def stages. When Twin Beam’s first hit damages a foe’s HP, its second hit against that foe bypasses Light Screen and Aurora Veil.",
+				"shortDesc": "Psychic attacks ignore defensive boosts. Twin Beam’s second hit can bypass screens.",
 				"rating": 3,
 				"flags": {},
 				"isNonstandard": null
@@ -51702,8 +51723,8 @@
 				"name": "Unova Vanguard",
 				"num": 10339,
 				"gen": 9,
-				"desc": "On its first active turn, its Speed is 1.5x and its Attack is 1.2x. Prevents flinching and Attack drops from Intimidate.",
-				"shortDesc": "Entry: 1.5x Spe, 1.2x Atk. Inner Focus.",
+				"desc": "Speed is 1.5x on entry turn. The first attacking move each entry uses 1.2x Attack. Includes Inner Focus.",
+				"shortDesc": "Entry Speed x1.5. First attack uses 1.2x Attack. Inner Focus.",
 				"rating": 5,
 				"flags": {
 					"breakable": 1
@@ -52276,8 +52297,8 @@
 				"name": "Wandering Spirit",
 				"num": 254,
 				"gen": 8,
-				"desc": "Pokemon making contact with it have their Ability swapped with this one. Does not affect Pokemon with the Abilities As One, Battle Bond, Comatose, Commander, Disguise, Embody Aspect, Hunger Switch, Ice Face, Illusion, Multitype, Neutralizing Gas, Poison Puppeteer, Power Construct, Protosynthesis, Quark Drive, RKS System, Schooling, Shields Down, Stance Change, Tera Shell, Tera Shift, Teraform Zero, Wonder Guard, Zen Mode, or Zero to Hero.",
-				"shortDesc": "Pokemon making contact with it have their Ability swapped with this one.",
+				"desc": "Pokemon making contact with it have their Ability swapped with this one. Once per entry, a successful swap by Runerigus lowers the opposing attacker's Speed by 1. Does not affect Pokemon with the Abilities As One, Battle Bond, Comatose, Commander, Disguise, Embody Aspect, Hunger Switch, Ice Face, Illusion, Multitype, Neutralizing Gas, Poison Puppeteer, Power Construct, Protosynthesis, Quark Drive, RKS System, Schooling, Shields Down, Stance Change, Tera Shell, Tera Shift, Teraform Zero, Wonder Guard, Zen Mode, or Zero to Hero.",
+				"shortDesc": "Swaps abilities on contact. Runerigus lowers the first swapped foe's Speed.",
 				"rating": 2.5,
 				"flags": {},
 				"isNonstandard": null
@@ -52764,8 +52785,8 @@
 				"name": "Zen Mode",
 				"num": 161,
 				"gen": 5,
-				"desc": "If it is a Darmanitan or Galarian Darmanitan, it changes to Zen Mode if it has 1/2 or less of its max HP at the end of a turn. Standard Darmanitan is also Zen Mode in Ashen Beach or Psychic Terrain. Galarian Darmanitan is also Zen Mode in Icy Terrain, Snowy Mountain, or Cold Eclipse. If Darmanitan's HP is above 1/2 of its max HP and the matching field is not active, it changes back to Standard Mode.",
-				"shortDesc": "Darmanitan goes Zen at <=1/2 HP; fields force matching Zen formes.",
+				"desc": "If it is a Darmanitan or Galarian Darmanitan, it changes to Zen Mode if it has 1/2 or less of its max HP at the end of a turn. Galarian Darmanitan heals 1/8 max HP the first time low HP activates Zen Mode in a battle. Standard Darmanitan is also Zen Mode in Ashen Beach or Psychic Terrain. Galarian Darmanitan is also Zen Mode in Icy Terrain, Snowy Mountain, or Cold Eclipse. If Darmanitan's HP is above 1/2 of its max HP and the matching field is not active, it changes back to Standard Mode.",
+				"shortDesc": "Zen at half HP or on matching fields. Galar heals 1/8 on its first low-HP transformation.",
 				"rating": 0,
 				"flags": {
 					"failroleplay": 1,
@@ -53789,8 +53810,8 @@
 					"adaptivecategory": 1,
 					"megasignature": 1
 				},
-				"desc": "Uses the higher of the user's Attack and Sp. Atk. 115 power. Once per entry, damaging a heavier foe clears the user’s negative Defense stages.",
-				"shortDesc": "Adaptive. 115 power. Once per entry, damaging a heavier foe clears the user’s negative Defense stages.",
+				"desc": "Uses the higher of the user's Attack and Sp. Atk. 115 power. Once per entry, damaging a heavier foe clears the user’s negative Attack and Defense stages.",
+				"shortDesc": "Adaptive. 115 power. Once per entry, damaging a heavier foe clears the user’s negative Attack and Defense stages.",
 				"hasSheerForceBoost": false
 			},
 			"attackorder": {
@@ -54550,8 +54571,8 @@
 					"adaptivecategory": 1,
 					"megasignature": 1
 				},
-				"desc": "Uses the higher of the user's Attack and Sp. Atk. 100 power. The first damaging hit on an already poisoned foe per entry prevents its healing for two turns. Can poison.",
-				"shortDesc": "Adaptive. 100 power. The first damaging hit on an already poisoned foe per entry prevents its healing for two turns. Can poison.",
+				"desc": "Uses the higher of the user's Attack and Sp. Atk. 100 power. Ignores positive defensive stages on an already poisoned foe. The first such hit each entry blocks healing for two turns. Can poison.",
+				"shortDesc": "Adaptive. 100 power. Ignores positive defensive stages on an already poisoned foe. The first such hit each entry blocks healing for two turns. Can poison.",
 				"secondaries": [
 					{
 						"chance": 30,
@@ -62079,8 +62100,8 @@
 					"adaptivecategory": 1,
 					"megasignature": 1
 				},
-				"desc": "Uses the higher of the user's Attack and Sp. Atk. Until the user next moves, incoming attacks cannot miss and deal 1.5× their usual damage.",
-				"shortDesc": "Adaptive. Until the user next moves, incoming attacks cannot miss and deal 1.5× their usual damage.",
+				"desc": "Uses the higher of the user's Attack and Sp. Atk. Until the user next moves, incoming attacks cannot miss and deal 1.5× damage, or 1.25× if Glacier Glaive spent Glacial Heart’s Dragon charge.",
+				"shortDesc": "Adaptive. Until the user next moves, incoming attacks cannot miss and deal 1.5× damage, or 1.25× if Glacier Glaive spent Glacial Heart’s Dragon charge.",
 				"hasSheerForceBoost": false
 			},
 			"glaiverush": {
@@ -62417,8 +62438,8 @@
 				"priority": 0,
 				"target": "adjacentFoe",
 				"flags": {},
-				"desc": "Power is equal to the base move's Max Move power. If this move is successful, Gravity begins. Each successful use sinks Water Surface to Underwater, Underwater to Midnight Zone, or Corrosive Mist to Corrosive, even if Gravity is already active. These field changes do not occur on New World.",
-				"shortDesc": "Base move affects power. Starts Gravity and sinks fields, except New World.",
+				"desc": "Starts Gravity. Once per entry, starting Gravity shields the user's side from 25% of the next opposing Ground attack. Each successful use sinks Water Surface to Underwater, Underwater to Midnight Zone, or Corrosive Mist to Corrosive, even during Gravity.",
+				"shortDesc": "Starts Gravity and sinks fields. Starting Gravity guards against one Ground attack.",
 				"hasSheerForceBoost": false
 			},
 			"gmaxhydrosnipe": {
@@ -62435,8 +62456,8 @@
 				"flags": {
 					"bullet": 1
 				},
-				"desc": "Power is 160 regardless of the base move's Max Move power. This move and its effects ignore the Abilities of other Pokemon.",
-				"shortDesc": "Always 160 power. Ignores Abilities.",
+				"desc": "Always 160 power and ignores opposing abilities. When powered by Snipe Shot, it also ignores move redirection.",
+				"shortDesc": "160 power. Ignores abilities. Snipe Shot also bypasses redirection.",
 				"hasSheerForceBoost": false
 			},
 			"gmaxmalodor": {
@@ -62611,8 +62632,8 @@
 				"priority": 0,
 				"target": "adjacentFoe",
 				"flags": {},
-				"desc": "Power is equal to the base move's Max Move power. If this move is successful, it sets up a hazard on the opposing side of the field, damaging each opposing Pokemon that switches in. Foes lose 1/32, 1/16, 1/8, 1/4, or 1/2 of their maximum HP, rounded down, based on their weakness to the Steel type; 0.25x, 0.5x, neutral, 2x, or 4x, respectively. Can be removed from the opposing side if any opposing Pokemon uses Rapid Spin or Defog successfully, or is hit by Defog.",
-				"shortDesc": "Base move affects power. Foes: Steel hazard.",
+				"desc": "Power is equal to the base move's Max Move power. If this move is successful, it sets up a hazard on the opposing side of the field, damaging each opposing Pokemon that switches in. Foes lose 1/32, 1/16, 1/8, 1/4, or 1/2 of their maximum HP, rounded down, based on their weakness to the Steel type; 0.25x, 0.5x, neutral, 2x, or 4x, respectively. Once per entry, hitting a side that already has this hazard breaks its Reflect and Aurora Veil before damage. Can be removed from the opposing side if any opposing Pokemon uses Rapid Spin or Defog successfully, or is hit by Defog.",
+				"shortDesc": "Sets steel hazards. First repeat hit into them each entry breaks Reflect and Aurora Veil.",
 				"hasSheerForceBoost": false
 			},
 			"gmaxstonesurge": {
@@ -62643,8 +62664,8 @@
 				"priority": 0,
 				"target": "adjacentFoe",
 				"flags": {},
-				"desc": "Power is equal to the base move's Max Move power. If this move is successful, each Pokemon on the opposing side either becomes poisoned or paralyzed, even if they have a substitute.",
-				"shortDesc": "Base move affects power. Foes: psn or par.",
+				"desc": "Amped Toxtricity paralyzes the target. Low Key poisons it. Each other foe is randomly poisoned or paralyzed. These effects reach through Substitute and respect status immunities.",
+				"shortDesc": "Amped paralyzes its target, Low Key poisons it. Other foes get either status.",
 				"hasSheerForceBoost": false
 			},
 			"gmaxsweetness": {
@@ -63778,7 +63799,7 @@
 					"mirror": 1,
 					"metronome": 1
 				},
-				"desc": "Power doubles if the target has a non-volatile status condition.",
+				"desc": "Power doubles against a target with a major status. Once per entry, Kantonian Ninetales also gets double power against a foe disabled by its Cursed Body.",
 				"shortDesc": "Power doubles if the target has a status ailment.",
 				"hasSheerForceBoost": false
 			},
@@ -65868,8 +65889,8 @@
 					"adaptivecategory": 1,
 					"megasignature": 1
 				},
-				"desc": "Uses the higher of the user's Attack and Sp. Atk. 100% accuracy. Lowers the user’s Sp. Atk by 2. Removes Safeguard from a foe’s side after damaging it.",
-				"shortDesc": "Adaptive. 100% accuracy. Lowers the user’s Sp. Atk by 2. Removes Safeguard from a foe’s side after damaging it.",
+				"desc": "Uses the higher of the user's Attack and Sp. Atk. 100% accuracy. Lowers the user’s Sp. Atk by 2. Damaging a foe clears Mist and Safeguard from its side.",
+				"shortDesc": "Adaptive. 100% accuracy. Lowers the user’s Sp. Atk by 2. Damaging a foe clears Mist and Safeguard from its side.",
 				"hasSheerForceBoost": false
 			},
 			"lavaplume": {
@@ -67685,8 +67706,8 @@
 					"adaptivecategory": 1,
 					"megasignature": 1
 				},
-				"desc": "Uses the higher of the user's Attack and Sp. Atk. 105 power and 100% accuracy. After dealing damage with a Convergence-charged hit, raises the user’s Defense one stage once per use. Keeps Meteor Mash’s Attack boost chance.",
-				"shortDesc": "Adaptive. 105 power and 100% accuracy. After dealing damage with a Convergence-charged hit, raises the user’s Defense one stage once per use. Keeps Meteor Mash’s Attack boost chance.",
+				"desc": "Uses the higher of the user's Attack and Sp. Atk. 105 power and 100% accuracy. After dealing damage with a Convergence-charged hit, raises Defense by 1, or Sp. Def instead if Cold Logic warned of a special move from that foe. Keeps Meteor Mash’s Attack boost chance.",
+				"shortDesc": "Adaptive. 105 power and 100% accuracy. After dealing damage with a Convergence-charged hit, raises Defense by 1, or Sp. Def instead if Cold Logic warned of a special move from that foe. Keeps Meteor Mash’s Attack boost chance.",
 				"secondaries": [
 					{
 						"chance": 30,
@@ -69314,7 +69335,7 @@
 				"flags": {
 					"protect": 1
 				},
-				"desc": "If an ally Tatsugiri has activated its Commander Ability, this move raises the user's Attack by 1 stage if the Tatsugiri is Curly Form, Defense by 1 stage if Droopy Form, or Speed by 1 stage if Stretchy Form. The effect happens even if the Tatsugiri that activated the effect has since fainted.",
+				"desc": "If an ally Tatsugiri has activated its Commander Ability, this move raises the user's Attack by 1 stage if the Tatsugiri is Curly Form, Defense by 1 stage if Droopy Form, or Speed by 1 stage if Stretchy Form. The effect happens even if the Tatsugiri that activated the effect has since fainted. With Dozing Giant, landing this move through Sleep Talk restores 1/8 max HP.",
 				"shortDesc": "Curly|Droopy|Stretchy eaten: +1 Atk|Def|Spe.",
 				"hasSheerForceBoost": true
 			},
@@ -69669,8 +69690,8 @@
 					"adaptivecategory": 1,
 					"megasignature": 1
 				},
-				"desc": "Uses the higher of the user's Attack and Sp. Atk. 95 power. A hit primed by Crossfire also has a 20% chance to burn.",
-				"shortDesc": "Adaptive. 95 power. A hit primed by Crossfire also has a 20% chance to burn.",
+				"desc": "Uses the higher of the user's Attack and Sp. Atk. 95 power. Once per turn, a Crossfire-primed hit on an already burned foe restores 1/8 of the user’s max HP.",
+				"shortDesc": "Adaptive. 95 power. Once per turn, a Crossfire-primed hit on an already burned foe restores 1/8 of the user’s max HP.",
 				"hasSheerForceBoost": false
 			},
 			"perishsong": {
@@ -69852,8 +69873,8 @@
 					"adaptivecategory": 1,
 					"megasignature": 1
 				},
-				"desc": "Uses the higher of the user's Attack and Sp. Atk. 125 power, 100% accuracy. Ignores Reflect if Stamina raised the user’s Defense this turn.",
-				"shortDesc": "Adaptive. 125 power, 100% accuracy. Ignores Reflect if Stamina raised the user’s Defense this turn.",
+				"desc": "Uses the higher of the user's Attack and Sp. Atk. 125 power, 100% accuracy. After Stamina raises Defense, the next Pike Charge that hits a foe bypasses Reflect and Aurora Veil. Switching clears the charge.",
+				"shortDesc": "Adaptive. 125 power, 100% accuracy. After Stamina raises Defense, the next Pike Charge that hits a foe bypasses Reflect and Aurora Veil. Switching clears the charge.",
 				"secondaries": [
 					{
 						"chance": 10,
@@ -70346,8 +70367,8 @@
 					"adaptivecategory": 1,
 					"megasignature": 1
 				},
-				"desc": "Uses the higher of the user's Attack and Sp. Atk. Hits adjacent foes and drains 25% of the damage dealt, or 75% on Electric Terrain.",
-				"shortDesc": "Adaptive. Hits adjacent foes and drains 25% of the damage dealt, or 75% on Electric Terrain.",
+				"desc": "Uses the higher of the user's Attack and Sp. Atk. Hits adjacent foes and drains 40% of the damage dealt, or 75% on Electric Terrain.",
+				"shortDesc": "Adaptive. Hits adjacent foes and drains 40% of the damage dealt, or 75% on Electric Terrain.",
 				"hasSheerForceBoost": false
 			},
 			"populationbomb": {
@@ -70724,8 +70745,8 @@
 					"adaptivecategory": 1,
 					"megasignature": 1
 				},
-				"desc": "Uses the higher of the user's Attack and Sp. Atk. 100 power. The first damaging use in sunlight each entry lowers each damaged foe’s Sp. Atk by one stage.",
-				"shortDesc": "Adaptive. 100 power. The first damaging use in sunlight each entry lowers each damaged foe’s Sp. Atk by one stage.",
+				"desc": "Uses the higher of the user's Attack and Sp. Atk. 100 power. The first damaging use in sunlight each entry lowers each damaged foe’s Sp. Atk by one stage. Lowering a foe’s Sp. Atk also clears an adjacent ally’s negative Sp. Atk stages.",
+				"shortDesc": "Adaptive. 100 power. The first damaging use in sunlight each entry lowers each damaged foe’s Sp. Atk by one stage. Lowering a foe’s Sp. Atk also clears an adjacent ally’s negative Sp. Atk stages.",
 				"hasSheerForceBoost": false
 			},
 			"prismaticlaser": {
@@ -71659,13 +71680,14 @@
 				"num": 32905,
 				"type": "Electric",
 				"category": "Physical",
-				"basePower": 120,
+				"basePower": 80,
 				"accuracy": 100,
 				"critRatio": 1,
 				"pp": 15,
 				"priority": 0,
 				"target": "normal",
 				"flags": {
+					"bite": 1,
 					"contact": 1,
 					"protect": 1,
 					"mirror": 1,
@@ -71673,8 +71695,8 @@
 					"adaptivecategory": 1,
 					"megasignature": 1
 				},
-				"desc": "Uses the higher of the user's Attack and Sp. Atk. Deals 25% recoil. Recoil is waived if the target already lost HP to an opposing attack this turn, or on Electric Terrain.",
-				"shortDesc": "Adaptive. Deals 25% recoil. Recoil is waived if the target already lost HP to an opposing attack this turn, or on Electric Terrain.",
+				"desc": "Uses the higher of the user's Attack and Sp. Atk. An 80-power bite with 25% recoil. Recoil is waived if the target already lost HP to an opposing attack this turn, or on Electric Terrain.",
+				"shortDesc": "Adaptive. An 80-power bite with 25% recoil. Recoil is waived if the target already lost HP to an opposing attack this turn, or on Electric Terrain.",
 				"hasSheerForceBoost": false
 			},
 			"raindance": {
@@ -72767,8 +72789,8 @@
 					"adaptivecategory": 1,
 					"megasignature": 1
 				},
-				"desc": "Uses the higher of the user's Attack and Sp. Atk. High critical-hit rate. The struck foe’s next contact attack against your side this turn deals 25% less damage.",
-				"shortDesc": "Adaptive. High critical-hit rate. The struck foe’s next contact attack against your side this turn deals 25% less damage.",
+				"desc": "Uses the higher of the user's Attack and Sp. Atk. High crit rate. Through the end of next turn, the struck foe’s next contact attack against your side deals 25% less damage.",
+				"shortDesc": "Adaptive. High crit rate. Through the end of next turn, the struck foe’s next contact attack against your side deals 25% less damage.",
 				"hasSheerForceBoost": false
 			},
 			"sacredfire": {
@@ -76645,8 +76667,8 @@
 					"adaptivecategory": 1,
 					"megasignature": 1
 				},
-				"desc": "Uses the higher of the user's Attack and Sp. Atk. 130 power. Its first use on Grassy Terrain each entry fires immediately. Solar Beam’s weather and field effects apply.",
-				"shortDesc": "Adaptive. 130 power. Its first use on Grassy Terrain each entry fires immediately. Solar Beam’s weather and field effects apply.",
+				"desc": "Uses the higher of the user's Attack and Sp. Atk. 130 power. Once per entry on Grassy Terrain, skips a charging turn that Solar Beam would otherwise need. Naturally instant shots preserve this use.",
+				"shortDesc": "Adaptive. 130 power. Once per entry on Grassy Terrain, skips a charging turn that Solar Beam would otherwise need. Naturally instant shots preserve this use.",
 				"hasSheerForceBoost": false
 			},
 			"supercellslam": {
@@ -76892,8 +76914,8 @@
 					"adaptivecategory": 1,
 					"megasignature": 1
 				},
-				"desc": "Uses the higher of the user's Attack and Sp. Atk. 95 power, 95% accuracy. The first damaging use per entry clears the user’s accuracy drops.",
-				"shortDesc": "Adaptive. 95 power, 95% accuracy. The first damaging use per entry clears the user’s accuracy drops.",
+				"desc": "Uses the higher of the user's Attack and Sp. Atk. 95 power, 95% accuracy. The first damaging use per entry clears the user’s accuracy drops. It also clears Attack (Curly), Defense (Droopy), or Speed (Stretchy) drops on the adjacent ally with the lowest HP percentage, or the user when alone.",
+				"shortDesc": "Adaptive. 95 power, 95% accuracy. The first damaging use per entry clears the user’s accuracy drops. It also clears Attack (Curly), Defense (Droopy), or Speed (Stretchy) drops on the adjacent ally with the lowest HP percentage, or the user when alone.",
 				"secondaries": [
 					{
 						"chance": 30,
@@ -79119,8 +79141,8 @@
 					"adaptivecategory": 1,
 					"megasignature": 1
 				},
-				"desc": "Uses the higher of the user's Attack and Sp. Atk. 70 power, doubled by Venoshock’s usual conditions. Damaging a poisoned foe primes the next Fire attack this entry for 15% more power, once per turn.",
-				"shortDesc": "Adaptive. 70 power, doubled by Venoshock’s usual conditions. Damaging a poisoned foe primes the next Fire attack this entry for 15% more power, once per turn.",
+				"desc": "Uses the higher of the user's Attack and Sp. Atk. 70 power, doubled by Venoshock’s usual conditions. Damaging a poisoned foe primes the next Fire attack this entry for 15% more power, once per turn. The first charged Fire attack to damage a foe each entry restores 1/8 max HP.",
+				"shortDesc": "Adaptive. 70 power, doubled by Venoshock’s usual conditions. Damaging a poisoned foe primes the next Fire attack this entry for 15% more power, once per turn. The first charged Fire attack to damage a foe each entry restores 1/8 max HP.",
 				"hasSheerForceBoost": false
 			},
 			"venoshock": {
@@ -79374,8 +79396,8 @@
 					"adaptivecategory": 1,
 					"megasignature": 1
 				},
-				"desc": "Uses the higher of the user's Attack and Sp. Atk. 125-power Fire kick and bullet. Shatters the foe’s Reflect before damage on a successful hit. Keeps Pyro Ball’s burn and thaw effects.",
-				"shortDesc": "Adaptive. 125-power Fire kick and bullet. Shatters the foe’s Reflect before damage on a successful hit. Keeps Pyro Ball’s burn and thaw effects.",
+				"desc": "Uses the higher of the user's Attack and Sp. Atk. 125-power Fire kick and bullet. Shatters the foe’s Reflect and Aurora Veil before damage on a successful hit. Keeps Pyro Ball’s burn and thaw effects.",
+				"shortDesc": "Adaptive. 125-power Fire kick and bullet. Shatters the foe’s Reflect and Aurora Veil before damage on a successful hit. Keeps Pyro Ball’s burn and thaw effects.",
 				"secondaries": [
 					{
 						"chance": 10,
@@ -88885,6 +88907,7 @@
 				"rattled"
 			],
 			"fortressshell": [
+				"waterbarrage",
 				"stalwart",
 				"guardianpresence"
 			],
@@ -90240,6 +90263,7 @@
 				"crumblingshell"
 			],
 			"sheddecoy": [],
+			"shedscales": [],
 			"shedskin": [],
 			"sheerforce": [],
 			"shellarmor": [],
@@ -90727,8 +90751,7 @@
 				"shielddust"
 			],
 			"toxicrenewal": [
-				"adaptability",
-				"poisontouch"
+				"adaptability"
 			],
 			"toxicserenity": [
 				"poisonheal"
@@ -90848,7 +90871,6 @@
 			],
 			"unnerve": [],
 			"unovavanguard": [
-				"violentrush",
 				"innerfocus"
 			],
 			"unovawing": [
@@ -91304,7 +91326,6 @@
 				"innerfocus"
 			],
 			"unovavanguard": [
-				"violentrush",
 				"innerfocus"
 			],
 			"unovawing": [
@@ -92021,6 +92042,7 @@
 				"flamebody"
 			],
 			"fortressshell": [
+				"waterbarrage",
 				"stalwart",
 				"guardianpresence"
 			],
@@ -92644,8 +92666,7 @@
 				"drizzle"
 			],
 			"toxicrenewal": [
-				"adaptability",
-				"poisontouch"
+				"adaptability"
 			],
 			"stormcircuit": [
 				"electricsurge",
@@ -93265,6 +93286,7 @@
 				"intimidate",
 				"unnerve"
 			],
+			"shedscales": [],
 			"causticchamber": [
 				"owntempo"
 			],

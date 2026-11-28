@@ -1859,19 +1859,27 @@ BattleRoom.prototype.showPassives = function (pos) {
 		if (min) return min + ' turn' + (min === 1 ? '' : 's');
 		return persistent ? 'Persistent' : 'Active';
 	}
-	function chip(kind, name, time, guide, id, destination) {
+	function chip(kind, name, time, guide, id, destination, previewOpen) {
 		var escape = BattleLog.escapeHTML;
-		return '<' + (guide ? 'button type="button" name="openFieldGuide" value="' + escape(guide) + '" title="Open public field rules"' : 'span') +
+		var action = kind === 'field' ? 'name="toggleFieldPreview" aria-expanded="' + !!previewOpen + '" title="Show field return"' :
+			'name="openFieldGuide" title="Open public field rules"';
+		return '<' + (guide ? 'button type="button" ' + action + ' value="' + escape(guide) + '"' : 'span') +
 			' class="battle-layer ' + kind + '-layer" data-effect="' + escape(id) + '">' +
 			(kind === 'side' ? '' : '<small>' + kind + '</small>') + '<b>' + escape(name) + '</b>' +
 			(time ? '<span class="effect-turns">' + escape(time) + '</span>' : '') +
 			(destination ? '<span class="field-return">' + escape(destination) + '</span>' : '') + (id === 'wonderroom' ? '<span>Def ↔ SpD</span>' : '') + '</' + (guide ? 'button' : 'span') + '>';
 	}
 	BattleRoom.prototype.openFieldGuide = function (id) {window.openPublicFieldGuide(id);};
+	BattleRoom.prototype.toggleFieldPreview = function (id) {
+		this.fieldPreviewOpen = !this.fieldPreviewOpen;
+		this.renderPublicFieldStatus();
+		this.$('[name="toggleFieldPreview"][value="' + toID(id) + '"]').filter(':visible').first().focus();
+	};
 	BattleRoom.prototype.publicBattleEffectsHTML = function () {
 		var battle = this.battle;
 		if (!battle) return '';
 		var entries = [], hasSideEffects = false, escape = BattleLog.escapeHTML;
+		var preview = '', previewOpen = this.fieldPreviewOpen;
 		if (battle.weather) {
 			var names = {sunnyday: 'Sun', raindance: 'Rain', sandstorm: 'Sandstorm', hail: 'Hail', snow: 'Snow', desolateland: 'Harsh sun', primordialsea: 'Heavy rain', deltastream: 'Strong winds'};
 			var time = duration(battle, battle.weatherMinTimeLeft || battle.weatherTimeLeft, battle.weatherMinTimeLeft ? battle.weatherTimeLeft : 0, false);
@@ -1887,7 +1895,19 @@ BattleRoom.prototype.showPassives = function (pos) {
 			if (garden) name = 'Flower Garden (Stage ' + garden[1] + ')';
 			var forecast = field && battle.getFieldForecast(state[0]);
 			var timer = forecast && forecast.held ? '' : duration(battle, state[1], state[2], !!field || aura);
-			entries.push(chip(aura ? 'aura' : field ? 'field' : 'room', name, timer, guide, raw, forecast && forecast.label));
+			if (forecast && forecast.persistent) timer = 'Persistent';
+			if (forecast && forecast.gravityTimed) {
+				var gravity = battle.pseudoWeather.find(function (state) {return toID(state[0]) === 'gravity';});
+				timer = gravity ? duration(battle, gravity[1], gravity[2], false) : '';
+			}
+			if (field && previewOpen) {
+				preview = '<div class="field-return-preview" role="region" aria-label="Field return">' +
+					'<b>' + escape(name.replace(/ Terrain$/i, '')) + (timer ? ' · ' + escape(timer) : '') + '</b>' +
+					'<span>' + escape(forecast ? forecast.label : 'Return field unknown') + '</span>' +
+					'<button type="button" class="button" name="openFieldGuide" value="' + escape(guide) + '">Field Notes</button>' +
+					'<button type="button" class="button" name="toggleFieldPreview" value="' + escape(guide) + '">Close</button></div>';
+			}
+			entries.push(chip(aura ? 'aura' : field ? 'field' : 'room', name, timer, guide, raw, forecast && !previewOpen && !forecast.persistent && forecast.label, previewOpen));
 		});
 		var sides = battle.sides.filter(Boolean).slice().sort(function (a, b) {
 			return Number(a.isFar) - Number(b.isFar) || a.n - b.n;
@@ -1906,7 +1926,7 @@ BattleRoom.prototype.showPassives = function (pos) {
 		}, this).join('');
 		if (!entries.length && !hasSideEffects) return '';
 		return '<section class="battle-field-status" aria-label="Public battle effects" tabindex="0">' +
-			(entries.length ? '<div class="battle-effects-shared">' + entries.join('') + '</div>' : '') +
+			preview + (entries.length ? '<div class="battle-effects-shared">' + entries.join('') + '</div>' : '') +
 			(hasSideEffects ? '<div class="battle-effects-sides">' + sideHTML + '</div>' : '') + '</section>';
 	};
 	BattleRoom.prototype.effectDetailsVisible = function () {
@@ -1926,7 +1946,8 @@ BattleRoom.prototype.showPassives = function (pos) {
 		var sideEffects = holder.find('.battle-effects-side .battle-layer').toArray();
 		// Keep the arena summary short; every public timer remains in the details view.
 		var roomPriority = {trickroom: 2, wonderroom: 1};
-		shared.sort(function (a, b) {return (roomPriority[$(b).attr('data-effect')] || 0) - (roomPriority[$(a).attr('data-effect')] || 0);});
+		function priority(element) {return $(element).hasClass('field-layer') ? 3 : roomPriority[$(element).attr('data-effect')] || 0;}
+		shared.sort(function (a, b) {return priority(b) - priority(a);});
 		var visible = shared.slice(0, 3), extra = shared.length - visible.length;
 		visible.sort(function (a, b) {return shared.indexOf(a) - shared.indexOf(b);});
 		var entries = visible.map(function (element) {
@@ -1934,7 +1955,8 @@ BattleRoom.prototype.showPassives = function (pos) {
 			var wonder = node.attr('data-effect') === 'wonderroom';
 			var title = name + (wonder ? ', Defense and Special Defense swapped' : '') + (time ? ', ' + time : '');
 			var compactTime = /^(Persistent|Active)$/.test(time) ? '' : time.replace(/ turns?$/, '').replace(' or ', '–').replace('Up to ', '≤');
-			return '<button type="button" name="showBattleEffectsDetails" data-effect="' + escape(node.attr('data-effect')) + '" class="compact-effect-line" title="' + escape(title) + '" aria-label="' + escape(title) + '"><span>' + escape(name) + '</span>' + (compactTime ? '<small>' + escape(compactTime) + '</small>' : '') + (wonder ? '<em>Def ↔ SpD</em>' : '') + '</button>';
+			var action = node.hasClass('field-layer') ? 'name="toggleFieldPreview" value="' + escape(node.val()) + '" aria-expanded="' + node.attr('aria-expanded') + '"' : 'name="showBattleEffectsDetails"';
+			return '<button type="button" ' + action + ' data-effect="' + escape(node.attr('data-effect')) + '" class="compact-effect-line" title="' + escape(title) + '" aria-label="' + escape(title) + '"><span>' + escape(name) + '</span>' + (compactTime ? '<small>' + escape(compactTime) + '</small>' : '') + (wonder ? '<em>Def ↔ SpD</em>' : '') + '</button>';
 		}).join('');
 		if (sideEffects.length || extra) {
 			var titles = holder.find('.battle-layer').map(function () {var node = $(this), side = node.closest('.battle-effects-side').children('strong').first().text(); return (side ? side + ': ' : '') + node.find('b').text() + ', ' + node.find('.effect-turns').text();}).get().join('; ');
@@ -1951,7 +1973,8 @@ BattleRoom.prototype.showPassives = function (pos) {
 			if (weatherUpdate) scene.updateWeather = function () {var out = weatherUpdate.apply(this, arguments); this.publicEffectsDisplay(); return out;};
 		}
 		var html = this.publicBattleEffectsHTML(), open = this.effectDetailsVisible(), id = 'battle-effect-details-' + toID(this.id || 'local');
-		this.$('.battle-field-status, .battle-effects-toggle').remove();
+		this.$('.battle-field-status, .battle-effects-toggle, .field-return-preview').remove();
+		if (!open && this.fieldPreviewOpen && html) this.$controls.prepend($('<div>').html(html).find('.field-return-preview'));
 		if (html) this.$controls.prepend('<button type="button" class="button battle-effects-toggle" name="toggleBattleEffects" aria-controls="' + id + '" aria-expanded="' + open + '">' + (open ? 'Hide effects' : 'Effects') + '</button>' + (open ? html.replace('<section ', '<section id="' + id + '" ') : ''));
 		scene.$frame.toggleClass('has-field-status', false).toggleClass('has-compact-effects', !!html);
 		scene.$frame.children('.compact-effect-indicators').remove();

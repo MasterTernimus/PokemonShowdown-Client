@@ -3309,6 +3309,7 @@ export class Battle {
 			this.activateAbility(poke, fromeffect);
 			let minTimeLeft = 5;
 			let maxTimeLeft = 0;
+			if (effect.id === 'gravity' && !kwArgs.persistent) maxTimeLeft = 8;
 			const flowerGarden = /^flowergarden[1-5]$/.test(effect.id);
 			if (this.getTerrainId(effect.name)) {
 				this.fieldTickedTurn = kwArgs.ticked ? this.turn : null;
@@ -3613,17 +3614,41 @@ export class Battle {
 		this.add(command);
 	}
 	private fieldTickedTurn: number | null = null;
-	fieldReturn: {field: ID, label: string, held: boolean} | null = null;
+	fieldReturn: {field: ID, destination: string} | null = null;
 	getFieldForecast(name: string) {
-		return this.fieldReturn && this.getTerrainId(name) === this.fieldReturn.field ? this.fieldReturn : null;
+		if (!this.fieldReturn || this.getTerrainId(name) !== this.fieldReturn.field) return null;
+		const destination = this.fieldReturn.destination;
+		const field = this.pseudoWeather.find(([active]) => this.getTerrainId(active) === this.fieldReturn!.field);
+		const gravity = this.pseudoWeather.find(([active]) => toID(active) === 'gravity');
+		const held = destination === 'held';
+		const persistent = destination === 'persistent';
+		const pretty = (fieldName: string) => fieldName.replace(/ Terrain$/i, '');
+		let label = 'Returns to ' + pretty(destination);
+		if (held) label = 'Field held in place';
+		if (persistent) label = 'No timed return';
+		if (destination === 'gravity-active') label = 'New World returns when Gravity ends';
+		if (destination === 'gravity-covered') {
+			const latest = field && (field[2] || field[1]);
+			const gravityLatest = gravity && (gravity[2] || gravity[1]);
+			if (gravity && ((latest && gravity[1] > latest) || this.fieldReturn.field === 'coldeclipseterrain')) {
+				label = 'Returns to Starlight Arena, then New World when Gravity ends';
+			} else if (!gravity || (gravityLatest && field && field[1] >= gravityLatest)) {
+				label = 'Returns to New World';
+			} else {
+				label = 'Returns to Starlight Arena if Gravity lasts longer. Otherwise, New World returns.';
+			}
+		}
+		if (destination.startsWith('possible:')) {
+			const fields = destination.slice(9).split('/').map(id =>
+				id === 'gravity-covered' ? 'Starlight Arena or New World (when Gravity ends)' : pretty(id));
+			label = 'May return to ' + fields.join(' or ');
+		}
+		return {label, held, persistent, gravityTimed: destination === 'gravity-active'};
 	}
 	runMajor(args: Args, kwArgs: KWArgs, preempt?: boolean) {
 		switch (args[0]) {
 		case 'fieldreturn':
-			this.fieldReturn = args[2] ? {
-				field: toID(args[1]), held: args[2] === 'held',
-				label: args[2] === 'held' ? 'Field held in place' : 'Returns to ' + args[2].replace(/ Terrain$/i, ''),
-			} : null;
+			this.fieldReturn = args[2] ? {field: toID(args[1]), destination: args[2]} : null;
 			if (kwArgs.turns !== undefined) {
 				const turns = Number(kwArgs.turns);
 				const state = this.pseudoWeather.find(([name]) => this.getFieldForecast(name));

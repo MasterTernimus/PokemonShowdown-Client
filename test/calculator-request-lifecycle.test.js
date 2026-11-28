@@ -16,14 +16,61 @@ function method(name, marker = '') {
 function comparison() {
  let serial = 0; const timers = new Map(), writes = {}, sent = [];
  const rows = [['Tackle','Thunderbolt'], ['Thunder']], crystals = [[],[]];
- const chain = selector => ({each(fn) {const side=Number(selector.match(/data-slot=(\d)/)[1]);rows[side].forEach((value,i)=>fn.call({value,dataset:{zCrystal:crystals[side][i]}},i));}, text(v) {writes[selector] = v; return this;}, attr() {return this;}, removeAttr() {return this;}, addClass() {return this;}, removeClass() {return this;}});
+ const chain = selector => ({each(fn) {const side=Number(selector.match(/data-slot=(\d)/)[1]);rows[side].forEach((value,i)=>fn.call({value,dataset:{zCrystal:crystals[side][i]}},i));}, text(v) {writes[selector] = v; return this;}, empty() {writes[selector]='';return this;}, attr() {return this;}, removeAttr() {return this;}, addClass() {return this;}, removeClass() {return this;}});
  const base = {actors:[{species:'Mew',moves:['Tackle','Thunderbolt']},{species:'Pikachu',moves:['Thunder']},{species:'Mew'},{species:'Mew'}],sideConditions:[[],[]]};
  const room = {scenario:() => base, $:chain, $el:chain('root'), scenarioRevision:0, refreshActors() {},refreshCalcMoves() {},refreshFieldState() {},scenarioEdited() {this.cancelComparison();}, requestCalculator(json) {this.requestId='request-'+ ++serial;this.calculatorLastSentAt=Date.now();sent.push({id:this.requestId,json});}};
  const set = fn => {const id=++serial;timers.set(id,fn);return id;}; const clear = id => timers.delete(id);
- for (const name of ['damageSummary','koVerdict','resultMoveType','cancelComparison','compareMoves','nextComparison','receiveCalculator']) room[name] = new Function('receive','setTimeout','clearTimeout','return '+method(name,name==='receiveCalculator'?'comparisonRequest':''))(() => {},set,clear);
+ room.renderPinnedMoves = () => {};
+ for (const name of ['damageSummary','koVerdict','resultMoveType','pinnedMetrics','pinCalcMove','cancelComparison','compareMoves','nextComparison','receiveCalculator']) room[name] = new Function('receive','setTimeout','clearTimeout','return '+method(name,name==='receiveCalculator'?'comparisonRequest':''))(() => {},set,clear);
  return {room,base,rows,crystals,writes,sent,flush() {const entry=timers.entries().next().value;assert(entry,'timer expected');timers.delete(entry[0]);entry[1]();},reply(id,percent=10) {room.receiveCalculator({requestId:id,results:[{}, {minPercent:percent,maxPercent:percent,kos:0}],samples:32});}};
 }
 describe('Calculator comparison request ownership', () => {
+ it('pins exactly two moves from one attacker and shares boosts, form, target HP and field', () => {
+  const h=comparison(), room=h.room;
+  h.base.field='dragonsdenterrain';h.base.actors[0].species='Latias';h.base.actors[0].item='Latiasite';
+  h.base.actors[0].gimmick='mega';h.base.actors[0].boosts={spa:2};h.base.actors[1].hpPercent=50;
+  room.pinCalcMove('0:1');assert.equal(room.comparisonQueue,null);
+  room.pinCalcMove('0:0');h.flush();const first=h.sent[0];
+  h.reply(first.id,20);h.flush();const second=h.sent[1];h.reply(second.id,35);
+  assert.equal(room.pinnedRun,false);assert.deepEqual(Object.keys(room.pinnedResults),['0:0','0:1']);
+  const a=JSON.parse(first.json), b=JSON.parse(second.json);
+  assert.deepEqual([a.move,b.move],['Tackle','Thunderbolt']);
+  a.move=b.move;assert.deepEqual(a,b);
+  assert.deepEqual(a.actors[0].boosts,{spa:2});assert.equal(a.actors[1].hpPercent,50);assert.equal(a.actors[0].gimmick,'mega');
+ });
+ it('starts a new pair on the other side and rejects a late result from the old pair', () => {
+  const h=comparison(), room=h.room;
+  room.pinCalcMove('0:0');room.pinCalcMove('0:1');h.flush();const old=h.sent[0];
+  room.pinCalcMove('1:0');h.reply(old.id,40);
+  assert.deepEqual(room.pinnedMoves,['1:0']);assert.deepEqual(room.pinnedResults,{});
+  room.pinCalcMove('1:0');assert.deepEqual(room.pinnedMoves,[]);
+ });
+ it('supports a pinned crystal and a plain move from the right-hand attacker', () => {
+  const h=comparison(), room=h.room;
+  h.rows[1]=['Thunder','Volt Switch'];h.crystals[1][0]='Electrium Z';
+  h.base.actors[1].item='Air Balloon';h.base.attackMode='z';h.base.sideConditions=[['reflect'],['tailwind']];
+  room.pinCalcMove('1:0');room.pinCalcMove('1:1');h.flush();h.reply(h.sent[0].id);h.flush();
+  const [a,b]=h.sent.map(x=>JSON.parse(x.json));
+  assert.deepEqual([a.actors[0].species,a.actors[0].item,a.attackMode],['Pikachu','Electrium Z','z']);
+  assert.deepEqual([b.actors[0].item,b.attackMode],['Air Balloon','']);assert.deepEqual(a.sideConditions,[['tailwind'],['reflect']]);
+ });
+ it('clears old pinned results on scenario edits and keeps errors specific to the affected move', () => {
+  const h=comparison(), room=h.room;
+  room.pinCalcMove('0:0');room.pinCalcMove('0:1');h.flush();
+  room.receiveCalculator({requestId:h.sent[0].id,error:'This Z-Crystal cannot power this move.'});
+  h.flush();h.reply(h.sent[1].id);
+  assert.match(room.pinnedResults['0:0'].error,/Z-Crystal/);assert.equal(room.pinnedResults['0:1'].samples,32);
+  room.scenarioEdited=new Function('edited','return '+method('scenarioEdited','comparisonResults'))(()=>{});
+  room.scenarioEdited();assert.deepEqual(room.pinnedResults,{});assert.deepEqual(room.pinnedMoves,['0:0','0:1']);
+ });
+ it('separates sampled accuracy, landed hits, damage range and overall KO frequency', () => {
+  const {room}=comparison();
+  const target={hitOutcomes:{hit:8,miss:4,blocked:4,accuracyChecks:{passed:8,total:12}},moveRange:{min:50,max:60,minPercent:25,maxPercent:30},kos:4};
+  const numbers=room.pinnedMetrics({samples:16,results:[{},target]}).map(row=>row[1]);
+  assert.deepEqual(numbers,['25.0–30.0% · 50–60 HP','66.7% (8/12)','50% (8/16)','25% (4/16)']);
+  const empty=room.pinnedMetrics({samples:16,results:[{}, {moveRange:null,hitOutcomes:null,kos:0}]}).map(row=>row[1]);
+  assert.deepEqual(empty,['No direct HP damage observed','No checks reported','Unavailable','0% (0/16)']);
+ });
  it('uses a crystal only on the selected rows, even with the other side attacking',()=>{
   const h=comparison();h.base.attackMode='z';h.base.actors[0].item='Life Orb';h.base.actors[1].item='Leftovers';
   h.crystals[0][1]='Electrium Z';h.crystals[1][0]='Electrium Z';h.room.compareMoves();

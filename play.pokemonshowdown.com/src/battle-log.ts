@@ -370,6 +370,19 @@ export class BattleLog {
 			break;
 
 		default:
+			if (args[0] === '-message' && kwArgs?.why) {
+				this.routineGroup = null;
+				const details = document.createElement('details');
+				details.className = 'battle-history';
+				const summary = document.createElement('summary');
+				summary.textContent = args[1] + ' Why?';
+				const reason = document.createElement('div');
+				reason.textContent = kwArgs.why;
+				details.appendChild(summary);
+				details.appendChild(reason);
+				this.addNode(details);
+				break;
+			}
 			let line = null;
 			if (this.battleParser) {
 				line = this.battleParser.parseArgs(args, kwArgs || {}, true);

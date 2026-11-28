@@ -376,7 +376,7 @@ class BattleTooltips {
 
 	clickTooltipEvent = (e: Event) => {
 		const badge = e.currentTarget as HTMLElement;
-		if (badge.classList.contains('relic-armor-badge')) {
+		if (badge.matches('.relic-armor-badge, .flame-mark')) {
 			e.preventDefault();
 			this.showTooltip(badge);
 			this.lockTooltip();
@@ -451,6 +451,9 @@ class BattleTooltips {
 
 		let buf: string;
 		switch (type) {
+		case 'apocalypticflame':
+			buf = '<h2>Apocalyptic Flame</h2><p>This Pokémon’s next damaging attack deals 30% less damage on every hit and to every target.</p><p>The mark lasts through the following turn. A fresh mark resets the timer.</p>';
+			break;
 		case 'relicarmor': {
 			if (args[1] !== 'field') return false;
 			buf = '<div class="tooltip"><h2>Relic Armor</h2><p>Rock typing adds no Fighting, Ground, Steel, Water or Grass weakness.</p></div>';
@@ -2876,9 +2879,8 @@ class BattleTooltips {
 		if (move.type === 'Normal' && moveType !== 'Normal') value.abilityModify(1.2, 'Seasonal Stride');
 		if (move.category !== 'Status' && value.tryAbility('Relentless Hunt')) {
 			const huntPower = ['dragonsdenterrain', 'fairytaleterrain',
-				'rockyterrain', 'bigtopterrain', 'mountainterrain', 'snowymountainterrain', 'coldeclipseterrain']
-					.includes(drillField) ? 1.5 :
-				['desertterrain', 'forestterrain', 'burningterrain', 'superheatedterrain', 'ashenbeachterrain',
+				'rockyterrain', 'bigtopterrain', 'mountainterrain', 'snowymountainterrain', 'coldeclipseterrain',
+				'desertterrain', 'forestterrain', 'burningterrain', 'superheatedterrain', 'ashenbeachterrain',
 					'watersurfaceterrain', 'caveterrain', 'starlightarenaterrain', 'newworldterrain'].includes(drillField) ? 1.3 : 1;
 			if (huntPower !== 1) value.abilityModify(huntPower, 'Relentless Hunt');
 		}

@@ -32,6 +32,37 @@ describe('Public battle effects rail', () => {
   assert.match(r.publicBattleEffectsHTML(), /Returns to Dragon.s Den/);
   assert.match(r.publicBattleEffectsHTML(), />2 turns</);
  });
+ it('opens a field-only preview with Field Notes and uses the public Gravity timer', () => {
+  const r = room(['|-fieldstart|move: Gravity|[turns] 4', '|-fieldstart|Starlight Arena Terrain',
+   '|fieldreturn|starlightarenaterrain|gravity-active']);
+  const closed = r.publicBattleEffectsHTML();
+  assert.match(closed, /name="toggleFieldPreview" aria-expanded="false"/);
+  assert.doesNotMatch(closed, /class="field-return-preview"/);
+  r.fieldPreviewOpen = true;
+  const open = r.publicBattleEffectsHTML();
+  assert.match(open, /Starlight Arena · 4 turns/);
+  assert.match(open, /New World returns when Gravity ends/);
+  assert.match(open, /name="openFieldGuide" value="starlightarenaterrain">Field Notes/);
+ });
+ it('uses only public clock bounds to forecast Gravity under a temporary field', () => {
+  const r = room(['|-fieldstart|move: Gravity', '|-fieldstart|Cave Terrain', '|fieldreturn|caveterrain|gravity-covered']);
+  assert.match(r.publicBattleEffectsHTML(), /if Gravity lasts longer/);
+  battle.runMinor(['-fieldstart', 'Cave Terrain'], {turns: '2'});
+  assert.match(r.publicBattleEffectsHTML(), /Starlight Arena, then New World/);
+  battle.runMinor(['-fieldstart', 'move: Gravity'], {turns: '2'});
+  assert.match(r.publicBattleEffectsHTML(), /Returns to New World/);
+ });
+ it('distinguishes unknown legacy replay destinations, permanent fields, and public alternatives', () => {
+  const r = room(['|-fieldstart|Rocky Terrain']);
+  r.fieldPreviewOpen = true;
+  assert.match(r.publicBattleEffectsHTML(), /Return field unknown/);
+  battle.add('|fieldreturn|rockyterrain|persistent'); battle.seekTurn(Infinity);
+  assert.match(r.publicBattleEffectsHTML(), /Rocky · Persistent/);
+  assert.match(r.publicBattleEffectsHTML(), /No timed return/);
+  battle.add('|-fieldstart|Cave Terrain'); battle.add('|fieldreturn|caveterrain|possible:Starlight Arena Terrain/Rocky Terrain');
+  battle.seekTurn(Infinity);
+  assert.match(r.publicBattleEffectsHTML(), /Starlight Arena or Rocky/);
+ });
  it('counts a restored Starlight timer once per turn, with and without upkeep lines', () => {
   for (const upkeep of [true, false]) {
    const r = room(['|turn|1', '|-fieldstart|Cave Terrain|[turns] 2', '|turn|2',

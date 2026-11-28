@@ -4493,7 +4493,18 @@ const BattleFieldMoveRules = {
 	},
 	hex: {
 		basePowerCallback(pokemon, target, move) {
+			const disabled = target.volatiles.disable;
+			const cursedHex =
+				pokemon.species.id === 'ninetales' &&
+				pokemon.hasAbility('cursedbody') &&
+				disabled?.source === pokemon &&
+				disabled.sourceEffect?.id === 'cursedbody' &&
+				pokemon.m.cursedHexEntry !== pokemon.m.ultraRivalryEntryToken;
+			if (cursedHex) {
+				move.cursedHexTarget = target;
+			}
 			if (
+				cursedHex ||
 				target.status ||
 				target.hasAbility('comatose') ||
 				this.field.isTerrain('infernaleclipseterrain') ||

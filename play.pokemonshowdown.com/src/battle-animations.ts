@@ -1943,6 +1943,8 @@ export class PokemonSprite extends Sprite {
 		skycharged:
 			'<span class="effect-guard" title="Sky-Charged: prevents Speed drops; charged Sky Attack ignores evasion, screens and Substitute." aria-label="Sky-Charged: prevents Speed drops; charged Sky Attack ignores evasion, screens and Substitute">Sky-Charged</span> ',
 		flashfire: ['Fire Boost', 'good'],
+		apocalypticflame:
+			'<button type="button" class="effect-guard flame-mark has-tooltip" data-tooltip="apocalypticflame" data-ownheight="1" aria-label="Apocalyptic Flame mark details"><i class="fa fa-fire" aria-hidden="true"></i> Flame Mark</button> ',
 		imprison: ['Imprisoning foe', 'good'],
 		autotomize: ['Lightened', 'neutral'],
 		miracleeye: ['Miracle Eye', 'bad'],

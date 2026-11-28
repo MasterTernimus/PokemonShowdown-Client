@@ -107,6 +107,49 @@ for(const width of [1280,390]){await page.setViewportSize({width,height:960});aw
 const consumedAt=cocoonBattle.log.length;cocoonBattle.makeChoices('move splash','move tackle');
 await page.evaluate(({id,log})=>{app.receive('>'+id+'\n'+log);app.rooms[id].battle.seekTurn(Infinity);},{id:cocoonRoom,log:cocoonBattle.log.slice(consumedAt).join('\n')});
 assert.equal(await cocoonBadge.count(),0);cocoonBattle.destroy();console.log('PASS Cocoon badge: desktop/mobile layout and removal after absorbed hit');
+const flameBattle = new Battle({formatid:'gen9nofieldsinglesgame',
+ p1:{name:'Hammer',team:[{species:'Tinkaton',level:50,ability:'Apocalyptic Flame',moves:['Time Blade','Gigaton Hammer','Astonish','Swords Dance']}]},
+ p2:{name:'Weather',team:[{species:'Castform',moves:['Splash','Water Gun']}]}
+});
+flameBattle.makeChoices('team 1','team 1');
+const flameRoom = 'battle-gen9nofieldsinglesgame-1007';
+await page.evaluate(({id,log,req}) => {
+ app.receive('>'+id+'\n|init|battle\n'+log); app.focusRoom(id);
+ const room=app.rooms[id]; room.battle.seekTurn(Infinity); room.receiveRequest(req);
+}, {id:flameRoom,log:flameBattle.log.join('\n'),req:flameBattle.getRequests('move')[0]});
+const flameControls = page.locator('#room-'+flameRoom+' .battle-controls');
+for (const width of [1280,390]) {
+ await page.setViewportSize({width,height:900});
+ await page.evaluate(id=>app.rooms[id].updateLayout(),flameRoom);
+ const hammer = flameControls.locator('.move-name').filter({hasText:'Gigaton Hammer'});
+ assert(await hammer.evaluate(el=>el.offsetHeight <= parseFloat(getComputedStyle(el).lineHeight)+1), 'Gigaton Hammer wraps at '+width);
+ const marker = await flameControls.locator('.move-inspect').first().boundingBox();
+ assert(marker && marker.width <= 24 && marker.height >= 44, 'compact info button at '+width);
+ await hammer.locator('xpath=ancestor::div[contains(@class,"battle-move-grid")][1]').screenshot({path:output+'/tinkaton-moves-'+width+'.png'});
+}
+const flameBadge = page.locator('#room-'+flameRoom+' .statbar .flame-mark');
+const playFlameTurn = async (first, second) => {
+ const offset=flameBattle.log.length;
+ flameBattle.makeChoices(first, second);
+ await page.evaluate(({id,log}) => {app.receive('>'+id+'\n'+log);app.rooms[id].battle.seekTurn(Infinity);},
+  {id:flameRoom,log:flameBattle.log.slice(offset).join('\n')});
+};
+assert.equal(await flameBadge.count(),0);
+await playFlameTurn('move gigatonhammer','move splash');
+await flameBadge.waitFor({state:'visible'});
+await flameBadge.tap({timeout:3000});
+assert.match(await page.locator('#tooltipwrapper').innerText(),/next damaging attack deals 30% less damage/);
+const flameTip = page.locator('#tooltipwrapper .tooltip-apocalypticflame');
+const tipBox = await flameTip.boundingBox();
+assert(tipBox && tipBox.y >= 0 && tipBox.height > 40, 'the complete Flame Mark tooltip fits onscreen');
+await flameTip.screenshot({path:output+'/flame-mark-details.png'});
+await page.setViewportSize({width:1280,height:900});
+await page.evaluate(id=>{BattleTooltips.hideTooltip();app.rooms[id].updateLayout();},flameRoom);
+await flameBadge.locator('xpath=ancestor::div[contains(@class,"statbar")][1]').screenshot({path:output+'/castform-flame-mark.png'});
+await playFlameTurn('move swordsdance','move watergun');
+assert.equal(await flameBadge.count(),0);
+flameBattle.destroy();
+console.log('PASS Gigaton Hammer fits and Flame Mark opens on tap and clears after a special hit');
 await page.setViewportSize({width:1280,height:960});
 await page.evaluate(()=>{app.joinRoom('teambuilder');app.focusRoom('teambuilder');const r=app.rooms.teambuilder;const team={name:'UI preview',format:'gen9nofieldsinglesgame',gen:9,dex:Dex,capacity:6,team:''};Storage.teams=[team];r.curTeam=team;r.curTeamLoc=0;r.curSetList=[{species:'',ability:'',moves:[],item:'',evs:{},nature:'Serious'}];Storage.activeSetList=r.curSetList;r.curSet=r.curSetList[0];r.curSetLoc=0;r.curChartName='pokemon';r.curChartType='pokemon';r.updateSetView();r.updateChart();window.passiveLookups=0;const get=Dex.getPassiveAbilityDetails;Dex.getPassiveAbilityDetails=function(){window.passiveLookups++;return get.apply(this,arguments);};const ids=['alomomola','ampharosavevian','archaludon','banettemega','butterfree','charizardmegay','kingambit'];r.search.$el.html('<ul class="utilichart">'+ids.filter(id=>Dex.species.get(id).exists).map(id=>r.search.renderPokemonRow(Dex.species.get(id),'',0,0)).join('')+'</ul>');});
 assert.equal(await page.locator('.species-info-button').count(),0);

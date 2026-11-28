@@ -16,5 +16,5 @@ describe('Seventeen approved signature metadata',()=>{
   assert(!Dex.getAbilityEffects('mastercourse').has('contrary'));
   assert.doesNotMatch(Dex.abilities.get('mastercourse').desc, /contrary|reverses/i);
  });
- it('describes execution-only Set Piece, sleeping phazing protection and non-contact quills',()=>{assert(Dex.abilities.get('setpiece').desc.includes('only when that attack executes'));assert(Dex.abilities.get('dozinggiant').desc.includes('Voluntary switching'));assert(Dex.abilities.get('raisedquills').desc.includes('even without contact'));});
+ it('describes execution-only Set Piece, sleeping phazing protection and non-contact quills',()=>{assert(Dex.abilities.get('setpiece').desc.includes('only when that attack executes'));assert.match(Dex.abilities.get('dozinggiant').desc, /opponents cannot force it to switch/);assert.match(Dex.abilities.get('dozinggiant').desc, /Order Up/);assert(Dex.abilities.get('raisedquills').desc.includes('even without contact'));});
 });
