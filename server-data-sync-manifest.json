@@ -1,7 +1,7 @@
 {
-	"sourceHead": "6f152044b39bbd5619cadac6af3ea347b2f07734",
+	"sourceHead": "afba5d27559f9ab76f435cc8d24d677c31ff2475",
 	"base": "b39e0566021b8c841fdcbc753a9107eafd5d65d4",
-	"builtSourceFingerprint": "1a1043d0146d2494e86fdfc3156b6c84b058b1daac7adb0de7b2d990e22513e8",
+	"builtSourceFingerprint": "c96864fdb3b94f238eee70a8485df1ed31709e97991b197c5f8cf4ab5dace01e",
 	"sourceDataSHA256": "5ee75fa415075f502abecb027249dde5a4d6f564a755cc5fd83ea0e61d23fa2f",
 	"files": [
 		"data/abilities.ts",
