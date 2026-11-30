@@ -2266,6 +2266,36 @@ a.ilink.yours {
 	height: 100%;
 }
 
+.team-import-editor {
+	position: absolute;
+	inset: 0;
+	display: grid;
+	grid-template-columns: minmax(0, 1fr);
+	grid-template-rows: auto minmax(0, 1fr);
+}
+.team-import-toolbar {
+	display: flex;
+	align-items: center;
+	gap: 6px;
+}
+.team-import-toolbar .teamnameedit {
+	min-width: 0;
+}
+.team-import-toolbar .button {
+	flex: none;
+}
+.team-import-editor .teamedit {
+	position: static;
+	min-height: 0;
+	min-width: 0;
+	margin: 0 10px 10px;
+}
+.team-import-editor .teamedit textarea {
+	display: block;
+	box-sizing: border-box;
+	resize: none;
+}
+
 .teamwrapper {
 	transform-origin: top left;
 	-webkit-transform-origin: top left;
@@ -4724,6 +4754,8 @@ a.ilink.yours {
  .teambuilder-workspace .picker-search-input {font-size:16px;}
  .teambuilder-workspace .statform,.teambuilder-workspace .detailsform {max-width:100%;box-sizing:border-box;overflow-x:auto;}
  .teambuilder-workspace .teambuilder-pokemon-import textarea,.teambuilder-workspace .teamedit textarea {width:100%;max-width:100%;box-sizing:border-box;font:14px/1.4 monospace;}
+ .teambuilder-workspace .team-import-toolbar .teamnameedit {flex:1;}
+ .teambuilder-workspace .team-import-editor .teamedit textarea {font-size:16px;}
  .teambuilder-workspace .local-tools-manager input,.teambuilder-workspace .local-tools-manager select {max-width:100%;box-sizing:border-box;min-height:40px;font-size:16px;}
  .teambuilder-workspace .library-tabs {gap:4px;}
 }

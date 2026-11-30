@@ -37,19 +37,22 @@ describe('Active aura and team power displays', () => {
 			assert.equal(tips.getMoveBasePower(kick, 'Fighting', new ModifiableValue(battle, p, own), q).value, 140);
 		}
 	});
-	function power(type = 'Dark', flags = {}) {
-		const move = {...Dex.moves.get('darkpulse'), basePower: 80, category: 'Special', type, flags};
+	function power(type = 'Dark', flags = {}, basePower = 80) {
+		const move = {...Dex.moves.get('darkpulse'), basePower, category: 'Special', type, flags};
 		return tips.getMoveBasePower(move, type, new ModifiableValue(battle, p, own), q);
 	}
-	for (const [field, factor] of [['Dragon\'s Den Terrain', 1.3], ['Fairy Tale Terrain', 1.3],
-		['Rocky Terrain', 1.3], ['Cold Eclipse Terrain', 1.3], ['Forest Terrain', 1.3], ['', 1]]) {
+	for (const [field, factor] of [['Dragon\'s Den Terrain', 1.5], ['Fairy Tale Terrain', 1.5],
+		['Rocky Terrain', 1.5], ['Cold Eclipse Terrain', 1.5], ['Forest Terrain', 1.5], ['', 1]]) {
 		it(`shows Relentless Hunt's single ${factor}x bonus on ${field || 'no field'}`, () => {
 			battle.pseudoWeather = field ? [[field, 5, 5]] : [];
-			const baseline = power().value;
+			const limit = field === 'Cold Eclipse Terrain' ? 80 : 60;
+			const baseline = power('Dark', {}, limit).value;
+			const aboveLimit = power('Dark', {}, limit + 1).value;
 			own.ability = 'Relentless Hunt';
-			assert.equal(power().value, baseline * factor);
+			assert.equal(power('Dark', {}, limit).value, baseline * factor);
+			assert.equal(power('Dark', {}, limit + 1).value, aboveLimit);
 			p.volatiles.gastroacid = ['gastroacid'];
-			assert.equal(power().value, baseline);
+			assert.equal(power('Dark', {}, limit).value, baseline);
 		});
 	}
 	for (const ability of ['Dark Aura', 'Dread Presence']) {

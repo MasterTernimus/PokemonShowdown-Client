@@ -1205,8 +1205,8 @@
 
 			var buf = '';
 			if (this.exportMode) {
-				buf = '<div class="pad"><button name="back" class="button"><i class="fa fa-chevron-left"></i> List</button> <input class="textbox teamnameedit" type="text" class="teamnameedit" size="30" value="' + BattleLog.escapeHTML(this.curTeam.name) + '" /> <button name="saveImport" class="button"><i class="fa fa-upload"></i> Import/Export</button> <button name="saveImport" class="savebutton button"><i class="fa fa-floppy-o"></i> Save</button></div>';
-				buf += '<div class="teamedit"><textarea class="textbox" rows="17">' + BattleLog.escapeHTML(Storage.exportTeam(this.curSetList, this.curTeam.gen)) + '</textarea></div>';
+				buf = '<div class="pad team-import-toolbar"><button name="back" class="button"><i aria-hidden="true" class="fa fa-chevron-left"></i> List</button> <input class="textbox teamnameedit" type="text" size="30" aria-label="Team name" value="' + BattleLog.escapeHTML(this.curTeam.name) + '" /> <button name="saveImport" class="savebutton button"><i aria-hidden="true" class="fa fa-floppy-o"></i> Save</button></div>';
+				buf += '<div class="teamedit"><textarea class="textbox" aria-label="Team import text" rows="17">' + BattleLog.escapeHTML(Storage.exportTeam(this.curSetList, this.curTeam.gen)) + '</textarea></div>';
 			} else {
 				buf = '<div class="pad team-view"><div class="team-editor-header"><button name="back" class="button"><i class="fa fa-chevron-left"></i> List</button> ';
 				buf += '<input class="textbox teamnameedit" type="text" class="teamnameedit" size="30" value="' + BattleLog.escapeHTML(this.curTeam.name) + '" /> ';
@@ -1281,7 +1281,7 @@
 				}
 				buf += '</form></div>';
 			}
-			this.$el.html('<div class="teamwrapper">' + buf + '</div>');
+			this.$el.html('<div class="teamwrapper' + (this.exportMode ? ' team-import-editor' : '') + '">' + buf + '</div>');
 			this.$(".teamedit textarea").focus().select();
 			if ($(window).width() < 640) this.show();
 		},
@@ -1453,7 +1453,7 @@
 			var url = this.importableUrl(text);
 
 			if (url) {
-				this.$('.teamedit textarea, .teamedit .savebutton').attr('disabled', true);
+				this.$('.team-import-editor textarea, .team-import-editor .savebutton').prop('disabled', true);
 				var self = this;
 				$.ajax({
 					type: 'GET',
@@ -1480,12 +1480,12 @@
 						} else {
 							Storage.activeSetList = self.curSetList = Storage.importTeam(data);
 						}
-						self.$('.teamedit textarea, .teamedit .savebutton').attr('disabled', null);
+						self.$('.team-import-editor textarea, .team-import-editor .savebutton').prop('disabled', false);
 						self.back();
 					},
 					error: function () {
 						app.addPopupMessage("Could not fetch a team from this URL. Make sure you copied the full link, or paste the team in by hand.");
-						self.$('.teamedit textarea, .teamedit .savebutton').attr('disabled', null);
+						self.$('.team-import-editor textarea, .team-import-editor .savebutton').prop('disabled', false);
 					}
 				});
 			} else {

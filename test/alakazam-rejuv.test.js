@@ -34,12 +34,13 @@ describe('Alakazam-Rejuv client', () => {
 		}
 		assert.deepEqual([...Dex.getAbilityDisplayComponents('aeviandiscipline')], ['ironfist', 'owntempo']);
 	});
-	it('shows exactly 132 allowed moves and marks Protect illegal', () => {
+	it('shows the 131 allowed moves after removing Mystical Power and marks Protect illegal', () => {
 		const result = vm.runInContext(`(() => {
 			const s = new BattleMoveSearch('move', 'gen9nofieldsinglesgame', {species:'Alakazam', ability:'Aevian Discipline', moves:[]});
 			return {moves:s.getBaseResults().filter(r => r[0] === 'move').map(r => r[1]), protect:s.canLearn('alakazam','protect'), punch:s.canLearn('alakazam','drainpunch')};
 		})()`, context);
-		assert.equal(result.moves.length, 132);
+		assert.equal(result.moves.length, 131);
+		assert(!result.moves.includes('mysticalpower'));
 		assert(result.moves.includes('hiddenpower')); assert(result.moves.includes('stackingshot'));
 		assert.equal(result.protect, false); assert.equal(result.punch, true);
 	});

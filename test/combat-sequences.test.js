@@ -8,6 +8,16 @@ describe('Combat sequence ability data', () => {
 		assert.match(frost, /half damage from Fire/); assert.match(frost, /3 turns of Safeguard/);
 		assert.match(frost, /Immune to major status/); assert(!/cures.*allies|5 turns/.test(frost));
 	});
+	it('shows Mega Dusknoir with Pressure and the current Stars recovery amounts', () => {
+		assert.deepEqual([...Dex.species.get('dusknoirmega').passives], ['pressure']);
+		assert.deepEqual([...Dex.getAbilityEffects('reapersgrip')].sort(), ['anticipation', 'misalignedstars', 'reapersgrip']);
+		for (const id of ['misalignedstars', 'reapersgrip']) {
+			const desc = Dex.abilities.get(id).desc;
+			assert.match(desc, /half damage and heals 1\/4/);
+			assert.match(desc, /heals 1\/8 instead/);
+			assert.match(desc, /status move is blocked without healing/);
+		}
+	});
 	it('shows the approved ability slots and passives', () => {
 		for (const [id, slot, name] of [['lucario', 1, 'Convergence'], ['metagross', 0, 'Convergence'],
 			['bronzong', 'H', 'Misaligned Stars'], ['bronzong', 'S', 'Reflector'], ['claydol', 0, 'Misaligned Stars'],

@@ -2877,11 +2877,12 @@ class BattleTooltips {
 			'Leviathan Wake');
 		}
 		if (move.type === 'Normal' && moveType !== 'Normal') value.abilityModify(1.2, 'Seasonal Stride');
-		if (move.category !== 'Status' && value.tryAbility('Relentless Hunt')) {
+		if (move.category !== 'Status' && move.basePower <= (drillField === 'coldeclipseterrain' ? 80 : 60) &&
+			value.tryAbility('Relentless Hunt')) {
 			const huntPower = ['dragonsdenterrain', 'fairytaleterrain',
 				'rockyterrain', 'bigtopterrain', 'mountainterrain', 'snowymountainterrain', 'coldeclipseterrain',
 				'desertterrain', 'forestterrain', 'burningterrain', 'superheatedterrain', 'ashenbeachterrain',
-					'watersurfaceterrain', 'caveterrain', 'starlightarenaterrain', 'newworldterrain'].includes(drillField) ? 1.3 : 1;
+					'watersurfaceterrain', 'caveterrain', 'starlightarenaterrain', 'newworldterrain'].includes(drillField) ? 1.5 : 1;
 			if (huntPower !== 1) value.abilityModify(huntPower, 'Relentless Hunt');
 		}
 		if (['psn', 'tox'].includes(pokemon.status) && move.category === 'Physical') {

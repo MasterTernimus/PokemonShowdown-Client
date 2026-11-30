@@ -65677,7 +65677,6 @@ const AEVIAN_DISCIPLINE_MOVES: readonly string[] = [
 	"irontail",
 	"magiccoat",
 	"magicroom",
-	"mysticalpower",
 	"powerswap",
 	"psychic",
 	"psychicterrain",
@@ -95784,7 +95783,7 @@ for (const [id, update] of Object.entries({
 			"Dark",
 		],
 		"passives": [
-			"unaware",
+			"pressure",
 		],
 		"replaceAbilities": true,
 	},
@@ -129006,7 +129005,6 @@ const CUSTOM_ABILITY_DISPLAY_COMPONENTS: {[id: string]: string[]} = {
 		"filter",
 	],
 	"reapersgrip": [
-		"selfsufficient",
 		"misalignedstars",
 	],
 	"moonlitwings": [
@@ -132221,8 +132219,8 @@ const CUSTOM_SHARED_PASSIVE_DESCRIPTIONS: {[id: string]: {passive: string; desc:
 	},
 	"glacialmass": {
 		"passive": "thickfat",
-		"desc": "Doubles weight and halves physical attack damage. On entry to Factory Field, Defense rises one stage and Speed falls one stage. The first Heavy Slam each entry that damages a lighter foe clears the user’s negative Attack stages.",
-		"shortDesc": "Double weight and half physical damage. A Heavy Slam against a lighter foe can clear Attack drops.",
+		"desc": "Doubles weight and halves physical attack damage. On entry to Factory Field, Defense rises one stage and Speed falls one stage.",
+		"shortDesc": "Double weight and half physical damage.",
 	},
 	"apexarmor": {
 		"passive": "roughskin",
@@ -132472,7 +132470,7 @@ const CUSTOM_SHARED_PASSIVE_DESCRIPTIONS: {[id: string]: {passive: string; desc:
 	"voidcraft": {
 		"passive": "elevate",
 		"shortDesc": "Temporal Shift with Misaligned Stars, Shadow Shield, and Fairy STAB.",
-		"desc": "Temporal Shift queues a 100-power Future Sight of the user’s primary type on the turn after a damaging move and prevents opposing stat drops. Includes Anticipation. Opposing attacks deal 10% less damage. Each opposing move alternates: the first successful use is recorded and the next is blocked, healing 1/3 max HP. The cycle repeats separately for each move. After switching back in, the first damaging use of each previously blocked attack deals half damage and heals 1/4 max HP if the holder survives. Its next use is blocked. Each multihit attack counts as one use. Against Ultra Ego and Ultra Instinct, the holder ignores their matchup damage bonuses, protection and positive stat stages they grant. Ultra ability bypass cannot stop the Stars. Fairy attacks gain STAB. Shadow Shield halves attack damage at full HP and protects against hail on Cold Eclipse.",
+		"desc": "Temporal Shift queues a 100-power Future Sight of the user’s primary type on the turn after a damaging move and prevents opposing stat drops. Includes Anticipation. Opposing attacks deal 10% less damage. Remembers each opposing move that hits the holder. Once per turn, a repeat attack deals half damage and heals 1/4 max HP if the holder survives. The first repeat of a remembered attack after switching back in heals 1/8 instead. A repeat targeted status move is blocked without healing. Each activation clears the record for that move until it lands again. Each multihit attack counts as one use. Against Ultra Ego and Ultra Instinct, the holder ignores their matchup damage bonuses, protection and positive stat stages they grant. Ultra ability bypass cannot stop the Stars. Fairy attacks gain STAB. Shadow Shield halves attack damage at full HP and protects against hail on Cold Eclipse.",
 	},
 	"stormbell": {
 		"passive": "mirrorarmor",
@@ -133550,7 +133548,7 @@ Object.assign(CUSTOM_ABILITY_UPDATES, {
 		"name": "Astral Core",
 		"num": 10261,
 		"gen": 9,
-		"desc": "Prevents other Pokemon's accuracy drops and ignores evasion boosts. Reveals opposing Illusions on activation. Mirror Arena entry lowers foes' accuracy by 1. Starlight Arena entry gives +2 Sp. Atk and puts Spotlight on its first adjacent ally. Lumina Crash, special Photon Geyser and special moves in the /relicbeam list use the target’s lower Defense or Sp. Def. They still use the holder’s Sp. Atk and retain their type, category and other effects. This effect adds no power multiplier. On entry and opposing switch-ins, reveals foes' Illusions and a super-effective or OHKO move. Takes 25% less damage from the latest warned move until switching out, excluding OHKO moves. On Psychic Terrain, gains +2 Sp. Atk for each foe with no threat. Includes Anticipation. Opposing attacks deal 10% less damage. Each opposing move alternates: the first successful use is recorded and the next is blocked, healing 1/3 max HP. The cycle repeats separately for each move. After switching back in, the first damaging use of each previously blocked attack deals half damage and heals 1/4 max HP if the holder survives. Its next use is blocked. Each multihit attack counts as one use. Against Ultra Ego and Ultra Instinct, the holder ignores their matchup damage bonuses, protection and positive stat stages they grant. Ultra ability bypass cannot stop the Stars. Victory Star gives the user and its allies 1.1× accuracy. Foes take 1.5× damage on New World and Starlight Arena.",
+		"desc": "Prevents other Pokemon's accuracy drops and ignores evasion boosts. Reveals opposing Illusions on activation. Mirror Arena entry lowers foes' accuracy by 1. Starlight Arena entry gives +2 Sp. Atk and puts Spotlight on its first adjacent ally. Lumina Crash, special Photon Geyser and special moves in the /relicbeam list use the target’s lower Defense or Sp. Def. They still use the holder’s Sp. Atk and retain their type, category and other effects. This effect adds no power multiplier. On entry and opposing switch-ins, reveals foes' Illusions and a super-effective or OHKO move. Takes 25% less damage from the latest warned move until switching out, excluding OHKO moves. On Psychic Terrain, gains +2 Sp. Atk for each foe with no threat. Includes Anticipation. Opposing attacks deal 10% less damage. Remembers each opposing move that hits the holder. Once per turn, a repeat attack deals half damage and heals 1/4 max HP if the holder survives. The first repeat of a remembered attack after switching back in heals 1/8 instead. A repeat targeted status move is blocked without healing. Each activation clears the record for that move until it lands again. Each multihit attack counts as one use. Against Ultra Ego and Ultra Instinct, the holder ignores their matchup damage bonuses, protection and positive stat stages they grant. Ultra ability bypass cannot stop the Stars. Victory Star gives the user and its allies 1.1× accuracy. Foes take 1.5× damage on New World and Starlight Arena.",
 		"shortDesc": "Star Lens + Misaligned Stars + Victory Star.",
 		"rating": 5,
 		"flags": {},
@@ -134620,7 +134618,7 @@ Object.assign(CUSTOM_ABILITY_UPDATES, {
 		"name": "Cheek Capacitor",
 		"num": 12195,
 		"gen": 9,
-		"desc": "The first Electric attack each entry that damages an opposing Pokémon raises Speed by 1. When this raises Starter Pikachu’s Speed, its next Splishy Splash or Floaty Fall that damages a foe has 1.2× power. Switching clears the charge.",
+		"desc": "The first Electric attack each entry that damages an opposing Pokémon raises Speed by 1.",
 		"shortDesc": "First Electric hit on a foe each entry raises Speed by 1.",
 		"rating": 3,
 		"flags": {},
@@ -135296,7 +135294,7 @@ Object.assign(CUSTOM_ABILITY_UPDATES, {
 		"name": "Cursed Armament",
 		"num": 10122,
 		"gen": 9,
-		"desc": "Own non-fixed, non-delayed Ghost and Steel attacks gain 20% power, retaining their physical or special category. Once per turn after a whole attack damages a surviving active foe, steal up to 2 PP from its queued move; a newly entered foe without a queued move instead loses up to 2 PP from one random damaging move. Stealing PP stores one charge. The next eligible attack consumes it on attempt, including a miss, protection or immunity, and gains 40% power instead of 20%. A successful charged attack steals up to 3 PP from the last attempted current move, or the queued move if none was used, plus 1 PP from every other current move. Newly entered foes always use one random damaging move as the charged primary, even with earlier move history. Charged attacks cannot recharge themselves. Both drains share one use per turn and affect one surviving foe; Substitute-only damage and KOs do not qualify. Switching, fainting, suppression or losing the ability clears the charge. Curse has its ordinary local behavior and HP cost. Rechecks incoming foes on every switch-in. On entry and opposing switch-ins, reveals foes' Illusions and a super-effective or OHKO move. Takes 25% less damage from the latest warned move until switching out, excluding OHKO moves. On Psychic Terrain, gains +2 Sp. Atk for each foe with no threat. Includes Anticipation. Opposing attacks deal 10% less damage. Each opposing move alternates: the first successful use is recorded and the next is blocked, healing 1/3 max HP. The cycle repeats separately for each move. After switching back in, the first damaging use of each previously blocked attack deals half damage and heals 1/4 max HP if the holder survives. Its next use is blocked. Each multihit attack counts as one use. Against Ultra Ego and Ultra Instinct, the holder ignores their matchup damage bonuses, protection and positive stat stages they grant. Ultra ability bypass cannot stop the Stars.",
+		"desc": "Own non-fixed, non-delayed Ghost and Steel attacks gain 20% power, retaining their physical or special category. Once per turn after a whole attack damages a surviving active foe, steal up to 2 PP from its queued move; a newly entered foe without a queued move instead loses up to 2 PP from one random damaging move. Stealing PP stores one charge. The next eligible attack consumes it on attempt, including a miss, protection or immunity, and gains 40% power instead of 20%. A successful charged attack steals up to 3 PP from the last attempted current move, or the queued move if none was used, plus 1 PP from every other current move. Newly entered foes always use one random damaging move as the charged primary, even with earlier move history. Charged attacks cannot recharge themselves. Both drains share one use per turn and affect one surviving foe; Substitute-only damage and KOs do not qualify. Switching, fainting, suppression or losing the ability clears the charge. Curse has its ordinary local behavior and HP cost. Rechecks incoming foes on every switch-in. On entry and opposing switch-ins, reveals foes' Illusions and a super-effective or OHKO move. Takes 25% less damage from the latest warned move until switching out, excluding OHKO moves. On Psychic Terrain, gains +2 Sp. Atk for each foe with no threat. Includes Anticipation. Opposing attacks deal 10% less damage. Remembers each opposing move that hits the holder. Once per turn, a repeat attack deals half damage and heals 1/4 max HP if the holder survives. The first repeat of a remembered attack after switching back in heals 1/8 instead. A repeat targeted status move is blocked without healing. Each activation clears the record for that move until it lands again. Each multihit attack counts as one use. Against Ultra Ego and Ultra Instinct, the holder ignores their matchup damage bonuses, protection and positive stat stages they grant. Ultra ability bypass cannot stop the Stars.",
 		"shortDesc": "Misaligned Stars. Ghost/Steel attacks gain 20% power; stolen PP charges a 40% attack.",
 		"rating": 4.5,
 		"flags": {
@@ -135338,7 +135336,7 @@ Object.assign(CUSTOM_ABILITY_UPDATES, {
 		"name": "Cursed Marionette",
 		"num": 10104,
 		"gen": 9,
-		"desc": "Once per entry per foe, a successful status move curses that foe. This Curse deals 1/8 max HP each turn. Attacks deal 1.3x damage to cursed foes. On entry and opposing switch-ins, reveals foes' Illusions and a super-effective or OHKO move. Takes 25% less damage from the latest warned move until switching out, excluding OHKO moves. On Psychic Terrain, gains +2 Sp. Atk for each foe with no threat. Includes Anticipation. Opposing attacks deal 10% less damage. Each opposing move alternates: the first successful use is recorded and the next is blocked, healing 1/3 max HP. The cycle repeats separately for each move. After switching back in, the first damaging use of each previously blocked attack deals half damage and heals 1/4 max HP if the holder survives. Its next use is blocked. Each multihit attack counts as one use. Against Ultra Ego and Ultra Instinct, the holder ignores their matchup damage bonuses, protection and positive stat stages they grant. Ultra ability bypass cannot stop the Stars.",
+		"desc": "Once per entry per foe, a successful status move curses that foe. This Curse deals 1/8 max HP each turn. Attacks deal 1.3x damage to cursed foes. On entry and opposing switch-ins, reveals foes' Illusions and a super-effective or OHKO move. Takes 25% less damage from the latest warned move until switching out, excluding OHKO moves. On Psychic Terrain, gains +2 Sp. Atk for each foe with no threat. Includes Anticipation. Opposing attacks deal 10% less damage. Remembers each opposing move that hits the holder. Once per turn, a repeat attack deals half damage and heals 1/4 max HP if the holder survives. The first repeat of a remembered attack after switching back in heals 1/8 instead. A repeat targeted status move is blocked without healing. Each activation clears the record for that move until it lands again. Each multihit attack counts as one use. Against Ultra Ego and Ultra Instinct, the holder ignores their matchup damage bonuses, protection and positive stat stages they grant. Ultra ability bypass cannot stop the Stars.",
 		"shortDesc": "Misaligned Stars. First status hit per foe each entry curses it; 1.3× damage to cursed foes.",
 		"rating": 4,
 		"flags": {},
@@ -136502,7 +136500,7 @@ Object.assign(CUSTOM_ABILITY_UPDATES, {
 		"name": "Execution",
 		"num": 10198,
 		"gen": 9,
-		"desc": "Includes Duskilate, Mold Breaker, Void Veil and Misaligned Stars. Moves ignore bypassable opposing abilities. Levitate and Telepathy protect against Ground and allied attacks. Gravity cannot ground the user, and beneficial terrain effects apply while airborne. Attacks deal 1.3× damage against foes at half HP or less. Once per entry, a hit that brings a surviving foe from above half HP to half or less marks it: the next Dark or Ghost hit ignores its positive defensive stages. Either Pokémon switching clears the mark. Heals 1/8 max HP per KO. Attack and Sp. Atk cannot fall below −1. Fields protect Speed from stat drops. Includes Anticipation. Opposing attacks deal 10% less damage. Each opposing move alternates: the first successful use is recorded and the next is blocked, healing 1/3 max HP. The cycle repeats separately for each move. After switching back in, the first damaging use of each previously blocked attack deals half damage and heals 1/4 max HP if the holder survives. Its next use is blocked. Each multihit attack counts as one use. Against Ultra Ego and Ultra Instinct, the holder ignores their matchup damage bonuses, protection and positive stat stages they grant. Ultra ability bypass cannot stop the Stars.",
+		"desc": "Includes Duskilate, Mold Breaker, Void Veil and Misaligned Stars. Moves ignore bypassable opposing abilities. Levitate and Telepathy protect against Ground and allied attacks. Gravity cannot ground the user, and beneficial terrain effects apply while airborne. Attacks deal 1.3× damage against foes at half HP or less. Once per entry, a hit that brings a surviving foe from above half HP to half or less marks it: the next Dark or Ghost hit ignores its positive defensive stages. Either Pokémon switching clears the mark. Heals 1/8 max HP per KO. Attack and Sp. Atk cannot fall below −1. Fields protect Speed from stat drops. Includes Anticipation. Opposing attacks deal 10% less damage. Remembers each opposing move that hits the holder. Once per turn, a repeat attack deals half damage and heals 1/4 max HP if the holder survives. The first repeat of a remembered attack after switching back in heals 1/8 instead. A repeat targeted status move is blocked without healing. Each activation clears the record for that move until it lands again. Each multihit attack counts as one use. Against Ultra Ego and Ultra Instinct, the holder ignores their matchup damage bonuses, protection and positive stat stages they grant. Ultra ability bypass cannot stop the Stars.",
 		"shortDesc": "Misaligned Stars + Void Veil. Bypasses abilities, punishes weakened foes and heals on KOs.",
 		"rating": 4.5,
 		"flags": {
@@ -137291,7 +137289,7 @@ Object.assign(CUSTOM_ABILITY_UPDATES, {
 		"name": "Glacial Mass",
 		"num": 10388,
 		"gen": 9,
-		"desc": "Heavy Metal + Thick Fat: doubles weight, halves physical damage and the attacking stat of Fire and Ice moves, and prevents hail damage. On entry to Factory Field, Defense rises one stage and Speed falls one stage. The first Heavy Slam each entry that damages a lighter foe clears the user’s negative Attack stages after damage.",
+		"desc": "Heavy Metal + Thick Fat: doubles weight, halves physical damage and the attacking stat of Fire and Ice moves, and prevents hail damage. On entry to Factory Field, Defense rises one stage and Speed falls one stage.",
 		"shortDesc": "Halves physical and Fire/Ice damage; hail immunity.",
 		"rating": 4.5,
 		"flags": {
@@ -139612,8 +139610,8 @@ Object.assign(CUSTOM_ABILITY_UPDATES, {
 		"name": "Misaligned Stars",
 		"num": 32594,
 		"gen": 9,
-		"desc": "On entry and opposing switch-ins, reveals foes' Illusions and a super-effective or OHKO move. Takes 25% less damage from the latest warned move until switching out, excluding OHKO moves. On Psychic Terrain, gains +2 Sp. Atk for each foe with no threat. Includes Anticipation. Opposing attacks deal 10% less damage. Each opposing move alternates: the first successful use is recorded and the next is blocked, healing 1/3 max HP. The cycle repeats separately for each move. After switching back in, the first damaging use of each previously blocked attack deals half damage and heals 1/4 max HP if the holder survives. Its next use is blocked. Each multihit attack counts as one use. Against Ultra Ego and Ultra Instinct, the holder ignores their matchup damage bonuses, protection and positive stat stages they grant. Ultra ability bypass cannot stop the Stars.",
-		"shortDesc": "Takes 10% less attack damage. Blocks every other use of each foe move and heals 1/3 HP.",
+		"desc": "On entry and opposing switch-ins, reveals foes' Illusions and a super-effective or OHKO move. Takes 25% less damage from the latest warned move until switching out, excluding OHKO moves. On Psychic Terrain, gains +2 Sp. Atk for each foe with no threat. Includes Anticipation. Opposing attacks deal 10% less damage. Remembers each opposing move that hits the holder. Once per turn, a repeat attack deals half damage and heals 1/4 max HP if the holder survives. The first repeat of a remembered attack after switching back in heals 1/8 instead. A repeat targeted status move is blocked without healing. Each activation clears the record for that move until it lands again. Each multihit attack counts as one use. Against Ultra Ego and Ultra Instinct, the holder ignores their matchup damage bonuses, protection and positive stat stages they grant. Ultra ability bypass cannot stop the Stars.",
+		"shortDesc": "Takes 10% less damage. Once per turn, halves a repeat attack and heals, or blocks a repeat status.",
 		"rating": 4,
 		"flags": {},
 		"isNonstandard": null,
@@ -139834,7 +139832,7 @@ Object.assign(CUSTOM_ABILITY_UPDATES, {
 		"name": "Mourning Snow",
 		"num": 10116,
 		"gen": 9,
-		"desc": "On entry, it summons Hail for 8 turns, and Aurora Veil used by it lasts 8 turns. During Hail or Snow, it heals 1/16 max HP each turn. Its damaging moves of any type gain an additional 30% chance to inflict frostbite, preserving their effects; this does not require weather. It is immune to Hail damage. In Free-for-All only, when another Pokemon faints, it restores 1/8 max HP, or 1/4 if the faint was caused by an Ice move, Hail, Snow, or Curse. When it faints, active foes are cursed for two end-of-turn ticks of 1/8 max HP each, then the curse ends. Damaging hits disable the attacker's move when possible. Rechecks incoming foes on every switch-in. On entry and opposing switch-ins, reveals foes' Illusions and a super-effective or OHKO move. Takes 25% less damage from the latest warned move until switching out, excluding OHKO moves. On Psychic Terrain, gains +2 Sp. Atk for each foe with no threat. Includes Anticipation. Opposing attacks deal 10% less damage. Each opposing move alternates: the first successful use is recorded and the next is blocked, healing 1/3 max HP. The cycle repeats separately for each move. After switching back in, the first damaging use of each previously blocked attack deals half damage and heals 1/4 max HP if the holder survives. Its next use is blocked. Each multihit attack counts as one use. Against Ultra Ego and Ultra Instinct, the holder ignores their matchup damage bonuses, protection and positive stat stages they grant. Ultra ability bypass cannot stop the Stars.",
+		"desc": "On entry, it summons Hail for 8 turns, and Aurora Veil used by it lasts 8 turns. During Hail or Snow, it heals 1/16 max HP each turn. Its damaging moves of any type gain an additional 30% chance to inflict frostbite, preserving their effects; this does not require weather. It is immune to Hail damage. In Free-for-All only, when another Pokemon faints, it restores 1/8 max HP, or 1/4 if the faint was caused by an Ice move, Hail, Snow, or Curse. When it faints, active foes are cursed for two end-of-turn ticks of 1/8 max HP each, then the curse ends. Damaging hits disable the attacker's move when possible. Rechecks incoming foes on every switch-in. On entry and opposing switch-ins, reveals foes' Illusions and a super-effective or OHKO move. Takes 25% less damage from the latest warned move until switching out, excluding OHKO moves. On Psychic Terrain, gains +2 Sp. Atk for each foe with no threat. Includes Anticipation. Opposing attacks deal 10% less damage. Remembers each opposing move that hits the holder. Once per turn, a repeat attack deals half damage and heals 1/4 max HP if the holder survives. The first repeat of a remembered attack after switching back in heals 1/8 instead. A repeat targeted status move is blocked without healing. Each activation clears the record for that move until it lands again. Each multihit attack counts as one use. Against Ultra Ego and Ultra Instinct, the holder ignores their matchup damage bonuses, protection and positive stat stages they grant. Ultra ability bypass cannot stop the Stars.",
 		"shortDesc": "Misaligned Stars. Hail and Veil; frostbite, Disable, snow healing, FFA KO healing and faint Curse.",
 		"rating": 4.5,
 		"flags": {
@@ -140262,8 +140260,8 @@ Object.assign(CUSTOM_ABILITY_UPDATES, {
 		"name": "Omen Sight",
 		"num": 11401,
 		"gen": 9,
-		"desc": "On entry and opposing switch-ins, reveals foes' Illusions, a super-effective or OHKO move, and a strongest damaging move. Remembers each foe's warned moves until switching out. Forewarn reduces attack damage by 20%, or 25% for its warning. Anticipation reduces its warned attack by another 25%. Neither warning shields against OHKO moves. On Psychic Terrain, gains +2 Sp. Atk for each strongest-move reveal and each foe with no super-effective or OHKO threat. Includes Misaligned Stars. Includes Anticipation. Opposing attacks deal 10% less damage. Each opposing move alternates: the first successful use is recorded and the next is blocked, healing 1/3 max HP. The cycle repeats separately for each move. After switching back in, the first damaging use of each previously blocked attack deals half damage and heals 1/4 max HP if the holder survives. Its next use is blocked. Each multihit attack counts as one use. Against Ultra Ego and Ultra Instinct, the holder ignores their matchup damage bonuses, protection and positive stat stages they grant. Ultra ability bypass cannot stop the Stars.",
-		"shortDesc": "Forewarn + Misaligned Stars. Scouts threats and blocks repeat moves to heal.",
+		"desc": "On entry and opposing switch-ins, reveals foes' Illusions, a super-effective or OHKO move, and a strongest damaging move. Remembers each foe's warned moves until switching out. Forewarn reduces attack damage by 20%, or 25% for its warning. Anticipation reduces its warned attack by another 25%. Neither warning shields against OHKO moves. On Psychic Terrain, gains +2 Sp. Atk for each strongest-move reveal and each foe with no super-effective or OHKO threat. Includes Misaligned Stars. Includes Anticipation. Opposing attacks deal 10% less damage. Remembers each opposing move that hits the holder. Once per turn, a repeat attack deals half damage and heals 1/4 max HP if the holder survives. The first repeat of a remembered attack after switching back in heals 1/8 instead. A repeat targeted status move is blocked without healing. Each activation clears the record for that move until it lands again. Each multihit attack counts as one use. Against Ultra Ego and Ultra Instinct, the holder ignores their matchup damage bonuses, protection and positive stat stages they grant. Ultra ability bypass cannot stop the Stars.",
+		"shortDesc": "Forewarn + Misaligned Stars. Scouts threats, weakens repeat attacks and blocks repeat status moves.",
 		"rating": 4,
 		"flags": {},
 		"isNonstandard": null,
@@ -140719,8 +140717,8 @@ Object.assign(CUSTOM_ABILITY_UPDATES, {
 		"name": "Petal Rhythm",
 		"num": 32599,
 		"gen": 9,
-		"desc": "On its first successful dance each entry, Petal Dance avoids the lock and ending confusion. Any other dance restores 1/8 max HP. Copied dances count.",
-		"shortDesc": "First dance each entry: Petal Dance avoids locking in; other dances heal 1/8 HP.",
+		"desc": "The first dance the user successfully performs after switching in restores 1/8 of its maximum HP. Dances copied with Dancer count.",
+		"shortDesc": "The first successful dance each entry restores 1/8 max HP.",
 		"rating": 2,
 		"flags": {},
 		"isNonstandard": null,
@@ -141718,8 +141716,8 @@ Object.assign(CUSTOM_ABILITY_UPDATES, {
 		"name": "Reaper's Grip",
 		"num": 10357,
 		"gen": 9,
-		"desc": "Includes Anticipation. Opposing attacks deal 10% less damage. Each opposing move alternates: the first successful use is recorded and the next is blocked, healing 1/3 max HP. The cycle repeats separately for each move. After switching back in, the first damaging use of each previously blocked attack deals half damage and heals 1/4 max HP if the holder survives. Its next use is blocked. Each multihit attack counts as one use. Against Ultra Ego and Ultra Instinct, the holder ignores their matchup damage bonuses, protection and positive stat stages they grant. Ultra ability bypass cannot stop the Stars. Heals 1/16 max HP each turn and ignores sandstorm/hail damage. Entry creates 5-turn Haunted Aura: all Ghost attacks gain 20% power. Its Ghost attacks heal 25% of opposing HP damage dealt. A direct Ghost KO while it survives and Haunted Aura remains attempts to convert the field to Haunted for 5 turns, consuming the Aura only on success. Respects field locks; cannot extend existing Haunted. Later entries can create the Aura again, but ability restarts cannot. Suppression stops new triggers and holder benefits; an existing Aura persists.",
-		"shortDesc": "Self-Sufficient + Misaligned Stars. Haunted Aura. Ghost hits drain 25%. Ghost KOs can set Haunted.",
+		"desc": "Includes Anticipation. Opposing attacks deal 10% less damage. Remembers each opposing move that hits the holder. Once per turn, a repeat attack deals half damage and heals 1/4 max HP if the holder survives. The first repeat of a remembered attack after switching back in heals 1/8 instead. A repeat targeted status move is blocked without healing. Each activation clears the record for that move until it lands again. Each multihit attack counts as one use. Against Ultra Ego and Ultra Instinct, the holder ignores their matchup damage bonuses, protection and positive stat stages they grant. Ultra ability bypass cannot stop the Stars. Entry creates 5-turn Haunted Aura: all Ghost attacks gain 20% power. Its Ghost attacks heal 25% of opposing HP damage dealt. A direct Ghost KO while it survives and Haunted Aura remains attempts to convert the field to Haunted for 5 turns, consuming the Aura only on success. Respects field locks; cannot extend existing Haunted. Later entries can create the Aura again, but ability restarts cannot. Suppression stops new triggers and holder benefits; an existing Aura persists.",
+		"shortDesc": "Misaligned Stars. Haunted Aura. Ghost hits drain 25%. Ghost KOs can set Haunted.",
 		"rating": 5,
 		"flags": {},
 		"isNonstandard": null,
@@ -141829,8 +141827,8 @@ Object.assign(CUSTOM_ABILITY_UPDATES, {
 		"name": "Relentless Hunt",
 		"num": 10003,
 		"gen": 9,
-		"desc": "Rough Skin. Damaging moves up to 60 base power gain +1 priority, or up to 80 on Cold Eclipse. Attacks have 1.3x power on Dragon’s Den, Fairy Tale, Rocky, Big Top, Mountain, Snowy Mountain, Cold Eclipse, Desert, Forest, Burning, Superheated, Ashen Beach, Water Surface, Cave, Starlight Arena and New World. Each ability bonus applies once.",
-		"shortDesc": "Rough Skin; weak attacks gain priority; field power 1.3x.",
+		"desc": "Rough Skin. Damaging moves up to 60 base power gain +1 priority, or up to 80 on Cold Eclipse. These priority-boosted attacks also gain 1.5x power on Dragon’s Den, Fairy Tale, Rocky, Big Top, Mountain, Snowy Mountain, Cold Eclipse, Desert, Forest, Burning, Superheated, Ashen Beach, Water Surface, Cave, Starlight Arena and New World.",
+		"shortDesc": "Rough Skin. Low-power attacks gain +1 priority and 1.5x power on certain fields.",
 		"rating": 4,
 		"flags": {},
 		"isNonstandard": null,
@@ -142988,7 +142986,7 @@ Object.assign(CUSTOM_ABILITY_UPDATES, {
 		"name": "Shadow Double",
 		"num": 11421,
 		"gen": 9,
-		"desc": "Once per switch-in, damaging an opponent's HP with a Ghost attack creates a shadow double. The next opposing damaging move deals 25% less damage across all its hits. The double lasts until used or switching out. Does not block status effects, fixed damage, or residual damage. Rechecks incoming foes on every switch-in. On entry and opposing switch-ins, reveals foes' Illusions and a super-effective or OHKO move. Takes 25% less damage from the latest warned move until switching out, excluding OHKO moves. On Psychic Terrain, gains +2 Sp. Atk for each foe with no threat. Includes Anticipation. Opposing attacks deal 10% less damage. Each opposing move alternates: the first successful use is recorded and the next is blocked, healing 1/3 max HP. The cycle repeats separately for each move. After switching back in, the first damaging use of each previously blocked attack deals half damage and heals 1/4 max HP if the holder survives. Its next use is blocked. Each multihit attack counts as one use. Against Ultra Ego and Ultra Instinct, the holder ignores their matchup damage bonuses, protection and positive stat stages they grant. Ultra ability bypass cannot stop the Stars.",
+		"desc": "Once per switch-in, damaging an opponent's HP with a Ghost attack creates a shadow double. The next opposing damaging move deals 25% less damage across all its hits. The double lasts until used or switching out. Does not block status effects, fixed damage, or residual damage. Rechecks incoming foes on every switch-in. On entry and opposing switch-ins, reveals foes' Illusions and a super-effective or OHKO move. Takes 25% less damage from the latest warned move until switching out, excluding OHKO moves. On Psychic Terrain, gains +2 Sp. Atk for each foe with no threat. Includes Anticipation. Opposing attacks deal 10% less damage. Remembers each opposing move that hits the holder. Once per turn, a repeat attack deals half damage and heals 1/4 max HP if the holder survives. The first repeat of a remembered attack after switching back in heals 1/8 instead. A repeat targeted status move is blocked without healing. Each activation clears the record for that move until it lands again. Each multihit attack counts as one use. Against Ultra Ego and Ultra Instinct, the holder ignores their matchup damage bonuses, protection and positive stat stages they grant. Ultra ability bypass cannot stop the Stars.",
 		"shortDesc": "Misaligned Stars. After a Ghost hit, next opposing attack deals 25% less damage. Once per switch-in.",
 		"rating": 4,
 		"flags": {
@@ -144952,7 +144950,7 @@ Object.assign(CUSTOM_ABILITY_UPDATES, {
 		"name": "Temporal Shift",
 		"num": 10142,
 		"gen": 9,
-		"desc": "Opposing Pokémon cannot lower the user’s stats. On the turn after it uses a damaging move, it queues a 100-power Future Sight of its primary type against a random foe. Multiple attacks can be queued. Includes Anticipation. Opposing attacks deal 10% less damage. Each opposing move alternates: the first successful use is recorded and the next is blocked, healing 1/3 max HP. The cycle repeats separately for each move. After switching back in, the first damaging use of each previously blocked attack deals half damage and heals 1/4 max HP if the holder survives. Its next use is blocked. Each multihit attack counts as one use. Against Ultra Ego and Ultra Instinct, the holder ignores their matchup damage bonuses, protection and positive stat stages they grant. Ultra ability bypass cannot stop the Stars.",
+		"desc": "Opposing Pokémon cannot lower the user’s stats. On the turn after it uses a damaging move, it queues a 100-power Future Sight of its primary type against a random foe. Multiple attacks can be queued. Includes Anticipation. Opposing attacks deal 10% less damage. Remembers each opposing move that hits the holder. Once per turn, a repeat attack deals half damage and heals 1/4 max HP if the holder survives. The first repeat of a remembered attack after switching back in heals 1/8 instead. A repeat targeted status move is blocked without healing. Each activation clears the record for that move until it lands again. Each multihit attack counts as one use. Against Ultra Ego and Ultra Instinct, the holder ignores their matchup damage bonuses, protection and positive stat stages they grant. Ultra ability bypass cannot stop the Stars.",
 		"shortDesc": "Misaligned Stars. Blocks opposing stat drops. Attacking queues a 100-power Future Sight.",
 		"rating": 4,
 		"flags": {
@@ -145247,7 +145245,7 @@ Object.assign(CUSTOM_ABILITY_UPDATES, {
 		"name": "Tome of Avarice",
 		"num": 12194,
 		"gen": 9,
-		"desc": "Attacks that previously damaged the user’s HP deal 30% less damage to it for the rest of the battle, including after it switches back in. Includes Anticipation. Opposing attacks deal 10% less damage. Each opposing move alternates: the first successful use is recorded and the next is blocked, healing 1/3 max HP. The cycle repeats separately for each move. After switching back in, the first damaging use of each previously blocked attack deals half damage and heals 1/4 max HP if the holder survives. Its next use is blocked. Each multihit attack counts as one use. Against Ultra Ego and Ultra Instinct, the holder ignores their matchup damage bonuses, protection and positive stat stages they grant. Ultra ability bypass cannot stop the Stars.",
+		"desc": "Attacks that previously damaged the user’s HP deal 30% less damage to it for the rest of the battle, including after it switches back in. Includes Anticipation. Opposing attacks deal 10% less damage. Remembers each opposing move that hits the holder. Once per turn, a repeat attack deals half damage and heals 1/4 max HP if the holder survives. The first repeat of a remembered attack after switching back in heals 1/8 instead. A repeat targeted status move is blocked without healing. Each activation clears the record for that move until it lands again. Each multihit attack counts as one use. Against Ultra Ego and Ultra Instinct, the holder ignores their matchup damage bonuses, protection and positive stat stages they grant. Ultra ability bypass cannot stop the Stars.",
 		"shortDesc": "Misaligned Stars. Attacks that previously damaged the user deal 30% less, even after switching.",
 		"rating": 4,
 		"flags": {
@@ -145655,8 +145653,8 @@ Object.assign(CUSTOM_ABILITY_UPDATES, {
 		"name": "Twin Focus",
 		"num": 32501,
 		"gen": 9,
-		"desc": "Damaging Psychic moves ignore positive Defense and Sp. Def stages. When Twin Beam’s first hit damages a foe’s HP, its second hit against that foe bypasses Light Screen and Aurora Veil.",
-		"shortDesc": "Psychic attacks ignore defensive boosts. Twin Beam’s second hit can bypass screens.",
+		"desc": "Damaging Psychic moves ignore the target’s positive Defense and Sp. Def stages.",
+		"shortDesc": "Psychic attacks ignore the target’s Defense and Sp. Def boosts.",
 		"rating": 3,
 		"flags": {},
 		"isNonstandard": null,
@@ -146254,7 +146252,7 @@ Object.assign(CUSTOM_ABILITY_UPDATES, {
 		"name": "Void Craft",
 		"num": 10121,
 		"gen": 9,
-		"desc": "Temporal Shift queues a 100-power Future Sight of the user’s primary type on the turn after a damaging move and prevents opposing stat drops. Includes Anticipation. Opposing attacks deal 10% less damage. Each opposing move alternates: the first successful use is recorded and the next is blocked, healing 1/3 max HP. The cycle repeats separately for each move. After switching back in, the first damaging use of each previously blocked attack deals half damage and heals 1/4 max HP if the holder survives. Its next use is blocked. Each multihit attack counts as one use. Against Ultra Ego and Ultra Instinct, the holder ignores their matchup damage bonuses, protection and positive stat stages they grant. Ultra ability bypass cannot stop the Stars. Fairy attacks gain STAB. Shadow Shield halves attack damage at full HP and protects against hail on Cold Eclipse.",
+		"desc": "Temporal Shift queues a 100-power Future Sight of the user’s primary type on the turn after a damaging move and prevents opposing stat drops. Includes Anticipation. Opposing attacks deal 10% less damage. Remembers each opposing move that hits the holder. Once per turn, a repeat attack deals half damage and heals 1/4 max HP if the holder survives. The first repeat of a remembered attack after switching back in heals 1/8 instead. A repeat targeted status move is blocked without healing. Each activation clears the record for that move until it lands again. Each multihit attack counts as one use. Against Ultra Ego and Ultra Instinct, the holder ignores their matchup damage bonuses, protection and positive stat stages they grant. Ultra ability bypass cannot stop the Stars. Fairy attacks gain STAB. Shadow Shield halves attack damage at full HP and protects against hail on Cold Eclipse.",
 		"shortDesc": "Temporal Shift with Misaligned Stars, Shadow Shield, and Fairy STAB.",
 		"rating": 4,
 		"flags": {
@@ -146843,7 +146841,7 @@ Object.assign(CUSTOM_ABILITY_UPDATES, {
 		"name": "Wraith Procession",
 		"num": 11984,
 		"gen": 9,
-		"desc": "Eligible single-target Fire- and Ghost-type attacks strike the same target twice, with the second strike dealing 50% of its normal damage. Each strike can apply target secondary effects. Infernal Parade checks status for each strike, so a first-strike burn powers up the second. Uses one PP and the ordinary move accuracy check. The follow-up never transfers to another Pokemon. Spread, existing multi-hit, charging, delayed, OHKO, Z, Max and other moves excluded from bond follow-ups do not gain a strike. Does not bypass abilities or type immunities. Suppression prevents the additional strike. On entry and opposing switch-ins, reveals foes' Illusions and a super-effective or OHKO move. Takes 25% less damage from the latest warned move until switching out, excluding OHKO moves. On Psychic Terrain, gains +2 Sp. Atk for each foe with no threat. Includes Anticipation. Opposing attacks deal 10% less damage. Each opposing move alternates: the first successful use is recorded and the next is blocked, healing 1/3 max HP. The cycle repeats separately for each move. After switching back in, the first damaging use of each previously blocked attack deals half damage and heals 1/4 max HP if the holder survives. Its next use is blocked. Each multihit attack counts as one use. Against Ultra Ego and Ultra Instinct, the holder ignores their matchup damage bonuses, protection and positive stat stages they grant. Ultra ability bypass cannot stop the Stars.",
+		"desc": "Eligible single-target Fire- and Ghost-type attacks strike the same target twice, with the second strike dealing 50% of its normal damage. Each strike can apply target secondary effects. Infernal Parade checks status for each strike, so a first-strike burn powers up the second. Uses one PP and the ordinary move accuracy check. The follow-up never transfers to another Pokemon. Spread, existing multi-hit, charging, delayed, OHKO, Z, Max and other moves excluded from bond follow-ups do not gain a strike. Does not bypass abilities or type immunities. Suppression prevents the additional strike. On entry and opposing switch-ins, reveals foes' Illusions and a super-effective or OHKO move. Takes 25% less damage from the latest warned move until switching out, excluding OHKO moves. On Psychic Terrain, gains +2 Sp. Atk for each foe with no threat. Includes Anticipation. Opposing attacks deal 10% less damage. Remembers each opposing move that hits the holder. Once per turn, a repeat attack deals half damage and heals 1/4 max HP if the holder survives. The first repeat of a remembered attack after switching back in heals 1/8 instead. A repeat targeted status move is blocked without healing. Each activation clears the record for that move until it lands again. Each multihit attack counts as one use. Against Ultra Ego and Ultra Instinct, the holder ignores their matchup damage bonuses, protection and positive stat stages they grant. Ultra ability bypass cannot stop the Stars.",
 		"shortDesc": "Misaligned Stars. Single-target Fire/Ghost attacks hit twice; second strike deals 50% damage.",
 		"rating": 4,
 		"flags": {},
@@ -164818,6 +164816,7 @@ Object.assign(CUSTOM_MOVE_UPDATES, {
 			"protect": 1,
 			"mirror": 1,
 			"metronome": 1,
+			"nosketch": 1,
 		},
 		"desc": "Has a 100% chance to raise the user's Special Attack by 1 stage.",
 		"shortDesc": "100% chance to raise the user's Sp. Atk by 1.",
@@ -178636,7 +178635,6 @@ Object.assign(CUSTOM_ABILITY_COMPONENT_OVERRIDES, {
 		"keeneye",
 	],
 	"reapersgrip": [
-		"selfsufficient",
 		"misalignedstars",
 	],
 	"rebornflower": [
@@ -181778,7 +181776,6 @@ const SERVER_ABILITY_COMPONENTS: {[id: string]: readonly string[]} = {
 		"keeneye",
 	],
 	"reapersgrip": [
-		"selfsufficient",
 		"misalignedstars",
 	],
 	"rebornflower": [
@@ -185359,6 +185356,21 @@ const SERVER_GEN9_LEARNSET_EXCLUSIONS: {[id: string]: readonly string[]} = {
 	"volcarona": [
 		"blueflare",
 	],
+	"mudsdale": [
+		"axekick",
+	],
+	"chesnaught": [
+		"meteormash",
+	],
+	"chesnaughtmega": [
+		"meteormash",
+	],
+	"togekiss": [
+		"springtidestorm",
+	],
+	"togekissalde": [
+		"springtidestorm",
+	],
 	"eeveestarter": [
 		"tidyup",
 	],
@@ -185471,9 +185483,6 @@ const SERVER_GEN9_LEARNSET_EXCLUSIONS: {[id: string]: readonly string[]} = {
 	"maractus": [
 		"quiverdance",
 		"sizzlyslide",
-	],
-	"masquerain": [
-		"quiverdance",
 	],
 	"grapploct": [
 		"surgingstrikes",
