@@ -178,8 +178,8 @@ const beforeRipenSeedsDescription=exports.description;exports.description=(id,ke
 
 before.regigigasprimordial=['primordialconstruct','ancientassembly'];
 
-// 2026-10-18 approved removal: Toxic Armor no longer inherits Venom Armor/Battle Armor.
-const beforeToxicArmorNerfEffects=exports.effects;exports.effects=(id,expected)=>id==='toxicarmor'?['dualwield','toxicarmor','violentrush']:beforeToxicArmorNerfEffects(id,expected);
+// Toxic Armor now combines Toxic Boost with Battle Armor.
+const beforeToxicArmorNerfEffects=exports.effects;exports.effects=(id,expected)=>id==='toxicarmor'?['battlearmor','toxicarmor','toxicboost']:beforeToxicArmorNerfEffects(id,expected);
 
 // Approved Fang/Metal Claw signature removal and inherited Battle Bond Filter removal.
 const beforeRivalNerfEffects=exports.effects;

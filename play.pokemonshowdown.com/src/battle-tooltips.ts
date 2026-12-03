@@ -94,6 +94,7 @@ class ModifiableValue {
 					'antlioninstinct',
 					'tidalvoice',
 					'apexvenom',
+					'toxicarmor',
 					'sirius',
 					'abyssalfang',
 					'trickperformer',
@@ -2885,8 +2886,12 @@ class BattleTooltips {
 					'watersurfaceterrain', 'caveterrain', 'starlightarenaterrain', 'newworldterrain'].includes(drillField) ? 1.5 : 1;
 			if (huntPower !== 1) value.abilityModify(huntPower, 'Relentless Hunt');
 		}
-		if (['psn', 'tox'].includes(pokemon.status) && move.category === 'Physical') {
-			value.abilityModify(1.5, "Toxic Boost");
+		if (move.category === 'Physical') {
+			if (['psn', 'tox'].includes(pokemon.status)) {
+				value.abilityModify(2, 'Toxic Boost');
+			} else if (['corrosiveterrain', 'murkwatersurfaceterrain', 'wastelandterrain'].includes(drillField)) {
+				value.abilityModify(1.5, 'Toxic Boost');
+			}
 		}
 		if (['Rock', 'Ground', 'Steel'].includes(moveType) && this.battle.weather === 'sandstorm') {
 			if (value.tryAbility("Sand Force")) value.weatherModify(1.3, "Sandstorm", "Sand Force");

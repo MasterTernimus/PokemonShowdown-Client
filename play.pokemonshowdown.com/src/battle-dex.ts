@@ -114964,10 +114964,10 @@ for (const [id, update] of Object.entries({
 		"baseStats": {
 			"hp": 75,
 			"atk": 140,
-			"def": 120,
+			"def": 125,
 			"spa": 90,
 			"spd": 120,
-			"spe": 65,
+			"spe": 60,
 		},
 		"types": [
 			"Poison",
@@ -123154,9 +123154,9 @@ for (const [id, update] of Object.entries({
 		},
 		"baseStats": {
 			"hp": 75,
-			"atk": 130,
+			"atk": 115,
 			"def": 80,
-			"spa": 60,
+			"spa": 75,
 			"spd": 70,
 			"spe": 95,
 		},
@@ -123175,11 +123175,11 @@ for (const [id, update] of Object.entries({
 		},
 		"baseStats": {
 			"hp": 75,
-			"atk": 155,
-			"def": 125,
-			"spa": 70,
-			"spd": 90,
-			"spe": 95,
+			"atk": 135,
+			"def": 135,
+			"spa": 90,
+			"spd": 105,
+			"spe": 70,
 		},
 		"types": [
 			"Normal",
@@ -128375,8 +128375,8 @@ const CUSTOM_ABILITY_DISPLAY_COMPONENTS: {[id: string]: string[]} = {
 		"runaway",
 	],
 	"toxicarmor": [
-		"dualwield",
-		"violentrush",
+		"toxicboost",
+		"battlearmor",
 	],
 	"corrosiveburn": [
 		"corrosion",
@@ -131767,10 +131767,6 @@ const CUSTOM_ABILITY_COMPONENT_EXCLUSIONS: {[id: string]: readonly string[]} = {
 	"astralwatcher": [
 		"defragment",
 	],
-	"toxicarmor": [
-		"poisonheal",
-		"battlearmor",
-	],
 	"scrapbreaker": [
 		"moldbreaker",
 	],
@@ -134848,8 +134844,8 @@ Object.assign(CUSTOM_ABILITY_UPDATES, {
 		"name": "Commander",
 		"num": 279,
 		"gen": 9,
-		"desc": "If it is a Tatsugiri and a Dondozo is an active ally, it goes into the Dondozo's mouth. The Dondozo has its Attack, Special Attack, Speed, Defense, and Special Defense raised by 2 stages. During the effect, the Dondozo cannot be switched out, it cannot select an action, and attacks targeted at it will be avoided but it will still take indirect damage. If it faints during the effect, a Pokemon can be switched in as a replacement but the Dondozo remains unable to be switched out. If the Dondozo faints during the effect, it regains the ability to select an action.",
-		"shortDesc": "If ally is Dondozo: it cannot act or be hit, +2 to all Dondozo's stats.",
+		"desc": "Tatsugiri enters its allied Dondozo and raises its Attack, Defense, Sp. Atk, Sp. Def, and Speed by two stages. Inside, Tatsugiri cannot act and can still take indirect damage. Opposing moves aimed at its slot target Dondozo. Spread attacks skip Tatsugiri when counting targets. Dondozo is trapped even if Tatsugiri faints. If Dondozo faints first, Tatsugiri can act again.",
+		"shortDesc": "Tatsugiri hides inside allied Dondozo, boosts five stats by 2, and sends incoming moves to Dondozo.",
 		"rating": 0,
 		"flags": {
 			"failroleplay": 1,
@@ -145277,16 +145273,11 @@ Object.assign(CUSTOM_ABILITY_UPDATES, {
 		"name": "Toxic Armor",
 		"num": 10403,
 		"gen": 9,
-		"desc": "Full local Dual Wield, Metal Claw with two 60%-power hits, and opening Violent Rush. Immune to Intimidate regardless of status. Other opposing and self-inflicted Attack drops still apply. A native positive-priority damaging attack that damages opposing HP prepares the next eligible Dual Wield attack on the following turn for +1 priority. Consumes on attempt, including miss, protection or immunity; expires at that turn end and clears on switching. No stacking, generated attacks, Z/Max attacks or self-rearming from the granted priority. Cannot be suppressed, replaced or bypassed by Mold Breaker.",
-		"shortDesc": "Dual Wield + opening Violent Rush; blocks Intimidate; priority preparation.",
+		"desc": "Poison doubles physical move power. While unpoisoned, Corrosive, Murkwater Surface and Wasteland grant 1.5x physical power. Battle Armor prevents critical hits, reduces attack damage by 20% where its field protection applies, grants +2 Defense when a foe lowers a stat, and grants +1 Defense on Fairy Tale entry.",
+		"shortDesc": "Toxic Boost + Battle Armor. Poison doubles physical power. Blocks critical hits.",
 		"rating": 5,
 		"flags": {
-			"cantsuppress": 1,
-			"failroleplay": 1,
-			"noreceiver": 1,
-			"noentrain": 1,
-			"notrace": 1,
-			"failskillswap": 1,
+			"breakable": 1,
 		},
 		"isNonstandard": null,
 	},
@@ -145306,8 +145297,8 @@ Object.assign(CUSTOM_ABILITY_UPDATES, {
 		"name": "Toxic Boost",
 		"num": 137,
 		"gen": 5,
-		"desc": "While it is poisoned, the power of its physical attacks is multiplied by 1.5.",
-		"shortDesc": "While it is poisoned, its physical attacks have 1.5x power.",
+		"desc": "Physical moves have double power while poisoned or badly poisoned. Otherwise, Corrosive, Murkwater Surface and Wasteland give them 1.5x power.",
+		"shortDesc": "Physical moves have double power while poisoned.",
 		"rating": 3,
 		"flags": {},
 		"isNonstandard": null,
@@ -179397,8 +179388,8 @@ Object.assign(CUSTOM_ABILITY_COMPONENT_OVERRIDES, {
 	"torrent": [],
 	"toughclaws": [],
 	"toxicarmor": [
-		"dualwield",
-		"violentrush",
+		"toxicboost",
+		"battlearmor",
 	],
 	"toxicbloom": [
 		"pollenbloom",
@@ -182538,8 +182529,8 @@ const SERVER_ABILITY_COMPONENTS: {[id: string]: readonly string[]} = {
 	"torrent": [],
 	"toughclaws": [],
 	"toxicarmor": [
-		"dualwield",
-		"violentrush",
+		"toxicboost",
+		"battlearmor",
 	],
 	"toxicbloom": [
 		"pollenbloom",

@@ -1,1 +1,12 @@
-const assert=require('assert').strict;require('./battle.test');describe('Mega Zangoose Battle Armor removal display',()=>{it('removes Battle Armor from both forms while retaining Dual Wield',()=>{const effects=Dex.getAbilityEffects('toxicarmor');assert(!effects.has('battlearmor'));assert(!effects.has('venomarmor'));assert(effects.has('dualwield'));assert(effects.has('violentrush'));assert(!Dex.getAbilityEffects('venomarmor').has('battlearmor'));assert(Dex.getAbilityEffects('venomarmor').has('dualwield')); const a=Dex.abilities.get('toxicarmor');assert(!a.desc.includes('Venom Armor'));assert(!a.desc.includes('Battle Armor'));assert(a.desc.includes('Metal Claw'));assert.deepEqual(Dex.species.get('zangoosemega').passives,['rivalresolve']);});});
+const assert = require('assert').strict;
+require('./battle.test');
+
+describe('Mega Zangoose Toxic Armor display', () => {
+	it('shows both components and keeps Rival Resolve separate', () => {
+		assert.deepEqual([...Dex.getAbilityEffects('toxicarmor')].sort(), ['battlearmor', 'toxicarmor', 'toxicboost']);
+		assert(!Dex.getAbilityEffects('venomarmor').has('battlearmor'));
+		assert(Dex.getAbilityEffects('venomarmor').has('dualwield'));
+		assert(Dex.abilities.get('toxicarmor').desc.includes('Poison doubles physical move power'));
+		assert.deepEqual(Dex.species.get('zangoosemega').passives, ['rivalresolve']);
+	});
+});

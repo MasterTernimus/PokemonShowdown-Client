@@ -1,15 +1,18 @@
 {
-	"sourceHead": "072d7e8593e5a4ac87cb7c495ab9c0d867395c3d",
+	"sourceHead": "bd9c8d77c64e33a8fa6b5147df0ece0db1e86f3a",
 	"base": "06fca838c",
-	"builtSourceFingerprint": "ec4fe06418d2db5e495a5bde21e56fc18d733f28cbaa00fdc7e6cc3149f0b3b4",
-	"sourceDataSHA256": "1b3d4aced478e68e5b3ea6a3908b1412e08d13f6e0b5e91e19354c9129a51c88",
+	"builtSourceFingerprint": "7fe6654855d1ca37c38e45c6e8d27eb0198d3a419a92f1f2fa714b14445b2f7c",
+	"sourceDataSHA256": "6ee76ff2479f57f72adc31eed32d7aa4966ba09bafe3147fa2e4607630babf91",
 	"files": [
 		"data/abilities.ts",
 		"data/ability-components.ts",
 		"data/ability-descriptions.ts",
+		"data/ability-display-summaries.ts",
+		"data/ability-prose-audit.ts",
 		"data/alakazam-rejuv.ts",
 		"data/audit-reworks-approved.ts",
 		"data/combat-sequences.ts",
+		"data/concise-ability-descriptions.ts",
 		"data/field-guide-presentation.ts",
 		"data/field-guide-reference-details.ts",
 		"data/field-guide-reviewed-reference-data.ts",
@@ -19,9 +22,13 @@
 		"data/nov16-balance-descriptions.ts",
 		"data/nov16-movepool-removals.ts",
 		"data/passive-ability-cleanup.ts",
+		"data/pokedex.ts",
 		"data/public-field-guide-remaining.ts",
+		"data/raging-crowns-approved.ts",
 		"data/random-doubles-sets.json",
 		"data/random-sets.json",
+		"data/rival-support-approved.ts",
+		"data/rival-support-descriptions.ts",
 		"data/species-passives.ts",
 		"data/text/abilities.ts",
 		"data/warning-descriptions.ts",
@@ -772,10 +779,6 @@
 			],
 			"astralwatcher": [
 				"defragment"
-			],
-			"toxicarmor": [
-				"poisonheal",
-				"battlearmor"
 			],
 			"scrapbreaker": [
 				"moldbreaker"
@@ -29836,10 +29839,10 @@
 				"baseStats": {
 					"hp": 75,
 					"atk": 140,
-					"def": 120,
+					"def": 125,
 					"spa": 90,
 					"spd": 120,
-					"spe": 65
+					"spe": 60
 				},
 				"types": [
 					"Poison",
@@ -38026,9 +38029,9 @@
 				},
 				"baseStats": {
 					"hp": 75,
-					"atk": 130,
+					"atk": 115,
 					"def": 80,
-					"spa": 60,
+					"spa": 75,
 					"spd": 70,
 					"spe": 95
 				},
@@ -38047,11 +38050,11 @@
 				},
 				"baseStats": {
 					"hp": 75,
-					"atk": 155,
-					"def": 125,
-					"spa": 70,
-					"spd": 90,
-					"spe": 95
+					"atk": 135,
+					"def": 135,
+					"spa": 90,
+					"spd": 105,
+					"spe": 70
 				},
 				"types": [
 					"Normal",
@@ -40659,8 +40662,8 @@
 				"name": "Commander",
 				"num": 279,
 				"gen": 9,
-				"desc": "If it is a Tatsugiri and a Dondozo is an active ally, it goes into the Dondozo's mouth. The Dondozo has its Attack, Special Attack, Speed, Defense, and Special Defense raised by 2 stages. During the effect, the Dondozo cannot be switched out, it cannot select an action, and attacks targeted at it will be avoided but it will still take indirect damage. If it faints during the effect, a Pokemon can be switched in as a replacement but the Dondozo remains unable to be switched out. If the Dondozo faints during the effect, it regains the ability to select an action.",
-				"shortDesc": "If ally is Dondozo: it cannot act or be hit, +2 to all Dondozo's stats.",
+				"desc": "Tatsugiri enters its allied Dondozo and raises its Attack, Defense, Sp. Atk, Sp. Def, and Speed by two stages. Inside, Tatsugiri cannot act and can still take indirect damage. Opposing moves aimed at its slot target Dondozo. Spread attacks skip Tatsugiri when counting targets. Dondozo is trapped even if Tatsugiri faints. If Dondozo faints first, Tatsugiri can act again.",
+				"shortDesc": "Tatsugiri hides inside allied Dondozo, boosts five stats by 2, and sends incoming moves to Dondozo.",
 				"rating": 0,
 				"flags": {
 					"failroleplay": 1,
@@ -51088,16 +51091,11 @@
 				"name": "Toxic Armor",
 				"num": 10403,
 				"gen": 9,
-				"desc": "Full local Dual Wield, Metal Claw with two 60%-power hits, and opening Violent Rush. Immune to Intimidate regardless of status. Other opposing and self-inflicted Attack drops still apply. A native positive-priority damaging attack that damages opposing HP prepares the next eligible Dual Wield attack on the following turn for +1 priority. Consumes on attempt, including miss, protection or immunity; expires at that turn end and clears on switching. No stacking, generated attacks, Z/Max attacks or self-rearming from the granted priority. Cannot be suppressed, replaced or bypassed by Mold Breaker.",
-				"shortDesc": "Dual Wield + opening Violent Rush; blocks Intimidate; priority preparation.",
+				"desc": "Poison doubles physical move power. While unpoisoned, Corrosive, Murkwater Surface and Wasteland grant 1.5x physical power. Battle Armor prevents critical hits, reduces attack damage by 20% where its field protection applies, grants +2 Defense when a foe lowers a stat, and grants +1 Defense on Fairy Tale entry.",
+				"shortDesc": "Toxic Boost + Battle Armor. Poison doubles physical power. Blocks critical hits.",
 				"rating": 5,
 				"flags": {
-					"cantsuppress": 1,
-					"failroleplay": 1,
-					"noreceiver": 1,
-					"noentrain": 1,
-					"notrace": 1,
-					"failskillswap": 1
+					"breakable": 1
 				},
 				"isNonstandard": null
 			},
@@ -51117,8 +51115,8 @@
 				"name": "Toxic Boost",
 				"num": 137,
 				"gen": 5,
-				"desc": "While it is poisoned, the power of its physical attacks is multiplied by 1.5.",
-				"shortDesc": "While it is poisoned, its physical attacks have 1.5x power.",
+				"desc": "Physical moves have double power while poisoned or badly poisoned. Otherwise, Corrosive, Murkwater Surface and Wasteland give them 1.5x power.",
+				"shortDesc": "Physical moves have double power while poisoned.",
 				"rating": 3,
 				"flags": {},
 				"isNonstandard": null
@@ -90661,8 +90659,8 @@
 			"torrent": [],
 			"toughclaws": [],
 			"toxicarmor": [
-				"dualwield",
-				"violentrush"
+				"toxicboost",
+				"battlearmor"
 			],
 			"toxicbloom": [
 				"pollenbloom",
@@ -91586,8 +91584,8 @@
 				"runaway"
 			],
 			"toxicarmor": [
-				"dualwield",
-				"violentrush"
+				"toxicboost",
+				"battlearmor"
 			],
 			"corrosiveburn": [
 				"corrosion",

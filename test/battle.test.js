@@ -626,8 +626,12 @@ describe('Team Builder sprites', () => {
 	it('syncs the updated Zangoose and Seviper stat lines', () => {
 		const zangoose = Dex.species.get('Zangoose');
 		const seviper = Dex.species.get('Seviper');
-		assert.deepEqual(zangoose.baseStats, {hp: 75, atk: 130, def: 80, spa: 60, spd: 70, spe: 95});
+		assert.deepEqual(zangoose.baseStats, {hp: 75, atk: 115, def: 80, spa: 75, spd: 70, spe: 95});
 		assert.equal(zangoose.bst, 510);
+		assert.deepEqual(Dex.species.get('Zangoose-Mega').baseStats,
+			{hp: 75, atk: 135, def: 135, spa: 90, spd: 105, spe: 70});
+		assert.deepEqual(Dex.species.get('Seviper-Mega').baseStats,
+			{hp: 75, atk: 140, def: 125, spa: 90, spd: 120, spe: 60});
 		assert.deepEqual(seviper.baseStats, {hp: 75, atk: 110, def: 70, spa: 90, spd: 70, spe: 95});
 		assert.equal(seviper.bst, 510);
 	});

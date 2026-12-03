@@ -37,6 +37,25 @@ describe('Active aura and team power displays', () => {
 			assert.equal(tips.getMoveBasePower(kick, 'Fighting', new ModifiableValue(battle, p, own), q).value, 140);
 		}
 	});
+	for (const ability of ['Toxic Boost', 'Toxic Armor']) {
+		it(ability + ' displays physical power for poison, field fallback and suppression', () => {
+			own.ability = own.baseAbility = p.ability = ability;
+			const powerOf = id => {
+				const move = {...Dex.moves.get(id), basePower: 100};
+				return tips.getMoveBasePower(move, move.type, new ModifiableValue(battle, p, own), q).value;
+			};
+			for (const field of ['', 'Corrosive Terrain', 'Murkwater Surface Terrain', 'Wasteland Terrain']) {
+				battle.pseudoWeather = field ? [[field, 5, 5]] : [];
+				for (const status of ['', 'psn', 'tox']) {
+					own.status = p.status = status;
+					assert.equal(powerOf('tackle'), status ? 200 : field ? 150 : 100);
+					assert.equal(powerOf('swift'), 100);
+				}
+			}
+			p.volatiles.gastroacid = ['gastroacid'];
+			assert.equal(powerOf('tackle'), 100);
+		});
+	}
 	function power(type = 'Dark', flags = {}, basePower = 80) {
 		const move = {...Dex.moves.get('darkpulse'), basePower, category: 'Special', type, flags};
 		return tips.getMoveBasePower(move, type, new ModifiableValue(battle, p, own), q);
