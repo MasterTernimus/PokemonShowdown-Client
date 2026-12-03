@@ -181,6 +181,7 @@
     }
   },
   "passives": {
+    "zangoosemega": ["counterclaw"],
     "lycanroc": ["ultrainstinct"],
     "lycanrocmidnight": ["ultraego"],
     "tatsugiri": ["sushisavvy"],

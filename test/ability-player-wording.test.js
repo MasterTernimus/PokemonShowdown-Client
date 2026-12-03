@@ -32,7 +32,7 @@ describe('Current-effect ability wording in the client', () => {
 	it('retains current healing and target restrictions while removing Mind’s Eye change commentary', () => {
 		assert.doesNotMatch(Dex.abilities.get('aevianascendance').desc, /gives no healing|slots are unchanged/);
 		assert.match(Dex.abilities.get('aevianascendance').desc, /1\/4.*1\/16/);
-		assert.match(Dex.abilities.get('exaltedaether').desc, /Substitute damage and allied damage do not heal/);
+		assert.match(Dex.abilities.get('exaltedaether').desc, /damage a surviving foe/);
 		assert.match(Dex.abilities.get('deltastream').desc, /no longer active/);
 	});
 });

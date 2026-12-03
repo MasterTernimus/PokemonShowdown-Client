@@ -40,16 +40,16 @@ describe('Ultra rivalry descriptions',()=>{
 
 describe('Ultra Ego combat-turn descriptions', () => {
  for (const id of ['ultraego', 'burningego', 'perfectego', 'unleashedego', 'primalego']) {
-  it(id + ' describes alternating qualifying turns for damage dealt or taken', () => {
+  it(id + ' describes separate incoming-hit boosts and once-per-turn combat healing', () => {
    const ability = Dex.abilities.get(id);
    const texts = [ability.desc];
    if (id === 'perfectego') texts.push(Dex.getAbilityDisplayDetails(ability, ['noguard']).desc);
    for (const text of texts) {
-    assert.match(text, /first, third and fifth turns/i);
-    assert.match(text, /dealing or taking direct attack damage against a foe/i);
+    assert.match(text, /skip the next turn/i);
+    assert.match(text, /survive a direct hit from a foe/i);
     assert.match(text, /gain \+1 Attack and Sp\. Atk/i);
-    assert.match(text, /after taking such damage, heal 1\/16 max HP at turn end/i);
-    assert.match(text, /heal is 1\/8 instead if at half HP or less/i);
+    assert.match(text, /once per turn, heal 1\/16 max HP/i);
+    assert.match(text, /up to \+2 each/i);
     assert.doesNotMatch(text, /first and every other opposing attack/i);
    }
   });

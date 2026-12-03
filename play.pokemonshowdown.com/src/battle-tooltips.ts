@@ -961,13 +961,9 @@ class BattleTooltips {
 				'Excess damage from breaking a Substitute carries into its owner as part of this hit.</p>';
 		}
 		if (toID(pokemon.effectiveAbility(serverPokemon || undefined)) === 'exaltedaether' &&
-			category === 'Physical' && ['Dragon', 'Flying'].includes(moveType) &&
-			!move.multihit && !move.flags.noparentalbond && !move.flags.charge && !move.flags.futuremove &&
-			!move.ohko && !move.isZ && !move.isMax &&
+			category !== 'Status' && ['Dragon', 'Flying'].includes(moveType) &&
 			['normal', 'adjacentFoe', 'any', 'randomNormal'].includes(move.target)) {
-			text += '<p>Exalted Aether: two strikes. First: normal damage, heals 25% of opposing HP damage. ' +
-				'Second: 40% damage, ignores positive Defense stages. Defensive screens apply normally to both strikes. ' +
-				'Secondary and user effects occur once. Power below describes the first strike.</p>';
+			text += '<p>Exalted Aether can lower the target’s Speed by one stage, once per switch-in.</p>';
 		}
 		if (toID(pokemon.effectiveAbility(serverPokemon)) === 'auraconvergence' &&
 			category !== 'Status' && ['Fighting', 'Steel'].includes(moveType) && !move.damage) {
