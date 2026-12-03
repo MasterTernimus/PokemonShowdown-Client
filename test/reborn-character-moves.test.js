@@ -16,6 +16,16 @@ describe('Reborn character move presentation', () => {
 		return {p, own, tips: new BattleTooltips(battle), value: () => new ModifiableValue(battle, p, own)};
 	}
 	afterEach(() => { battle?.destroy(); battle = null; });
+	it('previews the leading Tri Attack beam from the visible foe typing', () => {
+		global.BattleTypeChart = require('../play.pokemonshowdown.com/data/typechart').BattleTypeChart;
+		const {tips, value} = setup();
+		for (const [types, expected] of [['Bug/Steel', 'Fire'], ['Dragon/Ground', 'Ice'], ['Water/Flying', 'Electric'], ['Grass', 'Normal'], ['Ghost', 'Normal']]) {
+			battle.p2.active[0].volatiles.typechange = ['typechange', types];
+			assert.equal(tips.getMoveType(Dex.moves.get('triattack'), value())[0], expected);
+		}
+		assert.equal(Dex.moves.get('blacktestament').flags.bite, 1);
+		assert.equal(Dex.moves.get('blacktestament').flags.tail, 1);
+	});
 	for (const id of ids) it(id + ' has concise text, search credit, and an animation', () => {
 		const move = Dex.moves.get(id); assert(move.exists); assert(move.shortDesc.length <= 90);
 		assert(require('../server-data-sync-manifest.json').snapshot.moves[id].signatureCharacters.length);
@@ -27,6 +37,21 @@ describe('Reborn character move presentation', () => {
 		const {p, tips, value} = setup('Seviper'); p.boosts.atk = 2;
 		const [type, category] = tips.getMoveType(Dex.moves.get('blacktestament'), value());
 		assert.equal(type, 'Poison'); assert.equal(category, 'Physical');
+	});
+	it('previews Aurora Beam and adaptive Magnet Bomb against the current foe', () => {
+		global.BattleTypeChart = require('../play.pokemonshowdown.com/data/typechart').BattleTypeChart;
+		const {p, tips, value} = setup();
+		const foe = battle.p2.active[0];
+		const shown = id => tips.getMoveType(Dex.moves.get(id), value());
+		foe.volatiles.typechange = ['typechange', 'Dark'];
+		assert.equal(shown('aurorabeam')[0], 'Fairy');
+		foe.volatiles.typechange = ['typechange', 'Dragon'];
+		assert.equal(shown('aurorabeam')[0], 'Ice');
+		foe.volatiles.typechange = ['typechange', 'Water/Flying'];
+		assert.deepEqual(shown('magnetbomb'), ['Electric', 'Special']);
+		p.boosts.atk = 1;
+		foe.addVolatile('smackdown');
+		assert.deepEqual(shown('magnetbomb'), ['Steel', 'Physical']);
 	});
 	it('shows Black Testament in the correct type group without changing the shared move or its effect text', () => {
 		const picker = require('./helpers/exclusive-move-picker.cjs')();

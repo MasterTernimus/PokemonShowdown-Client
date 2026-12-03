@@ -865,9 +865,9 @@ const BattleFieldRules = [
 			'Ice and Ghost types each grant 1.2x Defense and Special Defense, stacking to 1.44x for Ice/Ghost; Fire types receive 0.8x defenses. Ice Scales doubles Defense; Prism Armor gives 4/3x Defense and Special Defense, on both Cold and Infernal Eclipse. Dragon typing resists Ice, including added Ice typing, and Dragons remain protected from hail and frostbite.',
 			'Ice attacks gain 1.2x power; Dark attacks gain 1.5x. Rock, Steel, Ground and Water attacks retain their Ice subtyping (bone moves and Armorize Steel exceptions apply). Dragon attacks gain 2x power. There is no blanket wind power boost.',
 			'New Rooms and Gravity fail. Existing Rooms and Gravity pause until Cold Eclipse ends. Auras keep their ordinary timers. Hail lasts 8 turns and deals 1/8 damage to susceptible targets; rain and sand are not converted and sun does not clear the field.',
-			'Heating attacks thaw the field into Rift Eclipse. Cold Eclipse plus Ashen Aura and a successful Eruption instead changes directly to Infernal Eclipse, consumes Ashen Aura and adds one turn to a temporary field’s remaining duration. Purify leaves permanent Icy Field with normal Cave transitions, removable by Ice Spinner or Steel Roller. Active Bad Seeds blocks changes and destruction, but not natural expiry. Geomancy and Light of Ruin create permanent Starlight Arena.',
+			'Heating attacks thaw the field into Rift Eclipse. Cold Eclipse plus Ashen Aura and Eruption instead changes directly to Infernal Eclipse, consumes Ashen Aura and adds two turns to a temporary field’s remaining duration. Purify leaves permanent Icy Field with normal Cave transitions, removable by Ice Spinner or Steel Roller. Active Bad Seeds blocks changes and destruction, but not natural expiry. Geomancy and Light of Ruin create permanent Starlight Arena.',
 			'Elemental Seed grants +2 Speed and Torment without changing type. Nature Power calls Ice Beam.',
-			'Bad Seeds retains direct full-field entry on no field or Icy Field. While Frozen Aura is active, its unsuppressed holder can develop it with two successful Blizzard, Glaciate or Sheer Cold attacks (one over an active Eclipse); the Aura is consumed and its remaining turns carry over, except the specific Infernal Eclipse plus Frozen Aura plus Glaciate or Sheer Cold route uses the remaining field timer plus one turn if temporary.',
+			'Bad Seeds retains direct full-field entry on no field or Icy Field. While Frozen Aura is active, either side can develop it with two uses of Blizzard, Glaciate or Sheer Cold, even on a miss or through Protect (one over an active Eclipse); over a temporary field, use the remaining field turns plus two; otherwise use the remaining Aura turns.',
 		],
 		onBasePower(basePower, source, target, move) {
 			let modifier = 1;
@@ -949,7 +949,7 @@ const BattleFieldRules = [
 		notes: [
 			'Dark attacks gain 1.5x power; Ghost attacks gain 1.2x; Fairy attacks receive 0.5x. Ghost types gain 1.2x defenses. Sleeping Pokemon lose 1/16 HP each turn, subject to indirect-damage immunity.',
 			'New Rooms and Gravity last 8 turns. Rattled grants +1 Speed, Berserk +1 Special Attack, and Justified +1 Attack on switch-in. Magical Seed grants +1 Defense and Trick Room.',
-			'Rift Opening and Rift Herald create full Rift Eclipse on an empty field; over another field they create Rift Aura without replacing the base. New effects last 5 turns (8 with Amplifield Rock). Any user can develop an existing Rift Aura with successful Rift Opening, consuming the Aura and keeping its remaining turns. The ability can prepare the Aura for one-use development; repeated ability entry does not develop or refresh it. Full Rift Eclipse is not refreshed. Establishing Trick Room and Magic Room on the same field also opens it. Other Eclipse transformations keep the remaining field timer and add one turn if temporary.',
+			'Rift Opening and Rift Herald create full Rift Eclipse on an empty field; over another field they create Rift Aura without replacing the base. New effects last 5 turns (8 with Amplifield Rock). Any user can develop an existing Rift Aura with successful Rift Opening, consuming the Aura and keeping its remaining turns unless the underlying field is temporary, in which case its remaining turns plus two are used. The ability can prepare the Aura for one-use development; repeated ability entry does not develop or refresh it. Full Rift Eclipse is not refreshed. Establishing Trick Room and Magic Room on the same field also opens it. Other Eclipse transformations keep the remaining field timer and add two turns if temporary.',
 			'Two heating points create Infernal Eclipse; two freezing points create Cold Eclipse. Opposing heat and cold cancel progress. Purify or Seed Flare cancels the dimension. Weather and Auras function normally.',
 			'Spacial Rend, Roar of Time, Hyperspace Hole/Fury, Shadow Force, Phantom Force, Dynamax Cannon and Eternabeam gain 1.5x. Dark Pulse/Night Daze ignore accuracy checks. Quash gains +1 priority. Nature Power calls Dark Pulse.',
 		],
@@ -1013,8 +1013,8 @@ const BattleFieldRules = [
 			'Blaze and Flare Boost activate without their usual HP/status requirement. Steam Engine grants +1 Speed each turn. Elemental Seed gives +1 Attack/Special Attack and four-turn Fire Spin. Nature Power calls Infernal Parade.',
 			'Nasty Plot gives +3 Special Attack. Torment deals an extra 1/8 HP each turn; Nightmare works on awake targets for 1/4 HP. Bad Dreams deals 1/4 HP to sleeping or Comatose foes and traps adjacent ones; indirect-damage immunity applies. Perish Body traps only an opposing contact attacker and makes it faint at the end of the following turn if it remains active.',
 			'Flash Fire activates immediately; a field-only charge ends on leaving. Desolate Land, Flame Body and Magma Armor grant +1 Defense/Special Defense on entry. Magma Armor nullifies Fire attacks, Ice Face melts, and Pastel Veil is inactive. Burn Up restores its saved typing at turn end if no other type change intervenes and this field remains. Stealth Rock uses Fire effectiveness.',
-			'Two cooling points return to Rift Eclipse; heat cancels cooling progress. Infernal Eclipse plus Frozen Aura and a successful Glaciate or Sheer Cold instead changes directly to Cold Eclipse, consumes Frozen Aura and adds one turn to a temporary field’s remaining duration. Purify, Judgment and Origin Pulse leave permanent Volcanic Field with normal Cave transitions, removable by Ice Spinner or Steel Roller. Geomancy and Light of Ruin create permanent Starlight Arena. All transitions respect field locks.',
-			'Ashen Seeds creates full Infernal Eclipse on no field or Volcanic Field; otherwise it creates Ashen Aura. Its holder can develop that Aura with two successful Infernal Parade or Eruption attacks (one over an active Eclipse), using the remaining Aura turns except the specific Cold Eclipse plus Ashen Aura plus Eruption route uses the remaining field timer plus one turn if temporary. Full field only: Fire-weakness damage is halved, eligible non-Fire contact attackers acquire Ashen Seeds, non-Fire holders lose Attack and Special Attack each turn, and active holders block field changes/destruction but not expiry.',
+			'Two cooling points return to Rift Eclipse; heat cancels cooling progress. Infernal Eclipse plus Frozen Aura and Glaciate or Sheer Cold instead changes directly to Cold Eclipse, consumes Frozen Aura and adds two turns to a temporary field’s remaining duration. Purify, Judgment and Origin Pulse leave permanent Volcanic Field with normal Cave transitions, removable by Ice Spinner or Steel Roller. Geomancy and Light of Ruin create permanent Starlight Arena. All transitions respect field locks.',
+			'Ashen Seeds creates full Infernal Eclipse on no field or Volcanic Field; otherwise it creates Ashen Aura. Either side can develop that Aura with two uses of Infernal Parade or Eruption, even on a miss or through Protect (one over an active Eclipse), using the remaining field turns plus two over a temporary field, or the remaining Aura turns otherwise. Full field only: Fire-weakness damage is halved, eligible non-Fire contact attackers acquire Ashen Seeds, non-Fire holders lose Attack and Special Attack each turn, and active holders block field changes/destruction but not expiry.',
 		],
 		onBasePower(basePower, source, target, move) {
 			let modifier = 1;
@@ -4867,16 +4867,10 @@ const BattleFieldMoveRules = {
 						chance: 10,
 						status: 'par',
 					},
-					{
-						chance: 10,
-						boosts: {
-							accuracy: -1,
-						},
-					},
 				];
 			}
 		},
-		base: {secondaries: [{chance: 50, boosts: {accuracy: -1}}], critRatio: 1},
+		base: {critRatio: 1},
 		uncertain: false,
 	},
 	paraboliccharge: {
@@ -8662,8 +8656,17 @@ const BattleAuraMethods = {
 				multiplier = Math.max(shared, multiplier) / shared;
 			}
 		}
+		const announceBoost = message => {
+			if (aura.id === 'frozenaura') {
+				if (move.frozenAuraAnnounced) {
+					return;
+				}
+				move.frozenAuraAnnounced = true;
+			}
+			this.battle.add('-message', message);
+		};
 		if (multiplier !== 1) {
-			this.battle.add('-message', aura.moveMessages[move.id] || aura.typeMessage);
+			announceBoost(aura.moveMessages[move.id] || aura.typeMessage);
 		}
 		const types = move.types || [move.type];
 		const grounded = source.canBenefitFromTerrain() && !source.isSemiInvulnerable();
@@ -8716,7 +8719,7 @@ const BattleAuraMethods = {
 				baseBoost > 1 && boost > 1
 					? Math.max(overlapFloor, baseBoost, boost) / baseBoost
 					: boost;
-			this.battle.add('-message', aura.typeMessage);
+			announceBoost(aura.typeMessage);
 		}
 		return multiplier;
 	},

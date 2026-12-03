@@ -24,3 +24,24 @@ describe('Void Mega Gardevoir visible height', () => {
 		});
 	}
 });
+
+describe('BW Gardevoir form animations', () => {
+	for (const [species, file] of [['Gardevoir-Void-Mega', 'gardevoirvoid-mega'], ['Gardevoir-Mega-Z', 'gardevoir-megaz']]) {
+		it(`selects the correct ${species} artwork in battle and team preview`, () => {
+			const originalPrefs = Dex.prefs;
+			try {
+				for (const preference of ['', 'noanim', 'nogif']) {
+					Dex.prefs = key => key === preference;
+					for (const front of [true, false]) for (const shiny of [false, true]) for (const teamPreview of [true, false]) {
+						const dir = (preference ? 'gen5' : 'gen5ani') + (front ? '' : '-back') + (shiny ? '-shiny' : '');
+						const extension = preference ? 'png' : 'gif';
+						const sprite = Dex.getSpriteData(species, front, {gen: 9, gender: 'F', shiny, teamPreview});
+						assert.equal(sprite.url.split('/sprites/')[1].split('?')[0], `${dir}/${file}.${extension}`);
+					}
+				}
+			} finally {
+				Dex.prefs = originalPrefs;
+			}
+		});
+	}
+});

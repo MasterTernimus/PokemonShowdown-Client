@@ -81,6 +81,13 @@ describe('Approved non-shiny Z-A Mega BW animations', () => {
   for (const r of baseline) {
    if (r.shiny && ['delphox','delphoxmega','gyarados','gyaradosmega'].includes(r.id)) { const d = Dex.getSpriteData(r.id,r.front,{gen:9,shiny:true}); assert(d.url.includes('shiny-sheets-20261015')); assertLogicalSize(d,r.id,r.front); continue; }
    const actual = Dex.getSpriteData(r.id, r.front, {gen: 9, shiny: r.shiny, teamPreview: r.teamPreview});
+   if (r.shiny && r.id === 'greninjamega') {
+    const folder = r.front ? 'gen5ani-shiny' : 'gen5ani-back-shiny';
+    assert(actual.url.endsWith('/sprites/' + folder + '/greninja-mega.gif'));
+    assert.equal(actual.gen, 5);
+    assertLogicalSize(actual, r.id, r.front, r.teamPreview);
+    continue;
+   }
    const {w, h, ...appearance} = JSON.parse(JSON.stringify(actual));
    const {w: oldW, h: oldH, ...expectedAppearance} = r.data;
    assert.deepEqual(appearance, expectedAppearance, r.id + ' shiny=' + r.shiny);

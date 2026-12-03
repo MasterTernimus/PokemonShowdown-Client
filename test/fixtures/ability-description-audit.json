@@ -1248,8 +1248,8 @@
     "shortDesc": "First entry: Holy Field for 5 turns. Once per entry, healing Milk Drink cures status."
   },
   "dreepyvanguard": {
-    "desc": "Moves cannot be redirected. On New World, Starlight Arena, Fairy Tale and Chessboard entry, gains +1 Sp. Atk. Once per entry, the first Dragon Darts dealing opposing HP damage removes Reflect if Physical or Light Screen if Special from each opposing side it damaged, after both darts finish. Uses Dragon Darts' actual higher-offense category. Ability changes do not refresh this effect.",
-    "shortDesc": "Stalwart + Technician; first Dragon Darts breaks the matching screen."
+    "desc": "Moves avoid contact, ignore redirection and bypass Substitute. On entry in New World, Starlight Arena, Fairy Tale or Chessboard, Sp. Atk rises by 1. Once per entry, when Dragon Darts damages a foe, it removes Reflect if physical or Light Screen if special from each opposing side it damaged, after both darts finish.",
+    "shortDesc": "Stalwart + Long Reach. First damaging Dragon Darts per entry breaks the matching screen."
   },
   "groundingtail": {
     "desc": "Electric moves treat each Ground typing as a resistance instead of an immunity, retaining all other type factors, and cause no move recoil. Water/Ground takes neutral damage; Ground/Dragon takes quarter damage. Absorption abilities still block them, and incoming Ground attacks are unchanged.",

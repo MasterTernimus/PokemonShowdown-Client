@@ -25,6 +25,29 @@ describe('Selected Mega battle move previews', () => {
 		return Panel.prototype.renderMoveControls.call({props:{room:{battle}}}, {side:{pokemon:[owner]}},
 			{index:()=>0,current,currentMoveRequest:()=>active});
 	}
+	it('shows the resolved beam type on ordinary attack buttons', () => {
+		const previous = global.BattleTypeChart;
+		try {
+			global.BattleTypeChart = require('../play.pokemonshowdown.com/data/typechart').BattleTypeChart;
+			const {owner, foe} = setup('Mew');
+			foe.volatiles.typechange = ['typechange', 'Water/Flying'];
+			const moves = ['Tri Attack', 'Magnet Bomb'].map(name => ({name, id: toID(name), pp: 5, maxpp: 5}));
+			const buttons = render(owner, {moves}, {});
+			assert.deepEqual(buttons.map(button => button.attributes.type), ['Electric', 'Electric']);
+		} finally {global.BattleTypeChart = previous;}
+	});
+	it('shows the learned and Mega powers on a Froslass holding its stone and in the projected move tooltip', () => {
+		const {user, owner} = setup('Froslass');
+		Object.assign(owner, {name: 'Froslass', item: 'Froslassite', moves: ['shadowball']});
+		const tips = new BattleTooltips(battle);
+		assert.match(tips.showPokemonTooltip(user, owner, true), /Shadow Ball \(80 BP\) → Widow Wail \(90 BP\) · Mourning Snow/);
+		const mega = BattleTooltips.pendingMegaPokemon(user, owner, 'Froslass-Mega');
+		const html = tips.showMoveTooltip(Dex.moves.get('shadowball'), 'move', mega.pokemon, mega.serverPokemon);
+		assert.match(html, /From Shadow Ball \(80 BP\) · Ability: Mourning Snow/);
+		assert.match(html, /Base power: 90/);
+		owner.moves = ['splash'];
+		assert(!tips.showPokemonTooltip(user, owner, true).includes('Widow Wail'));
+	});
 	it('flips Garchomp between Battle Bond, normal Mega and Z while keeping the chosen slot', () => {
 		const {user,owner} = setup('Garchomp-Battle-Bond');
 		user.volatiles.formechange = ['formechange', 'Garchomp-Battle-Bond'];

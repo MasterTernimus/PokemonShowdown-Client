@@ -9,6 +9,29 @@ describe('Adaptive category client parity', () => {
   p = battle.p1.active[0]; own = {speciesForme: 'Mew', ability: 'No Ability', baseAbility: 'No Ability', item: '', hp: 100, maxhp: 100, level: 100, status: '', stats: {atk: 100, def: 100, spa: 100, spd: 100, spe: 100}}; tips = new BattleTooltips(battle);
  });
  afterEach(() => battle.destroy());
+ it('shows each beam matchup in doubles and resolves the move button when only one foe remains', () => {
+  const previousChart = global.BattleTypeChart;
+  try {
+   global.BattleTypeChart = require('../play.pokemonshowdown.com/data/typechart').BattleTypeChart;
+   battle.destroy();
+   battle = new Battle({debug: true, log: ['|init|battle', '|gen|9', '|gametype|doubles',
+    '|switch|p1a: Mew|Mew, L100|100/100', '|switch|p2a: Gyarados|Gyarados, L100|100/100',
+    '|switch|p2b: Hariyama|Hariyama, L100|100/100']});
+   p = battle.p1.active[0];
+   tips = new BattleTooltips(battle);
+   for (const [id, first, second] of [['triattack','Electric','Normal'], ['aurorabeam','Ice','Fairy'], ['magnetbomb','Electric','Steel']]) {
+    const move = Dex.moves.get(id);
+    const buttonType = () => tips.getMoveType(move, new ModifiableValue(battle, p, own))[0];
+    assert.equal(buttonType(), '???', id);
+    const html = tips.showMoveTooltip(move, 'move', p, own);
+    assert(html.includes(Dex.getTypeIcon(first) + ' vs Gyarados'), id);
+    assert(html.includes(Dex.getTypeIcon(second) + ' vs Hariyama'), id);
+    battle.p2.active[0].fainted = true;
+    assert.equal(buttonType(), second);
+    battle.p2.active[0].fainted = false;
+   }
+  } finally {global.BattleTypeChart = previousChart;}
+ });
  it('shows the correct stance cut and unmodified attacking stats and Speed, including suppression', () => {
   for (const [form, cut] of [['Samurott', 'Cresting Cut'], ['Samurott-Hisui', 'Moonless Cut']]) {
    p.speciesForme = own.speciesForme = form;

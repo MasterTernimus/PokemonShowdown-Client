@@ -2089,12 +2089,12 @@ class TeamWizard extends preact.Component<{
 						</button>
 						{!!megaOptions.length && <details class="mega-move-details" key={set.species}>
 							<summary><span class="mega-show">Show {moveGroup}</span><span class="mega-hide">Hide {moveGroup}</span></summary>
-							<div class="mega-move-effect">{Dex.getMegaMoveDetailGroups(megaOptions).map(group => <div class="mega-route-group">
-								<strong>{group.base}</strong><div class="mega-route-options">
+							<div class="mega-move-effect">{Dex.getMegaMoveDetailGroups(megaOptions, editor.dex).map(group => <div class="mega-route-group">
+								<strong>{group.base}{group.power && ' · ' + group.power}</strong><div class="mega-route-options">
 								{group.routes.map(route => <div class="mega-detail-route">
 									<strong>{route.label}</strong><span>{route.stats}
 										{route.adaptive && <> · <abbr title={route.adaptive}>Adaptive</abbr></>}
-									</span><p>{route.effect}</p>
+									</span>{route.ability && <span>Mega ability: {route.ability}</span>}<p>{route.effect}</p>
 								</div>)}</div>
 							</div>)}</div>
 						</details>}

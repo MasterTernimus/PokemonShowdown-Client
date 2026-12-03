@@ -12,6 +12,14 @@ const resultsScript = fs.readFileSync(path.join(__dirname, '../play.pokemonshowd
 const Results = vm.runInContext(resultsScript + '\nPSSearchResults', picker);
 
 describe('Mega signature move picker layout', () => {
+	it('shows Shadow Ball power, Widow Wail power and Mega Froslass’s ability with Froslassite', () => {
+		const options = picker.Dex.getStoneMoveOptions({species: 'Froslass', item: 'Froslassite'});
+		const group = picker.Dex.getMegaMoveDetailGroups(options).find(g => g.base === 'Shadow Ball');
+		assert.equal(group.power, '80 BP');
+		assert.match(group.routes[0].stats, /90 BP/);
+		assert.equal(group.routes[0].ability, 'Mourning Snow');
+		assert.equal(picker.Dex.getStoneMoveOptions({species: 'Froslass', item: 'Leftovers'}).length, 0);
+	});
 	it('keeps a selected signature once and retains its keyboard slot', () => {
 		const search = new DexSearch('move', 'gen9nofieldsinglesgame', set);
 		const legacy = Object.create(picker.BattleSearch.prototype);

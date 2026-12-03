@@ -98,9 +98,10 @@ describe('Server data synchronization', () => {
 					assert.notEqual(ability.shortDesc, ability.desc, id);
 				}
 				const ability = dex.abilities.get('dreepyvanguard');
-				assert.equal(ability.shortDesc, 'Stalwart + Technician; first Dragon Darts breaks the matching screen.');
+				assert.equal(ability.shortDesc, 'Stalwart + Long Reach. First damaging Dragon Darts per entry breaks the matching screen.');
+				assert(dex.getAbilityEffects('dreepyvanguard').has('longreach'));
+				assert(!dex.getAbilityEffects('dreepyvanguard').has('technician'));
 				assert(ability.desc.includes('after both darts finish'));
-				assert(/ability changes do not reset the use/i.test(ability.desc));
 			});
 
 			it('explains Soul Cremation while preserving its component identities', () => {

@@ -127,8 +127,8 @@ describe('Teambuilder Mega move hints', () => {
 		assert.equal(Dex.getMegaMoveHint('Ice Beam', {species: 'Ampharos', item: 'Ampharosite'}), '');
 		assert.equal(Dex.getMegaMoveHint('Water Shuriken', {species: 'Greninja-Ash', item: 'Greninjite'}), '');
 		const lance = Dex.getMegaMovePreview('Dragon Pulse', {species: 'Garchomp', item: 'Garchompite Z'}).move;
-		assert.equal(lance.basePower, 125);
-		assert.match(Dex.getMegaMoveEffect(lance), /125 BP/);
+		assert.equal(lance.basePower, 95);
+		assert.match(Dex.getMegaMoveEffect(lance), /95 BP/);
 		assert.equal(Dex.moves.get('Dragon Pulse').basePower, 85);
 		for (const [oldName, newName] of [
 			['Briar Riposte', 'Bramble Guard'], ['Ember Riposte', 'Hexfire'], ['Tide Riposte', 'Mist Shuriken'],

@@ -94,6 +94,21 @@ describe('Logical sprite sizing across the roster', function () {
 			}
 		}
 	});
+	it('fits both Ash-Greninja back sprites to the native BW silhouette in battle', () => {
+		const {Dex} = loadDex();
+		for (const mode of ['default', 'bwgfx', 'nogif']) {
+			Dex.prefs = key => key === mode;
+			for (const shiny of [false, true]) {
+				const sprite = Dex.getSpriteData('Greninja-Ash', false, {gen: 9, shiny});
+				const asset = sprite.url.split('/sprites/')[1].split('?')[0];
+				assert(asset.includes('greninja-ash'));
+				const [w, h, , , visibleW, visibleH] = measureImage(fs.readFileSync(path.join(root, 'sprites', asset)));
+				const height = sprite.h * visibleH / h;
+				assert(height >= 63 && height <= 65.5, asset);
+				assert(sprite.w * visibleW / w <= 77.5, asset);
+			}
+		}
+	});
 	it('retains raw sizing and scales Dynamax from the corrected ordinary size', () => {
 		const {Dex} = loadDex();
 		for (const species of ['Indeedee-F', 'Charizard', 'Hydreigon-Mega', 'Politoed-Rejuv']) for (const front of [false, true]) {

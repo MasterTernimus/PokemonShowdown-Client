@@ -21,7 +21,7 @@ describe('November 16 local roster and ability parity',()=>{
  it('describes the approved damage and Aura rules',()=>{
   for(const id of ['filter','solidrock']){assert.match(Dex.abilities.get(id).desc,/10% less/);assert.match(Dex.abilities.get(id).desc,/32.5%/);}
   assert.match(Dex.abilities.get('shadowshield').desc,/half attack damage at full HP/);
-  for(const id of ['ashenseeds','badseeds'])assert.match(Dex.abilities.get(id).desc,/Two successful/);
+  for(const id of ['ashenseeds','badseeds'])assert.match(Dex.abilities.get(id).desc,/Two uses of .* by either side, even on a miss or through Protect/);
   assert.match(Dex.abilities.get('verdanthospitality').desc,/1\/8/);
  });
 });

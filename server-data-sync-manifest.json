@@ -1,8 +1,8 @@
 {
-	"sourceHead": "bd9c8d77c64e33a8fa6b5147df0ece0db1e86f3a",
+	"sourceHead": "63d64c297a0a48497ad7508aebfa1287bcb9e6e4",
 	"base": "06fca838c",
-	"builtSourceFingerprint": "7fe6654855d1ca37c38e45c6e8d27eb0198d3a419a92f1f2fa714b14445b2f7c",
-	"sourceDataSHA256": "6ee76ff2479f57f72adc31eed32d7aa4966ba09bafe3147fa2e4607630babf91",
+	"builtSourceFingerprint": "3c9805d0eb96e64ccc6c4958fd6c0693a6b5c7878d19a7423e2a689ff29fae81",
+	"sourceDataSHA256": "c8997a5dd11b611e487e7df88e199937e3a8c6344a2cc94ea10c95eca0090080",
 	"files": [
 		"data/abilities.ts",
 		"data/ability-components.ts",
@@ -10,27 +10,39 @@
 		"data/ability-display-summaries.ts",
 		"data/ability-prose-audit.ts",
 		"data/alakazam-rejuv.ts",
+		"data/arboliva-aevian-abilities.ts",
 		"data/audit-reworks-approved.ts",
 		"data/combat-sequences.ts",
 		"data/concise-ability-descriptions.ts",
+		"data/eclipse-abilities.ts",
 		"data/field-guide-presentation.ts",
 		"data/field-guide-reference-details.ts",
 		"data/field-guide-reviewed-reference-data.ts",
+		"data/field-guide.ts",
 		"data/items.ts",
+		"data/jackpot-salvation.ts",
 		"data/learnsets.ts",
+		"data/mega-signature-expansion.ts",
+		"data/mega-signatures-nov26-b.ts",
 		"data/moves.ts",
 		"data/nov16-balance-descriptions.ts",
 		"data/nov16-movepool-removals.ts",
 		"data/passive-ability-cleanup.ts",
 		"data/pokedex.ts",
 		"data/public-field-guide-remaining.ts",
+		"data/public-field-guide-shared.ts",
+		"data/public-field-guide.ts",
 		"data/raging-crowns-approved.ts",
 		"data/random-doubles-sets.json",
 		"data/random-sets.json",
+		"data/reborn-character-moves.ts",
 		"data/rival-support-approved.ts",
 		"data/rival-support-descriptions.ts",
+		"data/rulesets.ts",
 		"data/species-passives.ts",
+		"data/terrains.ts",
 		"data/text/abilities.ts",
+		"data/text/moves.ts",
 		"data/warning-descriptions.ts",
 		"sim/dex-species.ts"
 	],
@@ -5728,11 +5740,11 @@
 				},
 				"baseStats": {
 					"hp": 75,
-					"atk": 145,
+					"atk": 135,
 					"def": 70,
-					"spa": 90,
+					"spa": 120,
 					"spd": 70,
-					"spe": 85
+					"spe": 80
 				},
 				"types": [
 					"Grass",
@@ -5751,11 +5763,11 @@
 				},
 				"baseStats": {
 					"hp": 75,
-					"atk": 145,
+					"atk": 135,
 					"def": 70,
-					"spa": 90,
+					"spa": 120,
 					"spd": 70,
-					"spe": 85
+					"spe": 80
 				},
 				"types": [
 					"Grass",
@@ -8044,7 +8056,8 @@
 				"abilities": {
 					"0": "Icebreaker",
 					"1": "Iron Fist",
-					"H": "Controlled Fury"
+					"H": "Controlled Fury",
+					"S": "Hot Streak"
 				},
 				"baseStats": {
 					"hp": 97,
@@ -29448,7 +29461,8 @@
 				"abilities": {
 					"0": "Shed Skin",
 					"1": "Moxie",
-					"H": "Intimidate"
+					"H": "Intimidate",
+					"S": "Hot Streak"
 				},
 				"baseStats": {
 					"hp": 65,
@@ -33597,7 +33611,8 @@
 				"abilities": {
 					"0": "Intimidate",
 					"1": "Rousing Feast",
-					"H": "Brute Force"
+					"H": "Brute Force",
+					"S": "Hot Streak"
 				},
 				"baseStats": {
 					"hp": 85,
@@ -33619,7 +33634,8 @@
 				"abilities": {
 					"0": "Intimidate",
 					"1": "Rousing Feast",
-					"H": "Thick Fat"
+					"H": "Thick Fat",
+					"S": "Hot Streak"
 				},
 				"baseStats": {
 					"hp": 85,
@@ -33642,7 +33658,8 @@
 				"abilities": {
 					"0": "Intimidate",
 					"1": "Rousing Feast",
-					"H": "Fire Mane"
+					"H": "Fire Mane",
+					"S": "Hot Streak"
 				},
 				"baseStats": {
 					"hp": 85,
@@ -33665,7 +33682,8 @@
 				"abilities": {
 					"0": "Intimidate",
 					"1": "Rousing Feast",
-					"H": "Ultra Ego"
+					"H": "Ultra Ego",
+					"S": "Hot Streak"
 				},
 				"baseStats": {
 					"hp": 85,
@@ -38023,7 +38041,7 @@
 			},
 			"zangoose": {
 				"abilities": {
-					"0": "Venom Armor",
+					"0": "Quick Feet",
 					"1": "Toxic Boost",
 					"H": "Scrappy"
 				},
@@ -39306,7 +39324,7 @@
 				"name": "Ashen Seeds",
 				"num": 12030,
 				"gen": 9,
-				"desc": "On entry, sets Ashen Aura for 5 turns (8 with Amplifield Rock). On an empty field or Volcanic Field, sets Infernal Eclipse instead.\n\nAshen Aura boosts Fire attacks by 30%. Two successful Infernal Parade or Eruption attacks develop the Aura into Infernal Eclipse for its remaining turns. On Cold Eclipse, any Pokémon can trigger this change with Eruption, keeping the field timer.\n\nDuring Infernal Eclipse, the holder takes half damage from weaknesses caused by its Fire typing and keeps the field in place until it expires or the holder leaves or is suppressed. Eligible non-Fire contact attackers inherit Ashen Seeds. Non-Fire holders lose 1 Attack and Sp. Atk each turn. If an Eclipse field is already active, one qualifying attack is enough.",
+				"desc": "On entry, sets Ashen Aura for 5 turns (8 with Amplifield Rock). On an empty field or Volcanic Field, sets Infernal Eclipse instead.\n\nAshen Aura boosts Fire attacks by 30%. Two uses of Infernal Parade or Eruption by either side, even on a miss or through Protect, develop the Aura into Infernal Eclipse. Use the temporary field timer plus two turns, or the remaining Aura turns otherwise. On Cold Eclipse, any Pokémon can trigger this change with Eruption, adding two turns to a temporary field timer.\n\nDuring Infernal Eclipse, the holder takes half damage from weaknesses caused by its Fire typing and keeps the field in place until it expires or the holder leaves or is suppressed. Eligible non-Fire contact attackers inherit Ashen Seeds. Non-Fire holders lose 1 Attack and Sp. Atk each turn. If an Eclipse field is already active, one qualifying attack is enough.",
 				"shortDesc": "Entry: Ashen Aura/Infernal Eclipse; two qualifying attacks develop its Aura.",
 				"rating": 4,
 				"flags": {
@@ -39554,7 +39572,7 @@
 				"name": "Bad Seeds",
 				"num": 11457,
 				"gen": 9,
-				"desc": "On entry, sets Frozen Aura for 5 turns (8 with Amplifield Rock). On an empty field or Icy Field, sets Cold Eclipse instead.\n\nFrozen Aura boosts Ice attacks by 30% and removes weaknesses from Ice typing on both sides. Two successful Blizzard, Glaciate or Sheer Cold attacks develop the Aura into Cold Eclipse for its remaining turns. On Infernal Eclipse, any Pokémon can trigger this change with Glaciate or Sheer Cold, keeping the field timer.\n\nDuring Cold Eclipse, the holder takes half damage from weaknesses caused by its Ice typing and keeps the field in place until it expires or the holder leaves or is suppressed. Eligible non-Ice contact attackers inherit Bad Seeds. Non-Ice holders lose 1 Attack and Sp. Atk each turn. If an Eclipse field is already active, one qualifying attack is enough.",
+				"desc": "On entry, sets Frozen Aura for 5 turns (8 with Amplifield Rock). On an empty field or Icy Field, sets Cold Eclipse instead.\n\nFrozen Aura boosts Ice attacks by 30% and removes weaknesses from Ice typing on both sides. Two uses of Blizzard, Glaciate or Sheer Cold by either side, even on a miss or through Protect, develop the Aura into Cold Eclipse. Use the temporary field timer plus two turns, or the remaining Aura turns otherwise. On Infernal Eclipse, any Pokémon can trigger this change with Glaciate or Sheer Cold, adding two turns to a temporary field timer.\n\nDuring Cold Eclipse, the holder takes half damage from weaknesses caused by its Ice typing and keeps the field in place until it expires or the holder leaves or is suppressed. Eligible non-Ice contact attackers inherit Bad Seeds. Non-Ice holders lose 1 Attack and Sp. Atk each turn. If an Eclipse field is already active, one qualifying attack is enough.",
 				"shortDesc": "Entry: Frozen Aura/Cold Eclipse; two qualifying attacks develop its Aura.",
 				"rating": 4,
 				"flags": {
@@ -41759,8 +41777,8 @@
 				"name": "Dreepy Vanguard",
 				"num": 11207,
 				"gen": 9,
-				"desc": "Full local Stalwart and Technician. Moves cannot be redirected; specified Stalwart field entries raise Sp. Atk. Moves at most 60 effective BP (80 on Factory) receive 1.5x power. Once per entry, the first Dragon Darts dealing opposing HP damage removes Reflect if Physical or Light Screen if Special from each opposing side it damaged after both darts finish. Uses the actual higher-offense category; ability changes do not reset the use.",
-				"shortDesc": "Stalwart + Technician; first Dragon Darts breaks the matching screen.",
+				"desc": "Moves avoid contact, ignore redirection and bypass Substitute. On entry in New World, Starlight Arena, Fairy Tale or Chessboard, Sp. Atk rises by 1. Once per entry, when Dragon Darts damages a foe, it removes Reflect if physical or Light Screen if special from each opposing side it damaged, after both darts finish.",
+				"shortDesc": "Stalwart + Long Reach. First damaging Dragon Darts per entry breaks the matching screen.",
 				"rating": 3,
 				"flags": {},
 				"isNonstandard": null
@@ -43794,8 +43812,8 @@
 				"name": "Hot Streak",
 				"num": 32591,
 				"gen": 9,
-				"desc": "Super Luck raises critical-hit rate by one stage. After damaging a foe, rolls a 20% Jackpot chance once per turn, doubled to 40% by Serene Grace (including ally support) or Rainbow Field/Aura. These chance boosts do not stack. Jackpot cures major status and harmful conditions on activation and at each turn end, and heals 1/4 max HP at each turn end. It reduces attack damage by 20% and lasts four turns including activation. It cannot refresh and ends on switching. Cleanses Attract, confusion, Curse, Void Crossing curse, Disable, Encore, Embargo, Gastro Acid, Heal Block, Leech Seed, Nightmare, Perish Song, Taunt, Torment, Yawn, trapping, Octolock, Powder, Tar Shot, Salt Cure and Syrup Bomb. Beneficial effects remain. It does not prevent fainting.",
-				"shortDesc": "Super Luck; damaging a foe can trigger four turns of Jackpot healing, cleansing and protection.",
+				"desc": "Super Luck raises the critical-hit rate by one stage. Once per turn, damaging a foe has a 20% chance to start Jackpot. Serene Grace (including ally support) or Rainbow Field/Aura doubles this chance to 40%. Using any Z-Move starts Jackpot immediately. Jackpot lasts four turns including activation, reduces attack damage taken by 20%, and restores 1/4 max HP at each turn end. It clears major status and harmful conditions when it starts and at each turn end. Mega Evolution carries over the remaining turns. Switching out ends Jackpot. Using another Z-Move during Jackpot keeps its original timer.",
+				"shortDesc": "Super Luck. Damaging a foe can start Jackpot. Using a Z-Move guarantees it.",
 				"rating": 4,
 				"flags": {},
 				"isNonstandard": null
@@ -47815,7 +47833,7 @@
 				"name": "Rift Dancer",
 				"num": 10352,
 				"gen": 9,
-				"desc": "Doubles Speed in sun or Stage 4 Flower Garden. Copies other Pokemon's dance moves. Grass attacks use 1.5x attacking stats at 1/3 HP or less; Flower Garden stage 2 raises the HP threshold to 2/3, stage 4 gives 1.8x at any HP and stage 5 gives 2x. Grassy Terrain gives 1.5x attacking stats for all attacks. Once per battle, the first damaging hit that would cross below half HP stops at half HP, then immediately heals 25% max HP. Once per battle, its first activation attempts to create a full Stage 1 Flower Garden for 5 turns, respecting protected fields. Existing gardens are not advanced or refreshed; this first attempt spends the use even if creation is blocked. Each actual stage gained adds 1 remaining turn to this garden, including re-growth; lowering a stage or trying to grow at maximum adds nothing. The garden grows one stage at each turn end without requiring weather and keeps this property after the user switches out.",
+				"desc": "Doubles Speed in sun or Stage 4 Flower Garden. Copies other Pokemon's dance moves. Grass attacks use 1.5x attacking stats at 1/3 HP or less; Flower Garden stage 2 raises the HP threshold to 2/3, stage 4 gives 1.8x at any HP and stage 5 gives 2x. Grassy Terrain gives 1.5x attacking stats for all attacks. Once per battle, the first damaging hit that would cross below half HP stops at half HP, then immediately heals 25% max HP. Once per battle, its first activation attempts to create a full Stage 1 Flower Garden for 5 turns, respecting protected fields. Existing gardens are not advanced or refreshed; this first attempt spends the use even if creation is blocked. Each change of stage extends the temporary garden by 2 turns, including regrowth. Growth at maximum stage leaves the timer unchanged. The garden grows one stage at each turn end without requiring weather and keeps this property after the user switches out.",
 				"shortDesc": "Sun Speed, copied dances, Grass power; once-battle half-HP guard; grows Flower Garden.",
 				"rating": 4.5,
 				"flags": {},
@@ -47837,7 +47855,7 @@
 				"name": "Rift Herald",
 				"num": 11999,
 				"gen": 9,
-				"desc": "On entry, creates Rift Aura for 5 turns, or 8 with an active Amplifield Rock; on no field, instead creates full Rift Eclipse. Existing Rift Aura or Rift Eclipse is not refreshed, and repeated ability entry does not develop the Aura. Rift Aura preserves the underlying field and boosts both sides’ Dark attacks by 1.3x and Ghost attacks by 1.2x, while weakening Fairy attacks to 0.75x. Matching base-field bonuses do not stack; matching Fairy penalties use the stronger reduction rather than multiplying together. It does not grant full Rift Eclipse defenses, sleep damage, or Room/Gravity effects. Any user’s successful Rift Opening develops an existing Rift Aura into full Rift Eclipse, consuming the Aura and preserving its remaining turns; the ability prepares the Aura so only one move use is needed. Normal Aura and field restrictions apply. Does not summon weather.",
+				"desc": "On entry, creates Rift Aura for 5 turns, or 8 with an active Amplifield Rock; on no field, instead creates full Rift Eclipse. Existing Rift Aura or Rift Eclipse is not refreshed, and repeated ability entry does not develop the Aura. Rift Aura preserves the underlying field and boosts both sides’ Dark attacks by 1.3x and Ghost attacks by 1.2x, while weakening Fairy attacks to 0.75x. Matching base-field bonuses do not stack; matching Fairy penalties use the stronger reduction rather than multiplying together. It does not grant full Rift Eclipse defenses, sleep damage, or Room/Gravity effects. Any user’s successful Rift Opening develops an existing Rift Aura into full Rift Eclipse, consuming the Aura and preserving its remaining turns unless the underlying field is temporary, in which case its remaining turns plus two are used; the ability prepares the Aura so only one move use is needed. Normal Aura and field restrictions apply. Does not summon weather.",
 				"shortDesc": "Entry: Rift Aura, or full Rift Eclipse on no field. Rift Opening develops the Aura.",
 				"rating": 4,
 				"flags": {},
@@ -48055,8 +48073,8 @@
 				"name": "Rival Resolve",
 				"num": 11479,
 				"gen": 9,
-				"desc": "On genuine entry, becomes regularly poisoned if status-free. Poison Heal prevents poison damage and restores 1/8 base max HP, including its Corrosive, Wasteland, Corrosive Mist and Murkwater field recovery. Only this passive recovery bypasses healing prevention; it cannot revive or exceed max HP. Incoming Poison-type attacks are at most 0.5x effective after offensive matchup overrides; immunity and stronger resistance remain. Dragon-type Drake Fang is not Poison.",
-				"shortDesc": "Poisons on entry; protected Poison Heal; Poison attacks are at most resisted.",
+				"desc": "Poison Heal prevents poison damage and restores 1/8 base max HP, including its Corrosive, Wasteland, Corrosive Mist and Murkwater field recovery. Only this passive recovery bypasses healing prevention; it cannot revive or exceed max HP. Incoming Poison-type attacks are at most 0.5x effective after offensive matchup overrides; immunity and stronger resistance remain. Dragon-type Drake Fang is not Poison.",
+				"shortDesc": "Heals 1/8 max HP from poison, even through Heal Block. Resists Poison attacks.",
 				"rating": 5,
 				"flags": {},
 				"isNonstandard": null
@@ -51091,8 +51109,8 @@
 				"name": "Toxic Armor",
 				"num": 10403,
 				"gen": 9,
-				"desc": "Poison doubles physical move power. While unpoisoned, Corrosive, Murkwater Surface and Wasteland grant 1.5x physical power. Battle Armor prevents critical hits, reduces attack damage by 20% where its field protection applies, grants +2 Defense when a foe lowers a stat, and grants +1 Defense on Fairy Tale entry.",
-				"shortDesc": "Toxic Boost + Battle Armor. Poison doubles physical power. Blocks critical hits.",
+				"desc": "On Mega Evolution, Zangoose poisons itself if it has no status. Poison doubles physical move power. While unpoisoned, Corrosive, Murkwater Surface and Wasteland grant 1.5x physical power. Battle Armor prevents critical hits, reduces attack damage by 20% where its field protection applies, grants +2 Defense when a foe lowers a stat, and grants +1 Defense on Fairy Tale entry.",
+				"shortDesc": "Toxic Boost + Battle Armor. Poisons Zangoose on Mega Evolution.",
 				"rating": 5,
 				"flags": {
 					"breakable": 1
@@ -53915,14 +53933,11 @@
 					"metronome": 1,
 					"pulse": 1
 				},
-				"desc": "Has a 10% chance to lower the target's Attack by 1 stage.",
-				"shortDesc": "10% chance to lower the target's Attack by 1.",
+				"desc": "Ice unless Fairy is super effective and has the better matchup. A 10% roll lowers Attack by one stage on an Ice hit or Sp. Atk on a Fairy hit.",
+				"shortDesc": "Ice or Fairy. 10% to lower Atk (Ice) or SpA (Fairy).",
 				"secondaries": [
 					{
-						"chance": 10,
-						"boosts": {
-							"atk": -1
-						}
+						"chance": 10
 					}
 				],
 				"hasSheerForceBoost": false
@@ -54660,10 +54675,11 @@
 				"flags": {
 					"protect": 1,
 					"mirror": 1,
-					"tail": 1
+					"tail": 1,
+					"bite": 1
 				},
-				"desc": "Sirius's move. Uses the user’s second current type, or its first if the second is Fairy, Dark, or absent. Uses the higher staged attacking stat, Special on ties. Damaging opposing HP blocks healing for 2 turns. Wasteland / Corrosive: Healing prevention lasts 3 turns instead of 2. Dragon's Den / Short-Circuit / New World / Starlight Arena: Power is 1.2×.",
-				"shortDesc": "Sirius's move. User-type, higher offense. Blocks healing for 2 turns.",
+				"desc": "Sirius's move. A bite and tail move. Uses the user’s second current type, or its first if the second is Fairy, Dark, or absent. Uses the higher staged attacking stat, Special on ties. Damaging opposing HP blocks healing for 2 turns. Wasteland / Corrosive: Healing prevention lasts 3 turns instead of 2. Dragon's Den / Short-Circuit / New World / Starlight Arena: Power is 1.2×.",
+				"shortDesc": "Sirius's move. Adaptive bite and tail move. Blocks healing for 2 turns.",
 				"hasSheerForceBoost": false,
 				"signatureCharacters": [
 					"sirius"
@@ -57314,7 +57330,7 @@
 				"type": "Fighting",
 				"category": "Physical",
 				"basePower": 100,
-				"accuracy": 80,
+				"accuracy": 85,
 				"critRatio": 2,
 				"pp": 5,
 				"priority": 0,
@@ -57325,8 +57341,8 @@
 					"mirror": 1,
 					"metronome": 1
 				},
-				"desc": "Has a higher chance for a critical hit.",
-				"shortDesc": "High critical hit ratio.",
+				"desc": "High critical-hit rate. Base accuracy rises to 100% if the target damaged the user with a contact move this turn.",
+				"shortDesc": "High crit. 100% base accuracy after contact from the target.",
 				"hasSheerForceBoost": false
 			},
 			"crosspoison": {
@@ -63221,8 +63237,8 @@
 				"flags": {
 					"metronome": 1
 				},
-				"desc": "For 5 turns, the weather becomes Hail. At the end of each turn except the last, all active Pokemon lose 1/16 of their maximum HP, rounded down, unless they are an Ice type or have the Ice Body, Magic Guard, Overcoat, or Snow Cloak Abilities. Lasts for 8 turns if the user is holding Icy Rock. Fails if the current weather is Hail.",
-				"shortDesc": "For 5 turns, hail crashes down.",
+				"desc": "Summons Hail. Each turn Hail remains active at turn end, exposed Pokémon lose 1/16 max HP, or 1/8 on Cold Eclipse. Ice and Ghost types are immune. Fairy Tale also protects Steel, Dragon and Fire types. Weather protection such as Overcoat or Safety Goggles prevents the damage. Normally lasts 5 turns, or 8 with Icy Rock.",
+				"shortDesc": "Hail chips 1/16 max HP each turn. Cold Eclipse doubles the damage.",
 				"hasSheerForceBoost": false
 			},
 			"hammerarm": {
@@ -65532,8 +65548,8 @@
 					"mirror": 1,
 					"metronome": 1
 				},
-				"desc": "Has a higher chance for a critical hit.",
-				"shortDesc": "High critical hit ratio.",
+				"desc": "High critical-hit rate. Always crits against a target with a positive Defense stage unless critical hits are prevented.",
+				"shortDesc": "High crit. Always crits against boosted Defense.",
 				"hasSheerForceBoost": false
 			},
 			"keelcutter": {
@@ -66700,10 +66716,11 @@
 					"protect": 1,
 					"mirror": 1,
 					"metronome": 1,
-					"bullet": 1
+					"bullet": 1,
+					"adaptivecategory": 1
 				},
-				"desc": "This move does not check accuracy.",
-				"shortDesc": "This move does not check accuracy.",
+				"desc": "Uses the higher staged attacking stat, Special on a tie. Becomes Electric against an airborne target if Electric has a better type matchup than Steel. Bypasses accuracy checks.",
+				"shortDesc": "Adaptive. Steel or Electric against airborne foes. Never misses.",
 				"hasSheerForceBoost": false
 			},
 			"magneticflux": {
@@ -69052,7 +69069,7 @@
 				"type": "Water",
 				"category": "Special",
 				"basePower": 65,
-				"accuracy": 85,
+				"accuracy": 95,
 				"critRatio": 1,
 				"pp": 10,
 				"priority": 0,
@@ -69063,16 +69080,8 @@
 					"metronome": 1,
 					"bullet": 1
 				},
-				"desc": "Has a 50% chance to lower the target's accuracy by 1 stage.",
-				"shortDesc": "50% chance to lower the target's accuracy by 1.",
-				"secondaries": [
-					{
-						"chance": 50,
-						"boosts": {
-							"accuracy": -1
-						}
-					}
-				],
+				"desc": "Clears the target’s positive evasion stages on hit. Wasteland also rolls its status effects.",
+				"shortDesc": "Clears the target’s positive evasion stages on hit.",
 				"hasSheerForceBoost": false
 			},
 			"octolock": {
@@ -72158,7 +72167,7 @@
 				"priority": 0,
 				"target": "all",
 				"flags": {},
-				"desc": "On an empty field without Rift Aura, creates full Rift Eclipse for 5 turns, or 8 with Amplifield Rock. Over another field, creates Rift Aura for the same duration without replacing the base field. If Rift Aura is already active, a successful use instead develops full Rift Eclipse, consuming the Aura and preserving its remaining turns; Rift Herald is not required. Does not refresh an existing full Rift Eclipse. Normal Aura, field and development restrictions apply; blocked development leaves the Aura intact.",
+				"desc": "On an empty field without Rift Aura, creates full Rift Eclipse for 5 turns, or 8 with Amplifield Rock. Over another field, creates Rift Aura for the same duration without replacing the base field. If Rift Aura is already active, a successful use instead develops full Rift Eclipse, consuming the Aura and preserving its remaining turns unless the underlying field is temporary, in which case its remaining turns plus two are used; Rift Herald is not required. Does not refresh an existing full Rift Eclipse. Normal Aura, field and development restrictions apply; blocked development leaves the Aura intact.",
 				"shortDesc": "Creates Rift Aura; another use develops Rift Eclipse.",
 				"hasSheerForceBoost": false
 			},
@@ -73911,12 +73920,11 @@
 					"mirror": 1,
 					"metronome": 1
 				},
-				"desc": "Has a 10% chance to confuse the target.",
-				"shortDesc": "10% chance to confuse the target.",
+				"desc": "Has a 20% chance to lower the higher of the target’s stage-adjusted Attack and Sp. Atk by one stage. Lowers Sp. Atk on a tie.",
+				"shortDesc": "20% to lower the target’s higher offense. Ties lower SpA.",
 				"secondaries": [
 					{
-						"chance": 10,
-						"volatileStatus": "confusion"
+						"chance": 20
 					}
 				],
 				"hasSheerForceBoost": false
@@ -74407,8 +74415,8 @@
 					"nonsky": 1,
 					"metronome": 1
 				},
-				"desc": "No additional effect.",
-				"shortDesc": "No additional effect.",
+				"desc": "Grounds an airborne target on hit until it switches out, like Smack Down.",
+				"shortDesc": "Grounds airborne targets on hit.",
 				"hasSheerForceBoost": false
 			},
 			"slash": {
@@ -75044,7 +75052,7 @@
 				"num": 32821,
 				"type": "Dragon",
 				"category": "Special",
-				"basePower": 125,
+				"basePower": 95,
 				"accuracy": 100,
 				"critRatio": 1,
 				"pp": 10,
@@ -78390,8 +78398,8 @@
 					"mirror": 1,
 					"metronome": 1
 				},
-				"desc": "Has a 20% chance to either burn, freeze, or paralyze the target. In Free-for-All battles, this move hits all adjacent foes at full power.",
-				"shortDesc": "20% status. FFA: hits all adjacent foes at full power.",
+				"desc": "Uses Fire, Ice or Electric if one is the unique strongest super-effective type against the chosen target. Otherwise it stays Normal. On hit, it has a 20% chance to burn (Fire), freeze (Ice), or paralyze (Electric). The Normal hit picks one of the three at random. In Free-for-All the same beam hits all adjacent foes at full power.",
+				"shortDesc": "Best unique Fire/Ice/Electric weakness, else Normal. 20% status.",
 				"secondaries": [
 					{
 						"chance": 20
@@ -79799,7 +79807,7 @@
 				"num": 33242,
 				"type": "Ghost",
 				"category": "Special",
-				"basePower": 95,
+				"basePower": 90,
 				"accuracy": 100,
 				"critRatio": 1,
 				"pp": 15,
@@ -79813,8 +79821,8 @@
 					"adaptivecategory": 1,
 					"megasignature": 1
 				},
-				"desc": "Uses the higher of the user's Attack and Sp. Atk. 95 power. Once per entry, hitting a foe with a disabled move lowers its Speed one stage.",
-				"shortDesc": "Adaptive. 95 power. Once per entry, hitting a foe with a disabled move lowers its Speed one stage.",
+				"desc": "Uses the higher of the user's Attack and Sp. Atk. Once per entry, hitting a foe with a disabled move lowers its Speed one stage.",
+				"shortDesc": "Adaptive. Once per entry, hitting a foe with a disabled move lowers its Speed one stage.",
 				"secondaries": [
 					{
 						"chance": 20,
@@ -88672,7 +88680,7 @@
 			"dredger": [],
 			"dreepyvanguard": [
 				"stalwart",
-				"technician"
+				"longreach"
 			],
 			"drizzle": [],
 			"drought": [],
@@ -91991,7 +91999,7 @@
 			"holycow": [],
 			"dreepyvanguard": [
 				"stalwart",
-				"technician"
+				"longreach"
 			],
 			"groundingtail": [],
 			"steelplumage": [],

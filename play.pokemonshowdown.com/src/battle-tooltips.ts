@@ -250,6 +250,7 @@ const STEEL_MOVE_POWER_ABILITIES: {[abilityName: string]: number} = {
 };
 
 class BattleTooltips {
+	static readonly matchupBeamMoves = new Set(['triattack', 'aurorabeam', 'magnetbomb']);
 	static getTypeAbilityWeakness(type: TypeName, ability: ID, dex: ModdedDex = Dex): number {
 		const effects = Dex.getAbilityEffects(ability, new Set<ID>(), dex);
 		const has = (id: string) => effects.has(toID(id));
@@ -823,7 +824,9 @@ class BattleTooltips {
 		const details: {adaptive?: boolean, target?: MoveTarget} = {};
 		let [moveType, category] = this.getMoveType(move, value, isZOrMax === 'maxmove' ? gmaxMove || true : undefined,
 			ordinary ? details : undefined);
-		if (move.id === 'ancestralwrath' && isZOrMax === 'zmove') moveType = move.type;
+		if (isZOrMax === 'zmove' && ['ancestralwrath', 'triattack', 'aurorabeam', 'magnetbomb'].includes(move.id)) {
+			moveType = move.type;
+		}
 		let categoryDiff = move.category !== category;
 		move = new Move(move.id, '', { ...move, category, target: requestTarget || details.target || move.target });
 
@@ -911,9 +914,11 @@ class BattleTooltips {
 			move = new Move(move.id, move.name, {...move, flags});
 		}
 
-		const typedTargets = ['ancestralwrath', 'greedgospel'].includes(move.id) ?
-			foeActive.filter(p => !!p && !p.fainted) : [];
-		const targetTypes = typedTargets.map(target => move.id === 'greedgospel' ?
+		const matchupBeam = ordinary && BattleTooltips.matchupBeamMoves.has(move.id) && this.battle.gameType !== 'freeforall';
+		const typedTargets = matchupBeam || ['ancestralwrath', 'greedgospel'].includes(move.id) ?
+			foeActive.filter((p): p is Pokemon => !!p && !p.fainted) : [];
+		const targetTypes = typedTargets.map(target => matchupBeam ?
+			this.getMoveType(move, value, undefined, undefined, target)[0] : move.id === 'greedgospel' ?
 			this.greedGospelType(serverPokemon, target) : this.ancestralWrathType(pokemon, serverPokemon, target));
 		const splitType = new Set(targetTypes).size > 1;
 		text += splitType ? Array.from(new Set(targetTypes), type => Dex.getTypeIcon(type)).join(' ') :
@@ -927,6 +932,14 @@ class BattleTooltips {
 			allySide: 'Your side', foeSide: 'Opposing side', all: 'Whole field', randomNormal: 'Random adjacent foe',
 		};
 		const targetLabel = targetLabels[move.target];
+		const learnedId = Dex.signatureFieldBases[move.id];
+		if (learnedId && pokemon.getSpecies(serverPokemon).isMega && isZOrMax !== 'zmove' && isZOrMax !== 'maxmove') {
+			const learned = this.battle.dex.moves.get(learnedId);
+			const megaAbility = this.battle.dex.abilities.get(pokemon.effectiveAbility(serverPokemon));
+			const power = Dex.getMovePowerLabel(learned);
+			text += '<p>From ' + BattleLog.escapeHTML(learned.name + (power ? ' (' + power + ')' : '')) +
+				(megaAbility.exists ? ' · Ability: ' + BattleLog.escapeHTML(megaAbility.name) : '') + '</p>';
+		}
 		const attackingStat = details.adaptive && category !== 'Status' ?
 			(category === 'Special' ? 'Sp. Atk' : move.overrideOffensiveStat === 'def' ? 'Defense' : 'Attack') : '';
 		if (targetLabel || attackingStat) {
@@ -995,8 +1008,9 @@ class BattleTooltips {
 			let difference = false;
 			let basePowers = [];
 			for (const active of foeActive) {
-				if (!active) continue;
-				value = this.getMoveBasePower(move, moveType, value, active);
+				if (!active || active.fainted) continue;
+				const targetType = matchupBeam ? targetTypes[typedTargets.indexOf(active)] : moveType;
+				value = this.getMoveBasePower(move, targetType, value, active);
 				basePower = '' + value;
 				if (prevBasePower === null) prevBasePower = basePower;
 				if (prevBasePower !== basePower) difference = true;
@@ -1010,8 +1024,8 @@ class BattleTooltips {
 			// Falls through to not to repeat code on showing the base power.
 		}
 		if (!showingMultipleBasePowers && category !== 'Status') {
-			let activeTarget = foeActive[0] || foeActive[1] || foeActive[2];
-			value = this.getMoveBasePower(move, moveType, value, activeTarget);
+			const activeTarget = foeActive.find(foe => foe && !foe.fainted);
+			value = this.getMoveBasePower(move, matchupBeam ? targetTypes[0] || moveType : moveType, value, activeTarget);
 			const printed = move.flags.megasignature && move.basePower && value.value !== move.basePower ?
 				move.basePower + ' → ' : '';
 			text += '<p>' + (isZOrMax === 'zmove' ? 'Current power' : 'Base power') + ': ' + printed + value + '</p>';
@@ -1418,6 +1432,28 @@ class BattleTooltips {
 		if (clientPokemon?.adaptation) text += this.renderAdaptation(clientPokemon.adaptation);
 		text += this.renderStats(clientPokemon, serverPokemon, !isActive);
 
+		if (serverPokemon?.moves?.length) {
+			const forme = clientPokemon?.getSpeciesForme(serverPokemon) || serverPokemon.speciesForme;
+			const species = this.battle.dex.species.get(forme);
+			const set = {species: species.name, item: serverPokemon.item};
+			const stone = this.battle.dex.items.get(set.item || '').megaStone;
+			const eligible = species.isMega || Dex.getStoneMegaForms(set, this.battle.dex)?.length ||
+				(typeof stone === 'object' && stone[species.name]) ||
+				(typeof stone === 'string' && stone && this.battle.dex.species.get(stone).baseSpecies === species.baseSpecies);
+			if (eligible) {
+				for (const id of serverPokemon.moves) {
+					const learned = this.battle.dex.moves.get(Dex.signatureFieldBases[id] || id);
+					for (const preview of Dex.getMegaMovePreviews(learned.id, set, this.battle.dex)) {
+						const fromPower = Dex.getMovePowerLabel(learned);
+						const toPower = Dex.getMovePowerLabel(preview.move);
+						text += '<p class="tooltip-section">' + BattleLog.escapeHTML(
+							learned.name + (fromPower ? ' (' + fromPower + ')' : '') + ' → ' + preview.move.name +
+							(toPower ? ' (' + toPower + ')' : '') + (preview.ability ? ' · ' + preview.ability : '')
+						) + '</p>';
+					}
+				}
+			}
+		}
 		if (serverPokemon && !isActive) {
 			// move list
 			text += `<p class="tooltip-section">`;
@@ -2128,9 +2164,19 @@ class BattleTooltips {
 		}
 		return bestType;
 	}
+	private typeMatchupScore(type: TypeName, target: Pokemon) {
+		let score = 0;
+		for (const defense of target.getTypeList()) {
+			const matchup = this.battle.dex.types.get(defense).damageTaken?.[type];
+			if (matchup === 3) return -Infinity;
+			if (matchup === 1) score++;
+			if (matchup === 2) score--;
+		}
+		return score;
+	}
 	getMoveType(
 		move: Move, value: ModifiableValue, forMaxMove?: boolean | Move,
-		details?: {adaptive?: boolean, target?: MoveTarget}
+		details?: {adaptive?: boolean, target?: MoveTarget}, chosenFoe?: Pokemon
 	): [TypeName, 'Physical' | 'Special' | 'Status'] {
 		const pokemon = value.pokemon;
 		const serverPokemon = value.serverPokemon;
@@ -2143,6 +2189,34 @@ class BattleTooltips {
 
 		let pokemonTypes = pokemon.getTypeList(serverPokemon);
 		value.reset();
+		let foe = chosenFoe;
+		if (!foe && BattleTooltips.matchupBeamMoves.has(move.id) && this.battle.gameType !== 'freeforall') {
+			const foes = pokemon.side.foe.active.filter((target): target is Pokemon => !!target && !target.fainted);
+			if (foes.length > 1 && !forMaxMove) {
+				const results = foes.map(target => this.getMoveType(move, value, undefined, details, target));
+				return [results.every(result => result[0] === results[0][0]) ? results[0][0] : '???', results[0][1]];
+			}
+			if (foes.length === 1) foe = foes[0];
+		}
+		if (foe && !foe.fainted) {
+			if (move.id === 'aurorabeam') {
+				const fairy = this.typeMatchupScore('Fairy', foe);
+				if (fairy > 0 && fairy > this.typeMatchupScore('Ice', foe)) moveType = 'Fairy';
+			} else if (move.id === 'magnetbomb' && !foe.isGrounded()) {
+				if (this.typeMatchupScore('Electric', foe) > this.typeMatchupScore('Steel', foe)) moveType = 'Electric';
+			} else if (move.id === 'triattack') {
+				let best = 0;
+				for (const type of ['Fire', 'Ice', 'Electric'] as const) {
+					const score = this.typeMatchupScore(type, foe);
+					if (score > best) {
+						best = score;
+						moveType = type;
+					} else if (score === best) {
+						moveType = 'Normal';
+					}
+				}
+			}
+		}
 		if (['ancestralwrath', 'greedgospel'].includes(move.id) && !forMaxMove) {
 			const foes = pokemon.side.foe.active.filter(p => p && !p.fainted);
 			const target = foes.length === 1 ? foes[0] : null;

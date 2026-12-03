@@ -431,7 +431,8 @@ class BattlePanel extends PSRoomPanel<BattleRoom> {
 			const battle = this.props.room.battle;
 			const calledMove = move.id === 'naturepower' ? BattleTooltips.getNaturePowerMove(battle) : null;
 			let moveType = calledMove?.type || move.type;
-			if (form || ['blacktestament', 'ancestralwrath', 'greedgospel'].includes(move.id)) {
+			if (form || BattleTooltips.matchupBeamMoves.has(move.id) ||
+				['blacktestament', 'ancestralwrath', 'greedgospel'].includes(move.id)) {
 				const slot = battle.mySide.n > 1 ? pokemonIndex + battle.pokemonControlled : pokemonIndex;
 				const pokemon = battle.nearSide.active[slot];
 				const own = request.side.pokemon[pokemonIndex];

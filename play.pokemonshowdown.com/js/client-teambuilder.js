@@ -1434,17 +1434,18 @@
 			} else {
 				(set.moves || []).forEach(function (name) {
 					var preview = Dex.getMegaMovePreview(name, set, dex);
-					if (preview) options.push({base: dex.moves.get(name).name, label: preview.label, move: preview.move});
+					if (preview) options.push({base: dex.moves.get(name).name, label: preview.label, move: preview.move, ability: preview.ability});
 				});
 			}
-			return Dex.getMegaMoveDetailGroups(options).map(function (group) {
+			return Dex.getMegaMoveDetailGroups(options, dex).map(function (group) {
 				var routes = group.routes.map(function (route) {
 					var adaptive = route.adaptive ? ' · <abbr title="' + BattleLog.escapeHTML(route.adaptive) + '">Adaptive</abbr>' : '';
 					return '<div class="mega-detail-route"><strong>' + BattleLog.escapeHTML(route.label) +
 						'</strong><span>' + BattleLog.escapeHTML(route.stats) + adaptive + '</span>' +
+						(route.ability ? '<span>Mega ability: ' + BattleLog.escapeHTML(route.ability) + '</span>' : '') +
 						'<p>' + BattleLog.escapeHTML(route.effect) + '</p></div>';
 				}).join('');
-				return '<div class="mega-route-group"><strong>' + BattleLog.escapeHTML(group.base) + '</strong><div class="mega-route-options">' + routes + '</div></div>';
+				return '<div class="mega-route-group"><strong>' + BattleLog.escapeHTML(group.base + (group.power ? ' · ' + group.power : '')) + '</strong><div class="mega-route-options">' + routes + '</div></div>';
 			}).join('');
 		},
 
