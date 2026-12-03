@@ -123331,7 +123331,7 @@ for (const [id, update] of Object.entries({
 			"Steel",
 		],
 		"passives": [
-			"rivalresolve",
+			"counterclaw",
 		],
 		"replaceAbilities": true,
 	},
@@ -130483,6 +130483,7 @@ const CUSTOM_ABILITY_DISPLAY_COMPONENTS: {[id: string]: string[]} = {
 		"raindish",
 	],
 	"rivalresolve": [],
+	"counterclaw": [],
 	"rivalmalice": [],
 	"twinfang": [
 		"rivalry",
@@ -135219,6 +135220,16 @@ Object.assign(CUSTOM_ABILITY_UPDATES, {
 		"gen": 8,
 		"desc": "When it is hit by an attack, the Speed of all other Pokemon on the field is lowered by 1 stage.",
 		"shortDesc": "If it is hit, it lowers the Speed of all other Pokemon on the field 1 stage.",
+		"rating": 2,
+		"flags": {},
+		"isNonstandard": null,
+	},
+	"counterclaw": {
+		"name": "Counterclaw",
+		"num": 47621,
+		"gen": 9,
+		"desc": "If a foe damages the user with a contact move, Crush Claw and Scar Claw gain one critical-hit stage against that foe for the rest of the turn. Repeated hits grant the same single bonus.",
+		"shortDesc": "Crush Claw and Scar Claw gain +1 critical-hit stage against a foe that hit the user with contact this turn.",
 		"rating": 2,
 		"flags": {},
 		"isNonstandard": null,
@@ -177346,6 +177357,7 @@ Object.assign(CUSTOM_ABILITY_COMPONENT_OVERRIDES, {
 	],
 	"costar": [],
 	"cottondown": [],
+	"counterclaw": [],
 	"cradleward": [
 		"sweetveil",
 	],
@@ -180487,6 +180499,7 @@ const SERVER_ABILITY_COMPONENTS: {[id: string]: readonly string[]} = {
 	],
 	"costar": [],
 	"cottondown": [],
+	"counterclaw": [],
 	"cradleward": [
 		"sweetveil",
 	],

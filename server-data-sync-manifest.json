@@ -1,8 +1,8 @@
 {
-	"sourceHead": "63d64c297a0a48497ad7508aebfa1287bcb9e6e4",
+	"sourceHead": "cc9dff3808b4f0ef4f7bc4733611d46e941554e1",
 	"base": "06fca838c",
-	"builtSourceFingerprint": "3c9805d0eb96e64ccc6c4958fd6c0693a6b5c7878d19a7423e2a689ff29fae81",
-	"sourceDataSHA256": "c8997a5dd11b611e487e7df88e199937e3a8c6344a2cc94ea10c95eca0090080",
+	"builtSourceFingerprint": "cabce54b07f64a37e33dcbdf13f1bbe5d1eb8f2fe11ed440ee64e2fcdc6f7f07",
+	"sourceDataSHA256": "cf8fd7b2fbcc26d298feb24c8a7573fe3f0dc82c433d652d847d3899e44cd293",
 	"files": [
 		"data/abilities.ts",
 		"data/ability-components.ts",
@@ -38079,7 +38079,7 @@
 					"Steel"
 				],
 				"passives": [
-					"rivalresolve"
+					"counterclaw"
 				],
 				"replaceAbilities": true
 			},
@@ -40910,6 +40910,16 @@
 				"gen": 8,
 				"desc": "When it is hit by an attack, the Speed of all other Pokemon on the field is lowered by 1 stage.",
 				"shortDesc": "If it is hit, it lowers the Speed of all other Pokemon on the field 1 stage.",
+				"rating": 2,
+				"flags": {},
+				"isNonstandard": null
+			},
+			"counterclaw": {
+				"name": "Counterclaw",
+				"num": 47621,
+				"gen": 9,
+				"desc": "If a foe damages the user with a contact move, Crush Claw and Scar Claw gain one critical-hit stage against that foe for the rest of the turn. Repeated hits grant the same single bonus.",
+				"shortDesc": "Crush Claw and Scar Claw gain +1 critical-hit stage against a foe that hit the user with contact this turn.",
 				"rating": 2,
 				"flags": {},
 				"isNonstandard": null
@@ -88490,6 +88500,7 @@
 			],
 			"costar": [],
 			"cottondown": [],
+			"counterclaw": [],
 			"cradleward": [
 				"sweetveil"
 			],
@@ -93555,6 +93566,7 @@
 				"raindish"
 			],
 			"rivalresolve": [],
+			"counterclaw": [],
 			"rivalmalice": [],
 			"twinfang": [
 				"rivalry"
