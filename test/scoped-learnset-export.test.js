@@ -4,6 +4,18 @@ const {BattleMoveSearch,DexSearch}=new Function(fs.readFileSync('play.pokemonsho
 const raw=require('../play.pokemonshowdown.com/data/learnsets').BattleLearnsets;
 const pairs=[['feraligatr','aquastep'],['gardevoirmega','darkvoid'],['froslassmega','bleakwindstorm'],['florgeswhite','magicpowder'],['typhlosionhisui','bitterblade'],['aegislashblade','tachyoncutter'],['gengargmax','spectralthief']];
 describe('Scoped Gen9 movepool removal export and ancestor search',()=>{
+ it('shows only the matching seasonal coverage move on each Sawsbuck', () => {
+  const seasons = {sawsbuck: 'aquastep', sawsbucksummer: 'blazekick', sawsbuckautumn: 'earthquake', sawsbuckwinter: 'tripleaxel'};
+  for (const [species, seasonalMove] of Object.entries(seasons)) {
+   const search = new BattleMoveSearch('move', 'gen9dragonsden', {species, moves: []});
+   const moves = new Set(search.getBaseResults().filter(row => row[0] === 'move').map(row => row[1]));
+   for (const move of ['stompingtantrum', ...Object.values(seasons)]) {
+    const legal = move === 'stompingtantrum' || move === seasonalMove;
+    assert.equal(search.canLearn(species, move), legal, species + '/' + move);
+    assert.equal(moves.has(move), legal, species + '/' + move);
+   }
+  }
+ });
  for(const [id,move]of pairs)it(id+' excludes '+move+' through picker ancestry',()=>{
   assert(!raw[id]?.learnset[move]);
   const search=new BattleMoveSearch('move','gen9doublesrockyfield',{species:id,ability:Object.values(Dex.species.get(id).abilities)[0],moves:[]});

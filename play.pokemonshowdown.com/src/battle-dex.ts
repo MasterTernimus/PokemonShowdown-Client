@@ -122941,11 +122941,11 @@ for (const [id, update] of Object.entries({
 		},
 		"baseStats": {
 			"hp": 83,
-			"atk": 145,
-			"def": 97,
+			"atk": 125,
+			"def": 115,
 			"spa": 70,
-			"spd": 80,
-			"spe": 120,
+			"spd": 102,
+			"spe": 100,
 		},
 		"types": [
 			"Normal",
@@ -189459,6 +189459,9 @@ const SERVER_GEN9_LEARNSET_EXCLUSIONS: {[id: string]: readonly string[]} = {
 		"rockslide",
 		"spikes",
 		"willowisp",
+		"blazekick",
+		"earthquake",
+		"tripleaxel",
 	],
 	"sawsbuckspring": [
 		"naturalgift",
@@ -189475,6 +189478,9 @@ const SERVER_GEN9_LEARNSET_EXCLUSIONS: {[id: string]: readonly string[]} = {
 		"rockslide",
 		"spikes",
 		"willowisp",
+		"blazekick",
+		"earthquake",
+		"tripleaxel",
 	],
 	"sawsbucksummer": [
 		"naturalgift",
@@ -189491,6 +189497,9 @@ const SERVER_GEN9_LEARNSET_EXCLUSIONS: {[id: string]: readonly string[]} = {
 		"rockslide",
 		"spikes",
 		"willowisp",
+		"aquastep",
+		"earthquake",
+		"tripleaxel",
 	],
 	"sawsbuckautumn": [
 		"naturalgift",
@@ -189507,6 +189516,9 @@ const SERVER_GEN9_LEARNSET_EXCLUSIONS: {[id: string]: readonly string[]} = {
 		"rockslide",
 		"spikes",
 		"willowisp",
+		"aquastep",
+		"blazekick",
+		"tripleaxel",
 	],
 	"sawsbuckwinter": [
 		"naturalgift",
@@ -189523,6 +189535,9 @@ const SERVER_GEN9_LEARNSET_EXCLUSIONS: {[id: string]: readonly string[]} = {
 		"rockslide",
 		"spikes",
 		"willowisp",
+		"aquastep",
+		"blazekick",
+		"earthquake",
 	],
 	"emolga": [
 		"naturalgift",

@@ -1,8 +1,8 @@
 {
-	"sourceHead": "c7bec721841002ace9ef6a6e36658a23910e0c2d",
+	"sourceHead": "cfb0d8410199ebd458ad0d5bda082ff4f82df30d",
 	"base": "06fca838c",
-	"builtSourceFingerprint": "dc47432b29a367e1107ee7665b40dfe7e4b776f867fd49fbf70003b669a13e52",
-	"sourceDataSHA256": "6996891c67fd0dce6ab21eb15d7712c0758819eb36536a8009e65db6bc083526",
+	"builtSourceFingerprint": "fa830b38cf3c1610d72a37a8ef6691f5c8ec4f7a46ff0f52761efaef30ee0b4b",
+	"sourceDataSHA256": "90793da0288c4575aa8668432d2b5497b36d6362f24032cddb2018e9e10149e9",
 	"files": [
 		"data/abilities.ts",
 		"data/ability-components.ts",
@@ -38098,11 +38098,11 @@
 				},
 				"baseStats": {
 					"hp": 83,
-					"atk": 145,
-					"def": 97,
+					"atk": 125,
+					"def": 115,
 					"spa": 70,
-					"spd": 80,
-					"spe": 120
+					"spd": 102,
+					"spe": 100
 				},
 				"types": [
 					"Normal",
@@ -99902,7 +99902,10 @@
 				"iciclecrash",
 				"rockslide",
 				"spikes",
-				"willowisp"
+				"willowisp",
+				"blazekick",
+				"earthquake",
+				"tripleaxel"
 			],
 			"sawsbuckspring": [
 				"naturalgift",
@@ -99918,7 +99921,10 @@
 				"iciclecrash",
 				"rockslide",
 				"spikes",
-				"willowisp"
+				"willowisp",
+				"blazekick",
+				"earthquake",
+				"tripleaxel"
 			],
 			"sawsbucksummer": [
 				"naturalgift",
@@ -99934,7 +99940,10 @@
 				"iciclecrash",
 				"rockslide",
 				"spikes",
-				"willowisp"
+				"willowisp",
+				"aquastep",
+				"earthquake",
+				"tripleaxel"
 			],
 			"sawsbuckautumn": [
 				"naturalgift",
@@ -99950,7 +99959,10 @@
 				"iciclecrash",
 				"rockslide",
 				"spikes",
-				"willowisp"
+				"willowisp",
+				"aquastep",
+				"blazekick",
+				"tripleaxel"
 			],
 			"sawsbuckwinter": [
 				"naturalgift",
@@ -99966,7 +99978,10 @@
 				"iciclecrash",
 				"rockslide",
 				"spikes",
-				"willowisp"
+				"willowisp",
+				"aquastep",
+				"blazekick",
+				"earthquake"
 			],
 			"emolga": [
 				"naturalgift",
