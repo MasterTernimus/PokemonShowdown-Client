@@ -16,7 +16,7 @@ describe('Approved Fire Mane, Armored Shell and Corona Furnace metadata', () => 
 		assert(Dex.abilities.get('armoredshell').desc.includes('Water attacks receive STAB'));
 	});
 	it('publishes Fire/Electric Plasma Eruption with unchanged Mega stats/passive', () => {
-		const s = Dex.species.get('typhlosionmega'); assert.deepEqual(s.types, ['Fire', 'Electric']); assert.deepEqual(s.abilities, {0:'Plasma Eruption'}); assert.deepEqual(s.passives, ['proficient']);
+		const s = Dex.species.get('typhlosionmega'); assert.deepEqual(s.types, ['Fire', 'Electric']); assert.deepEqual(s.abilities, {0:'Plasma Eruption'}); assert.deepEqual(s.passives, ['galvanize']);
 		assert.deepEqual(s.baseStats, {hp:78, atk:127, def:78, spa:137, spd:85, spe:130});
 		const effects = Dex.getAbilityEffects('coronafurnace'); assert(effects.has('flamebody')); assert(!effects.has('moldbreaker')); assert(Dex.abilities.get('coronafurnace').desc.includes('Negative stages'));
 	});

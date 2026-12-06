@@ -2671,6 +2671,7 @@ class BattleTooltips {
 			(move.id === 'crownrend' && target && target.boosts.def > 0)) {
 			value.set(100);
 		}
+		if (move.id === 'vigilflame' && target?.status === 'brn') value.set(120);
 		if (move.id === 'facade' && !['', 'slp', 'frz'].includes(pokemon.status)) {
 			value.modify(2, 'Facade + status');
 		}
@@ -3224,8 +3225,8 @@ class BattleTooltips {
 		if (pokemon.volatiles.worldaxis && move.category !== 'Status' && value.tryAbility('World Axis')) {
 			value.modify(1.5, 'World Axis charge');
 		}
-		if (pokemon.volatiles.undertowready && move.category !== 'Status' && move.flags.bite && value.tryAbility('Razor Current')) {
-			value.modify(1.3, 'Undertow Ready');
+		if ((pokemon.volatiles.bloodwakeready || pokemon.volatiles.undertowready) && move.category !== 'Status' && move.flags.bite && value.tryAbility('Razor Current')) {
+			value.modify(1.3, 'Bloodwake Ready');
 		}
 		if (pokemon.volatiles.chorusready && move.category !== 'Status' && move.flags.sound && value.tryAbility('Heavenly Chorus')) {
 			value.modify(1.25, 'Chorus Ready');

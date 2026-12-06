@@ -27,11 +27,12 @@ describe('Aevian Grief move picker', () => {
 		return search.getBaseResults().filter(row => row[0] === 'move').map(row => row[1]);
 	};
 
-	it('shows only the 72 allowed moves for Aevian Grief', () => {
+	it('shows only the 74 allowed moves for Aevian Grief', () => {
 		const moves = movesFor('Sigilyph', 'Aevian Grief');
-		assert.equal(moves.length, 72);
-		for (const id of ['frustration', 'moonblast', 'shadowball']) assert(moves.includes(id));
+		assert.equal(moves.length, 74);
+		for (const id of ['frustration', 'flashcannon', 'icebeam', 'irritation', 'shadowball']) assert(moves.includes(id));
 		for (const id of ['protect', 'quiverdance', 'uturn']) assert(!moves.includes(id));
+		assert(!moves.includes('moonblast'));
 		assert.deepEqual(movesFor('Sigilyph-Rejuv', 'Aevian Grief'), moves);
 		const search = new BattleMoveSearch('move', 'gen9nofieldsinglesgame', {
 			species: 'Sigilyph', ability: 'Aevian Grief', moves: [],

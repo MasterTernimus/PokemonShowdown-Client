@@ -18,9 +18,9 @@ describe('Rejuvenation signature generated data and move previews',()=>{
  });
  it('preserves static selected slots for all recipients',()=>{for(const[id,slots]of Object.entries(fixture.slots))assert.deepEqual(Dex.species.get(id).abilities,require('./fixtures/mega-approval-overlays').abilities(id,id==='galvantula'?{...slots,S:'Aevian Web'}:slots),id);});
  it('removed signatures are absent from all selected ability slots; Mega Seviper retains its passive',()=>{
-  const ids=Object.keys(fixture.learnsets);for(const[id,s]of Object.entries(BattlePokedex))for(const ability of Object.values(s.abilities||{}))assert(!ids.includes(toID(ability)) || (id==='seviper' && toID(ability)==='venamskiss'),id+'/'+ability);
-  for(const id of ids.filter(x=>x!=='venamskiss'))assert(!Dex.abilities.get(id).exists,id);
-  assert(Dex.abilities.get('venamskiss').exists);assert(Dex.getAbilityEffects('sirius').has('venamskiss'));assert(Dex.species.get('sevipermega').passives.includes('rivalmalice'));
+  const ids=Object.keys(fixture.learnsets);for(const[id,s]of Object.entries(BattlePokedex))for(const ability of Object.values(s.abilities||{}))assert(!ids.includes(toID(ability)),id+'/'+ability);
+  for(const id of ids)assert(!Dex.abilities.get(id).exists,id);
+  assert(Dex.abilities.get('venamsstrike').exists);assert(Dex.getAbilityEffects('sirius').has('venamsstrike'));assert(Dex.species.get('sevipermega').passives.includes('rivalmalice'));
  });
  for(const [ability,item,type]of [['No Ability','Flame Plate','Fire'],['No Ability','Charcoal','Normal'],['Aerilate','','Flying'],['Aerilate','Flame Plate','Fire'],['Klutz','Flame Plate','Normal']])it('Multipulse '+ability+'/'+item,()=>{const h=setup(ability,item);try{assert.equal(h.tips.getMoveType(Dex.moves.get('multipulse'),h.value())[0],type);}finally{h.battle.destroy();}});
  for(const id of ['feverpitch','spectralscream','barbedweb','bunrakubeatdown','lastrespects'])it(id+' uses staged stats with Special ties, ignoring ability stat multipliers',()=>{const h=setup('Huge Power');try{const m=Dex.moves.get(id);assert.equal(h.tips.getMoveType(m,h.value())[1],'Special');h.p.boosts.atk=1;assert.equal(h.tips.getMoveType(m,h.value())[1],'Physical');h.p.boosts.spa=1;assert.equal(h.tips.getMoveType(m,h.value())[1],'Special');}finally{h.battle.destroy();}});

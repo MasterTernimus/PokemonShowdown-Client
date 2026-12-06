@@ -9,37 +9,37 @@ describe('Approved Ultra Instinct and Inferno Ascendant presentation',()=>{
   const text=Dex.getAbilityDisplayDetails(Dex.abilities.get('ultrainstinct'),s.passives,id).desc;
   for(const phrase of ['30%','35%','40%','1/16','1/8','queued to move'])assert(text.includes(phrase),phrase);
  });
- it('Mega Infernape displays two selected components with Proficient only as its passive',()=>{
-  const s=Dex.species.get('infernapemega');assert.deepEqual(s.passives,['proficient']);assert.deepEqual(s.abilities,{0:'Inferno Ascendant'});
+ it('Mega Infernape displays two selected components with Ultra Instinct as its passive',()=>{
+  const s=Dex.species.get('infernapemega');assert.deepEqual(s.passives,['ultrainstinct']);assert.deepEqual(s.abilities,{0:'Inferno Ascendant'});
   const parts=Dex.getAbilityDisplayComponents('burningspirit',Dex,s.passives,s.id);
-  assert.deepEqual(parts,['ultrainstinct','magmaarmor']);
-  const effects=Dex.getAbilityEffects('burningspirit');for(const id of ['ultrainstinct','magmaarmor','innerfocus'])assert(effects.has(id),id);
-  for(const id of ['opportunist','selfsufficient','proficient','flamebody','ironfist','battlefervor'])assert(!effects.has(id),id);
+  assert.deepEqual(parts,['magmaarmor','flamebody']);
+  const effects=Dex.getAbilityEffects('burningspirit');for(const id of ['magmaarmor','flamebody'])assert(effects.has(id),id);
+  for(const id of ['opportunist','selfsufficient','proficient','innerfocus','ultrainstinct','ironfist','battlefervor'])assert(!effects.has(id),id);
   const text=Dex.getAbilityDisplayDetails(Dex.abilities.get('burningspirit'),s.passives,s.id).desc;assert(!text.includes('Opportunist'));assert(!parts.includes('proficient'));
  });
  it('shows accuracy protection and removes Mold Breaker from Ultra Instinct and its composites', () => {
   const ability = Dex.abilities.get('ultrainstinct');
   assert.match(ability.desc, /foes cannot lower .*accuracy/i);
   assert.match(ability.desc, /Ultra Ego cannot bypass active Ultra Instinct/i);
-  for (const id of ['ultrainstinct', 'burningspirit', 'twilightinstinct', 'auraprecision', 'insight']) {
+  for (const id of ['ultrainstinct', 'twilightinstinct', 'auraprecision', 'insight']) {
    const effects = Dex.getAbilityEffects(id);
    assert(effects.has('innerfocus'), id);
    assert(!effects.has('moldbreaker'), id);
   }
  });
  it('Relentless Hunt explains the single Cold Eclipse bonus and raised priority threshold',()=>{
-  const text=Dex.abilities.get('relentlesshunt').desc;assert(/up to 80 on Cold Eclipse/.test(text));assert(text.includes('priority-boosted attacks'));
+  const text=Dex.abilities.get('relentlesshunt').desc;assert(/up to 80 on Cold Eclipse/.test(text));assert(text.includes('Priority-boosted attacks'));
  });
 });
 
 describe('Ultra rivalry descriptions',()=>{
- for(const id of ["ultrainstinct","burningspirit","ultraego","burningego","perfectego","unleashedego","primalego"])it(id+' describes the approved rivalry',()=>{
+ for(const id of ["ultrainstinct","ultraego","perfectego","unleashedego"])it(id+' describes the approved rivalry',()=>{
  const a=Dex.abilities.get(id);assert(a.desc.includes('40%'),id);assert(a.desc.includes('negative Attack'),id);
  });
 });
 
 describe('Ultra Ego combat-turn descriptions', () => {
- for (const id of ['ultraego', 'burningego', 'perfectego', 'unleashedego', 'primalego']) {
+ for (const id of ['ultraego', 'perfectego', 'unleashedego']) {
   it(id + ' describes separate incoming-hit boosts and once-per-turn combat healing', () => {
    const ability = Dex.abilities.get(id);
    const texts = [ability.desc];

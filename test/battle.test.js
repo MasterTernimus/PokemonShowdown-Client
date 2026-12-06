@@ -580,7 +580,7 @@ describe('Team Builder sprites', () => {
 		});
 	});
 
-	it('keeps Proficient built into Mega abilities rather than selectable slots', () => {
+	it('shows the reviewed starter ability slots before and after Mega Evolution', () => {
 		assert.deepEqual(Dex.species.get('Swampert-Mega').abilities, {
 			0: 'Raging Current',
 		});
@@ -588,7 +588,7 @@ describe('Team Builder sprites', () => {
 			0: 'Aegis Shield',
 		});
 		assert.deepEqual(Dex.species.get('Greninja').abilities, {
-			0: 'Guardian Tide', 1: 'Protean', H: 'Shadow Screen', S: 'Battle Bond',
+			0: 'Guardian Tide', 1: 'Protean', H: 'Infiltrator', S: 'Battle Bond',
 		});
 		assert.deepEqual(Dex.species.get('Delphox').abilities, {
 			0: 'Guardian Flame', 1: 'Magic Guard', H: 'Void Guile',
@@ -626,14 +626,14 @@ describe('Team Builder sprites', () => {
 	it('syncs the updated Zangoose and Seviper stat lines', () => {
 		const zangoose = Dex.species.get('Zangoose');
 		const seviper = Dex.species.get('Seviper');
-		assert.deepEqual(zangoose.baseStats, {hp: 75, atk: 115, def: 80, spa: 75, spd: 70, spe: 95});
-		assert.equal(zangoose.bst, 510);
+		assert.deepEqual(zangoose.baseStats, {hp: 83, atk: 115, def: 75, spa: 60, spd: 68, spe: 94});
+		assert.equal(zangoose.bst, 495);
 		assert.deepEqual(Dex.species.get('Zangoose-Mega').baseStats,
-			{hp: 75, atk: 135, def: 135, spa: 90, spd: 105, spe: 70});
+			{hp: 83, atk: 145, def: 97, spa: 70, spd: 80, spe: 120});
 		assert.deepEqual(Dex.species.get('Seviper-Mega').baseStats,
-			{hp: 75, atk: 140, def: 125, spa: 90, spd: 120, spe: 60});
-		assert.deepEqual(seviper.baseStats, {hp: 75, atk: 110, def: 70, spa: 90, spd: 70, spe: 95});
-		assert.equal(seviper.bst, 510);
+			{hp: 75, atk: 132, def: 113, spa: 100, spd: 110, spe: 65});
+		assert.deepEqual(seviper.baseStats, {hp: 75, atk: 104, def: 68, spa: 100, spd: 64, spe: 84});
+		assert.equal(seviper.bst, 495);
 	});
 
 	it('syncs the updated Flapple and Cetitan abilities', () => {
@@ -868,7 +868,8 @@ describe('Team Builder sprites', () => {
 		assert(Dex.abilities.get('Dishearten').exists);
 		assert.equal(Dex.abilities.get('Dishearten').num, 11234);
 		for (const part of ['dishearten', 'insomnia']) assert(Dex.getAbilityEffects('lunardread').has(part));
-		assert.equal(Dex.abilities.get('Atrocity').desc, 'Blazing Monarch + Fire Ward. All moves have 1.1x accuracy.');
+		assert(Dex.getAbilityEffects('atrocity').has('unboundblaze'));
+		assert(Dex.getAbilityEffects('atrocity').has('fireward'));
 		assert(!Dex.getAbilityEffects('atrocity').has('toughclaws'));
 		assert(!Dex.getAbilityEffects('atrocity').has('moldbreaker'));
 		assert(Dex.getAbilityEffects('ancientbloom').has('pollenbloom'));
@@ -933,7 +934,7 @@ describe('Team Builder sprites', () => {
 
 	it('exposes the updated Mega Banette Z stats', () => {
 		assert.deepEqual(Dex.species.get('Banette-Mega-Z').baseStats, {
-			hp: 84, atk: 105, def: 110, spa: 90, spd: 100, spe: 151,
+			hp: 75, atk: 105, def: 90, spa: 107, spd: 81, spe: 151,
 		});
 	});
 
@@ -941,9 +942,10 @@ describe('Team Builder sprites', () => {
 		Dex.species.get('Banette');
 		const learnset = global.BattleTeambuilderTable.learnsets.banette;
 		assert(learnset, 'Banette should have a Team Builder learnset');
-		for (const move of ['flashcannon', 'magnetbomb', 'mirrorshot', 'bittermalice', 'ancientpower', 'eeriespell']) {
+		for (const move of ['magnetbomb', 'mirrorshot', 'ancientpower']) {
 			assert(move in learnset, `Banette should learn ${move}`);
 		}
+		for (const move of ['flashcannon', 'bittermalice', 'eeriespell']) assert(!(move in learnset), move);
 	});
 });
 

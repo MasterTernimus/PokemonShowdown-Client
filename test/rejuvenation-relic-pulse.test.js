@@ -13,9 +13,9 @@ describe('Approved event, Relic Armor and Pulse client parity', () => {
             assert(move.desc, ability);
             const learnsets = require('../play.pokemonshowdown.com/data/learnsets').BattleLearnsets;
             assert.deepEqual(learnsets[id].learnset[ability], ['9L1']);
-            if (ability !== 'venamskiss') assert(!Dex.abilities.get(ability).exists);
+            assert(!Dex.abilities.get(ability).exists);
             const rows = BattleAbilitySearch.prototype.getBaseResults.call({ dex: Dex, species: id, format: 'gen9nofieldsinglesgame' });
-            assert.equal(rows.some(r => r[0] === 'ability' && r[1] === ability), id === 'seviper' && ability === 'venamskiss');
+            assert.equal(rows.some(r => r[0] === 'ability' && r[1] === ability), false);
         });
     it('Chandelure keeps Soul Fire while Spectral Scream becomes a move', () => {
         const rows = BattleAbilitySearch.prototype.getBaseResults.call({ dex: Dex, species: 'chandelure', format: 'gen9nofieldsinglesgame' });
@@ -52,7 +52,7 @@ describe('Approved event, Relic Armor and Pulse client parity', () => {
         assert.equal(Dex.species.get('venusaur').abilities.S,undefined);
         assert(Dex.moves.get('uproot').exists);
         assert.deepEqual(require('../play.pokemonshowdown.com/data/learnsets').BattleLearnsets.venusaur.learnset.uproot, ['9L1']);
-        assert(Dex.abilities.get('venamskiss').exists);
+        assert(Dex.abilities.get('venamsstrike').exists);
         assert.deepEqual(Dex.species.get('sevipermega').passives, ['rivalmalice']);
     });
 });

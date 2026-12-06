@@ -28,6 +28,11 @@ describe('Mega signature battle forecasts', () => {
 		return tips.getMoveAccuracy(Dex.moves.get(id), new ModifiableValue(battle, user, own), target).value;
 	}
 
+	it('shows Vigil Flame at 120 power only against the burned target', () => {
+		foe.status = 'brn';
+		assert.equal(power('vigilflame', foe).value, 120);
+		assert.equal(power('vigilflame', other).value, 100);
+	});
 	it('applies Crown Rend, Strata Cannon and Crucible Coil to the correct Defense stage', () => {
 		foe.boosts.def = 1;
 		assert.equal(power('crownrend').value, 100);
@@ -128,15 +133,20 @@ describe('Mega signature battle forecasts', () => {
 			for (const name of ['battle-field-rules', 'battle-field-tooltips']) {
 				new Function(fs.readFileSync('play.pokemonshowdown.com/js/' + name + '.js', 'utf8'))();
 			}
-			for (const [id, type, basePower, ability] of [
-				['megasolcannon', 'Grass', 140, 'Verdant Eruption'], ['flarecannon', 'Fire', 130, 'Solar Eruption'],
+			for (const [id, type, basePower, ability, forme] of [
+				['megasolcannon', 'Grass', 140, 'Verdant Eruption', 'Meganium-Mega'],
+				['flarecannon', 'Fire', 130, 'Solar Eruption', 'Meganium-Mega-Y'],
 			]) {
 				const move = Dex.moves.get(id);
 				assert.equal(move.type, type);
 				battle.weather = 'raindance';
 				assert.equal(power(id).value, basePower / 2);
+				own.speciesForme = user.speciesForme = forme;
+				own.passives = Dex.species.get(forme).passives;
 				own.ability = user.ability = ability;
 				assert.equal(power(id).value, basePower);
+				own.speciesForme = user.speciesForme = 'Gengar-Mega';
+				own.passives = [];
 				own.ability = user.ability = 'No Ability';
 				battle.weather = '';
 				battle.pseudoWeather = [['Starlight Arena Terrain', 0, 0]];

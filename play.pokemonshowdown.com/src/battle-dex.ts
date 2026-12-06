@@ -102,6 +102,7 @@ const TEAM_PREVIEW_ANIMATIONS: {[path: string]: number[]} = {
 	"gen5ani/applin.gif": [41, 42],
 	"gen5ani/araquanid.gif": [84, 64],
 	"gen5ani/arbok.gif": [78, 75],
+	"gen5ani/arcanine-aevian.gif": [96, 96],
 	"gen5ani/arcanine.gif": [75, 69],
 	"gen5ani/arceus-bug.gif": [69, 82],
 	"gen5ani/arceus-dark.gif": [69, 82],
@@ -210,6 +211,7 @@ const TEAM_PREVIEW_ANIMATIONS: {[path: string]: number[]} = {
 	"gen5ani/cawmodore.gif": [80, 69],
 	"gen5ani/celebi.gif": [36, 63],
 	"gen5ani/celesteela.gif": [100, 117],
+	"gen5ani/chandelure-aevian.gif": [96, 96],
 	"gen5ani/chandelure.gif": [92, 90],
 	"gen5ani/chansey.gif": [59, 47],
 	"gen5ani/charizard.gif": [87, 89],
@@ -232,6 +234,7 @@ const TEAM_PREVIEW_ANIMATIONS: {[path: string]: number[]} = {
 	"gen5ani/cinderace-gmax.gif": [100, 100],
 	"gen5ani/clamperl.gif": [45, 42],
 	"gen5ani/clauncher.gif": [63, 35],
+	"gen5ani/clawitzer-mega.gif": [96, 96],
 	"gen5ani/clawitzer.gif": [118, 90],
 	"gen5ani/claydol.gif": [70, 72],
 	"gen5ani/clefable.gif": [54, 52],
@@ -418,6 +421,7 @@ const TEAM_PREVIEW_ANIMATIONS: {[path: string]: number[]} = {
 	"gen5ani/gardevoir-mega.gif": [96, 96],
 	"gen5ani/gardevoir.gif": [71, 77],
 	"gen5ani/gastly.gif": [67, 75],
+	"gen5ani/gastrodon-aevian.gif": [96, 96],
 	"gen5ani/gastrodon-east.gif": [58, 62],
 	"gen5ani/gastrodon.gif": [53, 61],
 	"gen5ani/genesect-burn.gif": [60, 71],
@@ -674,7 +678,9 @@ const TEAM_PREVIEW_ANIMATIONS: {[path: string]: number[]} = {
 	"gen5ani/mienshao.gif": [87, 70],
 	"gen5ani/mightyena.gif": [74, 64],
 	"gen5ani/milcery.gif": [96, 96],
+	"gen5ani/milotic-aevian.gif": [96, 96],
 	"gen5ani/milotic-f.gif": [86, 79],
+	"gen5ani/milotic-terajuma.gif": [96, 96],
 	"gen5ani/milotic.gif": [86, 78],
 	"gen5ani/miltank.gif": [58, 53],
 	"gen5ani/mimejr.gif": [45, 61],
@@ -721,6 +727,7 @@ const TEAM_PREVIEW_ANIMATIONS: {[path: string]: number[]} = {
 	"gen5ani/nincada.gif": [51, 28],
 	"gen5ani/ninetales.gif": [74, 73],
 	"gen5ani/ninjask.gif": [57, 51],
+	"gen5ani/noctowl-mega.gif": [104, 96],
 	"gen5ani/noctowl.gif": [44, 67],
 	"gen5ani/noivern.gif": [96, 96],
 	"gen5ani/nosepass.gif": [42, 46],
@@ -908,6 +915,7 @@ const TEAM_PREVIEW_ANIMATIONS: {[path: string]: number[]} = {
 	"gen5ani/sentret.gif": [50, 68],
 	"gen5ani/serperior.gif": [88, 74],
 	"gen5ani/servine.gif": [62, 58],
+	"gen5ani/seviper-mega.gif": [96, 96],
 	"gen5ani/seviper.gif": [102, 67],
 	"gen5ani/sewaddle.gif": [33, 36],
 	"gen5ani/sharpedo.gif": [72, 72],
@@ -971,6 +979,7 @@ const TEAM_PREVIEW_ANIMATIONS: {[path: string]: number[]} = {
 	"gen5ani/smoochum.gif": [31, 48],
 	"gen5ani/sneasel-f.gif": [55, 50],
 	"gen5ani/sneasel.gif": [58, 52],
+	"gen5ani/sneasler-aevian.gif": [96, 96],
 	"gen5ani/snivy.gif": [46, 39],
 	"gen5ani/snom.gif": [96, 96],
 	"gen5ani/snorlax.gif": [74, 75],
@@ -1210,8 +1219,46 @@ const TEAM_PREVIEW_ANIMATIONS: {[path: string]: number[]} = {
 	"gen5ani/yanmega.gif": [89, 95],
 	"gen5ani/yungoos.gif": [61, 37],
 	"gen5ani/yveltal.gif": [113, 104],
+	"gen5ani/za-absolmegaz.gif": [70, 77],
+	"gen5ani/za-barbaraclemega.gif": [96, 97],
+	"gen5ani/za-baxcaliburmega.gif": [132, 119],
+	"gen5ani/za-chandeluremega.gif": [96, 124],
+	"gen5ani/za-chesnaughtmega.gif": [162, 140],
+	"gen5ani/za-chimechomega.gif": [113, 102],
+	"gen5ani/za-crabominablemega.gif": [144, 115],
+	"gen5ani/za-darkraimega.gif": [143, 102],
+	"gen5ani/za-delphoxmega.gif": [149, 134],
+	"gen5ani/za-dragalgemega.gif": [167, 118],
+	"gen5ani/za-drampamega.gif": [103, 117],
+	"gen5ani/za-eelektrossmega.gif": [133, 98],
+	"gen5ani/za-emboarmega.gif": [128, 122],
+	"gen5ani/za-excadrillmega.gif": [159, 97],
+	"gen5ani/za-falinksmega.gif": [125, 92],
+	"gen5ani/za-floettemega.gif": [127, 139],
+	"gen5ani/za-garchompmegaz.gif": [138, 122],
+	"gen5ani/za-glimmoramega.gif": [124, 139],
+	"gen5ani/za-golisopodmega.gif": [98, 97],
+	"gen5ani/za-golurkmega.gif": [118, 104],
+	"gen5ani/za-greninjamega.gif": [93, 116],
+	"gen5ani/za-hawluchamega.gif": [107, 75],
+	"gen5ani/za-heatranmega.gif": [153, 125],
+	"gen5ani/za-lucariomegaz.gif": [75, 71],
+	"gen5ani/za-magearnamega.gif": [108, 89],
+	"gen5ani/za-malamarmega.gif": [155, 115],
+	"gen5ani/za-meowsticfmega.gif": [54, 99],
+	"gen5ani/za-pyroarmega.gif": [93, 100],
+	"gen5ani/za-raichumegax.gif": [130, 74],
+	"gen5ani/za-raichumegay.gif": [114, 93],
+	"gen5ani/za-scolipedemega.gif": [79, 113],
+	"gen5ani/za-scovillainmega.gif": [80, 85],
+	"gen5ani/za-scraftymega.gif": [66, 73],
+	"gen5ani/za-staraptormega.gif": [140, 137],
+	"gen5ani/za-tatsugiricurlymega.gif": [129, 108],
+	"gen5ani/za-zeraoramega.gif": [144, 140],
+	"gen5ani/za-zygardemega.gif": [122, 124],
 	"gen5ani/zacian.gif": [89, 82],
 	"gen5ani/zamazenta.gif": [82, 96],
+	"gen5ani/zangoose-mega.gif": [118, 96],
 	"gen5ani/zangoose.gif": [72, 67],
 	"gen5ani/zapdos.gif": [96, 71],
 	"gen5ani/zebstrika.gif": [74, 75],
@@ -1263,6 +1310,7 @@ const TEAM_PREVIEW_ANIMATIONS: {[path: string]: number[]} = {
 	"gen5ani-shiny/applin.gif": [41, 42],
 	"gen5ani-shiny/araquanid.gif": [84, 64],
 	"gen5ani-shiny/arbok.gif": [78, 75],
+	"gen5ani-shiny/arcanine-aevian.gif": [96, 96],
 	"gen5ani-shiny/arcanine.gif": [75, 69],
 	"gen5ani-shiny/arceus-bug.gif": [69, 82],
 	"gen5ani-shiny/arceus-dark.gif": [69, 82],
@@ -1371,6 +1419,7 @@ const TEAM_PREVIEW_ANIMATIONS: {[path: string]: number[]} = {
 	"gen5ani-shiny/cawmodore.gif": [80, 69],
 	"gen5ani-shiny/celebi.gif": [36, 63],
 	"gen5ani-shiny/celesteela.gif": [100, 117],
+	"gen5ani-shiny/chandelure-aevian.gif": [96, 96],
 	"gen5ani-shiny/chandelure.gif": [92, 90],
 	"gen5ani-shiny/chansey.gif": [59, 47],
 	"gen5ani-shiny/charizard.gif": [87, 89],
@@ -1392,6 +1441,7 @@ const TEAM_PREVIEW_ANIMATIONS: {[path: string]: number[]} = {
 	"gen5ani-shiny/cinderace-gmax.gif": [100, 100],
 	"gen5ani-shiny/clamperl.gif": [45, 42],
 	"gen5ani-shiny/clauncher.gif": [63, 35],
+	"gen5ani-shiny/clawitzer-mega.gif": [96, 96],
 	"gen5ani-shiny/clawitzer.gif": [118, 90],
 	"gen5ani-shiny/claydol.gif": [70, 72],
 	"gen5ani-shiny/clefable.gif": [54, 52],
@@ -1575,6 +1625,7 @@ const TEAM_PREVIEW_ANIMATIONS: {[path: string]: number[]} = {
 	"gen5ani-shiny/gardevoir-mega.gif": [96, 96],
 	"gen5ani-shiny/gardevoir.gif": [71, 77],
 	"gen5ani-shiny/gastly.gif": [67, 75],
+	"gen5ani-shiny/gastrodon-aevian.gif": [96, 96],
 	"gen5ani-shiny/gastrodon-east.gif": [58, 62],
 	"gen5ani-shiny/gastrodon.gif": [53, 61],
 	"gen5ani-shiny/genesect-burn.gif": [60, 71],
@@ -1831,7 +1882,9 @@ const TEAM_PREVIEW_ANIMATIONS: {[path: string]: number[]} = {
 	"gen5ani-shiny/mienshao.gif": [87, 70],
 	"gen5ani-shiny/mightyena.gif": [74, 64],
 	"gen5ani-shiny/milcery.gif": [43, 57],
+	"gen5ani-shiny/milotic-aevian.gif": [96, 96],
 	"gen5ani-shiny/milotic-f.gif": [86, 79],
+	"gen5ani-shiny/milotic-terajuma.gif": [96, 96],
 	"gen5ani-shiny/milotic.gif": [86, 78],
 	"gen5ani-shiny/miltank.gif": [58, 53],
 	"gen5ani-shiny/mimejr.gif": [45, 61],
@@ -1878,6 +1931,7 @@ const TEAM_PREVIEW_ANIMATIONS: {[path: string]: number[]} = {
 	"gen5ani-shiny/nincada.gif": [51, 28],
 	"gen5ani-shiny/ninetales.gif": [74, 73],
 	"gen5ani-shiny/ninjask.gif": [57, 51],
+	"gen5ani-shiny/noctowl-mega.gif": [104, 96],
 	"gen5ani-shiny/noctowl.gif": [44, 67],
 	"gen5ani-shiny/nosepass.gif": [42, 46],
 	"gen5ani-shiny/numel-f.gif": [48, 48],
@@ -2062,6 +2116,7 @@ const TEAM_PREVIEW_ANIMATIONS: {[path: string]: number[]} = {
 	"gen5ani-shiny/sentret.gif": [50, 68],
 	"gen5ani-shiny/serperior.gif": [88, 74],
 	"gen5ani-shiny/servine.gif": [62, 58],
+	"gen5ani-shiny/seviper-mega.gif": [96, 96],
 	"gen5ani-shiny/seviper.gif": [102, 67],
 	"gen5ani-shiny/sewaddle.gif": [33, 36],
 	"gen5ani-shiny/sharpedo.gif": [72, 72],
@@ -2125,6 +2180,7 @@ const TEAM_PREVIEW_ANIMATIONS: {[path: string]: number[]} = {
 	"gen5ani-shiny/smoochum.gif": [31, 48],
 	"gen5ani-shiny/sneasel-f.gif": [55, 50],
 	"gen5ani-shiny/sneasel.gif": [58, 52],
+	"gen5ani-shiny/sneasler-aevian.gif": [96, 96],
 	"gen5ani-shiny/snivy.gif": [46, 39],
 	"gen5ani-shiny/snom.gif": [37, 26],
 	"gen5ani-shiny/snorlax.gif": [74, 75],
@@ -2364,6 +2420,7 @@ const TEAM_PREVIEW_ANIMATIONS: {[path: string]: number[]} = {
 	"gen5ani-shiny/yveltal.gif": [113, 104],
 	"gen5ani-shiny/zacian.gif": [89, 82],
 	"gen5ani-shiny/zamazenta.gif": [82, 96],
+	"gen5ani-shiny/zangoose-mega.gif": [116, 96],
 	"gen5ani-shiny/zangoose.gif": [73, 67],
 	"gen5ani-shiny/zapdos.gif": [96, 71],
 	"gen5ani-shiny/zebstrika.gif": [74, 75],
@@ -2406,6 +2463,7 @@ const TEAM_PREVIEW_ANIMATIONS: {[path: string]: number[]} = {
 	"gen5ani-back/applin.gif": [37, 44],
 	"gen5ani-back/araquanid.gif": [82, 63],
 	"gen5ani-back/arbok.gif": [87, 73],
+	"gen5ani-back/arcanine-aevian.gif": [96, 96],
 	"gen5ani-back/arcanine.gif": [84, 70],
 	"gen5ani-back/arceus-bug.gif": [72, 86],
 	"gen5ani-back/arceus-dark.gif": [72, 86],
@@ -2508,6 +2566,7 @@ const TEAM_PREVIEW_ANIMATIONS: {[path: string]: number[]} = {
 	"gen5ani-back/cawmodore.gif": [90, 69],
 	"gen5ani-back/celebi.gif": [38, 66],
 	"gen5ani-back/celesteela.gif": [101, 117],
+	"gen5ani-back/chandelure-aevian.gif": [96, 96],
 	"gen5ani-back/chandelure.gif": [92, 90],
 	"gen5ani-back/chansey.gif": [68, 50],
 	"gen5ani-back/charizard.gif": [100, 85],
@@ -2529,6 +2588,7 @@ const TEAM_PREVIEW_ANIMATIONS: {[path: string]: number[]} = {
 	"gen5ani-back/cinderace-gmax.gif": [100, 100],
 	"gen5ani-back/clamperl.gif": [46, 43],
 	"gen5ani-back/clauncher.gif": [63, 35],
+	"gen5ani-back/clawitzer-mega.gif": [96, 96],
 	"gen5ani-back/clawitzer.gif": [111, 83],
 	"gen5ani-back/claydol.gif": [70, 72],
 	"gen5ani-back/clefable.gif": [57, 53],
@@ -2690,6 +2750,7 @@ const TEAM_PREVIEW_ANIMATIONS: {[path: string]: number[]} = {
 	"gen5ani-back/gardevoir-mega.gif": [96, 96],
 	"gen5ani-back/gardevoir.gif": [74, 77],
 	"gen5ani-back/gastly.gif": [64, 78],
+	"gen5ani-back/gastrodon-aevian.gif": [96, 96],
 	"gen5ani-back/gastrodon-east.gif": [53, 62],
 	"gen5ani-back/gastrodon.gif": [55, 62],
 	"gen5ani-back/genesect-burn.gif": [69, 70],
@@ -2913,7 +2974,9 @@ const TEAM_PREVIEW_ANIMATIONS: {[path: string]: number[]} = {
 	"gen5ani-back/mienfoo.gif": [39, 64],
 	"gen5ani-back/mienshao.gif": [80, 66],
 	"gen5ani-back/mightyena.gif": [78, 65],
+	"gen5ani-back/milotic-aevian.gif": [96, 96],
 	"gen5ani-back/milotic-f.gif": [93, 80],
+	"gen5ani-back/milotic-terajuma.gif": [100, 96],
 	"gen5ani-back/milotic.gif": [93, 80],
 	"gen5ani-back/miltank.gif": [58, 52],
 	"gen5ani-back/mimejr.gif": [48, 64],
@@ -2959,6 +3022,7 @@ const TEAM_PREVIEW_ANIMATIONS: {[path: string]: number[]} = {
 	"gen5ani-back/nincada.gif": [52, 29],
 	"gen5ani-back/ninetales.gif": [79, 66],
 	"gen5ani-back/ninjask.gif": [55, 47],
+	"gen5ani-back/noctowl-mega.gif": [108, 96],
 	"gen5ani-back/noctowl.gif": [40, 68],
 	"gen5ani-back/nosepass.gif": [40, 47],
 	"gen5ani-back/numel-f.gif": [48, 53],
@@ -3135,6 +3199,7 @@ const TEAM_PREVIEW_ANIMATIONS: {[path: string]: number[]} = {
 	"gen5ani-back/sentret.gif": [48, 65],
 	"gen5ani-back/serperior.gif": [81, 79],
 	"gen5ani-back/servine.gif": [59, 60],
+	"gen5ani-back/seviper-mega.gif": [96, 96],
 	"gen5ani-back/seviper.gif": [106, 69],
 	"gen5ani-back/sewaddle.gif": [33, 41],
 	"gen5ani-back/sharpedo.gif": [67, 72],
@@ -3194,6 +3259,7 @@ const TEAM_PREVIEW_ANIMATIONS: {[path: string]: number[]} = {
 	"gen5ani-back/smoochum.gif": [32, 50],
 	"gen5ani-back/sneasel-f.gif": [55, 50],
 	"gen5ani-back/sneasel.gif": [58, 52],
+	"gen5ani-back/sneasler-aevian.gif": [96, 96],
 	"gen5ani-back/snivy.gif": [48, 41],
 	"gen5ani-back/snom.gif": [37, 26],
 	"gen5ani-back/snorlax.gif": [78, 73],
@@ -3415,8 +3481,46 @@ const TEAM_PREVIEW_ANIMATIONS: {[path: string]: number[]} = {
 	"gen5ani-back/yanma.gif": [90, 50],
 	"gen5ani-back/yanmega.gif": [94, 88],
 	"gen5ani-back/yungoos.gif": [65, 39],
+	"gen5ani-back/za-absolmegaz.gif": [90, 89],
+	"gen5ani-back/za-barbaraclemega.gif": [92, 98],
+	"gen5ani-back/za-baxcaliburmega.gif": [134, 122],
+	"gen5ani-back/za-chandeluremega.gif": [96, 124],
+	"gen5ani-back/za-chesnaughtmega.gif": [125, 159],
+	"gen5ani-back/za-chimechomega.gif": [117, 103],
+	"gen5ani-back/za-crabominablemega.gif": [122, 110],
+	"gen5ani-back/za-darkraimega.gif": [132, 107],
+	"gen5ani-back/za-delphoxmega.gif": [150, 139],
+	"gen5ani-back/za-dragalgemega.gif": [153, 108],
+	"gen5ani-back/za-drampamega.gif": [120, 125],
+	"gen5ani-back/za-eelektrossmega.gif": [129, 112],
+	"gen5ani-back/za-emboarmega.gif": [127, 113],
+	"gen5ani-back/za-excadrillmega.gif": [112, 80],
+	"gen5ani-back/za-falinksmega.gif": [119, 92],
+	"gen5ani-back/za-floettemega.gif": [122, 139],
+	"gen5ani-back/za-garchompmegaz.gif": [159, 112],
+	"gen5ani-back/za-glimmoramega.gif": [143, 155],
+	"gen5ani-back/za-golisopodmega.gif": [102, 97],
+	"gen5ani-back/za-golurkmega.gif": [129, 103],
+	"gen5ani-back/za-greninjamega.gif": [93, 117],
+	"gen5ani-back/za-hawluchamega.gif": [107, 106],
+	"gen5ani-back/za-heatranmega.gif": [134, 126],
+	"gen5ani-back/za-lucariomegaz.gif": [67, 71],
+	"gen5ani-back/za-magearnamega.gif": [105, 89],
+	"gen5ani-back/za-malamarmega.gif": [159, 114],
+	"gen5ani-back/za-meowsticfmega.gif": [60, 96],
+	"gen5ani-back/za-pyroarmega.gif": [100, 101],
+	"gen5ani-back/za-raichumegax.gif": [121, 102],
+	"gen5ani-back/za-raichumegay.gif": [95, 84],
+	"gen5ani-back/za-scolipedemega.gif": [84, 103],
+	"gen5ani-back/za-scovillainmega.gif": [89, 79],
+	"gen5ani-back/za-scraftymega.gif": [67, 72],
+	"gen5ani-back/za-staraptormega.gif": [134, 130],
+	"gen5ani-back/za-tatsugiricurlymega.gif": [119, 77],
+	"gen5ani-back/za-zeraoramega.gif": [128, 139],
+	"gen5ani-back/za-zygardemega.gif": [108, 113],
 	"gen5ani-back/zacian.gif": [91, 85],
 	"gen5ani-back/zamazenta.gif": [94, 90],
+	"gen5ani-back/zangoose-mega.gif": [100, 96],
 	"gen5ani-back/zangoose.gif": [70, 64],
 	"gen5ani-back/zapdos.gif": [87, 74],
 	"gen5ani-back/zebstrika.gif": [72, 74],
@@ -3469,6 +3573,7 @@ const TEAM_PREVIEW_ANIMATIONS: {[path: string]: number[]} = {
 	"gen5ani-back-shiny/applin.gif": [37, 44],
 	"gen5ani-back-shiny/araquanid.gif": [82, 63],
 	"gen5ani-back-shiny/arbok.gif": [85, 71],
+	"gen5ani-back-shiny/arcanine-aevian.gif": [96, 96],
 	"gen5ani-back-shiny/arcanine.gif": [82, 68],
 	"gen5ani-back-shiny/arceus-bug.gif": [72, 86],
 	"gen5ani-back-shiny/arceus-dark.gif": [72, 86],
@@ -3571,6 +3676,7 @@ const TEAM_PREVIEW_ANIMATIONS: {[path: string]: number[]} = {
 	"gen5ani-back-shiny/cawmodore.gif": [90, 69],
 	"gen5ani-back-shiny/celebi.gif": [38, 66],
 	"gen5ani-back-shiny/celesteela.gif": [101, 117],
+	"gen5ani-back-shiny/chandelure-aevian.gif": [96, 96],
 	"gen5ani-back-shiny/chandelure.gif": [92, 90],
 	"gen5ani-back-shiny/chansey.gif": [66, 47],
 	"gen5ani-back-shiny/charizard.gif": [98, 83],
@@ -3591,6 +3697,7 @@ const TEAM_PREVIEW_ANIMATIONS: {[path: string]: number[]} = {
 	"gen5ani-back-shiny/cinderace-gmax.gif": [100, 100],
 	"gen5ani-back-shiny/clamperl.gif": [46, 43],
 	"gen5ani-back-shiny/clauncher.gif": [63, 35],
+	"gen5ani-back-shiny/clawitzer-mega.gif": [96, 96],
 	"gen5ani-back-shiny/clawitzer.gif": [111, 83],
 	"gen5ani-back-shiny/claydol.gif": [70, 72],
 	"gen5ani-back-shiny/clefable.gif": [55, 51],
@@ -3753,6 +3860,7 @@ const TEAM_PREVIEW_ANIMATIONS: {[path: string]: number[]} = {
 	"gen5ani-back-shiny/gardevoir-mega.gif": [96, 96],
 	"gen5ani-back-shiny/gardevoir.gif": [74, 77],
 	"gen5ani-back-shiny/gastly.gif": [64, 78],
+	"gen5ani-back-shiny/gastrodon-aevian.gif": [96, 96],
 	"gen5ani-back-shiny/gastrodon-east.gif": [53, 62],
 	"gen5ani-back-shiny/gastrodon.gif": [55, 62],
 	"gen5ani-back-shiny/genesect-burn.gif": [69, 70],
@@ -3975,7 +4083,9 @@ const TEAM_PREVIEW_ANIMATIONS: {[path: string]: number[]} = {
 	"gen5ani-back-shiny/mienfoo.gif": [39, 64],
 	"gen5ani-back-shiny/mienshao.gif": [80, 66],
 	"gen5ani-back-shiny/mightyena.gif": [78, 65],
+	"gen5ani-back-shiny/milotic-aevian.gif": [96, 96],
 	"gen5ani-back-shiny/milotic-f.gif": [93, 80],
+	"gen5ani-back-shiny/milotic-terajuma.gif": [102, 96],
 	"gen5ani-back-shiny/milotic.gif": [93, 80],
 	"gen5ani-back-shiny/miltank.gif": [56, 50],
 	"gen5ani-back-shiny/mimejr.gif": [48, 64],
@@ -4021,6 +4131,7 @@ const TEAM_PREVIEW_ANIMATIONS: {[path: string]: number[]} = {
 	"gen5ani-back-shiny/nincada.gif": [52, 29],
 	"gen5ani-back-shiny/ninetales.gif": [76, 64],
 	"gen5ani-back-shiny/ninjask.gif": [55, 47],
+	"gen5ani-back-shiny/noctowl-mega.gif": [108, 96],
 	"gen5ani-back-shiny/noctowl.gif": [40, 68],
 	"gen5ani-back-shiny/nosepass.gif": [40, 47],
 	"gen5ani-back-shiny/numel-f.gif": [48, 53],
@@ -4197,6 +4308,7 @@ const TEAM_PREVIEW_ANIMATIONS: {[path: string]: number[]} = {
 	"gen5ani-back-shiny/sentret.gif": [48, 65],
 	"gen5ani-back-shiny/serperior.gif": [81, 79],
 	"gen5ani-back-shiny/servine.gif": [59, 60],
+	"gen5ani-back-shiny/seviper-mega.gif": [96, 96],
 	"gen5ani-back-shiny/seviper.gif": [106, 69],
 	"gen5ani-back-shiny/sewaddle.gif": [33, 41],
 	"gen5ani-back-shiny/sharpedo.gif": [67, 72],
@@ -4256,6 +4368,7 @@ const TEAM_PREVIEW_ANIMATIONS: {[path: string]: number[]} = {
 	"gen5ani-back-shiny/smoochum.gif": [32, 49],
 	"gen5ani-back-shiny/sneasel-f.gif": [55, 50],
 	"gen5ani-back-shiny/sneasel.gif": [58, 52],
+	"gen5ani-back-shiny/sneasler-aevian.gif": [96, 96],
 	"gen5ani-back-shiny/snivy.gif": [48, 41],
 	"gen5ani-back-shiny/snom.gif": [37, 26],
 	"gen5ani-back-shiny/snorlax.gif": [75, 71],
@@ -4479,6 +4592,7 @@ const TEAM_PREVIEW_ANIMATIONS: {[path: string]: number[]} = {
 	"gen5ani-back-shiny/yungoos.gif": [65, 39],
 	"gen5ani-back-shiny/zacian.gif": [91, 85],
 	"gen5ani-back-shiny/zamazenta.gif": [94, 90],
+	"gen5ani-back-shiny/zangoose-mega.gif": [100, 96],
 	"gen5ani-back-shiny/zangoose.gif": [70, 64],
 	"gen5ani-back-shiny/zapdos.gif": [85, 72],
 	"gen5ani-back-shiny/zebstrika.gif": [72, 74],
@@ -10959,6 +11073,7 @@ const SPRITE_ASSET_DIMENSIONS: {[path: string]: number[]} = {
 	"gen5ani/applin.gif": [41, 42],
 	"gen5ani/araquanid.gif": [84, 64],
 	"gen5ani/arbok.gif": [78, 75],
+	"gen5ani/arcanine-aevian.gif": [96, 96],
 	"gen5ani/arcanine.gif": [75, 69],
 	"gen5ani/arceus-bug.gif": [69, 82],
 	"gen5ani/arceus-dark.gif": [69, 82],
@@ -11067,6 +11182,7 @@ const SPRITE_ASSET_DIMENSIONS: {[path: string]: number[]} = {
 	"gen5ani/cawmodore.gif": [80, 69],
 	"gen5ani/celebi.gif": [36, 63],
 	"gen5ani/celesteela.gif": [100, 117],
+	"gen5ani/chandelure-aevian.gif": [96, 96],
 	"gen5ani/chandelure.gif": [92, 90],
 	"gen5ani/chansey.gif": [59, 47],
 	"gen5ani/charizard.gif": [87, 89],
@@ -11089,6 +11205,7 @@ const SPRITE_ASSET_DIMENSIONS: {[path: string]: number[]} = {
 	"gen5ani/cinderace-gmax.gif": [100, 100],
 	"gen5ani/clamperl.gif": [45, 42],
 	"gen5ani/clauncher.gif": [63, 35],
+	"gen5ani/clawitzer-mega.gif": [96, 96],
 	"gen5ani/clawitzer.gif": [118, 90],
 	"gen5ani/claydol.gif": [70, 72],
 	"gen5ani/clefable.gif": [54, 52],
@@ -11280,6 +11397,7 @@ const SPRITE_ASSET_DIMENSIONS: {[path: string]: number[]} = {
 	"gen5ani/gardevoir.gif": [71, 77],
 	"gen5ani/gardevoirvoid-mega.gif": [96, 96],
 	"gen5ani/gastly.gif": [67, 75],
+	"gen5ani/gastrodon-aevian.gif": [96, 96],
 	"gen5ani/gastrodon-east.gif": [58, 62],
 	"gen5ani/gastrodon.gif": [53, 61],
 	"gen5ani/genesect-burn.gif": [60, 71],
@@ -11327,6 +11445,7 @@ const SPRITE_ASSET_DIMENSIONS: {[path: string]: number[]} = {
 	"gen5ani/graveler.gif": [71, 44],
 	"gen5ani/greattusk.gif": [98, 65],
 	"gen5ani/greninja-ash.gif": [96, 96],
+	"gen5ani/greninja-mega.gif": [96, 96],
 	"gen5ani/greninja.gif": [96, 96],
 	"gen5ani/grimer.gif": [66, 42],
 	"gen5ani/grimmsnarl.gif": [93, 80],
@@ -11537,7 +11656,9 @@ const SPRITE_ASSET_DIMENSIONS: {[path: string]: number[]} = {
 	"gen5ani/mienshao.gif": [87, 70],
 	"gen5ani/mightyena.gif": [74, 64],
 	"gen5ani/milcery.gif": [96, 96],
+	"gen5ani/milotic-aevian.gif": [96, 96],
 	"gen5ani/milotic-f.gif": [86, 79],
+	"gen5ani/milotic-terajuma.gif": [96, 96],
 	"gen5ani/milotic.gif": [86, 78],
 	"gen5ani/miltank.gif": [58, 53],
 	"gen5ani/mimejr.gif": [45, 61],
@@ -11584,6 +11705,7 @@ const SPRITE_ASSET_DIMENSIONS: {[path: string]: number[]} = {
 	"gen5ani/nincada.gif": [51, 28],
 	"gen5ani/ninetales.gif": [74, 73],
 	"gen5ani/ninjask.gif": [57, 51],
+	"gen5ani/noctowl-mega.gif": [104, 96],
 	"gen5ani/noctowl.gif": [44, 67],
 	"gen5ani/noivern.gif": [96, 96],
 	"gen5ani/nosepass.gif": [42, 46],
@@ -11771,6 +11893,7 @@ const SPRITE_ASSET_DIMENSIONS: {[path: string]: number[]} = {
 	"gen5ani/sentret.gif": [50, 68],
 	"gen5ani/serperior.gif": [88, 74],
 	"gen5ani/servine.gif": [62, 58],
+	"gen5ani/seviper-mega.gif": [96, 96],
 	"gen5ani/seviper.gif": [102, 67],
 	"gen5ani/sewaddle.gif": [33, 36],
 	"gen5ani/sharpedo.gif": [72, 72],
@@ -11834,6 +11957,7 @@ const SPRITE_ASSET_DIMENSIONS: {[path: string]: number[]} = {
 	"gen5ani/smoochum.gif": [31, 48],
 	"gen5ani/sneasel-f.gif": [55, 50],
 	"gen5ani/sneasel.gif": [58, 52],
+	"gen5ani/sneasler-aevian.gif": [96, 96],
 	"gen5ani/snivy.gif": [46, 39],
 	"gen5ani/snom.gif": [96, 96],
 	"gen5ani/snorlax.gif": [74, 75],
@@ -12074,8 +12198,46 @@ const SPRITE_ASSET_DIMENSIONS: {[path: string]: number[]} = {
 	"gen5ani/yanmega.gif": [89, 95],
 	"gen5ani/yungoos.gif": [61, 37],
 	"gen5ani/yveltal.gif": [113, 104],
+	"gen5ani/za-absolmegaz.gif": [70, 77],
+	"gen5ani/za-barbaraclemega.gif": [96, 97],
+	"gen5ani/za-baxcaliburmega.gif": [132, 119],
+	"gen5ani/za-chandeluremega.gif": [96, 124],
+	"gen5ani/za-chesnaughtmega.gif": [162, 140],
+	"gen5ani/za-chimechomega.gif": [113, 102],
+	"gen5ani/za-crabominablemega.gif": [144, 115],
+	"gen5ani/za-darkraimega.gif": [143, 102],
+	"gen5ani/za-delphoxmega.gif": [149, 134],
+	"gen5ani/za-dragalgemega.gif": [167, 118],
+	"gen5ani/za-drampamega.gif": [103, 117],
+	"gen5ani/za-eelektrossmega.gif": [133, 98],
+	"gen5ani/za-emboarmega.gif": [128, 122],
+	"gen5ani/za-excadrillmega.gif": [159, 97],
+	"gen5ani/za-falinksmega.gif": [125, 92],
+	"gen5ani/za-floettemega.gif": [127, 139],
+	"gen5ani/za-garchompmegaz.gif": [138, 122],
+	"gen5ani/za-glimmoramega.gif": [124, 139],
+	"gen5ani/za-golisopodmega.gif": [98, 97],
+	"gen5ani/za-golurkmega.gif": [118, 104],
+	"gen5ani/za-greninjamega.gif": [93, 116],
+	"gen5ani/za-hawluchamega.gif": [107, 75],
+	"gen5ani/za-heatranmega.gif": [153, 125],
+	"gen5ani/za-lucariomegaz.gif": [75, 71],
+	"gen5ani/za-magearnamega.gif": [108, 89],
+	"gen5ani/za-malamarmega.gif": [155, 115],
+	"gen5ani/za-meowsticfmega.gif": [54, 99],
+	"gen5ani/za-pyroarmega.gif": [93, 100],
+	"gen5ani/za-raichumegax.gif": [130, 74],
+	"gen5ani/za-raichumegay.gif": [114, 93],
+	"gen5ani/za-scolipedemega.gif": [79, 113],
+	"gen5ani/za-scovillainmega.gif": [80, 85],
+	"gen5ani/za-scraftymega.gif": [66, 73],
+	"gen5ani/za-staraptormega.gif": [140, 137],
+	"gen5ani/za-tatsugiricurlymega.gif": [129, 108],
+	"gen5ani/za-zeraoramega.gif": [144, 140],
+	"gen5ani/za-zygardemega.gif": [122, 124],
 	"gen5ani/zacian.gif": [89, 82],
 	"gen5ani/zamazenta.gif": [82, 96],
+	"gen5ani/zangoose-mega.gif": [118, 96],
 	"gen5ani/zangoose.gif": [72, 67],
 	"gen5ani/zapdos.gif": [96, 71],
 	"gen5ani/zebstrika.gif": [74, 75],
@@ -12128,6 +12290,7 @@ const SPRITE_ASSET_DIMENSIONS: {[path: string]: number[]} = {
 	"gen5ani-shiny/applin.gif": [41, 42],
 	"gen5ani-shiny/araquanid.gif": [84, 64],
 	"gen5ani-shiny/arbok.gif": [78, 75],
+	"gen5ani-shiny/arcanine-aevian.gif": [96, 96],
 	"gen5ani-shiny/arcanine.gif": [75, 69],
 	"gen5ani-shiny/arceus-bug.gif": [69, 82],
 	"gen5ani-shiny/arceus-dark.gif": [69, 82],
@@ -12236,6 +12399,7 @@ const SPRITE_ASSET_DIMENSIONS: {[path: string]: number[]} = {
 	"gen5ani-shiny/cawmodore.gif": [80, 69],
 	"gen5ani-shiny/celebi.gif": [36, 63],
 	"gen5ani-shiny/celesteela.gif": [100, 117],
+	"gen5ani-shiny/chandelure-aevian.gif": [96, 96],
 	"gen5ani-shiny/chandelure.gif": [92, 90],
 	"gen5ani-shiny/chansey.gif": [59, 47],
 	"gen5ani-shiny/charizard.gif": [87, 89],
@@ -12257,6 +12421,7 @@ const SPRITE_ASSET_DIMENSIONS: {[path: string]: number[]} = {
 	"gen5ani-shiny/cinderace-gmax.gif": [100, 100],
 	"gen5ani-shiny/clamperl.gif": [45, 42],
 	"gen5ani-shiny/clauncher.gif": [63, 35],
+	"gen5ani-shiny/clawitzer-mega.gif": [96, 96],
 	"gen5ani-shiny/clawitzer.gif": [118, 90],
 	"gen5ani-shiny/claydol.gif": [70, 72],
 	"gen5ani-shiny/clefable.gif": [54, 52],
@@ -12445,6 +12610,7 @@ const SPRITE_ASSET_DIMENSIONS: {[path: string]: number[]} = {
 	"gen5ani-shiny/gardevoir.gif": [71, 77],
 	"gen5ani-shiny/gardevoirvoid-mega.gif": [96, 96],
 	"gen5ani-shiny/gastly.gif": [67, 75],
+	"gen5ani-shiny/gastrodon-aevian.gif": [96, 96],
 	"gen5ani-shiny/gastrodon-east.gif": [58, 62],
 	"gen5ani-shiny/gastrodon.gif": [53, 61],
 	"gen5ani-shiny/genesect-burn.gif": [60, 71],
@@ -12703,7 +12869,9 @@ const SPRITE_ASSET_DIMENSIONS: {[path: string]: number[]} = {
 	"gen5ani-shiny/mienshao.gif": [87, 70],
 	"gen5ani-shiny/mightyena.gif": [74, 64],
 	"gen5ani-shiny/milcery.gif": [43, 57],
+	"gen5ani-shiny/milotic-aevian.gif": [96, 96],
 	"gen5ani-shiny/milotic-f.gif": [86, 79],
+	"gen5ani-shiny/milotic-terajuma.gif": [96, 96],
 	"gen5ani-shiny/milotic.gif": [86, 78],
 	"gen5ani-shiny/miltank.gif": [58, 53],
 	"gen5ani-shiny/mimejr.gif": [45, 61],
@@ -12750,6 +12918,7 @@ const SPRITE_ASSET_DIMENSIONS: {[path: string]: number[]} = {
 	"gen5ani-shiny/nincada.gif": [51, 28],
 	"gen5ani-shiny/ninetales.gif": [74, 73],
 	"gen5ani-shiny/ninjask.gif": [57, 51],
+	"gen5ani-shiny/noctowl-mega.gif": [104, 96],
 	"gen5ani-shiny/noctowl.gif": [44, 67],
 	"gen5ani-shiny/nosepass.gif": [42, 46],
 	"gen5ani-shiny/numel-f.gif": [48, 48],
@@ -12934,6 +13103,7 @@ const SPRITE_ASSET_DIMENSIONS: {[path: string]: number[]} = {
 	"gen5ani-shiny/sentret.gif": [50, 68],
 	"gen5ani-shiny/serperior.gif": [88, 74],
 	"gen5ani-shiny/servine.gif": [62, 58],
+	"gen5ani-shiny/seviper-mega.gif": [96, 96],
 	"gen5ani-shiny/seviper.gif": [102, 67],
 	"gen5ani-shiny/sewaddle.gif": [33, 36],
 	"gen5ani-shiny/sharpedo.gif": [72, 72],
@@ -12997,6 +13167,7 @@ const SPRITE_ASSET_DIMENSIONS: {[path: string]: number[]} = {
 	"gen5ani-shiny/smoochum.gif": [31, 48],
 	"gen5ani-shiny/sneasel-f.gif": [55, 50],
 	"gen5ani-shiny/sneasel.gif": [58, 52],
+	"gen5ani-shiny/sneasler-aevian.gif": [96, 96],
 	"gen5ani-shiny/snivy.gif": [46, 39],
 	"gen5ani-shiny/snom.gif": [37, 26],
 	"gen5ani-shiny/snorlax.gif": [74, 75],
@@ -13236,6 +13407,7 @@ const SPRITE_ASSET_DIMENSIONS: {[path: string]: number[]} = {
 	"gen5ani-shiny/yveltal.gif": [113, 104],
 	"gen5ani-shiny/zacian.gif": [89, 82],
 	"gen5ani-shiny/zamazenta.gif": [82, 96],
+	"gen5ani-shiny/zangoose-mega.gif": [116, 96],
 	"gen5ani-shiny/zangoose.gif": [73, 67],
 	"gen5ani-shiny/zapdos.gif": [96, 71],
 	"gen5ani-shiny/zebstrika.gif": [74, 75],
@@ -13279,6 +13451,7 @@ const SPRITE_ASSET_DIMENSIONS: {[path: string]: number[]} = {
 	"gen5ani-back/applin.gif": [37, 44],
 	"gen5ani-back/araquanid.gif": [82, 63],
 	"gen5ani-back/arbok.gif": [87, 73],
+	"gen5ani-back/arcanine-aevian.gif": [96, 96],
 	"gen5ani-back/arcanine.gif": [84, 70],
 	"gen5ani-back/arceus-bug.gif": [72, 86],
 	"gen5ani-back/arceus-dark.gif": [72, 86],
@@ -13381,6 +13554,7 @@ const SPRITE_ASSET_DIMENSIONS: {[path: string]: number[]} = {
 	"gen5ani-back/cawmodore.gif": [90, 69],
 	"gen5ani-back/celebi.gif": [38, 66],
 	"gen5ani-back/celesteela.gif": [101, 117],
+	"gen5ani-back/chandelure-aevian.gif": [96, 96],
 	"gen5ani-back/chandelure.gif": [92, 90],
 	"gen5ani-back/chansey.gif": [68, 50],
 	"gen5ani-back/charizard.gif": [100, 85],
@@ -13402,6 +13576,7 @@ const SPRITE_ASSET_DIMENSIONS: {[path: string]: number[]} = {
 	"gen5ani-back/cinderace-gmax.gif": [100, 100],
 	"gen5ani-back/clamperl.gif": [46, 43],
 	"gen5ani-back/clauncher.gif": [63, 35],
+	"gen5ani-back/clawitzer-mega.gif": [96, 96],
 	"gen5ani-back/clawitzer.gif": [111, 83],
 	"gen5ani-back/claydol.gif": [70, 72],
 	"gen5ani-back/clefable.gif": [57, 53],
@@ -13568,6 +13743,7 @@ const SPRITE_ASSET_DIMENSIONS: {[path: string]: number[]} = {
 	"gen5ani-back/gardevoir.gif": [74, 77],
 	"gen5ani-back/gardevoirvoid-mega.gif": [96, 96],
 	"gen5ani-back/gastly.gif": [64, 78],
+	"gen5ani-back/gastrodon-aevian.gif": [96, 96],
 	"gen5ani-back/gastrodon-east.gif": [53, 62],
 	"gen5ani-back/gastrodon.gif": [55, 62],
 	"gen5ani-back/genesect-burn.gif": [69, 70],
@@ -13609,6 +13785,7 @@ const SPRITE_ASSET_DIMENSIONS: {[path: string]: number[]} = {
 	"gen5ani-back/granbull.gif": [48, 60],
 	"gen5ani-back/graveler.gif": [65, 43],
 	"gen5ani-back/greninja-ash.gif": [96, 96],
+	"gen5ani-back/greninja-mega.gif": [96, 96],
 	"gen5ani-back/grimer.gif": [71, 46],
 	"gen5ani-back/grimmsnarl.gif": [85, 80],
 	"gen5ani-back/grotle.gif": [59, 62],
@@ -13792,7 +13969,9 @@ const SPRITE_ASSET_DIMENSIONS: {[path: string]: number[]} = {
 	"gen5ani-back/mienfoo.gif": [39, 64],
 	"gen5ani-back/mienshao.gif": [80, 66],
 	"gen5ani-back/mightyena.gif": [78, 65],
+	"gen5ani-back/milotic-aevian.gif": [96, 96],
 	"gen5ani-back/milotic-f.gif": [93, 80],
+	"gen5ani-back/milotic-terajuma.gif": [100, 96],
 	"gen5ani-back/milotic.gif": [93, 80],
 	"gen5ani-back/miltank.gif": [58, 52],
 	"gen5ani-back/mimejr.gif": [48, 64],
@@ -13838,6 +14017,7 @@ const SPRITE_ASSET_DIMENSIONS: {[path: string]: number[]} = {
 	"gen5ani-back/nincada.gif": [52, 29],
 	"gen5ani-back/ninetales.gif": [79, 66],
 	"gen5ani-back/ninjask.gif": [55, 47],
+	"gen5ani-back/noctowl-mega.gif": [108, 96],
 	"gen5ani-back/noctowl.gif": [40, 68],
 	"gen5ani-back/nosepass.gif": [40, 47],
 	"gen5ani-back/numel-f.gif": [48, 53],
@@ -14014,6 +14194,7 @@ const SPRITE_ASSET_DIMENSIONS: {[path: string]: number[]} = {
 	"gen5ani-back/sentret.gif": [48, 65],
 	"gen5ani-back/serperior.gif": [81, 79],
 	"gen5ani-back/servine.gif": [59, 60],
+	"gen5ani-back/seviper-mega.gif": [96, 96],
 	"gen5ani-back/seviper.gif": [106, 69],
 	"gen5ani-back/sewaddle.gif": [33, 41],
 	"gen5ani-back/sharpedo.gif": [67, 72],
@@ -14073,6 +14254,7 @@ const SPRITE_ASSET_DIMENSIONS: {[path: string]: number[]} = {
 	"gen5ani-back/smoochum.gif": [32, 50],
 	"gen5ani-back/sneasel-f.gif": [55, 50],
 	"gen5ani-back/sneasel.gif": [58, 52],
+	"gen5ani-back/sneasler-aevian.gif": [96, 96],
 	"gen5ani-back/snivy.gif": [48, 41],
 	"gen5ani-back/snom.gif": [37, 26],
 	"gen5ani-back/snorlax.gif": [78, 73],
@@ -14295,8 +14477,46 @@ const SPRITE_ASSET_DIMENSIONS: {[path: string]: number[]} = {
 	"gen5ani-back/yanma.gif": [90, 50],
 	"gen5ani-back/yanmega.gif": [94, 88],
 	"gen5ani-back/yungoos.gif": [65, 39],
+	"gen5ani-back/za-absolmegaz.gif": [90, 89],
+	"gen5ani-back/za-barbaraclemega.gif": [92, 98],
+	"gen5ani-back/za-baxcaliburmega.gif": [134, 122],
+	"gen5ani-back/za-chandeluremega.gif": [96, 124],
+	"gen5ani-back/za-chesnaughtmega.gif": [125, 159],
+	"gen5ani-back/za-chimechomega.gif": [117, 103],
+	"gen5ani-back/za-crabominablemega.gif": [122, 110],
+	"gen5ani-back/za-darkraimega.gif": [132, 107],
+	"gen5ani-back/za-delphoxmega.gif": [150, 139],
+	"gen5ani-back/za-dragalgemega.gif": [153, 108],
+	"gen5ani-back/za-drampamega.gif": [120, 125],
+	"gen5ani-back/za-eelektrossmega.gif": [129, 112],
+	"gen5ani-back/za-emboarmega.gif": [127, 113],
+	"gen5ani-back/za-excadrillmega.gif": [112, 80],
+	"gen5ani-back/za-falinksmega.gif": [119, 92],
+	"gen5ani-back/za-floettemega.gif": [122, 139],
+	"gen5ani-back/za-garchompmegaz.gif": [159, 112],
+	"gen5ani-back/za-glimmoramega.gif": [143, 155],
+	"gen5ani-back/za-golisopodmega.gif": [102, 97],
+	"gen5ani-back/za-golurkmega.gif": [129, 103],
+	"gen5ani-back/za-greninjamega.gif": [93, 117],
+	"gen5ani-back/za-hawluchamega.gif": [107, 106],
+	"gen5ani-back/za-heatranmega.gif": [134, 126],
+	"gen5ani-back/za-lucariomegaz.gif": [67, 71],
+	"gen5ani-back/za-magearnamega.gif": [105, 89],
+	"gen5ani-back/za-malamarmega.gif": [159, 114],
+	"gen5ani-back/za-meowsticfmega.gif": [60, 96],
+	"gen5ani-back/za-pyroarmega.gif": [100, 101],
+	"gen5ani-back/za-raichumegax.gif": [121, 102],
+	"gen5ani-back/za-raichumegay.gif": [95, 84],
+	"gen5ani-back/za-scolipedemega.gif": [84, 103],
+	"gen5ani-back/za-scovillainmega.gif": [89, 79],
+	"gen5ani-back/za-scraftymega.gif": [67, 72],
+	"gen5ani-back/za-staraptormega.gif": [134, 130],
+	"gen5ani-back/za-tatsugiricurlymega.gif": [119, 77],
+	"gen5ani-back/za-zeraoramega.gif": [128, 139],
+	"gen5ani-back/za-zygardemega.gif": [108, 113],
 	"gen5ani-back/zacian.gif": [91, 85],
 	"gen5ani-back/zamazenta.gif": [94, 90],
+	"gen5ani-back/zangoose-mega.gif": [100, 96],
 	"gen5ani-back/zangoose.gif": [70, 64],
 	"gen5ani-back/zapdos.gif": [87, 74],
 	"gen5ani-back/zebstrika.gif": [72, 74],
@@ -14350,6 +14570,7 @@ const SPRITE_ASSET_DIMENSIONS: {[path: string]: number[]} = {
 	"gen5ani-back-shiny/applin.gif": [37, 44],
 	"gen5ani-back-shiny/araquanid.gif": [82, 63],
 	"gen5ani-back-shiny/arbok.gif": [85, 71],
+	"gen5ani-back-shiny/arcanine-aevian.gif": [96, 96],
 	"gen5ani-back-shiny/arcanine.gif": [82, 68],
 	"gen5ani-back-shiny/arceus-bug.gif": [72, 86],
 	"gen5ani-back-shiny/arceus-dark.gif": [72, 86],
@@ -14452,6 +14673,7 @@ const SPRITE_ASSET_DIMENSIONS: {[path: string]: number[]} = {
 	"gen5ani-back-shiny/cawmodore.gif": [90, 69],
 	"gen5ani-back-shiny/celebi.gif": [38, 66],
 	"gen5ani-back-shiny/celesteela.gif": [101, 117],
+	"gen5ani-back-shiny/chandelure-aevian.gif": [96, 96],
 	"gen5ani-back-shiny/chandelure.gif": [92, 90],
 	"gen5ani-back-shiny/chansey.gif": [66, 47],
 	"gen5ani-back-shiny/charizard.gif": [98, 83],
@@ -14472,6 +14694,7 @@ const SPRITE_ASSET_DIMENSIONS: {[path: string]: number[]} = {
 	"gen5ani-back-shiny/cinderace-gmax.gif": [100, 100],
 	"gen5ani-back-shiny/clamperl.gif": [46, 43],
 	"gen5ani-back-shiny/clauncher.gif": [63, 35],
+	"gen5ani-back-shiny/clawitzer-mega.gif": [96, 96],
 	"gen5ani-back-shiny/clawitzer.gif": [111, 83],
 	"gen5ani-back-shiny/claydol.gif": [70, 72],
 	"gen5ani-back-shiny/clefable.gif": [55, 51],
@@ -14639,6 +14862,7 @@ const SPRITE_ASSET_DIMENSIONS: {[path: string]: number[]} = {
 	"gen5ani-back-shiny/gardevoir.gif": [74, 77],
 	"gen5ani-back-shiny/gardevoirvoid-mega.gif": [96, 96],
 	"gen5ani-back-shiny/gastly.gif": [64, 78],
+	"gen5ani-back-shiny/gastrodon-aevian.gif": [96, 96],
 	"gen5ani-back-shiny/gastrodon-east.gif": [53, 62],
 	"gen5ani-back-shiny/gastrodon.gif": [55, 62],
 	"gen5ani-back-shiny/genesect-burn.gif": [69, 70],
@@ -14863,7 +15087,9 @@ const SPRITE_ASSET_DIMENSIONS: {[path: string]: number[]} = {
 	"gen5ani-back-shiny/mienfoo.gif": [39, 64],
 	"gen5ani-back-shiny/mienshao.gif": [80, 66],
 	"gen5ani-back-shiny/mightyena.gif": [78, 65],
+	"gen5ani-back-shiny/milotic-aevian.gif": [96, 96],
 	"gen5ani-back-shiny/milotic-f.gif": [93, 80],
+	"gen5ani-back-shiny/milotic-terajuma.gif": [102, 96],
 	"gen5ani-back-shiny/milotic.gif": [93, 80],
 	"gen5ani-back-shiny/miltank.gif": [56, 50],
 	"gen5ani-back-shiny/mimejr.gif": [48, 64],
@@ -14909,6 +15135,7 @@ const SPRITE_ASSET_DIMENSIONS: {[path: string]: number[]} = {
 	"gen5ani-back-shiny/nincada.gif": [52, 29],
 	"gen5ani-back-shiny/ninetales.gif": [76, 64],
 	"gen5ani-back-shiny/ninjask.gif": [55, 47],
+	"gen5ani-back-shiny/noctowl-mega.gif": [108, 96],
 	"gen5ani-back-shiny/noctowl.gif": [40, 68],
 	"gen5ani-back-shiny/nosepass.gif": [40, 47],
 	"gen5ani-back-shiny/numel-f.gif": [48, 53],
@@ -15085,6 +15312,7 @@ const SPRITE_ASSET_DIMENSIONS: {[path: string]: number[]} = {
 	"gen5ani-back-shiny/sentret.gif": [48, 65],
 	"gen5ani-back-shiny/serperior.gif": [81, 79],
 	"gen5ani-back-shiny/servine.gif": [59, 60],
+	"gen5ani-back-shiny/seviper-mega.gif": [96, 96],
 	"gen5ani-back-shiny/seviper.gif": [106, 69],
 	"gen5ani-back-shiny/sewaddle.gif": [33, 41],
 	"gen5ani-back-shiny/sharpedo.gif": [67, 72],
@@ -15144,6 +15372,7 @@ const SPRITE_ASSET_DIMENSIONS: {[path: string]: number[]} = {
 	"gen5ani-back-shiny/smoochum.gif": [32, 49],
 	"gen5ani-back-shiny/sneasel-f.gif": [55, 50],
 	"gen5ani-back-shiny/sneasel.gif": [58, 52],
+	"gen5ani-back-shiny/sneasler-aevian.gif": [96, 96],
 	"gen5ani-back-shiny/snivy.gif": [48, 41],
 	"gen5ani-back-shiny/snom.gif": [37, 26],
 	"gen5ani-back-shiny/snorlax.gif": [75, 71],
@@ -15367,6 +15596,7 @@ const SPRITE_ASSET_DIMENSIONS: {[path: string]: number[]} = {
 	"gen5ani-back-shiny/yungoos.gif": [65, 39],
 	"gen5ani-back-shiny/zacian.gif": [91, 85],
 	"gen5ani-back-shiny/zamazenta.gif": [94, 90],
+	"gen5ani-back-shiny/zangoose-mega.gif": [100, 96],
 	"gen5ani-back-shiny/zangoose.gif": [70, 64],
 	"gen5ani-back-shiny/zapdos.gif": [85, 72],
 	"gen5ani-back-shiny/zebstrika.gif": [72, 74],
@@ -32425,6 +32655,7 @@ const SPRITE_IMAGE_METRICS: {[path: string]: number[]} = {
 	"gen5ani/applin.gif": [41, 42, 0, 0, 41, 42, 1],
 	"gen5ani/araquanid.gif": [84, 64, 0, 0, 84, 64, 1],
 	"gen5ani/arbok.gif": [78, 75, 0, 0, 78, 75, 1],
+	"gen5ani/arcanine-aevian.gif": [96, 96, 0, 0, 96, 96, 1],
 	"gen5ani/arcanine.gif": [75, 69, 0, 0, 75, 69, 1],
 	"gen5ani/arceus-bug.gif": [69, 82, 0, 0, 69, 82, 1],
 	"gen5ani/arceus-dark.gif": [69, 82, 0, 0, 69, 82, 1],
@@ -32533,6 +32764,7 @@ const SPRITE_IMAGE_METRICS: {[path: string]: number[]} = {
 	"gen5ani/cawmodore.gif": [80, 69, 0, 0, 80, 69, 1],
 	"gen5ani/celebi.gif": [36, 63, 0, 0, 36, 63, 1],
 	"gen5ani/celesteela.gif": [100, 117, 0, 0, 100, 117, 1],
+	"gen5ani/chandelure-aevian.gif": [96, 96, 0, 0, 96, 96, 1],
 	"gen5ani/chandelure.gif": [92, 90, 0, 0, 92, 90, 1],
 	"gen5ani/chansey.gif": [59, 47, 0, 0, 59, 47, 1],
 	"gen5ani/charizard.gif": [87, 89, 0, 0, 87, 89, 1],
@@ -32555,6 +32787,7 @@ const SPRITE_IMAGE_METRICS: {[path: string]: number[]} = {
 	"gen5ani/cinderace-gmax.gif": [100, 100, 0, 0, 100, 100, 1],
 	"gen5ani/clamperl.gif": [45, 42, 0, 0, 45, 42, 1],
 	"gen5ani/clauncher.gif": [63, 35, 0, 0, 63, 35, 1],
+	"gen5ani/clawitzer-mega.gif": [96, 96, 0, 0, 96, 96, 1],
 	"gen5ani/clawitzer.gif": [118, 90, 0, 0, 118, 90, 1],
 	"gen5ani/claydol.gif": [70, 72, 0, 0, 70, 72, 1],
 	"gen5ani/clefable.gif": [54, 52, 0, 0, 54, 52, 1],
@@ -32746,6 +32979,7 @@ const SPRITE_IMAGE_METRICS: {[path: string]: number[]} = {
 	"gen5ani/gardevoir.gif": [71, 77, 0, 0, 71, 77, 1],
 	"gen5ani/gardevoirvoid-mega.gif": [96, 96, 5, 4, 86, 88, 1],
 	"gen5ani/gastly.gif": [67, 75, 0, 0, 67, 75, 1],
+	"gen5ani/gastrodon-aevian.gif": [96, 96, 0, 0, 96, 96, 1],
 	"gen5ani/gastrodon-east.gif": [58, 62, 0, 0, 58, 62, 1],
 	"gen5ani/gastrodon.gif": [53, 61, 0, 0, 53, 61, 1],
 	"gen5ani/genesect-burn.gif": [60, 71, 0, 0, 60, 71, 1],
@@ -32793,6 +33027,7 @@ const SPRITE_IMAGE_METRICS: {[path: string]: number[]} = {
 	"gen5ani/graveler.gif": [71, 44, 0, 0, 71, 44, 1],
 	"gen5ani/greattusk.gif": [98, 65, 0, 0, 98, 65, 1],
 	"gen5ani/greninja-ash.gif": [96, 96, 8, 11, 79, 74, 1],
+	"gen5ani/greninja-mega.gif": [96, 96, 14, 4, 69, 88, 1],
 	"gen5ani/greninja.gif": [96, 96, 0, 0, 96, 96, 1],
 	"gen5ani/grimer.gif": [66, 42, 0, 0, 66, 42, 1],
 	"gen5ani/grimmsnarl.gif": [93, 80, 0, 0, 93, 80, 1],
@@ -33003,7 +33238,9 @@ const SPRITE_IMAGE_METRICS: {[path: string]: number[]} = {
 	"gen5ani/mienshao.gif": [87, 70, 0, 0, 87, 70, 1],
 	"gen5ani/mightyena.gif": [74, 64, 0, 0, 74, 64, 1],
 	"gen5ani/milcery.gif": [96, 96, 0, 0, 96, 96, 1],
+	"gen5ani/milotic-aevian.gif": [96, 96, 0, 0, 96, 96, 1],
 	"gen5ani/milotic-f.gif": [86, 79, 0, 0, 86, 79, 1],
+	"gen5ani/milotic-terajuma.gif": [96, 96, 0, 0, 96, 96, 1],
 	"gen5ani/milotic.gif": [86, 78, 0, 0, 86, 78, 1],
 	"gen5ani/miltank.gif": [58, 53, 0, 0, 58, 53, 1],
 	"gen5ani/mimejr.gif": [45, 61, 0, 0, 45, 61, 1],
@@ -33050,6 +33287,7 @@ const SPRITE_IMAGE_METRICS: {[path: string]: number[]} = {
 	"gen5ani/nincada.gif": [51, 28, 0, 0, 51, 28, 1],
 	"gen5ani/ninetales.gif": [74, 73, 0, 0, 74, 73, 1],
 	"gen5ani/ninjask.gif": [57, 51, 0, 0, 57, 51, 1],
+	"gen5ani/noctowl-mega.gif": [104, 96, 0, 0, 104, 96, 1],
 	"gen5ani/noctowl.gif": [44, 67, 0, 0, 44, 67, 1],
 	"gen5ani/noivern.gif": [96, 96, 0, 0, 96, 96, 1],
 	"gen5ani/nosepass.gif": [42, 46, 0, 0, 42, 46, 1],
@@ -33237,6 +33475,7 @@ const SPRITE_IMAGE_METRICS: {[path: string]: number[]} = {
 	"gen5ani/sentret.gif": [50, 68, 0, 0, 50, 68, 1],
 	"gen5ani/serperior.gif": [88, 74, 0, 0, 88, 74, 1],
 	"gen5ani/servine.gif": [62, 58, 0, 0, 62, 58, 1],
+	"gen5ani/seviper-mega.gif": [96, 96, 0, 0, 96, 96, 1],
 	"gen5ani/seviper.gif": [102, 67, 0, 0, 102, 67, 1],
 	"gen5ani/sewaddle.gif": [33, 36, 0, 0, 33, 36, 1],
 	"gen5ani/sharpedo.gif": [72, 72, 0, 0, 72, 72, 1],
@@ -33300,6 +33539,7 @@ const SPRITE_IMAGE_METRICS: {[path: string]: number[]} = {
 	"gen5ani/smoochum.gif": [31, 48, 0, 0, 31, 48, 1],
 	"gen5ani/sneasel-f.gif": [55, 50, 0, 0, 55, 50, 1],
 	"gen5ani/sneasel.gif": [58, 52, 0, 0, 58, 52, 1],
+	"gen5ani/sneasler-aevian.gif": [96, 96, 0, 0, 96, 96, 1],
 	"gen5ani/snivy.gif": [46, 39, 0, 0, 46, 39, 1],
 	"gen5ani/snom.gif": [96, 96, 0, 0, 96, 96, 1],
 	"gen5ani/snorlax.gif": [74, 75, 0, 0, 74, 75, 1],
@@ -33540,8 +33780,46 @@ const SPRITE_IMAGE_METRICS: {[path: string]: number[]} = {
 	"gen5ani/yanmega.gif": [89, 95, 0, 0, 89, 95, 1],
 	"gen5ani/yungoos.gif": [61, 37, 0, 0, 61, 37, 1],
 	"gen5ani/yveltal.gif": [113, 104, 0, 0, 113, 104, 1],
+	"gen5ani/za-absolmegaz.gif": [70, 77, 0, 0, 70, 77, 1],
+	"gen5ani/za-barbaraclemega.gif": [96, 97, 0, 0, 96, 97, 1],
+	"gen5ani/za-baxcaliburmega.gif": [132, 119, 0, 0, 132, 119, 1],
+	"gen5ani/za-chandeluremega.gif": [96, 124, 0, 0, 96, 124, 1],
+	"gen5ani/za-chesnaughtmega.gif": [162, 140, 0, 0, 162, 140, 1],
+	"gen5ani/za-chimechomega.gif": [113, 102, 0, 0, 113, 102, 1],
+	"gen5ani/za-crabominablemega.gif": [144, 115, 0, 0, 144, 115, 1],
+	"gen5ani/za-darkraimega.gif": [143, 102, 0, 0, 143, 102, 1],
+	"gen5ani/za-delphoxmega.gif": [149, 134, 0, 0, 149, 134, 1],
+	"gen5ani/za-dragalgemega.gif": [167, 118, 0, 0, 167, 118, 1],
+	"gen5ani/za-drampamega.gif": [103, 117, 0, 0, 103, 117, 1],
+	"gen5ani/za-eelektrossmega.gif": [133, 98, 0, 0, 133, 98, 1],
+	"gen5ani/za-emboarmega.gif": [128, 122, 0, 0, 128, 122, 1],
+	"gen5ani/za-excadrillmega.gif": [159, 97, 0, 0, 159, 97, 1],
+	"gen5ani/za-falinksmega.gif": [125, 92, 0, 0, 125, 92, 1],
+	"gen5ani/za-floettemega.gif": [127, 139, 0, 0, 127, 139, 1],
+	"gen5ani/za-garchompmegaz.gif": [138, 122, 0, 0, 138, 122, 1],
+	"gen5ani/za-glimmoramega.gif": [124, 139, 0, 0, 124, 139, 1],
+	"gen5ani/za-golisopodmega.gif": [98, 97, 0, 0, 98, 97, 1],
+	"gen5ani/za-golurkmega.gif": [118, 104, 0, 0, 118, 104, 1],
+	"gen5ani/za-greninjamega.gif": [93, 116, 0, 0, 93, 116, 1],
+	"gen5ani/za-hawluchamega.gif": [107, 75, 0, 0, 107, 75, 1],
+	"gen5ani/za-heatranmega.gif": [153, 125, 0, 0, 153, 125, 1],
+	"gen5ani/za-lucariomegaz.gif": [75, 71, 0, 0, 75, 71, 1],
+	"gen5ani/za-magearnamega.gif": [108, 89, 0, 0, 108, 89, 1],
+	"gen5ani/za-malamarmega.gif": [155, 115, 0, 0, 155, 115, 1],
+	"gen5ani/za-meowsticfmega.gif": [54, 99, 0, 0, 54, 99, 1],
+	"gen5ani/za-pyroarmega.gif": [93, 100, 0, 0, 93, 100, 1],
+	"gen5ani/za-raichumegax.gif": [130, 74, 0, 0, 130, 74, 1],
+	"gen5ani/za-raichumegay.gif": [114, 93, 0, 0, 114, 93, 1],
+	"gen5ani/za-scolipedemega.gif": [79, 113, 0, 0, 79, 113, 1],
+	"gen5ani/za-scovillainmega.gif": [80, 85, 0, 0, 80, 85, 1],
+	"gen5ani/za-scraftymega.gif": [66, 73, 0, 0, 66, 73, 1],
+	"gen5ani/za-staraptormega.gif": [140, 137, 0, 0, 140, 137, 1],
+	"gen5ani/za-tatsugiricurlymega.gif": [129, 108, 0, 0, 129, 108, 1],
+	"gen5ani/za-zeraoramega.gif": [144, 140, 0, 0, 144, 140, 1],
+	"gen5ani/za-zygardemega.gif": [122, 124, 0, 0, 122, 124, 1],
 	"gen5ani/zacian.gif": [89, 82, 0, 0, 89, 82, 1],
 	"gen5ani/zamazenta.gif": [82, 96, 0, 0, 82, 96, 1],
+	"gen5ani/zangoose-mega.gif": [118, 96, 0, 0, 118, 96, 1],
 	"gen5ani/zangoose.gif": [72, 67, 0, 0, 72, 67, 1],
 	"gen5ani/zapdos.gif": [96, 71, 0, 0, 96, 71, 1],
 	"gen5ani/zebstrika.gif": [74, 75, 0, 0, 74, 75, 1],
@@ -33594,6 +33872,7 @@ const SPRITE_IMAGE_METRICS: {[path: string]: number[]} = {
 	"gen5ani-shiny/applin.gif": [41, 42, 0, 0, 41, 42, 1],
 	"gen5ani-shiny/araquanid.gif": [84, 64, 0, 0, 84, 64, 1],
 	"gen5ani-shiny/arbok.gif": [78, 75, 0, 0, 78, 75, 1],
+	"gen5ani-shiny/arcanine-aevian.gif": [96, 96, 0, 0, 96, 96, 1],
 	"gen5ani-shiny/arcanine.gif": [75, 69, 0, 0, 75, 69, 1],
 	"gen5ani-shiny/arceus-bug.gif": [69, 82, 0, 0, 69, 82, 1],
 	"gen5ani-shiny/arceus-dark.gif": [69, 82, 0, 0, 69, 82, 1],
@@ -33702,6 +33981,7 @@ const SPRITE_IMAGE_METRICS: {[path: string]: number[]} = {
 	"gen5ani-shiny/cawmodore.gif": [80, 69, 0, 0, 80, 69, 1],
 	"gen5ani-shiny/celebi.gif": [36, 63, 0, 0, 36, 63, 1],
 	"gen5ani-shiny/celesteela.gif": [100, 117, 0, 0, 100, 117, 1],
+	"gen5ani-shiny/chandelure-aevian.gif": [96, 96, 0, 0, 96, 96, 1],
 	"gen5ani-shiny/chandelure.gif": [92, 90, 0, 0, 92, 90, 1],
 	"gen5ani-shiny/chansey.gif": [59, 47, 0, 0, 59, 47, 1],
 	"gen5ani-shiny/charizard.gif": [87, 89, 0, 0, 87, 89, 1],
@@ -33723,6 +34003,7 @@ const SPRITE_IMAGE_METRICS: {[path: string]: number[]} = {
 	"gen5ani-shiny/cinderace-gmax.gif": [100, 100, 0, 0, 100, 100, 1],
 	"gen5ani-shiny/clamperl.gif": [45, 42, 0, 0, 45, 42, 1],
 	"gen5ani-shiny/clauncher.gif": [63, 35, 0, 0, 63, 35, 1],
+	"gen5ani-shiny/clawitzer-mega.gif": [96, 96, 0, 0, 96, 96, 1],
 	"gen5ani-shiny/clawitzer.gif": [118, 90, 0, 0, 118, 90, 1],
 	"gen5ani-shiny/claydol.gif": [70, 72, 0, 0, 70, 72, 1],
 	"gen5ani-shiny/clefable.gif": [54, 52, 0, 0, 54, 52, 1],
@@ -33911,6 +34192,7 @@ const SPRITE_IMAGE_METRICS: {[path: string]: number[]} = {
 	"gen5ani-shiny/gardevoir.gif": [71, 77, 0, 0, 71, 77, 1],
 	"gen5ani-shiny/gardevoirvoid-mega.gif": [96, 96, 6, 4, 85, 88, 1],
 	"gen5ani-shiny/gastly.gif": [67, 75, 0, 0, 67, 75, 1],
+	"gen5ani-shiny/gastrodon-aevian.gif": [96, 96, 0, 0, 96, 96, 1],
 	"gen5ani-shiny/gastrodon-east.gif": [58, 62, 0, 0, 58, 62, 1],
 	"gen5ani-shiny/gastrodon.gif": [53, 61, 0, 0, 53, 61, 1],
 	"gen5ani-shiny/genesect-burn.gif": [60, 71, 0, 0, 60, 71, 1],
@@ -34169,7 +34451,9 @@ const SPRITE_IMAGE_METRICS: {[path: string]: number[]} = {
 	"gen5ani-shiny/mienshao.gif": [87, 70, 0, 0, 87, 70, 1],
 	"gen5ani-shiny/mightyena.gif": [74, 64, 0, 0, 74, 64, 1],
 	"gen5ani-shiny/milcery.gif": [43, 57, 0, 0, 43, 57, 1],
+	"gen5ani-shiny/milotic-aevian.gif": [96, 96, 0, 0, 96, 96, 1],
 	"gen5ani-shiny/milotic-f.gif": [86, 79, 0, 0, 86, 79, 1],
+	"gen5ani-shiny/milotic-terajuma.gif": [96, 96, 0, 0, 96, 96, 1],
 	"gen5ani-shiny/milotic.gif": [86, 78, 0, 0, 86, 78, 1],
 	"gen5ani-shiny/miltank.gif": [58, 53, 0, 0, 58, 53, 1],
 	"gen5ani-shiny/mimejr.gif": [45, 61, 0, 0, 45, 61, 1],
@@ -34216,6 +34500,7 @@ const SPRITE_IMAGE_METRICS: {[path: string]: number[]} = {
 	"gen5ani-shiny/nincada.gif": [51, 28, 0, 0, 51, 28, 1],
 	"gen5ani-shiny/ninetales.gif": [74, 73, 0, 0, 74, 73, 1],
 	"gen5ani-shiny/ninjask.gif": [57, 51, 0, 0, 57, 51, 1],
+	"gen5ani-shiny/noctowl-mega.gif": [104, 96, 0, 0, 104, 96, 1],
 	"gen5ani-shiny/noctowl.gif": [44, 67, 0, 0, 44, 67, 1],
 	"gen5ani-shiny/nosepass.gif": [42, 46, 0, 0, 42, 46, 1],
 	"gen5ani-shiny/numel-f.gif": [48, 48, 0, 0, 48, 48, 1],
@@ -34400,6 +34685,7 @@ const SPRITE_IMAGE_METRICS: {[path: string]: number[]} = {
 	"gen5ani-shiny/sentret.gif": [50, 68, 0, 0, 50, 68, 1],
 	"gen5ani-shiny/serperior.gif": [88, 74, 0, 0, 88, 74, 1],
 	"gen5ani-shiny/servine.gif": [62, 58, 0, 0, 62, 58, 1],
+	"gen5ani-shiny/seviper-mega.gif": [96, 96, 0, 0, 96, 96, 1],
 	"gen5ani-shiny/seviper.gif": [102, 67, 0, 0, 102, 67, 1],
 	"gen5ani-shiny/sewaddle.gif": [33, 36, 0, 0, 33, 36, 1],
 	"gen5ani-shiny/sharpedo.gif": [72, 72, 0, 0, 72, 72, 1],
@@ -34463,6 +34749,7 @@ const SPRITE_IMAGE_METRICS: {[path: string]: number[]} = {
 	"gen5ani-shiny/smoochum.gif": [31, 48, 0, 0, 31, 48, 1],
 	"gen5ani-shiny/sneasel-f.gif": [55, 50, 0, 0, 55, 50, 1],
 	"gen5ani-shiny/sneasel.gif": [58, 52, 0, 0, 58, 52, 1],
+	"gen5ani-shiny/sneasler-aevian.gif": [96, 96, 0, 0, 96, 96, 1],
 	"gen5ani-shiny/snivy.gif": [46, 39, 0, 0, 46, 39, 1],
 	"gen5ani-shiny/snom.gif": [37, 26, 0, 0, 37, 26, 1],
 	"gen5ani-shiny/snorlax.gif": [74, 75, 0, 0, 74, 75, 1],
@@ -34702,6 +34989,7 @@ const SPRITE_IMAGE_METRICS: {[path: string]: number[]} = {
 	"gen5ani-shiny/yveltal.gif": [113, 104, 0, 0, 113, 104, 1],
 	"gen5ani-shiny/zacian.gif": [89, 82, 0, 0, 89, 82, 1],
 	"gen5ani-shiny/zamazenta.gif": [82, 96, 0, 0, 82, 96, 1],
+	"gen5ani-shiny/zangoose-mega.gif": [116, 96, 0, 0, 116, 96, 1],
 	"gen5ani-shiny/zangoose.gif": [73, 67, 0, 0, 73, 67, 1],
 	"gen5ani-shiny/zapdos.gif": [96, 71, 0, 0, 96, 71, 1],
 	"gen5ani-shiny/zebstrika.gif": [74, 75, 0, 0, 74, 75, 1],
@@ -34745,6 +35033,7 @@ const SPRITE_IMAGE_METRICS: {[path: string]: number[]} = {
 	"gen5ani-back/applin.gif": [37, 44, 0, 0, 37, 44, 1],
 	"gen5ani-back/araquanid.gif": [82, 63, 0, 0, 82, 63, 1],
 	"gen5ani-back/arbok.gif": [87, 73, 0, 0, 87, 73, 1],
+	"gen5ani-back/arcanine-aevian.gif": [96, 96, 0, 0, 96, 96, 1],
 	"gen5ani-back/arcanine.gif": [84, 70, 0, 0, 84, 70, 1],
 	"gen5ani-back/arceus-bug.gif": [72, 86, 0, 0, 72, 86, 1],
 	"gen5ani-back/arceus-dark.gif": [72, 86, 0, 0, 72, 86, 1],
@@ -34847,6 +35136,7 @@ const SPRITE_IMAGE_METRICS: {[path: string]: number[]} = {
 	"gen5ani-back/cawmodore.gif": [90, 69, 0, 0, 90, 69, 1],
 	"gen5ani-back/celebi.gif": [38, 66, 0, 0, 38, 66, 1],
 	"gen5ani-back/celesteela.gif": [101, 117, 0, 0, 101, 117, 1],
+	"gen5ani-back/chandelure-aevian.gif": [96, 96, 0, 0, 96, 96, 1],
 	"gen5ani-back/chandelure.gif": [92, 90, 0, 0, 92, 90, 1],
 	"gen5ani-back/chansey.gif": [68, 50, 0, 0, 68, 50, 1],
 	"gen5ani-back/charizard.gif": [100, 85, 0, 0, 100, 85, 1],
@@ -34868,6 +35158,7 @@ const SPRITE_IMAGE_METRICS: {[path: string]: number[]} = {
 	"gen5ani-back/cinderace-gmax.gif": [100, 100, 0, 0, 100, 100, 1],
 	"gen5ani-back/clamperl.gif": [46, 43, 0, 0, 46, 43, 1],
 	"gen5ani-back/clauncher.gif": [63, 35, 0, 0, 63, 35, 1],
+	"gen5ani-back/clawitzer-mega.gif": [96, 96, 0, 0, 96, 96, 1],
 	"gen5ani-back/clawitzer.gif": [111, 83, 0, 0, 111, 83, 1],
 	"gen5ani-back/claydol.gif": [70, 72, 0, 0, 70, 72, 1],
 	"gen5ani-back/clefable.gif": [57, 53, 0, 0, 57, 53, 1],
@@ -35034,6 +35325,7 @@ const SPRITE_IMAGE_METRICS: {[path: string]: number[]} = {
 	"gen5ani-back/gardevoir.gif": [74, 77, 0, 0, 74, 77, 1],
 	"gen5ani-back/gardevoirvoid-mega.gif": [96, 96, 4, 4, 87, 88, 1],
 	"gen5ani-back/gastly.gif": [64, 78, 0, 0, 64, 78, 1],
+	"gen5ani-back/gastrodon-aevian.gif": [96, 96, 0, 0, 96, 96, 1],
 	"gen5ani-back/gastrodon-east.gif": [53, 62, 0, 0, 53, 62, 1],
 	"gen5ani-back/gastrodon.gif": [55, 62, 0, 0, 55, 62, 1],
 	"gen5ani-back/genesect-burn.gif": [69, 70, 0, 0, 69, 70, 1],
@@ -35075,6 +35367,7 @@ const SPRITE_IMAGE_METRICS: {[path: string]: number[]} = {
 	"gen5ani-back/granbull.gif": [48, 60, 0, 0, 48, 60, 1],
 	"gen5ani-back/graveler.gif": [65, 43, 0, 0, 65, 43, 1],
 	"gen5ani-back/greninja-ash.gif": [96, 96, 9, 15, 77, 65, 1],
+	"gen5ani-back/greninja-mega.gif": [96, 96, 4, 5, 88, 86, 1],
 	"gen5ani-back/grimer.gif": [71, 46, 0, 0, 71, 46, 1],
 	"gen5ani-back/grimmsnarl.gif": [85, 80, 0, 0, 85, 80, 1],
 	"gen5ani-back/grotle.gif": [59, 62, 0, 0, 59, 62, 1],
@@ -35258,7 +35551,9 @@ const SPRITE_IMAGE_METRICS: {[path: string]: number[]} = {
 	"gen5ani-back/mienfoo.gif": [39, 64, 0, 0, 39, 64, 1],
 	"gen5ani-back/mienshao.gif": [80, 66, 0, 0, 80, 66, 1],
 	"gen5ani-back/mightyena.gif": [78, 65, 0, 0, 78, 65, 1],
+	"gen5ani-back/milotic-aevian.gif": [96, 96, 0, 0, 96, 96, 1],
 	"gen5ani-back/milotic-f.gif": [93, 80, 0, 0, 93, 80, 1],
+	"gen5ani-back/milotic-terajuma.gif": [100, 96, 0, 0, 100, 96, 1],
 	"gen5ani-back/milotic.gif": [93, 80, 0, 0, 93, 80, 1],
 	"gen5ani-back/miltank.gif": [58, 52, 0, 0, 58, 52, 1],
 	"gen5ani-back/mimejr.gif": [48, 64, 0, 0, 48, 64, 1],
@@ -35304,6 +35599,7 @@ const SPRITE_IMAGE_METRICS: {[path: string]: number[]} = {
 	"gen5ani-back/nincada.gif": [52, 29, 0, 0, 52, 29, 1],
 	"gen5ani-back/ninetales.gif": [79, 66, 0, 0, 79, 66, 1],
 	"gen5ani-back/ninjask.gif": [55, 47, 0, 0, 55, 47, 1],
+	"gen5ani-back/noctowl-mega.gif": [108, 96, 0, 0, 108, 96, 1],
 	"gen5ani-back/noctowl.gif": [40, 68, 0, 0, 40, 68, 1],
 	"gen5ani-back/nosepass.gif": [40, 47, 0, 0, 40, 47, 1],
 	"gen5ani-back/numel-f.gif": [48, 53, 0, 0, 48, 53, 1],
@@ -35480,6 +35776,7 @@ const SPRITE_IMAGE_METRICS: {[path: string]: number[]} = {
 	"gen5ani-back/sentret.gif": [48, 65, 0, 0, 48, 65, 1],
 	"gen5ani-back/serperior.gif": [81, 79, 0, 0, 81, 79, 1],
 	"gen5ani-back/servine.gif": [59, 60, 0, 0, 59, 60, 1],
+	"gen5ani-back/seviper-mega.gif": [96, 96, 0, 0, 96, 96, 1],
 	"gen5ani-back/seviper.gif": [106, 69, 0, 0, 106, 69, 1],
 	"gen5ani-back/sewaddle.gif": [33, 41, 0, 0, 33, 41, 1],
 	"gen5ani-back/sharpedo.gif": [67, 72, 0, 0, 67, 72, 1],
@@ -35539,6 +35836,7 @@ const SPRITE_IMAGE_METRICS: {[path: string]: number[]} = {
 	"gen5ani-back/smoochum.gif": [32, 50, 0, 0, 32, 50, 1],
 	"gen5ani-back/sneasel-f.gif": [55, 50, 0, 0, 55, 50, 1],
 	"gen5ani-back/sneasel.gif": [58, 52, 0, 0, 58, 52, 1],
+	"gen5ani-back/sneasler-aevian.gif": [96, 96, 0, 0, 96, 96, 1],
 	"gen5ani-back/snivy.gif": [48, 41, 0, 0, 48, 41, 1],
 	"gen5ani-back/snom.gif": [37, 26, 0, 0, 37, 26, 1],
 	"gen5ani-back/snorlax.gif": [78, 73, 0, 0, 78, 73, 1],
@@ -35761,8 +36059,46 @@ const SPRITE_IMAGE_METRICS: {[path: string]: number[]} = {
 	"gen5ani-back/yanma.gif": [90, 50, 0, 0, 90, 50, 1],
 	"gen5ani-back/yanmega.gif": [94, 88, 0, 0, 94, 88, 1],
 	"gen5ani-back/yungoos.gif": [65, 39, 0, 0, 65, 39, 1],
+	"gen5ani-back/za-absolmegaz.gif": [90, 89, 0, 0, 90, 89, 1],
+	"gen5ani-back/za-barbaraclemega.gif": [92, 98, 0, 0, 92, 98, 1],
+	"gen5ani-back/za-baxcaliburmega.gif": [134, 122, 0, 0, 134, 122, 1],
+	"gen5ani-back/za-chandeluremega.gif": [96, 124, 0, 0, 96, 124, 1],
+	"gen5ani-back/za-chesnaughtmega.gif": [125, 159, 0, 0, 125, 159, 1],
+	"gen5ani-back/za-chimechomega.gif": [117, 103, 0, 0, 117, 103, 1],
+	"gen5ani-back/za-crabominablemega.gif": [122, 110, 0, 0, 122, 110, 1],
+	"gen5ani-back/za-darkraimega.gif": [132, 107, 0, 0, 132, 107, 1],
+	"gen5ani-back/za-delphoxmega.gif": [150, 139, 0, 0, 150, 139, 1],
+	"gen5ani-back/za-dragalgemega.gif": [153, 108, 0, 0, 153, 108, 1],
+	"gen5ani-back/za-drampamega.gif": [120, 125, 0, 0, 120, 125, 1],
+	"gen5ani-back/za-eelektrossmega.gif": [129, 112, 0, 0, 129, 112, 1],
+	"gen5ani-back/za-emboarmega.gif": [127, 113, 0, 0, 127, 113, 1],
+	"gen5ani-back/za-excadrillmega.gif": [112, 80, 0, 0, 112, 80, 1],
+	"gen5ani-back/za-falinksmega.gif": [119, 92, 0, 0, 119, 92, 1],
+	"gen5ani-back/za-floettemega.gif": [122, 139, 0, 0, 122, 139, 1],
+	"gen5ani-back/za-garchompmegaz.gif": [159, 112, 0, 0, 159, 112, 1],
+	"gen5ani-back/za-glimmoramega.gif": [143, 155, 0, 0, 143, 155, 1],
+	"gen5ani-back/za-golisopodmega.gif": [102, 97, 0, 0, 102, 97, 1],
+	"gen5ani-back/za-golurkmega.gif": [129, 103, 0, 0, 129, 103, 1],
+	"gen5ani-back/za-greninjamega.gif": [93, 117, 0, 0, 93, 117, 1],
+	"gen5ani-back/za-hawluchamega.gif": [107, 106, 0, 0, 107, 106, 1],
+	"gen5ani-back/za-heatranmega.gif": [134, 126, 0, 0, 134, 126, 1],
+	"gen5ani-back/za-lucariomegaz.gif": [67, 71, 0, 0, 67, 71, 1],
+	"gen5ani-back/za-magearnamega.gif": [105, 89, 0, 0, 105, 89, 1],
+	"gen5ani-back/za-malamarmega.gif": [159, 114, 0, 0, 159, 114, 1],
+	"gen5ani-back/za-meowsticfmega.gif": [60, 96, 0, 0, 60, 96, 1],
+	"gen5ani-back/za-pyroarmega.gif": [100, 101, 0, 0, 100, 101, 1],
+	"gen5ani-back/za-raichumegax.gif": [121, 102, 0, 0, 121, 102, 1],
+	"gen5ani-back/za-raichumegay.gif": [95, 84, 0, 0, 95, 84, 1],
+	"gen5ani-back/za-scolipedemega.gif": [84, 103, 0, 0, 84, 103, 1],
+	"gen5ani-back/za-scovillainmega.gif": [89, 79, 0, 0, 89, 79, 1],
+	"gen5ani-back/za-scraftymega.gif": [67, 72, 0, 0, 67, 72, 1],
+	"gen5ani-back/za-staraptormega.gif": [134, 130, 0, 0, 134, 130, 1],
+	"gen5ani-back/za-tatsugiricurlymega.gif": [119, 77, 0, 0, 119, 77, 1],
+	"gen5ani-back/za-zeraoramega.gif": [128, 139, 0, 0, 128, 139, 1],
+	"gen5ani-back/za-zygardemega.gif": [108, 113, 0, 0, 108, 113, 1],
 	"gen5ani-back/zacian.gif": [91, 85, 0, 0, 91, 85, 1],
 	"gen5ani-back/zamazenta.gif": [94, 90, 0, 0, 94, 90, 1],
+	"gen5ani-back/zangoose-mega.gif": [100, 96, 0, 0, 100, 96, 1],
 	"gen5ani-back/zangoose.gif": [70, 64, 0, 0, 70, 64, 1],
 	"gen5ani-back/zapdos.gif": [87, 74, 0, 0, 87, 74, 1],
 	"gen5ani-back/zebstrika.gif": [72, 74, 0, 0, 72, 74, 1],
@@ -35816,6 +36152,7 @@ const SPRITE_IMAGE_METRICS: {[path: string]: number[]} = {
 	"gen5ani-back-shiny/applin.gif": [37, 44, 0, 0, 37, 44, 1],
 	"gen5ani-back-shiny/araquanid.gif": [82, 63, 0, 0, 82, 63, 1],
 	"gen5ani-back-shiny/arbok.gif": [85, 71, 0, 0, 85, 71, 1],
+	"gen5ani-back-shiny/arcanine-aevian.gif": [96, 96, 0, 0, 96, 96, 1],
 	"gen5ani-back-shiny/arcanine.gif": [82, 68, 0, 0, 82, 68, 1],
 	"gen5ani-back-shiny/arceus-bug.gif": [72, 86, 0, 0, 72, 86, 1],
 	"gen5ani-back-shiny/arceus-dark.gif": [72, 86, 0, 0, 72, 86, 1],
@@ -35918,6 +36255,7 @@ const SPRITE_IMAGE_METRICS: {[path: string]: number[]} = {
 	"gen5ani-back-shiny/cawmodore.gif": [90, 69, 0, 0, 90, 69, 1],
 	"gen5ani-back-shiny/celebi.gif": [38, 66, 0, 0, 38, 66, 1],
 	"gen5ani-back-shiny/celesteela.gif": [101, 117, 0, 0, 101, 117, 1],
+	"gen5ani-back-shiny/chandelure-aevian.gif": [96, 96, 0, 0, 96, 96, 1],
 	"gen5ani-back-shiny/chandelure.gif": [92, 90, 0, 0, 92, 90, 1],
 	"gen5ani-back-shiny/chansey.gif": [66, 47, 0, 0, 66, 47, 1],
 	"gen5ani-back-shiny/charizard.gif": [98, 83, 0, 0, 98, 83, 1],
@@ -35938,6 +36276,7 @@ const SPRITE_IMAGE_METRICS: {[path: string]: number[]} = {
 	"gen5ani-back-shiny/cinderace-gmax.gif": [100, 100, 0, 0, 100, 100, 1],
 	"gen5ani-back-shiny/clamperl.gif": [46, 43, 0, 0, 46, 43, 1],
 	"gen5ani-back-shiny/clauncher.gif": [63, 35, 0, 0, 63, 35, 1],
+	"gen5ani-back-shiny/clawitzer-mega.gif": [96, 96, 0, 0, 96, 96, 1],
 	"gen5ani-back-shiny/clawitzer.gif": [111, 83, 0, 0, 111, 83, 1],
 	"gen5ani-back-shiny/claydol.gif": [70, 72, 0, 0, 70, 72, 1],
 	"gen5ani-back-shiny/clefable.gif": [55, 51, 0, 0, 55, 51, 1],
@@ -36105,6 +36444,7 @@ const SPRITE_IMAGE_METRICS: {[path: string]: number[]} = {
 	"gen5ani-back-shiny/gardevoir.gif": [74, 77, 0, 0, 74, 77, 1],
 	"gen5ani-back-shiny/gardevoirvoid-mega.gif": [96, 96, 4, 4, 88, 88, 1],
 	"gen5ani-back-shiny/gastly.gif": [64, 78, 0, 0, 64, 78, 1],
+	"gen5ani-back-shiny/gastrodon-aevian.gif": [96, 96, 0, 0, 96, 96, 1],
 	"gen5ani-back-shiny/gastrodon-east.gif": [53, 62, 0, 0, 53, 62, 1],
 	"gen5ani-back-shiny/gastrodon.gif": [55, 62, 0, 0, 55, 62, 1],
 	"gen5ani-back-shiny/genesect-burn.gif": [69, 70, 0, 0, 69, 70, 1],
@@ -36329,7 +36669,9 @@ const SPRITE_IMAGE_METRICS: {[path: string]: number[]} = {
 	"gen5ani-back-shiny/mienfoo.gif": [39, 64, 0, 0, 39, 64, 1],
 	"gen5ani-back-shiny/mienshao.gif": [80, 66, 0, 0, 80, 66, 1],
 	"gen5ani-back-shiny/mightyena.gif": [78, 65, 0, 0, 78, 65, 1],
+	"gen5ani-back-shiny/milotic-aevian.gif": [96, 96, 0, 0, 96, 96, 1],
 	"gen5ani-back-shiny/milotic-f.gif": [93, 80, 0, 0, 93, 80, 1],
+	"gen5ani-back-shiny/milotic-terajuma.gif": [102, 96, 0, 0, 102, 96, 1],
 	"gen5ani-back-shiny/milotic.gif": [93, 80, 0, 0, 93, 80, 1],
 	"gen5ani-back-shiny/miltank.gif": [56, 50, 0, 0, 56, 50, 1],
 	"gen5ani-back-shiny/mimejr.gif": [48, 64, 0, 0, 48, 64, 1],
@@ -36375,6 +36717,7 @@ const SPRITE_IMAGE_METRICS: {[path: string]: number[]} = {
 	"gen5ani-back-shiny/nincada.gif": [52, 29, 0, 0, 52, 29, 1],
 	"gen5ani-back-shiny/ninetales.gif": [76, 64, 0, 0, 76, 64, 1],
 	"gen5ani-back-shiny/ninjask.gif": [55, 47, 0, 0, 55, 47, 1],
+	"gen5ani-back-shiny/noctowl-mega.gif": [108, 96, 0, 0, 108, 96, 1],
 	"gen5ani-back-shiny/noctowl.gif": [40, 68, 0, 0, 40, 68, 1],
 	"gen5ani-back-shiny/nosepass.gif": [40, 47, 0, 0, 40, 47, 1],
 	"gen5ani-back-shiny/numel-f.gif": [48, 53, 0, 0, 48, 53, 1],
@@ -36551,6 +36894,7 @@ const SPRITE_IMAGE_METRICS: {[path: string]: number[]} = {
 	"gen5ani-back-shiny/sentret.gif": [48, 65, 0, 0, 48, 65, 1],
 	"gen5ani-back-shiny/serperior.gif": [81, 79, 0, 0, 81, 79, 1],
 	"gen5ani-back-shiny/servine.gif": [59, 60, 0, 0, 59, 60, 1],
+	"gen5ani-back-shiny/seviper-mega.gif": [96, 96, 0, 0, 96, 96, 1],
 	"gen5ani-back-shiny/seviper.gif": [106, 69, 0, 0, 106, 69, 1],
 	"gen5ani-back-shiny/sewaddle.gif": [33, 41, 0, 0, 33, 41, 1],
 	"gen5ani-back-shiny/sharpedo.gif": [67, 72, 0, 0, 67, 72, 1],
@@ -36610,6 +36954,7 @@ const SPRITE_IMAGE_METRICS: {[path: string]: number[]} = {
 	"gen5ani-back-shiny/smoochum.gif": [32, 49, 0, 0, 32, 49, 1],
 	"gen5ani-back-shiny/sneasel-f.gif": [55, 50, 0, 0, 55, 50, 1],
 	"gen5ani-back-shiny/sneasel.gif": [58, 52, 0, 0, 58, 52, 1],
+	"gen5ani-back-shiny/sneasler-aevian.gif": [96, 96, 0, 0, 96, 96, 1],
 	"gen5ani-back-shiny/snivy.gif": [48, 41, 0, 0, 48, 41, 1],
 	"gen5ani-back-shiny/snom.gif": [37, 26, 0, 0, 37, 26, 1],
 	"gen5ani-back-shiny/snorlax.gif": [75, 71, 0, 0, 75, 71, 1],
@@ -36833,6 +37178,7 @@ const SPRITE_IMAGE_METRICS: {[path: string]: number[]} = {
 	"gen5ani-back-shiny/yungoos.gif": [65, 39, 0, 0, 65, 39, 1],
 	"gen5ani-back-shiny/zacian.gif": [91, 85, 0, 0, 91, 85, 1],
 	"gen5ani-back-shiny/zamazenta.gif": [94, 90, 0, 0, 94, 90, 1],
+	"gen5ani-back-shiny/zangoose-mega.gif": [100, 96, 0, 0, 100, 96, 1],
 	"gen5ani-back-shiny/zangoose.gif": [70, 64, 0, 0, 70, 64, 1],
 	"gen5ani-back-shiny/zapdos.gif": [85, 72, 0, 0, 85, 72, 1],
 	"gen5ani-back-shiny/zebstrika.gif": [72, 74, 0, 0, 72, 74, 1],
@@ -77959,8 +78305,8 @@ const CUSTOM_ABILITY_UPDATES: {[id: string]: AnyObject} = {
 	},
 	razorcurrent: {
 		name: "Razor Current",
-		desc: "Drizzle + Strong Jaw + Speed Boost. Summons rain, strengthens biting moves, and raises Speed each turn. Steelworker is removed.",
-		shortDesc: "Drizzle + Strong Jaw + Speed Boost.",
+		desc: "Drizzle + Strong Jaw + Speed Boost. Water/Dark attacks that damage foes build Bloodwake: the first charge raises the higher of Attack or Sp. Atk and heals 1/16 max HP; the second raises Speed and heals 1/16. The next damaging bite gets 1.3x power, then Bloodwake's stat boosts are removed. Charges persist through switching, but stat boosts do not.",
+		shortDesc: "Water/Dark hits build two Bloodwake stages; next bite gets 1.3x power.",
 	},
 	relicinstinct: {
 		name: "Relic Instinct",
@@ -78765,8 +79111,8 @@ const CUSTOM_ABILITY_UPDATES: {[id: string]: AnyObject} = {
 	},
 	relentlesshunt: {
 		name: "Relentless Hunt",
-		desc: "This Pokemon has Levitate. Its moves with 60 or less Base Power gain +1 priority. In Fairy Tale, Big Top, Dragon's Den, Mountain, Snowy Mountain, or Cold Eclipse, its damaging moves deal 2x damage. In Desert, Rocky, Forest, Burning, Superheated, Ashen Beach, Water Surface, Cave, Starlight Arena, or New World, its damaging moves deal 1.5x damage.",
-		shortDesc: "Levitate; moves <=60 BP gain +1 priority; boosted fields give 1.5x or 2x damage.",
+		desc: "This Pokemon has Levitate. Its moves with 60 or less Base Power gain +1 priority; Cold Eclipse raises the threshold to 80. Priority-boosted moves gain 1.3x power in Cave, Fairy Tale, Volcanic, Crystal Cavern, Big Top, Rocky, Mountain, Snowy Mountain, New World and Dragon's Den.",
+		shortDesc: "Levitate; moves <=60 BP gain +1 priority; listed fields give 1.3x power.",
 	},
 	relentlesslink: {
 		name: "Relentless Link",
@@ -83629,10 +83975,15 @@ Object.assign(CUSTOM_BW_SPRITES, {
 	beedrill: {front: {w: 72, h: 69}, back: {w: 76, h: 68}, shinyFront: {w: 72, h: 69}, shinyBack: {w: 76, h: 68}},
 });
 const CUSTOM_BW_SPRITE_IDS = Object.keys(CUSTOM_BW_SPRITES);
+const REVIEWED_BW_ANIMATION_FORMS = [
+	'arcanineaevian', 'chandelureaevian', 'clawitzermega', 'gastrodonaevian', 'miloticaevian', 'miloticterajuma', 'noctowlmega', 'sneasleraevian', 'zangoosemega',
+];
 const CUSTOM_SHINY_BW_ANIMATIONS = new Set([
-	'beedrill', 'gardevoir', 'gardevoirmega',
+	...REVIEWED_BW_ANIMATION_FORMS, 'beedrill', 'gardevoir', 'gardevoirmega',
+	'gardevoirvoidmega', 'gardevoirmegaz', 'greninjamega', 'sevipermega',
 ]);
 const CUSTOM_ANIMATED_BW_SPRITES = new Set([
+	...REVIEWED_BW_ANIMATION_FORMS,
 	'aggron', 'ariados', 'beedrill', 'butterfree', 'cacturne', 'cinderacegmax',
 	'crobat', 'dragapult', 'dragonite', 'duraludon', 'dusknoir', 'electivire', 'empoleon', 'espeon', 'flareon', 'garbodorgmax',
 	'garchomp', 'garchompf', 'garchompmega', 'gardevoir', 'gardevoirmega', 'glalie', 'gliscor', 'grimmsnarl',
@@ -87144,10 +87495,10 @@ for (const [id, update] of Object.entries({
 			"H": "Scrappy",
 		},
 		"baseStats": {
-			"hp": 80,
-			"atk": 110,
+			"hp": 75,
+			"atk": 105,
 			"def": 70,
-			"spa": 100,
+			"spa": 90,
 			"spd": 70,
 			"spe": 115,
 		},
@@ -87322,10 +87673,10 @@ for (const [id, update] of Object.entries({
 		},
 		"baseStats": {
 			"hp": 110,
-			"atk": 95,
-			"def": 90,
-			"spa": 105,
-			"spd": 95,
+			"atk": 89,
+			"def": 88,
+			"spa": 104,
+			"spd": 89,
 			"spe": 30,
 		},
 		"types": [
@@ -87386,11 +87737,11 @@ for (const [id, update] of Object.entries({
 			"H": "Neutralization",
 		},
 		"baseStats": {
-			"hp": 88,
+			"hp": 83,
 			"atk": 80,
 			"def": 92,
 			"spa": 50,
-			"spd": 147,
+			"spd": 137,
 			"spe": 43,
 		},
 		"types": [
@@ -87428,11 +87779,11 @@ for (const [id, update] of Object.entries({
 			"H": "Accumulation",
 		},
 		"baseStats": {
-			"hp": 80,
+			"hp": 75,
 			"atk": 95,
-			"def": 90,
+			"def": 85,
 			"spa": 65,
-			"spd": 90,
+			"spd": 85,
 			"spe": 80,
 		},
 		"types": [
@@ -87448,11 +87799,11 @@ for (const [id, update] of Object.entries({
 			"0": "Neurotoxin",
 		},
 		"baseStats": {
-			"hp": 80,
+			"hp": 75,
 			"atk": 130,
 			"def": 100,
-			"spa": 60,
-			"spd": 140,
+			"spa": 65,
+			"spd": 125,
 			"spe": 90,
 		},
 		"types": [
@@ -87469,11 +87820,11 @@ for (const [id, update] of Object.entries({
 			"0": "Pattern Shift",
 		},
 		"baseStats": {
-			"hp": 80,
+			"hp": 75,
 			"atk": 65,
-			"def": 110,
+			"def": 105,
 			"spa": 135,
-			"spd": 90,
+			"spd": 85,
 			"spe": 120,
 		},
 		"types": [
@@ -87561,10 +87912,10 @@ for (const [id, update] of Object.entries({
 		},
 		"baseStats": {
 			"hp": 90,
-			"atk": 120,
-			"def": 90,
-			"spa": 110,
-			"spd": 90,
+			"atk": 115,
+			"def": 85,
+			"spa": 105,
+			"spd": 85,
 			"spe": 100,
 		},
 		"types": [
@@ -87607,10 +87958,10 @@ for (const [id, update] of Object.entries({
 		},
 		"baseStats": {
 			"hp": 90,
-			"atk": 120,
-			"def": 90,
-			"spa": 110,
-			"spd": 90,
+			"atk": 115,
+			"def": 85,
+			"spa": 105,
+			"spd": 85,
 			"spe": 100,
 		},
 		"types": [
@@ -87647,12 +87998,12 @@ for (const [id, update] of Object.entries({
 			"S": "Battle Bond",
 		},
 		"baseStats": {
-			"hp": 110,
-			"atk": 125,
-			"def": 105,
-			"spa": 65,
-			"spd": 100,
-			"spe": 95,
+			"hp": 97,
+			"atk": 117,
+			"def": 92,
+			"spa": 95,
+			"spd": 87,
+			"spe": 92,
 		},
 		"types": [
 			"Fire",
@@ -88072,11 +88423,11 @@ for (const [id, update] of Object.entries({
 			"H": "Fossil Frenzy",
 		},
 		"baseStats": {
-			"hp": 90,
-			"atk": 155,
-			"def": 85,
-			"spa": 115,
-			"spd": 85,
+			"hp": 75,
+			"atk": 140,
+			"def": 65,
+			"spa": 112,
+			"spd": 65,
 			"spe": 110,
 		},
 		"types": [
@@ -88423,9 +88774,9 @@ for (const [id, update] of Object.entries({
 		"baseStats": {
 			"hp": 103,
 			"atk": 60,
-			"def": 96,
-			"spa": 80,
-			"spd": 96,
+			"def": 91,
+			"spa": 77,
+			"spd": 91,
 			"spe": 50,
 		},
 		"types": [
@@ -88444,9 +88795,9 @@ for (const [id, update] of Object.entries({
 		"baseStats": {
 			"hp": 103,
 			"atk": 60,
-			"def": 136,
-			"spa": 100,
-			"spd": 136,
+			"def": 131,
+			"spa": 97,
+			"spd": 131,
 			"spe": 50,
 		},
 		"types": [
@@ -88553,7 +88904,7 @@ for (const [id, update] of Object.entries({
 			"atk": 117,
 			"def": 184,
 			"spa": 44,
-			"spd": 86,
+			"spd": 71,
 			"spe": 28,
 		},
 		"types": [
@@ -88575,7 +88926,7 @@ for (const [id, update] of Object.entries({
 			"atk": 127,
 			"def": 184,
 			"spa": 34,
-			"spd": 76,
+			"spd": 61,
 			"spe": 38,
 		},
 		"types": [
@@ -88738,12 +89089,12 @@ for (const [id, update] of Object.entries({
 			"H": "Cursed Doll",
 		},
 		"baseStats": {
-			"hp": 84,
-			"atk": 125,
-			"def": 85,
-			"spa": 65,
-			"spd": 83,
-			"spe": 98,
+			"hp": 75,
+			"atk": 120,
+			"def": 75,
+			"spa": 83,
+			"spd": 71,
+			"spe": 85,
 		},
 		"types": [
 			"Ghost",
@@ -88759,12 +89110,12 @@ for (const [id, update] of Object.entries({
 			"0": "Cursed Marionette",
 		},
 		"baseStats": {
-			"hp": 84,
+			"hp": 75,
 			"atk": 165,
-			"def": 105,
-			"spa": 75,
-			"spd": 103,
-			"spe": 108,
+			"def": 93,
+			"spa": 93,
+			"spd": 90,
+			"spe": 93,
 		},
 		"types": [
 			"Ghost",
@@ -88780,11 +89131,11 @@ for (const [id, update] of Object.entries({
 			"0": "Cursed Armament",
 		},
 		"baseStats": {
-			"hp": 84,
+			"hp": 75,
 			"atk": 105,
-			"def": 110,
-			"spa": 90,
-			"spd": 100,
+			"def": 90,
+			"spa": 107,
+			"spd": 81,
 			"spe": 151,
 		},
 		"types": [
@@ -89086,12 +89437,12 @@ for (const [id, update] of Object.entries({
 			"H": "Swift Swim",
 		},
 		"baseStats": {
-			"hp": 110,
+			"hp": 100,
 			"atk": 130,
-			"def": 90,
-			"spa": 55,
-			"spd": 85,
-			"spe": 75,
+			"def": 86,
+			"spa": 70,
+			"spd": 83,
+			"spe": 61,
 		},
 		"types": [
 			"Ice",
@@ -89261,15 +89612,16 @@ for (const [id, update] of Object.entries({
 			"H": "Dancer",
 		},
 		"baseStats": {
-			"hp": 90,
-			"atk": 60,
-			"def": 105,
-			"spa": 110,
-			"spd": 90,
-			"spe": 95,
+			"hp": 83,
+			"atk": 80,
+			"def": 98,
+			"spa": 99,
+			"spd": 100,
+			"spe": 70,
 		},
 		"types": [
 			"Grass",
+			"Fire",
 		],
 		"passives": [
 			"petalrhythm",
@@ -89323,12 +89675,12 @@ for (const [id, update] of Object.entries({
 			"H": "Unaware",
 		},
 		"baseStats": {
-			"hp": 130,
-			"atk": 135,
-			"def": 70,
-			"spa": 75,
-			"spd": 70,
-			"spe": 70,
+			"hp": 120,
+			"atk": 129,
+			"def": 80,
+			"spa": 70,
+			"spd": 64,
+			"spe": 67,
 		},
 		"types": [
 			"Normal",
@@ -89451,7 +89803,7 @@ for (const [id, update] of Object.entries({
 		"abilities": {
 			"0": "Tidal Monarch",
 			"1": "Bulletproof",
-			"H": "Rain Dish",
+			"H": "Hydration",
 		},
 		"baseStats": {
 			"hp": 79,
@@ -89508,7 +89860,7 @@ for (const [id, update] of Object.entries({
 			"Steel",
 		],
 		"passives": [
-			"proficient",
+			"megalauncher",
 		],
 		"replaceAbilities": true,
 	},
@@ -89552,7 +89904,7 @@ for (const [id, update] of Object.entries({
 			"Fighting",
 		],
 		"passives": [
-			"proficient",
+			"speedboost",
 		],
 		"replaceAbilities": true,
 	},
@@ -89671,9 +90023,9 @@ for (const [id, update] of Object.entries({
 			"hp": 70,
 			"atk": 103,
 			"def": 85,
-			"spa": 103,
+			"spa": 88,
 			"spd": 85,
-			"spe": 97,
+			"spe": 94,
 		},
 		"types": [
 			"Flying",
@@ -89711,11 +90063,11 @@ for (const [id, update] of Object.entries({
 			"H": "Herd Shelter",
 		},
 		"baseStats": {
-			"hp": 110,
+			"hp": 105,
 			"atk": 110,
-			"def": 110,
+			"def": 105,
 			"spa": 40,
-			"spd": 115,
+			"spd": 105,
 			"spe": 55,
 		},
 		"types": [
@@ -89909,7 +90261,7 @@ for (const [id, update] of Object.entries({
 			"atk": 130,
 			"def": 80,
 			"spa": 60,
-			"spd": 80,
+			"spd": 65,
 			"spe": 70,
 		},
 		"types": [
@@ -89930,7 +90282,7 @@ for (const [id, update] of Object.entries({
 			"atk": 145,
 			"def": 90,
 			"spa": 75,
-			"spd": 105,
+			"spd": 90,
 			"spe": 105,
 		},
 		"types": [
@@ -89951,7 +90303,7 @@ for (const [id, update] of Object.entries({
 			"atk": 130,
 			"def": 80,
 			"spa": 60,
-			"spd": 80,
+			"spd": 65,
 			"spe": 70,
 		},
 		"types": [
@@ -90389,12 +90741,12 @@ for (const [id, update] of Object.entries({
 			"H": "Storm Drain",
 		},
 		"baseStats": {
-			"hp": 75,
-			"atk": 135,
-			"def": 70,
-			"spa": 120,
-			"spd": 70,
-			"spe": 80,
+			"hp": 73,
+			"atk": 128,
+			"def": 66,
+			"spa": 115,
+			"spd": 67,
+			"spe": 71,
 		},
 		"types": [
 			"Grass",
@@ -90412,12 +90764,12 @@ for (const [id, update] of Object.entries({
 			"H": "Storm Drain",
 		},
 		"baseStats": {
-			"hp": 75,
-			"atk": 135,
-			"def": 70,
-			"spa": 120,
-			"spd": 70,
-			"spe": 80,
+			"hp": 73,
+			"atk": 128,
+			"def": 66,
+			"spa": 115,
+			"spd": 67,
+			"spe": 71,
 		},
 		"types": [
 			"Grass",
@@ -90522,11 +90874,11 @@ for (const [id, update] of Object.entries({
 			"S": "Ashen Seeds",
 		},
 		"baseStats": {
-			"hp": 90,
+			"hp": 85,
 			"atk": 100,
-			"def": 80,
+			"def": 75,
 			"spa": 105,
-			"spd": 85,
+			"spd": 80,
 			"spe": 40,
 		},
 		"types": [
@@ -90543,11 +90895,11 @@ for (const [id, update] of Object.entries({
 			"0": "Caldera Core",
 		},
 		"baseStats": {
-			"hp": 90,
+			"hp": 85,
 			"atk": 120,
-			"def": 110,
+			"def": 105,
 			"spa": 145,
-			"spd": 115,
+			"spd": 110,
 			"spe": 20,
 		},
 		"types": [
@@ -90668,12 +91020,12 @@ for (const [id, update] of Object.entries({
 			"H": "Regenerator",
 		},
 		"baseStats": {
-			"hp": 80,
-			"atk": 115,
-			"def": 85,
+			"hp": 75,
+			"atk": 114,
+			"def": 84,
 			"spa": 90,
-			"spd": 80,
-			"spe": 70,
+			"spd": 75,
+			"spe": 67,
 		},
 		"types": [
 			"Grass",
@@ -91096,9 +91448,9 @@ for (const [id, update] of Object.entries({
 	},
 	"chandelure": {
 		"abilities": {
-			"0": "Misaligned Stars",
-			"1": "Soul Pyre",
-			"H": "Malice Well",
+			"0": "Soul Siphon",
+			"1": "Malice Well",
+			"H": "Haunted Wick",
 			"S": "Soul Fire",
 		},
 		"baseStats": {
@@ -91114,7 +91466,7 @@ for (const [id, update] of Object.entries({
 			"Fire",
 		],
 		"passives": [
-			"soulsiphon",
+			"infiltrator",
 		],
 		"replaceAbilities": true,
 	},
@@ -91158,7 +91510,7 @@ for (const [id, update] of Object.entries({
 			"Fire",
 		],
 		"passives": [
-			"soulpyre",
+			"infiltrator",
 		],
 		"replaceAbilities": true,
 	},
@@ -91285,7 +91637,7 @@ for (const [id, update] of Object.entries({
 			"Dragon",
 		],
 		"passives": [
-			"proficient",
+			"toughclaws",
 		],
 		"replaceAbilities": true,
 	},
@@ -91306,7 +91658,7 @@ for (const [id, update] of Object.entries({
 			"Dragon",
 		],
 		"passives": [
-			"proficient",
+			"toughclaws",
 		],
 		"replaceAbilities": true,
 	},
@@ -91327,7 +91679,7 @@ for (const [id, update] of Object.entries({
 			"Flying",
 		],
 		"passives": [
-			"proficient",
+			"drought",
 		],
 		"replaceAbilities": true,
 	},
@@ -91442,11 +91794,11 @@ for (const [id, update] of Object.entries({
 		},
 		"baseStats": {
 			"hp": 70,
-			"atk": 95,
-			"def": 80,
-			"spa": 110,
-			"spd": 110,
-			"spe": 105,
+			"atk": 94,
+			"def": 74,
+			"spa": 99,
+			"spd": 117,
+			"spe": 95,
 		},
 		"types": [
 			"Grass",
@@ -91515,7 +91867,7 @@ for (const [id, update] of Object.entries({
 			"Fighting",
 		],
 		"passives": [
-			"proficient",
+			"bulletproof",
 		],
 		"replaceAbilities": true,
 	},
@@ -91829,11 +92181,11 @@ for (const [id, update] of Object.entries({
 		},
 		"baseStats": {
 			"hp": 75,
-			"atk": 110,
-			"def": 85,
+			"atk": 105,
+			"def": 75,
 			"spa": 70,
-			"spd": 85,
-			"spe": 125,
+			"spd": 75,
+			"spe": 120,
 		},
 		"types": [
 			"Normal",
@@ -91852,11 +92204,11 @@ for (const [id, update] of Object.entries({
 		},
 		"baseStats": {
 			"hp": 75,
-			"atk": 110,
-			"def": 85,
+			"atk": 105,
+			"def": 75,
 			"spa": 70,
-			"spd": 85,
-			"spe": 125,
+			"spd": 75,
+			"spe": 120,
 		},
 		"types": [
 			"Normal",
@@ -91926,7 +92278,7 @@ for (const [id, update] of Object.entries({
 			"Normal",
 		],
 		"passives": [
-			"proficient",
+			"noguard",
 		],
 		"replaceAbilities": true,
 	},
@@ -92387,10 +92739,10 @@ for (const [id, update] of Object.entries({
 			"H": "Wrecking Crew",
 		},
 		"baseStats": {
-			"hp": 110,
+			"hp": 105,
 			"atk": 140,
-			"def": 100,
-			"spa": 85,
+			"def": 99,
+			"spa": 76,
 			"spd": 70,
 			"spe": 45,
 		},
@@ -92712,9 +93064,9 @@ for (const [id, update] of Object.entries({
 		"baseStats": {
 			"hp": 97,
 			"atk": 132,
-			"def": 97,
+			"def": 92,
 			"spa": 62,
-			"spd": 87,
+			"spd": 82,
 			"spe": 43,
 		},
 		"types": [
@@ -92733,9 +93085,9 @@ for (const [id, update] of Object.entries({
 		"baseStats": {
 			"hp": 97,
 			"atk": 167,
-			"def": 132,
+			"def": 127,
 			"spa": 62,
-			"spd": 127,
+			"spd": 122,
 			"spe": 33,
 		},
 		"types": [
@@ -92797,12 +93149,12 @@ for (const [id, update] of Object.entries({
 			"H": "Scatterbrain",
 		},
 		"baseStats": {
-			"hp": 90,
-			"atk": 45,
-			"def": 95,
+			"hp": 76,
+			"atk": 85,
+			"def": 70,
 			"spa": 85,
-			"spd": 115,
-			"spe": 90,
+			"spd": 102,
+			"spe": 87,
 		},
 		"types": [
 			"Flying",
@@ -92885,11 +93237,11 @@ for (const [id, update] of Object.entries({
 			"H": "Cruel Shell",
 		},
 		"baseStats": {
-			"hp": 83,
+			"hp": 75,
 			"atk": 120,
-			"def": 105,
-			"spa": 100,
-			"spd": 77,
+			"def": 95,
+			"spa": 90,
+			"spd": 72,
 			"spe": 60,
 		},
 		"types": [
@@ -93747,7 +94099,7 @@ for (const [id, update] of Object.entries({
 	},
 	"delcatty": {
 		"abilities": {
-			"0": "Moonlit Prowl",
+			"0": "Prankster",
 			"1": "Natural Cure",
 			"H": "Wonder Skin",
 		},
@@ -93764,7 +94116,7 @@ for (const [id, update] of Object.entries({
 			"Ghost",
 		],
 		"passives": [
-			"rivalry",
+			"moonlitprowl",
 		],
 		"replaceAbilities": true,
 	},
@@ -93831,7 +94183,7 @@ for (const [id, update] of Object.entries({
 			"Psychic",
 		],
 		"passives": [
-			"proficient",
+			"levitate",
 		],
 		"replaceAbilities": true,
 	},
@@ -93931,11 +94283,11 @@ for (const [id, update] of Object.entries({
 		},
 		"baseStats": {
 			"hp": 90,
-			"atk": 100,
-			"def": 70,
-			"spa": 100,
+			"atk": 88,
+			"def": 80,
+			"spa": 89,
 			"spd": 95,
-			"spe": 90,
+			"spe": 78,
 		},
 		"types": [
 			"Water",
@@ -94249,11 +94601,11 @@ for (const [id, update] of Object.entries({
 			"H": "Guts",
 		},
 		"baseStats": {
-			"hp": 90,
+			"hp": 78,
 			"atk": 110,
-			"def": 85,
-			"spa": 50,
-			"spd": 75,
+			"def": 77,
+			"spa": 60,
+			"spd": 71,
 			"spe": 110,
 		},
 		"types": [
@@ -94421,11 +94773,11 @@ for (const [id, update] of Object.entries({
 			"H": "Dual Wield",
 		},
 		"baseStats": {
-			"hp": 85,
+			"hp": 75,
 			"atk": 110,
 			"def": 150,
 			"spa": 45,
-			"spd": 75,
+			"spd": 65,
 			"spe": 35,
 		},
 		"types": [
@@ -94488,8 +94840,8 @@ for (const [id, update] of Object.entries({
 			"H": "Adaptability",
 		},
 		"baseStats": {
-			"hp": 85,
-			"atk": 97,
+			"hp": 82,
+			"atk": 89,
 			"def": 90,
 			"spa": 97,
 			"spd": 123,
@@ -94509,8 +94861,8 @@ for (const [id, update] of Object.entries({
 			"0": "Toxic Renewal",
 		},
 		"baseStats": {
-			"hp": 85,
-			"atk": 107,
+			"hp": 82,
+			"atk": 99,
 			"def": 105,
 			"spa": 132,
 			"spd": 163,
@@ -94729,10 +95081,10 @@ for (const [id, update] of Object.entries({
 		},
 		"baseStats": {
 			"hp": 80,
-			"atk": 110,
-			"def": 125,
+			"atk": 105,
+			"def": 115,
 			"spa": 60,
-			"spd": 80,
+			"spd": 75,
 			"spe": 95,
 		},
 		"types": [
@@ -94794,10 +95146,10 @@ for (const [id, update] of Object.entries({
 		},
 		"baseStats": {
 			"hp": 90,
-			"atk": 125,
-			"def": 110,
+			"atk": 120,
+			"def": 105,
 			"spa": 48,
-			"spd": 78,
+			"spd": 73,
 			"spe": 74,
 		},
 		"types": [
@@ -94962,12 +95314,12 @@ for (const [id, update] of Object.entries({
 			"S": "Aevian Bolt",
 		},
 		"baseStats": {
-			"hp": 107,
-			"atk": 130,
-			"def": 100,
-			"spa": 50,
-			"spd": 100,
-			"spe": 68,
+			"hp": 96,
+			"atk": 124,
+			"def": 98,
+			"spa": 60,
+			"spd": 90,
+			"spe": 62,
 		},
 		"types": [
 			"Dragon",
@@ -95247,7 +95599,7 @@ for (const [id, update] of Object.entries({
 			"atk": 109,
 			"def": 112,
 			"spa": 48,
-			"spd": 98,
+			"spd": 83,
 			"spe": 109,
 		},
 		"types": [
@@ -95288,10 +95640,10 @@ for (const [id, update] of Object.entries({
 			"H": "Soul Reaver",
 		},
 		"baseStats": {
-			"hp": 65,
-			"atk": 120,
+			"hp": 58,
+			"atk": 113,
 			"def": 135,
-			"spa": 70,
+			"spa": 69,
 			"spd": 135,
 			"spe": 45,
 		},
@@ -95309,12 +95661,12 @@ for (const [id, update] of Object.entries({
 			"0": "Reaper's Grip",
 		},
 		"baseStats": {
-			"hp": 65,
-			"atk": 165,
-			"def": 145,
-			"spa": 90,
+			"hp": 58,
+			"atk": 143,
+			"def": 150,
+			"spa": 105,
 			"spd": 150,
-			"spe": 55,
+			"spe": 49,
 		},
 		"types": [
 			"Ghost",
@@ -95908,7 +96260,7 @@ for (const [id, update] of Object.entries({
 			"Fighting",
 		],
 		"passives": [
-			"proficient",
+			"ultraego",
 		],
 		"replaceAbilities": true,
 	},
@@ -95929,7 +96281,7 @@ for (const [id, update] of Object.entries({
 			"Fighting",
 		],
 		"passives": [
-			"proficient",
+			"ultraego",
 		],
 		"replaceAbilities": true,
 	},
@@ -95950,7 +96302,7 @@ for (const [id, update] of Object.entries({
 			"Fighting",
 		],
 		"passives": [
-			"proficient",
+			"ultraego",
 		],
 		"replaceAbilities": true,
 	},
@@ -95971,7 +96323,7 @@ for (const [id, update] of Object.entries({
 			"Fighting",
 		],
 		"passives": [
-			"proficient",
+			"ultraego",
 		],
 		"replaceAbilities": true,
 	},
@@ -96061,7 +96413,7 @@ for (const [id, update] of Object.entries({
 			"Steel",
 		],
 		"passives": [
-			"proficient",
+			"slushrush",
 		],
 		"replaceAbilities": true,
 	},
@@ -96082,7 +96434,7 @@ for (const [id, update] of Object.entries({
 			"Steel",
 		],
 		"passives": [
-			"proficient",
+			"swiftswim",
 		],
 		"replaceAbilities": true,
 	},
@@ -96375,9 +96727,9 @@ for (const [id, update] of Object.entries({
 		"baseStats": {
 			"hp": 95,
 			"atk": 95,
-			"def": 100,
+			"def": 93,
 			"spa": 125,
-			"spd": 100,
+			"spd": 92,
 			"spe": 55,
 		},
 		"types": [
@@ -96398,9 +96750,9 @@ for (const [id, update] of Object.entries({
 		"baseStats": {
 			"hp": 95,
 			"atk": 105,
-			"def": 100,
+			"def": 93,
 			"spa": 125,
-			"spd": 100,
+			"spd": 92,
 			"spe": 45,
 		},
 		"types": [
@@ -96419,12 +96771,12 @@ for (const [id, update] of Object.entries({
 			"H": "Resonance Force",
 		},
 		"baseStats": {
-			"hp": 109,
-			"atk": 101,
-			"def": 73,
-			"spa": 116,
+			"hp": 104,
+			"atk": 100,
+			"def": 72,
+			"spa": 108,
 			"spd": 73,
-			"spe": 78,
+			"spe": 73,
 		},
 		"types": [
 			"Normal",
@@ -96568,12 +96920,12 @@ for (const [id, update] of Object.entries({
 			"H": "Sniper",
 		},
 		"baseStats": {
-			"hp": 80,
-			"atk": 105,
-			"def": 65,
-			"spa": 45,
-			"spd": 65,
-			"spe": 110,
+			"hp": 75,
+			"atk": 110,
+			"def": 70,
+			"spa": 61,
+			"spd": 69,
+			"spe": 120,
 		},
 		"types": [
 			"Normal",
@@ -96684,7 +97036,7 @@ for (const [id, update] of Object.entries({
 			"Dragon",
 		],
 		"passives": [
-			"proficient",
+			"dragonize",
 		],
 		"replaceAbilities": true,
 	},
@@ -96899,9 +97251,9 @@ for (const [id, update] of Object.entries({
 			"H": "Corrosion",
 		},
 		"baseStats": {
-			"hp": 80,
-			"atk": 115,
-			"def": 85,
+			"hp": 75,
+			"atk": 110,
+			"def": 80,
 			"spa": 95,
 			"spd": 60,
 			"spe": 90,
@@ -97595,10 +97947,10 @@ for (const [id, update] of Object.entries({
 		},
 		"baseStats": {
 			"hp": 75,
-			"atk": 110,
-			"def": 80,
+			"atk": 100,
+			"def": 75,
 			"spa": 65,
-			"spd": 100,
+			"spd": 90,
 			"spe": 112,
 		},
 		"types": [
@@ -97617,10 +97969,10 @@ for (const [id, update] of Object.entries({
 		},
 		"baseStats": {
 			"hp": 75,
-			"atk": 110,
-			"def": 80,
+			"atk": 100,
+			"def": 75,
 			"spa": 65,
-			"spd": 100,
+			"spd": 90,
 			"spe": 112,
 		},
 		"types": [
@@ -97640,10 +97992,10 @@ for (const [id, update] of Object.entries({
 		},
 		"baseStats": {
 			"hp": 75,
-			"atk": 110,
-			"def": 80,
+			"atk": 100,
+			"def": 75,
 			"spa": 65,
-			"spd": 100,
+			"spd": 90,
 			"spe": 112,
 		},
 		"types": [
@@ -97663,10 +98015,10 @@ for (const [id, update] of Object.entries({
 		},
 		"baseStats": {
 			"hp": 75,
-			"atk": 110,
-			"def": 80,
+			"atk": 100,
+			"def": 75,
 			"spa": 65,
-			"spd": 100,
+			"spd": 90,
 			"spe": 112,
 		},
 		"types": [
@@ -97686,10 +98038,10 @@ for (const [id, update] of Object.entries({
 		},
 		"baseStats": {
 			"hp": 75,
-			"atk": 110,
-			"def": 80,
+			"atk": 100,
+			"def": 75,
 			"spa": 65,
-			"spd": 100,
+			"spd": 90,
 			"spe": 112,
 		},
 		"types": [
@@ -97709,10 +98061,10 @@ for (const [id, update] of Object.entries({
 		},
 		"baseStats": {
 			"hp": 75,
-			"atk": 110,
-			"def": 80,
+			"atk": 100,
+			"def": 75,
 			"spa": 65,
-			"spd": 100,
+			"spd": 90,
 			"spe": 112,
 		},
 		"types": [
@@ -97732,10 +98084,10 @@ for (const [id, update] of Object.entries({
 		},
 		"baseStats": {
 			"hp": 75,
-			"atk": 110,
-			"def": 80,
+			"atk": 100,
+			"def": 75,
 			"spa": 65,
-			"spd": 100,
+			"spd": 90,
 			"spe": 112,
 		},
 		"types": [
@@ -97755,10 +98107,10 @@ for (const [id, update] of Object.entries({
 		},
 		"baseStats": {
 			"hp": 75,
-			"atk": 110,
-			"def": 80,
+			"atk": 100,
+			"def": 75,
 			"spa": 65,
-			"spd": 100,
+			"spd": 90,
 			"spe": 112,
 		},
 		"types": [
@@ -97778,10 +98130,10 @@ for (const [id, update] of Object.entries({
 		},
 		"baseStats": {
 			"hp": 75,
-			"atk": 110,
-			"def": 80,
+			"atk": 100,
+			"def": 75,
 			"spa": 65,
-			"spd": 100,
+			"spd": 90,
 			"spe": 112,
 		},
 		"types": [
@@ -97800,10 +98152,10 @@ for (const [id, update] of Object.entries({
 		},
 		"baseStats": {
 			"hp": 75,
-			"atk": 110,
-			"def": 80,
+			"atk": 100,
+			"def": 75,
 			"spa": 65,
-			"spd": 100,
+			"spd": 90,
 			"spe": 112,
 		},
 		"types": [
@@ -98000,10 +98352,10 @@ for (const [id, update] of Object.entries({
 		},
 		"baseStats": {
 			"hp": 80,
-			"atk": 125,
-			"def": 90,
-			"spa": 70,
-			"spd": 90,
+			"atk": 112,
+			"def": 89,
+			"spa": 69,
+			"spd": 85,
 			"spe": 75,
 		},
 		"types": [
@@ -99110,11 +99462,11 @@ for (const [id, update] of Object.entries({
 			"H": "Wind Rider",
 		},
 		"baseStats": {
-			"hp": 105,
-			"atk": 105,
-			"def": 135,
-			"spa": 40,
-			"spd": 90,
+			"hp": 88,
+			"atk": 103,
+			"def": 125,
+			"spa": 45,
+			"spd": 84,
 			"spe": 95,
 		},
 		"types": [
@@ -99133,11 +99485,11 @@ for (const [id, update] of Object.entries({
 			"H": "Wind Rider",
 		},
 		"baseStats": {
-			"hp": 105,
-			"atk": 105,
-			"def": 135,
-			"spa": 40,
-			"spd": 90,
+			"hp": 88,
+			"atk": 103,
+			"def": 125,
+			"spa": 45,
+			"spd": 84,
 			"spe": 95,
 		},
 		"types": [
@@ -99262,12 +99614,12 @@ for (const [id, update] of Object.entries({
 			"H": "Brute Force",
 		},
 		"baseStats": {
-			"hp": 100,
+			"hp": 93,
 			"atk": 120,
 			"def": 130,
 			"spa": 55,
 			"spd": 65,
-			"spe": 70,
+			"spe": 62,
 		},
 		"types": [
 			"Rock",
@@ -99285,12 +99637,12 @@ for (const [id, update] of Object.entries({
 			"H": "Rock Head",
 		},
 		"baseStats": {
-			"hp": 100,
+			"hp": 93,
 			"atk": 120,
 			"def": 130,
 			"spa": 55,
 			"spd": 65,
-			"spe": 70,
+			"spe": 62,
 		},
 		"types": [
 			"Rock",
@@ -99552,8 +99904,8 @@ for (const [id, update] of Object.entries({
 		"baseStats": {
 			"hp": 70,
 			"atk": 84,
-			"def": 115,
-			"spa": 124,
+			"def": 105,
+			"spa": 119,
 			"spd": 85,
 			"spe": 52,
 		},
@@ -99613,11 +99965,11 @@ for (const [id, update] of Object.entries({
 			"H": "Astral Concord",
 		},
 		"baseStats": {
-			"hp": 80,
+			"hp": 75,
 			"atk": 55,
-			"def": 110,
+			"def": 105,
 			"spa": 95,
-			"spd": 125,
+			"spd": 115,
 			"spe": 65,
 		},
 		"types": [
@@ -99678,10 +100030,10 @@ for (const [id, update] of Object.entries({
 			"H": "Flare Boost",
 		},
 		"baseStats": {
-			"hp": 65,
-			"atk": 86,
+			"hp": 85,
+			"atk": 100,
 			"def": 122,
-			"spa": 118,
+			"spa": 64,
 			"spd": 75,
 			"spe": 84,
 		},
@@ -99727,7 +100079,7 @@ for (const [id, update] of Object.entries({
 			"hp": 55,
 			"atk": 86,
 			"def": 122,
-			"spa": 113,
+			"spa": 93,
 			"spd": 75,
 			"spe": 99,
 		},
@@ -99793,11 +100145,11 @@ for (const [id, update] of Object.entries({
 			"H": "Strong Jaw",
 		},
 		"baseStats": {
-			"hp": 100,
-			"atk": 135,
+			"hp": 90,
+			"atk": 125,
 			"def": 95,
 			"spa": 70,
-			"spd": 85,
+			"spd": 75,
 			"spe": 45,
 		},
 		"types": [
@@ -99988,7 +100340,7 @@ for (const [id, update] of Object.entries({
 		"abilities": {
 			"0": "Guardian Tide",
 			"1": "Protean",
-			"H": "Shadow Screen",
+			"H": "Infiltrator",
 			"S": "Battle Bond",
 		},
 		"baseStats": {
@@ -100067,7 +100419,7 @@ for (const [id, update] of Object.entries({
 			"Dark",
 		],
 		"passives": [
-			"proficient",
+			"protean",
 		],
 		"replaceAbilities": true,
 	},
@@ -100370,12 +100722,12 @@ for (const [id, update] of Object.entries({
 			"H": "Own Tempo",
 		},
 		"baseStats": {
-			"hp": 120,
-			"atk": 65,
+			"hp": 97,
+			"atk": 58,
 			"def": 65,
-			"spa": 110,
-			"spd": 130,
-			"spe": 60,
+			"spa": 103,
+			"spd": 117,
+			"spe": 80,
 		},
 		"types": [
 			"Psychic",
@@ -100626,11 +100978,11 @@ for (const [id, update] of Object.entries({
 			"H": "Stamina",
 		},
 		"baseStats": {
-			"hp": 134,
+			"hp": 144,
 			"atk": 120,
-			"def": 88,
+			"def": 75,
 			"spa": 40,
-			"spd": 88,
+			"spd": 75,
 			"spe": 50,
 		},
 		"types": [
@@ -100843,9 +101195,9 @@ for (const [id, update] of Object.entries({
 		"baseStats": {
 			"hp": 85,
 			"atk": 97,
-			"def": 96,
-			"spa": 85,
-			"spd": 96,
+			"def": 80,
+			"spa": 105,
+			"spd": 82,
 			"spe": 65,
 		},
 		"types": [
@@ -101098,11 +101450,11 @@ for (const [id, update] of Object.entries({
 			"H": "Check Hook",
 		},
 		"baseStats": {
-			"hp": 80,
-			"atk": 130,
+			"hp": 70,
+			"atk": 120,
 			"def": 89,
 			"spa": 40,
-			"spd": 120,
+			"spd": 110,
 			"spe": 81,
 		},
 		"types": [
@@ -101121,12 +101473,12 @@ for (const [id, update] of Object.entries({
 			"H": "Springheel",
 		},
 		"baseStats": {
-			"hp": 80,
-			"atk": 130,
-			"def": 73,
-			"spa": 40,
-			"spd": 100,
-			"spe": 117,
+			"hp": 67,
+			"atk": 120,
+			"def": 70,
+			"spa": 39,
+			"spd": 110,
+			"spe": 104,
 		},
 		"types": [
 			"Fighting",
@@ -101144,11 +101496,11 @@ for (const [id, update] of Object.entries({
 			"H": "Cyclone Rhythm",
 		},
 		"baseStats": {
-			"hp": 80,
-			"atk": 120,
-			"def": 105,
-			"spa": 45,
-			"spd": 115,
+			"hp": 68,
+			"atk": 109,
+			"def": 104,
+			"spa": 44,
+			"spd": 110,
 			"spe": 75,
 		},
 		"types": [
@@ -101340,11 +101692,11 @@ for (const [id, update] of Object.entries({
 		},
 		"baseStats": {
 			"hp": 75,
-			"atk": 110,
+			"atk": 100,
 			"def": 60,
-			"spa": 120,
+			"spa": 115,
 			"spd": 85,
-			"spe": 95,
+			"spe": 100,
 		},
 		"types": [
 			"Dark",
@@ -101361,11 +101713,11 @@ for (const [id, update] of Object.entries({
 		},
 		"baseStats": {
 			"hp": 75,
-			"atk": 110,
+			"atk": 100,
 			"def": 100,
-			"spa": 150,
+			"spa": 145,
 			"spd": 95,
-			"spe": 115,
+			"spe": 120,
 		},
 		"types": [
 			"Dark",
@@ -101428,8 +101780,8 @@ for (const [id, update] of Object.entries({
 		},
 		"baseStats": {
 			"hp": 70,
-			"atk": 114,
-			"def": 115,
+			"atk": 109,
+			"def": 105,
 			"spa": 94,
 			"spd": 85,
 			"spe": 52,
@@ -101749,7 +102101,7 @@ for (const [id, update] of Object.entries({
 			"Fighting",
 		],
 		"passives": [
-			"proficient",
+			"ultrainstinct",
 		],
 		"replaceAbilities": true,
 	},
@@ -102271,10 +102623,10 @@ for (const [id, update] of Object.entries({
 		},
 		"baseStats": {
 			"hp": 75,
-			"atk": 70,
-			"def": 95,
+			"atk": 65,
+			"def": 90,
 			"spa": 55,
-			"spd": 105,
+			"spd": 100,
 			"spe": 110,
 		},
 		"types": [
@@ -102314,12 +102666,12 @@ for (const [id, update] of Object.entries({
 			"H": "Frost Siren",
 		},
 		"baseStats": {
-			"hp": 75,
+			"hp": 70,
 			"atk": 50,
-			"def": 75,
-			"spa": 125,
-			"spd": 125,
-			"spe": 90,
+			"def": 62,
+			"spa": 124,
+			"spd": 109,
+			"spe": 95,
 		},
 		"types": [
 			"Ice",
@@ -102337,12 +102689,12 @@ for (const [id, update] of Object.entries({
 			"H": "Frost Siren",
 		},
 		"baseStats": {
-			"hp": 75,
+			"hp": 70,
 			"atk": 50,
-			"def": 75,
-			"spa": 125,
-			"spd": 125,
-			"spe": 90,
+			"def": 62,
+			"spa": 124,
+			"spd": 109,
+			"spe": 95,
 		},
 		"types": [
 			"Ice",
@@ -102688,11 +103040,11 @@ for (const [id, update] of Object.entries({
 			"H": "Shellcracker",
 		},
 		"baseStats": {
-			"hp": 80,
-			"atk": 135,
+			"hp": 73,
+			"atk": 130,
 			"def": 115,
-			"spa": 60,
-			"spd": 80,
+			"spa": 59,
+			"spd": 68,
 			"spe": 75,
 		},
 		"types": [
@@ -103374,9 +103726,9 @@ for (const [id, update] of Object.entries({
 		"baseStats": {
 			"hp": 125,
 			"atk": 58,
-			"def": 88,
-			"spa": 106,
-			"spd": 96,
+			"def": 75,
+			"spa": 100,
+			"spd": 90,
 			"spe": 67,
 		},
 		"types": [
@@ -103397,9 +103749,9 @@ for (const [id, update] of Object.entries({
 		"baseStats": {
 			"hp": 125,
 			"atk": 58,
-			"def": 88,
-			"spa": 106,
-			"spd": 96,
+			"def": 75,
+			"spa": 100,
+			"spd": 90,
 			"spe": 67,
 		},
 		"types": [
@@ -103829,10 +104181,10 @@ for (const [id, update] of Object.entries({
 			"H": "Alley Ambush",
 		},
 		"baseStats": {
-			"hp": 75,
-			"atk": 110,
+			"hp": 70,
+			"atk": 100,
 			"def": 60,
-			"spa": 110,
+			"spa": 100,
 			"spd": 60,
 			"spe": 110,
 		},
@@ -103871,12 +104223,12 @@ for (const [id, update] of Object.entries({
 			"H": "Pixilate",
 		},
 		"baseStats": {
-			"hp": 80,
-			"atk": 50,
-			"def": 85,
-			"spa": 125,
-			"spd": 85,
-			"spe": 95,
+			"hp": 77,
+			"atk": 60,
+			"def": 78,
+			"spa": 117,
+			"spd": 79,
+			"spe": 94,
 		},
 		"types": [
 			"Grass",
@@ -104210,11 +104562,11 @@ for (const [id, update] of Object.entries({
 		},
 		"baseStats": {
 			"hp": 80,
-			"atk": 115,
+			"atk": 110,
 			"def": 75,
-			"spa": 125,
+			"spa": 120,
 			"spd": 75,
-			"spe": 100,
+			"spe": 95,
 		},
 		"types": [
 			"Fighting",
@@ -104231,11 +104583,11 @@ for (const [id, update] of Object.entries({
 		},
 		"baseStats": {
 			"hp": 80,
-			"atk": 150,
+			"atk": 145,
 			"def": 98,
-			"spa": 145,
+			"spa": 140,
 			"spd": 80,
-			"spe": 117,
+			"spe": 112,
 		},
 		"types": [
 			"Fighting",
@@ -104252,10 +104604,10 @@ for (const [id, update] of Object.entries({
 		},
 		"baseStats": {
 			"hp": 80,
-			"atk": 120,
-			"def": 80,
+			"atk": 110,
+			"def": 77,
 			"spa": 164,
-			"spd": 75,
+			"spd": 73,
 			"spe": 151,
 		},
 		"types": [
@@ -104320,11 +104672,11 @@ for (const [id, update] of Object.entries({
 			"H": "Drizzle",
 		},
 		"baseStats": {
-			"hp": 89,
-			"atk": 40,
-			"def": 86,
-			"spa": 104,
-			"spd": 90,
+			"hp": 78,
+			"atk": 69,
+			"def": 78,
+			"spa": 84,
+			"spd": 86,
 			"spe": 91,
 		},
 		"types": [
@@ -104343,11 +104695,11 @@ for (const [id, update] of Object.entries({
 			"H": "Drizzle",
 		},
 		"baseStats": {
-			"hp": 89,
-			"atk": 40,
-			"def": 86,
-			"spa": 104,
-			"spd": 90,
+			"hp": 78,
+			"atk": 69,
+			"def": 78,
+			"spa": 84,
+			"spd": 86,
 			"spe": 91,
 		},
 		"types": [
@@ -104406,11 +104758,11 @@ for (const [id, update] of Object.entries({
 			"H": "Shadow Shield",
 		},
 		"baseStats": {
-			"hp": 100,
-			"atk": 35,
-			"def": 90,
-			"spa": 125,
-			"spd": 90,
+			"hp": 93,
+			"atk": 55,
+			"def": 81,
+			"spa": 105,
+			"spd": 91,
 			"spe": 70,
 		},
 		"types": [
@@ -104429,12 +104781,12 @@ for (const [id, update] of Object.entries({
 			"H": "Contrary",
 		},
 		"baseStats": {
-			"hp": 90,
-			"atk": 100,
-			"def": 95,
-			"spa": 60,
+			"hp": 79,
+			"atk": 105,
+			"def": 90,
+			"spa": 80,
 			"spd": 90,
-			"spe": 96,
+			"spe": 71,
 		},
 		"types": [
 			"Grass",
@@ -104626,8 +104978,8 @@ for (const [id, update] of Object.entries({
 			"H": "Stakeout",
 		},
 		"baseStats": {
-			"hp": 110,
-			"atk": 140,
+			"hp": 100,
+			"atk": 130,
 			"def": 90,
 			"spa": 60,
 			"spd": 70,
@@ -104649,12 +105001,12 @@ for (const [id, update] of Object.entries({
 			"H": "Perfect Form",
 		},
 		"baseStats": {
-			"hp": 100,
+			"hp": 94,
 			"atk": 130,
-			"def": 90,
-			"spa": 70,
+			"def": 89,
+			"spa": 69,
 			"spd": 85,
-			"spe": 75,
+			"spe": 68,
 		},
 		"types": [
 			"Fighting",
@@ -104672,12 +105024,12 @@ for (const [id, update] of Object.entries({
 			"H": "Perfect Form",
 		},
 		"baseStats": {
-			"hp": 100,
+			"hp": 94,
 			"atk": 130,
-			"def": 90,
-			"spa": 70,
+			"def": 89,
+			"spa": 69,
 			"spd": 85,
-			"spe": 75,
+			"spe": 68,
 		},
 		"types": [
 			"Fighting",
@@ -105139,12 +105491,12 @@ for (const [id, update] of Object.entries({
 			"H": "Glacial Prime",
 		},
 		"baseStats": {
-			"hp": 120,
-			"atk": 135,
+			"hp": 110,
+			"atk": 130,
 			"def": 90,
 			"spa": 70,
 			"spd": 70,
-			"spe": 85,
+			"spe": 80,
 		},
 		"types": [
 			"Ice",
@@ -105208,9 +105560,9 @@ for (const [id, update] of Object.entries({
 		},
 		"baseStats": {
 			"hp": 70,
-			"atk": 110,
+			"atk": 97,
 			"def": 65,
-			"spa": 125,
+			"spa": 118,
 			"spd": 65,
 			"spe": 105,
 		},
@@ -105228,11 +105580,11 @@ for (const [id, update] of Object.entries({
 		},
 		"baseStats": {
 			"hp": 70,
-			"atk": 120,
+			"atk": 103,
 			"def": 80,
 			"spa": 135,
 			"spd": 80,
-			"spe": 155,
+			"spe": 152,
 		},
 		"types": [
 			"Electric",
@@ -105269,12 +105621,12 @@ for (const [id, update] of Object.entries({
 			"H": "Oceanic Wings",
 		},
 		"baseStats": {
-			"hp": 95,
-			"atk": 95,
-			"def": 80,
-			"spa": 100,
-			"spd": 115,
-			"spe": 65,
+			"hp": 85,
+			"atk": 70,
+			"def": 73,
+			"spa": 92,
+			"spd": 140,
+			"spe": 70,
 		},
 		"types": [
 			"Water",
@@ -105525,12 +105877,12 @@ for (const [id, update] of Object.entries({
 			"H": "Storm Drain",
 		},
 		"baseStats": {
-			"hp": 80,
-			"atk": 50,
-			"def": 80,
-			"spa": 110,
-			"spd": 90,
-			"spe": 100,
+			"hp": 78,
+			"atk": 60,
+			"def": 72,
+			"spa": 104,
+			"spd": 89,
+			"spe": 92,
 		},
 		"types": [
 			"Bug",
@@ -105733,7 +106085,7 @@ for (const [id, update] of Object.entries({
 			"Fairy",
 		],
 		"passives": [
-			"proficient",
+			"megasol",
 		],
 		"replaceAbilities": true,
 	},
@@ -105754,7 +106106,7 @@ for (const [id, update] of Object.entries({
 			"Fire",
 		],
 		"passives": [
-			"proficient",
+			"megasol",
 		],
 		"replaceAbilities": true,
 	},
@@ -106578,11 +106930,11 @@ for (const [id, update] of Object.entries({
 			"S": "Holy Cow",
 		},
 		"baseStats": {
-			"hp": 105,
-			"atk": 100,
-			"def": 120,
-			"spa": 30,
-			"spd": 85,
+			"hp": 98,
+			"atk": 93,
+			"def": 109,
+			"spa": 40,
+			"spd": 80,
 			"spe": 100,
 		},
 		"types": [
@@ -106624,7 +106976,7 @@ for (const [id, update] of Object.entries({
 			"hp": 55,
 			"atk": 90,
 			"def": 80,
-			"spa": 90,
+			"spa": 75,
 			"spd": 105,
 			"spe": 96,
 		},
@@ -106647,7 +106999,7 @@ for (const [id, update] of Object.entries({
 			"hp": 55,
 			"atk": 90,
 			"def": 80,
-			"spa": 90,
+			"spa": 75,
 			"spd": 105,
 			"spe": 96,
 		},
@@ -106734,9 +107086,9 @@ for (const [id, update] of Object.entries({
 		},
 		"baseStats": {
 			"hp": 80,
-			"atk": 115,
+			"atk": 105,
 			"def": 60,
-			"spa": 115,
+			"spa": 105,
 			"spd": 60,
 			"spe": 120,
 		},
@@ -106757,9 +107109,9 @@ for (const [id, update] of Object.entries({
 		},
 		"baseStats": {
 			"hp": 80,
-			"atk": 115,
+			"atk": 105,
 			"def": 60,
-			"spa": 115,
+			"spa": 105,
 			"spd": 60,
 			"spe": 120,
 		},
@@ -106780,9 +107132,9 @@ for (const [id, update] of Object.entries({
 		},
 		"baseStats": {
 			"hp": 80,
-			"atk": 115,
+			"atk": 105,
 			"def": 60,
-			"spa": 115,
+			"spa": 105,
 			"spd": 60,
 			"spe": 120,
 		},
@@ -106803,9 +107155,9 @@ for (const [id, update] of Object.entries({
 		},
 		"baseStats": {
 			"hp": 80,
-			"atk": 115,
+			"atk": 105,
 			"def": 60,
-			"spa": 115,
+			"spa": 105,
 			"spd": 60,
 			"spe": 120,
 		},
@@ -106849,9 +107201,9 @@ for (const [id, update] of Object.entries({
 		},
 		"baseStats": {
 			"hp": 80,
-			"atk": 115,
+			"atk": 105,
 			"def": 60,
-			"spa": 115,
+			"spa": 105,
 			"spd": 60,
 			"spe": 120,
 		},
@@ -106872,9 +107224,9 @@ for (const [id, update] of Object.entries({
 		},
 		"baseStats": {
 			"hp": 80,
-			"atk": 115,
+			"atk": 105,
 			"def": 60,
-			"spa": 115,
+			"spa": 105,
 			"spd": 60,
 			"spe": 120,
 		},
@@ -106895,9 +107247,9 @@ for (const [id, update] of Object.entries({
 		},
 		"baseStats": {
 			"hp": 80,
-			"atk": 115,
+			"atk": 105,
 			"def": 60,
-			"spa": 115,
+			"spa": 105,
 			"spd": 60,
 			"spe": 120,
 		},
@@ -107284,11 +107636,11 @@ for (const [id, update] of Object.entries({
 			"H": "Filter",
 		},
 		"baseStats": {
-			"hp": 65,
+			"hp": 57,
 			"atk": 45,
-			"def": 80,
-			"spa": 110,
-			"spd": 125,
+			"def": 74,
+			"spa": 109,
+			"spd": 120,
 			"spe": 95,
 		},
 		"types": [
@@ -107349,9 +107701,9 @@ for (const [id, update] of Object.entries({
 			"H": "Stage Sweep",
 		},
 		"baseStats": {
-			"hp": 85,
-			"atk": 110,
-			"def": 90,
+			"hp": 80,
+			"atk": 102,
+			"def": 88,
 			"spa": 110,
 			"spd": 105,
 			"spe": 70,
@@ -107411,11 +107763,11 @@ for (const [id, update] of Object.entries({
 			"H": "Surefoot",
 		},
 		"baseStats": {
-			"hp": 120,
-			"atk": 130,
+			"hp": 110,
+			"atk": 125,
 			"def": 110,
 			"spa": 55,
-			"spd": 100,
+			"spd": 95,
 			"spe": 35,
 		},
 		"types": [
@@ -107898,11 +108250,11 @@ for (const [id, update] of Object.entries({
 			"H": "Royal Onslaught",
 		},
 		"baseStats": {
-			"hp": 84,
-			"atk": 110,
-			"def": 82,
-			"spa": 102,
-			"spd": 82,
+			"hp": 81,
+			"atk": 105,
+			"def": 85,
+			"spa": 104,
+			"spd": 80,
 			"spe": 90,
 		},
 		"types": [
@@ -107923,9 +108275,9 @@ for (const [id, update] of Object.entries({
 		"baseStats": {
 			"hp": 90,
 			"atk": 95,
-			"def": 100,
-			"spa": 88,
-			"spd": 97,
+			"def": 98,
+			"spa": 91,
+			"spd": 91,
 			"spe": 80,
 		},
 		"types": [
@@ -108071,9 +108423,9 @@ for (const [id, update] of Object.entries({
 			"hp": 73,
 			"atk": 76,
 			"def": 75,
-			"spa": 81,
-			"spd": 100,
-			"spe": 100,
+			"spa": 98,
+			"spd": 104,
+			"spe": 104,
 		},
 		"types": [
 			"Fire",
@@ -108094,9 +108446,9 @@ for (const [id, update] of Object.entries({
 			"hp": 73,
 			"atk": 67,
 			"def": 75,
-			"spa": 81,
-			"spd": 100,
-			"spe": 109,
+			"spa": 98,
+			"spd": 104,
+			"spe": 113,
 		},
 		"types": [
 			"Ice",
@@ -108118,9 +108470,9 @@ for (const [id, update] of Object.entries({
 			"hp": 73,
 			"atk": 76,
 			"def": 75,
-			"spa": 81,
-			"spd": 100,
-			"spe": 100,
+			"spa": 98,
+			"spd": 104,
+			"spe": 104,
 		},
 		"types": [
 			"Fire",
@@ -108142,9 +108494,9 @@ for (const [id, update] of Object.entries({
 			"hp": 73,
 			"atk": 76,
 			"def": 75,
-			"spa": 81,
-			"spd": 100,
-			"spe": 100,
+			"spa": 98,
+			"spd": 104,
+			"spe": 104,
 		},
 		"types": [
 			"Fire",
@@ -108187,10 +108539,10 @@ for (const [id, update] of Object.entries({
 		"baseStats": {
 			"hp": 100,
 			"atk": 50,
-			"def": 78,
-			"spa": 96,
-			"spd": 106,
-			"spe": 80,
+			"def": 70,
+			"spa": 95,
+			"spd": 101,
+			"spe": 79,
 		},
 		"types": [
 			"Dark",
@@ -108207,10 +108559,10 @@ for (const [id, update] of Object.entries({
 		},
 		"baseStats": {
 			"hp": 100,
-			"atk": 65,
-			"def": 98,
-			"spa": 106,
-			"spd": 141,
+			"atk": 60,
+			"def": 76,
+			"spa": 126,
+			"spd": 133,
 			"spe": 100,
 		},
 		"types": [
@@ -108418,12 +108770,12 @@ for (const [id, update] of Object.entries({
 			"H": "No Guard",
 		},
 		"baseStats": {
-			"hp": 100,
-			"atk": 60,
-			"def": 110,
-			"spa": 125,
-			"spd": 105,
-			"spe": 40,
+			"hp": 81,
+			"atk": 105,
+			"def": 88,
+			"spa": 111,
+			"spd": 85,
+			"spe": 45,
 		},
 		"types": [
 			"Water",
@@ -110917,11 +111269,11 @@ for (const [id, update] of Object.entries({
 			"S": "Aevian Ascendance",
 		},
 		"baseStats": {
-			"hp": 95,
-			"atk": 100,
-			"def": 95,
-			"spa": 80,
-			"spd": 85,
+			"hp": 94,
+			"atk": 95,
+			"def": 99,
+			"spa": 87,
+			"spd": 90,
 			"spe": 75,
 		},
 		"types": [
@@ -111779,12 +112131,12 @@ for (const [id, update] of Object.entries({
 			"H": "Telepathy",
 		},
 		"baseStats": {
-			"hp": 100,
+			"hp": 92,
 			"atk": 50,
 			"def": 90,
-			"spa": 120,
+			"spa": 115,
 			"spd": 100,
-			"spe": 60,
+			"spe": 58,
 		},
 		"types": [
 			"Bug",
@@ -112032,12 +112384,12 @@ for (const [id, update] of Object.entries({
 			"H": "Power Drill",
 		},
 		"baseStats": {
-			"hp": 80,
-			"atk": 110,
+			"hp": 78,
+			"atk": 108,
 			"def": 70,
 			"spa": 80,
 			"spd": 80,
-			"spe": 110,
+			"spe": 109,
 		},
 		"types": [
 			"Fire",
@@ -112055,12 +112407,12 @@ for (const [id, update] of Object.entries({
 			"H": "Rapid Response",
 		},
 		"baseStats": {
-			"hp": 80,
-			"atk": 110,
+			"hp": 78,
+			"atk": 108,
 			"def": 70,
 			"spa": 80,
 			"spd": 80,
-			"spe": 110,
+			"spe": 109,
 		},
 		"types": [
 			"Psychic",
@@ -112402,11 +112754,11 @@ for (const [id, update] of Object.entries({
 		},
 		"baseStats": {
 			"hp": 100,
-			"atk": 105,
-			"def": 140,
+			"atk": 103,
+			"def": 134,
 			"spa": 45,
-			"spd": 75,
-			"spe": 65,
+			"spd": 69,
+			"spe": 64,
 		},
 		"types": [
 			"Water",
@@ -112484,11 +112836,11 @@ for (const [id, update] of Object.entries({
 			"H": "Regenerator",
 		},
 		"baseStats": {
-			"hp": 110,
+			"hp": 130,
 			"atk": 65,
-			"def": 95,
+			"def": 77,
 			"spa": 125,
-			"spd": 105,
+			"spd": 88,
 			"spe": 30,
 		},
 		"types": [
@@ -112504,11 +112856,11 @@ for (const [id, update] of Object.entries({
 			"0": "Adaptive Power",
 		},
 		"baseStats": {
-			"hp": 110,
+			"hp": 130,
 			"atk": 85,
-			"def": 115,
+			"def": 97,
 			"spa": 155,
-			"spd": 115,
+			"spd": 98,
 			"spe": 50,
 		},
 		"types": [
@@ -112573,10 +112925,10 @@ for (const [id, update] of Object.entries({
 		"baseStats": {
 			"hp": 105,
 			"atk": 130,
-			"def": 120,
+			"def": 127,
 			"spa": 45,
-			"spd": 55,
-			"spe": 45,
+			"spd": 58,
+			"spe": 50,
 		},
 		"types": [
 			"Ground",
@@ -113563,12 +113915,12 @@ for (const [id, update] of Object.entries({
 			"H": "Own Tempo",
 		},
 		"baseStats": {
-			"hp": 95,
-			"atk": 115,
-			"def": 125,
+			"hp": 85,
+			"atk": 110,
+			"def": 120,
 			"spa": 45,
-			"spd": 75,
-			"spe": 75,
+			"spd": 65,
+			"spe": 80,
 		},
 		"types": [
 			"Ground",
@@ -113586,12 +113938,12 @@ for (const [id, update] of Object.entries({
 			"H": "Ice Body",
 		},
 		"baseStats": {
-			"hp": 95,
-			"atk": 115,
-			"def": 125,
+			"hp": 85,
+			"atk": 110,
+			"def": 120,
 			"spa": 45,
-			"spd": 75,
-			"spe": 75,
+			"spd": 65,
+			"spe": 80,
 		},
 		"types": [
 			"Ice",
@@ -113609,12 +113961,12 @@ for (const [id, update] of Object.entries({
 			"H": "Own Tempo",
 		},
 		"baseStats": {
-			"hp": 95,
-			"atk": 115,
-			"def": 125,
+			"hp": 85,
+			"atk": 110,
+			"def": 120,
 			"spa": 45,
-			"spd": 75,
-			"spe": 75,
+			"spd": 65,
+			"spe": 80,
 		},
 		"types": [
 			"Ground",
@@ -113632,12 +113984,12 @@ for (const [id, update] of Object.entries({
 			"H": "Own Tempo",
 		},
 		"baseStats": {
-			"hp": 95,
-			"atk": 115,
-			"def": 125,
+			"hp": 85,
+			"atk": 110,
+			"def": 120,
 			"spa": 45,
-			"spd": 75,
-			"spe": 75,
+			"spd": 65,
+			"spe": 80,
 		},
 		"types": [
 			"Ground",
@@ -113908,7 +114260,7 @@ for (const [id, update] of Object.entries({
 			"Dragon",
 		],
 		"passives": [
-			"proficient",
+			"lightningrod",
 		],
 		"replaceAbilities": true,
 	},
@@ -113963,12 +114315,12 @@ for (const [id, update] of Object.entries({
 			"H": "Speed Boost",
 		},
 		"baseStats": {
-			"hp": 90,
+			"hp": 83,
 			"atk": 100,
-			"def": 96,
+			"def": 91,
 			"spa": 55,
 			"spd": 69,
-			"spe": 115,
+			"spe": 112,
 		},
 		"types": [
 			"Bug",
@@ -113986,12 +114338,12 @@ for (const [id, update] of Object.entries({
 			"H": "Speed Boost",
 		},
 		"baseStats": {
-			"hp": 90,
+			"hp": 83,
 			"atk": 100,
-			"def": 96,
+			"def": 91,
 			"spa": 55,
 			"spd": 69,
-			"spe": 115,
+			"spe": 112,
 		},
 		"types": [
 			"Bug",
@@ -114007,9 +114359,9 @@ for (const [id, update] of Object.entries({
 			"0": "Venom Bastion",
 		},
 		"baseStats": {
-			"hp": 90,
+			"hp": 83,
 			"atk": 140,
-			"def": 159,
+			"def": 151,
 			"spa": 75,
 			"spd": 99,
 			"spe": 62,
@@ -114028,9 +114380,9 @@ for (const [id, update] of Object.entries({
 			"0": "Venom Bastion",
 		},
 		"baseStats": {
-			"hp": 90,
+			"hp": 83,
 			"atk": 140,
-			"def": 159,
+			"def": 151,
 			"spa": 75,
 			"spd": 99,
 			"spe": 62,
@@ -114267,12 +114619,12 @@ for (const [id, update] of Object.entries({
 			"H": "Drizzle",
 		},
 		"baseStats": {
-			"hp": 90,
-			"atk": 105,
-			"def": 75,
-			"spa": 60,
-			"spd": 90,
-			"spe": 80,
+			"hp": 84,
+			"atk": 103,
+			"def": 70,
+			"spa": 65,
+			"spd": 85,
+			"spe": 78,
 		},
 		"types": [
 			"Water",
@@ -114352,10 +114704,10 @@ for (const [id, update] of Object.entries({
 		},
 		"baseStats": {
 			"hp": 105,
-			"atk": 110,
-			"def": 90,
-			"spa": 95,
-			"spd": 90,
+			"atk": 103,
+			"def": 84,
+			"spa": 94,
+			"spd": 84,
 			"spe": 75,
 		},
 		"types": [
@@ -114390,7 +114742,7 @@ for (const [id, update] of Object.entries({
 	"serperior": {
 		"abilities": {
 			"0": "Multiscale",
-			"1": "Leaf Guard",
+			"1": "Shed Skin",
 			"H": "Contrary",
 		},
 		"baseStats": {
@@ -114413,7 +114765,7 @@ for (const [id, update] of Object.entries({
 	"serperiorazzy": {
 		"abilities": {
 			"0": "Multiscale",
-			"1": "Leaf Guard",
+			"1": "Shed Skin",
 			"H": "Contrary",
 		},
 		"baseStats": {
@@ -114450,7 +114802,7 @@ for (const [id, update] of Object.entries({
 			"Dragon",
 		],
 		"passives": [
-			"proficient",
+			"contrary",
 		],
 		"replaceAbilities": true,
 	},
@@ -114475,17 +114827,17 @@ for (const [id, update] of Object.entries({
 	},
 	"seviper": {
 		"abilities": {
-			"0": "Apex Venom",
-			"1": "Black Viper",
-			"H": "Venam's Kiss",
+			"0": "Strong Jaw",
+			"1": "Whiplash",
+			"H": "Venam's Strike",
 		},
 		"baseStats": {
 			"hp": 75,
-			"atk": 110,
-			"def": 70,
-			"spa": 90,
-			"spd": 70,
-			"spe": 95,
+			"atk": 104,
+			"def": 68,
+			"spa": 100,
+			"spd": 64,
+			"spe": 84,
 		},
 		"types": [
 			"Poison",
@@ -114502,11 +114854,11 @@ for (const [id, update] of Object.entries({
 		},
 		"baseStats": {
 			"hp": 75,
-			"atk": 140,
-			"def": 125,
-			"spa": 90,
-			"spd": 120,
-			"spe": 60,
+			"atk": 132,
+			"def": 113,
+			"spa": 100,
+			"spd": 110,
+			"spe": 65,
 		},
 		"types": [
 			"Poison",
@@ -114548,9 +114900,9 @@ for (const [id, update] of Object.entries({
 			"hp": 70,
 			"atk": 120,
 			"def": 45,
-			"spa": 115,
+			"spa": 105,
 			"spd": 45,
-			"spe": 105,
+			"spe": 100,
 		},
 		"types": [
 			"Water",
@@ -114569,9 +114921,9 @@ for (const [id, update] of Object.entries({
 			"hp": 70,
 			"atk": 150,
 			"def": 70,
-			"spa": 120,
+			"spa": 110,
 			"spd": 65,
-			"spe": 125,
+			"spe": 120,
 		},
 		"types": [
 			"Water",
@@ -114589,9 +114941,9 @@ for (const [id, update] of Object.entries({
 		"baseStats": {
 			"hp": 70,
 			"atk": 65,
-			"def": 115,
-			"spa": 140,
-			"spd": 115,
+			"def": 113,
+			"spa": 129,
+			"spd": 113,
 			"spe": 95,
 		},
 		"types": [
@@ -115050,12 +115402,12 @@ for (const [id, update] of Object.entries({
 			"H": "Memory Leak",
 		},
 		"baseStats": {
-			"hp": 100,
-			"atk": 100,
-			"def": 100,
-			"spa": 100,
-			"spd": 100,
-			"spe": 100,
+			"hp": 95,
+			"atk": 95,
+			"def": 95,
+			"spa": 95,
+			"spd": 95,
+			"spe": 95,
 		},
 		"types": [
 			"Normal",
@@ -115070,12 +115422,12 @@ for (const [id, update] of Object.entries({
 			"H": "Memory Leak",
 		},
 		"baseStats": {
-			"hp": 100,
-			"atk": 100,
-			"def": 100,
-			"spa": 100,
-			"spd": 100,
-			"spe": 100,
+			"hp": 95,
+			"atk": 95,
+			"def": 95,
+			"spa": 95,
+			"spd": 95,
+			"spe": 95,
 		},
 		"types": [
 			"Bug",
@@ -115090,12 +115442,12 @@ for (const [id, update] of Object.entries({
 			"H": "Memory Leak",
 		},
 		"baseStats": {
-			"hp": 100,
-			"atk": 100,
-			"def": 100,
-			"spa": 100,
-			"spd": 100,
-			"spe": 100,
+			"hp": 95,
+			"atk": 95,
+			"def": 95,
+			"spa": 95,
+			"spd": 95,
+			"spe": 95,
 		},
 		"types": [
 			"Dark",
@@ -115110,12 +115462,12 @@ for (const [id, update] of Object.entries({
 			"H": "Memory Leak",
 		},
 		"baseStats": {
-			"hp": 100,
-			"atk": 100,
-			"def": 100,
-			"spa": 100,
-			"spd": 100,
-			"spe": 100,
+			"hp": 95,
+			"atk": 95,
+			"def": 95,
+			"spa": 95,
+			"spd": 95,
+			"spe": 95,
 		},
 		"types": [
 			"Dragon",
@@ -115130,12 +115482,12 @@ for (const [id, update] of Object.entries({
 			"H": "Memory Leak",
 		},
 		"baseStats": {
-			"hp": 100,
-			"atk": 100,
-			"def": 100,
-			"spa": 100,
-			"spd": 100,
-			"spe": 100,
+			"hp": 95,
+			"atk": 95,
+			"def": 95,
+			"spa": 95,
+			"spd": 95,
+			"spe": 95,
 		},
 		"types": [
 			"Electric",
@@ -115150,12 +115502,12 @@ for (const [id, update] of Object.entries({
 			"H": "Memory Leak",
 		},
 		"baseStats": {
-			"hp": 100,
-			"atk": 100,
-			"def": 100,
-			"spa": 100,
-			"spd": 100,
-			"spe": 100,
+			"hp": 95,
+			"atk": 95,
+			"def": 95,
+			"spa": 95,
+			"spd": 95,
+			"spe": 95,
 		},
 		"types": [
 			"Fairy",
@@ -115170,12 +115522,12 @@ for (const [id, update] of Object.entries({
 			"H": "Memory Leak",
 		},
 		"baseStats": {
-			"hp": 100,
-			"atk": 100,
-			"def": 100,
-			"spa": 100,
-			"spd": 100,
-			"spe": 100,
+			"hp": 95,
+			"atk": 95,
+			"def": 95,
+			"spa": 95,
+			"spd": 95,
+			"spe": 95,
 		},
 		"types": [
 			"Fighting",
@@ -115190,12 +115542,12 @@ for (const [id, update] of Object.entries({
 			"H": "Memory Leak",
 		},
 		"baseStats": {
-			"hp": 100,
-			"atk": 100,
-			"def": 100,
-			"spa": 100,
-			"spd": 100,
-			"spe": 100,
+			"hp": 95,
+			"atk": 95,
+			"def": 95,
+			"spa": 95,
+			"spd": 95,
+			"spe": 95,
 		},
 		"types": [
 			"Fire",
@@ -115210,12 +115562,12 @@ for (const [id, update] of Object.entries({
 			"H": "Memory Leak",
 		},
 		"baseStats": {
-			"hp": 100,
-			"atk": 100,
-			"def": 100,
-			"spa": 100,
-			"spd": 100,
-			"spe": 100,
+			"hp": 95,
+			"atk": 95,
+			"def": 95,
+			"spa": 95,
+			"spd": 95,
+			"spe": 95,
 		},
 		"types": [
 			"Flying",
@@ -115230,12 +115582,12 @@ for (const [id, update] of Object.entries({
 			"H": "Memory Leak",
 		},
 		"baseStats": {
-			"hp": 100,
-			"atk": 100,
-			"def": 100,
-			"spa": 100,
-			"spd": 100,
-			"spe": 100,
+			"hp": 95,
+			"atk": 95,
+			"def": 95,
+			"spa": 95,
+			"spd": 95,
+			"spe": 95,
 		},
 		"types": [
 			"Ghost",
@@ -115250,12 +115602,12 @@ for (const [id, update] of Object.entries({
 			"H": "Memory Leak",
 		},
 		"baseStats": {
-			"hp": 100,
-			"atk": 100,
-			"def": 100,
-			"spa": 100,
-			"spd": 100,
-			"spe": 100,
+			"hp": 95,
+			"atk": 95,
+			"def": 95,
+			"spa": 95,
+			"spd": 95,
+			"spe": 95,
 		},
 		"types": [
 			"Grass",
@@ -115270,12 +115622,12 @@ for (const [id, update] of Object.entries({
 			"H": "Memory Leak",
 		},
 		"baseStats": {
-			"hp": 100,
-			"atk": 100,
-			"def": 100,
-			"spa": 100,
-			"spd": 100,
-			"spe": 100,
+			"hp": 95,
+			"atk": 95,
+			"def": 95,
+			"spa": 95,
+			"spd": 95,
+			"spe": 95,
 		},
 		"types": [
 			"Ground",
@@ -115290,12 +115642,12 @@ for (const [id, update] of Object.entries({
 			"H": "Memory Leak",
 		},
 		"baseStats": {
-			"hp": 100,
-			"atk": 100,
-			"def": 100,
-			"spa": 100,
-			"spd": 100,
-			"spe": 100,
+			"hp": 95,
+			"atk": 95,
+			"def": 95,
+			"spa": 95,
+			"spd": 95,
+			"spe": 95,
 		},
 		"types": [
 			"Ice",
@@ -115310,12 +115662,12 @@ for (const [id, update] of Object.entries({
 			"H": "Memory Leak",
 		},
 		"baseStats": {
-			"hp": 100,
-			"atk": 100,
-			"def": 100,
-			"spa": 100,
-			"spd": 100,
-			"spe": 100,
+			"hp": 95,
+			"atk": 95,
+			"def": 95,
+			"spa": 95,
+			"spd": 95,
+			"spe": 95,
 		},
 		"types": [
 			"Poison",
@@ -115330,12 +115682,12 @@ for (const [id, update] of Object.entries({
 			"H": "Memory Leak",
 		},
 		"baseStats": {
-			"hp": 100,
-			"atk": 100,
-			"def": 100,
-			"spa": 100,
-			"spd": 100,
-			"spe": 100,
+			"hp": 95,
+			"atk": 95,
+			"def": 95,
+			"spa": 95,
+			"spd": 95,
+			"spe": 95,
 		},
 		"types": [
 			"Psychic",
@@ -115350,12 +115702,12 @@ for (const [id, update] of Object.entries({
 			"H": "Memory Leak",
 		},
 		"baseStats": {
-			"hp": 100,
-			"atk": 100,
-			"def": 100,
-			"spa": 100,
-			"spd": 100,
-			"spe": 100,
+			"hp": 95,
+			"atk": 95,
+			"def": 95,
+			"spa": 95,
+			"spd": 95,
+			"spe": 95,
 		},
 		"types": [
 			"Rock",
@@ -115370,12 +115722,12 @@ for (const [id, update] of Object.entries({
 			"H": "Memory Leak",
 		},
 		"baseStats": {
-			"hp": 100,
-			"atk": 100,
-			"def": 100,
-			"spa": 100,
-			"spd": 100,
-			"spe": 100,
+			"hp": 95,
+			"atk": 95,
+			"def": 95,
+			"spa": 95,
+			"spd": 95,
+			"spe": 95,
 		},
 		"types": [
 			"Steel",
@@ -115390,12 +115742,12 @@ for (const [id, update] of Object.entries({
 			"H": "Memory Leak",
 		},
 		"baseStats": {
-			"hp": 100,
-			"atk": 100,
-			"def": 100,
-			"spa": 100,
-			"spd": 100,
-			"spe": 100,
+			"hp": 95,
+			"atk": 95,
+			"def": 95,
+			"spa": 95,
+			"spd": 95,
+			"spe": 95,
 		},
 		"types": [
 			"Water",
@@ -116142,12 +116494,12 @@ for (const [id, update] of Object.entries({
 			"H": "Scent Scout",
 		},
 		"baseStats": {
-			"hp": 112,
+			"hp": 96,
 			"atk": 82,
-			"def": 99,
-			"spa": 91,
-			"spd": 96,
-			"spe": 65,
+			"def": 93,
+			"spa": 90,
+			"spd": 87,
+			"spe": 72,
 		},
 		"types": [
 			"Fairy",
@@ -116643,11 +116995,11 @@ for (const [id, update] of Object.entries({
 			"H": "Full Metal Body",
 		},
 		"baseStats": {
-			"hp": 100,
-			"atk": 125,
-			"def": 90,
-			"spa": 35,
-			"spd": 90,
+			"hp": 93,
+			"atk": 105,
+			"def": 88,
+			"spa": 55,
+			"spd": 84,
 			"spe": 70,
 		},
 		"types": [
@@ -116829,12 +117181,12 @@ for (const [id, update] of Object.entries({
 			"H": "Misaligned Stars",
 		},
 		"baseStats": {
-			"hp": 108,
-			"atk": 108,
+			"hp": 75,
+			"atk": 102,
 			"def": 108,
-			"spa": 108,
+			"spa": 102,
 			"spd": 108,
-			"spe": 30,
+			"spe": 35,
 		},
 		"types": [
 			"Ghost",
@@ -117599,12 +117951,12 @@ for (const [id, update] of Object.entries({
 			"H": "Caustic Ooze",
 		},
 		"baseStats": {
-			"hp": 120,
-			"atk": 75,
-			"def": 105,
-			"spa": 85,
-			"spd": 110,
-			"spe": 35,
+			"hp": 107,
+			"atk": 74,
+			"def": 95,
+			"spa": 81,
+			"spd": 98,
+			"spe": 55,
 		},
 		"types": [
 			"Water",
@@ -117674,7 +118026,7 @@ for (const [id, update] of Object.entries({
 			"Ground",
 		],
 		"passives": [
-			"proficient",
+			"swiftswim",
 		],
 		"replaceAbilities": true,
 	},
@@ -117708,12 +118060,12 @@ for (const [id, update] of Object.entries({
 			"H": "Slipstream Dive",
 		},
 		"baseStats": {
-			"hp": 75,
-			"atk": 95,
+			"hp": 70,
+			"atk": 90,
 			"def": 65,
-			"spa": 100,
+			"spa": 90,
 			"spd": 60,
-			"spe": 135,
+			"spe": 130,
 		},
 		"types": [
 			"Normal",
@@ -118265,11 +118617,11 @@ for (const [id, update] of Object.entries({
 			"S": "Hot Streak",
 		},
 		"baseStats": {
-			"hp": 85,
-			"atk": 110,
+			"hp": 80,
+			"atk": 105,
 			"def": 105,
 			"spa": 40,
-			"spd": 90,
+			"spd": 80,
 			"spe": 110,
 		},
 		"types": [
@@ -118288,11 +118640,11 @@ for (const [id, update] of Object.entries({
 			"S": "Hot Streak",
 		},
 		"baseStats": {
-			"hp": 85,
-			"atk": 120,
+			"hp": 80,
+			"atk": 115,
 			"def": 115,
 			"spa": 30,
-			"spd": 90,
+			"spd": 80,
 			"spe": 100,
 		},
 		"types": [
@@ -118312,11 +118664,11 @@ for (const [id, update] of Object.entries({
 			"S": "Hot Streak",
 		},
 		"baseStats": {
-			"hp": 85,
-			"atk": 120,
+			"hp": 80,
+			"atk": 115,
 			"def": 115,
 			"spa": 30,
-			"spd": 90,
+			"spd": 80,
 			"spe": 100,
 		},
 		"types": [
@@ -118336,11 +118688,11 @@ for (const [id, update] of Object.entries({
 			"S": "Hot Streak",
 		},
 		"baseStats": {
-			"hp": 85,
-			"atk": 120,
+			"hp": 80,
+			"atk": 115,
 			"def": 115,
 			"spa": 30,
-			"spd": 90,
+			"spd": 80,
 			"spe": 100,
 		},
 		"types": [
@@ -118403,9 +118755,9 @@ for (const [id, update] of Object.entries({
 		"baseStats": {
 			"hp": 80,
 			"atk": 70,
-			"def": 70,
-			"spa": 90,
-			"spd": 120,
+			"def": 80,
+			"spa": 96,
+			"spd": 124,
 			"spe": 100,
 		},
 		"types": [
@@ -118426,9 +118778,9 @@ for (const [id, update] of Object.entries({
 		"baseStats": {
 			"hp": 80,
 			"atk": 70,
-			"def": 70,
-			"spa": 90,
-			"spd": 120,
+			"def": 80,
+			"spa": 96,
+			"spd": 124,
 			"spe": 100,
 		},
 		"types": [
@@ -118449,9 +118801,9 @@ for (const [id, update] of Object.entries({
 		"baseStats": {
 			"hp": 80,
 			"atk": 70,
-			"def": 70,
-			"spa": 90,
-			"spd": 120,
+			"def": 80,
+			"spa": 96,
+			"spd": 124,
 			"spe": 100,
 		},
 		"types": [
@@ -118572,12 +118924,12 @@ for (const [id, update] of Object.entries({
 			"H": "Stakeout",
 		},
 		"baseStats": {
-			"hp": 80,
+			"hp": 75,
 			"atk": 58,
 			"def": 63,
-			"spa": 102,
-			"spd": 97,
-			"spe": 115,
+			"spa": 99,
+			"spd": 92,
+			"spe": 113,
 		},
 		"types": [
 			"Normal",
@@ -118828,9 +119180,9 @@ for (const [id, update] of Object.entries({
 		"baseStats": {
 			"hp": 80,
 			"atk": 70,
-			"def": 85,
-			"spa": 100,
-			"spd": 135,
+			"def": 80,
+			"spa": 96,
+			"spd": 124,
 			"spe": 100,
 		},
 		"types": [
@@ -119021,10 +119373,10 @@ for (const [id, update] of Object.entries({
 			"S": "Ashen Seeds",
 		},
 		"baseStats": {
-			"hp": 100,
-			"atk": 100,
+			"hp": 85,
+			"atk": 90,
 			"def": 160,
-			"spa": 100,
+			"spa": 90,
 			"spd": 70,
 			"spe": 20,
 		},
@@ -119137,7 +119489,7 @@ for (const [id, update] of Object.entries({
 			"Ground",
 		],
 		"passives": [
-			"proficient",
+			"ultraego",
 		],
 		"replaceAbilities": true,
 	},
@@ -119158,7 +119510,7 @@ for (const [id, update] of Object.entries({
 			"Rock",
 		],
 		"passives": [
-			"proficient",
+			"stamina",
 		],
 		"replaceAbilities": true,
 	},
@@ -119232,9 +119584,9 @@ for (const [id, update] of Object.entries({
 		"baseStats": {
 			"hp": 80,
 			"atk": 120,
-			"def": 95,
+			"def": 90,
 			"spa": 75,
-			"spd": 95,
+			"spd": 90,
 			"spe": 60,
 		},
 		"types": [
@@ -119253,10 +119605,10 @@ for (const [id, update] of Object.entries({
 			"H": "Regenerator",
 		},
 		"baseStats": {
-			"hp": 85,
-			"atk": 73,
+			"hp": 65,
+			"atk": 70,
 			"def": 152,
-			"spa": 63,
+			"spa": 61,
 			"spd": 142,
 			"spe": 35,
 		},
@@ -119298,11 +119650,11 @@ for (const [id, update] of Object.entries({
 		},
 		"baseStats": {
 			"hp": 83,
-			"atk": 121,
+			"atk": 115,
 			"def": 70,
-			"spa": 111,
+			"spa": 105,
 			"spd": 70,
-			"spe": 95,
+			"spe": 92,
 		},
 		"types": [
 			"Poison",
@@ -119321,11 +119673,11 @@ for (const [id, update] of Object.entries({
 		},
 		"baseStats": {
 			"hp": 83,
-			"atk": 121,
+			"atk": 115,
 			"def": 70,
-			"spa": 111,
+			"spa": 105,
 			"spd": 70,
-			"spe": 95,
+			"spe": 92,
 		},
 		"types": [
 			"Poison",
@@ -119537,12 +119889,12 @@ for (const [id, update] of Object.entries({
 			"H": "Grassy Surge",
 		},
 		"baseStats": {
-			"hp": 108,
-			"atk": 120,
-			"def": 95,
-			"spa": 50,
-			"spd": 101,
-			"spe": 76,
+			"hp": 95,
+			"atk": 110,
+			"def": 90,
+			"spa": 65,
+			"spd": 92,
+			"spe": 68,
 		},
 		"types": [
 			"Ghost",
@@ -119560,11 +119912,11 @@ for (const [id, update] of Object.entries({
 			"H": "Windy Surge",
 		},
 		"baseStats": {
-			"hp": 115,
+			"hp": 105,
 			"atk": 90,
-			"def": 95,
+			"def": 90,
 			"spa": 75,
-			"spd": 95,
+			"spd": 90,
 			"spe": 70,
 		},
 		"types": [
@@ -119627,11 +119979,11 @@ for (const [id, update] of Object.entries({
 		},
 		"baseStats": {
 			"hp": 72,
-			"atk": 128,
-			"def": 108,
+			"atk": 120,
+			"def": 100,
 			"spa": 72,
-			"spd": 108,
-			"spe": 98,
+			"spd": 100,
+			"spe": 90,
 		},
 		"types": [
 			"Grass",
@@ -119650,11 +120002,11 @@ for (const [id, update] of Object.entries({
 		},
 		"baseStats": {
 			"hp": 72,
-			"atk": 128,
-			"def": 108,
+			"atk": 120,
+			"def": 100,
 			"spa": 72,
-			"spd": 108,
-			"spe": 98,
+			"spd": 100,
+			"spe": 90,
 		},
 		"types": [
 			"Grass",
@@ -119878,7 +120230,7 @@ for (const [id, update] of Object.entries({
 			"Electric",
 		],
 		"passives": [
-			"proficient",
+			"galvanize",
 		],
 		"replaceAbilities": true,
 	},
@@ -120062,12 +120414,12 @@ for (const [id, update] of Object.entries({
 			"1": "Aevian Wing",
 		},
 		"baseStats": {
-			"hp": 90,
-			"atk": 40,
-			"def": 105,
-			"spa": 125,
-			"spd": 80,
-			"spe": 107,
+			"hp": 83,
+			"atk": 115,
+			"def": 85,
+			"spa": 84,
+			"spd": 63,
+			"spe": 95,
 		},
 		"types": [
 			"Normal",
@@ -120127,11 +120479,11 @@ for (const [id, update] of Object.entries({
 			"H": "Territorial",
 		},
 		"baseStats": {
-			"hp": 140,
-			"atk": 150,
+			"hp": 130,
+			"atk": 140,
 			"def": 115,
 			"spa": 45,
-			"spd": 100,
+			"spd": 95,
 			"spe": 50,
 		},
 		"types": [
@@ -120150,11 +120502,11 @@ for (const [id, update] of Object.entries({
 			"H": "Moonlit Hide",
 		},
 		"baseStats": {
-			"hp": 123,
-			"atk": 65,
-			"def": 130,
+			"hp": 115,
+			"atk": 70,
+			"def": 124,
 			"spa": 135,
-			"spd": 95,
+			"spd": 84,
 			"spe": 52,
 		},
 		"types": [
@@ -120513,11 +120865,11 @@ for (const [id, update] of Object.entries({
 		},
 		"baseStats": {
 			"hp": 70,
-			"atk": 60,
-			"def": 65,
+			"atk": 65,
+			"def": 70,
 			"spa": 110,
-			"spd": 90,
-			"spe": 105,
+			"spd": 85,
+			"spe": 100,
 		},
 		"types": [
 			"Poison",
@@ -120610,7 +120962,7 @@ for (const [id, update] of Object.entries({
 			"Poison",
 		],
 		"passives": [
-			"proficient",
+			"toxicsink",
 		],
 		"replaceAbilities": true,
 	},
@@ -120621,12 +120973,12 @@ for (const [id, update] of Object.entries({
 			"H": "Hive Sanctuary",
 		},
 		"baseStats": {
-			"hp": 100,
-			"atk": 100,
-			"def": 122,
-			"spa": 40,
-			"spd": 122,
-			"spe": 30,
+			"hp": 78,
+			"atk": 87,
+			"def": 107,
+			"spa": 80,
+			"spd": 107,
+			"spe": 40,
 		},
 		"types": [
 			"Bug",
@@ -120688,11 +121040,11 @@ for (const [id, update] of Object.entries({
 			"H": "Baited Bloom",
 		},
 		"baseStats": {
-			"hp": 100,
+			"hp": 80,
 			"atk": 110,
-			"def": 70,
+			"def": 75,
 			"spa": 110,
-			"spd": 70,
+			"spd": 75,
 			"spe": 70,
 		},
 		"types": [
@@ -120709,12 +121061,12 @@ for (const [id, update] of Object.entries({
 			"0": "Solar Trap",
 		},
 		"baseStats": {
-			"hp": 100,
-			"atk": 125,
-			"def": 95,
+			"hp": 80,
+			"atk": 135,
+			"def": 85,
 			"spa": 135,
-			"spd": 105,
-			"spe": 70,
+			"spd": 95,
+			"spe": 90,
 		},
 		"types": [
 			"Grass",
@@ -120796,11 +121148,11 @@ for (const [id, update] of Object.entries({
 			"H": "Toxic Sink",
 		},
 		"baseStats": {
-			"hp": 90,
-			"atk": 75,
-			"def": 95,
-			"spa": 120,
-			"spd": 100,
+			"hp": 83,
+			"atk": 80,
+			"def": 94,
+			"spa": 114,
+			"spd": 94,
 			"spe": 50,
 		},
 		"types": [
@@ -121348,9 +121700,9 @@ for (const [id, update] of Object.entries({
 			"H": "Dawn Herald",
 		},
 		"baseStats": {
-			"hp": 110,
+			"hp": 95,
 			"atk": 60,
-			"def": 90,
+			"def": 80,
 			"spa": 135,
 			"spd": 105,
 			"spe": 100,
@@ -121861,7 +122213,7 @@ for (const [id, update] of Object.entries({
 			"hp": 60,
 			"atk": 67,
 			"def": 85,
-			"spa": 117,
+			"spa": 102,
 			"spd": 75,
 			"spe": 116,
 		},
@@ -121903,9 +122255,9 @@ for (const [id, update] of Object.entries({
 		},
 		"baseStats": {
 			"hp": 110,
-			"atk": 98,
-			"def": 103,
-			"spa": 98,
+			"atk": 94,
+			"def": 90,
+			"spa": 90,
 			"spd": 71,
 			"spe": 60,
 		},
@@ -122390,9 +122742,9 @@ for (const [id, update] of Object.entries({
 		"baseStats": {
 			"hp": 65,
 			"atk": 75,
-			"def": 90,
-			"spa": 105,
-			"spd": 90,
+			"def": 85,
+			"spa": 100,
+			"spd": 85,
 			"spe": 95,
 		},
 		"types": [
@@ -122696,12 +123048,12 @@ for (const [id, update] of Object.entries({
 			"H": "Scrappy",
 		},
 		"baseStats": {
-			"hp": 75,
+			"hp": 83,
 			"atk": 115,
-			"def": 80,
-			"spa": 75,
-			"spd": 70,
-			"spe": 95,
+			"def": 75,
+			"spa": 60,
+			"spd": 68,
+			"spe": 94,
 		},
 		"types": [
 			"Normal",
@@ -122717,12 +123069,12 @@ for (const [id, update] of Object.entries({
 			"0": "Toxic Armor",
 		},
 		"baseStats": {
-			"hp": 75,
-			"atk": 135,
-			"def": 135,
-			"spa": 90,
-			"spd": 105,
-			"spe": 70,
+			"hp": 83,
+			"atk": 145,
+			"def": 97,
+			"spa": 70,
+			"spd": 80,
+			"spe": 120,
 		},
 		"types": [
 			"Normal",
@@ -124249,8 +124601,8 @@ Object.assign(CUSTOM_ABILITY_UPDATES, {
 	},
 	razorcurrent: {
 		name: "Razor Current",
-		desc: "Drizzle + Strong Jaw + Speed Boost. Summons rain, strengthens biting moves, and raises Speed each turn. Steelworker is removed.",
-		shortDesc: "Drizzle + Strong Jaw + Speed Boost.",
+		desc: "Drizzle + Strong Jaw + Speed Boost. Water/Dark attacks that damage foes build Bloodwake: the first charge raises the higher of Attack or Sp. Atk and heals 1/16 max HP; the second raises Speed and heals 1/16. The next damaging bite gets 1.3x power, then Bloodwake's stat boosts are removed. Charges persist through switching, but stat boosts do not.",
+		shortDesc: "Water/Dark hits build two Bloodwake stages; next bite gets 1.3x power.",
 	},
 	calderacore: {
 		name: "Caldera Core",
@@ -127730,9 +128082,9 @@ const CUSTOM_ABILITY_DISPLAY_COMPONENTS: {[id: string]: string[]} = {
 		"shedskin",
 	],
 	"sirius": [
-		"apexvenom",
-		"blackviper",
-		"venamskiss",
+		"whiplash",
+		"strongjaw",
+		"venamsstrike",
 	],
 	"apexpredator": [
 		"windrider",
@@ -127845,7 +128197,6 @@ const CUSTOM_ABILITY_DISPLAY_COMPONENTS: {[id: string]: string[]} = {
 	"compoundeyes": [],
 	"contrary": [],
 	"queensguard": [
-		"contrary",
 		"shedskin",
 		"intimidate",
 	],
@@ -127883,34 +128234,30 @@ const CUSTOM_ABILITY_DISPLAY_COMPONENTS: {[id: string]: string[]} = {
 	"download": [],
 	"dragonize": [],
 	"draconicforce": [
-		"dragonize",
 		"strongjaw",
-		"moldbreaker",
+		"roughskin",
 	],
 	"dragonsmaw": [],
 	"drizzle": [],
 	"drought": [],
 	"sunsovereign": [
-		"drought",
 		"infernaldominion",
 		"whitesmoke",
 	],
 	"burningspirit": [
-		"ultrainstinct",
 		"magmaarmor",
+		"flamebody",
 	],
 	"emperorsresolve": [
-		"swiftswim",
 		"competitive",
 	],
 	"terraresolve": [
-		"stamina",
 		"suctioncups",
 		"solidrock",
 	],
 	"primalego": [
-		"ultraego",
 		"hospitality",
+		"aromaveil",
 	],
 	"eclipsevision": [],
 	"venomarmor": [
@@ -128044,7 +128391,7 @@ const CUSTOM_ABILITY_DISPLAY_COMPONENTS: {[id: string]: string[]} = {
 	],
 	"enlightenment": [
 		"innerfocus",
-		"technician",
+		"limber",
 	],
 	"relentlesslink": [
 		"skilllink",
@@ -128308,8 +128655,8 @@ const CUSTOM_ABILITY_DISPLAY_COMPONENTS: {[id: string]: string[]} = {
 		"guardianpresence",
 	],
 	"waterbarrage": [
-		"dualwield",
 		"shellarmor",
+		"raindish",
 	],
 	"livinglegend": [
 		"flashfire",
@@ -128738,10 +129085,11 @@ const CUSTOM_ABILITY_DISPLAY_COMPONENTS: {[id: string]: string[]} = {
 	"malicewell": [
 		"flamebody",
 	],
+	"hauntedwick": [],
 	"soulcremation": [
 		"soulsiphon",
-		"soulpyre",
 		"malicewell",
+		"hauntedwick",
 	],
 	"soulheart": [],
 	"highnoon": [
@@ -128809,19 +129157,17 @@ const CUSTOM_ABILITY_DISPLAY_COMPONENTS: {[id: string]: string[]} = {
 	],
 	"solarbloom": [],
 	"wrathshield": [
-		"bulletproof",
-		"stamina",
-		"friendguard",
+		"dauntlessshield",
+		"selfrepair",
 	],
 	"shadowcurrent": [
-		"protean",
 		"technician",
 		"anticipation",
+		"infiltrator",
 	],
 	"astralwitchcraft": [
-		"levitate",
 		"magicguard",
-		"serenegrace",
+		"magician",
 	],
 	"blazingtempo": [
 		"speedboost",
@@ -128835,11 +129181,10 @@ const CUSTOM_ABILITY_DISPLAY_COMPONENTS: {[id: string]: string[]} = {
 	],
 	"toxicbloom": [
 		"pollenbloom",
-		"toxicsink",
+		"selfsufficient",
 	],
 	"siegelauncher": [
-		"megalauncher",
-		"dualwield",
+		"waterbarrage",
 		"stalwart",
 	],
 	"calderacore": [
@@ -128869,7 +129214,6 @@ const CUSTOM_ABILITY_DISPLAY_COMPONENTS: {[id: string]: string[]} = {
 	"striker": [],
 	"perfectstriker": [
 		"striker",
-		"noguard",
 		"libero",
 	],
 	"strikersmomentum": [],
@@ -129014,7 +129358,6 @@ const CUSTOM_ABILITY_DISPLAY_COMPONENTS: {[id: string]: string[]} = {
 		"ultraego",
 	],
 	"burningego": [
-		"ultraego",
 		"flamebody",
 		"magmaarmor",
 	],
@@ -129043,7 +129386,9 @@ const CUSTOM_ABILITY_DISPLAY_COMPONENTS: {[id: string]: string[]} = {
 		"convergence",
 	],
 	"whitesmoke": [],
-	"whiplash": [],
+	"whiplash": [
+		"superluck",
+	],
 	"wimpout": [],
 	"windpower": [],
 	"windrider": [],
@@ -129396,7 +129741,7 @@ const CUSTOM_ABILITY_DISPLAY_COMPONENTS: {[id: string]: string[]} = {
 		"frisk",
 	],
 	"falsebouquet": [
-		"magician",
+		"prankster",
 	],
 	"meridianseal": [],
 	"rimeplate": [],
@@ -129713,8 +130058,8 @@ const CUSTOM_ABILITY_DISPLAY_COMPONENTS: {[id: string]: string[]} = {
 		"compoundeyes",
 	],
 	"hivecourier": [],
-	"venamskiss": [
-		"shedskin",
+	"venamsstrike": [
+		"corrosion",
 	],
 	"dredger": [],
 	"steadyswimmer": [],
@@ -129882,7 +130227,9 @@ const CUSTOM_ABILITY_DISPLAY_COMPONENTS: {[id: string]: string[]} = {
 	],
 	"rivalresolve": [],
 	"counterclaw": [],
-	"rivalmalice": [],
+	"rivalmalice": [
+		"shedskin",
+	],
 	"twinfang": [
 		"rivalry",
 	],
@@ -130249,9 +130596,7 @@ const CUSTOM_ABILITY_DISPLAY_COMPONENTS: {[id: string]: string[]} = {
 	"arcanechamber": [],
 	"mirrorchamber": [],
 	"lostepoch": [],
-	"plasmaeruption": [
-		"galvanize",
-	],
+	"plasmaeruption": [],
 	"checkhook": [
 		"unseenfist",
 		"ironfist",
@@ -130271,7 +130616,7 @@ const CUSTOM_ABILITY_DISPLAY_COMPONENTS: {[id: string]: string[]} = {
 		"moldbreaker",
 	],
 	"monarchofice": [
-		"slushrush",
+		"competitive",
 	],
 	"opencage": [],
 	"dunecaller": [
@@ -130344,6 +130689,8 @@ const CUSTOM_ABILITY_DISPLAY_COMPONENTS: {[id: string]: string[]} = {
 	],
 	"blazemastery": [
 		"striker",
+		"flyingstab",
+		"flamebody",
 	],
 	"tidalmastery": [
 		"damp",
@@ -130418,7 +130765,6 @@ const CUSTOM_ABILITY_DISPLAY_COMPONENTS: {[id: string]: string[]} = {
 	"livingrampart": [],
 	"lastfirework": [],
 	"solareruption": [
-		"megasol",
 		"flamebody",
 	],
 	"hotstreak": [
@@ -130449,6 +130795,7 @@ const CUSTOM_ABILITY_DISPLAY_COMPONENTS: {[id: string]: string[]} = {
 		"pastelveil",
 		"mistysurge",
 	],
+	"flyingstab": [],
 	"petalrhythm": [],
 	"splintershell": [
 		"aftermath",
@@ -130822,6 +131169,9 @@ const CUSTOM_SIGNATURE_PASSIVE_COMPONENTS: {[id: string]: readonly string[]} = {
 		"skilllink",
 		"technician",
 	],
+	"rivalmalice": [
+		"shedskin",
+	],
 	"rivalresolve": [
 		"poisonheal",
 	],
@@ -130912,7 +131262,6 @@ const CUSTOM_ABILITY_COMPONENT_EXCLUSIONS: {[id: string]: readonly string[]} = {
 	],
 	"toxicbloom": [
 		"proficient",
-		"selfsufficient",
 	],
 	"ancientbloom": [
 		"proficient",
@@ -130939,8 +131288,6 @@ const CUSTOM_ABILITY_COMPONENT_EXCLUSIONS: {[id: string]: readonly string[]} = {
 	],
 	"wrathshield": [
 		"proficient",
-		"dauntlessshield",
-		"selfrepair",
 	],
 	"forestsurge": [
 		"proficient",
@@ -131008,7 +131355,6 @@ const CUSTOM_ABILITY_COMPONENT_EXCLUSIONS: {[id: string]: readonly string[]} = {
 	],
 	"shadowcurrent": [
 		"proficient",
-		"infiltrator",
 	],
 	"highnoon": [
 		"proficient",
@@ -131555,9 +131901,6 @@ const CUSTOM_SHARED_PASSIVE_COMPONENTS: {[id: string]: readonly string[]} = {
 	"stormcircuit": [
 		"elevate",
 	],
-	"soulcremation": [
-		"soulpyre",
-	],
 	"phantomfist": [
 		"noguard",
 	],
@@ -131977,11 +132320,6 @@ const CUSTOM_SHARED_PASSIVE_DESCRIPTIONS: {[id: string]: {passive: string; desc:
 		"shortDesc": "Resonance Force, Sand Force and extra Bug STAB.",
 		"desc": "Own and allied damaging sound moves have 1.5x power. Its sound moves use its higher offensive stat without changing category; allied sound attacks do not damage allies. Does not bypass Soundproof. Rock, Ground and Steel attacks have 1.3x power in sandstorm or on Desert/Ashen Beach Terrain, and sandstorm damage is blocked. Bug attacks receive STAB.",
 	},
-	"sirius": {
-		"passive": "rivalmalice",
-		"desc": "Has full Apex Venom, Whiplash, Venam’s Kiss and local Shed Skin (50% end-turn ailment/low-HP recovery; Dragon’s Den guaranteed). Mega Seviper’s Poison Fang slot becomes Drake Fang: 100 BP adaptive Dragon, 100 accuracy, 15 PP, bite/contact and inherited poison effects. Current PP and slot persist through switching; actual form reversal restores Poison Fang. Strong Jaw gives Fang attacks 1.5x power before STAB, with no separate signature multiplier. Dragon Drake Fang uses ordinary Dragon effectiveness and does not trigger Poison-only Venam effects. Poison HP hits poison eligible Steel/Poison foes; all foes can be drained (one-third damage, capped at 1/4 base max HP per turn), while already-poisoned foes are heal-blocked and have 0.75x Speed. Cannot be suppressed, replaced or bypassed by Mold Breaker.",
-		"shortDesc": "Apex Venom + Whiplash + Venam’s Kiss; Poison Fang becomes Drake Fang.",
-	},
 	"windchime": {
 		"passive": "levitate",
 		"shortDesc": "Armorize and Punk Rock.",
@@ -132043,9 +132381,9 @@ const CUSTOM_SHARED_PASSIVE_DESCRIPTIONS: {[id: string]: {passive: string; desc:
 		"desc": "Has Electric Surge, its rain and water-field Speed multiplier, and Coil's additional +1 Special Attack.",
 	},
 	"soulcremation": {
-		"passive": "soulpyre",
-		"shortDesc": "Soul Siphon and Malice Well.",
-		"desc": "Has full Soul Siphon and Malice Well, including their field effects. Mega Chandelure with active Soul Cremation bypasses Soul Fire's Fire/Ghost attack absorption only. Ordinary type effectiveness and type immunities remain; this grants neither general Mold Breaker nor a damage multiplier. Will-O-Wisp and Soul Fire redirection are unchanged.",
+		"passive": "infiltrator",
+		"shortDesc": "Soul Siphon + Malice Well + Haunted Wick.",
+		"desc": "Combines Soul Siphon, Malice Well and Haunted Wick. Mega Chandelure with active Soul Cremation bypasses Soul Fire's Fire/Ghost attack absorption only. Ordinary type effectiveness and type immunities remain; this grants neither general Mold Breaker nor a damage multiplier. Will-O-Wisp and Soul Fire redirection are unchanged.",
 	},
 	"phantomfist": {
 		"passive": "noguard",
@@ -132114,8 +132452,8 @@ const CUSTOM_SHARED_PASSIVE_DESCRIPTIONS: {[id: string]: {passive: string; desc:
 	},
 	"enlightenment": {
 		"passive": "purepower",
-		"shortDesc": "Inner Focus + Technician.",
-		"desc": "Prevents flinching and Intimidate's Attack drop. Moves with effective power of 60 or less have 1.5x power; the threshold is 80 on Factory.",
+		"shortDesc": "Inner Focus + Limber.",
+		"desc": "Prevents flinching and Intimidate's Attack drop. Prevents and cures paralysis. Other Pokemon and field effects cannot lower its Speed.",
 	},
 	"stormfright": {
 		"passive": "intimidate",
@@ -132221,6 +132559,11 @@ const CUSTOM_SHARED_PASSIVE_DESCRIPTIONS: {[id: string]: {passive: string; desc:
 		"passive": "proficient",
 		"shortDesc": "Brute Force (Reckless + Rock Head), Iron Fist.",
 		"desc": "Brute Force (Reckless + Rock Head), Iron Fist.Brute Force: recoil and crash moves, Explosion, Self-Destruct and Misty Explosion have 1.2x power; Struggle is excluded. On Chessboard, all moves gain a further 1.2x power. Prevents move recoil except Struggle; crash and Life Orb damage still apply. Iron Fist: punching moves have 1.4x power.",
+	},
+	"sirius": {
+		"passive": "rivalmalice",
+		"desc": "Combines Whiplash, Strong Jaw and Venam's Strike. Mega Seviper turns Poison Fang into Drake Fang, an 85-power Dragon bite with separate 30% bad poison and 10% flinch chances. Drake Fang gets Strong Jaw's boost and Venam's Strike's Steel matchup, healing and Heal Block.",
+		"shortDesc": "Whiplash, Strong Jaw and Venam's Strike. Poison Fang becomes Drake Fang.",
 	},
 };
 // END SERVER WORKING SYNC PASSIVE COMPONENT EXCLUSIONS
@@ -132378,8 +132721,8 @@ Object.assign(CUSTOM_ABILITY_UPDATES, {
 		"name": "Adaptive Arsenal",
 		"num": 11501,
 		"gen": 9,
-		"desc": "Before an incoming damaging move, temporarily uses the alphabetically first type with a genuine chart resistance to its type, never a chart immunity. Keeps that type through all hits and restores underlying typing after the whole move, including failure or KO. No change against ??? or Stellar (no chart resistance), or while Terastallized. Ordinary Multi-Attack targets all opposing Pokémon at 1.2x power without a spread penalty; ???-type Multi-Attack receives another 1.5x (1.8x total). RKS System and Memory behavior remain separate.",
-		"shortDesc": "Temporary resisting type when attacked; Multi-Attack spreads at 1.2x (??? 1.8x).",
+		"desc": "Once per switch-in, temporarily takes the alphabetically first type that resists an incoming damaging move. The shift covers every hit of that move, then the original typing returns. The shift requires a chart resistance and is unavailable while Terastallized. Ordinary Multi-Attack hits all opposing Pokémon at 1.1× power, or 1.5× for ??? type, without a spread penalty.",
+		"shortDesc": "Once per switch-in, shifts type to resist one attack. Multi-Attack spreads at 1.1× (??? 1.5×).",
 		"rating": 4,
 		"flags": {
 			"breakable": 1,
@@ -132414,8 +132757,8 @@ Object.assign(CUSTOM_ABILITY_UPDATES, {
 		"name": "Adaptive Cycle",
 		"num": 11260,
 		"gen": 9,
-		"desc": "Damaging Z-Moves have a fixed 4x matchup, even against immune types. Protect, weather and learned resistances cannot reduce them. Cannot be suppressed by Neutralizing Gas, Gastro Acid or similar effects. Battle-long individual memory pauses while inactive or replaced. After surviving a whole opposing move, its type joins two active memories (oldest archived): active end turns grant 20/35/50% damage reduction. Observed opposing actions grant 1 analysis point per turn (2 with shared typing); 4 points unlock 50% incoming reduction, 1.5x outgoing damage, known harmful move/secondary immunity, interaction-specific negation of that individual's entire ability (including composites) and resistant countertyping. Damaging attacks from that foe are at least resisted; attacks against it bypass type immunities and are at least super effective. Stronger natural effectiveness is retained; completed defender adaptation wins if both have analyzed each other. Fixed-damage and OHKO moves retain their normal damage rules. Type/opponent reductions use the stronger only. Learns each foe's bypass or encountered defensive reduction at turn end. Two observed boosted turns counter positive combat/accuracy stages, not Speed. Status and named chip causes complete in two active end turns, curing/removing the learned condition. Each full field/weather completes in three: ignores personal penalties and incoming direct damage bonuses, retaining benefits, Auras and shared transformations. See the Adapted display for observed progress.",
-		"shortDesc": "Learns to resist attacks and battlefield effects. Damaging Z-Moves always have a 4x matchup.",
+		"desc": "Z-Moves grant no type or opponent analysis progress and cannot trigger countertyping. Cannot be suppressed by Neutralizing Gas, Gastro Acid or similar effects. Battle-long individual memory pauses while inactive or replaced. After surviving a whole opposing move, its type joins two active memories (oldest archived): active end turns grant 20/35/50% damage reduction. Observed opposing actions grant 1 analysis point per turn (2 with shared typing); 4 points unlock 50% incoming reduction, 1.5x outgoing damage, known harmful move/secondary immunity, interaction-specific negation of that individual's entire ability (including composites) and resistant countertyping. Damaging attacks from that foe are at least resisted; attacks against it bypass type immunities and are at least super effective. Stronger natural effectiveness is retained; completed defender adaptation wins if both have analyzed each other. Fixed-damage and OHKO moves retain their normal damage rules. Type/opponent reductions use the stronger only. Learns each foe's bypass or encountered defensive reduction at turn end. Two observed boosted turns counter positive combat/accuracy stages, not Speed. Status and named chip causes complete in two active end turns, curing/removing the learned condition. Each full field/weather completes in three: ignores personal penalties and incoming direct damage bonuses, retaining benefits, Auras and shared transformations. See the Adapted display for observed progress.",
+		"shortDesc": "Learns to resist attacks and battlefield effects. Z-Moves grant no adaptation progress.",
 		"rating": 5,
 		"flags": {
 			"breakable": 1,
@@ -132920,8 +133263,8 @@ Object.assign(CUSTOM_ABILITY_UPDATES, {
 		"name": "Apocalyptic Flame",
 		"num": 11454,
 		"gen": 9,
-		"desc": "Steel moves deal 1.3x damage to Flying or Dragon targets. A damaging single-target hit marks the foe through the following turn. Its next damaging attack deals 30% less damage to every target on every hit, then the mark clears. Gigaton Hammer also lowers the foe’s higher attacking stat by 1 stage (Attack on ties).",
-		"shortDesc": "Single-target hits weaken the foe’s next attack by 30%. Steel deals 1.3x to Flying or Dragon foes.",
+		"desc": "Steel moves are super effective against Dragon targets and deal 1.3x damage to Flying or Dragon targets. A damaging single-target hit marks the foe through the following turn. Its next damaging attack deals 30% less damage to every target on every hit, then the mark clears. Gigaton Hammer also lowers the foe’s higher attacking stat by 1 stage (Attack on ties).",
+		"shortDesc": "Steel is super effective against Dragons; single-target hits weaken the foe’s next attack by 30%.",
 		"rating": 3.5,
 		"flags": {},
 		"isNonstandard": null,
@@ -133134,8 +133477,8 @@ Object.assign(CUSTOM_ABILITY_UPDATES, {
 		"name": "Aegis Flame",
 		"num": 10034,
 		"gen": 9,
-		"desc": "Immune to Ground moves while airborne. Prevents indirect damage and doubles secondary-effect chances. Fairy Tale entry raises Sp. Def by 1. Blocking a damaging move with Protect or Spiky Shield stores one 1.2x boost for the next damaging Fire move. Attempting that move or switching spends the charge.",
-		"shortDesc": "Levitate + Magic Guard + Serene Grace.",
+		"desc": "Magic Guard prevents indirect damage and Magician can take an item after a damaging hit. Once per turn, damaging a foe with a major status or Curse, or lowering its Attack/Sp. Atk with Mystical Fire or Hexfire, builds 1 Hex Pressure. At 1/2, raises Delphox’s higher Attack or Sp. Atk by 1 and heals 1/16 max HP; at 2/2, raises Speed by 1 and heals 1/16. The next special Fire, Psychic or Ghost move gains 1.3× power. A full-pressure Hexfire lowers the target’s higher Attack or Sp. Atk by 2 instead of 1. When the boosted move deals damage, it spends both charges, removes the stat stages Hex Pressure granted and heals 1/8 max HP. Charges persist through switching, but stat boosts reset normally.",
+		"shortDesc": "Afflictions and Mystical Fire/Hexfire drops build Hex Pressure; charges boost, heal and empower a hex.",
 		"rating": 5,
 		"flags": {
 			"breakable": 1,
@@ -133146,8 +133489,8 @@ Object.assign(CUSTOM_ABILITY_UPDATES, {
 		"name": "Atrocity",
 		"num": 10126,
 		"gen": 9,
-		"desc": "Blazing Monarch + Fire Ward. All moves have 1.1x accuracy.",
-		"shortDesc": "Blazing Monarch + Fire Ward; all moves have 1.1x accuracy.",
+		"desc": "Eligible Normal moves become Dragon with 1.2x power, or 1.5x on Dragon's Den and Fairy Tale. Prevents freezing outside Cold Eclipse and cures freeze. Incoming Water and Ice attacks use half the attacker's offensive stat. Dragon's Den and Infernal Eclipse block Fire moves. On Dragon's Den, Volcanic or Infernal Eclipse entry, gains +1 Defense and Sp. Def. Immune to hail damage. All moves have 1.1x accuracy. Defense and Sp. Def are multiplied by 1.3, or 1.5 on Dragon’s Den.",
+		"shortDesc": "Blazing Monarch + Fire Ward.",
 		"rating": 5,
 		"flags": {},
 		"isNonstandard": null,
@@ -133210,7 +133553,7 @@ Object.assign(CUSTOM_ABILITY_UPDATES, {
 		"name": "Aura Precision",
 		"num": 11426,
 		"gen": 9,
-		"desc": "Inner Focus prevents flinching and Intimidate's Attack drop. Foes cannot lower this Pokémon's accuracy. Attacks gain 1.3x power against foes still queued to move or that switched in this turn, except foes with Battle Bond. The first opposing attack to damage its HP each turn deals 30% less damage across all hits. After an attack damages a foe's HP, the user heals 1/16 max HP once per turn. On Ashen Beach, New World, Starlight Arena and Cold Eclipse, the reduction rises to 35% and healing rises to 1/8. The per-turn limits carry through switching, changing form or ability, and Transform. Ultra Ego cannot bypass active Ultra Instinct, including as part of another ability. Against Ultra Ego, the protected move deals 40% less damage and ignores the attacker's positive Attack or Sp. Atk stages. Ultra Ego ignores its own negative Attack or Sp. Atk stages against Ultra Instinct. Predator bypasses the damage reduction. Bewitched Woods, Haunted and Holy Field disable Ultra Instinct. Shield Dust blocks incoming secondary effects. Mind's Eye lets Normal and Fighting moves hit Ghosts, ignores evasion boosts, protects accuracy and reveals opposing Illusions. On Cold Eclipse it also gives 1.3x attack power and reduces incoming attack damage by 30%.",
+		"desc": "Inner Focus prevents flinching and Intimidate's Attack drop. Foes cannot lower this Pokémon's accuracy. Attacks gain 1.2x power against foes still queued to move or that switched in this turn. The first opposing attack to damage its HP each turn deals 30% less damage across all hits. After an attack damages a foe's HP, the user heals 1/16 max HP once per turn. On Ashen Beach, New World, Starlight Arena and Cold Eclipse, the reduction rises to 35% and healing rises to 1/8. The per-turn limits carry through switching, changing form or ability, and Transform. Ultra Ego cannot bypass active Ultra Instinct, including as part of another ability. Against Ultra Ego, the protected move deals 40% less damage and ignores the attacker's positive Attack or Sp. Atk stages. Ultra Ego ignores its own negative Attack or Sp. Atk stages against Ultra Instinct. Bewitched Woods, Haunted and Holy Field disable Ultra Instinct. Shield Dust blocks incoming secondary effects. Mind's Eye lets Normal and Fighting moves hit Ghosts, ignores evasion boosts, protects accuracy and reveals opposing Illusions. On Cold Eclipse it also gives 1.3x attack power and reduces incoming attack damage by 30%.",
 		"shortDesc": "Ultra Instinct + Shield Dust + Mind's Eye.",
 		"rating": 4,
 		"flags": {},
@@ -133459,8 +133802,8 @@ Object.assign(CUSTOM_ABILITY_UPDATES, {
 		"name": "Beast Fang",
 		"num": 12192,
 		"gen": 9,
-		"desc": "Physical biting and slicing moves use the target’s Sp. Def and deal 1.3x damage to Dragon types.",
-		"shortDesc": "Physical bites and slices target Sp. Def; 1.3x damage to Dragons.",
+		"desc": "Physical biting and slicing moves target whichever of the foe’s Defense or Sp. Def would take more damage. These moves are super effective against Dragon types and deal 1.3x damage to them.",
+		"shortDesc": "Physical bites and slices target the lower defense and are super effective against Dragons.",
 		"rating": 4,
 		"flags": {},
 		"isNonstandard": null,
@@ -133547,8 +133890,8 @@ Object.assign(CUSTOM_ABILITY_UPDATES, {
 		"name": "Black Viper",
 		"num": 10553,
 		"gen": 9,
-		"desc": "Full local Whiplash and Shed Skin. Gains +1 accuracy on entry and 1.5x tail-move power; the first opposing HP-damaging tail hit each entry attempts bad poison. Shed Skin has one 50% end-turn activation chance when statused, afflicted, negatively boosted or at half HP or less: heals 1/4 max HP, cures status, removes its listed ailments and clears negative stages. Has its guaranteed Dragon’s Den behavior. Sirius executes its inherited Shed Skin only once.",
-		"shortDesc": "Entry gives +1 accuracy; 1.5x tail power; first tail hit each entry badly poisons.",
+		"desc": "Full local Whiplash and Shed Skin. Raises the critical-hit rate by one stage and grants 1.5x tail-move power; the first opposing HP-damaging tail hit each entry attempts bad poison. Shed Skin has one 50% end-turn activation chance when statused, afflicted, negatively boosted or at half HP or less: heals 1/4 max HP, cures status, removes its listed ailments and clears negative stages. Has its guaranteed Dragon’s Den behavior.",
+		"shortDesc": "+1 critical-hit stage; 1.5x tail power; first tail hit each entry badly poisons.",
 		"rating": 3.5,
 		"flags": {},
 		"isNonstandard": null,
@@ -133609,8 +133952,8 @@ Object.assign(CUSTOM_ABILITY_UPDATES, {
 		"name": "Blaze Mastery",
 		"num": 12079,
 		"gen": 9,
-		"desc": "Full Striker plus 30% more kick power, for 1.82x total. Kicking moves do not make contact. Once per turn, after a kick damages a foe or Substitute, clears its negative Attack and Speed stages. Positive stages are preserved; crash damage still applies.",
-		"shortDesc": "Striker + 30% kick power; noncontact kicks clear lowered Attack/Speed on hit once per turn.",
+		"desc": "Striker boosts its qualifying moves, Flying-type moves receive STAB, and contact attackers can be burned by Flame Body.",
+		"shortDesc": "Striker + Flying STAB + Flame Body.",
 		"rating": 3,
 		"flags": {},
 		"isNonstandard": null,
@@ -133879,8 +134222,8 @@ Object.assign(CUSTOM_ABILITY_UPDATES, {
 		"name": "Burning Ego",
 		"num": 10256,
 		"gen": 9,
-		"desc": "Contact attackers have a 30% burn chance, or 60% on Volcanic. On Infernal Eclipse, Flame Body grants +1 Defense and Sp. Def on entry; Cold Eclipse disables contact burns. Prevents freezing outside Cold Eclipse and cures freeze. Incoming Water and Ice attacks use half the attacker's offensive stat. Dragon's Den and Infernal Eclipse block Fire moves. On Dragon's Den, Volcanic or Infernal Eclipse entry, gains +1 Defense and Sp. Def. Moves ignore bypassable abilities. Survive a direct hit from a foe to gain +1 Attack and Sp. Atk (up to +2 each). Skip the next turn, then the next hit you survive can give the second boost. Switching out resets the two-boost limit. Once per turn, heal 1/16 max HP after surviving a move that deals direct damage to or from a foe. On Ashen Beach and Fairy Tale, the first qualifying physical and special hits also give +1 Defense and Sp. Def respectively. These effects stop on Bewitched Woods, Haunted and Holy Field. On Infernal Eclipse, the two entry effects together give +2 Defense and Sp. Def. Ultra Ego cannot bypass active Ultra Instinct, including as part of another ability. Against an Ultra Instinct foe, the attacker ignores its own negative Attack or Sp. Atk stages. If Ultra Ego deals the first opposing attack damage to that foe each turn, the entire move deals 40% less damage and ignores the attacker's positive Attack or Sp. Atk stages. Bewitched Woods, Haunted and Holy Field disable this rivalry.",
-		"shortDesc": "Contact attackers have a 30% burn chance, or 60% on Volcanic.",
+		"desc": "Contact attackers have a 30% burn chance, or 60% on Volcanic. On Cold Eclipse, gains +1 Defense and Sp. Def on entry instead and cannot burn through contact. Prevents freezing outside Cold Eclipse and cures freeze. Incoming Water and Ice attacks use half the attacker's offensive stat. Dragon's Den and Infernal Eclipse block Fire moves. On Dragon's Den, Volcanic or Infernal Eclipse entry, gains +1 Defense and Sp. Def.",
+		"shortDesc": "Flame Body + Magma Armor.",
 		"rating": 4,
 		"flags": {},
 		"isNonstandard": null,
@@ -133889,8 +134232,8 @@ Object.assign(CUSTOM_ABILITY_UPDATES, {
 		"name": "Burning Quake",
 		"num": 11456,
 		"gen": 9,
-		"desc": "Raises the critical-hit ratio by 1 stage. Physical attacks deal 1.3× damage to Dragon-type targets.",
-		"shortDesc": "Super Luck; physical attacks deal 1.3× damage to Dragons.",
+		"desc": "Raises the critical-hit ratio by 1 stage. Physical attacks are super effective against Dragon types and deal 1.3x damage to them.",
+		"shortDesc": "Super Luck; physical attacks are super effective and deal 1.3x damage to Dragons.",
 		"rating": 3.5,
 		"flags": {},
 		"isNonstandard": null,
@@ -133909,8 +134252,8 @@ Object.assign(CUSTOM_ABILITY_UPDATES, {
 		"name": "Inferno Ascendant",
 		"num": 10040,
 		"gen": 9,
-		"desc": "Inner Focus prevents flinching and Intimidate's Attack drop. Foes cannot lower this Pokémon's accuracy. Attacks gain 1.3x power against foes still queued to move or that switched in this turn, except foes with Battle Bond. The first opposing attack to damage its HP each turn deals 30% less damage across all hits. After an attack damages a foe's HP, the user heals 1/16 max HP once per turn. On Ashen Beach, New World, Starlight Arena and Cold Eclipse, the reduction rises to 35% and healing rises to 1/8. The per-turn limits carry through switching, changing form or ability, and Transform. Ultra Ego cannot bypass active Ultra Instinct, including as part of another ability. Against Ultra Ego, the protected move deals 40% less damage and ignores the attacker's positive Attack or Sp. Atk stages. Ultra Ego ignores its own negative Attack or Sp. Atk stages against Ultra Instinct. Predator bypasses the damage reduction. Bewitched Woods, Haunted and Holy Field disable Ultra Instinct. Inferno Ascendant includes Magma Armor: Water and Ice attacks use half attacking stats; Dragon's Den and Infernal Eclipse block Fire moves; prevents freeze outside Cold Eclipse and cures existing freeze; Dragon's Den, Volcanic and Infernal Eclipse entry grant +1 Defense and Sp. Def.",
-		"shortDesc": "Ultra Instinct + Magma Armor.",
+		"desc": "Prevents freezing outside Cold Eclipse and cures freeze. Incoming Water and Ice attacks use half the attacker's offensive stat. Dragon's Den and Infernal Eclipse block Fire moves. On Dragon's Den, Volcanic or Infernal Eclipse entry, gains +1 Defense and Sp. Def. Contact attackers have a 30% burn chance, or 60% on Volcanic. On Cold Eclipse, gains +1 Defense and Sp. Def on entry instead and cannot burn through contact.",
+		"shortDesc": "Magma Armor + Flame Body.",
 		"rating": 4,
 		"flags": {},
 		"isNonstandard": null,
@@ -133975,8 +134318,8 @@ Object.assign(CUSTOM_ABILITY_UPDATES, {
 		"name": "Caldera Core",
 		"num": 10039,
 		"gen": 9,
-		"desc": "Drought and Magma Armor. On entry, summons sun for 5 turns, or 8 with Heat Rock. Prevents freezing outside Cold Eclipse and cures freeze. Incoming Water and Ice attacks use half the attacker's offensive stat. Dragon's Den and Infernal Eclipse block Fire moves. On Dragon's Den, Volcanic or Infernal Eclipse entry, gains +1 Defense and Sp. Def. Surviving an opposing attack that damages its HP builds one Pressure and heals 1/16 max HP, once per move. At two charges, its next damaging Fire or Ground move has 1.35× power and heals 1/8 max HP if it damages a foe or its Substitute. Using the move spends both charges. Switching banks the charges. Losing the ability clears active charges.",
-		"shortDesc": "Drought + Magma Armor. Two enemy attacks charge a Fire/Ground counterattack.",
+		"desc": "Drought and Magma Armor. On entry, summons sun for 5 turns, or 8 with Heat Rock. Prevents freezing outside Cold Eclipse and cures freeze. Incoming Water and Ice attacks use half the attacker's offensive stat. Dragon's Den and Infernal Eclipse block Fire moves. On Dragon's Den, Volcanic or Infernal Eclipse entry, gains +1 Defense and Sp. Def. Surviving an opposing attack that damages its HP builds one Caldera charge, once per move. The first charge raises the higher of Attack or Sp. Atk by 1 stage and heals 1/16 max HP; the second raises Speed by 1 stage, heals another 1/16, and readies the eruption. Its next damaging Fire or Ground move has 1.35× power and heals 1/8 max HP if it damages a foe or its Substitute. Using that move spends both charges and removes the stat stages Caldera granted, even if it misses or is blocked. Switching banks the charges but stat boosts reset normally. Losing the ability clears active charges.",
+		"shortDesc": "Drought + Magma Armor; surviving hits build offense, Speed and healing for a Fire/Ground eruption.",
 		"rating": 4.5,
 		"flags": {
 			"breakable": 1,
@@ -135355,8 +135698,8 @@ Object.assign(CUSTOM_ABILITY_UPDATES, {
 		"name": "Tidal Eruption",
 		"num": 10177,
 		"gen": 9,
-		"desc": "Eligible Normal moves become Dragon with 1.2x power, or 1.5x on Dragon's Den and Fairy Tale. Biting moves have 1.5x power. Moves ignore bypassable opposing abilities.",
-		"shortDesc": "Eligible Normal moves become Dragon with 1.2x power, or 1.5x on Dragon's Den and Fairy Tale.",
+		"desc": "Biting moves have 1.5x power. Contact attackers lose 1/8 of their max HP.",
+		"shortDesc": "Bites have 1.5x power. Contact attackers lose 1/8 max HP.",
 		"rating": 4.5,
 		"flags": {},
 		"isNonstandard": null,
@@ -135878,8 +136221,8 @@ Object.assign(CUSTOM_ABILITY_UPDATES, {
 		"name": "Imperial Eternal",
 		"num": 10041,
 		"gen": 9,
-		"desc": "Includes full local Swift Swim and Competitive. Flying moves receive STAB.",
-		"shortDesc": "Swift Swim + Flying STAB + Competitive.",
+		"desc": "Foe stat drops give +2 Sp. Atk, except on Chessboard. On Chessboard, move power instead rises with missing HP, from 1x at full HP to 2x at 20% HP or less.",
+		"shortDesc": "Competitive.",
 		"rating": 4,
 		"flags": {
 			"breakable": 1,
@@ -135920,8 +136263,8 @@ Object.assign(CUSTOM_ABILITY_UPDATES, {
 		"name": "Enlightenment",
 		"num": 10108,
 		"gen": 9,
-		"desc": "Prevents flinching and Intimidate's Attack drop. Moves with effective power of 60 or less have 1.5x power; the threshold is 80 on Factory.",
-		"shortDesc": "Inner Focus + Technician.",
+		"desc": "Prevents flinching and Intimidate's Attack drop. Prevents and cures paralysis. Other Pokemon and field effects cannot lower its Speed.",
+		"shortDesc": "Inner Focus + Limber.",
 		"rating": 5,
 		"flags": {
 			"breakable": 1,
@@ -136105,8 +136448,8 @@ Object.assign(CUSTOM_ABILITY_UPDATES, {
 		"name": "Masquerade Bloom",
 		"num": 10591,
 		"gen": 9,
-		"desc": "Once per entry, Flower Trick plants Leech Seed on an eligible surviving foe. Grass types, Substitutes and already-seeded foes preserve the use. Includes full local Magician: when itemless, steals a removable item after an eligible damaging move, respecting normal theft restrictions. Fairy Tale, Bewitched Woods, Haunted, Misty and New World entry grant +1 Sp. Atk; on Psychic Terrain, incoming status moves with numeric accuracy use 50 accuracy. Damaging a foe with Flower Trick heals 1/16 HP once per turn.",
-		"shortDesc": "Magician. Flower Trick plants Leech Seed once per entry on an eligible foe.",
+		"desc": "Status moves gain Prankster priority. Flower Trick can Leech Seed a non-Grass foe once per entry.",
+		"shortDesc": "Prankster; Flower Trick can seed a foe once per entry.",
 		"rating": 4,
 		"flags": {},
 		"isNonstandard": null,
@@ -136169,8 +136512,8 @@ Object.assign(CUSTOM_ABILITY_UPDATES, {
 		"name": "Masquerade Step",
 		"num": 10562,
 		"gen": 9,
-		"desc": "Landing a damaging dance move against a foe clears its negative stat stages after damage. Positive stages are preserved; blocked or missed moves do not trigger the effect. Damaging a foe with Aqua Step heals 1/16 HP once per turn.",
-		"shortDesc": "Dance hits clear its negative stat stages.",
+		"desc": "A damaging dance move clears the user’s negative stat stages. The first dance move to damage a foe each time it enters also raises Speed by 1.",
+		"shortDesc": "Dance hits clear negative stages; first dance hit per entry raises Speed.",
 		"rating": 4,
 		"flags": {},
 		"isNonstandard": null,
@@ -136343,6 +136686,16 @@ Object.assign(CUSTOM_ABILITY_UPDATES, {
 		},
 		"isNonstandard": null,
 	},
+	"flyingstab": {
+		"name": "Flying STAB",
+		"num": 33320,
+		"gen": 9,
+		"desc": "Flying-type moves receive the standard 1.5× STAB bonus even when the user is not Flying-type.",
+		"shortDesc": "Flying-type moves receive STAB.",
+		"rating": 2,
+		"flags": {},
+		"isNonstandard": null,
+	},
 	"forecast": {
 		"name": "Forecast",
 		"num": 59,
@@ -136409,7 +136762,7 @@ Object.assign(CUSTOM_ABILITY_UPDATES, {
 		"name": "Tidal Crown",
 		"num": 10025,
 		"gen": 9,
-		"desc": "Includes Tidal Monarch: Dual Wield strikes twice with eligible attacks, Shell Armor prevents critical hits and reduces incoming attack damage by 20% outside its restricted fields, and all moves gain 10% accuracy. Shell Armor grants +1 Defense on Fairy Tale and Dragon’s Den entry and +2 Sp. Def after an opposing stat drop. Stalwart bypasses redirection and Substitute, and gives +1 Sp. Atk on New World, Starlight Arena, Fairy Tale or Chessboard entry. Guardian Presence boosts allies move power by 1.3x, or 1.5x on Haunted, Bewitched Woods, Holy and Psychic fields, and reduces their attack damage by 25%. During Electric Aura or Electric Terrain, Murkwater Surface, Water Surface, Underwater, Midnight Zone, Factory and Short-Circuit, redirects and absorbs Electric moves for +1 Attack and Sp. Atk. Fairy Tale, New World, Cold Eclipse and Starlight Arena grant +1 Defense and Sp. Def; the latter three grant 1.5x move power.",
+		"desc": "Rain Dish restores 1/16 max HP each turn in rain. Shell Armor prevents critical hits and reduces incoming attack damage by 20% outside its restricted fields, and all moves gain 10% accuracy. Shell Armor grants +1 Defense on Fairy Tale and Dragon’s Den entry and +2 Sp. Def after an opposing stat drop. Stalwart bypasses redirection and Substitute, and gives +1 Sp. Atk on New World, Starlight Arena, Fairy Tale or Chessboard entry. Guardian Presence boosts allies move power by 1.3x, or 1.5x on Haunted, Bewitched Woods, Holy and Psychic fields, and reduces their attack damage by 25%. During Electric Aura or Electric Terrain, Murkwater Surface, Water Surface, Underwater, Midnight Zone, Factory and Short-Circuit, redirects and absorbs Electric moves for +1 Attack and Sp. Atk. Fairy Tale, New World, Cold Eclipse and Starlight Arena grant +1 Defense and Sp. Def; the latter three grant 1.5x move power.",
 		"shortDesc": "Tidal Monarch + Stalwart + Guardian Presence; field bonuses and Electric absorption.",
 		"rating": 4.5,
 		"flags": {
@@ -136623,8 +136976,8 @@ Object.assign(CUSTOM_ABILITY_UPDATES, {
 		"name": "Masquerade Choir",
 		"num": 10561,
 		"gen": 9,
-		"desc": "Damaging sound moves restore 1/32 max HP per currently fainted teammate, capped at 1/8 and once per turn. While a teammate is fainted, damaging Ghost moves also become sound moves, including sound interactions such as Soundproof and Substitute bypass. Damaging a foe with Torch Song heals 1/16 HP once per turn. This uses the same healing budget as its sound recovery; only the larger amount applies.",
-		"shortDesc": "Sound hits heal per fainted ally; Ghost attacks become sound after an ally faints.",
+		"desc": "Damaging sound moves restore HP based on fainted teammates, up to 1/8 max HP once per turn. While a teammate is fainted, damaging Ghost moves become sound moves and sound attacks gain 1.1× power.",
+		"shortDesc": "Sound attacks heal with fallen allies and gain 1.1× power.",
 		"rating": 4,
 		"flags": {},
 		"isNonstandard": null,
@@ -137228,6 +137581,16 @@ Object.assign(CUSTOM_ABILITY_UPDATES, {
 		"flags": {},
 		"isNonstandard": null,
 	},
+	"hauntedwick": {
+		"name": "Haunted Wick",
+		"num": 12861,
+		"gen": 9,
+		"desc": "Once per switch-in, gains +1 Sp. Atk after the first opposing damaging move aimed at it finishes, if it survives. A miss, immunity or Protect still counts.",
+		"shortDesc": "Surviving the first opposing attack each entry gives +1 Sp. Atk.",
+		"rating": 3.5,
+		"flags": {},
+		"isNonstandard": null,
+	},
 	"hauntingpresence": {
 		"name": "Haunting Presence",
 		"num": 11250,
@@ -137328,8 +137691,8 @@ Object.assign(CUSTOM_ABILITY_UPDATES, {
 		"name": "Heavenly Chorus",
 		"num": 10115,
 		"gen": 9,
-		"desc": "Takes half contact damage and double Fire damage; contact Fire attacks deal normal damage. Switching out cures status and heals 1/8 max HP only if a status was cured. Bewitched Woods cures status at turn end without this heal. Each sound attack that damages a foe or its Substitute banks one charge. At two, its next sound attack has 25% more power. If it connects, the user and its active allies each recover 1/8 max HP. Charges persist through switching. A charged attack spends both even if it misses or is blocked.",
-		"shortDesc": "Fluffy + Natural Cure. Banks stronger, healing sound attacks.",
+		"desc": "Takes half contact damage and double Fire damage; contact Fire attacks deal normal damage. Switching out cures status and heals 1/8 max HP only if a status was cured. Bewitched Woods cures status at turn end without this heal. Each sound attack that damages a foe or its Substitute banks one charge. The first charge raises the higher of Attack or Sp. Atk by 1 stage and restores 1/16 max HP. The second raises Speed by 1 stage, restores 1/16 max HP, and readies the next sound attack for 1.25× power. If that attack damages a foe or its Substitute, the user and its active allies each recover 1/8 max HP. Charges persist through switching; the stat boosts do not. Charges persist through switching. A charged attack spends both even if it misses or is blocked.",
+		"shortDesc": "Pixilate, Cloud Nine, Fluffy; sound hits raise offense, then Speed, and power a team-healing chorus.",
 		"rating": 5,
 		"flags": {
 			"breakable": 1,
@@ -137905,7 +138268,7 @@ Object.assign(CUSTOM_ABILITY_UPDATES, {
 		"name": "Insight",
 		"num": 11979,
 		"gen": 9,
-		"desc": "Prevents other Pokemon's accuracy drops and ignores evasion boosts. Reveals opposing Illusions on activation. Mirror Arena entry gives +1 accuracy and Laser Focus. Includes Keen Eye. Land a physical and a special attack in either order to charge the next attack: 1.5× damage, ignoring positive defensive stages, type resistances and screens. Weaknesses and immunities still apply. Each move grants one charge. The charged attack consumes both charges even on a miss or block and earns no charge. Charges persist through switching. Inner Focus prevents flinching and Intimidate's Attack drop. Foes cannot lower this Pokémon's accuracy. Attacks gain 1.3x power against foes still queued to move or that switched in this turn, except foes with Battle Bond. The first opposing attack to damage its HP each turn deals 30% less damage across all hits. After an attack damages a foe's HP, the user heals 1/16 max HP once per turn. On Ashen Beach, New World, Starlight Arena and Cold Eclipse, the reduction rises to 35% and healing rises to 1/8. The per-turn limits carry through switching, changing form or ability, and Transform. Ultra Ego cannot bypass active Ultra Instinct, including as part of another ability. Against Ultra Ego, the protected move deals 40% less damage and ignores the attacker's positive Attack or Sp. Atk stages. Ultra Ego ignores its own negative Attack or Sp. Atk stages against Ultra Instinct. Predator bypasses the damage reduction. Bewitched Woods, Haunted and Holy Field disable Ultra Instinct.",
+		"desc": "Prevents other Pokemon's accuracy drops and ignores evasion boosts. Reveals opposing Illusions on activation. Mirror Arena entry gives +1 accuracy and Laser Focus. Includes Keen Eye. Land a physical and a special attack in either order to charge the next attack: 1.5× damage, ignoring positive defensive stages, type resistances and screens. Weaknesses and immunities still apply. Each move grants one charge. The charged attack consumes both charges even on a miss or block and earns no charge. Charges persist through switching. Inner Focus prevents flinching and Intimidate's Attack drop. Foes cannot lower this Pokémon's accuracy. Attacks gain 1.2x power against foes still queued to move or that switched in this turn. The first opposing attack to damage its HP each turn deals 30% less damage across all hits. After an attack damages a foe's HP, the user heals 1/16 max HP once per turn. On Ashen Beach, New World, Starlight Arena and Cold Eclipse, the reduction rises to 35% and healing rises to 1/8. The per-turn limits carry through switching, changing form or ability, and Transform. Ultra Ego cannot bypass active Ultra Instinct, including as part of another ability. Against Ultra Ego, the protected move deals 40% less damage and ignores the attacker's positive Attack or Sp. Atk stages. Ultra Ego ignores its own negative Attack or Sp. Atk stages against Ultra Instinct. Bewitched Woods, Haunted and Holy Field disable Ultra Instinct.",
 		"shortDesc": "Convergence + Ultra Instinct.",
 		"rating": 4,
 		"flags": {},
@@ -138025,7 +138388,7 @@ Object.assign(CUSTOM_ABILITY_UPDATES, {
 		"name": "Iron Lash",
 		"num": 10506,
 		"gen": 9,
-		"desc": "On entry, it gains +1 accuracy. Its Tail moves have their power multiplied by 1.5. Gains +1 accuracy on entry and tail moves have 1.5x power. Once per turn, damaging a foe with a tail move also raises its Sp. Def by 1 stage.",
+		"desc": "Raises the critical-hit rate by one stage. Tail moves have 1.5x power. Once per turn, damaging a foe with a tail move also raises its Sp. Def by 1 stage.",
 		"shortDesc": "Tail hits raise Sp. Def once per turn.",
 		"rating": 3.5,
 		"flags": {},
@@ -138079,7 +138442,7 @@ Object.assign(CUSTOM_ABILITY_UPDATES, {
 		"name": "Iron Will",
 		"num": 10204,
 		"gen": 9,
-		"desc": "Takes 20% less attack damage, plus a further 25% reduction against super-effective attacks or on Crystal Cavern and Dark Crystal Cavern (40% total). Defense and Sp. Def are 4/3x on Cold Eclipse, Dark Crystal Cavern and Rainbow. Heals 1/16 max HP each turn. Immune to sandstorm and hail damage. Gains +1 accuracy on entry; tail moves have 1.5x power.",
+		"desc": "Takes 20% less attack damage, plus a further 25% reduction against super-effective attacks or on Crystal Cavern and Dark Crystal Cavern (40% total). Defense and Sp. Def are 4/3x on Cold Eclipse, Dark Crystal Cavern and Rainbow. Heals 1/16 max HP each turn. Immune to sandstorm and hail damage. Raises the critical-hit rate by one stage; tail moves have 1.5x power.",
 		"shortDesc": "Prism Armor, Self-Sufficient and Whiplash.",
 		"rating": 4.5,
 		"flags": {},
@@ -138806,8 +139169,8 @@ Object.assign(CUSTOM_ABILITY_UPDATES, {
 		"name": "Malice Well",
 		"num": 11209,
 		"gen": 9,
-		"desc": "Flame Body: contact attackers have a 30% burn chance (60% on Volcanic Field); Cold Eclipse disables contact burns. Once per actual entry, the first opposing damaging move that executes against it grants +1 Sp. Atk after the entire move finishes if it remains active and survives, including Protect, misses and immunity. All hits and spread targets share one activation. Ally moves, self damage, residual damage and moves that never execute do not qualify. Ability changes or suppression do not reset usage. The activation is consumed even at +6; switching resets usage and normal stat stages, and Haze removes the boost without refreshing usage.",
-		"shortDesc": "Contact may burn; first survived opposing attack each entry: +1 Sp. Atk, even after Protect.",
+		"desc": "Has Flame Body. Heals 1/8 max HP at turn end if any foe took burn damage. Once per turn, a damaging Ghost hit lowers an already-burned foe's Sp. Def by 1.",
+		"shortDesc": "Contact can burn. Heals after foe burn damage. Ghost hits lower burned foes' Sp. Def.",
 		"rating": 3.5,
 		"flags": {},
 		"isNonstandard": null,
@@ -139210,8 +139573,8 @@ Object.assign(CUSTOM_ABILITY_UPDATES, {
 		"name": "Imperial Ascendant",
 		"num": 12004,
 		"gen": 9,
-		"desc": "Gains Ice STAB, Ice-type field and weather benefits, and Slush Rush. Damaging moves have a 30% frostbite chance, subject to normal secondary-effect modifiers. Attacks critically hit frostbitten foes unless critical hits are prevented, then thaw damaged foes after the attack. Wave Crash becomes Crown Crash: Water/Ice effectiveness, always super effective against Fire or Steel targets, 10% recoil, and ignores target abilities. Remains Water/Steel.",
-		"shortDesc": "Ice STAB/field benefits + Slush Rush. 30% frostbite; crits frostbitten foes, then thaws.",
+		"desc": "Foe stat drops give +2 Sp. Atk, except on Chessboard. On Chessboard, move power instead rises with missing HP, from 1x at full HP to 2x at 20% HP or less.",
+		"shortDesc": "Competitive.",
 		"rating": 5,
 		"flags": {},
 		"isNonstandard": null,
@@ -140056,7 +140419,7 @@ Object.assign(CUSTOM_ABILITY_UPDATES, {
 		"name": "Royal Onslaught",
 		"num": 11444,
 		"gen": 9,
-		"desc": "Power Drill boosts drill and horn moves by 1.5x, or 2x with protection bypass on its supported rocky fields. Whiplash grants +1 accuracy on entry and 1.5x tail-move power. Poison and Ground attacks use the higher Attack/Defense or Sp. Atk/Sp. Def ratio to choose their damage category. Horn and tail moves gain one critical-hit stage.",
+		"desc": "Power Drill boosts drill and horn moves by 1.5x, or 2x with protection bypass on its supported rocky fields. Whiplash grants +1 critical-hit stage and 1.5x tail-move power. Poison and Ground attacks use the higher Attack/Defense or Sp. Atk/Sp. Def ratio to choose their damage category. Horn and tail moves gain one critical-hit stage.",
 		"shortDesc": "Power Drill + Whiplash; adaptive Poison/Ground category; horn/tail +1 critical stage.",
 		"rating": 4,
 		"flags": {},
@@ -140215,8 +140578,8 @@ Object.assign(CUSTOM_ABILITY_UPDATES, {
 		"name": "Perfect Striker",
 		"num": 10380,
 		"gen": 9,
-		"desc": "Kicking moves have 1.4x power. Moves used by or against it always hit, including during semi-invulnerable turns. Before using a move, changes to that move's type. Excludes reflected, delayed, Snatched and move-calling attacks; type-change restrictions still apply.",
-		"shortDesc": "1.4x kicks; moves by/against it always hit; changes type before moves.",
+		"desc": "Kicking moves have 1.4x power. Before using a move, changes to that move's type. Excludes reflected, delayed, Snatched and move-calling attacks; type-change restrictions still apply.",
+		"shortDesc": "Kicks have 1.4x power. Libero changes its type before it moves.",
 		"rating": 5,
 		"flags": {},
 		"isNonstandard": null,
@@ -140357,8 +140720,8 @@ Object.assign(CUSTOM_ABILITY_UPDATES, {
 		"name": "Plasma Eruption",
 		"num": 10149,
 		"gen": 9,
-		"desc": "Galvanize converts eligible Normal moves to Electric. These attacks can also change to Fire and keep the Galvanize power bonus either way. Fire/Electric attacks have a 50% chance to swap types, avoiding immunity on the first opponent when possible. The final type stays fixed: Electric adds 30% burn; Fire adds 30% paralysis. The holder is immune to both statuses. Outside its airborne phase, Fire and Electric attacks charge the core once per distinct target damaged, including Substitutes. An ally hit by a spread move counts if the same move also hits a foe. Each charging stage restores 1/16 max HP. The first gives +1 to the higher of Attack and Sp. Atk (Sp. Atk on ties). The second gives +1 Speed and readies the core. The next Fire or Electric attack has 1.30× power and restores 1/8 max HP if it damages a foe or its Substitute. A spread move reaching the third hit discharges immediately after damage. Its aftershock deals 30% of the primary foe’s actual HP loss to it and the other foes instead of boosting the initial hit. Discharge healing occurs once. Discharge resets Pressure and its remaining stat boosts. When the core was already ready before the attack, other foes take extra damage equal to 75% of the primary foe’s actual HP loss. All affected foes receive the opposite status if possible. After discharge, flies for two end-of-turn ticks: Ground immunity, +20% Electric power, and no Pressure gain. Iron Ball, Gravity, Smack Down and Ingrain prevent flight. Landing powers up the next Fire attack by 30%. Discharge and landing bonuses are spent even on a miss or block. Switching banks Pressure, but clears stat stages, flight and the landing bonus. Returning restores only the charge count. Losing the ability clears active Pressure. Strongest field bonus only: Fire +15% on Volcanic, Burning, Superheated or Dragon's Den; Electric +15% on Electric Terrain/Aura, Factory or Short Circuit; both +10% on Mountain, Cave, Crystal Cavern, Desert, Ashen Beach or effective sun; both +5% on Haunted, New World, Inverse, Big Top or Fairy Tale.",
-		"shortDesc": "Galvanize. Fire/Electric hits heal and charge per target. The third hit discharges.",
+		"desc": "Galvanize is supplied by Typhlosion-Mega’s passive: it converts eligible Normal moves to Electric and its power bonus remains when Plasma Eruption changes the move to Fire. Fire/Electric attacks have a 50% chance to swap types, avoiding immunity on the first opponent when possible. The final type stays fixed: Electric adds 30% burn; Fire adds 30% paralysis. The holder is immune to both statuses. Outside its airborne phase, Fire and Electric attacks charge the core once per distinct target damaged, including Substitutes. An ally hit by a spread move counts if the same move also hits a foe. Each charging stage restores 1/16 max HP. The first gives +1 to the higher of Attack and Sp. Atk (Sp. Atk on ties). The second gives +1 Speed and readies the core. The next Fire or Electric attack has 1.30× power and restores 1/8 max HP if it damages a foe or its Substitute. A spread move reaching the third hit discharges immediately after damage. Its aftershock deals 30% of the primary foe’s actual HP loss to it and the other foes instead of boosting the initial hit. Discharge healing occurs once. Discharge resets Pressure and its remaining stat boosts. When the core was already ready before the attack, other foes take extra damage equal to 75% of the primary foe’s actual HP loss. All affected foes receive the opposite status if possible. After discharge, flies for two end-of-turn ticks: Ground immunity, +20% Electric power, and no Pressure gain. Iron Ball, Gravity, Smack Down and Ingrain prevent flight. Landing powers up the next Fire attack by 30%. Discharge and landing bonuses are spent even on a miss or block. Switching banks Pressure, but clears stat stages, flight and the landing bonus. Returning restores only the charge count. Losing the ability clears active Pressure. Strongest field bonus only: Fire +15% on Volcanic, Burning, Superheated or Dragon's Den; Electric +15% on Electric Terrain/Aura, Factory or Short Circuit; both +10% on Mountain, Cave, Crystal Cavern, Desert, Ashen Beach or effective sun; both +5% on Haunted, New World, Inverse, Big Top or Fairy Tale.",
+		"shortDesc": "Fire/Electric attacks charge its core; Galvanize is its passive.",
 		"rating": 5,
 		"flags": {},
 		"isNonstandard": null,
@@ -140377,7 +140740,7 @@ Object.assign(CUSTOM_ABILITY_UPDATES, {
 		"name": "Plush Whiplash",
 		"num": 11464,
 		"gen": 9,
-		"desc": "Entry raises accuracy by 1. Tail attacks gain 1.5x power. Technician checks effective power before the tail boost: moves with 60 or less power (80 on Factory) gain 1.5x power.",
+		"desc": "Critical-hit rate rises one stage. Tail attacks gain 1.5x power. Technician checks effective power before the tail boost: moves with 60 or less power (80 on Factory) gain 1.5x power.",
 		"shortDesc": "Whiplash + Technician.",
 		"rating": 4,
 		"flags": {
@@ -140539,8 +140902,8 @@ Object.assign(CUSTOM_ABILITY_UPDATES, {
 		"name": "Predator",
 		"num": 10002,
 		"gen": 9,
-		"desc": "Attacks have 1.5x power against active Ultra Ego, Ultra Instinct and composites containing them. In this matchup only, ignores positive Defense and Special Defense stages and those Ultra damage reductions; negative stages, unrelated defenses and post-hit healing remain. This replaces its first-action bonus and is disabled when the Ultra component is suppressed, including Bewitched Woods, Haunted and Holy Terrain. Against Neutralization, or Royal Decree/Empress without active Neutralization, attacks also have 1.5x power. Otherwise newly switched or pending-action targets take 1.3x power, or 1.5x on Mountain/Snowy Mountain/Rocky. Fairy Tale/Dragon's Den/Big Top use the ordinary 1.3x bonus. Predator's bonuses never stack and never exceed 1.5x. Reverses received stat-stage changes without stacking with Contrary.",
-		"shortDesc": "1.3x timing power, or 1.5x on rocky fields or against authority/Ultra abilities; no stacking.",
+		"desc": "Reverses received stat-stage changes without stacking with Contrary. Its regular damage boosts apply against authority users and newly switched or pending-action targets; no special bonus or defense bypass applies against Ultra Ego or Ultra Instinct.",
+		"shortDesc": "Reverses stat changes; boosted damage against authority users and fresh foes.",
 		"rating": 4,
 		"flags": {},
 		"isNonstandard": null,
@@ -140589,8 +140952,8 @@ Object.assign(CUSTOM_ABILITY_UPDATES, {
 		"name": "Terra Ascendant",
 		"num": 10419,
 		"gen": 9,
-		"desc": "Moves ignore bypassable abilities. Survive a direct hit from a foe to gain +1 Attack and Sp. Atk (up to +2 each). Skip the next turn, then the next hit you survive can give the second boost. Switching out resets the two-boost limit. Once per turn, heal 1/16 max HP after surviving a move that deals direct damage to or from a foe. On Ashen Beach and Fairy Tale, the first qualifying physical and special hits also give +1 Defense and Sp. Def respectively. These effects stop on Bewitched Woods, Haunted and Holy Field. Ultra Ego cannot bypass active Ultra Instinct, including as part of another ability. Against an Ultra Instinct foe, the attacker ignores its own negative Attack or Sp. Atk stages. If Ultra Ego deals the first opposing attack damage to that foe each turn, the entire move deals 40% less damage and ignores the attacker's positive Attack or Sp. Atk stages. Bewitched Woods, Haunted and Holy Field disable this rivalry. Hospitality heals each adjacent ally by 1/4 max HP on entry.",
-		"shortDesc": "Ultra Ego + Hospitality.",
+		"desc": "On entry, heals each adjacent ally by 1/4 of that ally's max HP. Protects itself and allies from Attract, Disable, Encore, Heal Block, Taunt and Torment.",
+		"shortDesc": "Heals adjacent allies on entry and protects the team from move restrictions.",
 		"rating": 4,
 		"flags": {},
 		"isNonstandard": null,
@@ -141000,8 +141363,8 @@ Object.assign(CUSTOM_ABILITY_UPDATES, {
 		"name": "Queen's Guard",
 		"num": 10120,
 		"gen": 9,
-		"desc": "Reverses received stat-stage changes, except Z-Power changes. At turn end, if statused, affected by a listed ailment, negatively boosted or at half HP or less, has a 50% chance to heal 1/4 max HP, cure status, clear negative stages and remove Attract, confusion, Curse, Disable, Encore, Heal Block, Leech Seed, Nightmare, Perish Song, Taunt, Torment and Yawn. On Dragon's Den, activation is guaranteed but only cures status and heals, then raises Speed and its higher attacking stat by 1 each and lowers both defenses by 1. On entry, lowers adjacent foes' Attack by 1. Substitute and Intimidate protections still apply.",
-		"shortDesc": "Contrary + Shed Skin + Intimidate.",
+		"desc": "At turn end, if statused, affected by a listed ailment, negatively boosted or at half HP or less, has a 50% chance to heal 1/4 max HP, cure status, clear negative stages and remove Attract, confusion, Curse, Disable, Encore, Heal Block, Leech Seed, Nightmare, Perish Song, Taunt, Torment and Yawn. On Dragon's Den, activation is guaranteed but only cures status and heals, then raises Speed and its higher attacking stat by 1 each and lowers both defenses by 1. On entry, lowers adjacent foes' Attack by 1. Substitute and Intimidate protections still apply.",
+		"shortDesc": "Shed Skin + Intimidate.",
 		"rating": 4.5,
 		"flags": {
 			"breakable": 1,
@@ -141244,8 +141607,8 @@ Object.assign(CUSTOM_ABILITY_UPDATES, {
 		"name": "Razor Current",
 		"num": 10153,
 		"gen": 9,
-		"desc": "On entry, summons rain for 5 turns, or 8 with Damp Rock. Gains +1 Speed at the end of each full turn it spends active. Each Water or Dark attack that damages a foe or its Substitute banks one charge. At two, its next damaging bite has 30% more power. Charges persist through switching. A charged attack spends both even if it misses or is blocked.",
-		"shortDesc": "Summons rain; gains Speed each full active turn. Banks stronger bites.",
+		"desc": "Drizzle, Strong Jaw and Speed Boost. Summons rain on entry, biting moves have 1.5x power, and Speed rises each full active turn. Water- and Dark-type attacks that damage a foe or its Substitute build Bloodwake. The first charge raises the higher of Attack or Sp. Atk by 1 stage and restores 1/16 max HP. The second raises Speed by 1 stage, restores 1/16 max HP, and readies the next damaging bite for 1.3× power. Using that bite spends the charges and removes the stat stages Bloodwake granted. Charges persist through switching; the stat boosts do not. Charges persist through switching. A charged attack spends both even if it misses or is blocked.",
+		"shortDesc": "Drizzle, Strong Jaw, Speed Boost; Water/Dark hits build Bloodwake for a powered bite.",
 		"rating": 4,
 		"flags": {},
 		"isNonstandard": null,
@@ -141377,8 +141740,8 @@ Object.assign(CUSTOM_ABILITY_UPDATES, {
 		"name": "Relentless Hunt",
 		"num": 10003,
 		"gen": 9,
-		"desc": "Rough Skin. Damaging moves up to 60 base power gain +1 priority, or up to 80 on Cold Eclipse. These priority-boosted attacks also gain 1.5x power on Dragon’s Den, Fairy Tale, Rocky, Big Top, Mountain, Snowy Mountain, Cold Eclipse, Desert, Forest, Burning, Superheated, Ashen Beach, Water Surface, Cave, Starlight Arena and New World.",
-		"shortDesc": "Rough Skin. Low-power attacks gain +1 priority and 1.5x power on certain fields.",
+		"desc": "Rough Skin. Damaging moves up to 60 base power gain +1 priority, or up to 80 on Cold Eclipse. Priority-boosted attacks gain 1.3x power in Cave, Fairy Tale, Volcanic, Crystal Cavern, Big Top, Rocky, Mountain, Snowy Mountain, New World and Dragon’s Den.",
+		"shortDesc": "Rough Skin. Low-power attacks gain +1 priority and field power boosts.",
 		"rating": 4,
 		"flags": {},
 		"isNonstandard": null,
@@ -141781,8 +142144,8 @@ Object.assign(CUSTOM_ABILITY_UPDATES, {
 		"name": "Rival Malice",
 		"num": 11480,
 		"gen": 9,
-		"desc": "Against poisoned or badly poisoned foes, attacks ignore positive Defense and Sp. Def stages. Each ordinary calculated attack hit deals 1 + 0.5 times the target current HP fraction in damage. Recalculates each hit. Fixed damage, OHKO and indirect damage are not multiplied.",
-		"shortDesc": "Bypasses boosted Defense and Sp. Def on poisoned foes. Damage scales up to 1.5x with target HP.",
+		"desc": "Has Shed Skin, including its field effects. Speed is multiplied by 1.5 while at least one active opponent is poisoned or badly poisoned.",
+		"shortDesc": "Shed Skin. Speed is 1.5x while a poisoned foe is active.",
 		"rating": 5,
 		"flags": {},
 		"isNonstandard": null,
@@ -142526,8 +142889,8 @@ Object.assign(CUSTOM_ABILITY_UPDATES, {
 		"name": "Aegis Tide",
 		"num": 10033,
 		"gen": 9,
-		"desc": "Before an eligible damaging move, changes to its type. Technician boosts eligible weak moves. Anticipation reveals a dangerous opposing move and grants 25% damage reduction against that move until switching out; OHKO moves are not reduced. Removes opposing Illusions; if no threat is found, Psychic Terrain grants +2 Sp. Atk. Rechecks incoming foes on every switch-in. Blocking a damaging move with Protect or Spiky Shield stores one 1.2x boost for the next damaging Water move. Attempting that move or switching spends the charge.",
-		"shortDesc": "Protean, Technician and Anticipation.",
+		"desc": "Moves with effective power of 60 or less have 1.5x power; the threshold is 80 on Factory Field. On entry and opposing switch-ins, reveals foes' Illusions and a super-effective or OHKO move. Takes 25% less damage from the latest warned move until switching out, excluding OHKO moves. On Psychic Terrain, gains +2 Sp. Atk for each foe with no threat. Moves bypass Substitute, Reflect, Light Screen, Aurora Veil, Safeguard and Mist.",
+		"shortDesc": "Technician + Anticipation + Infiltrator.",
 		"rating": 4.5,
 		"flags": {},
 		"isNonstandard": null,
@@ -142773,8 +143136,8 @@ Object.assign(CUSTOM_ABILITY_UPDATES, {
 		"name": "Bombardment",
 		"num": 10038,
 		"gen": 9,
-		"desc": "Mega Launcher gives pulse and bullet moves 1.5x power. Dual Wield supplies exactly one eligible pair: outside Free-for-All, pulse/bullet attacks use 1.5x power for the first hit and 0.15x for the second before STAB and passives. In Free-for-All both hits use full power, with the second-target selection. Existing multi-hit, charging, delayed, Z/Max and ineligible moves gain no extra pair. Stalwart: bypasses redirection and Substitute, and gives +1 Sp. Atk on New World, Starlight Arena, Fairy Tale or Chessboard entry. All moves have 1.1x accuracy.",
-		"shortDesc": "Mega Launcher + Dual Wield + Stalwart; all moves gain 10% accuracy.",
+		"desc": "Prevents critical hits and takes 20% less attack damage. Gains +1 Defense on Fairy Tale or Dragon's Den entry and +2 Sp. Def when a foe lowers its stats. Heals 1/16 max HP each turn in effective rain. Moves ignore redirection and bypass the target’s Substitute. On entry in New World, Starlight Arena, Fairy Tale or Chessboard, raises Sp. Atk by 1.",
+		"shortDesc": "Tidal Monarch + Stalwart.",
 		"rating": 4.5,
 		"flags": {},
 		"isNonstandard": null,
@@ -142965,8 +143328,8 @@ Object.assign(CUSTOM_ABILITY_UPDATES, {
 		"name": "Sirius",
 		"num": 10404,
 		"gen": 9,
-		"desc": "Has full Apex Venom, Whiplash, Venam’s Kiss and local Shed Skin (50% end-turn ailment/low-HP recovery; Dragon’s Den guaranteed). Mega Seviper’s Poison Fang slot becomes Drake Fang: 100 BP adaptive Dragon, 100 accuracy, 15 PP, bite/contact and inherited poison effects. Current PP and slot persist through switching; actual form reversal restores Poison Fang. Strong Jaw gives Fang attacks 1.5x power before STAB, with no separate signature multiplier. Dragon Drake Fang uses ordinary Dragon effectiveness and does not trigger Poison-only Venam effects. Poison HP hits poison eligible Steel/Poison foes; all foes can be drained (one-third damage, capped at 1/4 base max HP per turn), while already-poisoned foes are heal-blocked and have 0.75x Speed. Cannot be suppressed, replaced or bypassed by Mold Breaker.",
-		"shortDesc": "Apex Venom + Whiplash + Venam’s Kiss; Poison Fang becomes Drake Fang.",
+		"desc": "Combines Whiplash, Strong Jaw and Venam's Strike. Mega Seviper turns Poison Fang into Drake Fang, an 85-power Dragon bite with separate 30% bad poison and 10% flinch chances. Drake Fang gets Strong Jaw's boost and Venam's Strike's Steel matchup, healing and Heal Block.",
+		"shortDesc": "Whiplash, Strong Jaw and Venam's Strike. Poison Fang becomes Drake Fang.",
 		"rating": 5,
 		"flags": {
 			"cantsuppress": 1,
@@ -143317,8 +143680,8 @@ Object.assign(CUSTOM_ABILITY_UPDATES, {
 		"name": "Soul Cremation",
 		"num": 11259,
 		"gen": 9,
-		"desc": "Direct Fire/Ghost attacks heal 1/3 of actual opposing HP damage, capped at 1/6 max HP per turn, and block surviving targets' healing through the following turn. Switching clears the block; repeated hits refresh it. Native draining moves, substitutes, allies, residual and delayed damage do not grant this drain. Once per turn, a Ghost hit on an already-burned surviving foe also attempts -1 Sp. Def. At turn end, heals 1/8 max HP if any foe actually took burn damage; this is separate from the drain cap. Once per actual entry, the first executed opposing damaging move targeting it grants +1 Sp. Atk after the entire move if it survives and remains active, even after misses, protection or immunity. This use is spent at +6 and is not reset by ability changes or suppression; switching resets it. Contact attackers have a 30% burn chance (60% on Volcanic). Absorbs Fire for a 1.5x Fire boost; Burning or grounded Volcanic also grants the boost. Cold Eclipse stops Fire absorption and contact burns. Infernal Eclipse grants +1 Defense and Sp. Def on entry and activates its Fire power-up. Normal healing and drain rules apply. Mega Chandelure with active Soul Cremation bypasses Soul Fire's Fire/Ghost attack absorption only. Ordinary type effectiveness and type immunities remain; this grants neither general Mold Breaker nor a damage multiplier. Will-O-Wisp and Soul Fire redirection are unchanged.",
-		"shortDesc": "Soul Siphon + Soul Pyre + Malice Well.",
+		"desc": "Absorbs Fire for a 1.5x Fire boost. Direct Fire and Ghost hits drain 1/3 of damage dealt, capped at 1/6 max HP per turn, and block healing through the following turn. Moves with their own drain keep it. Contact has a 30% burn chance (60% on Volcanic). Cold Eclipse disables contact burns and Fire absorption. Once per turn, a Ghost hit lowers a burned foe's Sp. Def by 1. If a foe takes burn damage, a separate heal restores 1/8 max HP at turn end. Once per entry, surviving the first opposing attack aimed at it grants +1 Sp. Atk, including after Protect, misses or immunity. Mega Chandelure's Fire and Ghost attacks bypass Soul Fire's absorption.",
+		"shortDesc": "Soul Siphon + Malice Well + Haunted Wick.",
 		"rating": 5,
 		"flags": {
 			"breakable": 1,
@@ -144140,8 +144503,8 @@ Object.assign(CUSTOM_ABILITY_UPDATES, {
 		"name": "Sun Sovereign",
 		"num": 10039,
 		"gen": 9,
-		"desc": "Summons sun and lowers opposing Attack on entry. White Smoke blocks opposing stat drops. On Volcanic Field or Dragon's Den, entry raises Attack and Sp. Atk by 1. Rock attacks are capped at neutral effectiveness, and Stealth Rock deals no damage to the holder. A direct Fire hit clears sand and grants Molten Guard once per turn against the next opposing Rock attack.",
-		"shortDesc": "Drought + Infernal Dominion + White Smoke.",
+		"desc": "Has Intimidate. Incoming Rock attack effectiveness is capped at neutral, preserving stronger resistance or immunity. Prevents only this holder's Stealth Rock damage without removing the hazard. A direct Fire attack dealing opposing HP damage clears Sandstorm and, once per turn regardless of weather, grants Molten Guard until turn end. The guard blocks the next opposing Rock attack against this holder, including all hits, without shielding other spread targets. Generated attacks do not arm it. Leaving, ability loss and Mega Evolution clear the guard. Prevents opposing stat drops. Gains +1 Attack and Sp. Atk on Volcanic or Dragon's Den entry.",
+		"shortDesc": "Infernal Dominion + White Smoke.",
 		"rating": 4.5,
 		"flags": {},
 		"isNonstandard": null,
@@ -144595,8 +144958,8 @@ Object.assign(CUSTOM_ABILITY_UPDATES, {
 		"name": "Terra Eternal",
 		"num": 10042,
 		"gen": 9,
-		"desc": "Opposing attacks that damage HP heal 1/16 max HP once per move. The first each turn raises Defense by 1. Takes 10% less attack damage, or 32.5% less from super-effective hits. Prevents forced switching.",
-		"shortDesc": "Stamina + Solid Rock + Suction Cups.",
+		"desc": "Cannot be forced out by another Pokemon's moves or items. Voluntary switching still works. Takes 10% less attack damage, or 32.5% less from super-effective attacks. Its damage reduction is inactive on New World, Dragon’s Den, Mountain, Holy, Haunted, Starlight Arena, Snowy Mountain and all Flower Garden stages. With Solid Rock, Filter or Prism Armor, only the strongest damage cut from abilities, passives, Mist, Safeguard or Lucky Chant applies.",
+		"shortDesc": "Prevents forced switching and reduces attack damage.",
 		"rating": 3.5,
 		"flags": {
 			"breakable": 1,
@@ -144707,7 +145070,7 @@ Object.assign(CUSTOM_ABILITY_UPDATES, {
 		"name": "Tidal Poise",
 		"num": 12062,
 		"gen": 9,
-		"desc": "Gains +1 accuracy on entry; tail moves have 1.5x power. Prevents and cures confusion, and blocks Intimidate's Attack drop.",
+		"desc": "Raises the critical-hit rate by one stage; tail moves have 1.5x power. Prevents and cures confusion, and blocks Intimidate's Attack drop.",
 		"shortDesc": "Whiplash + Own Tempo.",
 		"rating": 4,
 		"flags": {
@@ -144839,8 +145202,8 @@ Object.assign(CUSTOM_ABILITY_UPDATES, {
 		"name": "Virulence",
 		"num": 10037,
 		"gen": 9,
-		"desc": "Includes Thick Fat, Aroma Veil and Toxic Sink. All moves have 1.1× accuracy.",
-		"shortDesc": "Verdant Monarch + Toxic Sink; 1.1× accuracy.",
+		"desc": "Halves the attacking stat of incoming Fire and Ice moves and protects against hail. Aroma Veil protects the holder and its allies from attraction and move restrictions. Heals 1/16 max HP each turn. Immune to sandstorm and hail damage.",
+		"shortDesc": "Verdant Monarch + Self Sufficient.",
 		"rating": 4.5,
 		"flags": {
 			"breakable": 1,
@@ -145138,7 +145501,7 @@ Object.assign(CUSTOM_ABILITY_UPDATES, {
 		"name": "Twilight Instinct",
 		"num": 10522,
 		"gen": 9,
-		"desc": "Copies opposing stat boosts. Ultra Instinct boosts attacks by 1.3x against foes still queued to move or that switched in this turn, except foes with Battle Bond. When that boost applies, it takes precedence over Dusk Lycanroc's Tough Claws. Otherwise, Tough Claws gives contact moves its usual 1.3x power. Ultra Instinct also prevents flinching, Intimidate and opposing accuracy drops, guards against the first attack each turn, and heals after damaging a foe. Ultra Ego cannot bypass active Ultra Instinct.",
+		"desc": "Copies opposing stat boosts. Ultra Instinct boosts attacks by 1.2x against foes still queued to move or that switched in this turn. It also prevents flinching, Intimidate and opposing accuracy drops, guards against the first attack each turn, and heals after damaging a foe. Ultra Ego cannot bypass active Ultra Instinct.",
 		"shortDesc": "Ultra Instinct + Opportunist.",
 		"rating": 4,
 		"flags": {},
@@ -145240,8 +145603,8 @@ Object.assign(CUSTOM_ABILITY_UPDATES, {
 		"name": "Ultra Instinct",
 		"num": 10013,
 		"gen": 9,
-		"desc": "Inner Focus prevents flinching and Intimidate's Attack drop. Foes cannot lower this Pokémon's accuracy. Attacks gain 1.3x power against foes still queued to move or that switched in this turn, except foes with Battle Bond. The first opposing attack to damage its HP each turn deals 30% less damage across all hits. After an attack damages a foe's HP, the user heals 1/16 max HP once per turn. On Ashen Beach, New World, Starlight Arena and Cold Eclipse, the reduction rises to 35% and healing rises to 1/8. The per-turn limits carry through switching, changing form or ability, and Transform. Ultra Ego cannot bypass active Ultra Instinct, including as part of another ability. Against Ultra Ego, the protected move deals 40% less damage and ignores the attacker's positive Attack or Sp. Atk stages. Ultra Ego ignores its own negative Attack or Sp. Atk stages against Ultra Instinct. Predator bypasses the damage reduction. Bewitched Woods, Haunted and Holy Field disable Ultra Instinct.",
-		"shortDesc": "Inner Focus, accuracy protection, 1.3x timing power, first-attack protection and healing.",
+		"desc": "Inner Focus prevents flinching and Intimidate's Attack drop. Foes cannot lower this Pokémon's accuracy. Attacks gain 1.2x power against foes still queued to move or that switched in this turn. The first opposing attack to damage its HP each turn deals 30% less damage across all hits. After an attack damages a foe's HP, the user heals 1/16 max HP once per turn. On Ashen Beach, New World, Starlight Arena and Cold Eclipse, the reduction rises to 35% and healing rises to 1/8. The per-turn limits carry through switching, changing form or ability, and Transform. Ultra Ego cannot bypass active Ultra Instinct, including as part of another ability. Against Ultra Ego, the protected move deals 40% less damage and ignores the attacker's positive Attack or Sp. Atk stages. Ultra Ego ignores its own negative Attack or Sp. Atk stages against Ultra Instinct. Bewitched Woods, Haunted and Holy Field disable Ultra Instinct.",
+		"shortDesc": "Inner Focus, accuracy protection, 1.2x timing power, first-attack protection and healing.",
 		"rating": 3,
 		"flags": {},
 		"isNonstandard": null,
@@ -145511,12 +145874,12 @@ Object.assign(CUSTOM_ABILITY_UPDATES, {
 		"flags": {},
 		"isNonstandard": null,
 	},
-	"venamskiss": {
-		"name": "Venam's Kiss",
+	"venamsstrike": {
+		"name": "Venam's Strike",
 		"num": 11330,
 		"gen": 9,
-		"desc": "Poison attacks treat Steel typing as a weakness, with other typing counted normally, and actual opposing HP damage attempts regular poison even on Steel/Poison types. They drain one-third actual HP damage against any foe, capped at 1/4 base max HP per turn. Foes poisoned before the attack are also heal-blocked through the following turn. Ability drain is not added to draining moves; Heal Block and Liquid Ooze apply. Active poisoned foes have 0.75x Speed; multiple holders do not stack. Full local Shed Skin: at turn end, when statused, affected by a listed ailment, negatively boosted or at half HP or less, has a 50% chance to cure status (including frostbite), clear negative stages, remove Attract, confusion, Curse, Disable, Encore, Heal Block, Leech Seed, Nightmare, Perish Song, Taunt, Torment and Yawn, and heal 1/4 max HP. On Dragon's Den, eligible activation is guaranteed; instead it cures status, heals 1/4 max HP, raises its higher staged attacking stat by 1 (Attack on ties), and lowers both defenses by 1 without clearing other ailments or negative stages.",
-		"shortDesc": "Shed Skin; Poison hits drain HP; pre-poisoned foes cannot heal. Poisoned foes are slower.",
+		"desc": "Includes Corrosion. Poison attacks and Drake Fang treat Steel as weak and restore one-third of the HP damage dealt to foes. Moves with built-in draining use their own recovery. Any damaging move that hits a foe already poisoned or badly poisoned applies Heal Block for three turns.",
+		"shortDesc": "Corrosion. Poison moves and Drake Fang hit Steel super effectively and drain 1/3. Hits block poisoned foes from healing.",
 		"rating": 4.5,
 		"flags": {},
 		"isNonstandard": null,
@@ -146004,8 +146367,8 @@ Object.assign(CUSTOM_ABILITY_UPDATES, {
 		"name": "Tidal Monarch",
 		"num": 10138,
 		"gen": 9,
-		"desc": "Eligible slicing, pulse, bullet, horn, drill, and Arrow moves hit twice at 60% power, with an independent accuracy check for each hit. With an ability power boost such as Mega Launcher, the first hit uses that boost at full power and the second uses 15% base power. In Free-for-All, both hits still use 60% power: the first hits the selected foe and the second targets another random living foe when possible. Existing multi-hit moves are not given an additional Dual Wield pair. All moves have 1.1x accuracy. Shell Armor prevents critical hits and reduces attack damage by 20% outside its restricted fields. Fairy Tale and Dragon’s Den entry grant +1 Defense; opposing stat drops grant +2 Sp. Def.",
-		"shortDesc": "Dual Wield + Shell Armor; all moves gain 10% accuracy.",
+		"desc": "Prevents critical hits and takes 20% less attack damage. Gains +1 Defense on Fairy Tale or Dragon's Den entry and +2 Sp. Def when a foe lowers its stats. Heals 1/16 max HP each turn in effective rain.",
+		"shortDesc": "Shell Armor + Rain Dish.",
 		"rating": 4,
 		"flags": {
 			"breakable": 1,
@@ -146092,8 +146455,8 @@ Object.assign(CUSTOM_ABILITY_UPDATES, {
 		"name": "Whiplash",
 		"num": 10396,
 		"gen": 9,
-		"desc": "On entry, it gains +1 accuracy. Its Tail moves have their power multiplied by 1.5.",
-		"shortDesc": "On entry: +1 accuracy. Tail moves have 1.5x power.",
+		"desc": "Tail moves have 1.5x power. Includes Super Luck, which raises the critical-hit rate by one stage.",
+		"shortDesc": "Tail moves have 1.5x power. Super Luck raises critical-hit rate.",
 		"rating": 3.5,
 		"flags": {},
 		"isNonstandard": null,
@@ -146396,8 +146759,8 @@ Object.assign(CUSTOM_ABILITY_UPDATES, {
 		"name": "Aegis Shield",
 		"num": 10032,
 		"gen": 9,
-		"desc": "Immune to bullet, pulse and Mega Launcher-boosted moves; takes 20% less attack damage. Stamina heals 1/16 maximum HP once per opposing HP-damaging attack and raises Defense once per turn on the first such hit. Friend Guard reduces allies attack damage by 25%, not the holder. Entry grants +1 Sp. Def on Cold Eclipse, New World, Starlight Arena or Fairy Tale. Proficient remains separate. Blocking a damaging move with Protect or Spiky Shield stores one 1.2x boost for the next damaging Grass move. Attempting that move or switching spends the charge.",
-		"shortDesc": "Bulletproof + Stamina + Friend Guard; 20% less attack damage.",
+		"desc": "On switch-in, its Defense is raised by 1 stage. Once per battle. Heals 1/16 max HP each turn and ignores sandstorm and hail damage. Switching out cures major status and heals 1/8 max HP only if a status was cured. Bewitched Woods cures status at turn end without this extra heal.",
+		"shortDesc": "Dauntless Shield + Self Repair.",
 		"rating": 4.5,
 		"flags": {
 			"breakable": 1,
@@ -152377,8 +152740,8 @@ Object.assign(CUSTOM_MOVE_UPDATES, {
 			"snatch": 1,
 			"metronome": 1,
 		},
-		"desc": "Raises the user's Attack, Defense, and accuracy by 1 stage.",
-		"shortDesc": "Raises user's Attack, Defense, accuracy by 1.",
+		"desc": "Raises the user's Attack, Defense, and accuracy by 1 stage. On Grassy Terrain or with Grassy Aura, raises each by 2 stages instead. Dragon's Den also grants the 2-stage boost.",
+		"shortDesc": "Raises Attack, Defense and accuracy; +2 each on Grassy Terrain/Aura or Dragon's Den.",
 		"hasSheerForceBoost": false,
 	},
 	"coldshoulder": {
@@ -154551,7 +154914,7 @@ Object.assign(CUSTOM_MOVE_UPDATES, {
 		"num": 11485,
 		"type": "Dragon",
 		"category": "Physical",
-		"basePower": 100,
+		"basePower": 85,
 		"accuracy": 100,
 		"critRatio": 1,
 		"pp": 15,
@@ -154563,15 +154926,18 @@ Object.assign(CUSTOM_MOVE_UPDATES, {
 			"mirror": 1,
 			"metronome": 1,
 			"bite": 1,
-			"adaptivecategory": 1,
 			"megasignature": 1,
 		},
-		"desc": "Uses the higher of the user's Attack and Sp. Atk. 100-power Dragon-type biting contact attack with 100% accuracy and 15 PP. Uses the higher of Attack and Sp. Atk, choosing Attack on ties. Has a 50% chance to badly poison the target. Fairy immunity and Steel resistance apply. Mega Seviper converts its Poison Fang slot into this move while preserving PP. Sirius supplies the normal Strong Jaw bite multiplier.",
-		"shortDesc": "Adaptive. 100-power adaptive Dragon bite. 50% chance to badly poison.",
+		"desc": "Uses the higher of the user's Attack and Sp. Atk. An 85-power physical Dragon bite. Rolls bad poison (30%) and flinching (10%) separately. Boosted by Strong Jaw and eligible for Venam's Strike.",
+		"shortDesc": "Adaptive. 30% chance to badly poison. 10% chance to flinch.",
 		"secondaries": [
 			{
-				"chance": 50,
+				"chance": 30,
 				"status": "tox",
+			},
+			{
+				"chance": 10,
+				"volatileStatus": "flinch",
 			},
 		],
 		"hasSheerForceBoost": false,
@@ -156621,8 +156987,8 @@ Object.assign(CUSTOM_MOVE_UPDATES, {
 			"adaptivecategory": 1,
 			"megasignature": 1,
 		},
-		"desc": "Uses the higher of the user's Attack and Sp. Atk. 130 power and 100% accuracy. Lowers Sp. Atk by one stage on a knockout, otherwise by two.",
-		"shortDesc": "Adaptive. 130 power and 100% accuracy. Lowers Sp. Atk by one stage on a knockout, otherwise by two.",
+		"desc": "Uses the higher of the user's Attack and Sp. Atk. 130 power and 100% accuracy. Lowers the user’s higher Attack or Sp. Atk by 2 stages (Sp. Atk on ties).",
+		"shortDesc": "Adaptive. 130 power and 100% accuracy. Lowers the user’s higher Attack or Sp. Atk by 2 stages (Sp. Atk on ties).",
 		"hasSheerForceBoost": false,
 	},
 	"fling": {
@@ -159586,8 +159952,8 @@ Object.assign(CUSTOM_MOVE_UPDATES, {
 			"adaptivecategory": 1,
 			"megasignature": 1,
 		},
-		"desc": "Uses the higher of the user's Attack and Sp. Atk. Lowers the target’s Sp. Atk by 1. Fully blocking a foe’s damaging move with Protect or Spiky Shield stores one Aegis Flame charge. Your next Fire attack spends it for 1.2× power, even if it misses. If Hexfire spends it and damages a foe, that side’s Light Screen breaks after the damage. Switching clears the charge.",
-		"shortDesc": "Adaptive. Lowers Sp. Atk by 1. A charged hit then removes the foe’s Light Screen.",
+		"desc": "Uses the higher of the user's Attack and Sp. Atk. Lowers the target’s higher Attack or Sp. Atk by 1 stage (Sp. Atk on ties). At full Hex Pressure, it lowers that stat by 2 instead. Fully blocking a foe’s damaging move with Protect or Spiky Shield stores one Aegis Flame charge. Your next Fire attack spends it for 1.2× power, even if it misses. If Hexfire spends it and damages a foe, that side’s Light Screen breaks after the damage. Switching clears the Aegis Flame charge.",
+		"shortDesc": "Adaptive. Lowers the target’s higher Attack or Sp. Atk; an Aegis Flame-charged hit clears Light Screen.",
 		"secondaries": [
 			{
 				"chance": 100,
@@ -160017,6 +160383,35 @@ Object.assign(CUSTOM_MOVE_UPDATES, {
 		},
 		"desc": "If this attack is not successful, the user loses half of its maximum HP, rounded down, as crash damage. Pokemon with the Magic Guard Ability are unaffected by crash damage.",
 		"shortDesc": "User is hurt by 50% of its max HP if it misses.",
+		"hasSheerForceBoost": false,
+	},
+	"hoarfrostmoon": {
+		"name": "Hoarfrost Moon",
+		"num": 20063,
+		"type": "Ice",
+		"category": "Special",
+		"basePower": 75,
+		"accuracy": 100,
+		"critRatio": 1,
+		"pp": 10,
+		"priority": 0,
+		"target": "normal",
+		"flags": {
+			"protect": 1,
+			"mirror": 1,
+		},
+		"desc": "Has a 20% chance to raise the user's Special Attack by 1 stage.",
+		"shortDesc": "20% chance to raise the user's Sp. Atk by 1.",
+		"secondaries": [
+			{
+				"chance": 20,
+				"self": {
+					"boosts": {
+						"spa": 1,
+					},
+				},
+			},
+		],
 		"hasSheerForceBoost": false,
 	},
 	"holdback": {
@@ -161654,8 +162049,8 @@ Object.assign(CUSTOM_MOVE_UPDATES, {
 			"adaptivecategory": 1,
 			"megasignature": 1,
 		},
-		"desc": "Uses the higher of the user's Attack and Sp. Atk. 100% accuracy. Lowers the user’s Sp. Atk by 2. Damaging a foe clears Mist and Safeguard from its side.",
-		"shortDesc": "Adaptive. 100% accuracy. Lowers the user’s Sp. Atk by 2. Damaging a foe clears Mist and Safeguard from its side.",
+		"desc": "Uses the higher of the user's Attack and Sp. Atk. 100% accuracy. Lowers the user’s higher Attack or Sp. Atk by 2 (Sp. Atk on ties). Damaging a foe clears Mist and Safeguard from its side.",
+		"shortDesc": "Adaptive. 100% accuracy. Lowers the user’s higher Attack or Sp. Atk by 2 (Sp. Atk on ties). Damaging a foe clears Mist and Safeguard from its side.",
 		"hasSheerForceBoost": false,
 	},
 	"lavaplume": {
@@ -163836,8 +164231,8 @@ Object.assign(CUSTOM_MOVE_UPDATES, {
 			"adaptivecategory": 1,
 			"megasignature": 1,
 		},
-		"desc": "Uses the higher of the user's Attack and Sp. Atk. 50% chance to lower Sp. Atk by one stage (100% with Eon Sanctuary). Once per entry, damaging a foe restores one lost Sp. Def stage.",
-		"shortDesc": "Adaptive. May lower Sp. Atk. Restores one lost Sp. Def stage once per entry.",
+		"desc": "Uses the higher of the user's Attack and Sp. Atk. 50% chance to lower the foe’s higher Attack or Sp. Atk by one stage (Sp. Atk on ties; 100% with Eon Sanctuary). Once per entry, damaging a foe restores one lost Sp. Def stage.",
+		"shortDesc": "Adaptive. May lower the foe’s higher Attack or Sp. Atk. Restores one lost Sp. Def stage once per entry.",
 		"secondaries": [
 			{
 				"chance": 50,
@@ -165967,7 +166362,7 @@ Object.assign(CUSTOM_MOVE_UPDATES, {
 		"category": "Physical",
 		"basePower": 60,
 		"accuracy": 100,
-		"critRatio": 1,
+		"critRatio": 2,
 		"pp": 15,
 		"priority": 0,
 		"target": "normal",
@@ -165979,11 +166374,11 @@ Object.assign(CUSTOM_MOVE_UPDATES, {
 			"slicing": 1,
 			"metronome": 1,
 		},
-		"desc": "Power doubles if the target has a non-volatile status condition, including frostbite. Confusion and other volatile conditions do not count. Has a 20% chance to badly poison the target.",
-		"shortDesc": "20% chance to badly poison. Power doubles against statused targets.",
+		"desc": "High critical-hit ratio. Power doubles against a target with a major status. Has a 40% chance to badly poison.",
+		"shortDesc": "High crit. 2x power against statused targets. 40% bad poison.",
 		"secondaries": [
 			{
-				"chance": 20,
+				"chance": 40,
 				"status": "tox",
 			},
 		],
@@ -166504,8 +166899,8 @@ Object.assign(CUSTOM_MOVE_UPDATES, {
 			"adaptivecategory": 1,
 			"megasignature": 1,
 		},
-		"desc": "Uses the higher of the user's Attack and Sp. Atk. 100 power. The first damaging use in sunlight each entry lowers each damaged foe’s Sp. Atk by one stage. Lowering a foe’s Sp. Atk also clears an adjacent ally’s negative Sp. Atk stages.",
-		"shortDesc": "Adaptive. 100 power. The first damaging use in sunlight each entry lowers each damaged foe’s Sp. Atk by one stage. Lowering a foe’s Sp. Atk also clears an adjacent ally’s negative Sp. Atk stages.",
+		"desc": "Uses the higher of the user's Attack and Sp. Atk. 100 power. The first damaging use in sunlight each entry lowers each damaged foe’s higher Attack or Sp. Atk by one stage (Sp. Atk on ties). That drop also clears the same negative stage from one adjacent ally.",
+		"shortDesc": "Adaptive. 100 power. The first damaging use in sunlight each entry lowers each damaged foe’s higher Attack or Sp. Atk by one stage (Sp. Atk on ties). That drop also clears the same negative stage from one adjacent ally.",
 		"hasSheerForceBoost": false,
 	},
 	"prismaticlaser": {
@@ -167261,6 +167656,35 @@ Object.assign(CUSTOM_MOVE_UPDATES, {
 		},
 		"desc": "The user and its party members are protected from attacks with original or altered priority greater than 0 made by other Pokemon, including allies, during this turn. This move modifies the same 1/X chance of being successful used by other protection moves, where X starts at 1 and triples each time this move is successfully used, but does not use the chance to check for failure. X resets to 1 if this move fails, if the user's last move used is not Baneful Bunker, Burning Bulwark, Detect, Endure, King's Shield, Max Guard, Obstruct, Protect, Quick Guard, Silk Trap, Spiky Shield, or Wide Guard, or if it was one of those moves and the user's protection was broken. Fails if the user moves last this turn or if this move is already in effect for the user's side.",
 		"shortDesc": "Protects allies from priority attacks this turn.",
+		"hasSheerForceBoost": false,
+	},
+	"quicksilverspear": {
+		"name": "Quicksilver Spear",
+		"num": 20061,
+		"type": "Steel",
+		"category": "Physical",
+		"basePower": 75,
+		"accuracy": 100,
+		"critRatio": 1,
+		"pp": 16,
+		"priority": 0,
+		"target": "normal",
+		"flags": {
+			"contact": 1,
+			"protect": 1,
+			"mirror": 1,
+			"drill": 1,
+		},
+		"desc": "Has a 20% chance to lower the target's Speed by 1 stage.",
+		"shortDesc": "20% chance to lower the target's Speed by 1.",
+		"secondaries": [
+			{
+				"chance": 20,
+				"boosts": {
+					"spe": -1,
+				},
+			},
+		],
 		"hasSheerForceBoost": false,
 	},
 	"quiverdance": {
@@ -170823,6 +171247,36 @@ Object.assign(CUSTOM_MOVE_UPDATES, {
 			{
 				"chance": 10,
 				"status": "brn",
+			},
+		],
+		"hasSheerForceBoost": false,
+	},
+	"solarflare": {
+		"name": "Solar Flare",
+		"num": 20062,
+		"type": "Fire",
+		"category": "Physical",
+		"basePower": 85,
+		"accuracy": 100,
+		"critRatio": 1,
+		"pp": 10,
+		"priority": 0,
+		"target": "normal",
+		"flags": {
+			"contact": 1,
+			"protect": 1,
+			"mirror": 1,
+		},
+		"desc": "Has a 30% chance to raise the user's Attack by 1 stage.",
+		"shortDesc": "30% chance to raise the user's Attack by 1.",
+		"secondaries": [
+			{
+				"chance": 30,
+				"self": {
+					"boosts": {
+						"atk": 1,
+					},
+				},
 			},
 		],
 		"hasSheerForceBoost": false,
@@ -174396,7 +174850,7 @@ Object.assign(CUSTOM_MOVE_UPDATES, {
 		"num": 32679,
 		"type": "Bug",
 		"category": "Physical",
-		"basePower": 25,
+		"basePower": 50,
 		"accuracy": 100,
 		"critRatio": 2,
 		"pp": 20,
@@ -174410,8 +174864,8 @@ Object.assign(CUSTOM_MOVE_UPDATES, {
 			"adaptivecategory": 1,
 			"megasignature": 1,
 		},
-		"desc": "Uses the higher of the user's Attack and Sp. Atk. Three drill hits. Each has a 20% chance to poison.",
-		"shortDesc": "Adaptive. Three drill hits. Each has a 20% chance to poison.",
+		"desc": "Uses the higher of the user's Attack and Sp. Atk. Three 50-power drill hits. Each has a 20% chance to poison.",
+		"shortDesc": "Adaptive. Three 50-power drill hits. Each has a 20% chance to poison.",
 		"secondaries": [
 			{
 				"chance": 20,
@@ -174994,14 +175448,12 @@ Object.assign(CUSTOM_MOVE_UPDATES, {
 			"adaptivecategory": 1,
 			"megasignature": 1,
 		},
-		"desc": "Uses the higher of the user's Attack and Sp. Atk. 100-power Ghost bullet. Against a burned foe, has 120 power and heals 1/8 max HP after dealing damage, once per turn. Keeps Shadow Ball’s Sp. Def-drop chance.",
-		"shortDesc": "Adaptive. 100-power Ghost bullet. Against a burned foe, has 120 power and heals 1/8 max HP after dealing damage, once per turn. Keeps Shadow Ball’s Sp. Def-drop chance.",
+		"desc": "Uses the higher of the user's Attack and Sp. Atk. 100-power Ghost bullet with a 30% chance to burn. Against an already-burned foe it has 120 power and heals 1/8 max HP on damage once per turn.",
+		"shortDesc": "Adaptive. 100-power Ghost bullet with a 30% chance to burn. Against an already-burned foe it has 120 power and heals 1/8 max HP on damage once per turn.",
 		"secondaries": [
 			{
-				"chance": 20,
-				"boosts": {
-					"spd": -1,
-				},
+				"chance": 30,
+				"status": "brn",
 			},
 		],
 		"hasSheerForceBoost": false,
@@ -175108,8 +175560,8 @@ Object.assign(CUSTOM_MOVE_UPDATES, {
 			"adaptivecategory": 1,
 			"megasignature": 1,
 		},
-		"desc": "Uses the higher of the user's Attack and Sp. Atk. Bypasses Substitute. Lowers the user’s Sp. Atk by 2. On New World, gains Heavenfall’s power boost, never misses, and lowers Sp. Atk by only 1.",
-		"shortDesc": "Adaptive. Bypasses Substitute. Lowers the user’s Sp. Atk by 2. On New World, gains Heavenfall’s power boost, never misses, and lowers Sp. Atk by only 1.",
+		"desc": "Uses the higher of the user's Attack and Sp. Atk. Bypasses Substitute. Lowers the user’s higher Attack or Sp. Atk by 2 (Sp. Atk on ties). On New World, gains Heavenfall’s power boost, never misses, and lowers that stat by only 1.",
+		"shortDesc": "Adaptive. Bypasses Substitute. Lowers the user’s higher Attack or Sp. Atk by 2 (Sp. Atk on ties). On New World, gains Heavenfall’s power boost, never misses, and lowers that stat by only 1.",
 		"hasSheerForceBoost": false,
 	},
 	"voidvolley": {
@@ -176426,9 +176878,8 @@ Object.assign(CUSTOM_ABILITY_COMPONENT_OVERRIDES, {
 		"frisk",
 	],
 	"astralwitchcraft": [
-		"levitate",
 		"magicguard",
-		"serenegrace",
+		"magician",
 	],
 	"atrocity": [
 		"unboundblaze",
@@ -176525,6 +176976,8 @@ Object.assign(CUSTOM_ABILITY_COMPONENT_OVERRIDES, {
 	"blaze": [],
 	"blazemastery": [
 		"striker",
+		"flyingstab",
+		"flamebody",
 	],
 	"blazingmane": [
 		"flashfire",
@@ -176596,7 +177049,6 @@ Object.assign(CUSTOM_ABILITY_COMPONENT_OVERRIDES, {
 		"levitate",
 	],
 	"burningego": [
-		"ultraego",
 		"flamebody",
 		"magmaarmor",
 	],
@@ -176608,8 +177060,8 @@ Object.assign(CUSTOM_ABILITY_COMPONENT_OVERRIDES, {
 		"ironfist",
 	],
 	"burningspirit": [
-		"ultrainstinct",
 		"magmaarmor",
+		"flamebody",
 	],
 	"burrowambush": [
 		"eartheater",
@@ -176909,9 +177361,8 @@ Object.assign(CUSTOM_ABILITY_COMPONENT_OVERRIDES, {
 		"oblivious",
 	],
 	"draconicforce": [
-		"dragonize",
 		"strongjaw",
-		"moldbreaker",
+		"roughskin",
 	],
 	"dragonize": [],
 	"dragonsmaw": [],
@@ -177008,7 +177459,6 @@ Object.assign(CUSTOM_ABILITY_COMPONENT_OVERRIDES, {
 	"embodyaspectwellspring": [],
 	"emergencyexit": [],
 	"emperorsresolve": [
-		"swiftswim",
 		"competitive",
 	],
 	"empress": [
@@ -177022,7 +177472,7 @@ Object.assign(CUSTOM_ABILITY_COMPONENT_OVERRIDES, {
 	"endlessgullet": [],
 	"enlightenment": [
 		"innerfocus",
-		"technician",
+		"limber",
 	],
 	"entrenched": [],
 	"eononslaught": [],
@@ -177060,7 +177510,7 @@ Object.assign(CUSTOM_ABILITY_COMPONENT_OVERRIDES, {
 		"proficient",
 	],
 	"falsebouquet": [
-		"magician",
+		"prankster",
 	],
 	"falsedevotion": [
 		"prankster",
@@ -177097,6 +177547,7 @@ Object.assign(CUSTOM_ABILITY_COMPONENT_OVERRIDES, {
 	"fluffyevo": [
 		"overcoat",
 	],
+	"flyingstab": [],
 	"forecast": [],
 	"forestsurge": [],
 	"forewarn": [],
@@ -177323,6 +177774,7 @@ Object.assign(CUSTOM_ABILITY_COMPONENT_OVERRIDES, {
 		"windpower",
 		"cursedbody",
 	],
+	"hauntedwick": [],
 	"hauntingpresence": [
 		"levitate",
 	],
@@ -177719,7 +178171,7 @@ Object.assign(CUSTOM_ABILITY_COMPONENT_OVERRIDES, {
 	"mistysurge": [],
 	"moldbreaker": [],
 	"monarchofice": [
-		"slushrush",
+		"competitive",
 	],
 	"moody": [],
 	"moonlightvigil": [
@@ -177942,7 +178394,6 @@ Object.assign(CUSTOM_ABILITY_COMPONENT_OVERRIDES, {
 	"perfectillusion": [],
 	"perfectstriker": [
 		"striker",
-		"noguard",
 		"libero",
 	],
 	"performer": [
@@ -177979,9 +178430,7 @@ Object.assign(CUSTOM_ABILITY_COMPONENT_OVERRIDES, {
 		"toughclaws",
 	],
 	"pixilate": [],
-	"plasmaeruption": [
-		"galvanize",
-	],
+	"plasmaeruption": [],
 	"plus": [],
 	"plushwhiplash": [
 		"whiplash",
@@ -178017,8 +178466,8 @@ Object.assign(CUSTOM_ABILITY_COMPONENT_OVERRIDES, {
 		"unnerve",
 	],
 	"primalego": [
-		"ultraego",
 		"hospitality",
+		"aromaveil",
 	],
 	"primalrhythm": [],
 	"primaltactics": [],
@@ -178102,7 +178551,6 @@ Object.assign(CUSTOM_ABILITY_COMPONENT_OVERRIDES, {
 	],
 	"queenlymajesty": [],
 	"queensguard": [
-		"contrary",
 		"shedskin",
 		"intimidate",
 	],
@@ -178283,7 +178731,9 @@ Object.assign(CUSTOM_ABILITY_COMPONENT_OVERRIDES, {
 	"risingrhythm": [],
 	"risingstriker": [],
 	"rivalappetites": [],
-	"rivalmalice": [],
+	"rivalmalice": [
+		"shedskin",
+	],
 	"rivalresolve": [],
 	"rivalry": [],
 	"rivershell": [
@@ -178445,9 +178895,9 @@ Object.assign(CUSTOM_ABILITY_COMPONENT_OVERRIDES, {
 		"infiltrator",
 	],
 	"shadowcurrent": [
-		"protean",
 		"technician",
 		"anticipation",
+		"infiltrator",
 	],
 	"shadowdouble": [
 		"misalignedstars",
@@ -178492,8 +178942,7 @@ Object.assign(CUSTOM_ABILITY_COMPONENT_OVERRIDES, {
 		"moldbreaker",
 	],
 	"siegelauncher": [
-		"megalauncher",
-		"dualwield",
+		"waterbarrage",
 		"stalwart",
 	],
 	"siegemagnet": [
@@ -178534,10 +178983,9 @@ Object.assign(CUSTOM_ABILITY_COMPONENT_OVERRIDES, {
 	"sinisterblaze": [],
 	"siphonmuscle": [],
 	"sirius": [
-		"apexvenom",
-		"blackviper",
 		"whiplash",
-		"venamskiss",
+		"strongjaw",
+		"venamsstrike",
 	],
 	"skilllink": [],
 	"skywarden": [
@@ -178572,7 +179020,6 @@ Object.assign(CUSTOM_ABILITY_COMPONENT_OVERRIDES, {
 	"solarbloom": [],
 	"solarbud": [],
 	"solareruption": [
-		"megasol",
 		"flamebody",
 	],
 	"solarhydra": [
@@ -178612,8 +179059,8 @@ Object.assign(CUSTOM_ABILITY_COMPONENT_OVERRIDES, {
 	],
 	"soulcremation": [
 		"soulsiphon",
-		"soulpyre",
 		"malicewell",
+		"hauntedwick",
 	],
 	"soulescort": [],
 	"soulfire": [],
@@ -178793,7 +179240,6 @@ Object.assign(CUSTOM_ABILITY_COMPONENT_OVERRIDES, {
 		"flashfire",
 	],
 	"sunsovereign": [
-		"drought",
 		"infernaldominion",
 		"whitesmoke",
 	],
@@ -178882,7 +179328,6 @@ Object.assign(CUSTOM_ABILITY_COMPONENT_OVERRIDES, {
 		"proficient",
 	],
 	"terraresolve": [
-		"stamina",
 		"suctioncups",
 		"solidrock",
 	],
@@ -178938,7 +179383,7 @@ Object.assign(CUSTOM_ABILITY_COMPONENT_OVERRIDES, {
 	],
 	"toxicbloom": [
 		"pollenbloom",
-		"toxicsink",
+		"selfsufficient",
 	],
 	"toxicboost": [],
 	"toxiccanvas": [],
@@ -179095,8 +179540,8 @@ Object.assign(CUSTOM_ABILITY_COMPONENT_OVERRIDES, {
 	"vaultkeeper": [
 		"prankster",
 	],
-	"venamskiss": [
-		"shedskin",
+	"venamsstrike": [
+		"corrosion",
 	],
 	"vendetta": [
 		"innerfocus",
@@ -179216,8 +179661,8 @@ Object.assign(CUSTOM_ABILITY_COMPONENT_OVERRIDES, {
 	"wastingsurge": [],
 	"waterabsorb": [],
 	"waterbarrage": [
-		"dualwield",
 		"shellarmor",
+		"raindish",
 	],
 	"waterbubble": [
 		"waterveil",
@@ -179228,7 +179673,9 @@ Object.assign(CUSTOM_ABILITY_COMPONENT_OVERRIDES, {
 	"weatherweave": [],
 	"webassassin": [],
 	"wellbakedbody": [],
-	"whiplash": [],
+	"whiplash": [
+		"superluck",
+	],
 	"whirlislandsoath": [],
 	"whitesmoke": [],
 	"wickedsnare": [
@@ -179303,10 +179750,8 @@ Object.assign(CUSTOM_ABILITY_COMPONENT_OVERRIDES, {
 		"misalignedstars",
 	],
 	"wrathshield": [
-		"bulletproof",
-		"stamina",
-		"friendguard",
-		"proficient",
+		"dauntlessshield",
+		"selfrepair",
 	],
 	"wreckingball": [
 		"sturdy",
@@ -179568,9 +180013,8 @@ const SERVER_ABILITY_COMPONENTS: {[id: string]: readonly string[]} = {
 		"frisk",
 	],
 	"astralwitchcraft": [
-		"levitate",
 		"magicguard",
-		"serenegrace",
+		"magician",
 	],
 	"atrocity": [
 		"unboundblaze",
@@ -179667,6 +180111,8 @@ const SERVER_ABILITY_COMPONENTS: {[id: string]: readonly string[]} = {
 	"blaze": [],
 	"blazemastery": [
 		"striker",
+		"flyingstab",
+		"flamebody",
 	],
 	"blazingmane": [
 		"flashfire",
@@ -179738,7 +180184,6 @@ const SERVER_ABILITY_COMPONENTS: {[id: string]: readonly string[]} = {
 		"levitate",
 	],
 	"burningego": [
-		"ultraego",
 		"flamebody",
 		"magmaarmor",
 	],
@@ -179750,8 +180195,8 @@ const SERVER_ABILITY_COMPONENTS: {[id: string]: readonly string[]} = {
 		"ironfist",
 	],
 	"burningspirit": [
-		"ultrainstinct",
 		"magmaarmor",
+		"flamebody",
 	],
 	"burrowambush": [
 		"eartheater",
@@ -180051,9 +180496,8 @@ const SERVER_ABILITY_COMPONENTS: {[id: string]: readonly string[]} = {
 		"oblivious",
 	],
 	"draconicforce": [
-		"dragonize",
 		"strongjaw",
-		"moldbreaker",
+		"roughskin",
 	],
 	"dragonize": [],
 	"dragonsmaw": [],
@@ -180150,7 +180594,6 @@ const SERVER_ABILITY_COMPONENTS: {[id: string]: readonly string[]} = {
 	"embodyaspectwellspring": [],
 	"emergencyexit": [],
 	"emperorsresolve": [
-		"swiftswim",
 		"competitive",
 	],
 	"empress": [
@@ -180164,7 +180607,7 @@ const SERVER_ABILITY_COMPONENTS: {[id: string]: readonly string[]} = {
 	"endlessgullet": [],
 	"enlightenment": [
 		"innerfocus",
-		"technician",
+		"limber",
 	],
 	"entrenched": [],
 	"eononslaught": [],
@@ -180202,7 +180645,7 @@ const SERVER_ABILITY_COMPONENTS: {[id: string]: readonly string[]} = {
 		"proficient",
 	],
 	"falsebouquet": [
-		"magician",
+		"prankster",
 	],
 	"falsedevotion": [
 		"prankster",
@@ -180239,6 +180682,7 @@ const SERVER_ABILITY_COMPONENTS: {[id: string]: readonly string[]} = {
 	"fluffyevo": [
 		"overcoat",
 	],
+	"flyingstab": [],
 	"forecast": [],
 	"forestsurge": [],
 	"forewarn": [],
@@ -180465,6 +180909,7 @@ const SERVER_ABILITY_COMPONENTS: {[id: string]: readonly string[]} = {
 		"windpower",
 		"cursedbody",
 	],
+	"hauntedwick": [],
 	"hauntingpresence": [
 		"levitate",
 	],
@@ -180861,7 +181306,7 @@ const SERVER_ABILITY_COMPONENTS: {[id: string]: readonly string[]} = {
 	"mistysurge": [],
 	"moldbreaker": [],
 	"monarchofice": [
-		"slushrush",
+		"competitive",
 	],
 	"moody": [],
 	"moonlightvigil": [
@@ -181084,7 +181529,6 @@ const SERVER_ABILITY_COMPONENTS: {[id: string]: readonly string[]} = {
 	"perfectillusion": [],
 	"perfectstriker": [
 		"striker",
-		"noguard",
 		"libero",
 	],
 	"performer": [
@@ -181121,9 +181565,7 @@ const SERVER_ABILITY_COMPONENTS: {[id: string]: readonly string[]} = {
 		"toughclaws",
 	],
 	"pixilate": [],
-	"plasmaeruption": [
-		"galvanize",
-	],
+	"plasmaeruption": [],
 	"plus": [],
 	"plushwhiplash": [
 		"whiplash",
@@ -181159,8 +181601,8 @@ const SERVER_ABILITY_COMPONENTS: {[id: string]: readonly string[]} = {
 		"unnerve",
 	],
 	"primalego": [
-		"ultraego",
 		"hospitality",
+		"aromaveil",
 	],
 	"primalrhythm": [],
 	"primaltactics": [],
@@ -181244,7 +181686,6 @@ const SERVER_ABILITY_COMPONENTS: {[id: string]: readonly string[]} = {
 	],
 	"queenlymajesty": [],
 	"queensguard": [
-		"contrary",
 		"shedskin",
 		"intimidate",
 	],
@@ -181425,7 +181866,9 @@ const SERVER_ABILITY_COMPONENTS: {[id: string]: readonly string[]} = {
 	"risingrhythm": [],
 	"risingstriker": [],
 	"rivalappetites": [],
-	"rivalmalice": [],
+	"rivalmalice": [
+		"shedskin",
+	],
 	"rivalresolve": [],
 	"rivalry": [],
 	"rivershell": [
@@ -181587,9 +182030,9 @@ const SERVER_ABILITY_COMPONENTS: {[id: string]: readonly string[]} = {
 		"infiltrator",
 	],
 	"shadowcurrent": [
-		"protean",
 		"technician",
 		"anticipation",
+		"infiltrator",
 	],
 	"shadowdouble": [
 		"misalignedstars",
@@ -181634,8 +182077,7 @@ const SERVER_ABILITY_COMPONENTS: {[id: string]: readonly string[]} = {
 		"moldbreaker",
 	],
 	"siegelauncher": [
-		"megalauncher",
-		"dualwield",
+		"waterbarrage",
 		"stalwart",
 	],
 	"siegemagnet": [
@@ -181676,10 +182118,9 @@ const SERVER_ABILITY_COMPONENTS: {[id: string]: readonly string[]} = {
 	"sinisterblaze": [],
 	"siphonmuscle": [],
 	"sirius": [
-		"apexvenom",
-		"blackviper",
 		"whiplash",
-		"venamskiss",
+		"strongjaw",
+		"venamsstrike",
 	],
 	"skilllink": [],
 	"skywarden": [
@@ -181714,7 +182155,6 @@ const SERVER_ABILITY_COMPONENTS: {[id: string]: readonly string[]} = {
 	"solarbloom": [],
 	"solarbud": [],
 	"solareruption": [
-		"megasol",
 		"flamebody",
 	],
 	"solarhydra": [
@@ -181754,8 +182194,8 @@ const SERVER_ABILITY_COMPONENTS: {[id: string]: readonly string[]} = {
 	],
 	"soulcremation": [
 		"soulsiphon",
-		"soulpyre",
 		"malicewell",
+		"hauntedwick",
 	],
 	"soulescort": [],
 	"soulfire": [],
@@ -181935,7 +182375,6 @@ const SERVER_ABILITY_COMPONENTS: {[id: string]: readonly string[]} = {
 		"flashfire",
 	],
 	"sunsovereign": [
-		"drought",
 		"infernaldominion",
 		"whitesmoke",
 	],
@@ -182024,7 +182463,6 @@ const SERVER_ABILITY_COMPONENTS: {[id: string]: readonly string[]} = {
 		"proficient",
 	],
 	"terraresolve": [
-		"stamina",
 		"suctioncups",
 		"solidrock",
 	],
@@ -182080,7 +182518,7 @@ const SERVER_ABILITY_COMPONENTS: {[id: string]: readonly string[]} = {
 	],
 	"toxicbloom": [
 		"pollenbloom",
-		"toxicsink",
+		"selfsufficient",
 	],
 	"toxicboost": [],
 	"toxiccanvas": [],
@@ -182237,8 +182675,8 @@ const SERVER_ABILITY_COMPONENTS: {[id: string]: readonly string[]} = {
 	"vaultkeeper": [
 		"prankster",
 	],
-	"venamskiss": [
-		"shedskin",
+	"venamsstrike": [
+		"corrosion",
 	],
 	"vendetta": [
 		"innerfocus",
@@ -182358,8 +182796,8 @@ const SERVER_ABILITY_COMPONENTS: {[id: string]: readonly string[]} = {
 	"wastingsurge": [],
 	"waterabsorb": [],
 	"waterbarrage": [
-		"dualwield",
 		"shellarmor",
+		"raindish",
 	],
 	"waterbubble": [
 		"waterveil",
@@ -182370,7 +182808,9 @@ const SERVER_ABILITY_COMPONENTS: {[id: string]: readonly string[]} = {
 	"weatherweave": [],
 	"webassassin": [],
 	"wellbakedbody": [],
-	"whiplash": [],
+	"whiplash": [
+		"superluck",
+	],
 	"whirlislandsoath": [],
 	"whitesmoke": [],
 	"wickedsnare": [
@@ -182445,10 +182885,8 @@ const SERVER_ABILITY_COMPONENTS: {[id: string]: readonly string[]} = {
 		"misalignedstars",
 	],
 	"wrathshield": [
-		"bulletproof",
-		"stamina",
-		"friendguard",
-		"proficient",
+		"dauntlessshield",
+		"selfrepair",
 	],
 	"wreckingball": [
 		"sturdy",
@@ -184566,767 +185004,8026 @@ for (const id of ['pidgey', 'pidgeotto']) CUSTOM_LEARNSET_REMOVALS[id] = [...(CU
 const SERVER_GEN9_LEARNSET_EXCLUSIONS: {[id: string]: readonly string[]} = {
 	"hippowdon": [
 		"shoreup",
+		"naturalgift",
+		"seedflare",
 	],
 	"hippowdonrift": [
 		"shoreup",
+		"naturalgift",
+		"seedflare",
 	],
 	"nidoking": [
 		"shoreup",
 		"dragondance",
+		"naturalgift",
+		"seedflare",
+		"headlongrush",
 	],
 	"nidoqueen": [
 		"shoreup",
 		"dragondance",
+		"naturalgift",
+		"seedflare",
+		"headlongrush",
 	],
 	"rhyperior": [
 		"shoreup",
+		"naturalgift",
+		"seedflare",
+		"mightycleave",
+		"saltcure",
+		"precipiceblades",
 	],
 	"rhydon": [
 		"shoreup",
+		"naturalgift",
+		"seedflare",
+		"mightycleave",
+		"saltcure",
+		"precipiceblades",
 	],
 	"corsola": [
 		"saltcure",
+		"naturalgift",
+		"seedflare",
 	],
 	"corsolareborn": [
 		"saltcure",
+		"naturalgift",
+		"seedflare",
 	],
 	"bastiodon": [
 		"saltcure",
+		"naturalgift",
+		"seedflare",
+		"deluge",
+		"kingsshield",
 	],
 	"kingdra": [
 		"dragonenergy",
+		"naturalgift",
+		"seedflare",
+		"ficklebeam",
+		"spacialrend",
 	],
 	"flapple": [
 		"dragonenergy",
+		"naturalgift",
+		"seedflare",
+		"victorydance",
 	],
 	"flapplegmax": [
 		"dragonenergy",
+		"naturalgift",
+		"seedflare",
+		"victorydance",
 	],
 	"appletun": [
 		"dragonenergy",
+		"naturalgift",
+		"seedflare",
 	],
 	"appletungmax": [
 		"dragonenergy",
+		"naturalgift",
+		"seedflare",
 	],
 	"rampardos": [
 		"accelerock",
-	],
-	"bronzong": [
-		"recover",
+		"naturalgift",
+		"seedflare",
+		"mightycleave",
 	],
 	"gigalith": [
 		"diamondstorm",
+		"naturalgift",
+		"seedflare",
 	],
 	"lycanroc": [
 		"thousandarrows",
 		"shadowbone",
+		"naturalgift",
+		"seedflare",
 	],
 	"lycanrocdusk": [
 		"shadowbone",
+		"naturalgift",
+		"seedflare",
 	],
 	"pidgey": [
 		"sing",
+		"naturalgift",
+		"seedflare",
 	],
 	"pidgeotto": [
 		"sing",
+		"naturalgift",
+		"seedflare",
 	],
 	"raichu": [
 		"sing",
 		"freezedry",
 		"iciclecrash",
 		"petaldance",
+		"naturalgift",
+		"seedflare",
+		"fusionbolt",
+		"revivalblessing",
+		"thunderclap",
 	],
 	"raichualola": [
 		"sing",
 		"freezedry",
 		"iciclecrash",
 		"petaldance",
+		"naturalgift",
+		"seedflare",
+		"fusionbolt",
+		"revivalblessing",
+		"thunderclap",
 	],
 	"raichumegax": [
 		"sing",
 		"freezedry",
 		"iciclecrash",
 		"petaldance",
+		"naturalgift",
+		"seedflare",
+		"fusionbolt",
+		"revivalblessing",
+		"thunderclap",
 	],
 	"raichumegay": [
 		"sing",
 		"freezedry",
 		"iciclecrash",
 		"petaldance",
+		"naturalgift",
+		"seedflare",
+		"fusionbolt",
+		"revivalblessing",
+		"thunderclap",
 	],
 	"absol": [
 		"tachyoncutter",
 		"moonblast",
+		"naturalgift",
+		"seedflare",
+		"aurasphere",
+		"mysticalfire",
+		"psyblade",
+		"doomdesire",
 	],
 	"absolmega": [
 		"tachyoncutter",
 		"moonblast",
+		"naturalgift",
+		"seedflare",
+		"aurasphere",
+		"mysticalfire",
+		"psyblade",
+		"doomdesire",
 	],
 	"absolmegaz": [
 		"tachyoncutter",
 		"moonblast",
+		"naturalgift",
+		"seedflare",
+		"aurasphere",
+		"mysticalfire",
+		"psyblade",
+		"doomdesire",
 	],
 	"aegislash": [
 		"tachyoncutter",
+		"naturalgift",
+		"seedflare",
+		"psyblade",
 	],
 	"aegislashblade": [
 		"tachyoncutter",
+		"naturalgift",
+		"seedflare",
+		"psyblade",
 	],
 	"aegislashgmax": [
 		"tachyoncutter",
+		"naturalgift",
+		"seedflare",
+		"psyblade",
 	],
 	"altaria": [
 		"bleakwindstorm",
 		"dragonascent",
+		"naturalgift",
+		"seedflare",
+		"ficklebeam",
+		"drainingkiss",
+		"honeclaws",
+		"petaldance",
 	],
 	"altariamega": [
 		"bleakwindstorm",
 		"dragonascent",
+		"naturalgift",
+		"seedflare",
+		"ficklebeam",
+		"drainingkiss",
+		"honeclaws",
+		"petaldance",
 	],
 	"aurorus": [
 		"diamondstorm",
 		"boomburst",
+		"naturalgift",
+		"seedflare",
 	],
 	"aurorusmega": [
 		"diamondstorm",
 		"boomburst",
+		"naturalgift",
+		"seedflare",
 	],
 	"banette": [
 		"magicpowder",
 		"spectralthief",
 		"meteormash",
 		"sacredsword",
+		"naturalgift",
+		"seedflare",
+		"bittermalice",
+		"crushclaw",
+		"eeriespell",
+		"flashcannon",
+		"iciclespear",
+		"ironhead",
+		"psychocut",
+		"smartstrike",
+		"playrough",
+		"slash",
 	],
 	"banettemega": [
 		"magicpowder",
 		"spectralthief",
 		"meteormash",
 		"sacredsword",
+		"naturalgift",
+		"seedflare",
+		"bittermalice",
+		"crushclaw",
+		"eeriespell",
+		"flashcannon",
+		"iciclespear",
+		"ironhead",
+		"psychocut",
+		"smartstrike",
+		"playrough",
+		"slash",
 	],
 	"banettemegaz": [
 		"magicpowder",
 		"spectralthief",
 		"meteormash",
 		"sacredsword",
+		"naturalgift",
+		"seedflare",
+		"bittermalice",
+		"crushclaw",
+		"eeriespell",
+		"flashcannon",
+		"iciclespear",
+		"ironhead",
+		"psychocut",
+		"smartstrike",
+		"playrough",
+		"slash",
 	],
 	"beautifly": [
 		"magicpowder",
+		"naturalgift",
+		"seedflare",
 	],
 	"breloom": [
 		"barbbarrage",
+		"naturalgift",
+		"seedflare",
+		"coaching",
+		"ironhead",
 	],
 	"breloommega": [
 		"barbbarrage",
+		"naturalgift",
+		"seedflare",
+		"coaching",
+		"ironhead",
 	],
 	"delibird": [
 		"bleakwindstorm",
+		"naturalgift",
+		"seedflare",
 	],
 	"doublade": [
 		"tachyoncutter",
+		"naturalgift",
+		"seedflare",
 	],
 	"dragalge": [
 		"clangingscales",
+		"naturalgift",
+		"seedflare",
 	],
 	"dragalgemega": [
 		"clangingscales",
+		"naturalgift",
+		"seedflare",
 	],
 	"drapion": [
 		"direclaw",
+		"naturalgift",
+		"seedflare",
 	],
 	"dustox": [
 		"magicpowder",
+		"naturalgift",
+		"seedflare",
 	],
 	"feraligatr": [
 		"aquastep",
+		"naturalgift",
+		"seedflare",
+		"iciclespear",
+		"razorshell",
+		"tripledive",
 	],
 	"feraligatrgmax": [
 		"aquastep",
+		"naturalgift",
+		"seedflare",
+		"iciclespear",
+		"razorshell",
+		"tripledive",
 	],
 	"feraligatrmega": [
 		"aquastep",
+		"naturalgift",
+		"seedflare",
+		"iciclespear",
+		"razorshell",
+		"tripledive",
 	],
 	"floatzel": [
 		"aquastep",
+		"naturalgift",
+		"seedflare",
 	],
 	"florges": [
 		"magicpowder",
+		"naturalgift",
+		"seedflare",
 	],
 	"florgesblue": [
 		"magicpowder",
+		"naturalgift",
+		"seedflare",
 	],
 	"florgesorange": [
 		"magicpowder",
+		"naturalgift",
+		"seedflare",
 	],
 	"florgeswhite": [
 		"magicpowder",
+		"naturalgift",
+		"seedflare",
 	],
 	"florgesyellow": [
 		"magicpowder",
+		"naturalgift",
+		"seedflare",
 	],
 	"flygon": [
 		"clangingscales",
+		"naturalgift",
+		"seedflare",
 	],
 	"flygonmega": [
 		"clangingscales",
+		"naturalgift",
+		"seedflare",
 	],
 	"flygonmegaz": [
 		"clangingscales",
+		"naturalgift",
+		"seedflare",
 	],
 	"froslass": [
 		"bleakwindstorm",
 		"magicpowder",
+		"naturalgift",
+		"seedflare",
+		"bittermalice",
 	],
 	"froslassmega": [
 		"bleakwindstorm",
 		"magicpowder",
+		"naturalgift",
+		"seedflare",
+		"bittermalice",
 	],
 	"gardevoir": [
 		"darkvoid",
+		"naturalgift",
+		"seedflare",
+		"freezingglare",
+		"lovelykiss",
 	],
 	"gardevoirmega": [
 		"darkvoid",
+		"naturalgift",
+		"seedflare",
+		"freezingglare",
+		"lovelykiss",
 	],
 	"gardevoirmegaalt": [
 		"darkvoid",
+		"naturalgift",
+		"seedflare",
+		"freezingglare",
+		"lovelykiss",
 	],
 	"gardevoirmegaz": [
 		"darkvoid",
+		"naturalgift",
+		"seedflare",
+		"freezingglare",
+		"lovelykiss",
 	],
 	"gardevoirvoid": [
 		"darkvoid",
+		"naturalgift",
+		"seedflare",
+		"freezingglare",
+		"lovelykiss",
 	],
 	"gardevoirvoidmega": [
 		"darkvoid",
+		"naturalgift",
+		"seedflare",
+		"freezingglare",
+		"lovelykiss",
 	],
 	"gengar": [
 		"spectralthief",
+		"naturalgift",
+		"seedflare",
 	],
 	"gengargmax": [
 		"spectralthief",
+		"naturalgift",
+		"seedflare",
 	],
 	"gengarmega": [
 		"spectralthief",
+		"naturalgift",
+		"seedflare",
 	],
 	"gligar": [
 		"direclaw",
+		"naturalgift",
+		"seedflare",
 	],
 	"gligaralt": [
 		"direclaw",
+		"naturalgift",
+		"seedflare",
 	],
 	"gliscor": [
 		"direclaw",
+		"naturalgift",
+		"seedflare",
+		"toxicthread",
+		"desertsmark",
 	],
 	"gliscoralt": [
 		"direclaw",
+		"naturalgift",
+		"seedflare",
+		"toxicthread",
+		"desertsmark",
 	],
 	"haxorus": [
 		"mightycleave",
+		"naturalgift",
+		"seedflare",
+		"psyblade",
+		"sacredsword",
 	],
 	"haxorusmega": [
 		"mightycleave",
+		"naturalgift",
+		"seedflare",
+		"psyblade",
+		"sacredsword",
 	],
 	"meganium": [
 		"magicpowder",
+		"naturalgift",
+		"seedflare",
+		"ragepowder",
 	],
 	"meganiummega": [
 		"magicpowder",
+		"naturalgift",
+		"seedflare",
+		"ragepowder",
 	],
 	"meganiummegay": [
 		"magicpowder",
+		"naturalgift",
+		"seedflare",
+		"ragepowder",
 	],
 	"mimikyu": [
 		"astralbarrage",
+		"naturalgift",
+		"seedflare",
 	],
 	"mimikyubusted": [
 		"astralbarrage",
+		"naturalgift",
+		"seedflare",
 	],
 	"mimikyubustedtotem": [
 		"astralbarrage",
+		"naturalgift",
+		"seedflare",
 	],
 	"mimikyutotem": [
 		"astralbarrage",
+		"naturalgift",
+		"seedflare",
 	],
 	"ninetales": [
 		"bleakwindstorm",
+		"naturalgift",
+		"seedflare",
+		"bittermalice",
+		"cosmicpower",
+		"eruption",
+		"fusionflare",
+		"jawlock",
+		"mistyexplosion",
+		"partingshot",
+		"searingshot",
 	],
 	"ninetalesalola": [
 		"bleakwindstorm",
+		"naturalgift",
+		"seedflare",
 	],
 	"noivern": [
 		"clangingscales",
+		"naturalgift",
+		"seedflare",
+		"overdrive",
+		"torchsong",
 	],
 	"noivernmega": [
 		"clangingscales",
+		"naturalgift",
+		"seedflare",
+		"overdrive",
+		"torchsong",
 	],
 	"probopass": [
 		"diamondstorm",
+		"naturalgift",
+		"seedflare",
 	],
 	"typhlosion": [
 		"bitterblade",
 		"earthpower",
 		"endure",
+		"naturalgift",
+		"seedflare",
 	],
 	"typhlosionalt": [
 		"bitterblade",
 		"earthpower",
 		"endure",
+		"naturalgift",
+		"seedflare",
 	],
 	"typhlosionhisui": [
 		"bitterblade",
 		"earthpower",
 		"endure",
+		"naturalgift",
+		"seedflare",
 	],
 	"typhlosionmega": [
 		"bitterblade",
 		"earthpower",
 		"endure",
+		"naturalgift",
+		"seedflare",
 	],
 	"venusaur": [
 		"magicpowder",
+		"naturalgift",
+		"seedflare",
 	],
 	"venusaurgmax": [
 		"magicpowder",
+		"naturalgift",
+		"seedflare",
 	],
 	"venusaurmega": [
 		"magicpowder",
+		"naturalgift",
+		"seedflare",
 	],
 	"volcarona": [
 		"blueflare",
+		"naturalgift",
+		"seedflare",
+		"fusionflare",
 	],
 	"mudsdale": [
 		"axekick",
+		"naturalgift",
+		"seedflare",
 	],
 	"chesnaught": [
 		"meteormash",
+		"naturalgift",
+		"seedflare",
 	],
 	"chesnaughtmega": [
 		"meteormash",
+		"naturalgift",
+		"seedflare",
 	],
 	"togekiss": [
 		"springtidestorm",
+		"naturalgift",
+		"seedflare",
 	],
 	"togekissalde": [
 		"springtidestorm",
+		"naturalgift",
+		"seedflare",
 	],
 	"eeveestarter": [
 		"tidyup",
+		"naturalgift",
+		"seedflare",
 	],
 	"eeveestarteralt": [
 		"tidyup",
+		"naturalgift",
+		"seedflare",
 	],
 	"mandibuzz": [
 		"spikes",
+		"naturalgift",
+		"seedflare",
 	],
 	"druddigon": [
 		"accelerock",
+		"naturalgift",
+		"seedflare",
+		"glaiverush",
+		"headlongrush",
 	],
 	"druddigonrejuv": [
 		"accelerock",
+		"naturalgift",
+		"seedflare",
+		"glaiverush",
+		"headlongrush",
 	],
 	"exeggutoralola": [
 		"ficklebeam",
+		"naturalgift",
+		"seedflare",
 	],
 	"salazzle": [
 		"boomburst",
+		"naturalgift",
+		"seedflare",
 	],
 	"salazzletotem": [
 		"boomburst",
+		"naturalgift",
+		"seedflare",
 	],
 	"salazzlemega": [
 		"boomburst",
+		"naturalgift",
+		"seedflare",
 	],
 	"jynx": [
 		"eeriespell",
 		"psychoboost",
+		"naturalgift",
+		"seedflare",
+		"sparklingaria",
 	],
 	"jynxalt": [
 		"eeriespell",
 		"psychoboost",
-	],
-	"metagross": [
-		"tachyoncutter",
-	],
-	"metagrossmega": [
-		"tachyoncutter",
+		"naturalgift",
+		"seedflare",
+		"sparklingaria",
 	],
 	"ariados": [
 		"spikes",
+		"naturalgift",
+		"seedflare",
+		"darkestlariat",
+		"sonicboom",
 	],
 	"ariadosmega": [
 		"spikes",
+		"naturalgift",
+		"seedflare",
+		"darkestlariat",
+		"sonicboom",
 	],
 	"glalie": [
 		"freezeshock",
+		"naturalgift",
+		"seedflare",
+		"iceburn",
+		"mysticalfire",
 	],
 	"glaliemega": [
 		"freezeshock",
+		"naturalgift",
+		"seedflare",
+		"iceburn",
+		"mysticalfire",
 	],
 	"sandslashalola": [
 		"spikecannon",
+		"naturalgift",
+		"seedflare",
 	],
 	"electivire": [
 		"meteormash",
+		"naturalgift",
+		"seedflare",
+		"fusionbolt",
+		"fusionflare",
 	],
 	"basculegion": [
 		"swordsdance",
+		"naturalgift",
+		"seedflare",
+		"nastyplot",
+		"skullbash",
 	],
 	"basculegionf": [
 		"swordsdance",
+		"naturalgift",
+		"seedflare",
+		"nastyplot",
+		"skullbash",
 	],
 	"exploud": [
 		"risingvoltage",
+		"naturalgift",
+		"seedflare",
 	],
 	"lilligantrift": [
 		"fierydance",
+		"naturalgift",
+		"seedflare",
+		"calmmind",
+		"drainingkiss",
+		"earthpower",
 	],
 	"primarina": [
 		"aurasphere",
+		"naturalgift",
+		"seedflare",
 	],
 	"primarinaalt": [
 		"aurasphere",
+		"naturalgift",
+		"seedflare",
 	],
 	"honchkrow": [
 		"swordsdance",
+		"naturalgift",
+		"seedflare",
 	],
 	"marowak": [
 		"sacredfire",
 		"dragondance",
 		"shoreup",
-		"wish",
 		"spikes",
+		"naturalgift",
+		"seedflare",
+		"acrobatics",
+		"bodypress",
+		"firelash",
+		"rockblast",
+		"shadowclaw",
+		"shadowsneak",
+		"wideguard",
 	],
 	"marowakalola": [
 		"sacredfire",
 		"dragondance",
 		"shoreup",
-		"wish",
 		"spikes",
+		"naturalgift",
+		"seedflare",
+		"acrobatics",
+		"bodypress",
+		"firelash",
+		"rockblast",
+		"shadowclaw",
+		"shadowsneak",
+		"wideguard",
 	],
 	"marowakalolatotem": [
 		"sacredfire",
 		"dragondance",
 		"shoreup",
-		"wish",
 		"spikes",
+		"naturalgift",
+		"seedflare",
+		"acrobatics",
+		"bodypress",
+		"firelash",
+		"rockblast",
+		"shadowclaw",
+		"shadowsneak",
+		"wideguard",
 	],
 	"pidgeot": [
 		"wildboltstorm",
 		"sandsearstorm",
+		"naturalgift",
+		"seedflare",
+		"taunt",
 	],
 	"pidgeotmega": [
 		"wildboltstorm",
 		"sandsearstorm",
+		"naturalgift",
+		"seedflare",
+		"taunt",
 	],
 	"maractus": [
 		"quiverdance",
 		"sizzlyslide",
+		"naturalgift",
+		"seedflare",
+		"earthpower",
+		"earthquake",
+		"nastyplot",
+		"rockblast",
+		"spikecannon",
+		"sizzleslide",
 	],
 	"grapploct": [
 		"surgingstrikes",
+		"naturalgift",
+		"seedflare",
+		"matblock",
 	],
 	"vanilluxe": [
 		"glaciallance",
+		"naturalgift",
+		"seedflare",
 	],
 	"rotomfrost": [
 		"freezyfrost",
+		"naturalgift",
+		"seedflare",
 	],
 	"mismagius": [
 		"springtidestorm",
+		"naturalgift",
+		"seedflare",
 	],
 	"mismagiusmega": [
 		"springtidestorm",
+		"naturalgift",
+		"seedflare",
 	],
 	"weavile": [
 		"psyblade",
+		"naturalgift",
+		"seedflare",
 	],
 	"weavilemega": [
 		"psyblade",
+		"naturalgift",
+		"seedflare",
 	],
 	"walrein": [
 		"flipturn",
+		"naturalgift",
+		"seedflare",
 	],
 	"quagsire": [
 		"landswrath",
+		"naturalgift",
+		"seedflare",
 	],
 	"clodsire": [
 		"landswrath",
+		"naturalgift",
+		"seedflare",
+		"encore",
 	],
 	"coalossal": [
 		"steameruption",
+		"naturalgift",
+		"seedflare",
 	],
 	"coalossalgmax": [
 		"steameruption",
+		"naturalgift",
+		"seedflare",
 	],
 	"cloyster": [
 		"shoreup",
+		"naturalgift",
+		"seedflare",
+		"aquajet",
+		"quickguard",
 	],
 	"kilowattrel": [
 		"wildboltstorm",
+		"naturalgift",
+		"seedflare",
 	],
 	"slowbrogalar": [
 		"chillyreception",
+		"naturalgift",
+		"seedflare",
 	],
 	"ursaring": [
 		"ragefist",
+		"naturalgift",
+		"seedflare",
 	],
 	"ursaluna": [
 		"ragefist",
+		"naturalgift",
+		"seedflare",
 	],
 	"yanmega": [
 		"quiverdance",
+		"naturalgift",
+		"seedflare",
 	],
 	"noctowl": [
 		"moongeistbeam",
+		"naturalgift",
+		"seedflare",
 	],
 	"noctowlmega": [
 		"moongeistbeam",
+		"naturalgift",
+		"seedflare",
 	],
 	"torkoal": [
 		"hydrosteam",
+		"naturalgift",
+		"seedflare",
 	],
 	"magnezone": [
 		"thunderclap",
+		"naturalgift",
+		"seedflare",
+		"thundercage",
 	],
 	"magnezonepulse": [
 		"thunderclap",
+		"naturalgift",
+		"seedflare",
+		"thundercage",
 	],
 	"oricorio": [
 		"revivalblessing",
+		"naturalgift",
+		"seedflare",
+		"fakeout",
 	],
 	"oricoriopompom": [
 		"revivalblessing",
+		"naturalgift",
+		"seedflare",
+		"fakeout",
 	],
 	"oricoriopau": [
 		"revivalblessing",
+		"naturalgift",
+		"seedflare",
+		"fakeout",
 	],
 	"oricoriosensu": [
 		"revivalblessing",
+		"naturalgift",
+		"seedflare",
+		"fakeout",
 	],
 	"cyclizar": [
 		"collisioncourse",
 		"electrodrift",
+		"naturalgift",
+		"seedflare",
+		"bulkup",
+		"voltswitch",
+		"solarblade",
 	],
 	"swampert": [
 		"auroraveil",
+		"naturalgift",
+		"seedflare",
 	],
 	"swampertmega": [
 		"auroraveil",
+		"naturalgift",
+		"seedflare",
 	],
 	"sirfetchd": [
 		"poltergeist",
+		"naturalgift",
+		"seedflare",
 	],
 	"kingler": [
 		"tripledive",
+		"naturalgift",
+		"seedflare",
 	],
 	"kinglergmax": [
 		"tripledive",
+		"naturalgift",
+		"seedflare",
 	],
 	"persianalola": [
 		"lusterpurge",
+		"naturalgift",
+		"seedflare",
 	],
 	"donphan": [
 		"voltswitch",
+		"naturalgift",
+		"seedflare",
+		"electricterrain",
+		"electroball",
 	],
 	"donphanrejuv": [
 		"voltswitch",
+		"naturalgift",
+		"seedflare",
+		"electricterrain",
+		"electroball",
 	],
 	"arcanine": [
 		"wideguard",
+		"naturalgift",
+		"seedflare",
 	],
 	"arcaninealt": [
 		"wideguard",
+		"naturalgift",
+		"seedflare",
 	],
 	"arcaninebattlebond": [
 		"wideguard",
+		"naturalgift",
+		"seedflare",
 	],
 	"glaceon": [
 		"earthpower",
+		"naturalgift",
+		"seedflare",
+		"hoarfrostmoon",
 	],
 	"manaphy": [
 		"moonblast",
+		"naturalgift",
+		"seedflare",
 	],
 	"decidueye": [
 		"endure",
 		"rockblast",
 		"scaleshot",
 		"pinmissile",
+		"naturalgift",
+		"seedflare",
 	],
 	"decidueyealt": [
 		"endure",
 		"rockblast",
 		"scaleshot",
 		"pinmissile",
+		"naturalgift",
+		"seedflare",
 	],
 	"decidueyehisui": [
 		"endure",
 		"rockblast",
 		"scaleshot",
 		"pinmissile",
+		"naturalgift",
+		"seedflare",
 	],
 	"decidueyehisuialt": [
 		"endure",
 		"rockblast",
 		"scaleshot",
 		"pinmissile",
+		"naturalgift",
+		"seedflare",
 	],
 	"samurott": [
 		"endure",
+		"naturalgift",
+		"seedflare",
+		"shellsmash",
+		"psyblade",
 	],
 	"samurottalt": [
 		"endure",
+		"naturalgift",
+		"seedflare",
+		"shellsmash",
+		"psyblade",
 	],
 	"samurotthisui": [
 		"endure",
+		"naturalgift",
+		"seedflare",
+		"shellsmash",
+		"psyblade",
 	],
 	"samurotthisuialt": [
 		"endure",
+		"naturalgift",
+		"seedflare",
+		"shellsmash",
+		"psyblade",
 	],
 	"poliwrath": [
 		"meteormash",
+		"naturalgift",
+		"seedflare",
 	],
 	"machamp": [
 		"meteormash",
+		"naturalgift",
+		"seedflare",
 	],
 	"machampalt": [
 		"meteormash",
+		"naturalgift",
+		"seedflare",
 	],
 	"machampgmax": [
 		"meteormash",
+		"naturalgift",
+		"seedflare",
 	],
 	"hitmonchan": [
 		"headlongrush",
 		"meteormash",
 		"surgingstrikes",
+		"naturalgift",
+		"seedflare",
 	],
 	"electabuzz": [
 		"meteormash",
+		"naturalgift",
+		"seedflare",
 	],
 	"scizor": [
 		"meteormash",
+		"naturalgift",
+		"seedflare",
 	],
 	"scizormega": [
 		"meteormash",
+		"naturalgift",
+		"seedflare",
 	],
 	"hitmontop": [
 		"meteormash",
+		"naturalgift",
+		"seedflare",
 	],
 	"garbodor": [
 		"meteormash",
+		"naturalgift",
+		"seedflare",
 	],
 	"garbodorgmax": [
 		"meteormash",
+		"naturalgift",
+		"seedflare",
 	],
 	"golurk": [
 		"meteormash",
 		"machpunch",
+		"naturalgift",
+		"seedflare",
 	],
 	"golurkmega": [
 		"meteormash",
 		"machpunch",
+		"naturalgift",
+		"seedflare",
 	],
 	"heatmor": [
 		"meteormash",
+		"naturalgift",
+		"seedflare",
 	],
 	"poliwrathrejuv": [
 		"meteormash",
+		"naturalgift",
+		"seedflare",
 	],
 	"magmortar": [
 		"meteorbeam",
 		"steameruption",
+		"naturalgift",
+		"seedflare",
+		"armorcannon",
+		"fusionflare",
 	],
 	"roserade": [
 		"earthpower",
 		"quiverdance",
+		"naturalgift",
+		"seedflare",
+		"airslash",
+		"appleacid",
+		"revivalblessing",
 	],
 	"roserademega": [
 		"earthpower",
 		"quiverdance",
+		"naturalgift",
+		"seedflare",
+		"airslash",
+		"appleacid",
+		"revivalblessing",
 	],
 	"staraptor": [
 		"extremespeed",
+		"naturalgift",
+		"seedflare",
+		"blazekick",
+		"headlongrush",
+		"tripleaxel",
 	],
 	"staraptormega": [
 		"extremespeed",
+		"naturalgift",
+		"seedflare",
+		"blazekick",
+		"headlongrush",
+		"tripleaxel",
 	],
 	"zangoose": [
 		"bellydrum",
 		"bulletpunch",
+		"naturalgift",
+		"seedflare",
+		"extremespeed",
+		"firstimpression",
+		"tripleaxel",
+		"uturn",
+		"skullbash",
 	],
 	"zangoosemega": [
 		"bellydrum",
 		"bulletpunch",
+		"naturalgift",
+		"seedflare",
+		"extremespeed",
+		"firstimpression",
+		"tripleaxel",
+		"uturn",
+		"skullbash",
 	],
 	"chatot": [
 		"torchsong",
+		"naturalgift",
+		"seedflare",
 	],
 	"sceptile": [
 		"secretsword",
 		"sacredsword",
+		"naturalgift",
+		"seedflare",
+		"hex",
+		"nastyplot",
+		"smartstrike",
+		"psyblade",
 	],
 	"sceptilemega": [
 		"secretsword",
 		"sacredsword",
+		"naturalgift",
+		"seedflare",
+		"hex",
+		"nastyplot",
+		"smartstrike",
+		"psyblade",
 	],
 	"hydreigon": [
 		"meteorbeam",
+		"naturalgift",
+		"seedflare",
 	],
 	"hydreigonmega": [
 		"meteorbeam",
+		"naturalgift",
+		"seedflare",
 	],
 	"vikavolt": [
 		"meteorbeam",
+		"naturalgift",
+		"seedflare",
 	],
 	"girafarig": [
 		"moonblast",
+		"naturalgift",
+		"seedflare",
 	],
 	"plusle": [
 		"moonblast",
+		"naturalgift",
+		"seedflare",
 	],
 	"claydol": [
 		"moonblast",
+		"naturalgift",
+		"seedflare",
 	],
 	"claydolmega": [
 		"moonblast",
+		"naturalgift",
+		"seedflare",
 	],
 	"cherrim": [
 		"moonblast",
+		"naturalgift",
+		"seedflare",
 	],
 	"cherrimsunshine": [
 		"moonblast",
+		"naturalgift",
+		"seedflare",
 	],
 	"lumineon": [
 		"moonblast",
+		"naturalgift",
+		"seedflare",
 	],
 	"chitwo": [
 		"moonblast",
+		"naturalgift",
+		"seedflare",
 	],
 	"lumineonalt": [
 		"moonblast",
+		"naturalgift",
+		"seedflare",
 	],
 	"froslassaevian": [
 		"moonblast",
+		"naturalgift",
+		"seedflare",
+		"waterspout",
 	],
 	"froslassaevianmega": [
 		"moonblast",
+		"naturalgift",
+		"seedflare",
+		"waterspout",
 	],
 	"lilligant": [
 		"fierydance",
 		"moonblast",
+		"naturalgift",
+		"seedflare",
+		"calmmind",
+		"drainingkiss",
+		"earthpower",
 	],
 	"sigilyph": [
 		"moonblast",
+		"naturalgift",
+		"seedflare",
 	],
 	"sigilyphrejuv": [
 		"moonblast",
+		"naturalgift",
+		"seedflare",
 	],
 	"zoroark": [
 		"moonblast",
+		"naturalgift",
+		"seedflare",
+		"drainingkiss",
 	],
 	"zoroarkhisui": [
 		"moonblast",
+		"naturalgift",
+		"seedflare",
 	],
 	"farigiraf": [
 		"moonblast",
+		"naturalgift",
+		"seedflare",
+	],
+	"bulbasaur": [
+		"naturalgift",
+		"seedflare",
+	],
+	"ivysaur": [
+		"naturalgift",
+		"seedflare",
+	],
+	"charmander": [
+		"naturalgift",
+		"seedflare",
+	],
+	"charmeleon": [
+		"naturalgift",
+		"seedflare",
+	],
+	"charizard": [
+		"naturalgift",
+		"seedflare",
+	],
+	"charizardalt": [
+		"naturalgift",
+		"seedflare",
+	],
+	"charizardmegax": [
+		"naturalgift",
+		"seedflare",
+	],
+	"charizardmegaxalt": [
+		"naturalgift",
+		"seedflare",
+	],
+	"charizardmegay": [
+		"naturalgift",
+		"seedflare",
+	],
+	"charizardgmax": [
+		"naturalgift",
+		"seedflare",
+	],
+	"squirtle": [
+		"naturalgift",
+		"seedflare",
+	],
+	"wartortle": [
+		"naturalgift",
+		"seedflare",
+	],
+	"blastoise": [
+		"naturalgift",
+		"seedflare",
+		"hydrosteam",
+	],
+	"blastoisemega": [
+		"naturalgift",
+		"seedflare",
+		"hydrosteam",
+	],
+	"blastoisegmax": [
+		"naturalgift",
+		"seedflare",
+		"hydrosteam",
+	],
+	"caterpie": [
+		"naturalgift",
+		"seedflare",
+	],
+	"metapod": [
+		"naturalgift",
+		"seedflare",
+	],
+	"butterfree": [
+		"naturalgift",
+		"seedflare",
+	],
+	"butterfreegmax": [
+		"naturalgift",
+		"seedflare",
+	],
+	"butterfreemega": [
+		"naturalgift",
+		"seedflare",
+	],
+	"weedle": [
+		"naturalgift",
+		"seedflare",
+	],
+	"kakuna": [
+		"naturalgift",
+		"seedflare",
+	],
+	"beedrill": [
+		"naturalgift",
+		"seedflare",
+	],
+	"beedrillmega": [
+		"naturalgift",
+		"seedflare",
+	],
+	"rattata": [
+		"naturalgift",
+		"seedflare",
+	],
+	"rattataalola": [
+		"naturalgift",
+		"seedflare",
+	],
+	"raticate": [
+		"naturalgift",
+		"seedflare",
+	],
+	"raticatealola": [
+		"naturalgift",
+		"seedflare",
+	],
+	"raticatealolatotem": [
+		"naturalgift",
+		"seedflare",
+	],
+	"spearow": [
+		"naturalgift",
+		"seedflare",
+	],
+	"fearow": [
+		"naturalgift",
+		"seedflare",
+	],
+	"ekans": [
+		"naturalgift",
+		"seedflare",
+	],
+	"arbok": [
+		"naturalgift",
+		"seedflare",
+		"earthpower",
+		"fierydance",
+	],
+	"arbokmegax": [
+		"naturalgift",
+		"seedflare",
+		"earthpower",
+		"fierydance",
+	],
+	"arbokmegay": [
+		"naturalgift",
+		"seedflare",
+		"earthpower",
+		"fierydance",
+	],
+	"pikachu": [
+		"naturalgift",
+		"seedflare",
+	],
+	"pikachucosplay": [
+		"naturalgift",
+		"seedflare",
+	],
+	"pikachurockstar": [
+		"naturalgift",
+		"seedflare",
+	],
+	"pikachubelle": [
+		"naturalgift",
+		"seedflare",
+	],
+	"pikachupopstar": [
+		"naturalgift",
+		"seedflare",
+	],
+	"pikachuphd": [
+		"naturalgift",
+		"seedflare",
+	],
+	"pikachulibre": [
+		"naturalgift",
+		"seedflare",
+	],
+	"pikachuoriginal": [
+		"naturalgift",
+		"seedflare",
+	],
+	"pikachuhoenn": [
+		"naturalgift",
+		"seedflare",
+	],
+	"pikachusinnoh": [
+		"naturalgift",
+		"seedflare",
+	],
+	"pikachuunova": [
+		"naturalgift",
+		"seedflare",
+	],
+	"pikachukalos": [
+		"naturalgift",
+		"seedflare",
+	],
+	"pikachualola": [
+		"naturalgift",
+		"seedflare",
+	],
+	"pikachupartner": [
+		"naturalgift",
+		"seedflare",
+	],
+	"pikachustarter": [
+		"naturalgift",
+		"seedflare",
+	],
+	"pikachugmax": [
+		"naturalgift",
+		"seedflare",
+	],
+	"pikachuworld": [
+		"naturalgift",
+		"seedflare",
+	],
+	"sandshrew": [
+		"naturalgift",
+		"seedflare",
+	],
+	"sandshrewalola": [
+		"naturalgift",
+		"seedflare",
+	],
+	"sandslash": [
+		"naturalgift",
+		"seedflare",
+	],
+	"sandslashalt": [
+		"naturalgift",
+		"seedflare",
+	],
+	"nidoranf": [
+		"naturalgift",
+		"seedflare",
+	],
+	"nidorina": [
+		"naturalgift",
+		"seedflare",
+	],
+	"nidoranm": [
+		"naturalgift",
+		"seedflare",
+	],
+	"nidorino": [
+		"naturalgift",
+		"seedflare",
+	],
+	"clefairy": [
+		"naturalgift",
+		"seedflare",
+	],
+	"clefable": [
+		"naturalgift",
+		"seedflare",
+	],
+	"clefablemega": [
+		"naturalgift",
+		"seedflare",
+	],
+	"vulpix": [
+		"naturalgift",
+		"seedflare",
+	],
+	"vulpixalola": [
+		"naturalgift",
+		"seedflare",
+	],
+	"ninetalesalt": [
+		"naturalgift",
+		"seedflare",
+		"bittermalice",
+		"cosmicpower",
+		"eruption",
+		"fusionflare",
+		"jawlock",
+		"mistyexplosion",
+		"partingshot",
+		"searingshot",
+	],
+	"jigglypuff": [
+		"naturalgift",
+		"seedflare",
+	],
+	"wigglytuff": [
+		"naturalgift",
+		"seedflare",
+	],
+	"zubat": [
+		"naturalgift",
+		"seedflare",
+	],
+	"golbat": [
+		"naturalgift",
+		"seedflare",
+	],
+	"oddish": [
+		"naturalgift",
+		"seedflare",
+	],
+	"gloom": [
+		"naturalgift",
+		"seedflare",
+	],
+	"vileplume": [
+		"naturalgift",
+		"seedflare",
+	],
+	"paras": [
+		"naturalgift",
+		"seedflare",
+	],
+	"parasect": [
+		"naturalgift",
+		"seedflare",
+	],
+	"parasectparasite": [
+		"naturalgift",
+		"seedflare",
+	],
+	"parasectrejuv": [
+		"naturalgift",
+		"seedflare",
+	],
+	"parasectmega": [
+		"naturalgift",
+		"seedflare",
+	],
+	"venonat": [
+		"naturalgift",
+		"seedflare",
+	],
+	"venomoth": [
+		"naturalgift",
+		"seedflare",
+	],
+	"diglett": [
+		"naturalgift",
+		"seedflare",
+	],
+	"diglettalola": [
+		"naturalgift",
+		"seedflare",
+	],
+	"dugtrio": [
+		"naturalgift",
+		"seedflare",
+	],
+	"dugtrioalola": [
+		"naturalgift",
+		"seedflare",
+	],
+	"meowth": [
+		"naturalgift",
+		"seedflare",
+	],
+	"meowthalola": [
+		"naturalgift",
+		"seedflare",
+	],
+	"meowthgalar": [
+		"naturalgift",
+		"seedflare",
+	],
+	"meowthgmax": [
+		"naturalgift",
+		"seedflare",
+	],
+	"persian": [
+		"naturalgift",
+		"seedflare",
+	],
+	"psyduck": [
+		"naturalgift",
+		"seedflare",
+	],
+	"golduck": [
+		"naturalgift",
+		"seedflare",
+	],
+	"mankey": [
+		"naturalgift",
+		"seedflare",
+	],
+	"primeape": [
+		"naturalgift",
+		"seedflare",
+	],
+	"growlithe": [
+		"naturalgift",
+		"seedflare",
+	],
+	"growlithehisui": [
+		"naturalgift",
+		"seedflare",
+	],
+	"arcanineaevian": [
+		"naturalgift",
+		"seedflare",
+	],
+	"arcaninehisui": [
+		"naturalgift",
+		"seedflare",
+	],
+	"poliwag": [
+		"naturalgift",
+		"seedflare",
+	],
+	"poliwhirl": [
+		"naturalgift",
+		"seedflare",
+	],
+	"abra": [
+		"naturalgift",
+		"seedflare",
+	],
+	"kadabra": [
+		"naturalgift",
+		"seedflare",
+	],
+	"alakazam": [
+		"naturalgift",
+		"seedflare",
+		"instruct",
+		"snarl",
+	],
+	"alakazammega": [
+		"naturalgift",
+		"seedflare",
+		"instruct",
+		"snarl",
+	],
+	"alakazamrejuv": [
+		"naturalgift",
+		"seedflare",
+		"instruct",
+		"snarl",
+	],
+	"alakazamalt": [
+		"naturalgift",
+		"seedflare",
+		"instruct",
+		"snarl",
+	],
+	"alakazammegaalt": [
+		"naturalgift",
+		"seedflare",
+		"instruct",
+		"snarl",
+	],
+	"machop": [
+		"naturalgift",
+		"seedflare",
+	],
+	"machoke": [
+		"naturalgift",
+		"seedflare",
+	],
+	"machampgmaxalt": [
+		"naturalgift",
+		"seedflare",
+		"meteormash",
+	],
+	"bellsprout": [
+		"naturalgift",
+		"seedflare",
+	],
+	"weepinbell": [
+		"naturalgift",
+		"seedflare",
+	],
+	"victreebel": [
+		"naturalgift",
+		"seedflare",
+	],
+	"victreebelmega": [
+		"naturalgift",
+		"seedflare",
+	],
+	"tentacool": [
+		"naturalgift",
+		"seedflare",
+	],
+	"tentacruel": [
+		"naturalgift",
+		"seedflare",
+	],
+	"geodude": [
+		"naturalgift",
+		"seedflare",
+	],
+	"geodudealola": [
+		"naturalgift",
+		"seedflare",
+	],
+	"graveler": [
+		"naturalgift",
+		"seedflare",
+	],
+	"graveleralola": [
+		"naturalgift",
+		"seedflare",
+	],
+	"golem": [
+		"naturalgift",
+		"seedflare",
+	],
+	"golemalola": [
+		"naturalgift",
+		"seedflare",
+	],
+	"ponyta": [
+		"naturalgift",
+		"seedflare",
+	],
+	"ponytagalar": [
+		"naturalgift",
+		"seedflare",
+	],
+	"rapidash": [
+		"naturalgift",
+		"seedflare",
+	],
+	"rapidashgalar": [
+		"naturalgift",
+		"seedflare",
+	],
+	"slowpoke": [
+		"naturalgift",
+		"seedflare",
+	],
+	"slowpokegalar": [
+		"naturalgift",
+		"seedflare",
+	],
+	"slowbro": [
+		"naturalgift",
+		"seedflare",
+		"chillyreception",
+	],
+	"slowbromega": [
+		"naturalgift",
+		"seedflare",
+		"chillyreception",
+	],
+	"magnemite": [
+		"naturalgift",
+		"seedflare",
+	],
+	"magneton": [
+		"naturalgift",
+		"seedflare",
+	],
+	"farfetchd": [
+		"naturalgift",
+		"seedflare",
+	],
+	"farfetchdgalar": [
+		"naturalgift",
+		"seedflare",
+	],
+	"doduo": [
+		"naturalgift",
+		"seedflare",
+	],
+	"dodrio": [
+		"naturalgift",
+		"seedflare",
+	],
+	"seel": [
+		"naturalgift",
+		"seedflare",
+	],
+	"dewgong": [
+		"naturalgift",
+		"seedflare",
+	],
+	"grimer": [
+		"naturalgift",
+		"seedflare",
+	],
+	"grimeralola": [
+		"naturalgift",
+		"seedflare",
+	],
+	"muk": [
+		"naturalgift",
+		"seedflare",
+	],
+	"mukpulse": [
+		"naturalgift",
+		"seedflare",
+	],
+	"mukalola": [
+		"naturalgift",
+		"seedflare",
+	],
+	"shellder": [
+		"naturalgift",
+		"seedflare",
+	],
+	"gastly": [
+		"naturalgift",
+		"seedflare",
+	],
+	"haunter": [
+		"naturalgift",
+		"seedflare",
+	],
+	"onix": [
+		"naturalgift",
+		"seedflare",
+	],
+	"drowzee": [
+		"naturalgift",
+		"seedflare",
+	],
+	"hypno": [
+		"naturalgift",
+		"seedflare",
+	],
+	"hypnopulse": [
+		"naturalgift",
+		"seedflare",
+	],
+	"krabby": [
+		"naturalgift",
+		"seedflare",
+	],
+	"voltorb": [
+		"naturalgift",
+		"seedflare",
+	],
+	"voltorbhisui": [
+		"naturalgift",
+		"seedflare",
+	],
+	"electrode": [
+		"naturalgift",
+		"seedflare",
+	],
+	"electrodehisui": [
+		"naturalgift",
+		"seedflare",
+	],
+	"exeggcute": [
+		"naturalgift",
+		"seedflare",
+	],
+	"exeggutor": [
+		"naturalgift",
+		"seedflare",
+	],
+	"cubone": [
+		"naturalgift",
+		"seedflare",
+	],
+	"hitmonlee": [
+		"naturalgift",
+		"seedflare",
+	],
+	"lickitung": [
+		"naturalgift",
+		"seedflare",
+	],
+	"koffing": [
+		"naturalgift",
+		"seedflare",
+	],
+	"weezing": [
+		"naturalgift",
+		"seedflare",
+	],
+	"weezinggalar": [
+		"naturalgift",
+		"seedflare",
+	],
+	"rhyhorn": [
+		"naturalgift",
+		"seedflare",
+	],
+	"chansey": [
+		"naturalgift",
+		"seedflare",
+	],
+	"tangela": [
+		"naturalgift",
+		"seedflare",
+	],
+	"kangaskhan": [
+		"naturalgift",
+		"seedflare",
+	],
+	"kangaskhanmega": [
+		"naturalgift",
+		"seedflare",
+	],
+	"horsea": [
+		"naturalgift",
+		"seedflare",
+	],
+	"seadra": [
+		"naturalgift",
+		"seedflare",
+	],
+	"goldeen": [
+		"naturalgift",
+		"seedflare",
+	],
+	"seaking": [
+		"naturalgift",
+		"seedflare",
+	],
+	"staryu": [
+		"naturalgift",
+		"seedflare",
+	],
+	"starmie": [
+		"naturalgift",
+		"seedflare",
+	],
+	"starmiemega": [
+		"naturalgift",
+		"seedflare",
+	],
+	"mrmime": [
+		"naturalgift",
+		"seedflare",
+	],
+	"mrmimepulse": [
+		"naturalgift",
+		"seedflare",
+	],
+	"mrmimegalar": [
+		"naturalgift",
+		"seedflare",
+	],
+	"scyther": [
+		"naturalgift",
+		"seedflare",
+	],
+	"magmar": [
+		"naturalgift",
+		"seedflare",
+	],
+	"pinsir": [
+		"naturalgift",
+		"seedflare",
+	],
+	"pinsirmega": [
+		"naturalgift",
+		"seedflare",
+	],
+	"tauros": [
+		"naturalgift",
+		"seedflare",
+	],
+	"taurospaldeacombat": [
+		"naturalgift",
+		"seedflare",
+	],
+	"taurospaldeablaze": [
+		"naturalgift",
+		"seedflare",
+	],
+	"taurospaldeaaqua": [
+		"naturalgift",
+		"seedflare",
+	],
+	"magikarp": [
+		"naturalgift",
+		"seedflare",
+	],
+	"gyarados": [
+		"naturalgift",
+		"seedflare",
+	],
+	"gyaradosaevian": [
+		"naturalgift",
+		"seedflare",
+	],
+	"gyaradosaevianmega": [
+		"naturalgift",
+		"seedflare",
+	],
+	"gyaradosmega": [
+		"naturalgift",
+		"seedflare",
+	],
+	"lapras": [
+		"naturalgift",
+		"seedflare",
+	],
+	"laprasgmax": [
+		"naturalgift",
+		"seedflare",
+	],
+	"laprasaevian": [
+		"naturalgift",
+		"seedflare",
+	],
+	"laprasaeviangmax": [
+		"naturalgift",
+		"seedflare",
+	],
+	"laprasazzy": [
+		"naturalgift",
+		"seedflare",
+	],
+	"ditto": [
+		"naturalgift",
+		"seedflare",
+	],
+	"eevee": [
+		"naturalgift",
+		"seedflare",
+	],
+	"eeveegmax": [
+		"naturalgift",
+		"seedflare",
+	],
+	"auroreon": [
+		"naturalgift",
+		"seedflare",
+		"aurasphere",
+		"flashcannon",
+		"freezingglare",
+		"psystrike",
+	],
+	"vaporeon": [
+		"naturalgift",
+		"seedflare",
+	],
+	"jolteon": [
+		"naturalgift",
+		"seedflare",
+		"fusionbolt",
+	],
+	"flareon": [
+		"naturalgift",
+		"seedflare",
+	],
+	"porygon": [
+		"naturalgift",
+		"seedflare",
+	],
+	"omanyte": [
+		"naturalgift",
+		"seedflare",
+	],
+	"omastar": [
+		"naturalgift",
+		"seedflare",
+		"aurasphere",
+		"judgment",
+		"shelter",
+	],
+	"kabuto": [
+		"naturalgift",
+		"seedflare",
+	],
+	"kabutops": [
+		"naturalgift",
+		"seedflare",
+		"sacredsword",
+		"ceaselessedge",
+	],
+	"aerodactyl": [
+		"naturalgift",
+		"seedflare",
+		"uturn",
+		"headlongrush",
+	],
+	"aerodactylmega": [
+		"naturalgift",
+		"seedflare",
+		"uturn",
+		"headlongrush",
+	],
+	"snorlax": [
+		"naturalgift",
+		"seedflare",
+	],
+	"snorlaxgmax": [
+		"naturalgift",
+		"seedflare",
+	],
+	"articuno": [
+		"naturalgift",
+		"seedflare",
+	],
+	"articunogalar": [
+		"naturalgift",
+		"seedflare",
+	],
+	"zapdos": [
+		"naturalgift",
+		"seedflare",
+	],
+	"zapdosgalar": [
+		"naturalgift",
+		"seedflare",
+	],
+	"moltres": [
+		"naturalgift",
+		"seedflare",
+	],
+	"moltresgalar": [
+		"naturalgift",
+		"seedflare",
+	],
+	"dratini": [
+		"naturalgift",
+		"seedflare",
+	],
+	"dragonair": [
+		"naturalgift",
+		"seedflare",
+	],
+	"dragonite": [
+		"naturalgift",
+		"seedflare",
+	],
+	"dragonitemega": [
+		"naturalgift",
+		"seedflare",
+	],
+	"mewtwo": [
+		"naturalgift",
+		"seedflare",
+	],
+	"mewtwomegax": [
+		"naturalgift",
+		"seedflare",
+	],
+	"mewtwomegay": [
+		"naturalgift",
+		"seedflare",
+	],
+	"mew": [
+		"naturalgift",
+		"seedflare",
+	],
+	"chikorita": [
+		"naturalgift",
+		"seedflare",
+	],
+	"bayleef": [
+		"naturalgift",
+		"seedflare",
+	],
+	"cyndaquil": [
+		"naturalgift",
+		"seedflare",
+	],
+	"quilava": [
+		"naturalgift",
+		"seedflare",
+	],
+	"totodile": [
+		"naturalgift",
+		"seedflare",
+	],
+	"croconaw": [
+		"naturalgift",
+		"seedflare",
+	],
+	"sentret": [
+		"naturalgift",
+		"seedflare",
+	],
+	"furret": [
+		"naturalgift",
+		"seedflare",
+	],
+	"hoothoot": [
+		"naturalgift",
+		"seedflare",
+	],
+	"ledyba": [
+		"naturalgift",
+		"seedflare",
+	],
+	"ledian": [
+		"naturalgift",
+		"seedflare",
+	],
+	"spinarak": [
+		"naturalgift",
+		"seedflare",
+	],
+	"crobat": [
+		"naturalgift",
+		"seedflare",
+	],
+	"crobatalt": [
+		"naturalgift",
+		"seedflare",
+	],
+	"chinchou": [
+		"naturalgift",
+		"seedflare",
+	],
+	"lanturn": [
+		"naturalgift",
+		"seedflare",
+	],
+	"lanturnalt": [
+		"naturalgift",
+		"seedflare",
+	],
+	"pichu": [
+		"naturalgift",
+		"seedflare",
+	],
+	"pichuspikyeared": [
+		"naturalgift",
+		"seedflare",
+	],
+	"cleffa": [
+		"naturalgift",
+		"seedflare",
+	],
+	"igglybuff": [
+		"naturalgift",
+		"seedflare",
+	],
+	"togepi": [
+		"naturalgift",
+		"seedflare",
+	],
+	"togetic": [
+		"naturalgift",
+		"seedflare",
+	],
+	"natu": [
+		"naturalgift",
+		"seedflare",
+	],
+	"xatu": [
+		"naturalgift",
+		"seedflare",
+	],
+	"mareep": [
+		"naturalgift",
+		"seedflare",
+	],
+	"flaaffy": [
+		"naturalgift",
+		"seedflare",
+	],
+	"ampharos": [
+		"naturalgift",
+		"seedflare",
+		"flamethrower",
+		"fusionflare",
+		"fusionbolt",
+		"thundercage",
+	],
+	"ampharosmega": [
+		"naturalgift",
+		"seedflare",
+		"flamethrower",
+		"fusionflare",
+		"fusionbolt",
+		"thundercage",
+	],
+	"ampharosaevian": [
+		"naturalgift",
+		"seedflare",
+	],
+	"ampharosaevianmega": [
+		"naturalgift",
+		"seedflare",
+	],
+	"bellossom": [
+		"naturalgift",
+		"seedflare",
+	],
+	"marill": [
+		"naturalgift",
+		"seedflare",
+	],
+	"azumarill": [
+		"naturalgift",
+		"seedflare",
+	],
+	"sudowoodo": [
+		"naturalgift",
+		"seedflare",
+	],
+	"politoed": [
+		"naturalgift",
+		"seedflare",
+	],
+	"hoppip": [
+		"naturalgift",
+		"seedflare",
+	],
+	"skiploom": [
+		"naturalgift",
+		"seedflare",
+	],
+	"jumpluff": [
+		"naturalgift",
+		"seedflare",
+	],
+	"aipom": [
+		"naturalgift",
+		"seedflare",
+	],
+	"sunkern": [
+		"naturalgift",
+		"seedflare",
+	],
+	"sunflora": [
+		"naturalgift",
+		"seedflare",
+	],
+	"sunfloramega": [
+		"naturalgift",
+		"seedflare",
+	],
+	"yanma": [
+		"naturalgift",
+		"seedflare",
+	],
+	"wooper": [
+		"naturalgift",
+		"seedflare",
+	],
+	"wooperpaldea": [
+		"naturalgift",
+		"seedflare",
+	],
+	"espeon": [
+		"naturalgift",
+		"seedflare",
+		"aurasphere",
+		"flashcannon",
+		"freezingglare",
+		"psystrike",
+	],
+	"umbreon": [
+		"naturalgift",
+		"seedflare",
+	],
+	"umbreonperfect": [
+		"naturalgift",
+		"seedflare",
+	],
+	"murkrow": [
+		"naturalgift",
+		"seedflare",
+	],
+	"slowking": [
+		"naturalgift",
+		"seedflare",
+	],
+	"slowkinggalar": [
+		"naturalgift",
+		"seedflare",
+	],
+	"misdreavus": [
+		"naturalgift",
+		"seedflare",
+	],
+	"unown": [
+		"naturalgift",
+		"seedflare",
+	],
+	"wobbuffet": [
+		"naturalgift",
+		"seedflare",
+	],
+	"pineco": [
+		"naturalgift",
+		"seedflare",
+	],
+	"forretress": [
+		"naturalgift",
+		"seedflare",
+	],
+	"dunsparce": [
+		"naturalgift",
+		"seedflare",
+	],
+	"steelix": [
+		"naturalgift",
+		"seedflare",
+	],
+	"steelixmega": [
+		"naturalgift",
+		"seedflare",
+	],
+	"snubbull": [
+		"naturalgift",
+		"seedflare",
+	],
+	"granbull": [
+		"naturalgift",
+		"seedflare",
+	],
+	"granbullalt": [
+		"naturalgift",
+		"seedflare",
+	],
+	"qwilfish": [
+		"naturalgift",
+		"seedflare",
+	],
+	"qwilfishhisui": [
+		"naturalgift",
+		"seedflare",
+	],
+	"shuckle": [
+		"naturalgift",
+		"seedflare",
+	],
+	"heracross": [
+		"naturalgift",
+		"seedflare",
+	],
+	"heracrossmega": [
+		"naturalgift",
+		"seedflare",
+	],
+	"sneasel": [
+		"naturalgift",
+		"seedflare",
+	],
+	"sneaselhisui": [
+		"naturalgift",
+		"seedflare",
+	],
+	"teddiursa": [
+		"naturalgift",
+		"seedflare",
+	],
+	"slugma": [
+		"naturalgift",
+		"seedflare",
+	],
+	"magcargo": [
+		"naturalgift",
+		"seedflare",
+	],
+	"swinub": [
+		"naturalgift",
+		"seedflare",
+	],
+	"piloswine": [
+		"naturalgift",
+		"seedflare",
+	],
+	"corsolagalar": [
+		"naturalgift",
+		"seedflare",
+	],
+	"corsolaalt": [
+		"naturalgift",
+		"seedflare",
+		"saltcure",
+	],
+	"remoraid": [
+		"naturalgift",
+		"seedflare",
+	],
+	"octillery": [
+		"naturalgift",
+		"seedflare",
+	],
+	"mantine": [
+		"naturalgift",
+		"seedflare",
+		"aquacutter",
+		"nastyplot",
+	],
+	"skarmory": [
+		"naturalgift",
+		"seedflare",
+		"acrobatics",
+	],
+	"skarmorymega": [
+		"naturalgift",
+		"seedflare",
+		"acrobatics",
+	],
+	"houndour": [
+		"naturalgift",
+		"seedflare",
+	],
+	"houndoom": [
+		"naturalgift",
+		"seedflare",
+		"torchsong",
+		"fierywrath",
+	],
+	"houndoommega": [
+		"naturalgift",
+		"seedflare",
+		"torchsong",
+		"fierywrath",
+	],
+	"phanpy": [
+		"naturalgift",
+		"seedflare",
+	],
+	"porygon2": [
+		"naturalgift",
+		"seedflare",
+	],
+	"stantler": [
+		"naturalgift",
+		"seedflare",
+	],
+	"smeargle": [
+		"naturalgift",
+		"seedflare",
+	],
+	"tyrogue": [
+		"naturalgift",
+		"seedflare",
+	],
+	"smoochum": [
+		"naturalgift",
+		"seedflare",
+	],
+	"elekid": [
+		"naturalgift",
+		"seedflare",
+	],
+	"magby": [
+		"naturalgift",
+		"seedflare",
+	],
+	"miltank": [
+		"naturalgift",
+		"seedflare",
+	],
+	"blissey": [
+		"naturalgift",
+		"seedflare",
+	],
+	"raikou": [
+		"naturalgift",
+		"seedflare",
+	],
+	"entei": [
+		"naturalgift",
+		"seedflare",
+	],
+	"suicune": [
+		"naturalgift",
+		"seedflare",
+	],
+	"larvitar": [
+		"naturalgift",
+		"seedflare",
+	],
+	"pupitar": [
+		"naturalgift",
+		"seedflare",
+	],
+	"tyranitar": [
+		"naturalgift",
+		"seedflare",
+	],
+	"tyranitarmega": [
+		"naturalgift",
+		"seedflare",
+	],
+	"lugia": [
+		"naturalgift",
+		"seedflare",
+	],
+	"hooh": [
+		"naturalgift",
+		"seedflare",
+	],
+	"celebi": [
+		"naturalgift",
+		"seedflare",
+	],
+	"treecko": [
+		"naturalgift",
+		"seedflare",
+	],
+	"grovyle": [
+		"naturalgift",
+		"seedflare",
+	],
+	"torchic": [
+		"naturalgift",
+		"seedflare",
+	],
+	"combusken": [
+		"naturalgift",
+		"seedflare",
+	],
+	"blaziken": [
+		"naturalgift",
+		"seedflare",
+		"thunderouskick",
+	],
+	"blazikenmega": [
+		"naturalgift",
+		"seedflare",
+		"thunderouskick",
+	],
+	"mudkip": [
+		"naturalgift",
+		"seedflare",
+	],
+	"marshtomp": [
+		"naturalgift",
+		"seedflare",
+	],
+	"poochyena": [
+		"naturalgift",
+		"seedflare",
+	],
+	"mightyena": [
+		"naturalgift",
+		"seedflare",
+		"followme",
+		"closecombat",
+	],
+	"mightyenamega": [
+		"naturalgift",
+		"seedflare",
+		"followme",
+		"closecombat",
+	],
+	"mightyenagrim": [
+		"naturalgift",
+		"seedflare",
+		"followme",
+		"closecombat",
+	],
+	"mightyenadeso": [
+		"naturalgift",
+		"seedflare",
+		"followme",
+		"closecombat",
+	],
+	"zigzagoon": [
+		"naturalgift",
+		"seedflare",
+	],
+	"zigzagoongalar": [
+		"naturalgift",
+		"seedflare",
+	],
+	"linoone": [
+		"naturalgift",
+		"seedflare",
+	],
+	"linoonegalar": [
+		"naturalgift",
+		"seedflare",
+	],
+	"wurmple": [
+		"naturalgift",
+		"seedflare",
+	],
+	"silcoon": [
+		"naturalgift",
+		"seedflare",
+	],
+	"cascoon": [
+		"naturalgift",
+		"seedflare",
+	],
+	"lotad": [
+		"naturalgift",
+		"seedflare",
+	],
+	"lombre": [
+		"naturalgift",
+		"seedflare",
+	],
+	"ludicolo": [
+		"naturalgift",
+		"seedflare",
+	],
+	"seedot": [
+		"naturalgift",
+		"seedflare",
+	],
+	"nuzleaf": [
+		"naturalgift",
+		"seedflare",
+	],
+	"shiftry": [
+		"naturalgift",
+		"seedflare",
+	],
+	"taillow": [
+		"naturalgift",
+		"seedflare",
+	],
+	"swellow": [
+		"naturalgift",
+		"seedflare",
+	],
+	"wingull": [
+		"naturalgift",
+		"seedflare",
+	],
+	"pelipper": [
+		"naturalgift",
+		"seedflare",
+	],
+	"ralts": [
+		"naturalgift",
+		"seedflare",
+	],
+	"kirlia": [
+		"naturalgift",
+		"seedflare",
+	],
+	"surskit": [
+		"naturalgift",
+		"seedflare",
+	],
+	"masquerain": [
+		"naturalgift",
+		"seedflare",
+	],
+	"shroomish": [
+		"naturalgift",
+		"seedflare",
+	],
+	"breloomrejuv": [
+		"naturalgift",
+		"seedflare",
+		"coaching",
+		"ironhead",
+	],
+	"slakoth": [
+		"naturalgift",
+		"seedflare",
+	],
+	"vigoroth": [
+		"naturalgift",
+		"seedflare",
+	],
+	"slaking": [
+		"naturalgift",
+		"seedflare",
+	],
+	"nincada": [
+		"naturalgift",
+		"seedflare",
+	],
+	"ninjask": [
+		"naturalgift",
+		"seedflare",
+	],
+	"shedinja": [
+		"naturalgift",
+		"seedflare",
+	],
+	"whismur": [
+		"naturalgift",
+		"seedflare",
+	],
+	"loudred": [
+		"naturalgift",
+		"seedflare",
+	],
+	"makuhita": [
+		"naturalgift",
+		"seedflare",
+	],
+	"hariyama": [
+		"naturalgift",
+		"seedflare",
+	],
+	"azurill": [
+		"naturalgift",
+		"seedflare",
+	],
+	"nosepass": [
+		"naturalgift",
+		"seedflare",
+	],
+	"skitty": [
+		"naturalgift",
+		"seedflare",
+	],
+	"delcatty": [
+		"naturalgift",
+		"seedflare",
+	],
+	"sableye": [
+		"naturalgift",
+		"seedflare",
+	],
+	"sableyemega": [
+		"naturalgift",
+		"seedflare",
+	],
+	"mawile": [
+		"naturalgift",
+		"seedflare",
+	],
+	"mawilemega": [
+		"naturalgift",
+		"seedflare",
+	],
+	"aron": [
+		"naturalgift",
+		"seedflare",
+	],
+	"lairon": [
+		"naturalgift",
+		"seedflare",
+	],
+	"aggron": [
+		"naturalgift",
+		"seedflare",
+	],
+	"aggronmega": [
+		"naturalgift",
+		"seedflare",
+	],
+	"meditite": [
+		"naturalgift",
+		"seedflare",
+	],
+	"medicham": [
+		"naturalgift",
+		"seedflare",
+	],
+	"medichammega": [
+		"naturalgift",
+		"seedflare",
+	],
+	"electrike": [
+		"naturalgift",
+		"seedflare",
+	],
+	"manectric": [
+		"naturalgift",
+		"seedflare",
+	],
+	"manectricmega": [
+		"naturalgift",
+		"seedflare",
+	],
+	"minun": [
+		"naturalgift",
+		"seedflare",
+	],
+	"volbeat": [
+		"naturalgift",
+		"seedflare",
+	],
+	"illumise": [
+		"naturalgift",
+		"seedflare",
+	],
+	"roselia": [
+		"naturalgift",
+		"seedflare",
+	],
+	"gulpin": [
+		"naturalgift",
+		"seedflare",
+	],
+	"swalot": [
+		"naturalgift",
+		"seedflare",
+	],
+	"swalotpulse": [
+		"naturalgift",
+		"seedflare",
+	],
+	"carvanha": [
+		"naturalgift",
+		"seedflare",
+	],
+	"sharpedo": [
+		"naturalgift",
+		"seedflare",
+	],
+	"sharpedomega": [
+		"naturalgift",
+		"seedflare",
+	],
+	"sharpedomegay": [
+		"naturalgift",
+		"seedflare",
+	],
+	"wailmer": [
+		"naturalgift",
+		"seedflare",
+	],
+	"wailord": [
+		"naturalgift",
+		"seedflare",
+	],
+	"numel": [
+		"naturalgift",
+		"seedflare",
+	],
+	"camerupt": [
+		"naturalgift",
+		"seedflare",
+		"steameruption",
+	],
+	"cameruptpulse": [
+		"naturalgift",
+		"seedflare",
+		"steameruption",
+	],
+	"cameruptmega": [
+		"naturalgift",
+		"seedflare",
+		"steameruption",
+	],
+	"spoink": [
+		"naturalgift",
+		"seedflare",
+	],
+	"grumpig": [
+		"naturalgift",
+		"seedflare",
+	],
+	"spinda": [
+		"naturalgift",
+		"seedflare",
+		"dragondance",
+	],
+	"trapinch": [
+		"naturalgift",
+		"seedflare",
+	],
+	"vibrava": [
+		"naturalgift",
+		"seedflare",
+	],
+	"cacnea": [
+		"naturalgift",
+		"seedflare",
+	],
+	"cacturne": [
+		"naturalgift",
+		"seedflare",
+		"baddybad",
+		"barbbarrage",
+		"ceaselessedge",
+		"earthpower",
+		"sludgebomb",
+		"smartstrike",
+	],
+	"cacturnealt": [
+		"naturalgift",
+		"seedflare",
+		"baddybad",
+		"barbbarrage",
+		"ceaselessedge",
+		"earthpower",
+		"sludgebomb",
+		"smartstrike",
+	],
+	"swablu": [
+		"naturalgift",
+		"seedflare",
+	],
+	"seviper": [
+		"naturalgift",
+		"seedflare",
+	],
+	"sevipermega": [
+		"naturalgift",
+		"seedflare",
+	],
+	"lunatone": [
+		"naturalgift",
+		"seedflare",
+		"freezingglare",
+		"photongeyser",
+		"wideguard",
+	],
+	"solrock": [
+		"naturalgift",
+		"seedflare",
+		"photongeyser",
+		"wideguard",
+	],
+	"barboach": [
+		"naturalgift",
+		"seedflare",
+	],
+	"whiscash": [
+		"naturalgift",
+		"seedflare",
+	],
+	"corphish": [
+		"naturalgift",
+		"seedflare",
+	],
+	"crawdaunt": [
+		"naturalgift",
+		"seedflare",
+	],
+	"baltoy": [
+		"naturalgift",
+		"seedflare",
+	],
+	"lileep": [
+		"naturalgift",
+		"seedflare",
+	],
+	"cradily": [
+		"naturalgift",
+		"seedflare",
+		"appleacid",
+		"deluge",
+		"sappyseed",
+	],
+	"anorith": [
+		"naturalgift",
+		"seedflare",
+	],
+	"armaldo": [
+		"naturalgift",
+		"seedflare",
+		"ceaselessedge",
+		"iciclespear",
+		"mightycleave",
+		"scaleshot",
+	],
+	"feebas": [
+		"naturalgift",
+		"seedflare",
+	],
+	"milotic": [
+		"naturalgift",
+		"seedflare",
+		"sparklingaria",
+		"freezingglare",
+	],
+	"miloticterajuma": [
+		"naturalgift",
+		"seedflare",
+	],
+	"miloticmega": [
+		"naturalgift",
+		"seedflare",
+		"sparklingaria",
+		"freezingglare",
+	],
+	"miloticaevian": [
+		"naturalgift",
+		"seedflare",
+	],
+	"castform": [
+		"naturalgift",
+		"seedflare",
+	],
+	"castformsunny": [
+		"naturalgift",
+		"seedflare",
+	],
+	"castformrainy": [
+		"naturalgift",
+		"seedflare",
+	],
+	"castformsnowy": [
+		"naturalgift",
+		"seedflare",
+	],
+	"castformsandy": [
+		"naturalgift",
+		"seedflare",
+	],
+	"castformwindy": [
+		"naturalgift",
+		"seedflare",
+	],
+	"kecleon": [
+		"naturalgift",
+		"seedflare",
+	],
+	"shuppet": [
+		"naturalgift",
+		"seedflare",
+	],
+	"duskull": [
+		"naturalgift",
+		"seedflare",
+	],
+	"dusclops": [
+		"naturalgift",
+		"seedflare",
+	],
+	"tropius": [
+		"naturalgift",
+		"seedflare",
+	],
+	"chimecho": [
+		"naturalgift",
+		"seedflare",
+	],
+	"chimechomega": [
+		"naturalgift",
+		"seedflare",
+	],
+	"wynaut": [
+		"naturalgift",
+		"seedflare",
+	],
+	"snorunt": [
+		"naturalgift",
+		"seedflare",
+	],
+	"glalieaevian": [
+		"naturalgift",
+		"seedflare",
+	],
+	"glalieaevianmega": [
+		"naturalgift",
+		"seedflare",
+	],
+	"spheal": [
+		"naturalgift",
+		"seedflare",
+	],
+	"sealeo": [
+		"naturalgift",
+		"seedflare",
+	],
+	"clamperl": [
+		"naturalgift",
+		"seedflare",
+	],
+	"huntail": [
+		"naturalgift",
+		"seedflare",
+	],
+	"gorebyss": [
+		"naturalgift",
+		"seedflare",
+	],
+	"relicanth": [
+		"naturalgift",
+		"seedflare",
+	],
+	"luvdisc": [
+		"naturalgift",
+		"seedflare",
+	],
+	"bagon": [
+		"naturalgift",
+		"seedflare",
+	],
+	"shelgon": [
+		"naturalgift",
+		"seedflare",
+	],
+	"salamence": [
+		"naturalgift",
+		"seedflare",
+		"aeroblast",
+	],
+	"salamencemega": [
+		"naturalgift",
+		"seedflare",
+		"aeroblast",
+	],
+	"beldum": [
+		"naturalgift",
+		"seedflare",
+	],
+	"metang": [
+		"naturalgift",
+		"seedflare",
+	],
+	"metagross": [
+		"naturalgift",
+		"seedflare",
+		"shiftgear",
+		"doomdesire",
+	],
+	"metagrossmega": [
+		"naturalgift",
+		"seedflare",
+		"shiftgear",
+		"doomdesire",
+	],
+	"regirock": [
+		"naturalgift",
+		"seedflare",
+	],
+	"regice": [
+		"naturalgift",
+		"seedflare",
+	],
+	"registeel": [
+		"naturalgift",
+		"seedflare",
+	],
+	"latias": [
+		"naturalgift",
+		"seedflare",
+	],
+	"latiasmega": [
+		"naturalgift",
+		"seedflare",
+	],
+	"latios": [
+		"naturalgift",
+		"seedflare",
+	],
+	"latiosmega": [
+		"naturalgift",
+		"seedflare",
+	],
+	"kyogre": [
+		"naturalgift",
+		"seedflare",
+	],
+	"kyogreprimal": [
+		"naturalgift",
+		"seedflare",
+	],
+	"groudon": [
+		"naturalgift",
+		"seedflare",
+	],
+	"groudonprimal": [
+		"naturalgift",
+		"seedflare",
+	],
+	"rayquaza": [
+		"naturalgift",
+		"seedflare",
+	],
+	"rayquazamega": [
+		"naturalgift",
+		"seedflare",
+	],
+	"jirachi": [
+		"naturalgift",
+		"seedflare",
+	],
+	"deoxys": [
+		"naturalgift",
+		"seedflare",
+	],
+	"deoxysattack": [
+		"naturalgift",
+		"seedflare",
+	],
+	"deoxysdefense": [
+		"naturalgift",
+		"seedflare",
+	],
+	"deoxysspeed": [
+		"naturalgift",
+		"seedflare",
+	],
+	"turtwig": [
+		"naturalgift",
+		"seedflare",
+	],
+	"grotle": [
+		"naturalgift",
+		"seedflare",
+	],
+	"torterra": [
+		"naturalgift",
+		"seedflare",
+		"rockwrecker",
+		"matblock",
+	],
+	"torterramegax": [
+		"naturalgift",
+		"seedflare",
+		"rockwrecker",
+		"matblock",
+	],
+	"torterramegay": [
+		"naturalgift",
+		"seedflare",
+		"rockwrecker",
+		"matblock",
+	],
+	"torterrarift": [
+		"naturalgift",
+		"seedflare",
+		"rockwrecker",
+		"matblock",
+	],
+	"torterrariftshatter": [
+		"naturalgift",
+		"seedflare",
+		"rockwrecker",
+		"matblock",
+	],
+	"chimchar": [
+		"naturalgift",
+		"seedflare",
+	],
+	"monferno": [
+		"naturalgift",
+		"seedflare",
+	],
+	"infernape": [
+		"naturalgift",
+		"seedflare",
+	],
+	"infernapemega": [
+		"naturalgift",
+		"seedflare",
+	],
+	"piplup": [
+		"naturalgift",
+		"seedflare",
+	],
+	"prinplup": [
+		"naturalgift",
+		"seedflare",
+	],
+	"empoleon": [
+		"naturalgift",
+		"seedflare",
+	],
+	"empoleonmegax": [
+		"naturalgift",
+		"seedflare",
+	],
+	"empoleonmegay": [
+		"naturalgift",
+		"seedflare",
+	],
+	"starly": [
+		"naturalgift",
+		"seedflare",
+	],
+	"staravia": [
+		"naturalgift",
+		"seedflare",
+	],
+	"bidoof": [
+		"naturalgift",
+		"seedflare",
+	],
+	"bibarel": [
+		"naturalgift",
+		"seedflare",
+	],
+	"kricketot": [
+		"naturalgift",
+		"seedflare",
+	],
+	"kricketune": [
+		"naturalgift",
+		"seedflare",
+	],
+	"shinx": [
+		"naturalgift",
+		"seedflare",
+	],
+	"luxio": [
+		"naturalgift",
+		"seedflare",
+	],
+	"luxraymega": [
+		"naturalgift",
+		"seedflare",
+	],
+	"luxray": [
+		"naturalgift",
+		"seedflare",
+	],
+	"budew": [
+		"naturalgift",
+		"seedflare",
+	],
+	"roseradeaevian": [
+		"naturalgift",
+		"seedflare",
+	],
+	"cranidos": [
+		"naturalgift",
+		"seedflare",
+	],
+	"shieldon": [
+		"naturalgift",
+		"seedflare",
+	],
+	"burmy": [
+		"naturalgift",
+		"seedflare",
+	],
+	"burmysandy": [
+		"naturalgift",
+		"seedflare",
+	],
+	"burmytrash": [
+		"naturalgift",
+		"seedflare",
+	],
+	"wormadam": [
+		"naturalgift",
+		"seedflare",
+	],
+	"wormadamsandy": [
+		"naturalgift",
+		"seedflare",
+	],
+	"wormadamtrash": [
+		"naturalgift",
+		"seedflare",
+	],
+	"mothim": [
+		"naturalgift",
+		"seedflare",
+	],
+	"combee": [
+		"naturalgift",
+		"seedflare",
+	],
+	"vespiquen": [
+		"naturalgift",
+		"seedflare",
+	],
+	"pachirisu": [
+		"naturalgift",
+		"seedflare",
+	],
+	"buizel": [
+		"naturalgift",
+		"seedflare",
+	],
+	"cherubi": [
+		"naturalgift",
+		"seedflare",
+	],
+	"shellos": [
+		"naturalgift",
+		"seedflare",
+	],
+	"shelloseast": [
+		"naturalgift",
+		"seedflare",
+	],
+	"gastrodon": [
+		"naturalgift",
+		"seedflare",
+	],
+	"gastrodoneast": [
+		"naturalgift",
+		"seedflare",
+	],
+	"gastrodonaevian": [
+		"naturalgift",
+		"seedflare",
+	],
+	"gastrodoneastaevian": [
+		"naturalgift",
+		"seedflare",
+	],
+	"gastrodonazzy": [
+		"naturalgift",
+		"seedflare",
+	],
+	"gastrodonazzy2": [
+		"naturalgift",
+		"seedflare",
+	],
+	"ambipom": [
+		"naturalgift",
+		"seedflare",
+		"gigadrain",
+		"solarblade",
+		"victorydance",
+	],
+	"drifloon": [
+		"naturalgift",
+		"seedflare",
+	],
+	"drifblim": [
+		"naturalgift",
+		"seedflare",
+	],
+	"buneary": [
+		"naturalgift",
+		"seedflare",
+	],
+	"lopunny": [
+		"naturalgift",
+		"seedflare",
+	],
+	"lopunnymega": [
+		"naturalgift",
+		"seedflare",
+	],
+	"mismagiusaevian": [
+		"naturalgift",
+		"seedflare",
+	],
+	"glameow": [
+		"naturalgift",
+		"seedflare",
+	],
+	"purugly": [
+		"naturalgift",
+		"seedflare",
+	],
+	"chingling": [
+		"naturalgift",
+		"seedflare",
+	],
+	"stunky": [
+		"naturalgift",
+		"seedflare",
+	],
+	"skuntank": [
+		"naturalgift",
+		"seedflare",
+	],
+	"bronzor": [
+		"naturalgift",
+		"seedflare",
+	],
+	"bronzong": [
+		"naturalgift",
+		"seedflare",
+		"triattack",
+	],
+	"bronzongmega": [
+		"naturalgift",
+		"seedflare",
+		"triattack",
+	],
+	"bronzongrejuv": [
+		"naturalgift",
+		"seedflare",
+		"triattack",
+	],
+	"bonsly": [
+		"naturalgift",
+		"seedflare",
+	],
+	"mimejr": [
+		"naturalgift",
+		"seedflare",
+	],
+	"happiny": [
+		"naturalgift",
+		"seedflare",
+	],
+	"spiritomb": [
+		"naturalgift",
+		"seedflare",
+		"fierywrath",
+	],
+	"gible": [
+		"naturalgift",
+		"seedflare",
+	],
+	"gabite": [
+		"naturalgift",
+		"seedflare",
+	],
+	"garchomp": [
+		"naturalgift",
+		"seedflare",
+	],
+	"garchompmega": [
+		"naturalgift",
+		"seedflare",
+	],
+	"garchompmegaz": [
+		"naturalgift",
+		"seedflare",
+	],
+	"garchompbattlebond": [
+		"naturalgift",
+		"seedflare",
+	],
+	"munchlax": [
+		"naturalgift",
+		"seedflare",
+	],
+	"riolu": [
+		"naturalgift",
+		"seedflare",
+	],
+	"lucario": [
+		"naturalgift",
+		"seedflare",
+		"shadowbone",
+		"thunderouskick",
+	],
+	"lucariomega": [
+		"naturalgift",
+		"seedflare",
+		"shadowbone",
+		"thunderouskick",
+	],
+	"lucariomegaz": [
+		"naturalgift",
+		"seedflare",
+		"shadowbone",
+		"thunderouskick",
+	],
+	"hippopotas": [
+		"naturalgift",
+		"seedflare",
+	],
+	"skorupi": [
+		"naturalgift",
+		"seedflare",
+	],
+	"drapionrejuv": [
+		"naturalgift",
+		"seedflare",
+	],
+	"croagunk": [
+		"naturalgift",
+		"seedflare",
+	],
+	"toxicroak": [
+		"naturalgift",
+		"seedflare",
+	],
+	"toxicroakdeso": [
+		"naturalgift",
+		"seedflare",
+	],
+	"carnivine": [
+		"naturalgift",
+		"seedflare",
+	],
+	"finneon": [
+		"naturalgift",
+		"seedflare",
+	],
+	"lumineonrift": [
+		"naturalgift",
+		"seedflare",
+	],
+	"mantyke": [
+		"naturalgift",
+		"seedflare",
+	],
+	"snover": [
+		"naturalgift",
+		"seedflare",
+	],
+	"abomasnow": [
+		"naturalgift",
+		"seedflare",
+		"glaciallance",
+	],
+	"abomasnowmega": [
+		"naturalgift",
+		"seedflare",
+		"glaciallance",
+	],
+	"lickilicky": [
+		"naturalgift",
+		"seedflare",
+	],
+	"tangrowth": [
+		"naturalgift",
+		"seedflare",
+	],
+	"leafeon": [
+		"naturalgift",
+		"seedflare",
+	],
+	"mamoswine": [
+		"naturalgift",
+		"seedflare",
+	],
+	"porygonz": [
+		"naturalgift",
+		"seedflare",
+	],
+	"gallade": [
+		"naturalgift",
+		"seedflare",
+		"cometpunch",
+	],
+	"galladeazzy": [
+		"naturalgift",
+		"seedflare",
+		"cometpunch",
+	],
+	"gallademega": [
+		"naturalgift",
+		"seedflare",
+		"cometpunch",
+	],
+	"gallademegaazzy": [
+		"naturalgift",
+		"seedflare",
+		"cometpunch",
+	],
+	"dusknoirmega": [
+		"naturalgift",
+		"seedflare",
+	],
+	"dusknoir": [
+		"naturalgift",
+		"seedflare",
+	],
+	"rotom": [
+		"naturalgift",
+		"seedflare",
+	],
+	"rotomheat": [
+		"naturalgift",
+		"seedflare",
+	],
+	"rotomwash": [
+		"naturalgift",
+		"seedflare",
+	],
+	"rotomfan": [
+		"naturalgift",
+		"seedflare",
+	],
+	"rotommow": [
+		"naturalgift",
+		"seedflare",
+	],
+	"uxie": [
+		"naturalgift",
+		"seedflare",
+	],
+	"mesprit": [
+		"naturalgift",
+		"seedflare",
+	],
+	"azelf": [
+		"naturalgift",
+		"seedflare",
+	],
+	"dialga": [
+		"naturalgift",
+		"seedflare",
+	],
+	"dialgaorigin": [
+		"naturalgift",
+		"seedflare",
+	],
+	"palkia": [
+		"naturalgift",
+		"seedflare",
+	],
+	"palkiaorigin": [
+		"naturalgift",
+		"seedflare",
+	],
+	"heatran": [
+		"naturalgift",
+		"seedflare",
+	],
+	"heatranmega": [
+		"naturalgift",
+		"seedflare",
+	],
+	"regigigas": [
+		"naturalgift",
+		"seedflare",
+	],
+	"giratina": [
+		"naturalgift",
+		"seedflare",
+	],
+	"giratinaorigin": [
+		"naturalgift",
+		"seedflare",
+	],
+	"cresselia": [
+		"naturalgift",
+		"seedflare",
+	],
+	"phione": [
+		"naturalgift",
+		"seedflare",
+	],
+	"darkrai": [
+		"naturalgift",
+		"seedflare",
+	],
+	"darkraimega": [
+		"naturalgift",
+		"seedflare",
+	],
+	"shaymin": [
+		"naturalgift",
+	],
+	"shayminsky": [
+		"naturalgift",
+	],
+	"arceus": [
+		"naturalgift",
+		"seedflare",
+	],
+	"arceusbug": [
+		"naturalgift",
+		"seedflare",
+	],
+	"arceusdark": [
+		"naturalgift",
+		"seedflare",
+	],
+	"arceusdragon": [
+		"naturalgift",
+		"seedflare",
+	],
+	"arceuselectric": [
+		"naturalgift",
+		"seedflare",
+	],
+	"arceusfairy": [
+		"naturalgift",
+		"seedflare",
+	],
+	"arceusfighting": [
+		"naturalgift",
+		"seedflare",
+	],
+	"arceusfire": [
+		"naturalgift",
+		"seedflare",
+	],
+	"arceusflying": [
+		"naturalgift",
+		"seedflare",
+	],
+	"arceusghost": [
+		"naturalgift",
+		"seedflare",
+	],
+	"arceusgrass": [
+		"naturalgift",
+		"seedflare",
+	],
+	"arceusground": [
+		"naturalgift",
+		"seedflare",
+	],
+	"arceusice": [
+		"naturalgift",
+		"seedflare",
+	],
+	"arceuspoison": [
+		"naturalgift",
+		"seedflare",
+	],
+	"arceuspsychic": [
+		"naturalgift",
+		"seedflare",
+	],
+	"arceusrock": [
+		"naturalgift",
+		"seedflare",
+	],
+	"arceussteel": [
+		"naturalgift",
+		"seedflare",
+	],
+	"arceuswater": [
+		"naturalgift",
+		"seedflare",
+	],
+	"victini": [
+		"naturalgift",
+		"seedflare",
+	],
+	"snivy": [
+		"naturalgift",
+		"seedflare",
+	],
+	"servine": [
+		"naturalgift",
+		"seedflare",
+	],
+	"serperior": [
+		"naturalgift",
+		"seedflare",
+	],
+	"serperiorazzy": [
+		"naturalgift",
+		"seedflare",
+	],
+	"serperiormega": [
+		"naturalgift",
+		"seedflare",
+	],
+	"tepig": [
+		"naturalgift",
+		"seedflare",
+	],
+	"pignite": [
+		"naturalgift",
+		"seedflare",
+	],
+	"emboar": [
+		"naturalgift",
+		"seedflare",
+	],
+	"emboarmega": [
+		"naturalgift",
+		"seedflare",
+	],
+	"chimechomegay": [
+		"naturalgift",
+		"seedflare",
+	],
+	"emboaralt": [
+		"naturalgift",
+		"seedflare",
+	],
+	"emboarmegaalt": [
+		"naturalgift",
+		"seedflare",
+	],
+	"oshawott": [
+		"naturalgift",
+		"seedflare",
+	],
+	"dewott": [
+		"naturalgift",
+		"seedflare",
+	],
+	"patrat": [
+		"naturalgift",
+		"seedflare",
+	],
+	"watchog": [
+		"naturalgift",
+		"seedflare",
+	],
+	"lillipup": [
+		"naturalgift",
+		"seedflare",
+	],
+	"herdier": [
+		"naturalgift",
+		"seedflare",
+	],
+	"stoutland": [
+		"naturalgift",
+		"seedflare",
+	],
+	"purrloin": [
+		"naturalgift",
+		"seedflare",
+	],
+	"liepard": [
+		"naturalgift",
+		"seedflare",
+	],
+	"pansage": [
+		"naturalgift",
+		"seedflare",
+	],
+	"simisage": [
+		"naturalgift",
+		"seedflare",
+	],
+	"pansear": [
+		"naturalgift",
+		"seedflare",
+	],
+	"simisear": [
+		"naturalgift",
+		"seedflare",
+	],
+	"panpour": [
+		"naturalgift",
+		"seedflare",
+	],
+	"simipour": [
+		"naturalgift",
+		"seedflare",
+	],
+	"munna": [
+		"naturalgift",
+		"seedflare",
+	],
+	"musharna": [
+		"naturalgift",
+		"seedflare",
+	],
+	"musharnarejuv": [
+		"naturalgift",
+		"seedflare",
+	],
+	"pidove": [
+		"naturalgift",
+		"seedflare",
+	],
+	"tranquill": [
+		"naturalgift",
+		"seedflare",
+	],
+	"unfezant": [
+		"naturalgift",
+		"seedflare",
+	],
+	"unfezantrejuv": [
+		"naturalgift",
+		"seedflare",
+	],
+	"blitzle": [
+		"naturalgift",
+		"seedflare",
+	],
+	"zebstrika": [
+		"naturalgift",
+		"seedflare",
+	],
+	"roggenrola": [
+		"naturalgift",
+		"seedflare",
+	],
+	"boldore": [
+		"naturalgift",
+		"seedflare",
+	],
+	"woobat": [
+		"naturalgift",
+		"seedflare",
+	],
+	"swoobat": [
+		"naturalgift",
+		"seedflare",
+	],
+	"drilbur": [
+		"naturalgift",
+		"seedflare",
+	],
+	"excadrill": [
+		"naturalgift",
+		"seedflare",
+	],
+	"excadrillmega": [
+		"naturalgift",
+		"seedflare",
+	],
+	"audino": [
+		"naturalgift",
+		"seedflare",
+	],
+	"audinomega": [
+		"naturalgift",
+		"seedflare",
+	],
+	"timburr": [
+		"naturalgift",
+		"seedflare",
+	],
+	"gurdurr": [
+		"naturalgift",
+		"seedflare",
+	],
+	"conkeldurr": [
+		"naturalgift",
+		"seedflare",
+	],
+	"tympole": [
+		"naturalgift",
+		"seedflare",
+	],
+	"palpitoad": [
+		"naturalgift",
+		"seedflare",
+	],
+	"seismitoad": [
+		"naturalgift",
+		"seedflare",
+	],
+	"throh": [
+		"naturalgift",
+		"seedflare",
+	],
+	"sawk": [
+		"naturalgift",
+		"seedflare",
+	],
+	"sewaddle": [
+		"naturalgift",
+		"seedflare",
+	],
+	"swadloon": [
+		"naturalgift",
+		"seedflare",
+	],
+	"leavanny": [
+		"naturalgift",
+		"seedflare",
+	],
+	"venipede": [
+		"naturalgift",
+		"seedflare",
+	],
+	"whirlipede": [
+		"naturalgift",
+		"seedflare",
+	],
+	"scolipede": [
+		"naturalgift",
+		"seedflare",
+	],
+	"scolipedeazzy": [
+		"naturalgift",
+		"seedflare",
+	],
+	"scolipedemega": [
+		"naturalgift",
+		"seedflare",
+	],
+	"scolipedemegaazzy": [
+		"naturalgift",
+		"seedflare",
+	],
+	"cottonee": [
+		"naturalgift",
+		"seedflare",
+	],
+	"whimsicott": [
+		"naturalgift",
+		"seedflare",
+	],
+	"petilil": [
+		"naturalgift",
+		"seedflare",
+	],
+	"lilliganthisui": [
+		"naturalgift",
+		"seedflare",
+		"calmmind",
+		"drainingkiss",
+		"earthpower",
+	],
+	"lilliganthisuirift": [
+		"naturalgift",
+		"seedflare",
+		"calmmind",
+		"drainingkiss",
+		"earthpower",
+	],
+	"basculin": [
+		"naturalgift",
+		"seedflare",
+	],
+	"basculinbluestriped": [
+		"naturalgift",
+		"seedflare",
+	],
+	"basculinwhitestriped": [
+		"naturalgift",
+		"seedflare",
+	],
+	"sandile": [
+		"naturalgift",
+		"seedflare",
+	],
+	"krokorok": [
+		"naturalgift",
+		"seedflare",
+	],
+	"krookodile": [
+		"naturalgift",
+		"seedflare",
+	],
+	"darumaka": [
+		"naturalgift",
+		"seedflare",
+	],
+	"darumakagalar": [
+		"naturalgift",
+		"seedflare",
+	],
+	"darmanitan": [
+		"naturalgift",
+		"seedflare",
+	],
+	"darmanitanzen": [
+		"naturalgift",
+		"seedflare",
+	],
+	"darmanitangalar": [
+		"naturalgift",
+		"seedflare",
+	],
+	"darmanitangalarzen": [
+		"naturalgift",
+		"seedflare",
+	],
+	"dwebble": [
+		"naturalgift",
+		"seedflare",
+	],
+	"crustle": [
+		"naturalgift",
+		"seedflare",
+	],
+	"scraggy": [
+		"naturalgift",
+		"seedflare",
+	],
+	"scrafty": [
+		"naturalgift",
+		"seedflare",
+	],
+	"scraftymega": [
+		"naturalgift",
+		"seedflare",
+	],
+	"yamask": [
+		"naturalgift",
+		"seedflare",
+	],
+	"yamaskgalar": [
+		"naturalgift",
+		"seedflare",
+	],
+	"cofagrigus": [
+		"naturalgift",
+		"seedflare",
+	],
+	"tirtouga": [
+		"naturalgift",
+		"seedflare",
+	],
+	"carracosta": [
+		"naturalgift",
+		"seedflare",
+	],
+	"archen": [
+		"naturalgift",
+		"seedflare",
+	],
+	"archeops": [
+		"naturalgift",
+		"seedflare",
+	],
+	"trubbish": [
+		"naturalgift",
+		"seedflare",
+	],
+	"zorua": [
+		"naturalgift",
+		"seedflare",
+	],
+	"zoruahisui": [
+		"naturalgift",
+		"seedflare",
+	],
+	"minccino": [
+		"naturalgift",
+		"seedflare",
+	],
+	"cinccino": [
+		"naturalgift",
+		"seedflare",
+	],
+	"cinccinodeso": [
+		"naturalgift",
+		"seedflare",
+	],
+	"gothita": [
+		"naturalgift",
+		"seedflare",
+	],
+	"gothorita": [
+		"naturalgift",
+		"seedflare",
+	],
+	"gothitelle": [
+		"naturalgift",
+		"seedflare",
+		"freezingglare",
+		"magicpowder",
+	],
+	"solosis": [
+		"naturalgift",
+		"seedflare",
+	],
+	"duosion": [
+		"naturalgift",
+		"seedflare",
+	],
+	"reuniclus": [
+		"naturalgift",
+		"seedflare",
+	],
+	"reuniclusmega": [
+		"naturalgift",
+		"seedflare",
+	],
+	"ducklett": [
+		"naturalgift",
+		"seedflare",
+	],
+	"swanna": [
+		"naturalgift",
+		"seedflare",
+	],
+	"vanillite": [
+		"naturalgift",
+		"seedflare",
+	],
+	"vanillish": [
+		"naturalgift",
+		"seedflare",
+	],
+	"deerling": [
+		"naturalgift",
+		"seedflare",
+	],
+	"deerlingsummer": [
+		"naturalgift",
+		"seedflare",
+	],
+	"deerlingautumn": [
+		"naturalgift",
+		"seedflare",
+	],
+	"deerlingwinter": [
+		"naturalgift",
+		"seedflare",
+	],
+	"sawsbuck": [
+		"naturalgift",
+		"seedflare",
+		"firelash",
+		"aquaring",
+		"firespin",
+		"flamecharge",
+		"flareblitz",
+		"flipturn",
+		"heatcrash",
+		"icespinner",
+		"iciclecrash",
+		"rockslide",
+		"spikes",
+		"willowisp",
+	],
+	"sawsbuckspring": [
+		"naturalgift",
+		"seedflare",
+		"firelash",
+		"aquaring",
+		"firespin",
+		"flamecharge",
+		"flareblitz",
+		"flipturn",
+		"heatcrash",
+		"icespinner",
+		"iciclecrash",
+		"rockslide",
+		"spikes",
+		"willowisp",
+	],
+	"sawsbucksummer": [
+		"naturalgift",
+		"seedflare",
+		"firelash",
+		"aquaring",
+		"firespin",
+		"flamecharge",
+		"flareblitz",
+		"flipturn",
+		"heatcrash",
+		"icespinner",
+		"iciclecrash",
+		"rockslide",
+		"spikes",
+		"willowisp",
+	],
+	"sawsbuckautumn": [
+		"naturalgift",
+		"seedflare",
+		"firelash",
+		"aquaring",
+		"firespin",
+		"flamecharge",
+		"flareblitz",
+		"flipturn",
+		"heatcrash",
+		"icespinner",
+		"iciclecrash",
+		"rockslide",
+		"spikes",
+		"willowisp",
+	],
+	"sawsbuckwinter": [
+		"naturalgift",
+		"seedflare",
+		"firelash",
+		"aquaring",
+		"firespin",
+		"flamecharge",
+		"flareblitz",
+		"flipturn",
+		"heatcrash",
+		"icespinner",
+		"iciclecrash",
+		"rockslide",
+		"spikes",
+		"willowisp",
+	],
+	"emolga": [
+		"naturalgift",
+		"seedflare",
+	],
+	"karrablast": [
+		"naturalgift",
+		"seedflare",
+	],
+	"escavalier": [
+		"naturalgift",
+		"seedflare",
+		"bulletpunch",
+	],
+	"foongus": [
+		"naturalgift",
+		"seedflare",
+	],
+	"amoonguss": [
+		"naturalgift",
+		"seedflare",
+		"bodypress",
+		"closecombat",
+		"dazzlinggleam",
+		"skullbash",
+		"toxicspikes",
+	],
+	"frillish": [
+		"naturalgift",
+		"seedflare",
+	],
+	"jellicent": [
+		"naturalgift",
+		"seedflare",
+	],
+	"jellicentazzy": [
+		"naturalgift",
+		"seedflare",
+	],
+	"alomomola": [
+		"naturalgift",
+		"seedflare",
+		"bodypress",
+		"razorshell",
+	],
+	"joltik": [
+		"naturalgift",
+		"seedflare",
+	],
+	"galvantula": [
+		"naturalgift",
+		"seedflare",
+	],
+	"ferroseed": [
+		"naturalgift",
+		"seedflare",
+	],
+	"ferrothorn": [
+		"naturalgift",
+		"seedflare",
+	],
+	"klink": [
+		"naturalgift",
+		"seedflare",
+	],
+	"klang": [
+		"naturalgift",
+		"seedflare",
+	],
+	"klinklang": [
+		"naturalgift",
+		"seedflare",
+	],
+	"tynamo": [
+		"naturalgift",
+		"seedflare",
+	],
+	"eelektrik": [
+		"naturalgift",
+		"seedflare",
+	],
+	"eelektross": [
+		"naturalgift",
+		"seedflare",
+	],
+	"eelektrossmega": [
+		"naturalgift",
+		"seedflare",
+	],
+	"elgyem": [
+		"naturalgift",
+		"seedflare",
+	],
+	"beheeyem": [
+		"naturalgift",
+		"seedflare",
+	],
+	"litwick": [
+		"naturalgift",
+		"seedflare",
+	],
+	"lampent": [
+		"naturalgift",
+		"seedflare",
+	],
+	"chandelure": [
+		"naturalgift",
+		"seedflare",
+	],
+	"chandeluremega": [
+		"naturalgift",
+		"seedflare",
+	],
+	"chandelureaevian": [
+		"naturalgift",
+		"seedflare",
+	],
+	"axew": [
+		"naturalgift",
+		"seedflare",
+	],
+	"fraxure": [
+		"naturalgift",
+		"seedflare",
+	],
+	"cubchoo": [
+		"naturalgift",
+		"seedflare",
+	],
+	"beartic": [
+		"naturalgift",
+		"seedflare",
+	],
+	"cryogonal": [
+		"naturalgift",
+		"seedflare",
+		"freezyfrost",
+	],
+	"shelmet": [
+		"naturalgift",
+		"seedflare",
+	],
+	"accelgor": [
+		"naturalgift",
+		"seedflare",
+	],
+	"stunfisk": [
+		"naturalgift",
+		"seedflare",
+	],
+	"stunfiskgalar": [
+		"naturalgift",
+		"seedflare",
+	],
+	"mienfoo": [
+		"naturalgift",
+		"seedflare",
+	],
+	"mienshao": [
+		"naturalgift",
+		"seedflare",
+	],
+	"golett": [
+		"naturalgift",
+		"seedflare",
+	],
+	"pawniard": [
+		"naturalgift",
+		"seedflare",
+	],
+	"bisharp": [
+		"naturalgift",
+		"seedflare",
+	],
+	"bouffalant": [
+		"naturalgift",
+		"seedflare",
+	],
+	"rufflet": [
+		"naturalgift",
+		"seedflare",
+	],
+	"braviary": [
+		"naturalgift",
+		"seedflare",
+		"headlongrush",
+	],
+	"braviaryhisui": [
+		"naturalgift",
+		"seedflare",
+	],
+	"vullaby": [
+		"naturalgift",
+		"seedflare",
+	],
+	"durant": [
+		"naturalgift",
+		"seedflare",
+	],
+	"deino": [
+		"naturalgift",
+		"seedflare",
+	],
+	"zweilous": [
+		"naturalgift",
+		"seedflare",
+	],
+	"larvesta": [
+		"naturalgift",
+		"seedflare",
+	],
+	"volcaronaaevian": [
+		"naturalgift",
+		"seedflare",
+	],
+	"cobalion": [
+		"naturalgift",
+		"seedflare",
+	],
+	"terrakion": [
+		"naturalgift",
+		"seedflare",
+	],
+	"virizion": [
+		"naturalgift",
+		"seedflare",
+	],
+	"tornadus": [
+		"naturalgift",
+		"seedflare",
+	],
+	"tornadustherian": [
+		"naturalgift",
+		"seedflare",
+	],
+	"thundurus": [
+		"naturalgift",
+		"seedflare",
+	],
+	"thundurustherian": [
+		"naturalgift",
+		"seedflare",
+	],
+	"reshiram": [
+		"naturalgift",
+		"seedflare",
+	],
+	"zekrom": [
+		"naturalgift",
+		"seedflare",
+	],
+	"landorus": [
+		"naturalgift",
+		"seedflare",
+	],
+	"landorustherian": [
+		"naturalgift",
+		"seedflare",
+	],
+	"kyurem": [
+		"naturalgift",
+		"seedflare",
+	],
+	"kyuremblack": [
+		"naturalgift",
+		"seedflare",
+	],
+	"kyuremwhite": [
+		"naturalgift",
+		"seedflare",
+	],
+	"keldeo": [
+		"naturalgift",
+		"seedflare",
+		"stealthrock",
+	],
+	"keldeoresolute": [
+		"naturalgift",
+		"seedflare",
+		"stealthrock",
+	],
+	"meloetta": [
+		"naturalgift",
+		"seedflare",
+	],
+	"meloettapirouette": [
+		"naturalgift",
+		"seedflare",
+	],
+	"genesect": [
+		"naturalgift",
+		"seedflare",
+	],
+	"genesectdouse": [
+		"naturalgift",
+		"seedflare",
+	],
+	"genesectshock": [
+		"naturalgift",
+		"seedflare",
+	],
+	"genesectburn": [
+		"naturalgift",
+		"seedflare",
+	],
+	"genesectchill": [
+		"naturalgift",
+		"seedflare",
+	],
+	"chespin": [
+		"naturalgift",
+		"seedflare",
+	],
+	"quilladin": [
+		"naturalgift",
+		"seedflare",
+	],
+	"fennekin": [
+		"naturalgift",
+		"seedflare",
+	],
+	"braixen": [
+		"naturalgift",
+		"seedflare",
+	],
+	"delphox": [
+		"naturalgift",
+		"seedflare",
+		"fakeout",
+	],
+	"delphoxmega": [
+		"naturalgift",
+		"seedflare",
+		"fakeout",
+	],
+	"froakie": [
+		"naturalgift",
+		"seedflare",
+	],
+	"frogadier": [
+		"naturalgift",
+		"seedflare",
+	],
+	"greninja": [
+		"naturalgift",
+		"seedflare",
+	],
+	"greninjabond": [
+		"naturalgift",
+		"seedflare",
+	],
+	"greninjaash": [
+		"naturalgift",
+		"seedflare",
+	],
+	"greninjamega": [
+		"naturalgift",
+		"seedflare",
+	],
+	"bunnelby": [
+		"naturalgift",
+		"seedflare",
+	],
+	"diggersby": [
+		"naturalgift",
+		"seedflare",
+	],
+	"fletchling": [
+		"naturalgift",
+		"seedflare",
+	],
+	"fletchinder": [
+		"naturalgift",
+		"seedflare",
+	],
+	"talonflame": [
+		"naturalgift",
+		"seedflare",
+	],
+	"scatterbug": [
+		"naturalgift",
+		"seedflare",
+	],
+	"spewpa": [
+		"naturalgift",
+		"seedflare",
+	],
+	"vivillon": [
+		"naturalgift",
+		"seedflare",
+	],
+	"vivillonicysnow": [
+		"naturalgift",
+		"seedflare",
+	],
+	"vivillonpolar": [
+		"naturalgift",
+		"seedflare",
+	],
+	"vivillontundra": [
+		"naturalgift",
+		"seedflare",
+	],
+	"vivilloncontinental": [
+		"naturalgift",
+		"seedflare",
+	],
+	"vivillongarden": [
+		"naturalgift",
+		"seedflare",
+	],
+	"vivillonelegant": [
+		"naturalgift",
+		"seedflare",
+	],
+	"vivillonmodern": [
+		"naturalgift",
+		"seedflare",
+	],
+	"vivillonmarine": [
+		"naturalgift",
+		"seedflare",
+	],
+	"vivillonarchipelago": [
+		"naturalgift",
+		"seedflare",
+	],
+	"vivillonhighplains": [
+		"naturalgift",
+		"seedflare",
+	],
+	"vivillonsandstorm": [
+		"naturalgift",
+		"seedflare",
+	],
+	"vivillonriver": [
+		"naturalgift",
+		"seedflare",
+	],
+	"vivillonmonsoon": [
+		"naturalgift",
+		"seedflare",
+	],
+	"vivillonsavanna": [
+		"naturalgift",
+		"seedflare",
+	],
+	"vivillonsun": [
+		"naturalgift",
+		"seedflare",
+	],
+	"vivillonocean": [
+		"naturalgift",
+		"seedflare",
+	],
+	"vivillonjungle": [
+		"naturalgift",
+		"seedflare",
+	],
+	"vivillonfancy": [
+		"naturalgift",
+		"seedflare",
+	],
+	"vivillonpokeball": [
+		"naturalgift",
+		"seedflare",
+	],
+	"litleo": [
+		"naturalgift",
+		"seedflare",
+	],
+	"pyroar": [
+		"naturalgift",
+		"seedflare",
+	],
+	"pyroarmega": [
+		"naturalgift",
+		"seedflare",
+	],
+	"flabebe": [
+		"naturalgift",
+		"seedflare",
+	],
+	"floette": [
+		"naturalgift",
+		"seedflare",
+	],
+	"floetteeternal": [
+		"naturalgift",
+		"seedflare",
+	],
+	"floettemega": [
+		"naturalgift",
+		"seedflare",
+	],
+	"florgesreborn": [
+		"naturalgift",
+		"seedflare",
+	],
+	"skiddo": [
+		"naturalgift",
+		"seedflare",
+	],
+	"gogoat": [
+		"naturalgift",
+		"seedflare",
+	],
+	"pancham": [
+		"naturalgift",
+		"seedflare",
+	],
+	"pangoro": [
+		"naturalgift",
+		"seedflare",
+	],
+	"furfrou": [
+		"naturalgift",
+		"seedflare",
+	],
+	"furfrouheart": [
+		"naturalgift",
+		"seedflare",
+	],
+	"furfroustar": [
+		"naturalgift",
+		"seedflare",
+	],
+	"furfroudiamond": [
+		"naturalgift",
+		"seedflare",
+	],
+	"furfroudebutante": [
+		"naturalgift",
+		"seedflare",
+	],
+	"furfroumatron": [
+		"naturalgift",
+		"seedflare",
+	],
+	"furfroudandy": [
+		"naturalgift",
+		"seedflare",
+	],
+	"furfroulareine": [
+		"naturalgift",
+		"seedflare",
+	],
+	"furfroukabuki": [
+		"naturalgift",
+		"seedflare",
+	],
+	"furfroupharaoh": [
+		"naturalgift",
+		"seedflare",
+	],
+	"espurr": [
+		"naturalgift",
+		"seedflare",
+	],
+	"meowstic": [
+		"naturalgift",
+		"seedflare",
+	],
+	"meowsticf": [
+		"naturalgift",
+		"seedflare",
+	],
+	"meowsticmmega": [
+		"naturalgift",
+		"seedflare",
+	],
+	"meowsticfmega": [
+		"naturalgift",
+		"seedflare",
+	],
+	"honedge": [
+		"naturalgift",
+		"seedflare",
+	],
+	"spritzee": [
+		"naturalgift",
+		"seedflare",
+	],
+	"aromatisse": [
+		"naturalgift",
+		"seedflare",
+	],
+	"swirlix": [
+		"naturalgift",
+		"seedflare",
+	],
+	"slurpuff": [
+		"naturalgift",
+		"seedflare",
+	],
+	"inkay": [
+		"naturalgift",
+		"seedflare",
+	],
+	"malamar": [
+		"naturalgift",
+		"seedflare",
+		"closecombat",
+	],
+	"malamarmega": [
+		"naturalgift",
+		"seedflare",
+		"closecombat",
+	],
+	"binacle": [
+		"naturalgift",
+		"seedflare",
+	],
+	"barbaracle": [
+		"naturalgift",
+		"seedflare",
+	],
+	"barbaraclemega": [
+		"naturalgift",
+		"seedflare",
+	],
+	"skrelp": [
+		"naturalgift",
+		"seedflare",
+	],
+	"clauncher": [
+		"naturalgift",
+		"seedflare",
+	],
+	"clawitzer": [
+		"naturalgift",
+		"seedflare",
+	],
+	"helioptile": [
+		"naturalgift",
+		"seedflare",
+	],
+	"heliolisk": [
+		"naturalgift",
+		"seedflare",
+		"hurricane",
+		"mysticalfire",
+		"seedbomb",
+		"snipeshot",
+	],
+	"tyrunt": [
+		"naturalgift",
+		"seedflare",
+	],
+	"tyrantrum": [
+		"naturalgift",
+		"seedflare",
+		"mightycleave",
+		"glaiverush",
+	],
+	"tyrantrummega": [
+		"naturalgift",
+		"seedflare",
+		"mightycleave",
+		"glaiverush",
+	],
+	"amaura": [
+		"naturalgift",
+		"seedflare",
+	],
+	"sylveon": [
+		"naturalgift",
+		"seedflare",
+	],
+	"hawlucha": [
+		"naturalgift",
+		"seedflare",
+	],
+	"hawluchamega": [
+		"naturalgift",
+		"seedflare",
+	],
+	"dedenne": [
+		"naturalgift",
+		"seedflare",
+	],
+	"carbink": [
+		"naturalgift",
+		"seedflare",
+	],
+	"goomy": [
+		"naturalgift",
+		"seedflare",
+	],
+	"sliggoo": [
+		"naturalgift",
+		"seedflare",
+	],
+	"sliggoohisui": [
+		"naturalgift",
+		"seedflare",
+	],
+	"goodra": [
+		"naturalgift",
+		"seedflare",
+		"dragondance",
+	],
+	"goodrahisui": [
+		"naturalgift",
+		"seedflare",
+		"dragondance",
+	],
+	"goodrahisuialt": [
+		"naturalgift",
+		"seedflare",
+		"dragondance",
+	],
+	"klefki": [
+		"naturalgift",
+		"seedflare",
+	],
+	"phantump": [
+		"naturalgift",
+		"seedflare",
+	],
+	"trevenant": [
+		"naturalgift",
+		"seedflare",
+	],
+	"pumpkaboo": [
+		"naturalgift",
+		"seedflare",
+	],
+	"pumpkaboosmall": [
+		"naturalgift",
+		"seedflare",
+	],
+	"pumpkaboolarge": [
+		"naturalgift",
+		"seedflare",
+	],
+	"pumpkaboosuper": [
+		"naturalgift",
+		"seedflare",
+	],
+	"gourgeist": [
+		"naturalgift",
+		"seedflare",
+	],
+	"gourgeistsmall": [
+		"naturalgift",
+		"seedflare",
+	],
+	"gourgeistlarge": [
+		"naturalgift",
+		"seedflare",
+	],
+	"gourgeistsuper": [
+		"naturalgift",
+		"seedflare",
+	],
+	"bergmite": [
+		"naturalgift",
+		"seedflare",
+	],
+	"avalugg": [
+		"naturalgift",
+		"seedflare",
+	],
+	"avaluggpulse": [
+		"naturalgift",
+		"seedflare",
+	],
+	"avalugghisui": [
+		"naturalgift",
+		"seedflare",
+	],
+	"noibat": [
+		"naturalgift",
+		"seedflare",
+	],
+	"xerneas": [
+		"naturalgift",
+		"seedflare",
+	],
+	"xerneasneutral": [
+		"naturalgift",
+		"seedflare",
+	],
+	"yveltal": [
+		"naturalgift",
+		"seedflare",
+	],
+	"zygarde": [
+		"naturalgift",
+		"seedflare",
+	],
+	"zygarde10": [
+		"naturalgift",
+		"seedflare",
+	],
+	"zygardecomplete": [
+		"naturalgift",
+		"seedflare",
+	],
+	"zygardemega": [
+		"naturalgift",
+		"seedflare",
+	],
+	"diancie": [
+		"naturalgift",
+		"seedflare",
+	],
+	"dianciemega": [
+		"naturalgift",
+		"seedflare",
+	],
+	"hoopa": [
+		"naturalgift",
+		"seedflare",
+	],
+	"hoopaunbound": [
+		"naturalgift",
+		"seedflare",
+	],
+	"volcanion": [
+		"naturalgift",
+		"seedflare",
+	],
+	"rowlet": [
+		"naturalgift",
+		"seedflare",
+	],
+	"dartrix": [
+		"naturalgift",
+		"seedflare",
+	],
+	"litten": [
+		"naturalgift",
+		"seedflare",
+	],
+	"torracat": [
+		"naturalgift",
+		"seedflare",
+	],
+	"incineroar": [
+		"naturalgift",
+		"seedflare",
+	],
+	"incineroaralt": [
+		"naturalgift",
+		"seedflare",
+	],
+	"popplio": [
+		"naturalgift",
+		"seedflare",
+	],
+	"brionne": [
+		"naturalgift",
+		"seedflare",
+	],
+	"pikipek": [
+		"naturalgift",
+		"seedflare",
+	],
+	"trumbeak": [
+		"naturalgift",
+		"seedflare",
+	],
+	"toucannon": [
+		"naturalgift",
+		"seedflare",
+	],
+	"yungoos": [
+		"naturalgift",
+		"seedflare",
+	],
+	"gumshoos": [
+		"naturalgift",
+		"seedflare",
+	],
+	"gumshoostotem": [
+		"naturalgift",
+		"seedflare",
+	],
+	"grubbin": [
+		"naturalgift",
+		"seedflare",
+	],
+	"charjabug": [
+		"naturalgift",
+		"seedflare",
+	],
+	"vikavolttotem": [
+		"naturalgift",
+		"seedflare",
+		"meteorbeam",
+	],
+	"crabrawler": [
+		"naturalgift",
+		"seedflare",
+	],
+	"crabominable": [
+		"naturalgift",
+		"seedflare",
+	],
+	"crabominablemega": [
+		"naturalgift",
+		"seedflare",
+	],
+	"cutiefly": [
+		"naturalgift",
+		"seedflare",
+	],
+	"ribombee": [
+		"naturalgift",
+		"seedflare",
+	],
+	"ribombeetotem": [
+		"naturalgift",
+		"seedflare",
+	],
+	"rockruff": [
+		"naturalgift",
+		"seedflare",
+	],
+	"rockruffdusk": [
+		"naturalgift",
+		"seedflare",
+	],
+	"lycanrocmidnight": [
+		"naturalgift",
+		"seedflare",
+	],
+	"wishiwashi": [
+		"naturalgift",
+		"seedflare",
+		"earthpower",
+		"dragonhammer",
+		"flashcannon",
+		"foulplay",
+		"haze",
+		"hex",
+		"icespinner",
+		"iciclecrash",
+		"ironhead",
+		"mysticalfire",
+		"nastyplot",
+		"psychic",
+		"thunder",
+		"thunderbolt",
+		"tripledive",
+		"willowisp",
+	],
+	"wishiwashischool": [
+		"naturalgift",
+		"seedflare",
+		"earthpower",
+		"dragonhammer",
+		"flashcannon",
+		"foulplay",
+		"haze",
+		"hex",
+		"icespinner",
+		"iciclecrash",
+		"ironhead",
+		"mysticalfire",
+		"nastyplot",
+		"psychic",
+		"thunder",
+		"thunderbolt",
+		"tripledive",
+		"willowisp",
+	],
+	"wishiwashisevii": [
+		"naturalgift",
+		"seedflare",
+		"earthpower",
+		"dragonhammer",
+		"flashcannon",
+		"foulplay",
+		"haze",
+		"hex",
+		"icespinner",
+		"iciclecrash",
+		"ironhead",
+		"mysticalfire",
+		"nastyplot",
+		"psychic",
+		"thunder",
+		"thunderbolt",
+		"tripledive",
+		"willowisp",
+	],
+	"wishiwashiseviischooling": [
+		"naturalgift",
+		"seedflare",
+		"earthpower",
+		"dragonhammer",
+		"flashcannon",
+		"foulplay",
+		"haze",
+		"hex",
+		"icespinner",
+		"iciclecrash",
+		"ironhead",
+		"mysticalfire",
+		"nastyplot",
+		"psychic",
+		"thunder",
+		"thunderbolt",
+		"tripledive",
+		"willowisp",
+	],
+	"mareanie": [
+		"naturalgift",
+		"seedflare",
+	],
+	"toxapex": [
+		"naturalgift",
+		"seedflare",
+	],
+	"mudbray": [
+		"naturalgift",
+		"seedflare",
+	],
+	"dewpider": [
+		"naturalgift",
+		"seedflare",
+	],
+	"araquanid": [
+		"naturalgift",
+		"seedflare",
+	],
+	"araquanidtotem": [
+		"naturalgift",
+		"seedflare",
+	],
+	"fomantis": [
+		"naturalgift",
+		"seedflare",
+	],
+	"lurantis": [
+		"naturalgift",
+		"seedflare",
+	],
+	"lurantistotem": [
+		"naturalgift",
+		"seedflare",
+	],
+	"morelull": [
+		"naturalgift",
+		"seedflare",
+	],
+	"shiinotic": [
+		"naturalgift",
+		"seedflare",
+	],
+	"salandit": [
+		"naturalgift",
+		"seedflare",
+	],
+	"stufful": [
+		"naturalgift",
+		"seedflare",
+	],
+	"bewear": [
+		"naturalgift",
+		"seedflare",
+	],
+	"bounsweet": [
+		"naturalgift",
+		"seedflare",
+	],
+	"steenee": [
+		"naturalgift",
+		"seedflare",
+	],
+	"tsareena": [
+		"naturalgift",
+		"seedflare",
+	],
+	"tsareenaalt": [
+		"naturalgift",
+		"seedflare",
+	],
+	"comfey": [
+		"naturalgift",
+		"seedflare",
+	],
+	"oranguru": [
+		"naturalgift",
+		"seedflare",
+	],
+	"passimian": [
+		"naturalgift",
+		"seedflare",
+	],
+	"wimpod": [
+		"naturalgift",
+		"seedflare",
+	],
+	"golisopod": [
+		"naturalgift",
+		"seedflare",
+	],
+	"golisopodaevian": [
+		"naturalgift",
+		"seedflare",
+	],
+	"golisopodmega": [
+		"naturalgift",
+		"seedflare",
+	],
+	"golisopodaevianmega": [
+		"naturalgift",
+		"seedflare",
+	],
+	"sandygast": [
+		"naturalgift",
+		"seedflare",
+	],
+	"palossand": [
+		"naturalgift",
+		"seedflare",
+	],
+	"palossandrocky": [
+		"naturalgift",
+		"seedflare",
+	],
+	"palossandfiery": [
+		"naturalgift",
+		"seedflare",
+	],
+	"palossandicy": [
+		"naturalgift",
+		"seedflare",
+	],
+	"pyukumuku": [
+		"naturalgift",
+		"seedflare",
+	],
+	"typenull": [
+		"naturalgift",
+		"seedflare",
+	],
+	"silvally": [
+		"naturalgift",
+		"seedflare",
+		"earthquake",
+		"extremespeed",
+	],
+	"silvallybug": [
+		"naturalgift",
+		"seedflare",
+		"earthquake",
+		"extremespeed",
+	],
+	"silvallydark": [
+		"naturalgift",
+		"seedflare",
+		"earthquake",
+		"extremespeed",
+	],
+	"silvallydragon": [
+		"naturalgift",
+		"seedflare",
+		"earthquake",
+		"extremespeed",
+	],
+	"silvallyelectric": [
+		"naturalgift",
+		"seedflare",
+		"earthquake",
+		"extremespeed",
+	],
+	"silvallyfairy": [
+		"naturalgift",
+		"seedflare",
+		"earthquake",
+		"extremespeed",
+	],
+	"silvallyfighting": [
+		"naturalgift",
+		"seedflare",
+		"earthquake",
+		"extremespeed",
+	],
+	"silvallyfire": [
+		"naturalgift",
+		"seedflare",
+		"earthquake",
+		"extremespeed",
+	],
+	"silvallyflying": [
+		"naturalgift",
+		"seedflare",
+		"earthquake",
+		"extremespeed",
+	],
+	"silvallyghost": [
+		"naturalgift",
+		"seedflare",
+		"earthquake",
+		"extremespeed",
+	],
+	"silvallygrass": [
+		"naturalgift",
+		"seedflare",
+		"earthquake",
+		"extremespeed",
+	],
+	"silvallyground": [
+		"naturalgift",
+		"seedflare",
+		"earthquake",
+		"extremespeed",
+	],
+	"silvallyice": [
+		"naturalgift",
+		"seedflare",
+		"earthquake",
+		"extremespeed",
+	],
+	"silvallypoison": [
+		"naturalgift",
+		"seedflare",
+		"earthquake",
+		"extremespeed",
+	],
+	"silvallypsychic": [
+		"naturalgift",
+		"seedflare",
+		"earthquake",
+		"extremespeed",
+	],
+	"silvallyrock": [
+		"naturalgift",
+		"seedflare",
+		"earthquake",
+		"extremespeed",
+	],
+	"silvallysteel": [
+		"naturalgift",
+		"seedflare",
+		"earthquake",
+		"extremespeed",
+	],
+	"silvallywater": [
+		"naturalgift",
+		"seedflare",
+		"earthquake",
+		"extremespeed",
+	],
+	"minior": [
+		"naturalgift",
+		"seedflare",
+	],
+	"miniororange": [
+		"naturalgift",
+		"seedflare",
+	],
+	"minioryellow": [
+		"naturalgift",
+		"seedflare",
+	],
+	"miniorgreen": [
+		"naturalgift",
+		"seedflare",
+	],
+	"miniorblue": [
+		"naturalgift",
+		"seedflare",
+	],
+	"miniorindigo": [
+		"naturalgift",
+		"seedflare",
+	],
+	"miniorviolet": [
+		"naturalgift",
+		"seedflare",
+	],
+	"miniormeteor": [
+		"naturalgift",
+		"seedflare",
+	],
+	"komala": [
+		"naturalgift",
+		"seedflare",
+	],
+	"turtonator": [
+		"naturalgift",
+		"seedflare",
+	],
+	"turtonatorrejuv": [
+		"naturalgift",
+		"seedflare",
+	],
+	"togedemaru": [
+		"naturalgift",
+		"seedflare",
+	],
+	"togedemarutotem": [
+		"naturalgift",
+		"seedflare",
+	],
+	"bruxish": [
+		"naturalgift",
+		"seedflare",
+	],
+	"drampa": [
+		"naturalgift",
+		"seedflare",
+	],
+	"drampamega": [
+		"naturalgift",
+		"seedflare",
+	],
+	"dhelmise": [
+		"naturalgift",
+		"seedflare",
+		"stealthrock",
+	],
+	"jangmoo": [
+		"naturalgift",
+		"seedflare",
+	],
+	"hakamoo": [
+		"naturalgift",
+		"seedflare",
+	],
+	"kommoo": [
+		"naturalgift",
+		"seedflare",
+	],
+	"kommooaevian": [
+		"naturalgift",
+		"seedflare",
+	],
+	"kommoototem": [
+		"naturalgift",
+		"seedflare",
+	],
+	"tapukoko": [
+		"naturalgift",
+		"seedflare",
+	],
+	"tapulele": [
+		"naturalgift",
+		"seedflare",
+	],
+	"tapubulu": [
+		"naturalgift",
+		"seedflare",
+	],
+	"tapufini": [
+		"naturalgift",
+		"seedflare",
+	],
+	"cosmog": [
+		"naturalgift",
+		"seedflare",
+	],
+	"cosmoem": [
+		"naturalgift",
+		"seedflare",
+	],
+	"solgaleo": [
+		"naturalgift",
+		"seedflare",
+	],
+	"lunala": [
+		"naturalgift",
+		"seedflare",
+	],
+	"nihilego": [
+		"naturalgift",
+		"seedflare",
+	],
+	"buzzwole": [
+		"naturalgift",
+		"seedflare",
+	],
+	"pheromosa": [
+		"naturalgift",
+		"seedflare",
+	],
+	"xurkitree": [
+		"naturalgift",
+		"seedflare",
+	],
+	"celesteela": [
+		"naturalgift",
+		"seedflare",
+	],
+	"kartana": [
+		"naturalgift",
+		"seedflare",
+	],
+	"guzzlord": [
+		"naturalgift",
+		"seedflare",
+	],
+	"necrozma": [
+		"naturalgift",
+		"seedflare",
+	],
+	"necrozmaduskmane": [
+		"naturalgift",
+		"seedflare",
+	],
+	"necrozmadawnwings": [
+		"naturalgift",
+		"seedflare",
+	],
+	"necrozmaultra": [
+		"naturalgift",
+		"seedflare",
+	],
+	"magearna": [
+		"naturalgift",
+		"seedflare",
+	],
+	"magearnaoriginal": [
+		"naturalgift",
+		"seedflare",
+	],
+	"magearnamega": [
+		"naturalgift",
+		"seedflare",
+	],
+	"magearnaoriginalmega": [
+		"naturalgift",
+		"seedflare",
+	],
+	"marshadow": [
+		"naturalgift",
+		"seedflare",
+	],
+	"poipole": [
+		"naturalgift",
+		"seedflare",
+	],
+	"naganadel": [
+		"naturalgift",
+		"seedflare",
+	],
+	"stakataka": [
+		"naturalgift",
+		"seedflare",
+	],
+	"blacephalon": [
+		"naturalgift",
+		"seedflare",
+	],
+	"zeraora": [
+		"naturalgift",
+		"seedflare",
+	],
+	"zeraoramega": [
+		"naturalgift",
+		"seedflare",
+	],
+	"meltan": [
+		"naturalgift",
+		"seedflare",
+	],
+	"melmetal": [
+		"naturalgift",
+		"seedflare",
+	],
+	"melmetalgmax": [
+		"naturalgift",
+		"seedflare",
+	],
+	"grookey": [
+		"naturalgift",
+		"seedflare",
+	],
+	"thwackey": [
+		"naturalgift",
+		"seedflare",
+	],
+	"rillaboom": [
+		"naturalgift",
+		"seedflare",
+	],
+	"rillaboomgmax": [
+		"naturalgift",
+		"seedflare",
+	],
+	"scorbunny": [
+		"naturalgift",
+		"seedflare",
+	],
+	"raboot": [
+		"naturalgift",
+		"seedflare",
+	],
+	"cinderace": [
+		"naturalgift",
+		"seedflare",
+	],
+	"cinderacegmax": [
+		"naturalgift",
+		"seedflare",
+	],
+	"sobble": [
+		"naturalgift",
+		"seedflare",
+	],
+	"drizzile": [
+		"naturalgift",
+		"seedflare",
+	],
+	"inteleon": [
+		"naturalgift",
+		"seedflare",
+	],
+	"inteleongmax": [
+		"naturalgift",
+		"seedflare",
+	],
+	"skwovet": [
+		"naturalgift",
+		"seedflare",
+	],
+	"greedent": [
+		"naturalgift",
+		"seedflare",
+	],
+	"rookidee": [
+		"naturalgift",
+		"seedflare",
+	],
+	"corvisquire": [
+		"naturalgift",
+		"seedflare",
+	],
+	"corviknight": [
+		"naturalgift",
+		"seedflare",
+	],
+	"corviknightgmax": [
+		"naturalgift",
+		"seedflare",
+	],
+	"blipbug": [
+		"naturalgift",
+		"seedflare",
+	],
+	"dottler": [
+		"naturalgift",
+		"seedflare",
+	],
+	"orbeetle": [
+		"naturalgift",
+		"seedflare",
+	],
+	"orbeetlegmax": [
+		"naturalgift",
+		"seedflare",
+	],
+	"nickit": [
+		"naturalgift",
+		"seedflare",
+	],
+	"thievul": [
+		"naturalgift",
+		"seedflare",
+	],
+	"gossifleur": [
+		"naturalgift",
+		"seedflare",
+	],
+	"eldegoss": [
+		"naturalgift",
+		"seedflare",
+	],
+	"wooloo": [
+		"naturalgift",
+		"seedflare",
+	],
+	"dubwool": [
+		"naturalgift",
+		"seedflare",
+	],
+	"chewtle": [
+		"naturalgift",
+		"seedflare",
+	],
+	"drednaw": [
+		"naturalgift",
+		"seedflare",
+	],
+	"drednawgmax": [
+		"naturalgift",
+		"seedflare",
+	],
+	"yamper": [
+		"naturalgift",
+		"seedflare",
+	],
+	"boltund": [
+		"naturalgift",
+		"seedflare",
+	],
+	"rolycoly": [
+		"naturalgift",
+		"seedflare",
+	],
+	"carkol": [
+		"naturalgift",
+		"seedflare",
+	],
+	"applin": [
+		"naturalgift",
+		"seedflare",
+	],
+	"silicobra": [
+		"naturalgift",
+		"seedflare",
+	],
+	"sandaconda": [
+		"naturalgift",
+		"seedflare",
+	],
+	"sandacondagmax": [
+		"naturalgift",
+		"seedflare",
+	],
+	"cramorant": [
+		"naturalgift",
+		"seedflare",
+	],
+	"cramorantgulping": [
+		"naturalgift",
+		"seedflare",
+	],
+	"cramorantgorging": [
+		"naturalgift",
+		"seedflare",
+	],
+	"arrokuda": [
+		"naturalgift",
+		"seedflare",
+	],
+	"barraskewda": [
+		"naturalgift",
+		"seedflare",
+	],
+	"toxel": [
+		"naturalgift",
+		"seedflare",
+	],
+	"toxtricity": [
+		"naturalgift",
+		"seedflare",
+	],
+	"toxtricitylowkey": [
+		"naturalgift",
+		"seedflare",
+	],
+	"toxtricityaevian": [
+		"naturalgift",
+		"seedflare",
+	],
+	"toxtricityaeviangmax": [
+		"naturalgift",
+		"seedflare",
+	],
+	"toxtricitygmax": [
+		"naturalgift",
+		"seedflare",
+	],
+	"toxtricitylowkeygmax": [
+		"naturalgift",
+		"seedflare",
+	],
+	"sizzlipede": [
+		"naturalgift",
+		"seedflare",
+	],
+	"centiskorch": [
+		"naturalgift",
+		"seedflare",
+	],
+	"centiskorchgmax": [
+		"naturalgift",
+		"seedflare",
+	],
+	"clobbopus": [
+		"naturalgift",
+		"seedflare",
+	],
+	"sinistea": [
+		"naturalgift",
+		"seedflare",
+	],
+	"sinisteaantique": [
+		"naturalgift",
+		"seedflare",
+	],
+	"polteageist": [
+		"naturalgift",
+		"seedflare",
+	],
+	"polteageistantique": [
+		"naturalgift",
+		"seedflare",
+	],
+	"hatenna": [
+		"naturalgift",
+		"seedflare",
+	],
+	"hattrem": [
+		"naturalgift",
+		"seedflare",
+	],
+	"hatterene": [
+		"naturalgift",
+		"seedflare",
+	],
+	"hatterenegmax": [
+		"naturalgift",
+		"seedflare",
+	],
+	"impidimp": [
+		"naturalgift",
+		"seedflare",
+	],
+	"morgrem": [
+		"naturalgift",
+		"seedflare",
+	],
+	"grimmsnarl": [
+		"naturalgift",
+		"seedflare",
+	],
+	"grimmsnarlazzy": [
+		"naturalgift",
+		"seedflare",
+	],
+	"grimmsnarlgmax": [
+		"naturalgift",
+		"seedflare",
+	],
+	"grimmsnarlgmaxazzy": [
+		"naturalgift",
+		"seedflare",
+	],
+	"obstagoon": [
+		"naturalgift",
+		"seedflare",
+	],
+	"perrserker": [
+		"naturalgift",
+		"seedflare",
+	],
+	"cursola": [
+		"naturalgift",
+		"seedflare",
+	],
+	"mrrime": [
+		"naturalgift",
+		"seedflare",
+	],
+	"runerigus": [
+		"naturalgift",
+		"seedflare",
+	],
+	"milcery": [
+		"naturalgift",
+		"seedflare",
+	],
+	"alcremie": [
+		"naturalgift",
+		"seedflare",
+		"sparklyswirl",
+	],
+	"alcremierubycream": [
+		"naturalgift",
+		"seedflare",
+		"sparklyswirl",
+	],
+	"alcremiematchacream": [
+		"naturalgift",
+		"seedflare",
+		"sparklyswirl",
+	],
+	"alcremiemintcream": [
+		"naturalgift",
+		"seedflare",
+		"sparklyswirl",
+	],
+	"alcremielemoncream": [
+		"naturalgift",
+		"seedflare",
+		"sparklyswirl",
+	],
+	"alcremierubyswirl": [
+		"naturalgift",
+		"seedflare",
+		"sparklyswirl",
+	],
+	"alcremiecaramelswirl": [
+		"naturalgift",
+		"seedflare",
+		"sparklyswirl",
+	],
+	"alcremierainbowswirl": [
+		"naturalgift",
+		"seedflare",
+		"sparklyswirl",
+	],
+	"alcremiegmax": [
+		"naturalgift",
+		"seedflare",
+		"sparklyswirl",
+	],
+	"falinks": [
+		"naturalgift",
+		"seedflare",
+	],
+	"falinksmega": [
+		"naturalgift",
+		"seedflare",
+	],
+	"pincurchin": [
+		"naturalgift",
+		"seedflare",
+	],
+	"snom": [
+		"naturalgift",
+		"seedflare",
+	],
+	"frosmoth": [
+		"naturalgift",
+		"seedflare",
+	],
+	"stonjourner": [
+		"naturalgift",
+		"seedflare",
+	],
+	"eiscue": [
+		"naturalgift",
+		"seedflare",
+	],
+	"eiscuenoice": [
+		"naturalgift",
+		"seedflare",
+	],
+	"indeedee": [
+		"naturalgift",
+		"seedflare",
+	],
+	"indeedeef": [
+		"naturalgift",
+		"seedflare",
+	],
+	"morpeko": [
+		"naturalgift",
+		"seedflare",
+	],
+	"morpekohangry": [
+		"naturalgift",
+		"seedflare",
+	],
+	"cufant": [
+		"naturalgift",
+		"seedflare",
+	],
+	"copperajah": [
+		"naturalgift",
+		"seedflare",
+	],
+	"copperajahgmax": [
+		"naturalgift",
+		"seedflare",
+	],
+	"dracozolt": [
+		"naturalgift",
+		"seedflare",
+	],
+	"arctozolt": [
+		"naturalgift",
+		"seedflare",
+	],
+	"dracovish": [
+		"naturalgift",
+		"seedflare",
+	],
+	"arctovish": [
+		"naturalgift",
+		"seedflare",
+	],
+	"duraludon": [
+		"naturalgift",
+		"seedflare",
+	],
+	"duraludongmax": [
+		"naturalgift",
+		"seedflare",
+	],
+	"dreepy": [
+		"naturalgift",
+		"seedflare",
+	],
+	"drakloak": [
+		"naturalgift",
+		"seedflare",
+	],
+	"dragapult": [
+		"naturalgift",
+		"seedflare",
+		"ficklebeam",
+	],
+	"dragapultgmax": [
+		"naturalgift",
+		"seedflare",
+		"ficklebeam",
+	],
+	"zacian": [
+		"naturalgift",
+		"seedflare",
+	],
+	"zaciancrowned": [
+		"naturalgift",
+		"seedflare",
+	],
+	"zamazenta": [
+		"naturalgift",
+		"seedflare",
+	],
+	"zamazentacrowned": [
+		"naturalgift",
+		"seedflare",
+	],
+	"eternatus": [
+		"naturalgift",
+		"seedflare",
+	],
+	"eternatuseternamax": [
+		"naturalgift",
+		"seedflare",
+	],
+	"kubfu": [
+		"naturalgift",
+		"seedflare",
+	],
+	"urshifu": [
+		"naturalgift",
+		"seedflare",
+	],
+	"urshifurapidstrike": [
+		"naturalgift",
+		"seedflare",
+	],
+	"urshifugmax": [
+		"naturalgift",
+		"seedflare",
+	],
+	"urshifurapidstrikegmax": [
+		"naturalgift",
+		"seedflare",
+	],
+	"zarude": [
+		"naturalgift",
+		"seedflare",
+	],
+	"zarudedada": [
+		"naturalgift",
+		"seedflare",
+	],
+	"regieleki": [
+		"naturalgift",
+		"seedflare",
+	],
+	"regidrago": [
+		"naturalgift",
+		"seedflare",
+	],
+	"glastrier": [
+		"naturalgift",
+		"seedflare",
+	],
+	"spectrier": [
+		"naturalgift",
+		"seedflare",
+	],
+	"calyrex": [
+		"naturalgift",
+		"seedflare",
+	],
+	"calyrexice": [
+		"naturalgift",
+		"seedflare",
+	],
+	"calyrexshadow": [
+		"naturalgift",
+		"seedflare",
+	],
+	"wyrdeer": [
+		"naturalgift",
+		"seedflare",
+	],
+	"kleavor": [
+		"naturalgift",
+		"seedflare",
+	],
+	"ursalunabloodmoon": [
+		"naturalgift",
+		"seedflare",
+		"ragefist",
+	],
+	"sneasler": [
+		"naturalgift",
+		"seedflare",
+	],
+	"sneasleraevian": [
+		"naturalgift",
+		"seedflare",
+	],
+	"overqwil": [
+		"naturalgift",
+		"seedflare",
+	],
+	"enamorus": [
+		"naturalgift",
+		"seedflare",
+	],
+	"enamorustherian": [
+		"naturalgift",
+		"seedflare",
+	],
+	"sprigatito": [
+		"naturalgift",
+		"seedflare",
+	],
+	"floragato": [
+		"naturalgift",
+		"seedflare",
+	],
+	"meowscarada": [
+		"naturalgift",
+		"seedflare",
+	],
+	"fuecoco": [
+		"naturalgift",
+		"seedflare",
+	],
+	"crocalor": [
+		"naturalgift",
+		"seedflare",
+	],
+	"skeledirge": [
+		"naturalgift",
+		"seedflare",
+	],
+	"skeledirgealt": [
+		"naturalgift",
+		"seedflare",
+	],
+	"skeledirgeaevian": [
+		"naturalgift",
+		"seedflare",
+	],
+	"quaxly": [
+		"naturalgift",
+		"seedflare",
+	],
+	"quaxwell": [
+		"naturalgift",
+		"seedflare",
+	],
+	"quaquaval": [
+		"naturalgift",
+		"seedflare",
+	],
+	"lechonk": [
+		"naturalgift",
+		"seedflare",
+	],
+	"oinkologne": [
+		"naturalgift",
+		"seedflare",
+	],
+	"oinkolognef": [
+		"naturalgift",
+		"seedflare",
+	],
+	"tarountula": [
+		"naturalgift",
+		"seedflare",
+	],
+	"spidops": [
+		"naturalgift",
+		"seedflare",
+	],
+	"nymble": [
+		"naturalgift",
+		"seedflare",
+	],
+	"lokix": [
+		"naturalgift",
+		"seedflare",
+	],
+	"pawmi": [
+		"naturalgift",
+		"seedflare",
+	],
+	"pawmo": [
+		"naturalgift",
+		"seedflare",
+	],
+	"pawmot": [
+		"naturalgift",
+		"seedflare",
+	],
+	"tandemaus": [
+		"naturalgift",
+		"seedflare",
+	],
+	"maushold": [
+		"naturalgift",
+		"seedflare",
+	],
+	"mausholdfour": [
+		"naturalgift",
+		"seedflare",
+	],
+	"fidough": [
+		"naturalgift",
+		"seedflare",
+	],
+	"dachsbun": [
+		"naturalgift",
+		"seedflare",
+	],
+	"smoliv": [
+		"naturalgift",
+		"seedflare",
+	],
+	"dolliv": [
+		"naturalgift",
+		"seedflare",
+	],
+	"arboliva": [
+		"naturalgift",
+		"seedflare",
+	],
+	"arbolivamega": [
+		"naturalgift",
+		"seedflare",
+	],
+	"squawkabilly": [
+		"naturalgift",
+		"seedflare",
+	],
+	"squawkabillyblue": [
+		"naturalgift",
+		"seedflare",
+	],
+	"squawkabillyyellow": [
+		"naturalgift",
+		"seedflare",
+	],
+	"squawkabillywhite": [
+		"naturalgift",
+		"seedflare",
+	],
+	"nacli": [
+		"naturalgift",
+		"seedflare",
+	],
+	"naclstack": [
+		"naturalgift",
+		"seedflare",
+	],
+	"garganacl": [
+		"naturalgift",
+		"seedflare",
+	],
+	"charcadet": [
+		"naturalgift",
+		"seedflare",
+	],
+	"armarouge": [
+		"naturalgift",
+		"seedflare",
+	],
+	"ceruledge": [
+		"naturalgift",
+		"seedflare",
+		"psyblade",
+	],
+	"tadbulb": [
+		"naturalgift",
+		"seedflare",
+	],
+	"bellibolt": [
+		"naturalgift",
+		"seedflare",
+	],
+	"belliboltmega": [
+		"naturalgift",
+		"seedflare",
+	],
+	"wattrel": [
+		"naturalgift",
+		"seedflare",
+	],
+	"maschiff": [
+		"naturalgift",
+		"seedflare",
+	],
+	"mabosstiff": [
+		"naturalgift",
+		"seedflare",
+	],
+	"shroodle": [
+		"naturalgift",
+		"seedflare",
+	],
+	"grafaiai": [
+		"naturalgift",
+		"seedflare",
+	],
+	"bramblin": [
+		"naturalgift",
+		"seedflare",
+	],
+	"brambleghast": [
+		"naturalgift",
+		"seedflare",
+	],
+	"toedscool": [
+		"naturalgift",
+		"seedflare",
+	],
+	"toedscruel": [
+		"naturalgift",
+		"seedflare",
+	],
+	"klawf": [
+		"naturalgift",
+		"seedflare",
+	],
+	"capsakid": [
+		"naturalgift",
+		"seedflare",
+	],
+	"scovillain": [
+		"naturalgift",
+		"seedflare",
+	],
+	"scovillainmega": [
+		"naturalgift",
+		"seedflare",
+	],
+	"rellor": [
+		"naturalgift",
+		"seedflare",
+	],
+	"rabsca": [
+		"naturalgift",
+		"seedflare",
+	],
+	"flittle": [
+		"naturalgift",
+		"seedflare",
+	],
+	"espathra": [
+		"naturalgift",
+		"seedflare",
+	],
+	"tinkatink": [
+		"naturalgift",
+		"seedflare",
+	],
+	"tinkatuff": [
+		"naturalgift",
+		"seedflare",
+	],
+	"tinkaton": [
+		"naturalgift",
+		"seedflare",
+	],
+	"wiglett": [
+		"naturalgift",
+		"seedflare",
+	],
+	"wugtrio": [
+		"naturalgift",
+		"seedflare",
+	],
+	"bombirdier": [
+		"naturalgift",
+		"seedflare",
+	],
+	"finizen": [
+		"naturalgift",
+		"seedflare",
+	],
+	"palafin": [
+		"naturalgift",
+		"seedflare",
+	],
+	"palafinhero": [
+		"naturalgift",
+		"seedflare",
+	],
+	"varoom": [
+		"naturalgift",
+		"seedflare",
+	],
+	"revavroom": [
+		"naturalgift",
+		"seedflare",
+	],
+	"orthworm": [
+		"naturalgift",
+		"seedflare",
+	],
+	"glimmet": [
+		"naturalgift",
+		"seedflare",
+	],
+	"glimmora": [
+		"naturalgift",
+		"seedflare",
+	],
+	"glimmoramega": [
+		"naturalgift",
+		"seedflare",
+	],
+	"glimmoraaevian": [
+		"naturalgift",
+		"seedflare",
+	],
+	"glimmoraaevianmega": [
+		"naturalgift",
+		"seedflare",
+	],
+	"greavard": [
+		"naturalgift",
+		"seedflare",
+	],
+	"houndstone": [
+		"naturalgift",
+		"seedflare",
+	],
+	"flamigo": [
+		"naturalgift",
+		"seedflare",
+	],
+	"cetoddle": [
+		"naturalgift",
+		"seedflare",
+	],
+	"cetitan": [
+		"naturalgift",
+		"seedflare",
+	],
+	"veluza": [
+		"naturalgift",
+		"seedflare",
+	],
+	"veluzarejuv": [
+		"naturalgift",
+		"seedflare",
+	],
+	"dondozo": [
+		"naturalgift",
+		"seedflare",
+	],
+	"tatsugiri": [
+		"naturalgift",
+		"seedflare",
+	],
+	"tatsugiridroopy": [
+		"naturalgift",
+		"seedflare",
+	],
+	"tatsugiristretchy": [
+		"naturalgift",
+		"seedflare",
+	],
+	"tatsugiricurlymega": [
+		"naturalgift",
+		"seedflare",
+	],
+	"tatsugiridroopymega": [
+		"naturalgift",
+		"seedflare",
+	],
+	"tatsugiristretchymega": [
+		"naturalgift",
+		"seedflare",
+	],
+	"annihilape": [
+		"naturalgift",
+		"seedflare",
+	],
+	"dudunsparce": [
+		"naturalgift",
+		"seedflare",
+	],
+	"dudunsparcethreesegment": [
+		"naturalgift",
+		"seedflare",
+	],
+	"kingambit": [
+		"naturalgift",
+		"seedflare",
+		"psyblade",
+		"upperhand",
+	],
+	"greattusk": [
+		"naturalgift",
+		"seedflare",
+	],
+	"screamtail": [
+		"naturalgift",
+		"seedflare",
+	],
+	"brutebonnet": [
+		"naturalgift",
+		"seedflare",
+	],
+	"fluttermane": [
+		"naturalgift",
+		"seedflare",
+	],
+	"slitherwing": [
+		"naturalgift",
+		"seedflare",
+	],
+	"sandyshocks": [
+		"naturalgift",
+		"seedflare",
+	],
+	"irontreads": [
+		"naturalgift",
+		"seedflare",
+	],
+	"ironbundle": [
+		"naturalgift",
+		"seedflare",
+	],
+	"ironhands": [
+		"naturalgift",
+		"seedflare",
+	],
+	"ironjugulis": [
+		"naturalgift",
+		"seedflare",
+	],
+	"ironmoth": [
+		"naturalgift",
+		"seedflare",
+	],
+	"ironthorns": [
+		"naturalgift",
+		"seedflare",
+	],
+	"frigibax": [
+		"naturalgift",
+		"seedflare",
+	],
+	"arctibax": [
+		"naturalgift",
+		"seedflare",
+	],
+	"baxcalibur": [
+		"naturalgift",
+		"seedflare",
+	],
+	"baxcaliburmega": [
+		"naturalgift",
+		"seedflare",
+	],
+	"gimmighoul": [
+		"naturalgift",
+		"seedflare",
+	],
+	"gimmighoulroaming": [
+		"naturalgift",
+		"seedflare",
+	],
+	"gholdengo": [
+		"naturalgift",
+		"seedflare",
+	],
+	"wochien": [
+		"naturalgift",
+		"seedflare",
+	],
+	"chienpao": [
+		"naturalgift",
+		"seedflare",
+	],
+	"tinglu": [
+		"naturalgift",
+		"seedflare",
+	],
+	"chiyu": [
+		"naturalgift",
+		"seedflare",
+	],
+	"roaringmoon": [
+		"naturalgift",
+		"seedflare",
+	],
+	"ironvaliant": [
+		"naturalgift",
+		"seedflare",
+	],
+	"koraidon": [
+		"naturalgift",
+		"seedflare",
+	],
+	"miraidon": [
+		"naturalgift",
+		"seedflare",
+	],
+	"walkingwake": [
+		"naturalgift",
+		"seedflare",
+	],
+	"ironleaves": [
+		"naturalgift",
+		"seedflare",
+	],
+	"dipplin": [
+		"naturalgift",
+		"seedflare",
+	],
+	"dipplingmax": [
+		"naturalgift",
+		"seedflare",
+	],
+	"poltchageist": [
+		"naturalgift",
+		"seedflare",
+	],
+	"poltchageistartisan": [
+		"naturalgift",
+		"seedflare",
+	],
+	"sinistcha": [
+		"naturalgift",
+		"seedflare",
+	],
+	"sinistchamasterpiece": [
+		"naturalgift",
+		"seedflare",
+	],
+	"okidogi": [
+		"naturalgift",
+		"seedflare",
+	],
+	"munkidori": [
+		"naturalgift",
+		"seedflare",
+	],
+	"fezandipiti": [
+		"naturalgift",
+		"seedflare",
+	],
+	"ogerpon": [
+		"naturalgift",
+		"seedflare",
+	],
+	"ogerponwellspring": [
+		"naturalgift",
+		"seedflare",
+	],
+	"ogerponhearthflame": [
+		"naturalgift",
+		"seedflare",
+	],
+	"ogerponcornerstone": [
+		"naturalgift",
+		"seedflare",
+	],
+	"ogerpontealtera": [
+		"naturalgift",
+		"seedflare",
+	],
+	"ogerponwellspringtera": [
+		"naturalgift",
+		"seedflare",
+	],
+	"ogerponhearthflametera": [
+		"naturalgift",
+		"seedflare",
+	],
+	"ogerponcornerstonetera": [
+		"naturalgift",
+		"seedflare",
+	],
+	"archaludon": [
+		"naturalgift",
+		"seedflare",
+		"ficklebeam",
+		"spikecannon",
+	],
+	"hydrapple": [
+		"naturalgift",
+		"seedflare",
+	],
+	"gougingfire": [
+		"naturalgift",
+		"seedflare",
+	],
+	"ragingbolt": [
+		"naturalgift",
+		"seedflare",
+	],
+	"ironboulder": [
+		"naturalgift",
+		"seedflare",
+	],
+	"ironcrown": [
+		"naturalgift",
+		"seedflare",
+	],
+	"terapagos": [
+		"naturalgift",
+		"seedflare",
+	],
+	"terapagosterastal": [
+		"naturalgift",
+		"seedflare",
+	],
+	"terapagosstellar": [
+		"naturalgift",
+		"seedflare",
+	],
+	"pecharunt": [
+		"naturalgift",
+		"seedflare",
+	],
+	"raidboss": [
+		"naturalgift",
+		"seedflare",
+	],
+	"missingno": [
+		"naturalgift",
+		"seedflare",
+	],
+	"syclar": [
+		"naturalgift",
+		"seedflare",
+	],
+	"syclant": [
+		"naturalgift",
+		"seedflare",
+	],
+	"revenankh": [
+		"naturalgift",
+		"seedflare",
+	],
+	"embirch": [
+		"naturalgift",
+		"seedflare",
+	],
+	"flarelm": [
+		"naturalgift",
+		"seedflare",
+	],
+	"pyroak": [
+		"naturalgift",
+		"seedflare",
+	],
+	"breezi": [
+		"naturalgift",
+		"seedflare",
+	],
+	"fidgit": [
+		"naturalgift",
+		"seedflare",
+	],
+	"rebble": [
+		"naturalgift",
+		"seedflare",
+	],
+	"tactite": [
+		"naturalgift",
+		"seedflare",
+	],
+	"stratagem": [
+		"naturalgift",
+		"seedflare",
+	],
+	"privatyke": [
+		"naturalgift",
+		"seedflare",
+	],
+	"arghonaut": [
+		"naturalgift",
+		"seedflare",
+	],
+	"kitsunoh": [
+		"naturalgift",
+		"seedflare",
+	],
+	"cyclohm": [
+		"naturalgift",
+		"seedflare",
+	],
+	"colossoil": [
+		"naturalgift",
+		"seedflare",
+	],
+	"krilowatt": [
+		"naturalgift",
+		"seedflare",
+	],
+	"voodoll": [
+		"naturalgift",
+		"seedflare",
+	],
+	"voodoom": [
+		"naturalgift",
+		"seedflare",
+	],
+	"scratchet": [
+		"naturalgift",
+		"seedflare",
+	],
+	"tomohawk": [
+		"naturalgift",
+		"seedflare",
+	],
+	"necturine": [
+		"naturalgift",
+		"seedflare",
+	],
+	"necturna": [
+		"naturalgift",
+		"seedflare",
+	],
+	"mollux": [
+		"naturalgift",
+		"seedflare",
+	],
+	"cupra": [
+		"naturalgift",
+		"seedflare",
+	],
+	"argalis": [
+		"naturalgift",
+		"seedflare",
+	],
+	"aurumoth": [
+		"naturalgift",
+		"seedflare",
+	],
+	"brattler": [
+		"naturalgift",
+		"seedflare",
+	],
+	"malaconda": [
+		"naturalgift",
+		"seedflare",
+	],
+	"cawdet": [
+		"naturalgift",
+		"seedflare",
+	],
+	"cawmodore": [
+		"naturalgift",
+		"seedflare",
+	],
+	"volkritter": [
+		"naturalgift",
+		"seedflare",
+	],
+	"volkraken": [
+		"naturalgift",
+		"seedflare",
+	],
+	"snugglow": [
+		"naturalgift",
+		"seedflare",
+	],
+	"plasmanta": [
+		"naturalgift",
+		"seedflare",
+	],
+	"floatoy": [
+		"naturalgift",
+		"seedflare",
+	],
+	"caimanoe": [
+		"naturalgift",
+		"seedflare",
+	],
+	"naviathan": [
+		"naturalgift",
+		"seedflare",
+	],
+	"crucibelle": [
+		"naturalgift",
+		"seedflare",
+	],
+	"crucibellemega": [
+		"naturalgift",
+		"seedflare",
+	],
+	"pluffle": [
+		"naturalgift",
+		"seedflare",
+	],
+	"kerfluffle": [
+		"naturalgift",
+		"seedflare",
+	],
+	"pajantom": [
+		"naturalgift",
+		"seedflare",
+	],
+	"mumbao": [
+		"naturalgift",
+		"seedflare",
+	],
+	"jumbao": [
+		"naturalgift",
+		"seedflare",
+	],
+	"fawnifer": [
+		"naturalgift",
+		"seedflare",
+	],
+	"electrelk": [
+		"naturalgift",
+		"seedflare",
+	],
+	"caribolt": [
+		"naturalgift",
+		"seedflare",
+	],
+	"smogecko": [
+		"naturalgift",
+		"seedflare",
+	],
+	"smoguana": [
+		"naturalgift",
+		"seedflare",
+	],
+	"smokomodo": [
+		"naturalgift",
+		"seedflare",
+	],
+	"swirlpool": [
+		"naturalgift",
+		"seedflare",
+	],
+	"coribalis": [
+		"naturalgift",
+		"seedflare",
+	],
+	"snaelstrom": [
+		"naturalgift",
+		"seedflare",
+	],
+	"justyke": [
+		"naturalgift",
+		"seedflare",
+	],
+	"equilibra": [
+		"naturalgift",
+		"seedflare",
+	],
+	"solotl": [
+		"naturalgift",
+		"seedflare",
+	],
+	"astrolotl": [
+		"naturalgift",
+		"seedflare",
+	],
+	"miasmite": [
+		"naturalgift",
+		"seedflare",
+	],
+	"miasmaw": [
+		"naturalgift",
+		"seedflare",
+	],
+	"chromera": [
+		"naturalgift",
+		"seedflare",
+	],
+	"nohface": [
+		"naturalgift",
+		"seedflare",
+	],
+	"monohm": [
+		"naturalgift",
+		"seedflare",
+	],
+	"duohm": [
+		"naturalgift",
+		"seedflare",
+	],
+	"dorsoil": [
+		"naturalgift",
+		"seedflare",
+	],
+	"protowatt": [
+		"naturalgift",
+		"seedflare",
+	],
+	"venomicon": [
+		"naturalgift",
+		"seedflare",
+	],
+	"venomiconepilogue": [
+		"naturalgift",
+		"seedflare",
+	],
+	"saharascal": [
+		"naturalgift",
+		"seedflare",
+	],
+	"saharaja": [
+		"naturalgift",
+		"seedflare",
+	],
+	"ababo": [
+		"naturalgift",
+		"seedflare",
+	],
+	"scattervein": [
+		"naturalgift",
+		"seedflare",
+	],
+	"hemogoblin": [
+		"naturalgift",
+		"seedflare",
+	],
+	"cresceidon": [
+		"naturalgift",
+		"seedflare",
+	],
+	"chuggon": [
+		"naturalgift",
+		"seedflare",
+	],
+	"draggalong": [
+		"naturalgift",
+		"seedflare",
+	],
+	"chuggalong": [
+		"naturalgift",
+		"seedflare",
+	],
+	"shox": [
+		"naturalgift",
+		"seedflare",
+	],
+	"ramnarok": [
+		"naturalgift",
+		"seedflare",
+	],
+	"ramnarokradiant": [
+		"naturalgift",
+		"seedflare",
+	],
+	"pokestarsmeargle": [
+		"naturalgift",
+		"seedflare",
+	],
+	"pokestarufo": [
+		"naturalgift",
+		"seedflare",
+	],
+	"pokestarufo2": [
+		"naturalgift",
+		"seedflare",
+	],
+	"pokestarbrycenman": [
+		"naturalgift",
+		"seedflare",
+	],
+	"pokestarmt": [
+		"naturalgift",
+		"seedflare",
+	],
+	"pokestarmt2": [
+		"naturalgift",
+		"seedflare",
+	],
+	"pokestartransport": [
+		"naturalgift",
+		"seedflare",
+	],
+	"pokestargiant": [
+		"naturalgift",
+		"seedflare",
+	],
+	"pokestarhumanoid": [
+		"naturalgift",
+		"seedflare",
+	],
+	"pokestarmonster": [
+		"naturalgift",
+		"seedflare",
+	],
+	"pokestarf00": [
+		"naturalgift",
+		"seedflare",
+	],
+	"pokestarf002": [
+		"naturalgift",
+		"seedflare",
+	],
+	"pokestarspirit": [
+		"naturalgift",
+		"seedflare",
+	],
+	"pokestarblackdoor": [
+		"naturalgift",
+		"seedflare",
+	],
+	"pokestarwhitedoor": [
+		"naturalgift",
+		"seedflare",
+	],
+	"pokestarblackbelt": [
+		"naturalgift",
+		"seedflare",
+	],
+	"pokestarufopropu2": [
+		"naturalgift",
+		"seedflare",
+	],
+	"tentacruelalt": [
+		"naturalgift",
+		"seedflare",
+	],
+	"cinderacemega": [
+		"naturalgift",
+		"seedflare",
+	],
+	"ledianmega": [
+		"naturalgift",
+		"seedflare",
+	],
+	"clawitzermega": [
+		"naturalgift",
+		"seedflare",
+	],
+	"soluneon": [
+		"naturalgift",
+		"seedflare",
+		"aurasphere",
+		"flashcannon",
+		"freezingglare",
+		"psystrike",
+	],
+	"abysseon": [
+		"naturalgift",
+		"seedflare",
+	],
+	"divineon": [
+		"naturalgift",
+		"seedflare",
+	],
+	"arbolivaaevian": [
+		"naturalgift",
+		"seedflare",
+	],
+	"emboarego": [
+		"naturalgift",
+		"seedflare",
+	],
+	"emboarmegaego": [
+		"naturalgift",
+		"seedflare",
+	],
+	"mightyenamegagrim": [
+		"naturalgift",
+		"seedflare",
+		"followme",
+		"closecombat",
+	],
+	"meloettaencore": [
+		"naturalgift",
+		"seedflare",
+	],
+	"jirachimega": [
+		"naturalgift",
+		"seedflare",
+	],
+	"regigigasprimordial": [
+		"naturalgift",
+		"seedflare",
+	],
+	"politoedrejuv": [
+		"naturalgift",
+		"seedflare",
+	],
+	"galvantularejuv": [
+		"naturalgift",
+		"seedflare",
+	],
+	"pokestargiant2": [
+		"naturalgift",
+		"seedflare",
+	],
+	"pokestargiantpropo2": [
+		"naturalgift",
+		"seedflare",
+	],
+	"sandslashreborn": [
+		"naturalgift",
+		"seedflare",
+	],
+	"ninetalesreborn": [
+		"naturalgift",
+		"seedflare",
+		"bittermalice",
+		"cosmicpower",
+		"eruption",
+		"fusionflare",
+		"jawlock",
+		"mistyexplosion",
+		"partingshot",
+		"searingshot",
+	],
+	"tentacruelreborn": [
+		"naturalgift",
+		"seedflare",
+	],
+	"unownb": [
+		"naturalgift",
+		"seedflare",
+	],
+	"unownc": [
+		"naturalgift",
+		"seedflare",
+	],
+	"unownd": [
+		"naturalgift",
+		"seedflare",
+	],
+	"unowne": [
+		"naturalgift",
+		"seedflare",
+	],
+	"unownf": [
+		"naturalgift",
+		"seedflare",
+	],
+	"unowng": [
+		"naturalgift",
+		"seedflare",
+	],
+	"unownh": [
+		"naturalgift",
+		"seedflare",
+	],
+	"unowni": [
+		"naturalgift",
+		"seedflare",
+	],
+	"unownj": [
+		"naturalgift",
+		"seedflare",
+	],
+	"unownk": [
+		"naturalgift",
+		"seedflare",
+	],
+	"unownl": [
+		"naturalgift",
+		"seedflare",
+	],
+	"unownm": [
+		"naturalgift",
+		"seedflare",
+	],
+	"unownn": [
+		"naturalgift",
+		"seedflare",
+	],
+	"unowno": [
+		"naturalgift",
+		"seedflare",
+	],
+	"unownp": [
+		"naturalgift",
+		"seedflare",
+	],
+	"unownq": [
+		"naturalgift",
+		"seedflare",
+	],
+	"unownr": [
+		"naturalgift",
+		"seedflare",
+	],
+	"unowns": [
+		"naturalgift",
+		"seedflare",
+	],
+	"unownt": [
+		"naturalgift",
+		"seedflare",
+	],
+	"unownu": [
+		"naturalgift",
+		"seedflare",
+	],
+	"unownv": [
+		"naturalgift",
+		"seedflare",
+	],
+	"unownw": [
+		"naturalgift",
+		"seedflare",
+	],
+	"unownx": [
+		"naturalgift",
+		"seedflare",
+	],
+	"unowny": [
+		"naturalgift",
+		"seedflare",
+	],
+	"unownz": [
+		"naturalgift",
+		"seedflare",
+	],
+	"unownexclamation": [
+		"naturalgift",
+		"seedflare",
+	],
+	"unownquestion": [
+		"naturalgift",
+		"seedflare",
+	],
+	"granbullreborn": [
+		"naturalgift",
+		"seedflare",
+	],
+	"spiritombalt": [
+		"naturalgift",
+		"seedflare",
+		"fierywrath",
+	],
+	"dusknoiralt": [
+		"naturalgift",
+		"seedflare",
+	],
+	"emboarreborn": [
+		"naturalgift",
+		"seedflare",
+	],
+	"emboarmegareborn": [
+		"naturalgift",
+		"seedflare",
+	],
+	"flabebeblue": [
+		"naturalgift",
+		"seedflare",
+	],
+	"flabebeorange": [
+		"naturalgift",
+		"seedflare",
+	],
+	"flabebewhite": [
+		"naturalgift",
+		"seedflare",
+	],
+	"flabebeyellow": [
+		"naturalgift",
+		"seedflare",
+	],
+	"floetteblue": [
+		"naturalgift",
+		"seedflare",
+	],
+	"floetteorange": [
+		"naturalgift",
+		"seedflare",
+	],
+	"floettewhite": [
+		"naturalgift",
+		"seedflare",
+	],
+	"floetteyellow": [
+		"naturalgift",
+		"seedflare",
+	],
+	"alcremiesaltedcream": [
+		"naturalgift",
+		"seedflare",
+		"sparklyswirl",
+	],
+	"pokestarufopropu1": [
+		"naturalgift",
+		"seedflare",
+	],
+	"pokestarbrycenmanprop": [
+		"naturalgift",
+		"seedflare",
+	],
+	"pokestarmtprop": [
+		"naturalgift",
+		"seedflare",
+	],
+	"pokestarmt2prop": [
+		"naturalgift",
+		"seedflare",
+	],
+	"pokestartransportprop": [
+		"naturalgift",
+		"seedflare",
+	],
+	"pokestargiantpropo1": [
+		"naturalgift",
+		"seedflare",
+	],
+	"pokestarhumanoidprop": [
+		"naturalgift",
+		"seedflare",
+	],
+	"pokestarmonsterprop": [
+		"naturalgift",
+		"seedflare",
+	],
+	"pokestarf00prop": [
+		"naturalgift",
+		"seedflare",
+	],
+	"pokestarf002prop": [
+		"naturalgift",
+		"seedflare",
+	],
+	"pokestarspiritprop": [
+		"naturalgift",
+		"seedflare",
+	],
+	"pokestarblackdoorprop": [
+		"naturalgift",
+		"seedflare",
+	],
+	"pokestarwhitedoorprop": [
+		"naturalgift",
+		"seedflare",
+	],
+	"pokestarblackbeltprop": [
+		"naturalgift",
+		"seedflare",
+	],
+	"miloticreborn": [
+		"naturalgift",
+		"seedflare",
 	],
 };
 // END SERVER WORKING SYNC LEARNSET EXCLUSIONS
@@ -193588,7 +201285,7 @@ function isGrassFinalEvolution(id: string, table: AnyObject) {
 	return types?.includes('Grass') && !evos?.length && !forme.includes('mega') && !forme.includes('gmax');
 }
 
-function applyCustomTeambuilderLearnsets(table: AnyObject) {
+function applyCustomTeambuilderLearnsets(table: AnyObject, gen9: boolean) {
 	if (!table.learnsets) table.learnsets = {};
 	for (const id of CUSTOM_LEARNSET_REPLACEMENT_IDS) {
 		// Server exports already contain the current form-specific movepool.
@@ -193742,6 +201439,9 @@ function applyCustomTeambuilderLearnsets(table: AnyObject) {
 	for (const [id, learnset] of Object.entries(table.learnsets) as [string, AnyObject][]) {
 		// Apply after inheritance and custom merges so stale data cannot restore Decorate.
 		if (id !== 'alcremie') delete learnset.decorate;
+		if (gen9) {
+			for (const move of Dex.getGen9MoveRemovals(id)) delete learnset[move];
+		}
 		for (const moveid of Object.keys(learnset)) {
 			if (moveid === 'terablast' || moveid === 'hiddenpower' || moveid.startsWith('hiddenpower')) delete learnset[moveid];
 		}
@@ -193998,7 +201698,7 @@ function ensureCustomDataPatches() {
 				...CUSTOM_ABILITY_UPDATES[id],
 			};
 		}
-		applyCustomTeambuilderLearnsets(table);
+		applyCustomTeambuilderLearnsets(table, true);
 		for (const subtableid in table) {
 			const subtable = table[subtableid];
 			if (subtable && typeof subtable === 'object') {
@@ -194006,7 +201706,7 @@ function ensureCustomDataPatches() {
 			}
 			if (subtable && typeof subtable === 'object' && subtable.learnsets) {
 				applyCustomTeambuilderSpecies(subtable);
-				applyCustomTeambuilderLearnsets(subtable);
+				applyCustomTeambuilderLearnsets(subtable, subtableid.startsWith('gen9'));
 			}
 		}
 		customTeambuilderDataTable = window.BattleTeambuilderTable;
@@ -197102,6 +204802,10 @@ const Dex = new class implements ModdedDex {
 		const isGmax = species.name.endsWith('-Gmax');
 		const megaAnimation = !options.teamPreview && /^gen5ani(?:-back)?\/za-([a-z0-9]+)\.gif$/.exec(asset!);
 		const useMegaAnimationBounds = megaAnimation && APPROVED_MEGA_BW_ANIMATIONS.has(megaAnimation[1]);
+		const nativeAlolanRaichuPreviewBack = !isFront && options.teamPreview && species.id === 'raichualola' &&
+			/^gen5-back(?:-shiny)?\/raichu-alola\.png$/.test(asset!);
+		const nativeMegaClefableFront = isFront && !options.teamPreview && species.id === 'clefablemega' &&
+			/^(?:ani\/clefable-mega\.gif|gen5\/clefable-mega\.png)$/.test(asset!);
 		const large = species.isMega || species.id.includes('battlebond') || useMegaAnimationBounds;
 		const limit = options.teamPreview ? (isGmax ? 96 : large ? 88 : 80) :
 			(isGmax ? 160 : large ? 128 : 120);
@@ -197125,13 +204829,15 @@ const Dex = new class implements ModdedDex {
 		const nativeHydreigonPreview = options.teamPreview && species.id === 'hydreigon' &&
 			/^gen5ani(?:-back)?\/hydreigon\.gif$/.test(asset!);
 		const visibleLimit = nativeHydreigonPreview ? Math.max(width, height) / pixelScale :
-			useMegaAnimationBounds ? limit : Math.min(limit, referenceLimit);
+			nativeAlolanRaichuPreviewBack ? 88 :
+			useMegaAnimationBounds || nativeMegaClefableFront ? limit :
+				Math.min(limit, referenceLimit);
 		// Apply one final policy to the selected asset, after all animation/form fallbacks.
 		// A cropped 2x sprite has the same logical size as the padded 1x original.
 		// These BW sheets need half-size rendering; fine details defeat automatic pixel-density detection.
 		const doubleSizeArt = /^gen5(?:-back)?(?:-shiny)?\/drekeon\.png$/.test(asset!) ||
 			/^gen5(?:-shiny)?\/(?:ceruledge|tsareena)\.png$/.test(asset!);
-		const density = doubleSizeArt ? 2 : pixelScale;
+		const density = nativeAlolanRaichuPreviewBack ? 1.4 : doubleSizeArt ? 2 : pixelScale;
 		let scale = Math.min(1 / density, visibleLimit / visibleWidth, visibleLimit / visibleHeight);
 		if (species.id === 'gardevoirvoidmega') {
 			// Compare the painted height after asset selection; the two forms have different padding.
@@ -197155,6 +204861,7 @@ const Dex = new class implements ModdedDex {
 		if (!isFront && !options.teamPreview && (species.id === 'tsareena' || species.id === 'tsareenaalt')) {
 			scale = Math.min(scale, 80 / height);
 		}
+		if (species.baseSpecies === 'Cinderace' && !options.teamPreview) scale *= 0.9;
 		if (!options.teamPreview) {
 			if (dynamax) scale *= 2;
 			else if (species.isTotem) scale *= 1.5;

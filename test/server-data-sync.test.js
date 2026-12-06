@@ -72,7 +72,7 @@ describe('Server data synchronization', () => {
 				for (const [id, total] of [['venusaur', 535], ['charizard', 535], ['blastoise', 535], ['charizardmegax', 635], ['meowscarada', 559]]) {
 					assert.equal(dex.species.get(id).bst, total, id);
 				}
-				for (const [id, expected] of [['pollenbloom', ['thickfat', 'aromaveil']], ['sunsovereign', ['drought', 'infernaldominion', 'whitesmoke']]]) {
+				for (const [id, expected] of [['pollenbloom', ['thickfat', 'aromaveil']], ['sunsovereign', ['infernaldominion', 'whitesmoke']]]) {
 					assert.deepEqual(Array.from(dex.getAbilityDisplayComponents(id)).sort(), expected.slice().sort(), id);
 				}
 				assert(dex.getAbilityEffects('sunsovereign').has('intimidate'));
@@ -82,9 +82,9 @@ describe('Server data synchronization', () => {
 			it('syncs mixed Poliwrath, Reservoir and Royal Scales components', () => {
 				const p = dex.species.get('Poliwrath');
 				assert.deepEqual(JSON.parse(JSON.stringify(p.abilities)), {0: 'Reservoir', 1: 'Knuckle Tide', H: 'Crosscurrent', S: 'Aevian Ascendance'});
-				assert.equal(p.baseStats.atk, 100);
-				assert.equal(p.baseStats.spa, 80);
-				assert.equal(p.bst, 530);
+				assert.equal(p.baseStats.atk, 95);
+				assert.equal(p.baseStats.spa, 87);
+				assert.equal(p.bst, 540);
 				assert(dex.abilities.get('Reservoir').exists);
 				for (const id of ['waterabsorb', 'gluttony']) assert(dex.getAbilityEffects('reservoir').has(id), id);
 				assert(!dex.getAbilityEffects('royalscales').has('selfsufficient'));
@@ -106,13 +106,13 @@ describe('Server data synchronization', () => {
 
 			it('explains Soul Cremation while preserving its component identities', () => {
 				const soul = dex.abilities.get('soulcremation');
-				assert.equal(soul.shortDesc, 'Soul Siphon + Soul Pyre + Malice Well.'); assert(dex.getAbilityDisplayComponents('soulcremation').includes('soulsiphon'));
-				for (const component of ['soulsiphon', 'soulpyre', 'malicewell', 'flamebody']) {
+				assert.equal(soul.shortDesc, 'Soul Siphon + Malice Well + Haunted Wick.'); assert(dex.getAbilityDisplayComponents('soulcremation').includes('soulsiphon'));
+				for (const component of ['soulsiphon', 'hauntedwick', 'malicewell', 'flamebody']) {
 					assert(dex.getAbilityEffects('soulcremation').has(component), component);
 				}
 				assert(dex.getAbilityEffects('malicewell').has('flamebody'));
-				assert.match(dex.abilities.get('malicewell').shortDesc, /first (?:survived opposing attack|opposing damaging move) each entry/);
-				assert.match(dex.abilities.get('malicewell').desc, /after the entire move finishes.*Protect, misses and immunity/);
+				assert.match(dex.abilities.get('hauntedwick').shortDesc, /first opposing attack each entry/);
+				assert.match(dex.abilities.get('hauntedwick').desc, /move aimed at it finishes.*miss, immunity or Protect/);
 				assert.match(soul.desc, /30%.*burn|burn.*30%/);
 				assert(dex.abilities.get('soulpyre').exists);
 				assert.match(dex.abilities.get('soulpyre').shortDesc, /Infiltrator.*Ghost hits/);

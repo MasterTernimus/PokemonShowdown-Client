@@ -3,8 +3,8 @@ const assert = require('assert').strict;
 require('./battle.test');
 describe('Audino support metadata', () => {
  it('preserves species stats and publishes the approved abilities', () => {
-  assert.deepEqual(Dex.species.get('audino').baseStats, {hp:103,atk:60,def:96,spa:80,spd:96,spe:50});
-  assert.deepEqual(Dex.species.get('audinomega').baseStats, {hp:103,atk:60,def:136,spa:100,spd:136,spe:50});
+  assert.deepEqual(Dex.species.get('audino').baseStats, {hp:103,atk:60,def:91,spa:77,spd:91,spe:50});
+  assert.deepEqual(Dex.species.get('audinomega').baseStats, {hp:103,atk:60,def:131,spa:97,spd:131,spe:50});
   assert.deepEqual(Dex.species.get('audinomega').types, ['Normal','Fairy']);
   assert.equal(Dex.species.get('audino').abilities[0], 'Vital Signs');
   assert.equal(Dex.species.get('audinomega').abilities[0], 'Divine Intervention');

@@ -325,8 +325,26 @@ License: GPLv2
 	left: -3px;
 }
 .statbar .status {
-	min-height: 10px;
+	min-height: 14px;
+	max-width: 100%;
+	margin-top: 2px;
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 2px 3px;
 	font-size: 7pt;
+	line-height: 14px;
+}
+.statbar .status > span {
+	box-sizing: border-box;
+	display: inline-flex;
+	align-items: center;
+	max-width: 100%;
+	min-height: 14px;
+	padding: 0 3px;
+	white-space: normal;
+	line-height: 12px;
+	text-shadow: none;
 }
 .statbar .status img {
 	vertical-align: top;
@@ -1294,20 +1312,6 @@ License: GPLv2
 .statbar .status .relic-armor-field { color:#185236; background:#e4f4e9; border-color:#47865e; }
 .statbar .status .relic-armor-badge::before { content:none; }
 .statbar .status .relic-armor-badge:focus-visible { outline:2px solid #186cb0; outline-offset:2px; }
-
-/* Keep extra effect badges within the sprite-relative doubles nameplate. */
-.doubles-statbar .status {
-	display: flex;
-	flex-wrap: wrap;
-	align-items: start;
-	gap: 2px;
-	margin-top: 3px;
-}
-.doubles-statbar .status > span {
-	max-width: 100%;
-	box-sizing: border-box;
-	overflow-wrap: anywhere;
-}
 
 /* Eclipse family: user-supplied dimensional backgrounds. */
 .rifteclipseterrainweather {

@@ -226,7 +226,7 @@ const AEVIAN_GRIEF_MOVE_IDS: readonly ID[] = [
 	'aerialace', 'airslash', 'allyswitch', 'ancientpower', 'astonish', 'aurasphere', 'calmmind', 'chargebeam',
 	'cosmicpower', 'curse', 'darkpulse', 'dazzlinggleam', 'defog', 'drainingkiss', 'dreameater', 'dualwingbeat',
 	'energyball', 'fairywind', 'firespin', 'flamethrower', 'flash', 'fly', 'futuresight', 'gigaimpact',
-	'gravity', 'guardswap', 'heatwave', 'hex', 'hyperbeam', 'hypnosis', 'icywind', 'incinerate',
+	'flashcannon', 'gravity', 'guardswap', 'heatwave', 'hex', 'hyperbeam', 'hypnosis', 'icebeam', 'icywind', 'incinerate', 'irritation',
 	'frustration', 'lightscreen', 'luckychant', 'magiccoat', 'magicroom', 'mindreader', 'miracleeye', 'mistyexplosion',
 	'mistyterrain', 'moonblast', 'mysticalfire', 'nightshade', 'nightmare', 'ominouswind', 'painsplit', 'phantomforce',
 	'poltergeist', 'powerswap', 'psychoshift', 'psychic', 'reflect', 'roost', 'safeguard', 'shadowball',
@@ -721,11 +721,12 @@ class DexSearch {
 		// Exact normalized character names reveal their credited moves while preserving
 		// the current move filters and the existing per-species legality labels.
 		if (searchType === 'move' && query) {
+			// A typed query can be the first interaction with a new set's picker.
+			if (this.typedSearch?.set && !this.typedSearch.illegalReasons) this.typedSearch.getResults();
 			const credited = Object.keys(window.BattleMovedex || {}).filter(id =>
 				(window.BattleMovedex[id] as AnyObject).signatureCharacters?.includes(query)
 			) as ID[];
 			if (credited.length) {
-				this.typedSearch!.getResults(this.filters, this.sortCol, this.reverseSort);
 				const rows = credited.map(id => ['move', id] as SearchRow)
 					.filter(row => this.typedSearch!.filter(row, this.filters || []));
 				rows.sort((a, b) => Number(!!this.illegalLabel(a[1] as ID)) - Number(!!this.illegalLabel(b[1] as ID)) ||
@@ -2453,8 +2454,6 @@ class BattleMoveSearch extends BattleTypedSearch<'move'> {
 		}
 		if (dex.gen >= 9 && !isHackmons) {
 			moves = moves.filter(id => !this.isLevel100RewardHidden(id));
-			const exclusions = Dex.getGen9MoveRemovals(species.id);
-			moves = moves.filter(id => !exclusions.includes(id));
 		}
 		if (this.formatType === 'metronome') moves = ['metronome'];
 		if (isSTABmons) {
@@ -2653,7 +2652,7 @@ class BattleMoveSearch extends BattleTypedSearch<'move'> {
 				uselessMoves.push(['move', id as ID]);
 			}
 		}
-		return [
+		const results: SearchRow[] = [
 			...megaMoves,
 			...aevianKingMoves,
 			...aevianAscendanceMoves,
@@ -2662,6 +2661,10 @@ class BattleMoveSearch extends BattleTypedSearch<'move'> {
 			...usableMoves,
 			...uselessMoves,
 		];
+		// Sketch, abilities and form changes can add rows after ordinary learnsets are read.
+		if (dex.gen < 9 || isHackmons) return results;
+		const exclusions = Dex.getGen9MoveRemovals(species.id);
+		return results.filter(([type, id]) => type !== 'move' || !exclusions.includes(id));
 	}
 	filter(row: SearchRow, filters: string[][]) {
 		if (!filters) return true;

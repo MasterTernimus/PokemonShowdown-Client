@@ -12,7 +12,7 @@ describe('Approved shortlist and Burning Rage presentation', () => {
   assert(rows.findIndex(row=>row[1]==='unburden')<special);
   assert(rows.findIndex(row=>row[1]==='aevianrocket')>special);
  });
- it('renders Burning Rage named components in the real ability row and separates Proficient passive context', () => {
+ it('renders Burning Rage named components in the real ability row and separates Ultra Instinct passive context', () => {
   const BattleLog=new Function(fs.readFileSync('play.pokemonshowdown.com/js/battle-log.js','utf8')+'\nreturn BattleLog;')();
   const window={};vm.runInNewContext(fs.readFileSync('play.pokemonshowdown.com/js/search.js','utf8'),{window,jQuery(){},Dex,toID,BattleLog});
   const search=Object.create(window.BattleSearch.prototype);search.renderAll=true;
@@ -21,8 +21,8 @@ describe('Approved shortlist and Burning Rage presentation', () => {
   for(const name of ['Reckless','Rock Head'])assert(ability.desc.includes(name));
   assert.deepEqual(Dex.getAbilityDisplayComponents('burningrage',Dex,['blaze'],'infernape'),['bruteforce','ironfist']);
   assert.deepEqual(Dex.getAbilityDisplayComponents('burningrage',Dex,['ironfist']),['bruteforce']);
-  const context=Dex.getAbilityDisplayDetails(ability,['proficient'],'infernapemega');
-  assert(!context.shortDesc.includes('Proficient'));assert.deepEqual(Dex.species.get('infernapemega').passives,['proficient']);assert(!Dex.getAbilityDisplayComponents(ability.id,Dex,['proficient'],'infernapemega').includes('proficient'));
+  const context=Dex.getAbilityDisplayDetails(ability,['ultrainstinct'],'infernapemega');
+  assert(!context.shortDesc.includes('Ultra Instinct'));assert.deepEqual(Dex.species.get('infernapemega').passives,['ultrainstinct']);assert(!Dex.getAbilityDisplayComponents(ability.id,Dex,['ultrainstinct'],'infernapemega').includes('ultrainstinct'));
   assert.deepEqual(Dex.species.get('infernape').passives,['blaze']);
   for(const id of ['bruteforce','ironfist'])assert(Dex.getAbilityEffects('burningrage').has(id));
   // Existing client search includes delegated effects; runtime field identity is tested on the server.

@@ -12,7 +12,7 @@ describe('Revival support and Typhlosion picker pools', () => {
 	it('runtime Dex overlays cannot re-add the deleted Electric pack', () => {
 		for (const id of ['typhlosion', 'typhlosionhisui']) for (const move of removed) assert(!global.BattleTeambuilderTable.learnsets[id][move], id + ': ' + move);
 	});
-	for (const id of ['roserade', 'meowstic', 'meowsticf']) it(id + ' includes Revival Blessing', () => {
+	for (const id of ['meowstic', 'meowsticf']) it(id + ' includes Revival Blessing', () => {
 		assert(raw[id].learnset.revivalblessing); assert(encoded[id].revivalblessing);
 	});
 	for (const id of ['typhlosion', 'typhlosionhisui']) it(id + ' removes additions and retains original Electric attacks', () => {

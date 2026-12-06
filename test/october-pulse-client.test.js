@@ -25,11 +25,11 @@ describe('October Pulse/Chandelure/bone client parity', () => {
   assert(search.results.some(row => row[0] === 'move' && row[1] === 'recover'));
  });
  it('shows the new Chandelure slots and nested Flash Fire exactly once', () => {
-  assert.deepEqual(Dex.species.get('chandelure').abilities, {0: 'Misaligned Stars', 1: 'Soul Pyre', H: 'Malice Well', S: 'Soul Fire'});
-  assert.deepEqual(Dex.species.get('chandelure').passives, ['soulsiphon']);
+  assert.deepEqual(Dex.species.get('chandelure').abilities, {0: 'Soul Siphon', 1: 'Malice Well', H: 'Haunted Wick', S: 'Soul Fire'});
+  assert.deepEqual(Dex.species.get('chandelure').passives, ['infiltrator']);
   assert(Dex.getAbilityEffects('soulsiphon').has('flashfire'));
   const components = Dex.getAbilityEffects('soulcremation');
-  for (const id of ['flashfire', 'soulsiphon', 'soulpyre', 'malicewell', 'flamebody']) assert(components.has(id));
+  for (const id of ['flashfire', 'soulsiphon', 'hauntedwick', 'malicewell', 'flamebody']) assert(components.has(id));
  });
  it('documents latest Swalot, Camerupt, Substitute and bone mechanics without stale Poison Heal', () => {
   const swalot = Dex.abilities.get('pulsefiltration');

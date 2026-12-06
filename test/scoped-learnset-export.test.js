@@ -1,6 +1,6 @@
 'use strict';
 const assert=require('assert').strict,fs=require('fs');require('./battle.test');
-const {BattleMoveSearch}=new Function(fs.readFileSync('play.pokemonshowdown.com/js/battle-dex-search.js','utf8')+'\nreturn {BattleMoveSearch};')();
+const {BattleMoveSearch,DexSearch}=new Function(fs.readFileSync('play.pokemonshowdown.com/js/battle-dex-search.js','utf8')+'\nreturn {BattleMoveSearch,DexSearch};')();
 const raw=require('../play.pokemonshowdown.com/data/learnsets').BattleLearnsets;
 const pairs=[['feraligatr','aquastep'],['gardevoirmega','darkvoid'],['froslassmega','bleakwindstorm'],['florgeswhite','magicpowder'],['typhlosionhisui','bitterblade'],['aegislashblade','tachyoncutter'],['gengargmax','spectralthief']];
 describe('Scoped Gen9 movepool removal export and ancestor search',()=>{
@@ -10,9 +10,41 @@ describe('Scoped Gen9 movepool removal export and ancestor search',()=>{
   assert.equal(search.canLearn(id,move),false);
   assert(!search.getBaseResults().some(row=>row[0]==='move'&&row[1]===move));
  });
+ it('keeps all fourteen Banette cuts out of the live picker across Mega forms', () => {
+  const cuts = ['bittermalice','crushclaw','eeriespell','flashcannon','iciclespear','ironhead','magicpowder',
+   'meteormash','psychocut','sacredsword','smartstrike','playrough','slash','spectralthief'];
+  for (const species of ['banette','banettemega','banettemegaz']) {
+   const search = new BattleMoveSearch('move', 'gen9dragonsden', {species, item: 'Banettite', moves: []});
+   const moves = new Set(search.getBaseResults().filter(row => row[0] === 'move').map(row => row[1]));
+   for (const move of cuts) {
+    assert(!moves.has(move), species + '/' + move);
+    assert(!global.BattleTeambuilderTable.learnsets[species]?.[move], species + '/' + move);
+    assert.equal(search.canLearn(species, move), false, species + '/' + move);
+   }
+   for (const retained of ['magnetbomb','mirrorshot','ancientpower']) assert(moves.has(retained), species + '/' + retained);
+  }
+ });
+ it('labels an immediately typed Banette cut illegal without needing the unfiltered list first', () => {
+  Object.assign(global, require('../play.pokemonshowdown.com/data/search-index'));
+  global.BattleMovedex = require('../play.pokemonshowdown.com/data/moves').BattleMovedex;
+  for (const species of ['Banette','Banette-Mega','Banette-Mega-Z']) {
+   const search = new DexSearch();
+   search.setType('move', 'gen9dragonsden', {species, item: 'Banettite', moves: []});
+   search.find('Flash Cannon');
+   assert.equal(search.illegalLabel('flashcannon'), 'Illegal', species);
+   search.find('Magnet Bomb');
+   assert.equal(search.illegalLabel('magnetbomb'), null, species);
+  }
+ });
+ it('keeps Natural Gift out of the Sketch picker and Shaymin’s Seed Flare available', () => {
+  for (const [species, move, allowed] of [['smeargle','naturalgift',false],['smeargle','seedflare',false],['shayminsky','seedflare',true]]) {
+   const search = new BattleMoveSearch('move', 'gen9dragonsden', {species, moves: []});
+   assert.equal(search.getBaseResults().some(row => row[0] === 'move' && row[1] === move), allowed, species + '/' + move);
+  }
+ });
  it('keeps the unlisted regional branch and legitimate new cleric access',()=>{
   assert(!Dex.getGen9MoveRemovals('breloomrejuv').includes('barbbarrage'));
-  assert(raw.roserade.learnset.revivalblessing);
+  assert(!raw.roserade.learnset.revivalblessing);
   assert(raw.meowstic.learnset.revivalblessing);
   assert(raw.meowsticf.learnset.revivalblessing);
  });

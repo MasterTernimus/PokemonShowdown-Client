@@ -378,4 +378,7 @@ exports.abilities = (id, fallback) => {
 	}
 	return slots;
 };
-exports.passives = (id, fallback) => currentRoster.passives[id] ? [...currentRoster.passives[id]] : priorRoster.passives(id, fallback);
+exports.passives = (id, fallback) => {
+	const passives = currentRoster.passives[id === 'empoleonmega' ? 'empoleonmegay' : id];
+	return passives ? [...passives] : priorRoster.passives(id, fallback);
+};

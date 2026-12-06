@@ -2034,11 +2034,16 @@ export class PokemonSprite extends Sprite {
 		followme: ['Follow Me', 'good'],
 		instruct: ['Instruct', 'neutral'],
 		beakblast: ['Beak Blast', 'neutral'],
+		rivalmalice: '<span class="good" title="Speed is multiplied by 1.5 while a poisoned opponent is active.">Rival Malice · 1.5× Spe</span> ',
 		plasmacharge: '<span class="neutral" title="One more hit charges the core">⚡&nbsp;1/2</span> ',
-		undertowcharge: ['Undertow 1/2', 'neutral'],
-		undertowready: ['Undertow Ready', 'good'],
-		choruscharge: ['Chorus 1/2', 'neutral'],
-		chorusready: ['Chorus Ready', 'good'],
+		bloodwakecharge:
+			'<span class="neutral" title="A Water or Dark attack that damages a foe or its Substitute builds Bloodwake. First charge: +1 to the higher of Attack or Sp. Atk and heal 1/16 max HP. Charges persist through switching; stat boosts do not.">🦈 Bloodwake 1/2</span> ',
+		bloodwakeready:
+			'<span class="good" title="The second charge also gave +1 Speed and healed 1/16 max HP. The next damaging bite gets 1.3× power and spends Bloodwake, even if it misses or is blocked. The stat boosts from Bloodwake then end.">🦈 Bloodwake Ready</span> ',
+		choruscharge:
+			'<span class="neutral" title="Sound attacks build charges when they damage a foe or its Substitute. The first charge raises the higher attacking stat, and the second raises Speed. Each heals 1/16 max HP. At 2 charges, the next damaging sound attack gets 1.25× power and, if it hits, heals the user and active allies by 1/8 max HP. Charges persist through switching.">Chorus 1/2</span> ',
+		chorusready:
+			'<span class="good" title="The next damaging sound attack gets 1.25× power and spends both charges, even if it misses or is blocked. If it hits, the user and active allies heal 1/8 max HP.">Chorus Ready</span> ',
 		calderacharge: '<span class="neutral" title="One more opposing attack charges the caldera">Caldera 1/2</span> ',
 		calderaready: '<span class="good" title="Next Fire or Ground attack: 1.35× power">Caldera Ready</span> ',
 		plasmacoreready: '<span class="good" title="Next Fire or Electric attack: 1.30× power">⚡&nbsp;Ready</span> ',

@@ -18,10 +18,10 @@ describe('Requested audit follow-up client data', () => {
    assert(move.desc.includes('1/4')); assert(!move.desc.includes('1/8'));
   });
  }
- it('Venam ability exposes Shed Skin in effective component and prose metadata', () => {
-  assert(Dex.getAbilityEffects('venamskiss').has('shedskin'));
-  assert(Dex.getAbilityDisplayComponents('venamskiss').includes('shedskin'));
-  assert(Dex.abilities.get('venamskiss').desc.includes('Shed Skin'));
+ it('Rival Malice exposes Shed Skin in effective component and prose metadata', () => {
+  assert(Dex.getAbilityEffects('rivalmalice').has('shedskin'));
+  assert(Dex.getAbilityDisplayComponents('rivalmalice').includes('shedskin'));
+  assert(Dex.abilities.get('rivalmalice').desc.includes('Shed Skin'));
  });
  it('Rousing Feast keeps Gluttony and exposes Cud Chew', () => {
   const effects = Dex.getAbilityEffects('rousingfeast');

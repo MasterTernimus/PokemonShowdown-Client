@@ -4062,8 +4062,8 @@ const BattleFieldMoveRules = {
 	coil: {
 		onModifyMove(move) {
 			if (
-				this.field.isTerrain('grassyterrain') ||
-				this.field.isTerrain('dragonsdenterrain')
+				this.field.isTerrain(['grassyterrain', 'dragonsdenterrain']) ||
+				this.field.isAura('grassyterrain')
 			) {
 				move.boosts = {
 					atk: 2,

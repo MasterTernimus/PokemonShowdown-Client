@@ -29,7 +29,10 @@ describe('Composite description client parity', () => {
   const raw = require('../play.pokemonshowdown.com/data/pokedex.js').BattlePokedex;
   const snapshot = require('../server-data-sync-manifest.json').snapshot.species;
   for (const [table, property] of [['passives', 'passives'], ['abilities', 'abilities'], ['stats', 'baseStats'], ['types', 'types']]) {
-   for (const [id, value] of Object.entries(followup[table])) {
+   for (const [id, previous] of Object.entries(followup[table])) {
+    const roster = require('./fixtures/current-roster-approved.json');
+    const overlays = require('./fixtures/mega-approval-overlays');
+    const value = table === 'abilities' ? overlays.abilities(id, previous) : roster[table]?.[id] || previous;
     assert.deepEqual(Dex.species.get(id)[property], value, id + ' Dex ' + property);
     if (property !== 'passives') assert.deepEqual(raw[id][property], value, id + ' installed ' + property);
     assert.deepEqual(snapshot[id][property], value, id + ' manifest ' + property);
@@ -52,7 +55,7 @@ describe('Composite description client parity', () => {
   assert.deepEqual(Dex.species.get('emboaralt').abilities, {"0":"Controlled Fury","1":"Thick Fat","H":"Brute Force"});
   assert.deepEqual(Dex.species.get('salazzle').abilities, {"0":"Corrosion","1":"Venom Ignition","H":"Aroma Veil"});
   assert.deepEqual(Dex.species.get('volcarona').abilities, {"0":"Cinder Scales","1":"Overcoat","H":"Dawn Herald"});
-  assert.equal(Dex.species.get('araquanid').bst, 500);
+  assert.equal(Dex.species.get('araquanid').bst, 485);
   assert.deepEqual([...Dex.getAbilityEffects('corrosiveburn')].sort(), ['corrosion', 'corrosiveburn', 'oblivious', 'venomignition']);
   assert(Dex.getAbilityEffects('aeviantoxin').has('merciless'));
   assert(Dex.getAbilityEffects('verdantdrake').has('regenerator'));

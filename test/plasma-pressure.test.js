@@ -107,10 +107,10 @@ describe('Plasma Eruption client parity', () => {
 	const power = id => tips.getMoveBasePower(Dex.moves.get(id), Dex.moves.get(id).type, new ModifiableValue(battle, p, own), q).value;
 	const start = name => battle.runMinor(['-start', 'p1a: Mew', name], {});
 	const end = name => battle.runMinor(['-end', 'p1a: Mew', name], {});
-	it('exports Fire/Electric Mega Typhlosion with Proficient and the restored ability', () => {
+	it('exports Fire/Electric Mega Typhlosion with Galvanize and the restored ability', () => {
 		const s = Dex.species.get('typhlosionmega');
 		assert.deepEqual(Array.from(s.types), ['Fire', 'Electric']);
-		assert.equal(s.abilities[0], 'Plasma Eruption'); assert.deepEqual(Array.from(s.passives), ['proficient']);
+		assert.equal(s.abilities[0], 'Plasma Eruption'); assert.deepEqual(Array.from(s.passives), ['galvanize']);
 		assert.equal(s.baseStats.atk, 127); assert.equal(s.baseStats.spa, 137);
 		assert(Dex.abilities.get('plasmaeruption').desc.includes('1.30× power and restores 1/8 max HP'));
 		assert(Dex.abilities.get('plasmaeruption').desc.includes('second gives +1 Speed and readies the core'));
