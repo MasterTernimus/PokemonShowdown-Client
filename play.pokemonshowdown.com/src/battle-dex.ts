@@ -163552,8 +163552,8 @@ Object.assign(CUSTOM_MOVE_UPDATES, {
 			"heal": 1,
 			"metronome": 1,
 		},
-		"desc": "The user recovers 1/2 the HP lost by the target, rounded half up. If Big Root is held by the user, the HP recovered is 1.3x normal, rounded half down.",
-		"shortDesc": "User recovers 50% of the damage dealt.",
+		"desc": "The user recovers 3/4 the HP lost by the target, rounded half up. If Big Root is held by the user, the HP recovered is 1.3x normal, rounded half down.",
+		"shortDesc": "User recovers 75% of the damage dealt.",
 		"hasSheerForceBoost": false,
 	},
 	"megahorn": {
@@ -164141,8 +164141,8 @@ Object.assign(CUSTOM_MOVE_UPDATES, {
 		"num": 429,
 		"type": "Steel",
 		"category": "Special",
-		"basePower": 65,
-		"accuracy": 85,
+		"basePower": 70,
+		"accuracy": 100,
 		"critRatio": 1,
 		"pp": 10,
 		"priority": 0,
@@ -164152,16 +164152,8 @@ Object.assign(CUSTOM_MOVE_UPDATES, {
 			"mirror": 1,
 			"metronome": 1,
 		},
-		"desc": "Has a 30% chance to lower the target's accuracy by 1 stage.",
-		"shortDesc": "30% chance to lower the target's accuracy by 1.",
-		"secondaries": [
-			{
-				"chance": 30,
-				"boosts": {
-					"accuracy": -1,
-				},
-			},
-		],
+		"desc": "Breaks Light Screen on the target's side before dealing damage.",
+		"shortDesc": "Breaks Light Screen before dealing damage.",
 		"hasSheerForceBoost": false,
 	},
 	"mist": {
@@ -172190,7 +172182,7 @@ Object.assign(CUSTOM_MOVE_UPDATES, {
 		"num": 537,
 		"type": "Bug",
 		"category": "Physical",
-		"basePower": 65,
+		"basePower": 75,
 		"accuracy": 100,
 		"critRatio": 1,
 		"pp": 20,
@@ -172202,14 +172194,8 @@ Object.assign(CUSTOM_MOVE_UPDATES, {
 			"mirror": 1,
 			"metronome": 1,
 		},
-		"desc": "Has a 30% chance to make the target flinch. Damage doubles and no accuracy check is done if the target has used Minimize while active.",
-		"shortDesc": "30% chance to make the target flinch.",
-		"secondaries": [
-			{
-				"chance": 30,
-				"volatileStatus": "flinch",
-			},
-		],
+		"desc": "Clears one layer of Spikes from the user’s side after damaging a target or its Substitute. Damage doubles and no accuracy check is done if the target has used Minimize while active.",
+		"shortDesc": "A damaging hit clears one layer of Spikes from the user’s side.",
 		"hasSheerForceBoost": false,
 	},
 	"steelbeam": {

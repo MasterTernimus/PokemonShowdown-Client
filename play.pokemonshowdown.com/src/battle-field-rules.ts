@@ -4715,17 +4715,6 @@ const BattleFieldMoveRules = {
 		base: {critRatio: 1},
 		uncertain: false,
 	},
-	mirrorshot: {
-		onModifyMove(move) {
-			if (this.field.isTerrain('mirrorarenaterrain')) {
-				move.boosts = {
-					accuracy: -1,
-				};
-			}
-		},
-		base: {secondaries: [{chance: 30, boosts: {accuracy: -1}}], critRatio: 1},
-		uncertain: false,
-	},
 	mistyexplosion: {
 		onBasePower(basePower, source, target) {
 			if (
