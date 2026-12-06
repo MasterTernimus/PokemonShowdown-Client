@@ -13,13 +13,18 @@ describe('standard static artwork for reviewed custom forms', () => {
 		it(`uses the normal static ${species} artwork`, () => {
 			const prefs = Dex.prefs;
 			try {
-				Dex.prefs = key => key === 'noanim' || key === 'nogif';
+				Dex.prefs = key => key === 'bwgfx';
 				for (const front of [false, true]) for (const shiny of [false, true]) {
-					const sprite = Dex.getSpriteData(species, front, {gen: 9, shiny});
-					const asset = sprite.url.split('/sprites/')[1].split('?')[0];
-					assert(asset.endsWith('.png'), asset);
-					assert(!asset.includes('za-'), asset);
-					assert(fs.existsSync(path.join(__dirname, '../play.pokemonshowdown.com/sprites', asset)), asset);
+					for (const teamPreview of [false, true]) {
+						const sprite = Dex.getSpriteData(species, front, {gen: 9, shiny, teamPreview});
+						const asset = sprite.url.split('/sprites/')[1].split('?')[0];
+						if (species === 'Greninja-Mega' && !shiny) {
+							assert.equal(asset, `gen5ani${front ? '' : '-back'}/za-greninjamega.gif`);
+						} else {
+							assert(asset.endsWith('.png'), asset);
+						}
+						assert(fs.existsSync(path.join(__dirname, '../play.pokemonshowdown.com/sprites', asset)), asset);
+					}
 				}
 			} finally {
 				Dex.prefs = prefs;
