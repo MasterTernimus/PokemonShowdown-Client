@@ -19,7 +19,7 @@ describe('Reborn character move presentation', () => {
 	it('previews the leading Tri Attack beam from the visible foe typing', () => {
 		global.BattleTypeChart = require('../play.pokemonshowdown.com/data/typechart').BattleTypeChart;
 		const {tips, value} = setup();
-		for (const [types, expected] of [['Bug/Steel', 'Fire'], ['Dragon/Ground', 'Ice'], ['Water/Flying', 'Electric'], ['Grass', 'Normal'], ['Ghost', 'Normal']]) {
+		for (const [types, expected] of [['Bug/Steel', 'Fire'], ['Dragon/Ground', 'Ice'], ['Water/Flying', 'Electric'], ['Water', 'Normal'], ['Steel', 'Normal'], ['Ground', 'Normal'], ['Grass', 'Normal'], ['Ghost', 'Normal']]) {
 			battle.p2.active[0].volatiles.typechange = ['typechange', types];
 			assert.equal(tips.getMoveType(Dex.moves.get('triattack'), value())[0], expected);
 		}

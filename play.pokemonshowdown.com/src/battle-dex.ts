@@ -129061,6 +129061,7 @@ const CUSTOM_ABILITY_DISPLAY_COMPONENTS: {[id: string]: string[]} = {
 	"calderacore": [
 		"magmaarmor",
 		"drought",
+		"solidrock",
 	],
 	"speedboost": [],
 	"spicyspray": [],
@@ -134189,8 +134190,8 @@ Object.assign(CUSTOM_ABILITY_UPDATES, {
 		"name": "Caldera Core",
 		"num": 10039,
 		"gen": 9,
-		"desc": "Drought and Magma Armor. On entry, summons sun for 5 turns, or 8 with Heat Rock. Prevents freezing outside Cold Eclipse and cures freeze. Incoming Water and Ice attacks use half the attacker's offensive stat. Dragon's Den and Infernal Eclipse block Fire moves. On Dragon's Den, Volcanic or Infernal Eclipse entry, gains +1 Defense and Sp. Def. Surviving an opposing attack that damages its HP builds one Caldera charge, once per move. The first charge raises the higher of Attack or Sp. Atk by 1 stage and heals 1/16 max HP; the second raises Speed by 1 stage, heals another 1/16, and readies the eruption. Its next damaging Fire or Ground move has 1.35× power and heals 1/8 max HP if it damages a foe or its Substitute. Using that move spends both charges and removes the stat stages Caldera granted, even if it misses or is blocked. Switching banks the charges but stat boosts reset normally. Losing the ability clears active charges.",
-		"shortDesc": "Drought + Magma Armor; surviving hits build offense, Speed and healing for a Fire/Ground eruption.",
+		"desc": "Drought and Magma Armor. On entry, summons sun for 5 turns, or 8 with Heat Rock. Prevents freezing outside Cold Eclipse and cures freeze. Incoming Water and Ice attacks use half the attacker's offensive stat. Dragon's Den and Infernal Eclipse block Fire moves. On Dragon's Den, Volcanic or Infernal Eclipse entry, gains +1 Defense and Sp. Def. Solid Rock reduces attack damage by 10%, or 32.5% against super-effective hits, on fields that allow its protection. Surviving an opposing attack that damages its HP builds one Caldera charge, once per move. The first charge raises the higher of Attack or Sp. Atk by 1 stage and heals 1/16 max HP; the second raises Speed by 1 stage, heals another 1/16, and readies the eruption. Its next damaging Fire or Ground move has 1.35× power and heals 1/8 max HP if it damages a foe or its Substitute. Using that move spends both charges and removes the stat stages Caldera granted, even if it misses or is blocked. Switching banks the charges but stat boosts reset normally. Losing the ability clears active charges.",
+		"shortDesc": "Drought, Magma Armor and Solid Rock. Surviving hits charge a Fire/Ground eruption.",
 		"rating": 4.5,
 		"flags": {
 			"breakable": 1,
@@ -174531,8 +174532,8 @@ Object.assign(CUSTOM_MOVE_UPDATES, {
 			"mirror": 1,
 			"metronome": 1,
 		},
-		"desc": "Uses Fire, Ice or Electric if one is the unique strongest super-effective type against the chosen target. Otherwise it stays Normal. On hit, it has a 20% chance to burn (Fire), freeze (Ice), or paralyze (Electric). The Normal hit picks one of the three at random. In Free-for-All the same beam hits all adjacent foes at full power.",
-		"shortDesc": "Best unique Fire/Ice/Electric weakness, else Normal. 20% status.",
+		"desc": "Uses Fire, Ice or Electric only if it is the unique strongest weakness of the chosen target and hits for at least 4×. Otherwise it stays Normal. On hit, it has a 20% chance to burn (Fire), freeze (Ice), or paralyze (Electric). The Normal hit picks one of the three at random. In Free-for-All the same beam hits all adjacent foes at full power.",
+		"shortDesc": "Uses the sole best Fire/Ice/Electric type at 4× or more, else Normal. 20% status.",
 		"secondaries": [
 			{
 				"chance": 20,
@@ -176935,6 +176936,7 @@ Object.assign(CUSTOM_ABILITY_COMPONENT_OVERRIDES, {
 	"calderacore": [
 		"magmaarmor",
 		"drought",
+		"solidrock",
 	],
 	"canopyarcher": [
 		"scrappy",
@@ -180070,6 +180072,7 @@ const SERVER_ABILITY_COMPONENTS: {[id: string]: readonly string[]} = {
 	"calderacore": [
 		"magmaarmor",
 		"drought",
+		"solidrock",
 	],
 	"canopyarcher": [
 		"scrappy",
@@ -185373,14 +185376,12 @@ const SERVER_GEN9_LEARNSET_EXCLUSIONS: {[id: string]: readonly string[]} = {
 		"naturalgift",
 		"seedflare",
 		"psyblade",
-		"sacredsword",
 	],
 	"haxorusmega": [
 		"mightycleave",
 		"naturalgift",
 		"seedflare",
 		"psyblade",
-		"sacredsword",
 	],
 	"meganium": [
 		"magicpowder",
@@ -188641,17 +188642,14 @@ const SERVER_GEN9_LEARNSET_EXCLUSIONS: {[id: string]: readonly string[]} = {
 	"bronzong": [
 		"naturalgift",
 		"seedflare",
-		"triattack",
 	],
 	"bronzongmega": [
 		"naturalgift",
 		"seedflare",
-		"triattack",
 	],
 	"bronzongrejuv": [
 		"naturalgift",
 		"seedflare",
-		"triattack",
 	],
 	"bonsly": [
 		"naturalgift",

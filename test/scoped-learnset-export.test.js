@@ -4,6 +4,20 @@ const {BattleMoveSearch,DexSearch}=new Function(fs.readFileSync('play.pokemonsho
 const raw=require('../play.pokemonshowdown.com/data/learnsets').BattleLearnsets;
 const pairs=[['feraligatr','aquastep'],['gardevoirmega','darkvoid'],['froslassmega','bleakwindstorm'],['florgeswhite','magicpowder'],['typhlosionhisui','bitterblade'],['aegislashblade','tachyoncutter'],['gengargmax','spectralthief']];
 describe('Scoped Gen9 movepool removal export and ancestor search',()=>{
+ it('offers the restored Bronzong and Haxorus moves in the field teambuilder', () => {
+  const bronzongMoves = [
+   'afteryou', 'assurance', 'eerieimpulse', 'icebeam', 'magicalleaf', 'magiccoat', 'magicroom', 'mefirst',
+   'mirrorbeam', 'mirrorcoat', 'mirrorshot', 'reflecttype', 'roleplay', 'selfdestruct', 'shockwave', 'snatch',
+   'snowscape', 'synchronoise', 'terrainpulse', 'thunderwave', 'torment', 'triattack', 'waterpulse',
+  ];
+  for (const species of ['bronzong', 'bronzongmega', 'bronzongrejuv', 'haxorus', 'haxorusmega']) {
+   const search = new BattleMoveSearch('move', 'gen9dragonsden', {species, moves: []});
+   const moves = new Set(search.getBaseResults().filter(row => row[0] === 'move').map(row => row[1]));
+   for (const move of species.startsWith('bronzong') ? bronzongMoves : ['sacredsword']) {
+    assert(search.canLearn(species, move) && moves.has(move), species + '/' + move);
+   }
+  }
+ });
  it('shows only the matching seasonal coverage move on each Sawsbuck', () => {
   const seasons = {sawsbuck: 'aquastep', sawsbucksummer: 'blazekick', sawsbuckautumn: 'earthquake', sawsbuckwinter: 'tripleaxel'};
   for (const [species, seasonalMove] of Object.entries(seasons)) {

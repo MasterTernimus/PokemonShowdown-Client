@@ -2201,7 +2201,7 @@ class BattleTooltips {
 			} else if (move.id === 'magnetbomb' && !foe.isGrounded()) {
 				if (this.typeMatchupScore('Electric', foe) > this.typeMatchupScore('Steel', foe)) moveType = 'Electric';
 			} else if (move.id === 'triattack') {
-				let best = 0;
+				let best = 1;
 				for (const type of ['Fire', 'Ice', 'Electric'] as const) {
 					const score = this.typeMatchupScore(type, foe);
 					if (score > best) {
