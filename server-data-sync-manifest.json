@@ -1,8 +1,8 @@
 {
-	"sourceHead": "c34acac537a2276ae635615399f300da1b3f4f64",
+	"sourceHead": "7e0082f3cc39dd522c00d72df0e242ae19970574",
 	"base": "06fca838c",
-	"builtSourceFingerprint": "d857576e2afea5dbc75d1c12d261d45824254866d54332ccc28716d4ffdea045",
-	"sourceDataSHA256": "b7f77e0513e101a655986496d089abad3c21b3c834fd57a28c54b47a26cd739b",
+	"builtSourceFingerprint": "f425e6c12ab33e2304043f2ff051a0a29c6c712e714b84c85094c7498e2df293",
+	"sourceDataSHA256": "fc672e147944f91beffd9e1f0b4d22110779582a11fd114a0592c9adf0c5cb05",
 	"files": [
 		"data/abilities.ts",
 		"data/ability-components.ts",
@@ -25181,7 +25181,7 @@
 			"pidgeot": {
 				"abilities": {
 					"0": "Updraft",
-					"1": "Gale Wings",
+					"1": "Infiltrator",
 					"H": "Wind Power"
 				},
 				"baseStats": {
@@ -25197,7 +25197,7 @@
 					"Flying"
 				],
 				"passives": [
-					"keeneye"
+					"galewings"
 				],
 				"replaceAbilities": true
 			},
@@ -39469,7 +39469,7 @@
 				"name": "Atrocity",
 				"num": 10126,
 				"gen": 9,
-				"desc": "Eligible Normal moves become Dragon and gain 1.2× power, or 1.5× on Dragon's Den and Fairy Tale. Prevents other Pokemon's accuracy drops and ignores evasion boosts. Reveals opposing Illusions on activation. Mirror Arena entry gives +1 accuracy and Laser Focus. Prevents freezing outside Cold Eclipse and cures freeze. Incoming Water and Ice attacks use half the attacker's offensive stat. Dragon's Den and Infernal Eclipse block Fire moves. On Dragon's Den, Volcanic or Infernal Eclipse entry, gains +1 Defense and Sp. Def.",
+				"desc": "Eligible Normal moves become Dragon and gain 1.2× power, or 1.5× on Dragon's Den and Fairy Tale. Unnerve prevents opposing Berries and field Seeds. On Cold Eclipse entry it lowers opposing Speed by one stage. Prevents freezing outside Cold Eclipse and cures freeze. Incoming Water and Ice attacks use half the attacker's offensive stat. Dragon's Den and Infernal Eclipse block Fire moves. On Dragon's Den, Volcanic or Infernal Eclipse entry, gains +1 Defense and Sp. Def.",
 				"shortDesc": "Blazing Monarch + Magma Armor.",
 				"rating": 5,
 				"flags": {},
@@ -40190,7 +40190,7 @@
 				"name": "Blazing Crown",
 				"num": 10023,
 				"gen": 9,
-				"desc": "On entry, lowers adjacent foes Attack by 1 under normal Intimidate rules. Blazing Monarch converts eligible Normal moves to Dragon with 1.2x power, or 1.5x on Dragon's Den and Fairy Tale. Keen Eye prevents opposing accuracy drops, ignores evasion boosts and reveals Illusions. Levitate grants normal airborne Ground and grounded-hazard protection. Has one 20% attack-damage reduction. New World, Cold Eclipse and Starlight Arena retain 1.5x move power. All moves have 1.1x accuracy.",
+				"desc": "On entry, lowers adjacent foes Attack by 1 under normal Intimidate rules. Blazing Monarch converts eligible Normal moves to Dragon with 1.2x power, or 1.5x on Dragon's Den and Fairy Tale. Unnerve prevents opposing Berries and field Seeds. Levitate grants normal airborne Ground and grounded-hazard protection. Has one 20% attack-damage reduction. New World, Cold Eclipse and Starlight Arena retain 1.5x move power. All moves have 1.1x accuracy.",
 				"shortDesc": "Intimidate + Blazing Monarch + Levitate; all moves have 1.1x accuracy.",
 				"rating": 4.5,
 				"flags": {
@@ -51605,8 +51605,8 @@
 				"name": "Blazing Monarch",
 				"num": 10139,
 				"gen": 9,
-				"desc": "Eligible Normal moves become Dragon and gain 1.2× power, or 1.5× on Dragon's Den and Fairy Tale. Prevents other Pokemon's accuracy drops and ignores evasion boosts. Reveals opposing Illusions on activation. Mirror Arena entry gives +1 accuracy and Laser Focus.",
-				"shortDesc": "Dragonize + Keen Eye.",
+				"desc": "Eligible Normal moves become Dragon and gain 1.2× power, or 1.5× on Dragon's Den and Fairy Tale. Unnerve prevents opposing Berries and field Seeds. On Cold Eclipse entry it lowers opposing Speed by one stage.",
+				"shortDesc": "Dragonize + Unnerve.",
 				"rating": 4,
 				"flags": {
 					"breakable": 1
@@ -90912,7 +90912,7 @@
 			"unaware": [],
 			"unboundblaze": [
 				"dragonize",
-				"keeneye"
+				"unnerve"
 			],
 			"unboundspirit": [
 				"vitalspirit"
@@ -92267,7 +92267,7 @@
 			],
 			"unboundblaze": [
 				"dragonize",
-				"keeneye"
+				"unnerve"
 			],
 			"innardsout": [],
 			"innerfocus": [],

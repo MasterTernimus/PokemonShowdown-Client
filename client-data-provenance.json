@@ -1,9 +1,9 @@
 {
-  "sourceHead": "c34acac537a2276ae635615399f300da1b3f4f64",
-  "sourceDataSHA256": "b7f77e0513e101a655986496d089abad3c21b3c834fd57a28c54b47a26cd739b",
-  "builtSourceFingerprint": "d857576e2afea5dbc75d1c12d261d45824254866d54332ccc28716d4ffdea045",
+  "sourceHead": "7e0082f3cc39dd522c00d72df0e242ae19970574",
+  "sourceDataSHA256": "fc672e147944f91beffd9e1f0b4d22110779582a11fd114a0592c9adf0c5cb05",
+  "builtSourceFingerprint": "f425e6c12ab33e2304043f2ff051a0a29c6c712e714b84c85094c7498e2df293",
   "outputs": {
-    "data/abilities.js": "860d9a9d1d8f8f647cc7f8f21c06b6ee4623bc4b6b9c20d58f521e4a291d7628",
+    "data/abilities.js": "d68032159cf0bd0c33412bb3026f00511a5ebc048332f75d3b450740ecf3b00a",
     "data/aliases.js": "f5ae2b68bef8b5427e785d69c8023a64c3e065cede2fce8a2b2a4b3e5b267b23",
     "data/formats-data.js": "2dd21428caff3363c9f8fee18e4589c591f30e64edaf9b482af833890bccfa2b",
     "data/formats.js": "5e79faf00d618350f3a3500c36f69e18b0b36827ba718895fee387d360310018",
@@ -14,7 +14,7 @@
     "data/moves.js": "dca79e64239661c89ef69ca517a51e8f95a5bf6d51c03e7d5d88606e5ba8b6a6",
     "data/pokedex-mini-bw.js": "793b3f68862d5383e3c03df2cd43e799d08fd677bdaf31ed86cdd1e4077247eb",
     "data/pokedex-mini.js": "67109c76fd5e401621fc85c209d78f36d3a4bc7f1866559d9569ffc2aee38226",
-    "data/pokedex.js": "ccefc63cd53180a70115cbab147285008c6eafa731048b019b311b9b7ca3c40d",
+    "data/pokedex.js": "066ea22a4b099893a3aa8068dfef0cab70463b36e98d3a95c327722a6acf9b94",
     "data/search-index.js": "a0cd6c6a3f1e3a1281b12bed5ee7430a28a30edccd36eb3da7d1b5d813dabbb9",
     "data/teambuilder-tables.js": "f2248e67e39da53c4c4bceaa834ca2e2457b8e62e5227943c179be57b7dc9bae",
     "data/text-afd.js": "ad7aa4f4e2ab22178221a36969b9ae849e350c59edde865271deeb543ca3bf6e",
