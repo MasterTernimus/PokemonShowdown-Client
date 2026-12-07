@@ -1,8 +1,8 @@
 {
-	"sourceHead": "7e0082f3cc39dd522c00d72df0e242ae19970574",
+	"sourceHead": "62fbe3f415ff2eea5d4b3d43b209b75fbb6a3a07",
 	"base": "06fca838c",
-	"builtSourceFingerprint": "f425e6c12ab33e2304043f2ff051a0a29c6c712e714b84c85094c7498e2df293",
-	"sourceDataSHA256": "fc672e147944f91beffd9e1f0b4d22110779582a11fd114a0592c9adf0c5cb05",
+	"builtSourceFingerprint": "3d42dde2115e8ea828a1a60853812736d61a322185bb24940cc723de2612c4fd",
+	"sourceDataSHA256": "c2ca893b52035f36cea4a0e40a03aee237bf806f4406bf53d676d41bc98cfa41",
 	"files": [
 		"data/abilities.ts",
 		"data/ability-components.ts",
@@ -32,6 +32,7 @@
 		"data/field-guide.ts",
 		"data/fire-emblem-signatures.ts",
 		"data/hoenn-mastery.ts",
+		"data/hydreigon-approved.ts",
 		"data/items.ts",
 		"data/jackpot-salvation.ts",
 		"data/kalos-ripostes.ts",
@@ -39469,7 +39470,7 @@
 				"name": "Atrocity",
 				"num": 10126,
 				"gen": 9,
-				"desc": "Eligible Normal moves become Dragon and gain 1.2× power, or 1.5× on Dragon's Den and Fairy Tale. Unnerve prevents opposing Berries and field Seeds. On Cold Eclipse entry it lowers opposing Speed by one stage. Prevents freezing outside Cold Eclipse and cures freeze. Incoming Water and Ice attacks use half the attacker's offensive stat. Dragon's Den and Infernal Eclipse block Fire moves. On Dragon's Den, Volcanic or Infernal Eclipse entry, gains +1 Defense and Sp. Def.",
+				"desc": "Eligible Normal moves become Dragon and gain 1.2× power, or 1.5× on Dragon's Den and Fairy Tale. When an attack takes it from above half HP to half or less, gains +1 Attack and Sp. Atk after the move. On Dragon's Den, its higher Attack or Sp. Atk rises by 1 on entry and by 2 when an attack crosses half HP. Ties favor Sp. Atk. Prevents freezing outside Cold Eclipse and cures freeze. Incoming Water and Ice attacks use half the attacker's offensive stat. Dragon's Den and Infernal Eclipse block Fire moves. On Dragon's Den, Volcanic or Infernal Eclipse entry, gains +1 Defense and Sp. Def.",
 				"shortDesc": "Blazing Monarch + Magma Armor.",
 				"rating": 5,
 				"flags": {},
@@ -39804,8 +39805,8 @@
 				"name": "Berserk",
 				"num": 201,
 				"gen": 7,
-				"desc": "When an attack takes it from above half HP to half or less, gains +1 Attack and Sp. Atk after the move. On Dragon's Den, entering grants +1 Sp. Atk, and the half-HP trigger gives +2 Sp. Atk instead.",
-				"shortDesc": "Crossing half HP: +1 Atk/Sp. Atk. Dragon’s Den: +1 Sp. Atk on entry, +2 at half HP.",
+				"desc": "When an attack takes it from above half HP to half or less, gains +1 Attack and Sp. Atk after the move. On Dragon's Den, its higher Attack or Sp. Atk rises by 1 on entry and by 2 when an attack crosses half HP. Ties favor Sp. Atk.",
+				"shortDesc": "Crossing half HP: +1 Atk/Sp. Atk. Dragon’s Den: +1 higher offense on entry, +2 on crossing half HP.",
 				"rating": 2,
 				"flags": {},
 				"isNonstandard": null
@@ -40190,7 +40191,7 @@
 				"name": "Blazing Crown",
 				"num": 10023,
 				"gen": 9,
-				"desc": "On entry, lowers adjacent foes Attack by 1 under normal Intimidate rules. Blazing Monarch converts eligible Normal moves to Dragon with 1.2x power, or 1.5x on Dragon's Den and Fairy Tale. Unnerve prevents opposing Berries and field Seeds. Levitate grants normal airborne Ground and grounded-hazard protection. Has one 20% attack-damage reduction. New World, Cold Eclipse and Starlight Arena retain 1.5x move power. All moves have 1.1x accuracy.",
+				"desc": "On entry, lowers adjacent foes Attack by 1 under normal Intimidate rules. Blazing Monarch converts eligible Normal moves to Dragon with 1.2x power, or 1.5x on Dragon's Den and Fairy Tale. Crossing half HP from an attack raises Attack and Sp. Atk by one stage. On Dragon’s Den, its higher Attack or Sp. Atk rises by 1 on entry and by 2 on crossing half HP. Levitate grants normal airborne Ground and grounded-hazard protection. Has one 20% attack-damage reduction. New World, Cold Eclipse and Starlight Arena retain 1.5x move power. All moves have 1.1x accuracy.",
 				"shortDesc": "Intimidate + Blazing Monarch + Levitate; all moves have 1.1x accuracy.",
 				"rating": 4.5,
 				"flags": {
@@ -43707,7 +43708,7 @@
 				"name": "Helios",
 				"num": 10402,
 				"gen": 9,
-				"desc": "On entry, it summons harsh sunlight. Its moves ignore opposing Abilities. Berserk raises Attack and Sp. Atk by 1 when an attack crosses half HP. On Dragon's Den, it instead gains +1 Sp. Atk on entry and +2 Sp. Atk on crossing half HP. Swift Swim doubles its Speed in rain, Water Surface, Murkwater Surface, Underwater, or Midnight Zone.",
+				"desc": "On entry, it summons harsh sunlight. Its moves ignore opposing Abilities. Berserk raises Attack and Sp. Atk by 1 when an attack crosses half HP. On Dragon's Den, its higher Attack or Sp. Atk rises by 1 on entry and by 2 on crossing half HP. Swift Swim doubles its Speed in rain, Water Surface, Murkwater Surface, Underwater, or Midnight Zone.",
 				"shortDesc": "On entry, it summons harsh sunlight. Its moves ignore opposing Abilities.",
 				"rating": 5,
 				"flags": {},
@@ -50375,7 +50376,7 @@
 				"name": "Strings of Ruin",
 				"num": 11722,
 				"gen": 9,
-				"desc": "Full local Berserk and Duskilate. Surviving a move crossing half HP grants +1 Attack and Sp. Atk; on Dragon’s Den, entering grants +1 Sp. Atk and crossing half HP grants +2 Sp. Atk instead. Each damaging hit independently has a 30% chance (50% on Dragon’s Den) to double base power, except Fickle Beam uses only its own all-out roll.",
+				"desc": "Full local Berserk and Duskilate. Surviving a move crossing half HP grants +1 Attack and Sp. Atk; on Dragon’s Den, its higher Attack or Sp. Atk rises by 1 on entry and by 2 on crossing half HP. Each damaging hit independently has a 30% chance (50% on Dragon’s Den) to double base power, except Fickle Beam uses only its own all-out roll.",
 				"shortDesc": "Berserk + Duskilate; 30% double power per hit, except Fickle Beam.",
 				"rating": 5,
 				"flags": {},
@@ -51605,8 +51606,8 @@
 				"name": "Blazing Monarch",
 				"num": 10139,
 				"gen": 9,
-				"desc": "Eligible Normal moves become Dragon and gain 1.2× power, or 1.5× on Dragon's Den and Fairy Tale. Unnerve prevents opposing Berries and field Seeds. On Cold Eclipse entry it lowers opposing Speed by one stage.",
-				"shortDesc": "Dragonize + Unnerve.",
+				"desc": "Eligible Normal moves become Dragon and gain 1.2× power, or 1.5× on Dragon's Den and Fairy Tale. When an attack takes it from above half HP to half or less, gains +1 Attack and Sp. Atk after the move. On Dragon's Den, its higher Attack or Sp. Atk rises by 1 on entry and by 2 when an attack crosses half HP. Ties favor Sp. Atk.",
+				"shortDesc": "Dragonize + Berserk.",
 				"rating": 4,
 				"flags": {
 					"breakable": 1
@@ -52237,7 +52238,7 @@
 				"name": "Void Tyrant",
 				"num": 10179,
 				"gen": 9,
-				"desc": "Eligible single-target attacks hit three times. In singles and doubles, native variable multi-hit moves use their maximum hit count, keeping native per-hit accuracy and damage. Remaining native hits can continue into another living opposing active Pokemon after a KO at 70% damage. Excludes non-FFA spread, charge, delayed, Z/Max and extra-hit-barred moves. Follow-ups deal 30% damage, retargeting another living opposing active Pokemon after a KO. In FFA, single-target moves hit all foes at 1.3x power; spread moves hit all foes three times with 30% follow-ups. Full-power spread stays full power. Moves have 1.2x power on Dragon's Den. When an attack takes it from above half HP to half or less, gains +1 Attack and Sp. Atk after the move. On Dragon's Den, this trigger gives +2 Sp. Atk instead. Once per battle, after Draco Meteor applies its Sp. Atk drops, restores all negative stat stages to zero after the entire attack finishes. Positive stages remain.",
+				"desc": "Eligible single-target attacks hit three times. In singles and doubles, native variable multi-hit moves use their maximum hit count, keeping native per-hit accuracy and damage. Remaining native hits can continue into another living opposing active Pokemon after a KO at 70% damage. Excludes non-FFA spread, charge, delayed, Z/Max and extra-hit-barred moves. Follow-ups deal 30% damage, retargeting another living opposing active Pokemon after a KO. In FFA, single-target moves hit all foes at 1.3x power; spread moves hit all foes three times with 30% follow-ups. Full-power spread stays full power. Moves have 1.2x power on Dragon's Den. When an attack takes it from above half HP to half or less, gains +1 Attack and Sp. Atk after the move. On Dragon's Den, this trigger raises the higher of Attack and Sp. Atk by 2. Once per battle, after Draco Meteor applies its Sp. Atk drops, restores all negative stat stages to zero after the entire attack finishes. Positive stages remain.",
 				"shortDesc": "Once per battle, Draco Meteor clears its negative stages before White Herb is needed.",
 				"rating": 5,
 				"flags": {},
@@ -90912,7 +90913,7 @@
 			"unaware": [],
 			"unboundblaze": [
 				"dragonize",
-				"unnerve"
+				"berserk"
 			],
 			"unboundspirit": [
 				"vitalspirit"
@@ -92267,7 +92268,7 @@
 			],
 			"unboundblaze": [
 				"dragonize",
-				"unnerve"
+				"berserk"
 			],
 			"innardsout": [],
 			"innerfocus": [],
