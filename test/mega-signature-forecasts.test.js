@@ -46,16 +46,16 @@ describe('Mega signature battle forecasts', () => {
 		assert.equal(power('dragonclaw').value, 80);
 	});
 
-	it('uses Flashpoint Burst’s HP floor and Furnace Crash’s weight floor', () => {
+	it('shows fixed Flashpoint Burst power and Furnace Crash’s weight floor', () => {
 		user.hp = own.hp = 1;
-		assert.equal(power('flashpointburst').value, 90);
+		assert.equal(power('flashpointburst').value, 85);
 		assert.equal(power('eruption').value, 1);
 		user.hp = own.hp = 50;
-		assert.equal(power('flashpointburst').value, 90);
+		assert.equal(power('flashpointburst').value, 85);
 		assert.equal(power('eruption').value, 75);
 		user.hp = own.hp = 80;
-		assert.equal(power('flashpointburst').value, 120);
-		assert.equal(power('flashpointburst').value, power('eruption').value);
+		assert.equal(power('flashpointburst').value, 85);
+		assert.equal(power('eruption').value, 120);
 		user.getWeightKg = () => 100;
 		foe.getWeightKg = () => 100;
 		assert.equal(power('furnacecrash').value, 70);

@@ -629,7 +629,7 @@ describe('Team Builder sprites', () => {
 		assert.deepEqual(zangoose.baseStats, {hp: 83, atk: 115, def: 75, spa: 60, spd: 68, spe: 94});
 		assert.equal(zangoose.bst, 495);
 		assert.deepEqual(Dex.species.get('Zangoose-Mega').baseStats,
-			{hp: 83, atk: 125, def: 115, spa: 70, spd: 102, spe: 100});
+			{hp: 83, atk: 120, def: 117, spa: 70, spd: 105, spe: 100});
 		assert.deepEqual(Dex.species.get('Seviper-Mega').baseStats,
 			{hp: 75, atk: 132, def: 113, spa: 100, spd: 110, spe: 65});
 		assert.deepEqual(seviper.baseStats, {hp: 75, atk: 104, def: 68, spa: 100, spd: 64, spe: 84});

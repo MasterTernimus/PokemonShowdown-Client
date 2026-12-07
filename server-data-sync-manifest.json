@@ -1,8 +1,8 @@
 {
-	"sourceHead": "68aeedb21b01056f1edf39bf06fac2dd3bb470da",
+	"sourceHead": "9dc20797d274156a02dec6e019d51d7da2eb2ead",
 	"base": "06fca838c",
-	"builtSourceFingerprint": "5688e6d4c9bc934f8393143fcc830b329f2d7be46731ca49b8fce168a602d156",
-	"sourceDataSHA256": "71c6eefb76bda9b0f330fa8c93352d43034232c747aaaa5018247ae90e6f3b43",
+	"builtSourceFingerprint": "ea53be9887891a09e270edae404c486f25cafa43821a039080e86f4cb9441100",
+	"sourceDataSHA256": "e3bf9bec8797605c62ff516e9a53d55a113276efc5dbaacefac7ada8861fd070",
 	"files": [
 		"data/abilities.ts",
 		"data/ability-components.ts",
@@ -38098,10 +38098,10 @@
 				},
 				"baseStats": {
 					"hp": 83,
-					"atk": 125,
-					"def": 115,
+					"atk": 120,
+					"def": 117,
 					"spa": 70,
-					"spd": 102,
+					"spd": 105,
 					"spe": 100
 				},
 				"types": [
@@ -60787,12 +60787,12 @@
 				"num": 32922,
 				"type": "Fire",
 				"category": "Special",
-				"basePower": 150,
+				"basePower": 85,
 				"accuracy": 100,
 				"critRatio": 1,
-				"pp": 5,
+				"pp": 15,
 				"priority": 0,
-				"target": "allAdjacentFoes",
+				"target": "allAdjacent",
 				"flags": {
 					"protect": 1,
 					"mirror": 1,
@@ -60800,8 +60800,14 @@
 					"adaptivecategory": 1,
 					"megasignature": 1
 				},
-				"desc": "Uses the higher of the user's Attack and Sp. Atk. Hits adjacent foes. Power falls with the user’s HP, from 150 down to a minimum of 90.",
-				"shortDesc": "Adaptive. Hits adjacent foes. Power falls with the user’s HP, from 150 down to a minimum of 90.",
+				"desc": "Uses the higher of the user's Attack and Sp. Atk. 85 power. Hits all adjacent Pokémon, including allies. Has a 30% chance to burn as Fire or paralyze as Electric. Its Plasma Eruption discharge uses the same status.",
+				"shortDesc": "Adaptive. 85 power. Hits all adjacent Pokémon, including allies. Has a 30% chance to burn as Fire or paralyze as Electric. Its Plasma Eruption discharge uses the same status.",
+				"secondaries": [
+					{
+						"chance": 30,
+						"status": "brn"
+					}
+				],
 				"hasSheerForceBoost": false
 			},
 			"flatter": {
@@ -94595,7 +94601,7 @@
 				"form": "typhlosionmega",
 				"species": "typhlosion",
 				"stone": "typhlosionite",
-				"base": "eruption",
+				"base": "lavaplume",
 				"move": "flashpointburst"
 			},
 			{

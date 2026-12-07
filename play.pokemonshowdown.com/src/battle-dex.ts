@@ -122941,10 +122941,10 @@ for (const [id, update] of Object.entries({
 		},
 		"baseStats": {
 			"hp": 83,
-			"atk": 125,
-			"def": 115,
+			"atk": 120,
+			"def": 117,
 			"spa": 70,
-			"spd": 102,
+			"spd": 105,
 			"spe": 100,
 		},
 		"types": [
@@ -156784,12 +156784,12 @@ Object.assign(CUSTOM_MOVE_UPDATES, {
 		"num": 32922,
 		"type": "Fire",
 		"category": "Special",
-		"basePower": 150,
+		"basePower": 85,
 		"accuracy": 100,
 		"critRatio": 1,
-		"pp": 5,
+		"pp": 15,
 		"priority": 0,
-		"target": "allAdjacentFoes",
+		"target": "allAdjacent",
 		"flags": {
 			"protect": 1,
 			"mirror": 1,
@@ -156797,8 +156797,14 @@ Object.assign(CUSTOM_MOVE_UPDATES, {
 			"adaptivecategory": 1,
 			"megasignature": 1,
 		},
-		"desc": "Uses the higher of the user's Attack and Sp. Atk. Hits adjacent foes. Power falls with the user’s HP, from 150 down to a minimum of 90.",
-		"shortDesc": "Adaptive. Hits adjacent foes. Power falls with the user’s HP, from 150 down to a minimum of 90.",
+		"desc": "Uses the higher of the user's Attack and Sp. Atk. 85 power. Hits all adjacent Pokémon, including allies. Has a 30% chance to burn as Fire or paralyze as Electric. Its Plasma Eruption discharge uses the same status.",
+		"shortDesc": "Adaptive. 85 power. Hits all adjacent Pokémon, including allies. Has a 30% chance to burn as Fire or paralyze as Electric. Its Plasma Eruption discharge uses the same status.",
+		"secondaries": [
+			{
+				"chance": 30,
+				"status": "brn",
+			},
+		],
 		"hasSheerForceBoost": false,
 	},
 	"flatter": {
@@ -203280,7 +203286,7 @@ const STONE_MOVE_ROUTES = [
 		"form": "typhlosionmega",
 		"species": "typhlosion",
 		"stone": "typhlosionite",
-		"base": "eruption",
+		"base": "lavaplume",
 		"move": "flashpointburst",
 	},
 	{

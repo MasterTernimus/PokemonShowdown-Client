@@ -30,10 +30,15 @@ describe('Approved signature client parity', () => {
 			maxhp: 100, level: 100, status: '', stats: {atk: 100, def: 100, spa: 100, spd: 100, spe: 100}};
 		const tips = new BattleTooltips(battle);
 		try {
-			for (const [ability, id, multiplier] of [['Frozen Feast', 'bite', 1.5], ['Atrocity', 'tackle', 1.3]]) {
+			for (const [ability, id, multiplier] of [
+				['Frozen Feast', 'bite', 1.5], ['Atrocity', 'tackle', 1.2], ['Atrocity', 'dragonrush', 1],
+				['Atrocity', 'flamethrower', 1],
+			]) {
 				own.ability = ability; own.baseAbility = ability;
 				const move = Dex.moves.get(id);
-				const value = () => tips.getMoveBasePower(move, move.type,
+				const type = () => tips.getMoveType(move, new ModifiableValue(battle, pokemon, own))[0];
+				if (id === 'tackle') assert.equal(type(), 'Dragon');
+				const value = () => tips.getMoveBasePower(move, type(),
 					new ModifiableValue(battle, pokemon, own), battle.p2.active[0]).value;
 				assert(Math.abs(value() - move.basePower * multiplier) < 1e-9);
 				if (ability !== 'Atrocity') {pokemon.volatiles.gastroacid = ['gastroacid']; assert.equal(value(), move.basePower);} else {assert(!Dex.abilities.get('atrocity').flags.cantsuppress);}

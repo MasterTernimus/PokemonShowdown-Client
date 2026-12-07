@@ -119,8 +119,9 @@ class ModifiableValue {
 					'Tyrant Stream',
 					'Mega Launcher',
 					'Fire Mane',
+				'unboundblaze',
 				].includes(abilityName) ||
-				(['atrocity', 'apexpredator'].includes(activeId) && abilityName === 'Tough Claws') ||
+				(activeId === 'apexpredator' && abilityName === 'Tough Claws') ||
 				(activeId === 'rupturedheaven' && abilityName === 'Sharpness') ||
 				(activeId === 'shadowcurrent' && abilityName === 'Technician') ||
 				(activeId === 'wintersmalice' && abilityName === 'Refrigerate')) &&
@@ -2340,6 +2341,7 @@ class BattleTooltips {
 					if (value.abilityModify(0, 'Pixilate')) moveType = 'Fairy';
 					if (value.abilityModify(0, 'Refrigerate')) moveType = 'Ice';
 					if (value.abilityModify(0, 'Rimebreaker')) moveType = 'Ice';
+					if (moveType === 'Normal' && value.tryAbility('unboundblaze')) moveType = 'Dragon';
 				}
 				if (value.abilityModify(0, 'Normalize')) moveType = 'Normal';
 				if (moveType === 'Normal' && value.abilityModify(0, 'Seasonal Stride')) { moveType = pokemon.getTypes(
@@ -2654,9 +2656,8 @@ class BattleTooltips {
 		if (move.id === 'brine' && target && target.hp * 2 <= target.maxhp) {
 			value.modify(2, 'Brine + target below half HP');
 		}
-		if (['eruption', 'flashpointburst', 'waterspout', 'dragonenergy'].includes(move.id)) {
-			const floor = move.id === 'flashpointburst' ? 90 : 1;
-			value.set(Math.max(floor, Math.floor(value.value * pokemon.hp / pokemon.maxhp)));
+		if (['eruption', 'waterspout', 'dragonenergy'].includes(move.id)) {
+			value.set(Math.max(1, Math.floor(value.value * pokemon.hp / pokemon.maxhp)));
 		}
 		const learnedMove = Dex.signatureFieldBases[move.id] || move.id;
 		if (learnedMove === 'solarbeam' || learnedMove === 'solarblade') {
@@ -2986,10 +2987,6 @@ class BattleTooltips {
 		} else if (move.flags['contact']) {
 			value.abilityModify(1.3, "Tough Claws");
 		}
-		if (move.category !== 'Status' && toID(pokemon.effectiveAbility(serverPokemon)) === 'atrocity') {
-			value.powerAbilityModify(1.3, 'Atrocity');
-			if (move.id === 'dragonrush') value.powerAbilityModify(1.5, 'Atrocity');
-		}
 		if (move.category !== 'Status' && moveType === 'Flying' && toID(pokemon.getSpeciesForme()) ===
 			'castformwindy') value.abilityModify(1.3, 'Perfect Forecast');
 		if (this.battle.hasPseudoWeather('Dragon’s Den Terrain') || this.battle.hasPseudoWeather(
@@ -3038,6 +3035,11 @@ class BattleTooltips {
 			const typedGilded = ['gildedarrow', 'gildedhelix', 'blacktestament'].includes(move.id) &&
 				Dex.getGildedMoveType(move, pokemon.getTypeList(serverPokemon)) !== 'Normal';
 			if (move.type === 'Normal' && !typedMultipulse && !typedGilded) {
+				if (moveType === 'Dragon' && value.tryAbility('unboundblaze')) {
+					const enhanced = this.battle.pseudoWeather.some(([field]) =>
+						['dragonsdenterrain', 'fairytaleterrain'].includes(this.battle.getTerrainId(field)));
+					value.powerAbilityModify(enhanced ? 1.5 : 1.2, 'Blazing Monarch');
+				}
 				value.abilityModify(this.battle.gen > 6 ? 1.2 : 1.3, "Aerilate");
 				value.abilityModify(this.battle.gen > 6 ? 1.2 : 1.3, "Galvanize");
 				value.abilityModify(this.battle.gen > 6 ? 1.2 : 1.3, "Pixilate");
