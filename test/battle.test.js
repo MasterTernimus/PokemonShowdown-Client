@@ -869,7 +869,8 @@ describe('Team Builder sprites', () => {
 		assert.equal(Dex.abilities.get('Dishearten').num, 11234);
 		for (const part of ['dishearten', 'insomnia']) assert(Dex.getAbilityEffects('lunardread').has(part));
 		assert(Dex.getAbilityEffects('atrocity').has('unboundblaze'));
-		assert(Dex.getAbilityEffects('atrocity').has('fireward'));
+		assert(!Dex.getAbilityEffects('atrocity').has('fireward'));
+		assert(Dex.getAbilityEffects('atrocity').has('magmaarmor'));
 		assert(!Dex.getAbilityEffects('atrocity').has('toughclaws'));
 		assert(!Dex.getAbilityEffects('atrocity').has('moldbreaker'));
 		assert(Dex.getAbilityEffects('ancientbloom').has('pollenbloom'));

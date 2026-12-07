@@ -128184,7 +128184,7 @@ const CUSTOM_ABILITY_DISPLAY_COMPONENTS: {[id: string]: string[]} = {
 	],
 	"atrocity": [
 		"unboundblaze",
-		"fireward",
+		"magmaarmor",
 	],
 	"wickedsnare": [
 		"intimidate",
@@ -128678,7 +128678,7 @@ const CUSTOM_ABILITY_DISPLAY_COMPONENTS: {[id: string]: string[]} = {
 	],
 	"unboundblaze": [
 		"dragonize",
-		"magmaarmor",
+		"keeneye",
 	],
 	"innardsout": [],
 	"innerfocus": [],
@@ -129725,9 +129725,7 @@ const CUSTOM_ABILITY_DISPLAY_COMPONENTS: {[id: string]: string[]} = {
 		"owntempo",
 		"curiousmedicine",
 	],
-	"infernaldominion": [
-		"intimidate",
-	],
+	"infernaldominion": [],
 	"hydraulicarmor": [
 		"stamina",
 	],
@@ -133361,8 +133359,8 @@ Object.assign(CUSTOM_ABILITY_UPDATES, {
 		"name": "Atrocity",
 		"num": 10126,
 		"gen": 9,
-		"desc": "Eligible Normal moves become Dragon with 1.2x power, or 1.5x on Dragon's Den and Fairy Tale. Prevents freezing outside Cold Eclipse and cures freeze. Incoming Water and Ice attacks use half the attacker's offensive stat. Dragon's Den and Infernal Eclipse block Fire moves. On Dragon's Den, Volcanic or Infernal Eclipse entry, gains +1 Defense and Sp. Def. Immune to hail damage. All moves have 1.1x accuracy. Defense and Sp. Def are multiplied by 1.3, or 1.5 on Dragon’s Den.",
-		"shortDesc": "Blazing Monarch + Fire Ward.",
+		"desc": "Eligible Normal moves become Dragon and gain 1.2× power, or 1.5× on Dragon's Den and Fairy Tale. Prevents other Pokemon's accuracy drops and ignores evasion boosts. Reveals opposing Illusions on activation. Mirror Arena entry gives +1 accuracy and Laser Focus. Prevents freezing outside Cold Eclipse and cures freeze. Incoming Water and Ice attacks use half the attacker's offensive stat. Dragon's Den and Infernal Eclipse block Fire moves. On Dragon's Den, Volcanic or Infernal Eclipse entry, gains +1 Defense and Sp. Def.",
+		"shortDesc": "Blazing Monarch + Magma Armor.",
 		"rating": 5,
 		"flags": {},
 		"isNonstandard": null,
@@ -134082,7 +134080,7 @@ Object.assign(CUSTOM_ABILITY_UPDATES, {
 		"name": "Blazing Crown",
 		"num": 10023,
 		"gen": 9,
-		"desc": "On entry, lowers adjacent foes Attack by 1 under normal Intimidate rules. Blazing Monarch converts eligible Normal moves to Dragon with 1.2x power, or 1.5x on Dragon's Den and Fairy Tale. Prevents freezing outside Cold Eclipse and cures freeze; incoming Water and Ice attacks use half the offensive stat. Dragon's Den and Infernal Eclipse block Fire moves. Dragon's Den, Volcanic and Infernal Eclipse entry give +1 Defense and Sp. Def. Levitate grants normal airborne Ground and grounded-hazard protection. Has one 20% attack-damage reduction. New World, Cold Eclipse and Starlight Arena retain 1.5x move power. All moves have 1.1x accuracy.",
+		"desc": "On entry, lowers adjacent foes Attack by 1 under normal Intimidate rules. Blazing Monarch converts eligible Normal moves to Dragon with 1.2x power, or 1.5x on Dragon's Den and Fairy Tale. Keen Eye prevents opposing accuracy drops, ignores evasion boosts and reveals Illusions. Levitate grants normal airborne Ground and grounded-hazard protection. Has one 20% attack-damage reduction. New World, Cold Eclipse and Starlight Arena retain 1.5x move power. All moves have 1.1x accuracy.",
 		"shortDesc": "Intimidate + Blazing Monarch + Levitate; all moves have 1.1x accuracy.",
 		"rating": 4.5,
 		"flags": {
@@ -138098,8 +138096,8 @@ Object.assign(CUSTOM_ABILITY_UPDATES, {
 		"name": "Infernal Dominion",
 		"num": 11247,
 		"gen": 9,
-		"desc": "Has Intimidate. Incoming Rock attack effectiveness is capped at neutral, preserving stronger resistance or immunity. Prevents only this holder's Stealth Rock damage without removing the hazard. A direct Fire attack dealing opposing HP damage clears Sandstorm and, once per turn regardless of weather, grants Molten Guard until turn end. The guard blocks the next opposing Rock attack against this holder, including all hits, without shielding other spread targets. Generated attacks do not arm it. Leaving, ability loss and Mega Evolution clear the guard.",
-		"shortDesc": "Intimidate; Molten Guard; Rock hits capped at neutral; ignores Stealth Rock damage.",
+		"desc": "Ignores Stealth Rock damage. A direct Fire attack that damages a foe clears sand and readies Molten Guard once per turn. Until used or the holder leaves, the guard caps the next opposing Rock hit at neutral effectiveness. Later hits of the same move use normal effectiveness.",
+		"shortDesc": "A Fire hit readies protection against the next Rock hit. Ignores Stealth Rock.",
 		"rating": 4,
 		"flags": {},
 		"isNonstandard": null,
@@ -144375,7 +144373,7 @@ Object.assign(CUSTOM_ABILITY_UPDATES, {
 		"name": "Sun Sovereign",
 		"num": 10039,
 		"gen": 9,
-		"desc": "Has Intimidate. Incoming Rock attack effectiveness is capped at neutral, preserving stronger resistance or immunity. Prevents only this holder's Stealth Rock damage without removing the hazard. A direct Fire attack dealing opposing HP damage clears Sandstorm and, once per turn regardless of weather, grants Molten Guard until turn end. The guard blocks the next opposing Rock attack against this holder, including all hits, without shielding other spread targets. Generated attacks do not arm it. Leaving, ability loss and Mega Evolution clear the guard. Prevents opposing stat drops. Gains +1 Attack and Sp. Atk on Volcanic or Dragon's Den entry.",
+		"desc": "Ignores Stealth Rock damage. A direct Fire attack that damages a foe clears sand and readies Molten Guard once per turn. Until used or the holder leaves, the guard caps the next opposing Rock hit at neutral effectiveness. Later hits of the same move use normal effectiveness. Prevents opposing stat drops. Gains +1 Attack and Sp. Atk on Volcanic or Dragon's Den entry.",
 		"shortDesc": "Infernal Dominion + White Smoke.",
 		"rating": 4.5,
 		"flags": {},
@@ -145497,8 +145495,8 @@ Object.assign(CUSTOM_ABILITY_UPDATES, {
 		"name": "Blazing Monarch",
 		"num": 10139,
 		"gen": 9,
-		"desc": "Eligible Normal moves become Dragon with 1.2x power, or 1.5x on Dragon's Den and Fairy Tale. Prevents freezing outside Cold Eclipse and cures freeze. Incoming Water and Ice attacks use half the attacker's offensive stat. Dragon's Den and Infernal Eclipse block Fire moves. On Dragon's Den, Volcanic or Infernal Eclipse entry, gains +1 Defense and Sp. Def. Immune to hail damage. All moves have 1.1x accuracy.",
-		"shortDesc": "Dragon conversion, Magma Armor; all moves have 1.1x accuracy.",
+		"desc": "Eligible Normal moves become Dragon and gain 1.2× power, or 1.5× on Dragon's Den and Fairy Tale. Prevents other Pokemon's accuracy drops and ignores evasion boosts. Reveals opposing Illusions on activation. Mirror Arena entry gives +1 accuracy and Laser Focus.",
+		"shortDesc": "Dragonize + Keen Eye.",
 		"rating": 4,
 		"flags": {
 			"breakable": 1,
@@ -176747,7 +176745,7 @@ Object.assign(CUSTOM_ABILITY_COMPONENT_OVERRIDES, {
 	],
 	"atrocity": [
 		"unboundblaze",
-		"fireward",
+		"magmaarmor",
 	],
 	"aurabreak": [],
 	"auraconvergence": [],
@@ -177772,9 +177770,7 @@ Object.assign(CUSTOM_ABILITY_COMPONENT_OVERRIDES, {
 	],
 	"imposter": [],
 	"inexorable": [],
-	"infernaldominion": [
-		"intimidate",
-	],
+	"infernaldominion": [],
 	"infiltrator": [],
 	"innardsout": [],
 	"innerfocus": [],
@@ -179351,7 +179347,10 @@ Object.assign(CUSTOM_ABILITY_COMPONENT_OVERRIDES, {
 		"innerfocus",
 	],
 	"unaware": [],
-	"unboundblaze": [],
+	"unboundblaze": [
+		"dragonize",
+		"keeneye",
+	],
 	"unboundspirit": [
 		"vitalspirit",
 	],
@@ -179883,7 +179882,7 @@ const SERVER_ABILITY_COMPONENTS: {[id: string]: readonly string[]} = {
 	],
 	"atrocity": [
 		"unboundblaze",
-		"fireward",
+		"magmaarmor",
 	],
 	"aurabreak": [],
 	"auraconvergence": [],
@@ -180908,9 +180907,7 @@ const SERVER_ABILITY_COMPONENTS: {[id: string]: readonly string[]} = {
 	],
 	"imposter": [],
 	"inexorable": [],
-	"infernaldominion": [
-		"intimidate",
-	],
+	"infernaldominion": [],
 	"infiltrator": [],
 	"innardsout": [],
 	"innerfocus": [],
@@ -182487,7 +182484,10 @@ const SERVER_ABILITY_COMPONENTS: {[id: string]: readonly string[]} = {
 		"innerfocus",
 	],
 	"unaware": [],
-	"unboundblaze": [],
+	"unboundblaze": [
+		"dragonize",
+		"keeneye",
+	],
 	"unboundspirit": [
 		"vitalspirit",
 	],

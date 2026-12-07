@@ -75,7 +75,7 @@ describe('Server data synchronization', () => {
 				for (const [id, expected] of [['pollenbloom', ['thickfat', 'aromaveil']], ['sunsovereign', ['infernaldominion', 'whitesmoke']]]) {
 					assert.deepEqual(Array.from(dex.getAbilityDisplayComponents(id)).sort(), expected.slice().sort(), id);
 				}
-				assert(dex.getAbilityEffects('sunsovereign').has('intimidate'));
+				assert(!dex.getAbilityEffects('sunsovereign').has('intimidate'));
 				assert(!dex.getAbilityEffects('pollenbloom').has('unaware'));
 			});
 

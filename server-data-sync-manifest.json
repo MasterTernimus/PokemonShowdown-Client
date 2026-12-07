@@ -1,8 +1,8 @@
 {
-	"sourceHead": "9dc20797d274156a02dec6e019d51d7da2eb2ead",
+	"sourceHead": "c34acac537a2276ae635615399f300da1b3f4f64",
 	"base": "06fca838c",
-	"builtSourceFingerprint": "ea53be9887891a09e270edae404c486f25cafa43821a039080e86f4cb9441100",
-	"sourceDataSHA256": "e3bf9bec8797605c62ff516e9a53d55a113276efc5dbaacefac7ada8861fd070",
+	"builtSourceFingerprint": "d857576e2afea5dbc75d1c12d261d45824254866d54332ccc28716d4ffdea045",
+	"sourceDataSHA256": "b7f77e0513e101a655986496d089abad3c21b3c834fd57a28c54b47a26cd739b",
 	"files": [
 		"data/abilities.ts",
 		"data/ability-components.ts",
@@ -46,6 +46,7 @@
 		"data/nido-approved.ts",
 		"data/nov16-balance-descriptions.ts",
 		"data/nov16-movepool-removals.ts",
+		"data/ordinary-approved-reductions.ts",
 		"data/passive-ability-cleanup.ts",
 		"data/plasma-eruption.ts",
 		"data/pokedex.ts",
@@ -39468,8 +39469,8 @@
 				"name": "Atrocity",
 				"num": 10126,
 				"gen": 9,
-				"desc": "Eligible Normal moves become Dragon with 1.2x power, or 1.5x on Dragon's Den and Fairy Tale. Prevents freezing outside Cold Eclipse and cures freeze. Incoming Water and Ice attacks use half the attacker's offensive stat. Dragon's Den and Infernal Eclipse block Fire moves. On Dragon's Den, Volcanic or Infernal Eclipse entry, gains +1 Defense and Sp. Def. Immune to hail damage. All moves have 1.1x accuracy. Defense and Sp. Def are multiplied by 1.3, or 1.5 on Dragon’s Den.",
-				"shortDesc": "Blazing Monarch + Fire Ward.",
+				"desc": "Eligible Normal moves become Dragon and gain 1.2× power, or 1.5× on Dragon's Den and Fairy Tale. Prevents other Pokemon's accuracy drops and ignores evasion boosts. Reveals opposing Illusions on activation. Mirror Arena entry gives +1 accuracy and Laser Focus. Prevents freezing outside Cold Eclipse and cures freeze. Incoming Water and Ice attacks use half the attacker's offensive stat. Dragon's Den and Infernal Eclipse block Fire moves. On Dragon's Den, Volcanic or Infernal Eclipse entry, gains +1 Defense and Sp. Def.",
+				"shortDesc": "Blazing Monarch + Magma Armor.",
 				"rating": 5,
 				"flags": {},
 				"isNonstandard": null
@@ -40189,7 +40190,7 @@
 				"name": "Blazing Crown",
 				"num": 10023,
 				"gen": 9,
-				"desc": "On entry, lowers adjacent foes Attack by 1 under normal Intimidate rules. Blazing Monarch converts eligible Normal moves to Dragon with 1.2x power, or 1.5x on Dragon's Den and Fairy Tale. Prevents freezing outside Cold Eclipse and cures freeze; incoming Water and Ice attacks use half the offensive stat. Dragon's Den and Infernal Eclipse block Fire moves. Dragon's Den, Volcanic and Infernal Eclipse entry give +1 Defense and Sp. Def. Levitate grants normal airborne Ground and grounded-hazard protection. Has one 20% attack-damage reduction. New World, Cold Eclipse and Starlight Arena retain 1.5x move power. All moves have 1.1x accuracy.",
+				"desc": "On entry, lowers adjacent foes Attack by 1 under normal Intimidate rules. Blazing Monarch converts eligible Normal moves to Dragon with 1.2x power, or 1.5x on Dragon's Den and Fairy Tale. Keen Eye prevents opposing accuracy drops, ignores evasion boosts and reveals Illusions. Levitate grants normal airborne Ground and grounded-hazard protection. Has one 20% attack-damage reduction. New World, Cold Eclipse and Starlight Arena retain 1.5x move power. All moves have 1.1x accuracy.",
 				"shortDesc": "Intimidate + Blazing Monarch + Levitate; all moves have 1.1x accuracy.",
 				"rating": 4.5,
 				"flags": {
@@ -44205,8 +44206,8 @@
 				"name": "Infernal Dominion",
 				"num": 11247,
 				"gen": 9,
-				"desc": "Has Intimidate. Incoming Rock attack effectiveness is capped at neutral, preserving stronger resistance or immunity. Prevents only this holder's Stealth Rock damage without removing the hazard. A direct Fire attack dealing opposing HP damage clears Sandstorm and, once per turn regardless of weather, grants Molten Guard until turn end. The guard blocks the next opposing Rock attack against this holder, including all hits, without shielding other spread targets. Generated attacks do not arm it. Leaving, ability loss and Mega Evolution clear the guard.",
-				"shortDesc": "Intimidate; Molten Guard; Rock hits capped at neutral; ignores Stealth Rock damage.",
+				"desc": "Ignores Stealth Rock damage. A direct Fire attack that damages a foe clears sand and readies Molten Guard once per turn. Until used or the holder leaves, the guard caps the next opposing Rock hit at neutral effectiveness. Later hits of the same move use normal effectiveness.",
+				"shortDesc": "A Fire hit readies protection against the next Rock hit. Ignores Stealth Rock.",
 				"rating": 4,
 				"flags": {},
 				"isNonstandard": null
@@ -50482,7 +50483,7 @@
 				"name": "Sun Sovereign",
 				"num": 10039,
 				"gen": 9,
-				"desc": "Has Intimidate. Incoming Rock attack effectiveness is capped at neutral, preserving stronger resistance or immunity. Prevents only this holder's Stealth Rock damage without removing the hazard. A direct Fire attack dealing opposing HP damage clears Sandstorm and, once per turn regardless of weather, grants Molten Guard until turn end. The guard blocks the next opposing Rock attack against this holder, including all hits, without shielding other spread targets. Generated attacks do not arm it. Leaving, ability loss and Mega Evolution clear the guard. Prevents opposing stat drops. Gains +1 Attack and Sp. Atk on Volcanic or Dragon's Den entry.",
+				"desc": "Ignores Stealth Rock damage. A direct Fire attack that damages a foe clears sand and readies Molten Guard once per turn. Until used or the holder leaves, the guard caps the next opposing Rock hit at neutral effectiveness. Later hits of the same move use normal effectiveness. Prevents opposing stat drops. Gains +1 Attack and Sp. Atk on Volcanic or Dragon's Den entry.",
 				"shortDesc": "Infernal Dominion + White Smoke.",
 				"rating": 4.5,
 				"flags": {},
@@ -51604,8 +51605,8 @@
 				"name": "Blazing Monarch",
 				"num": 10139,
 				"gen": 9,
-				"desc": "Eligible Normal moves become Dragon with 1.2x power, or 1.5x on Dragon's Den and Fairy Tale. Prevents freezing outside Cold Eclipse and cures freeze. Incoming Water and Ice attacks use half the attacker's offensive stat. Dragon's Den and Infernal Eclipse block Fire moves. On Dragon's Den, Volcanic or Infernal Eclipse entry, gains +1 Defense and Sp. Def. Immune to hail damage. All moves have 1.1x accuracy.",
-				"shortDesc": "Dragon conversion, Magma Armor; all moves have 1.1x accuracy.",
+				"desc": "Eligible Normal moves become Dragon and gain 1.2× power, or 1.5× on Dragon's Den and Fairy Tale. Prevents other Pokemon's accuracy drops and ignores evasion boosts. Reveals opposing Illusions on activation. Mirror Arena entry gives +1 accuracy and Laser Focus.",
+				"shortDesc": "Dragonize + Keen Eye.",
 				"rating": 4,
 				"flags": {
 					"breakable": 1
@@ -88307,7 +88308,7 @@
 			],
 			"atrocity": [
 				"unboundblaze",
-				"fireward"
+				"magmaarmor"
 			],
 			"aurabreak": [],
 			"auraconvergence": [],
@@ -89332,9 +89333,7 @@
 			],
 			"imposter": [],
 			"inexorable": [],
-			"infernaldominion": [
-				"intimidate"
-			],
+			"infernaldominion": [],
 			"infiltrator": [],
 			"innardsout": [],
 			"innerfocus": [],
@@ -90911,7 +90910,10 @@
 				"innerfocus"
 			],
 			"unaware": [],
-			"unboundblaze": [],
+			"unboundblaze": [
+				"dragonize",
+				"keeneye"
+			],
 			"unboundspirit": [
 				"vitalspirit"
 			],
@@ -91771,7 +91773,7 @@
 			],
 			"atrocity": [
 				"unboundblaze",
-				"fireward"
+				"magmaarmor"
 			],
 			"wickedsnare": [
 				"intimidate"
@@ -92265,7 +92267,7 @@
 			],
 			"unboundblaze": [
 				"dragonize",
-				"magmaarmor"
+				"keeneye"
 			],
 			"innardsout": [],
 			"innerfocus": [],
@@ -93312,9 +93314,7 @@
 				"owntempo",
 				"curiousmedicine"
 			],
-			"infernaldominion": [
-				"intimidate"
-			],
+			"infernaldominion": [],
 			"hydraulicarmor": [
 				"stamina"
 			],

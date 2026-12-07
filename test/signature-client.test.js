@@ -15,7 +15,10 @@ describe('Approved signature client parity', () => {
 			assert.equal(Dex.species.get(id).baseStats.atk, 130);
 			assert.equal(Dex.species.get(id).baseStats.spa, 131);
 		}
-		assert(!Dex.getAbilityEffects('atrocity').has('toughclaws'));assert(Dex.getAbilityEffects('atrocity').has('fireward'));
+		assert(!Dex.getAbilityEffects('atrocity').has('toughclaws'));assert(!Dex.getAbilityEffects('atrocity').has('fireward'));
+		for (const id of ['dragonize', 'keeneye', 'magmaarmor']) assert(Dex.getAbilityEffects('atrocity').has(id));
+		assert(!Dex.getAbilityEffects('unboundblaze').has('magmaarmor'));
+		assert(!Dex.getAbilityEffects('sunsovereign').has('intimidate'));
 		assert(!Dex.getAbilityEffects('atrocity').has('levitate'));
 		for (const id of ['keeneye', 'ultraego']) assert(Dex.getAbilityEffects('duskdrive').has(id));
 		for (const id of ['battlefervor', 'precision']) assert(!Dex.getAbilityEffects('duskdrive').has(id));
