@@ -27,7 +27,7 @@ Dex.includeData();
 const ExportLearnsets = JSON.parse(JSON.stringify(Dex.data.Learnsets));
 const exclusions = require(path.join(serverDir, 'dist/sim/dex-species')).Gen9MoveLearnsetExclusions || {};
 for (const id of Object.keys(exclusions)) {
-	const learnset = ExportLearnsets[id]?.learnset;
+	const learnset = ExportLearnsets[id] && ExportLearnsets[id].learnset;
 	if (!learnset) continue;
 	for (const move of exclusions[id]) delete learnset[move];
 }

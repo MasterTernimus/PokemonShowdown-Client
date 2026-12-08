@@ -1,8 +1,13 @@
 'use strict';
 const assert=require('assert').strict,fs=require('fs');require('./battle.test');
 describe('Custom-only passive presentation and Water Barrage',()=>{
- const grants={vikavolt:'rechargerelay',jellicent:'undertow',jellicentazzy:'undertow',drednaw:'lockjaw',seismitoad:'mirechorus'};
+ const grants={vikavolt:'rechargerelay',drednaw:'lockjaw',seismitoad:'mirechorus'};
  it('Hariyama now uses full Thick Fat independently of its selected ability',()=>{assert.deepEqual(Dex.species.get('hariyama').passives,['thickfat']);assert.deepEqual(Dex.species.get('hariyama').abilities,{0:'Grit Grappler',1:'Sheer Force',H:'Stamina'});assert(!Dex.species.get('hariyama').passives.includes('palmmastery'));});
+ for (const id of ['jellicent','jellicentazzy']) it(id + ' displays the revised passive and three choices', () => {
+  const s=Dex.species.get(id);assert.deepEqual(s.passives,['regenerator']);
+  assert.deepEqual(s.abilities,{0:'Water Absorb',1:'Cursed Body',H:'Deadwater'});
+  assert.match(Dex.abilities.get('deadwater').desc,/1.25x power/);
+ });
  const removed={rechargerelay:'battery',undertow:'waterabsorb',lockinggrip:'hypercutter',palmmastery:'thickfat',lockjaw:'strongjaw',mirechorus:'poisontouch'};
  for(const[species,passive]of Object.entries(grants))it(species+' publishes its custom passive independently of its selectable primitive',()=>{
   assert.deepEqual(Dex.species.get(species).passives,[passive]);
@@ -25,10 +30,10 @@ describe('Custom-only passive presentation and Water Barrage',()=>{
   assert(Dex.getAbilityEffects('mirechorus').has('poisontouch'));
  });
  it('lists Tidal Monarch armor separately from Bombardment Stalwart',()=>{
-  assert.deepEqual(Dex.getAbilityDisplayComponents('waterbarrage'),['dualwield','shellarmor']);
+  assert.deepEqual(Dex.getAbilityDisplayComponents('waterbarrage'),['shellarmor','raindish']);
   assert(!Dex.getAbilityEffects('waterbarrage').has('stalwart'));
-  const siege=Dex.getAbilityDisplayComponents('siegelauncher');assert(siege.includes('dualwield'));assert(siege.includes('megalauncher'));assert(siege.includes('stalwart'));
-  assert(Dex.abilities.get('waterbarrage').desc.includes('Shell Armor'));
-  assert(Dex.abilities.get('siegelauncher').desc.includes('Stalwart'));
+  const siege=Dex.getAbilityDisplayComponents('siegelauncher');assert.deepEqual(siege,['waterbarrage','stalwart']);assert.deepEqual(Dex.species.get('blastoiseMega').passives,['megalauncher']);
+  assert(/Prevents critical hits/.test(Dex.abilities.get('waterbarrage').desc));
+  assert(/ignore redirection and bypass the target.s Substitute/.test(Dex.abilities.get('siegelauncher').desc));
  });
 });

@@ -10,18 +10,18 @@ describe('Mega Pidgeot No Guard presentation', () => {
   assert(!Dex.hasAbilityEffect(s, 'Gale Wings'));
   assert(!Dex.hasAbility(s, 'No Guard'));
  });
- it('removes obsolete priority from native Includes and contextual text, preserving copied packages', () => {
+ it('removes obsolete priority from native Includes and contextual text, including copied packages', () => {
   const a = Dex.abilities.get('stormsovereign');
   assert(Dex.getAbilityComponentExclusions(a.id, ['noguard'], 'pidgeotmega').includes('galewings'));
   assert(!Dex.getAbilityComponentExclusions(a.id, ['noguard'], 'raichumegay').includes('galewings'));
   assert(!Dex.getAbilityComponentExclusions(a.id, []).includes('galewings'));
-  assert(Dex.getAbilityEffects(a.id).has('galewings'));
+  assert(!Dex.getAbilityEffects(a.id).has('galewings'));
   const native = Dex.getAbilityDisplayDetails(a, ['noguard'], 'pidgeotmega');
-  assert.deepEqual(Dex.getAbilityDisplayComponents(a.id, Dex, ['noguard'], 'pidgeotmega'), ['updraft']);
-  assert(Dex.getAbilityDisplayComponents(a.id, Dex, ['noguard'], 'raichumegay').includes('galewings'));
-  assert.equal(native.shortDesc, 'Updraft (Competitive); eight-turn Strong Winds; Flying attacks bypass Substitute.');
+  assert.deepEqual(Dex.getAbilityDisplayComponents(a.id, Dex, ['noguard'], 'pidgeotmega'), ['updraft', 'infiltrator']);
+  assert(Dex.getAbilityDisplayComponents(a.id, Dex, ['noguard'], 'raichumegay').includes('infiltrator'));
+  assert.equal(native.shortDesc, 'Eight turns of Strong Winds. Includes Updraft and Infiltrator.');
   assert.deepEqual(Dex.species.get('pidgeotmega').passives,['noguard']);
   assert(!/priority|Keen Eye|Gale Wings/.test(native.desc));
-  assert(Dex.getAbilityDisplayDetails(a, []).desc.includes('priority'));
+  assert(Dex.getAbilityDisplayDetails(a, []).desc.includes('Infiltrator'));
  });
 });

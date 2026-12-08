@@ -881,9 +881,10 @@ describe('Team Builder sprites', () => {
 		assert.match(Dex.abilities.get('Burning Crown').desc, /one 20% attack-damage reduction/);
 		assert.doesNotMatch(Dex.abilities.get('Burning Crown').desc, /Filter/);
 		assert.doesNotMatch(Dex.abilities.get('Burning Crown').shortDesc, /Filter/);
-		assert.match(Dex.abilities.get('Omen Edge').desc, /spend 1 extra PP/);
+		assert.match(Dex.abilities.get('Omen Edge').desc, /Embargo for two turns/);
 		assert.doesNotMatch(Dex.abilities.get('Omen Edge').desc, /Tough Claws/);
-		assert(Dex.getAbilityEffects('omenedge').has('pressure'));
+		assert(!Dex.getAbilityEffects('omenedge').has('pressure'));
+		assert(Dex.getAbilityEffects('omenedge').has('beastfang'));
 		assert(!Dex.getAbilityEffects('omenedge').has('toughclaws'));
 		assert(Dex.getAbilityEffects('fortressshell').has('stalwart'));
 		assert(Dex.getAbilityEffects('fortressshell').has('shellarmor'));
@@ -951,7 +952,7 @@ describe('Team Builder sprites', () => {
 });
 
 describe('Text parser', () => {
-	it.skip('should process messages correctly', () => {
+	it('should process messages correctly', () => {
 		let parser = new BattleTextParser();
 
 		assert.equal(parser.extractMessage(`|-activate|p2a: Cool.|move: Skill Swap|Speed Boost|Cute Charm|[of] p1a: Speedy`), `[The opposing Cool.'s Speed Boost]

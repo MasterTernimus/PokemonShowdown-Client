@@ -18,9 +18,60 @@ describe('Ancient Bloom corrected components',()=>{it('exports all three compone
 
 describe('October 19 Gmax corrections',()=>{it('exports Fortress Shell with Tidal Monarch and Guardian Presence',()=>{for(const id of ['stalwart','guardianpresence','friendguard','powerspot'])assert(Dex.getAbilityEffects('fortressshell').has(id),id);assert(Dex.getAbilityEffects('fortressshell').has('raindish'));assert(Dex.getAbilityEffects('waterbarrage').has('raindish'));assert(!Dex.getAbilityEffects('fortressshell').has('dualwield'));for(const id of ['friendguard','powerspot'])assert(Dex.getAbilityEffects('guardianpresence').has(id));});it('exports Burning Crown exact components and keeps reduction out of concise prose only',()=>{for(const id of ['intimidate','unboundblaze','levitate'])assert(Dex.getAbilityEffects('burningcrown').has(id),id);for(const id of ['whitesmoke','moldbreaker','filter'])assert(!Dex.getAbilityEffects('burningcrown').has(id),id);assert(!Dex.abilities.get('burningcrown').shortDesc.includes('20%'));assert(Dex.abilities.get('burningcrown').desc.includes('20%'));});it('describes Dragon Rend Cave conversion',()=>{assert(Dex.moves.get('dragonrend').desc.includes('Cave'));});});
 
-describe('Approved Raging and Crown names',()=>{it('resolves new and legacy names to the same canonical ability and exports full packages',()=>{for(const [name,id] of [['Raging Flame','blazingtempo'],['Raging Thicket','verdantdrake'],['Verdant Crown','ancientbloom'],['Tidal Crown','fortressshell'],['Virulence','toxicbloom'],['Bombardment','siegelauncher']]){assert.equal(Dex.abilities.get(name).id,id);assert.equal(Dex.abilities.get(id).name,name);}for(const [id,parts] of [['ragingflame',['speedboost','magmaarmor','innerfocus']],['ragingthicket',['lightningrod','regenerator','infiltrator']],['ragingcurrent',['swiftswim','dryskin','damp']],['wisecounsel',['innerfocus','guardianpresence','friendguard','powerspot']]])for(const part of parts)assert(Dex.getAbilityEffects(Dex.abilities.get(id).id).has(part),id+' '+part);assert.equal(Dex.species.get('oranguru').abilities.H,'Symbiosis');assert.equal(Dex.species.get('blastoisemega').abilities[0],'Bombardment');});});
+describe('Flygon Mega ability tooltips', () => {
+ it('shows the sand pivot and screen-piercing sound effects', () => {
+  for (const [id, ability, parts, desc] of [
+   ['flygonmega', 'desertspirit', ['desertspirit', 'overcoat', 'sandstream'], /pivot move.*switches the user out/],
+   ['flygonmegaz', 'tremor', ['resonanceforce', 'shielddust', 'tremor'], /Seismic Pressure/],
+  ]) {
+   assert.deepEqual(Dex.species.get(id).passives, ['levitate']);
+   assert.match(Dex.abilities.get(ability).desc, desc);
+   assert.deepEqual([...Dex.getAbilityEffects(ability)].sort(), parts);
+  }
+ });
+});
 
-describe('Electivire and Magmortar approved passives',()=>{it('exports Static and Flame Body while retaining current selectable slots',()=>{assert.deepEqual(Dex.species.get('electivire').passives,['static']);assert.deepEqual(Dex.species.get('magmortar').passives,['flamebody']);assert.equal(Dex.species.get('electivire').abilities[1],'Crosswire');assert.equal(Dex.species.get('magmortar').abilities.H,'Volcanic Spirit');});});
+describe('Mega Meowstic support and offense', () => {
+ it('shows Psychic Surge as the shared Mega passive and independent ability components', () => {
+  for (const [id, name, parts] of [
+   ['meowsticmmega', 'Alchemist Surge', ['alchemistsurge', 'friendguard', 'prankster']],
+   ['meowsticfmega', 'Alchemist Sight', ['alchemistsight', 'competitive', 'superluck']],
+  ]) {
+   assert.deepEqual(Dex.species.get(id).passives, ['psychicsurge']);
+   assert.equal(Dex.species.get(id).abilities[0], name);
+   assert.deepEqual([...Dex.getAbilityEffects(Dex.abilities.get(name).id)].sort(), parts);
+  }
+ });
+});
+
+describe('Raging Flame and Flare Step', () => {
+ it('shows Early Bird on the ability and Speed Boost on Mega Blaziken', () => {
+  const ability = Dex.abilities.get('Raging Flame');
+  assert.match(ability.desc, /one layer of Spikes/);
+  const parts = Dex.getAbilityEffects(ability.id);
+  assert(parts.has('earlybird'));
+  for (const old of ['magmaarmor', 'innerfocus', 'speedboost', 'proficient', 'striker']) assert(!parts.has(old), old);
+  assert.deepEqual(Dex.species.get('blazikenmega').passives, ['speedboost']);
+ });
+});
+
+describe('Approved Raging and Crown names',()=>{it('resolves new and legacy names to the same canonical ability and exports full packages',()=>{for(const [name,id] of [['Raging Flame','blazingtempo'],['Raging Thicket','verdantdrake'],['Verdant Crown','ancientbloom'],['Tidal Crown','fortressshell'],['Virulence','toxicbloom'],['Bombardment','siegelauncher']]){assert.equal(Dex.abilities.get(name).id,id);assert.equal(Dex.abilities.get(id).name,name);}for(const [id,parts] of [['ragingflame',['earlybird']],['ragingthicket',['regenerator','infiltrator']],['ragingcurrent',['dryskin','damp']],['wisecounsel',['innerfocus','guardianpresence','friendguard','powerspot']]])for(const part of parts)assert(Dex.getAbilityEffects(Dex.abilities.get(id).id).has(part),id+' '+part);assert.equal(Dex.species.get('oranguru').abilities.H,'Symbiosis');assert.equal(Dex.species.get('blastoisemega').abilities[0],'Bombardment');});});
+
+describe('Electabuzz and Magmar family rosters', () => {
+ for (const [id, passive, ordinary, second, hidden] of [
+  ['elekid', 'static', 'Motor Drive', 'Electromorphosis', 'Dynamo Heart'],
+  ['electabuzz', 'static', 'Motor Drive', 'Electromorphosis', 'Dynamo Heart'],
+  ['electivire', 'static', 'Motor Drive', 'Iron Fist', 'Dynamo Heart'],
+  ['magby', 'flamebody', 'Magma Armor', 'White Smoke', 'Furnace Heart'],
+  ['magmar', 'flamebody', 'Magma Armor', 'White Smoke', 'Furnace Heart'],
+  ['magmortar', 'flamebody', 'Magma Armor', 'Mega Launcher', 'Furnace Heart'],
+ ]) it(id + ' shows its passive and three selectable abilities', () => {
+  const s = Dex.species.get(id);
+  assert.deepEqual(s.passives,[passive]);
+  assert.deepEqual(s.abilities,{0:ordinary,1:second,H:hidden});
+  assert(Dex.getAbilityEffects(Dex.abilities.get(hidden).id).has('vitalspirit'));
+ });
+});
 
 describe('Crosswire and Double Shock punching',()=>{it('exports Iron Fist/Inner Focus and the existing Double Shock punch flag',()=>{for(const id of ['ironfist','innerfocus'])assert(Dex.getAbilityEffects('crosswire').has(id));assert(!/stores? charges/i.test(Dex.abilities.get('crosswire').desc));assert.equal(Dex.moves.get('doubleshock').flags.punch,1);assert.equal(Dex.moves.get('doubleshock').category,'Physical');assert.equal(Dex.moves.get('doubleshock').basePower,120);});});
 

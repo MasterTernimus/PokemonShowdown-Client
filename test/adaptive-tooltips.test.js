@@ -9,6 +9,16 @@ describe('Adaptive category client parity', () => {
   p = battle.p1.active[0]; own = {speciesForme: 'Mew', ability: 'No Ability', baseAbility: 'No Ability', item: '', hp: 100, maxhp: 100, level: 100, status: '', stats: {atk: 100, def: 100, spa: 100, spd: 100, spe: 100}}; tips = new BattleTooltips(battle);
  });
  afterEach(() => battle.destroy());
+ for (const ability of ['Dynamo Heart','Furnace Heart']) {
+  it(ability + ' displays the universal Mega Punch and Mega Kick as Normal physical moves', () => {
+   own.ability = own.baseAbility = ability;
+   own.stats.spa = 200;
+   for (const id of ['megapunch','megakick']) {
+    const result = tips.getMoveType(Dex.moves.get(id), new ModifiableValue(battle, p, own));
+    assert.deepEqual(result.slice(0,2), ['Normal','Physical']);
+   }
+  });
+ }
  it('shows each beam matchup in doubles and resolves the move button when only one foe remains', () => {
   const previousChart = global.BattleTypeChart;
   try {

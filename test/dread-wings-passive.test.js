@@ -2,8 +2,8 @@
 const assert=require('assert').strict;require('./battle.test');
 describe('Hydreigon passive and Dread Wings client parity',()=>{
  it('keeps historical Dread Wings while Hydreigon receives the approved new lineup',()=>{
-  assert.deepEqual(Dex.species.get('hydreigon').passives,['hydraflight']);
-  assert.deepEqual(Object.values(Dex.species.get('hydreigon').abilities),['Dark Aura','Strings of Ruin','Mold Breaker']);
+  assert.deepEqual(Dex.species.get('hydreigon').passives,['levitate']);
+  assert.deepEqual(Object.values(Dex.species.get('hydreigon').abilities),['Intimidate','Puppet Strings','Dark Aura']);
   assert.deepEqual(Dex.getAbilityDisplayComponents('dreadwings',Dex,['levitate']),['intimidate','unnerve']);
   assert(Dex.getAbilityEffects('dreadwings').has('intimidate'));assert(Dex.getAbilityEffects('dreadwings').has('unnerve'));assert(!Dex.getAbilityEffects('dreadwings').has('levitate'));
  });

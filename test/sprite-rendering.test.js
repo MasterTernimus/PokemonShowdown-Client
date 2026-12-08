@@ -190,11 +190,19 @@ describe('Sprite rendering regressions', () => {
 			}
 		}
 	});
-	it('uses normal static Mega Golisopod artwork during preview', () => {
+	it('uses credited normal Mega Golisopod art and the shiny sprite during preview', () => {
 		for (const shiny of [false, true]) for (const front of [false, true]) {
 			const data = Dex.getSpriteData('Golisopod-Mega', front, {gen: 9, shiny, teamPreview: true});
-			assert(data.url.includes('.png'), data.url);
-			assert.equal(sizeOf(localFile(data.url)).width, 192);
+			if (shiny) {
+				assert(data.url.includes('.png'), data.url);
+				assert.equal(sizeOf(localFile(data.url)).width, 192);
+			} else {
+				const credit = require('../play.pokemonshowdown.com/sprites/za-bw-credits.json').assets.find(
+					entry => entry.id === 'golisopodmega' && entry.side === (front ? 'front' : 'back')
+				);
+				assert(data.url.includes('/' + credit.installedPath), data.url);
+				assert.equal(sizeOf(localFile(data.url)).width, credit.width);
+			}
 		}
 	});
 	it('uses distinct front and back assets for base Nidoking and its shiny', () => {

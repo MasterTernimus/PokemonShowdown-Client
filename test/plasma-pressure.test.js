@@ -123,16 +123,26 @@ describe('Plasma Eruption client parity', () => {
 		start('Plasma Pressure 3'); assert.equal(power('flamethrower'), 144); end('Plasma Pressure 3');
 		assert.equal(power('flamethrower'), 90);
 	});
-	it('shows Caldera Ready on Fire and Ground attacks, then removes the bonus', () => {
+	it('shows Strong Jaw on bites before and after Bloodwake is ready', () => {
+		p.ability = p.baseAbility = own.ability = own.baseAbility = 'Razor Current';
+		const bitePower = Dex.moves.get('crunch').basePower * 1.5;
+		assert.equal(power('crunch'), bitePower);
+		start('Bloodwake Ready');
+		assert.equal(power('crunch'), bitePower);
+		assert.equal(power('ironhead'), Dex.moves.get('ironhead').basePower);
+	});
+	it('shows only Sheer Force power before and after Caldera becomes ready', () => {
 		p.ability = p.baseAbility = own.ability = own.baseAbility = 'Caldera Core';
+		assert.equal(power('earthpower'), 90);
+		own.passives = ['sheerforce'];
 		start('Caldera Charge');
-		assert.equal(power('earthpower'), 90);
+		assert.equal(power('earthpower'), 90 * 1.3);
 		end('Caldera Charge'); start('Caldera Ready');
-		assert.equal(power('earthpower'), 90 * 1.35);
-		assert.equal(power('flamethrower'), 90 * 1.35);
-		assert.equal(power('thunderbolt'), 90);
+		assert.equal(power('earthpower'), 90 * 1.3);
+		assert.equal(power('flamethrower'), 90 * 1.3);
+		assert.equal(power('thunderbolt'), 90 * 1.3);
 		end('Caldera Ready');
-		assert.equal(power('earthpower'), 90);
+		assert.equal(power('earthpower'), 90 * 1.3);
 		assert.equal(Dex.moves.get('duneecho').basePower, 100);
 		assert.equal(Dex.moves.get('faultcleave').basePower, 100);
 	});

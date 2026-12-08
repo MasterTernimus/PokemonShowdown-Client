@@ -1,6 +1,6 @@
 'use strict';const assert=require('assert').strict;require('./battle.test');
 describe('Twenty-three family approved metadata',()=>{
- const rows=[['masquerain','1','scaleshelter'],['mrrime','H','stagesweep'],['crabominable','0','icebreaker'],['maractus','1','ironbarbs'],['drapion','H','crushingvenom'],['electivire','1','crosswire'],['walrein','1','deepchill'],['excadrill','1','tunnelclearance'],['gigalith','0','crystalbastion'],['sandaconda','0','buriedcoil'],['arctozolt','1','staticreserve'],['pinsir','0','siegegrip'],['comfey','0','garlandgift'],['obstagoon','H','riotstance']];
+ const rows=[['masquerain','1','scaleshelter'],['mrrime','H','stagesweep'],['crabominable','0','icebreaker'],['maractus','1','ironbarbs'],['drapion','H','crushingvenom'],['electivire','1','ironfist'],['walrein','1','deepchill'],['excadrill','1','tunnelclearance'],['gigalith','0','crystalbastion'],['sandaconda','0','buriedcoil'],['arctozolt','1','staticreserve'],['pinsir','0','siegegrip'],['comfey','0','garlandgift'],['obstagoon','H','riotstance']];
  for (const [species, slot, id] of rows) it(species + ' assigned slot and full descriptions', () => {
   const ability = Dex.abilities.get(id);
   assert.equal(Dex.species.get(species).abilities[slot], ability.name);

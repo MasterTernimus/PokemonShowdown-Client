@@ -2,14 +2,14 @@
 const assert=require('assert').strict;require('./battle.test');
 describe('Approved October batch metadata',()=>{
  for(const [species,slot,id,components] of [
- ['hydreigon','1','worldbreaker',['berserk','duskilate']],
+ ['hydreigon','1','puppetstrings',[]],
  ['slowkinggalar','1','eldritchremedy',['owntempo','curiousmedicine']],
  ['charizard','1','rivalry',[]],
- ['blastoise','H','raindish',[]],
+ ['blastoise','H','hydration',[]],
  ['gengar','1','hauntingpresence',['levitate']],
  ['snorlax','1','slumberinggiant',['thickfat','comatose']],
  ['lapras','1','oceanlullaby',['shellarmor']],
- ['greninja','H','shadowscreen',['infiltrator']],
+ ['greninja','H','infiltrator',[]],
  ['clefable','0','voidpromise',['pastelveil','mistysurge']],
  ['flygon','0','miragedrift',['overcoat']],
  ['delphox','H','voidguile',['magician']],

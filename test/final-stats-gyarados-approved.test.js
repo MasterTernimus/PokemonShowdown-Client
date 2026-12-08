@@ -10,12 +10,12 @@ describe('Approved final stats and Gyarados distribution', () => {
    assert.equal(Dex.species.get(id).bst,id === 'ursaluna' ? 575 : 580,id);
   }
  });
- it('offers Intimidate and shares Tempest Fury passive without changing Mega selection', () => {
+ it('shows Stormcall and Shipwreck with the correct selectable abilities', () => {
   assert.deepEqual({...Dex.species.get('gyarados').abilities},{0:'Unbridled Wrath',1:'Intimidate',H:'Moxie'});
-  assert.deepEqual([...Dex.species.get('gyarados').passives],['tempestfury']);
+  assert.deepEqual([...Dex.species.get('gyarados').passives],['stormcall']);
   assert.deepEqual({...Dex.species.get('gyaradosmega').abilities},{0:'Unleashed Ego'});
-  assert.deepEqual([...Dex.species.get('gyaradosmega').passives],['tempestfury']);
-  for(const id of ['gyarados','gyaradosmega'])assert.deepEqual(snapshot[id].passives,['tempestfury']);
+  assert.deepEqual([...Dex.species.get('gyaradosmega').passives],['shipwreck']);
+  for(const id of ['gyarados','gyaradosmega'])assert.deepEqual(snapshot[id].passives,[id==='gyarados'?'stormcall':'shipwreck']);
   assert.equal([...Dex.getAbilityEffects('tempestfury')].filter(x=>x==='angerpoint').length,1);
  });
  it('documents Skull Bash cooldown after completing the move', () => {

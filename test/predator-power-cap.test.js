@@ -7,19 +7,20 @@ describe('Predator power cap presentation', () => {
   const ability = Dex.abilities.get('predator');
   assert(ability.desc.includes('1.5x'));
   assert(ability.desc.includes('1.3x'));
-  for (const name of ['Ultra Ego', 'Ultra Instinct', 'Neutralization', 'Royal Decree', 'Mountain', 'Rocky', 'Fairy Tale', "Dragon's Den", 'Big Top']) {
+  for (const name of ['Neutralization', 'Royal Decree', 'Empress', 'Mountain', 'Rocky']) {
    assert(ability.desc.includes(name), name);
   }
   assert(!/\b2x\b|\bdoubles\b/i.test(ability.desc + ' ' + ability.shortDesc));
-  assert(/positive Defense/.test(ability.desc), 'targeted defense bypass remains described');
+  assert.doesNotMatch(ability.desc, /Ultra Ego|Ultra Instinct|positive Defense/);
  });
  it('uses the same cap in Mega Staraptor’s displayed ability alongside its Contrary passive', () => {
   const species = Dex.species.get('Staraptor-Mega');
   assert.deepEqual(Array.from(species.passives), ['contrary']);
   const display = Dex.getAbilityDisplayDetails(Dex.abilities.get('predator'), species.passives, species.id);
   assert(display.desc.includes('1.5x'));
+  assert.doesNotMatch(display.desc, /Ultra Ego|Ultra Instinct|positive Defense/);
   assert(!/\b2x\b|\bdoubles\b/i.test(display.desc + ' ' + display.shortDesc));
-  for (const phrase of ['Ultra Ego', 'Ultra Instinct', 'positive Defense', 'Protect', 'Substitute', 'immunities']) {
+  for (const phrase of ['Neutralization', 'Royal Decree', 'Empress', 'Mountain', 'Rocky']) {
    assert(display.desc.includes(phrase), phrase);
   }
  });

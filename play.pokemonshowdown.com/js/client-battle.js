@@ -948,7 +948,10 @@
 		},
 		bankedPressureHTML: function (pokemon) {
 			if (pokemon.active || pokemon.fainted || ![1, 2].includes(pokemon.bankedPressure)) return '';
-			return '<small class="bench-pressure">' + (pokemon.bankedPressure === 2 ? 'Pressure ready' : 'Pressure 1/2') + '</small>';
+			var ability = pokemon.ability || pokemon.baseAbility;
+			var labels = {omenedge: 'Ill Omen', doomwarning: 'Ill Omen', burningego: 'Forge', exaltedaether: 'Jetstream', heavenlychorus: 'Chorus', ironwill: 'Iron Pressure', alchemistsurge: 'Ward', alchemistsight: 'Fracture', tremor: 'Seismic', shadowcurrent: 'Mist', wrathshield: 'Bastion'};
+			var label = labels[ability] || 'Pressure';
+			return '<small class="bench-pressure">' + label + (pokemon.bankedPressure === 2 ? ' ready' : ' 1/2') + '</small>';
 		},
 		displayParty: function (switchables, trapped) {
 			var party = '';

@@ -7,6 +7,7 @@ play.pokemonshowdown.com/config/
 *.js
 config/config.js
 caches/PokemonShowdown-Reborn/
+/caches/test-shards/
 *.json
 
 # The deployed avatar selector must ship with custom trainer entries.

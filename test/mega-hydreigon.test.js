@@ -9,17 +9,17 @@ describe('Mega Hydreigon client integration', () => {
 	it('exposes the approved form, stone, stats and passive together', () => {
 		const species = Dex.species.get('Hydreigon-Mega');
 		assert(species.exists && species.isMega);
-		assert.deepEqual({...species.baseStats}, {hp: 92, atk: 110, def: 125, spa: 130, spd: 125, spe: 118});
+		assert.deepEqual({...species.baseStats}, {hp: 92, atk: 130, def: 100, spa: 130, spd: 130, spe: 118});
 		assert.equal(species.bst, 700);
 		assert.equal(species.abilities[0], 'Expiration');
-		assert.deepEqual([...species.passives], ['hydraflight']);
+		assert.deepEqual([...species.passives], ['levitate']);
 		assert(Dex.species.get('Hydreigon').otherFormes.includes(species.name));
 		assert.equal(Dex.items.get('Hydreigonite').megaStone.Hydreigon, species.name);
 		assert(!Dex.items.get('Hydreigonite').shortDesc.includes('Mega-X'));
 		assert(!Dex.species.get('Hydreigon-Mega-X').exists);
 	});
-	it('shows the current components and Fairy-neutrality description', () => {
-		for (const id of ['stringsofruin', 'berserk', 'duskilate']) {
+	it('shows the current components and charged follow-up description', () => {
+		for (const id of ['hydrabond', 'berserk']) {
 			assert(Dex.getAbilityEffects('expiration').has(id), id);
 		}
 		assert.deepEqual([...Dex.getAbilityEffects('abyssalrebirth')].sort(), ['abyssalrebirth', 'hydrabond', 'levitate']);
@@ -27,7 +27,7 @@ describe('Mega Hydreigon client integration', () => {
 		assert.equal(ability.name, 'Abyssal Rebirth');
 		assert(!/heals|Reawakening/.test(ability.desc));
 		assert(!Dex.getAbilityEffects('expiration').has('controlledfury'));
-		assert(/Fairy attacks deal neutral damage/.test(Dex.abilities.get('expiration').desc));
+		assert(/100%, 50%, and 50%/.test(Dex.abilities.get('expiration').desc));
 	});
 	for (const shiny of [false, true]) for (const front of [false, true]) {
 		it(`resolves the supplied ${shiny ? 'shiny' : 'normal'} ${front ? 'front' : 'back'} sprite`, () => {

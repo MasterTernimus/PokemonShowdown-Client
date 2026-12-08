@@ -4,7 +4,7 @@ const {MoveSearch} = require('./helpers/exclusive-move-picker.cjs')();
 describe('Server-exported Gen 9 move picker', () => {
  for (const [species, ability, move, legal] of [
   ['slowking','Regenerator','teleport',true], ['slowkinggalar','Regenerator','teleport',false],
-  ['bronzong','Levitate','bodypress',true], ['bronzong','Levitate','recover',false],
+  ['bronzong','Elevate','bodypress',true], ['bronzong','Elevate','recover',true],
   ['hypno','Insomnia','hex',true], ['phione','Hydration','takeheart',true],
   ['toxtricityaevian','Punk Rock','feverpitch',true], ['glalieaevian','No Ability','mudbarrage',true],
   ['umbreon','Ascendance','radiantassault',true], ['umbreon','Poison Heal','radiantassault',false],

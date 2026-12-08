@@ -25,11 +25,15 @@ describe('October Pulse/Chandelure/bone client parity', () => {
   assert(search.results.some(row => row[0] === 'move' && row[1] === 'recover'));
  });
  it('shows the new Chandelure slots and nested Flash Fire exactly once', () => {
-  assert.deepEqual(Dex.species.get('chandelure').abilities, {0: 'Soul Siphon', 1: 'Malice Well', H: 'Haunted Wick', S: 'Soul Fire'});
+  assert.deepEqual(Dex.species.get('chandelure').abilities, {0: 'Soul Siphon', 1: 'Flame Body', H: 'Berserk', S: 'Soul Fire'});
   assert.deepEqual(Dex.species.get('chandelure').passives, ['infiltrator']);
+  const search = new DexSearch(); search.setType('move', 'gen9nofieldsinglesgame', {species: 'Chandelure', moves: []}); search.find('');
+  assert(search.results.some(row => row[0] === 'move' && row[1] === 'spiritmend'));
   assert(Dex.getAbilityEffects('soulsiphon').has('flashfire'));
+  assert.match(Dex.abilities.get('soulsiphon').desc, /1\/8 max HP at turn end/);
   const components = Dex.getAbilityEffects('soulcremation');
-  for (const id of ['flashfire', 'soulsiphon', 'hauntedwick', 'malicewell', 'flamebody']) assert(components.has(id));
+  assert(!components.has('malicewell'));
+  for (const id of ['flashfire', 'soulsiphon', 'berserk', 'flamebody']) assert(components.has(id));
  });
  it('documents latest Swalot, Camerupt, Substitute and bone mechanics without stale Poison Heal', () => {
   const swalot = Dex.abilities.get('pulsefiltration');

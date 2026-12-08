@@ -17,8 +17,14 @@ describe('Approved Awakening dragon client data', () => {
 	});
 	it('shows Exalted Aether and preserves Hydreigon’s existing ability', () => {
 		assert.equal(Dex.species.get('Salamence-Mega').abilities[0], 'Exalted Aether');
+		assert(Dex.getAbilityEffects('exaltedaether').has('intimidate'));
+		assert.match(Dex.abilities.get('exaltedaether').desc, /Jetstream Pressure/);
+		const forge = Dex.getAbilityEffects('burningego');
+		assert(forge.has('magmaarmor'));
+		assert(!forge.has('flamebody'));
+		assert.match(Dex.abilities.get('burningego').desc, /Forge Pressure/);
 		assert.match(Dex.abilities.get('exaltedaether').desc, /Once per switch-in.*lowers its Speed/);
-		assert.equal(Dex.species.get('Hydreigon').abilities.H, 'Mold Breaker');
+		assert.equal(Dex.species.get('Hydreigon').abilities.H, 'Dark Aura');
 		assert.equal(Dex.species.get('Hydreigon-Mega').abilities[0], 'Expiration');
 	});
 	it('removes Salamence lunar moves from the teambuilder without removing them globally', () => {

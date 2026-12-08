@@ -23,9 +23,9 @@ describe('Power Drill move previews',()=>{
  it('shows both the Twineedle and drill bonuses per hit of Triple Sting', () => {
   const h = setup('Spiral Evolution', [], 'Beedrill-Mega');
   try {
-   assert.equal(Number(h.power('triplesting').value), 75);
+   assert.equal(Number(h.power('triplesting').value), 150);
    h.field('rockyterrain');
-   assert.equal(Number(h.power('triplesting').value), 100);
+   assert.equal(Number(h.power('triplesting').value), 200);
   } finally {
    h.battle.destroy();
   }

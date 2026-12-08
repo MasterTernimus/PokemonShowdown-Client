@@ -11,8 +11,23 @@ describe('Monarch and Sovereign presentation', () => {
 		assert.equal(Dex.abilities.get(name).id, id);
 		assert.equal(Dex.abilities.get(old).name, name);
 		assert.equal(Dex.abilities.get(name).name, name);
-		assert.match(Dex.abilities.get(name).desc, id === 'pollenbloom' ? /Aroma Veil/ : /All moves have 1.1x accuracy/);
+		assert.match(Dex.abilities.get(name).desc, id === 'pollenbloom' ? /Aroma Veil/ : id === 'waterbarrage' ? /rain/i : /Dragon/);
 	});
+	for (const weather of ['sunnyday', 'raindance', 'hail', 'sandstorm', 'deltastream']) {
+		it('shows the exact eight-turn Sovereign timer for ' + weather, () => {
+			const battle = new Battle({debug: true, log: [
+				'|init|battle', '|gen|9', '|-weather|' + weather + '|[silent]|[turns] 8',
+			]});
+			try {
+				assert.equal(battle.weatherTimeLeft, 8);
+				assert.equal(battle.weatherMinTimeLeft, 8);
+				battle.changeWeather(weather, undefined, true);
+				assert.equal(battle.weatherMinTimeLeft, 7);
+			} finally {
+				battle.destroy();
+			}
+		});
+	}
 	it('shows the added components and replacement effects', () => {
 		assert(!Dex.getAbilityDisplayComponents('atrocity').includes('toughclaws'));
 		assert(!Dex.getAbilityDisplayComponents('infernaldominion').includes('fireward'));
@@ -21,6 +36,6 @@ describe('Monarch and Sovereign presentation', () => {
 		}
 		assert.match(Dex.abilities.get('sandsovereign').desc, /Rock or Dark/);
 		assert.match(Dex.abilities.get('rainsovereign').desc, /lowest HP percentage/);
-		assert.match(Dex.abilities.get('frostsovereign').desc, /Speed by 1 stage/);
+		assert.match(Dex.abilities.get('frostsovereign').desc, /one Speed stage/);
 	});
 });

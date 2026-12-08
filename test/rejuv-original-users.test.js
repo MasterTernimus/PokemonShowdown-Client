@@ -17,7 +17,7 @@ describe('Original Rejuvenation users in the client move picker', () => {
   });
  }
  it('keeps regional, appliance, and unevolved exclusions out of explicit learnsets', () => {
-  for (const [species, move] of [['gyarados','feverpitch'],['volcarona','heavenlywing'],['indeedee','multipulse'],['stantler','multipulse'],['pignite','galestrike'],['combusken','galestrike'],['rotomwash','coldtruth'],['rotomfrost','uproot'],['regice','coldtruth'],['darkrai','bunrakubeatdown']]) {
+  for (const [species, move] of [['gliscor','desertsmark'],['gyarados','feverpitch'],['volcarona','heavenlywing'],['indeedee','multipulse'],['stantler','multipulse'],['pignite','galestrike'],['combusken','galestrike'],['rotomwash','coldtruth'],['rotomfrost','uproot'],['regice','coldtruth'],['darkrai','bunrakubeatdown']]) {
    const search = new DexSearch();
    search.setType('move', 'gen9nofieldsinglesgame', {species, moves: []});
    search.find(move);

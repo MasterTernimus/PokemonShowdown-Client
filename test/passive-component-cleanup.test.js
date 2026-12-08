@@ -17,6 +17,12 @@ describe('Passive component separation client parity', () => {
    }
    for (const component of slot.overlap) {
     const starterGmax = {"charizardgmax":["blaze"],"cinderacegmax":["blaze"],"venusaurgmax":["overgrow"],"rillaboomgmax":["overgrow"],"blastoisegmax":["torrent"],"feraligatrgmax":["torrent"],"inteleongmax":["torrent"]};
+    if (component === 'proficient' && species.isMega) {
+     assert.deepEqual(species.passives, require('./fixtures/mega-approval-overlays').passives(row.id, []));
+     assert(!Dex.hasAbilityEffect(species, 'proficient'));
+     assert(!Dex.getAbilityEffects(species.abilities[slot.slot]).has('proficient'));
+     continue;
+    }
     if (component === 'proficient' && starterGmax[row.id]) {
      assert.deepEqual(species.passives, starterGmax[row.id]);assert(!Dex.hasAbilityEffect(species, 'proficient'));continue;
     }

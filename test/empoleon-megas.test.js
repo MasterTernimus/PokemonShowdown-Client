@@ -12,7 +12,7 @@ describe('Empoleon X/Y client parity',()=>{
  let battle,p,q,own,tips;afterEach(()=>{battle?.destroy();battle=null;});
  function setup(form='Empoleon-Mega-X',ability='Monarch of Ice'){
   battle=new Battle({debug:true,log:['|init|battle','|gen|9','|gametype|singles','|switch|p1a: Emperor|'+form+', L100|100/100','|switch|p2a: Mew|Mew, L100|100/100']});battle.seekTurn(Infinity);p=battle.p1.active[0];q=battle.p2.active[0];p.ability=p.baseAbility=ability;
-  own={speciesForme:form,ability,baseAbility:ability,item:'',hp:100,maxhp:100,level:100,status:'',stats:{atk:100,def:100,spa:100,spd:100,spe:100},passives:['proficient']};tips=new BattleTooltips(battle);
+  own={speciesForme:form,ability,baseAbility:ability,item:'',hp:100,maxhp:100,level:100,status:'',stats:{atk:100,def:100,spa:100,spd:100,spe:100},passives:Dex.species.get(form).passives};tips=new BattleTooltips(battle);
  }
  it('exports two Megas, their stones, legacy aliases and renamed ability',()=>{
   assert.equal(Dex.species.get('empoleonmegax').baseStats.atk,126);assert.equal(Dex.species.get('empoleonmegay').baseStats.spa,156);
@@ -20,7 +20,7 @@ describe('Empoleon X/Y client parity',()=>{
   assert.equal(Dex.species.get('Empoleon-Mega').id,'empoleonmegay');assert.equal(Dex.items.get('Empoleonite').megaStone.Empoleon,'Empoleon-Mega-Y');
   assert.equal(Dex.items.get('Empoleonite X').megaStone.Empoleon,'Empoleon-Mega-X');assert.equal(Dex.items.get('Empoleonite Y').megaStone.Empoleon,'Empoleon-Mega-Y');
   assert.equal(Dex.abilities.get('Exalt').name,'Imperial Legacy');assert.equal(Dex.abilities.get('Imperial Edge').exists,true);
-  for(const id of ['empoleonmegax','empoleonmegay'])assert.deepEqual(Array.from(Dex.species.get(id).passives),['proficient']);
+  for(const id of ['empoleonmegax','empoleonmegay'])assert.deepEqual(Array.from(Dex.species.get(id).passives),[id === 'empoleonmegax' ? 'slushrush' : 'swiftswim']);
  });
  it('uses X artwork in all four views and preserves Y artwork',()=>{
   for(const isFront of [true,false])for(const shiny of [true,false]){

@@ -61,10 +61,24 @@ exports.description=(id,key,text)=>{
 };
 
 // Approved Desert Spirit replacement: Overcoat replaces Tinted Lens.
-const priorDesertEffects=exports.effects;
-exports.effects=(id,original)=>id==='desertspirit'?['desertspirit','levitate','overcoat','sandstream']:priorDesertEffects(id,original);
-const priorDesertDescription=exports.description;
-exports.description=(id,key,text)=>id==='desertspirit'&&key==='desc'?'On entry, summons sandstorm for 5 turns, or 8 with Smooth Rock. Immune to powder effects and sandstorm/hail damage. Ground-type attacks receive STAB. Levitate provides normal airborne protection unless supplied separately by the species passive.':priorDesertDescription(id,key,text);
+const previousFlygonEffects = exports.effects;
+exports.effects = (id, original) => {
+ if (id === 'desertspirit') return ['desertspirit', 'overcoat', 'sandstream'];
+ if (id === 'tremor') return ['resonanceforce', 'shielddust', 'tremor'];
+ return previousFlygonEffects(id, original);
+};
+const previousFlygonDescription = exports.description;
+const flygonText = {
+ desertspirit: {
+		shortDesc: "Sand Stream + Overcoat + Ground STAB. In sand, a successful damaging pivot heals 1/8 max HP.",
+		desc: "Starts sand for 5 turns on entry, or 8 with Smooth Rock. Ground attacks receive STAB. Overcoat protects against powder effects and sandstorm and hail damage. In sand, heals 1/8 max HP when a damaging pivot move hits a foe or its Substitute and switches the user out.",
+ },
+ tremor: {
+		shortDesc: "Resonance Force + Shield Dust. Sound hits charge a screen break and a guard.",
+		desc: "Allied sound attacks have 1.5× power and spare allies. Shield Dust blocks secondary effects of incoming attacks. Its damaging sound moves use its higher attacking stat and ignore screens. Dune Echo also adapts its category. Seismic Pressure counts sound attacks that damage opposing HP, once per move. The first heals 1/16 max HP, the second readies the tremor, and the third removes Reflect, Light Screen and Aurora Veil from the first foe hit’s side and grants Aftershock Guard, even without screens. One guard reduces the next opposing attack that damages Flygon by 25% across all hits. Switching clears the guard and banks pressure.",
+ },
+};
+exports.description = (id, key, text) => flygonText[id]?.[key] ?? previousFlygonDescription(id, key, text);
 
 const beforeGreninjaCounterplay = exports.effects;
 exports.effects = (id, original) => beforeGreninjaCounterplay(id, original).filter(part => !(['shadowbond', 'shadowcurrent'].includes(id) && part === 'moldbreaker'));
@@ -150,7 +164,9 @@ exports.effects=(id,original)=>ec.EeveeCloysterComponents[id]?[id,...ec.EeveeClo
 
 const sda=require('./stance-disguise-aggron.json'),beforeSDADesc=exports.description,beforeSDAEffects=exports.effects;Object.assign(before,Object.fromEntries(Object.entries(sda.StanceDisguisePassives).map(([id,p])=>[id,[p]])));exports.description=(id,key,text)=>sda.StanceDisguiseDescriptions[id]?.[key]??beforeSDADesc(id,key,text);exports.effects=(id,original)=>({ironmountain:['hypercutter','ironmountain','suctioncups'],disguise:['disguise'],stancechange:['stancechange']})[id]||beforeSDAEffects(id,original);
 
-before.hydreigon=['hydraflight'];
+before.hydreigon=['levitate'];
+before.cameruptmega=['sheerforce'];
+before.sharpedomega=['speedboost'];
 
 const beforeSolarCompact=exports.description;exports.description=(id,key,text)=>id==='solarmimicry'?'Bug STAB and resistances. Always treated as sunny. Solar Blade lowers Speed by 1.':beforeSolarCompact(id,key,text);
 

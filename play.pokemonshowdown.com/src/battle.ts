@@ -61,6 +61,7 @@ export interface AdaptationDisplay {
 }
 export class Pokemon implements PokemonDetails, PokemonHealth {
  adaptation: AdaptationDisplay | null = null;
+	transferredPassives?: readonly string[];
 	name = '';
 	speciesForme = '';
 
@@ -463,6 +464,7 @@ export class Pokemon implements PokemonDetails, PokemonHealth {
 		return 'bad';
 	}
 	clearVolatile() {
+		delete this.transferredPassives;
 		this.ability = this.baseAbility;
 		this.boosts = {};
 		this.clearVolatiles();
@@ -561,7 +563,7 @@ export class Pokemon implements PokemonDetails, PokemonHealth {
 		if (item === 'ironball') {
 			return true;
 		}
-		const passives = serverPokemon?.passives ?? this.getSpecies(serverPokemon).passives;
+		const passives = serverPokemon?.passives ?? this.transferredPassives ?? this.getSpecies(serverPokemon).passives;
 		const passiveEffects = new Set(passives.flatMap(id => Array.from(Dex.getPassiveAbilityEffects(toID(id)))));
 		if (passiveEffects.has('levitate' as ID) || passiveEffects.has('elevate' as ID)) return false;
 		if (!Dex.getAbilityComponentExclusions(ability, passives).includes('levitate') &&
@@ -597,7 +599,7 @@ export class Pokemon implements PokemonDetails, PokemonHealth {
 		const ability = toID(this.effectiveAbility(serverPokemon));
 		if (this.side.battle.gen < 9) return ability === id;
 		const species = this.getSpecies(serverPokemon);
-		const passives = serverPokemon?.passives ?? species.passives ?? [];
+		const passives = serverPokemon?.passives ?? this.transferredPassives ?? species.passives ?? [];
 		if (passives.some(passive => Dex.getPassiveAbilityEffects(toID(passive)).has(id))) return true;
 		if (!ability || Dex.getAbilityComponentExclusions(ability, passives, species.id).includes(id)) return false;
 		if (ability === 'rkssystem') {
@@ -2728,6 +2730,10 @@ export class Battle {
 		}
 		case '-start': {
 			let poke = this.getPokemon(args[1])!;
+			if (args[2] === 'Transferred Passives') {
+				poke.transferredPassives = kwArgs.passives === 'none' ? [] : String(kwArgs.passives).split(',').map(toID);
+				break;
+			}
 			let effect = Dex.getEffect(args[2]);
 			let ofpoke = this.getPokemon(kwArgs.of);
 			let fromeffect = Dex.getEffect(kwArgs.from);

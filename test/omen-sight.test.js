@@ -25,7 +25,16 @@ describe('Omen Sight and concise warning displays', () => {
 			assert.deepEqual([...Dex.species.get(species).passives], ['misalignedstars']);
 		}
 		assert(Dex.getAbilityEffects('omensight').has('misalignedstars'));
-		assert(!Dex.getAbilityEffects('omenedge').has('dualwield'));
+		const edge = Dex.getAbilityEffects('omenedge');
+		assert(edge.has('beastfang') && edge.has('sharpness'));
+		assert(!edge.has('pressure') && !edge.has('dualwield'));
+		for (const id of ['omenedge', 'doomwarning']) {
+			assert.match(Dex.abilities.get(id).desc, /Embargo for two turns/);
+			assert.match(Dex.abilities.get(id).desc, /60-power physical Steel hit/);
+		}
+		for (const id of ['shadowtag', 'crueltag']) {
+			assert.doesNotMatch(Dex.abilities.get(id).desc, /0\.[78]\d*x damage|less attack damage/);
+		}
 	});
 	it('keeps Magic Bounce on Doom Warning and moves sensing to the passive', () => {
 		const ability = Dex.abilities.get('doomwarning');

@@ -3,9 +3,9 @@ require('./battle.test');
 
 describe('Johto Mega Eruption displays', () => {
 	for (const [species, name, id, components] of [
-		['Meganium-Mega', 'Verdant Eruption', 'bloomingsun', ['megasol', 'flowerveil']],
-		['Meganium-Mega-Y', 'Solar Eruption', 'solareruption', ['megasol', 'flamebody']],
-		['Feraligatr-Mega', 'Tidal Eruption', 'draconicforce', ['dragonize', 'strongjaw', 'moldbreaker']],
+		['Meganium-Mega', 'Verdant Eruption', 'bloomingsun', ['flowerveil']],
+		['Meganium-Mega-Y', 'Solar Eruption', 'solareruption', ['flamebody']],
+		['Feraligatr-Mega', 'Tidal Eruption', 'draconicforce', ['strongjaw', 'roughskin']],
 	]) {
 		it(`${species} shows its matching name and components`, () => {
 			const mon = Dex.species.get(species);

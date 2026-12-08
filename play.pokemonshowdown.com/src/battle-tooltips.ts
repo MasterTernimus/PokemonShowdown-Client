@@ -99,6 +99,8 @@ class ModifiableValue {
 					'abyssalfang',
 					'trickperformer',
 					'curtaincall',
+					'razorcurrent',
+					'calderacore',
 					'cellularconcord',
 					'mountainhide',
 					'rimebark',
@@ -151,8 +153,8 @@ class ModifiableValue {
 		// Known active components suppress weather; suppressed selected abilities do not.
 		for (const active of this.battle.getAllActive()) {
 			if (active.fainted) continue;
-			const passives = active === this.pokemon ?
-				(this.serverPokemon.passives ?? active.getSpecies().passives) : active.getSpecies().passives;
+			const passives = (active === this.pokemon ? this.serverPokemon.passives : undefined) ??
+				active.transferredPassives ?? active.getSpecies().passives;
 			const ability = toID(active.effectiveAbility(active === this.pokemon ? this.serverPokemon : undefined));
 			const excluded = Dex.getAbilityComponentExclusions(ability, passives, toID(active.getSpeciesForme()));
 			const effects = new Set<ID>();
@@ -245,10 +247,6 @@ class ModifiableValue {
 		return valueString + this.comment.join('');
 	}
 }
-
-const STEEL_MOVE_POWER_ABILITIES: {[abilityName: string]: number} = {
-	'Razor Current': 1.5,
-};
 
 class BattleTooltips {
 	static readonly matchupBeamMoves = new Set(['triattack', 'aurorabeam', 'magnetbomb']);
@@ -1418,7 +1416,7 @@ class BattleTooltips {
 		// Owner-only request data is authoritative. Opponents use only their publicly displayed form.
 		const publicMemory = clientPokemon && Dex.getRKSMemoryPassive(clientPokemon.getSpecies().id,
 			clientPokemon.ability, clientPokemon.item);
-		const passives = serverPokemon?.passives ??
+		const passives = serverPokemon?.passives ?? clientPokemon?.transferredPassives ??
 			(publicMemory ? [publicMemory] : clientPokemon?.getSpecies().passives ?? []);
 		if (passives.length && !(illusionIndex && illusionIndex > 1)) {
 			text += '<p class="pokemon-passives"><small>' + (passives.length === 1 ? 'Passive' : 'Passives') + ':</small> ' + passives.map(id =>
@@ -1721,7 +1719,8 @@ class BattleTooltips {
 			for (const ally of clientPokemon?.side.active || []) {
 				if (!ally || ally.fainted) continue;
 				const allySpecies = ally.getSpecies();
-				const passives = ally === clientPokemon ? (serverPokemon.passives ?? allySpecies.passives) : allySpecies.passives;
+				const passives = (ally === clientPokemon ? serverPokemon.passives : undefined) ??
+					ally.transferredPassives ?? allySpecies.passives;
 				const selected = !ally.volatiles['gastroacid'] && this.getAllyAbility(ally) === 'Flower Gift';
 				if ((selected || passives.some(id => toID(id) === 'flowergift')) &&
 					(allySpecies.baseSpecies === 'Cherrim' || this.battle.gen <= 4)) {
@@ -2708,7 +2707,7 @@ class BattleTooltips {
 			value.modify(2, move.name + ' + status');
 		}
 		if (move.id === 'multiattack' && value.tryAbility('Adaptive Arsenal')) {
-			value.powerAbilityModify(moveType === '???' ? 1.8 : 1.2, 'Adaptive Arsenal');
+			value.powerAbilityModify(moveType === '???' ? 1.5 : 1.1, 'Adaptive Arsenal');
 		}
 		if (move.id === 'bunrakubeatdown') {
 			value.set(Math.min(140, 80 + 15 * pokemon.side.pokemon.filter(p => p.fainted && p !== pokemon).length));
@@ -3054,10 +3053,6 @@ class BattleTooltips {
 		if (move.recoil || move.hasCrashDamage && !((move.flags as any).kick && value.tryAbility('Springheel'))) {
 			value.abilityModify(1.2, 'Reckless');
 		}
-		if (moveType === 'Steel') {
-			const steelMoveAbilityModifier = STEEL_MOVE_POWER_ABILITIES[value.abilityName];
-			if (steelMoveAbilityModifier) value.abilityModify(steelMoveAbilityModifier, value.abilityName);
-		}
 
 		if (move.category !== 'Status') {
 			let auraBoosted = '';
@@ -3227,15 +3222,8 @@ class BattleTooltips {
 		if (pokemon.volatiles.worldaxis && move.category !== 'Status' && value.tryAbility('World Axis')) {
 			value.modify(1.5, 'World Axis charge');
 		}
-		if ((pokemon.volatiles.bloodwakeready || pokemon.volatiles.undertowready) && move.category !== 'Status' && move.flags.bite && value.tryAbility('Razor Current')) {
-			value.modify(1.3, 'Bloodwake Ready');
-		}
 		if (pokemon.volatiles.chorusready && move.category !== 'Status' && move.flags.sound && value.tryAbility('Heavenly Chorus')) {
 			value.modify(1.25, 'Chorus Ready');
-		}
-		if (pokemon.volatiles.calderaready && move.category !== 'Status' && ['Fire', 'Ground'].includes(moveType) &&
-			value.tryAbility('Caldera Core')) {
-			value.modify(1.35, 'Caldera Core: ready');
 		}
 		if (move.category !== 'Status' && ['Fire', 'Electric'].includes(moveType) && value.tryAbility('Plasma Eruption')) {
 			if (pokemon.volatiles.plasmacoreready) value.modify(1.3, 'Plasma Eruption: core ready');
@@ -3427,7 +3415,7 @@ class BattleTooltips {
 		const ownData = active === pokemon ? serverPokemon :
 			[...(this.battle.myPokemon || []), ...(this.battle.myAllyPokemon || [])]
 				.find(data => this.battle.findCorrespondingPokemon(data) === active);
-		const passives = ownData?.passives ?? active.getSpecies(ownData).passives;
+		const passives = ownData?.passives ?? active.transferredPassives ?? active.getSpecies(ownData).passives;
 		const ability = toID(active.effectiveAbility(ownData));
 		const excluded = Dex.getAbilityComponentExclusions(ability, passives, toID(active.getSpeciesForme(ownData)));
 		const effects = new Set(Array.from(Dex.getAbilityEffects(ability)).filter(id => !excluded.includes(id)));
@@ -3508,7 +3496,8 @@ class BattleTooltips {
 		}
 		const knownAbility = isActive ? abilityData.ability : (abilityData.baseAbility || abilityData.ability);
 		if (knownAbility) {
-			const passives = serverPokemon?.passives ?? clientPokemon?.getSpecies().passives ?? [];
+			const passives = serverPokemon?.passives ?? clientPokemon?.transferredPassives ??
+				clientPokemon?.getSpecies().passives ?? [];
 			const species = clientPokemon?.getSpecies().id || serverPokemon?.speciesForme || '';
 			const item = serverPokemon
 				? serverPokemon.item

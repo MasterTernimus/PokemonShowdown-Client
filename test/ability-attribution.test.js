@@ -7,6 +7,31 @@ describe('External ability protocol attribution', () => {
   if (known) log.push('|-ability|p1b: Target|Dry Skin');
   const battle = new Battle({debug: true, log: [...log, ...lines]}); battle.seekTurn(Infinity); return battle;
  }
+ it('updates exchanged and empty passive sets in replay and restores species passives on switch', () => {
+  const battle = parse(['|-start|p1b: Target|Transferred Passives|[passives] levitate,clearbody|[silent]']);
+  const target = battle.p1.active[1];
+  assert.deepEqual([...target.transferredPassives], ['levitate', 'clearbody']);
+  assert.equal(target.isGrounded(), false);
+  battle.add('|-start|p1b: Target|Transferred Passives|[passives] none|[silent]');
+  battle.seekTurn(Infinity);
+  assert.deepEqual([...target.transferredPassives], []);
+  battle.add('|switch|p1b: Bench|Mew, L100|100/100');
+  battle.seekTurn(Infinity);
+  assert.equal(target.transferredPassives, undefined);
+  battle.destroy();
+ });
+ it('uses publicly transferred weather suppression when request passives are unavailable', () => {
+  const {readFileSync} = require('fs');
+  const Value = new Function(readFileSync('play.pokemonshowdown.com/js/battle-tooltips.js', 'utf8') + '\nreturn ModifiableValue;')();
+  const battle = parse(['|-weather|RainDance', '|-start|p1b: Target|Transferred Passives|[passives] cloudnine|[silent]']);
+  try {
+   const target = battle.p1.active[1];
+   const data = {speciesForme: 'Toxicroak', ability: 'Dry Skin', item: ''};
+   assert.equal(new Value(battle, target, data).effectiveWeather(), '');
+   // An explicit empty passive set in the authoritative request supersedes the public log.
+   assert.equal(new Value(battle, target, {...data, passives: []}).effectiveWeather(), 'raindance');
+  } finally { battle.destroy(); }
+ });
  for (const known of [true, false]) it('keeps recipient ability on boost/status/damage/heal and replay ' + known, () => {
   for (const line of [
    '|-boost|p1b: Target|spa|2|[from] ability: Memory Leak|[of] p1a: Source',

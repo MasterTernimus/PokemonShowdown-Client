@@ -1,6 +1,34 @@
 {
   "_comment": "Explicit local approvals through December 6. Edit this reviewed fixture rather than adding another override layer. No values are generated from runtime Dex.",
   "slots": {
+    "doublade": {"0": "No Guard", "1": "Sharpness", "H": "Crossguard"},
+    "magby": {"0": "Magma Armor", "1": "White Smoke", "H": "Furnace Heart"},
+    "elekid": {"0": "Motor Drive", "1": "Electromorphosis", "H": "Dynamo Heart"},
+    "magmortar": {"0": "Magma Armor", "1": "Mega Launcher", "H": "Furnace Heart"},
+    "electivire": {"0": "Motor Drive", "1": "Iron Fist", "H": "Dynamo Heart"},
+    "arctibax": {"H": "Oblivious"},
+    "frigibax": {"H": "Oblivious"},
+    "drakloak": {"1": "Quick Feet"},
+    "dreepy": {"1": "Quick Feet"},
+    "hakamoo": {"0": "Steadfast"},
+    "jangmoo": {"0": "Steadfast"},
+    "sliggoohisui": {"H": "Rain Dish"},
+    "sliggoo": {"H": "Rain Dish"},
+    "goomy": {"H": "Rain Dish"},
+    "gabite": {"H": "Sand Force"},
+    "gible": {"H": "Sand Force"},
+    "metang": {"0": "Analytic"},
+    "beldum": {"0": "Keen Eye"},
+    "bagon": {"0": "Vital Spirit"},
+    "dragonair": {"H": "Hydration"},
+    "dratini": {"H": "Hydration"},
+    "crobatalt": {"0": "Gale Wings"},
+    "crobat": {"0": "Gale Wings"},
+    "snorlax": {"H": "Own Tempo"},
+    "pupitar": {"H": "Overcoat"},
+    "meowsticfmega": {"0": "Alchemist Sight"},
+    "bronzongrejuv": {"0": "Elevate", "1": "Heavy Metal", "H": "Misaligned Stars", "S": "Reflector"},
+    "wigglytuff": {"0": "Fluffy", "1": "Punk Rock", "H": "Perfect Apple"},
     "pidgeot": { "0": "Updraft", "1": "Infiltrator", "H": "Wind Power" },
     "delcatty": { "0": "Prankster" },
     "crabominable": { "S": "Hot Streak" },
@@ -34,10 +62,10 @@
       "H": "Swarm"
     },
     "jellicent": {
-      "0": "Unnerve"
+      "0": "Water Absorb"
     },
     "jellicentazzy": {
-      "0": "Unnerve"
+      "0": "Water Absorb"
     },
     "seismitoad": {
       "1": "Sticky Hold"
@@ -72,7 +100,7 @@
       "0": "Agony Flame",
       "H": "Unnerve"
     },
-    "chandelure": {"0":"Soul Siphon","1":"Malice Well","H":"Haunted Wick"},
+    "chandelure": {"0":"Soul Siphon","1":"Flame Body","H":"Berserk"},
     "donphan": {
       "0": "Sturdy",
       "S": "Aevian Frost"
@@ -112,6 +140,7 @@
       "0": "Convergence"
     },
     "bronzong": {
+      "1": "Heavy Metal",
       "H": "Misaligned Stars",
       "S": "Reflector"
     },
@@ -119,6 +148,7 @@
       "0": "Misaligned Stars"
     },
     "dusknoir": {
+      "H": "Iron Fist",
       "1": "Misaligned Stars"
     },
     "mienshao": {
@@ -145,7 +175,7 @@
     },
     "clefable": {
       "0": "Void Promise",
-      "1": "Friend Guard",
+      "1": "Magic Guard",
       "H": "Unaware"
     },
     "venomoth": {
@@ -157,7 +187,9 @@
       "H": "Bad Dreams"
     },
     "hydreigon": {
-      "H": "Mold Breaker"
+      "0": "Intimidate",
+      "1": "Puppet Strings",
+      "H": "Dark Aura"
     },
     "meganium": {
       "0": "Hospitality",
@@ -188,12 +220,8 @@
       "1": "Technician",
       "H": "Filter"
     },
-    "electabuzz": {
-      "0": "Motor Drive"
-    },
-    "magmar": {
-      "0": "White Smoke"
-    },
+    "electabuzz": {"0": "Motor Drive", "1": "Electromorphosis", "H": "Dynamo Heart"},
+    "magmar": {"0": "Magma Armor", "1": "White Smoke", "H": "Furnace Heart"},
     "marowak": {
       "H": "Misaligned Stars"
     },
@@ -639,6 +667,42 @@
     }
   },
   "passives": {
+    "doublade": ["dualwield"],
+    "magikarp": ["leapoffaith"],
+    "gyaradosaevian": ["ashenwake"],
+    "gyaradosaevianmega": ["afterglow"],
+    "magby": ["flamebody"],
+    "elekid": ["static"],
+    "magmortar": ["flamebody"],
+    "electivire": ["static"],
+    "jellicent": ["regenerator"],
+    "jellicentazzy": ["regenerator"],
+    "arctibax": ["icebody"],
+    "frigibax": ["icebody"],
+    "drakloak": ["infiltrator"],
+    "dreepy": ["infiltrator"],
+    "hakamoo": ["bulletproof"],
+    "jangmoo": ["bulletproof"],
+    "sliggoohisui": ["gooey"],
+    "sliggoo": ["gooey"],
+    "goomy": ["gooey"],
+    "deino": ["keeneye"],
+    "metang": ["clearbody"],
+    "beldum": ["clearbody"],
+    "gabite": ["roughskin"],
+    "gible": ["roughskin"],
+    "bagon": ["rockhead"],
+    "larvitar": ["rockhead"],
+    "dragonair": ["marvelscale"],
+    "dratini": ["marvelscale"],
+    "gyaradosmega": ["shipwreck"],
+    "gyarados": ["stormcall"],
+    "meowsticmmega": ["psychicsurge"],
+    "meowsticfmega": ["psychicsurge"],
+    "clefable": ["friendguard"],
+    "wigglytuff": ["friendguard"],
+    "cameruptmega": ["sheerforce"],
+    "sharpedomega": ["speedboost"],
     "pidgeot": ["galewings"],
     "zangoosemega": ["counterclaw"],
     "lycanroc": ["ultrainstinct"],
@@ -819,7 +883,7 @@
       "friendguard"
     ],
     "hydreigonmega": [
-      "hydraflight"
+      "levitate"
     ],
     "froslassaevianmega": [
       "hydration"
@@ -854,12 +918,8 @@
     "machampalt": [
       "noguard"
     ],
-    "electabuzz": [
-      "static"
-    ],
-    "magmar": [
-      "flamebody"
-    ],
+    "electabuzz": ["static"],
+    "magmar": ["flamebody"],
     "dialga": [
       "oblivious"
     ],
@@ -1618,10 +1678,10 @@
     "typhlosionmega": {
       "hp": 78,
       "atk": 127,
-      "def": 78,
+      "def": 83,
       "spa": 137,
-      "spd": 85,
-      "spe": 130
+      "spd": 90,
+      "spe": 120
     },
     "feraligatr": {
       "hp": 100,

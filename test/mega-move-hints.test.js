@@ -31,7 +31,7 @@ describe('Teambuilder Mega move hints', () => {
 		DexSearch.equipNewSetMegaMove(set, format, Dex);
 		assert.deepEqual(set.moves, ['Protect']);
 		const effect = Dex.getMegaMoveEffect(Dex.getMegaMovePreview('Twineedle', set).move);
-		assert.equal(effect, '25 BP per hit · 100% accuracy · Adaptive. Three drill hits. Each has a 20% chance to poison.');
+		assert.equal(effect, '50 BP per hit · 100% accuracy · Adaptive. Three 50-power drill hits. Each has a 20% chance to poison.');
 		assert.equal(Dex.getTeambuilderMoveDisplay(Dex.moves.get('Twineedle'), set).shortDesc, Dex.moves.get('Twineedle').shortDesc);
 	});
 	it('shows the transformation in search while selecting the original move', () => {
@@ -235,7 +235,7 @@ describe('Teambuilder Mega move hints', () => {
 			assert(start >= 0);
 			assert.equal(rows[start + 1][1], 'razorshell');
 			assert.equal(rows.filter(row => row[1] === 'razorshell').length, 1);
-			assert(rows.some(row => row[0] === 'move' && row[1] === 'shellsmash'), species);
+			assert(!rows.some(row => row[0] === 'move' && row[1] === 'shellsmash'), species);
 			const move = Dex.getTeambuilderMoveDisplay(Dex.moves.get('Razor Shell'), set);
 			assert.equal(move.basePower, 85);
 			assert.equal(move.type, type);

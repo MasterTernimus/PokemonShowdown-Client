@@ -106,8 +106,8 @@ describe('Server data synchronization', () => {
 
 			it('explains Soul Cremation while preserving its component identities', () => {
 				const soul = dex.abilities.get('soulcremation');
-				assert.equal(soul.shortDesc, 'Soul Siphon + Malice Well + Haunted Wick.'); assert(dex.getAbilityDisplayComponents('soulcremation').includes('soulsiphon'));
-				for (const component of ['soulsiphon', 'hauntedwick', 'malicewell', 'flamebody']) {
+				assert.equal(soul.shortDesc, 'Soul Siphon + Flame Body + Berserk.'); assert(dex.getAbilityDisplayComponents('soulcremation').includes('soulsiphon'));
+				for (const component of ['soulsiphon', 'berserk', 'flamebody']) {
 					assert(dex.getAbilityEffects('soulcremation').has(component), component);
 				}
 				assert(dex.getAbilityEffects('malicewell').has('flamebody'));
@@ -137,7 +137,7 @@ describe('Server data synchronization', () => {
 				const wigglytuff = dex.species.get('wigglytuff');
 				assert.deepEqual(plain(wigglytuff.types), ['Normal', 'Fairy']);
 				assert.deepEqual(plain(wigglytuff.baseStats), {hp: 150, atk: 50, def: 70, spa: 110, spd: 80, spe: 45});
-				assert.deepEqual(plain(wigglytuff.abilities), {0: 'Cushion Chorus', 1: 'Reinflate', H: 'Perfect Apple'});
+				assert.deepEqual(plain(wigglytuff.abilities), {0: 'Fluffy', 1: 'Punk Rock', H: 'Perfect Apple'});
 				const learns = require(path.join(client, 'data/learnsets')).BattleLearnsets;
 				assert(learns.wigglytuff.learnset.roar.includes('9M'));
 				assert.deepEqual(plain(dex.species.get('kingler').types), ['Water', 'Steel']);

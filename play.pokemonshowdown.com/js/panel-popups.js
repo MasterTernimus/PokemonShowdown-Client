@@ -1354,7 +1354,7 @@ preact.h("p",null,preact.h("strong",null,"Default")),
 preact.h("div",{"class":"bglist"},
 preact.h("button",{onClick:this.setBg,value:"","class":option('')},
 preact.h("strong",{
-style:" background: #888888; color: white; padding: 16px 18px; display: block; font-size: 12pt; "},
+style:"\r background: #888888;\r color: white;\r padding: 16px 18px;\r display: block;\r font-size: 12pt;\r "},
 
 
 

@@ -143,7 +143,9 @@ describe('Tidal Poise client parity', () => {
 		assert(Dex.getAbilityEffects('tidalpoise').has('whiplash'));
 		assert(Dex.getAbilityEffects('tidalpoise').has('owntempo'));
 		assert.match(ability.shortDesc, /Whiplash \+ Own Tempo/);
-		assert.match(ability.desc, /\+1 accuracy on entry/);
+		assert.match(ability.desc, /critical-hit rate by one stage/);
+		assert(Dex.getAbilityEffects('tidalpoise').has('superluck'));
+		assert.doesNotMatch(ability.desc, /accuracy on entry/);
 		assert.match(ability.desc, /confusion/);
 	});
 	it('previews Whiplash tail power and respects ability suppression', () => {

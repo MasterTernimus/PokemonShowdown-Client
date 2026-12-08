@@ -721,8 +721,8 @@ class DexSearch {
 		// Exact normalized character names reveal their credited moves while preserving
 		// the current move filters and the existing per-species legality labels.
 		if (searchType === 'move' && query) {
-			// A typed query can be the first interaction with a new set's picker.
-			if (this.typedSearch?.set && !this.typedSearch.illegalReasons) this.typedSearch.getResults();
+			// A typed move or character query can be the species picker's first interaction.
+			if (this.typedSearch?.species && !this.typedSearch.illegalReasons) this.typedSearch.getResults();
 			const credited = Object.keys(window.BattleMovedex || {}).filter(id =>
 				(window.BattleMovedex[id] as AnyObject).signatureCharacters?.includes(query)
 			) as ID[];

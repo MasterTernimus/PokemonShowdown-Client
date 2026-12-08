@@ -1226,6 +1226,7 @@ License: GPLv2
 .battle img.pixelated[src*="/gen5-back-shiny/"][src*="/lopunny.png"],
 .battle img.pixelated[src*="/gen5ani-back"][src*="/electivire.gif"],
 .battle img.pixelated[src*="/gen5ani-back"][src*="/corviknight.gif"],
+.battle img.pixelated[src*="/gen5ani-back"][src*="/rampardos.gif"],
 .battle img.pixelated[src*="/gen5ani-back/milotic.gif"],
 .battle img.pixelated[src*="/gen5ani-back/milotic-f.gif"],
 .battle img.pixelated[src*="/gen5ani-back"][src*="/chesnaught.gif"],
@@ -1326,3 +1327,20 @@ License: GPLv2
  background: #dcf7ff url(../fx/weather-snowyterrain.png) center / 100% 100% no-repeat;
  color: #243a58;
 }
+
+.statbar .status .chorus-badge {
+	gap: 3px;
+	padding: 0 4px;
+	border: 1px solid #8b75a8;
+	border-radius: 4px;
+	background: #f4edf9;
+	color: #47345e;
+	font-weight: 600;
+	white-space: nowrap;
+}
+.statbar .status .chorus-ready {
+	background: #4c3566;
+	border-color: #ddc6f0;
+	color: #fff;
+}
+.statbar .status .chorus-badge b { font: bold 12px/1 "Segoe UI Symbol", sans-serif; }

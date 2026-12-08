@@ -30,12 +30,13 @@ describe('November roster client data',()=>{
   for(const id of ['analytic','naturalcure'])assert(Dex.getAbilityEffects('cosmicanalysis').has(id));
   assert.equal(Dex.abilities.get('worldbreaker').id,'stringsofruin');
   assert.equal(Dex.abilities.get('worldbreaker').name,'Strings of Ruin');
-  assert.equal(Dex.species.get('hydreigon').abilities[1],'Strings of Ruin');
+  assert.equal(Dex.species.get('hydreigon').abilities[1],'Puppet Strings');
   assert(Object.values(Dex.species.get('slowkinggalar').abilities).includes('Own Tempo'));
   assert(!Object.values(Dex.species.get('slowkinggalar').abilities).includes('Telepathy'));
+  assert.deepEqual(Array.from(Dex.species.get('delphoxmega').passives),['levitate']);
   const effects=Dex.getAbilityEffects('astralwitchcraft');
-  for(const id of ['levitate','magicguard','serenegrace'])assert(effects.has(id),id);
-  for(const id of ['voidguile','magician','infiltrator','magicbounce'])assert(!effects.has(id),id);
+  for(const id of ['magicguard','magician'])assert(effects.has(id),id);
+  for(const id of ['levitate','serenegrace','voidguile','infiltrator','magicbounce'])assert(!effects.has(id),id);
   assert(Dex.getAbilityEffects('lunarorbit').has('serenegrace'));
  });
  it('shows the revised counterpart signatures on Paradox species',()=>{
@@ -43,7 +44,7 @@ describe('November roster client data',()=>{
   for(const[id,abilities]of Object.entries(expected))assert.deepEqual(Object.values(Dex.species.get(id).abilities),abilities,id);
  });
  it('shows Evergreen and Scavenger without their removed components',()=>{
-  assert.match(Dex.abilities.get('evergreen').shortDesc,/hail\/snow/);
+  assert.match(Dex.abilities.get('evergreen').shortDesc,/hail or snow/);
   assert.match(Dex.abilities.get('scavenger').shortDesc,/faints/);
   for(const id of ['overcoat','ripen'])assert(!Dex.getAbilityEffects('evergreen').has(id));
   for(const id of ['overcoat','bigpecks','regenerator'])assert(!Dex.getAbilityEffects('scavenger').has(id));
@@ -58,6 +59,6 @@ describe('November roster client data',()=>{
   assert(!Dex.getAbilityEffects('desertshell').has('heatproof'));
  });
  it('shows the exact reduced stat totals',()=>{
-  for(const[id,total]of [['rhydon',500],['lanturn',540]])assert.equal(Object.values(Dex.species.get(id).baseStats).reduce((a,b)=>a+b),total,id);
+  for(const[id,total]of [['rhydon',515],['lanturn',515]])assert.equal(Object.values(Dex.species.get(id).baseStats).reduce((a,b)=>a+b),total,id);
  });
 });
