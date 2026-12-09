@@ -1,8 +1,8 @@
 {
-	"sourceHead": "387371abf4112c22dbfc4341ca05278398f56a79",
+	"sourceHead": "58fc4e78da624efc7c285f9d087bcf6cf4644373",
 	"base": "origin/main",
-	"builtSourceFingerprint": "915063c66b460327c66e995c0fbefa4d03ddfbd88ac9406dd95c0c6363150262",
-	"sourceDataSHA256": "a6931aaf67b1c7174e91fb3e76e54380029ba1c6e610f5993af345b8277fe6da",
+	"builtSourceFingerprint": "20b9be7267e08465e488447c80d052a7a3c554e7af48f94a98e932673083a407",
+	"sourceDataSHA256": "14608b268259f835020ec1e741fc05d0c9c75ab6a16f1402f20eab5746fef008",
 	"files": [
 		"data/abilities.ts",
 		"data/ability-components.ts",
@@ -49,6 +49,7 @@
 		"data/passive-ability-cleanup.ts",
 		"data/plasma-eruption.ts",
 		"data/pokedex.ts",
+		"data/queued-abilities-approved.ts",
 		"data/raging-crowns-approved.ts",
 		"data/rejuvenation-event-abilities.ts",
 		"data/rival-support-descriptions.ts",
@@ -46177,8 +46178,8 @@
 				"name": "Nose Formation",
 				"num": 10156,
 				"gen": 9,
-				"desc": "Elevate grants airborne status, subject to grounding, and one highest-stat increase per move KO, using nature-adjusted stats while ignoring stages and other stat modifiers. After a successful opposing attack, fires one trio of 30 BP Special Mini-Noses, choosing Steel, Electric or Rock and retargeting living foes when needed. Each is a normal attack respecting protection, Substitute and immunity. No ally triggers or recursive trios.",
-				"shortDesc": "Elevate; successful opposing attacks trigger three 30 BP Special Mini-Noses.",
+				"desc": "Elevate grants airborne status, subject to grounding, and one highest-stat increase per move KO, using nature-adjusted stats while ignoring stages and other stat modifiers. After a successful opposing attack, fires one trio of 20 BP Special Mini-Noses, choosing Steel, Electric or Rock and retargeting living foes when needed. Each is a normal attack respecting protection, Substitute and immunity. No ally triggers or recursive trios.",
+				"shortDesc": "Elevate; successful opposing attacks trigger three 20 BP Special Mini-Noses.",
 				"rating": 4,
 				"flags": {
 					"breakable": 1
@@ -55360,7 +55361,7 @@
 					"metronome": 1,
 					"bone": 1
 				},
-				"desc": "Usually moves first. As a Bone move, this move hits Flying-type Pokemon and Pokemon with Levitate for neutral damage. While Ground-type, this move bypasses field bans on Ground attacks and retains Ground typing instead of field-added Ice/Water typing or Midnight Zone conversion. Existing Bone-move immunity bypass, accuracy and protection rules are unchanged.",
+				"desc": "Usually moves first. As a Bone move, this move hits airborne targets for neutral damage. Grounded targets use their normal type matchup. While Ground-type, this move bypasses field bans on Ground attacks and retains Ground typing instead of field-added Ice/Water typing or Midnight Zone conversion. Existing Bone-move immunity bypass, accuracy and protection rules are unchanged.",
 				"shortDesc": "Usually moves first. Hits airborne targets neutrally.",
 				"hasSheerForceBoost": false
 			},
@@ -55381,7 +55382,7 @@
 					"metronome": 1,
 					"bone": 1
 				},
-				"desc": "Hits twice. This move has a higher critical-hit ratio. As a Bone move, it hits Flying-type Pokemon and Pokemon with Levitate for neutral damage. While Ground-type, this move bypasses field bans on Ground attacks and retains Ground typing instead of field-added Ice/Water typing or Midnight Zone conversion. Existing Bone-move immunity bypass, accuracy and protection rules are unchanged.",
+				"desc": "Hits twice. This move has a higher critical-hit ratio. As a Bone move, it hits airborne targets for neutral damage. Grounded targets use their normal type matchup. While Ground-type, this move bypasses field bans on Ground attacks and retains Ground typing instead of field-added Ice/Water typing or Midnight Zone conversion. Existing Bone-move immunity bypass, accuracy and protection rules are unchanged.",
 				"shortDesc": "Hits twice; high critical-hit ratio; hits airborne neutrally.",
 				"hasSheerForceBoost": false
 			},
@@ -55402,7 +55403,7 @@
 					"metronome": 1,
 					"bone": 1
 				},
-				"desc": "Hits two to six times. If the user holds a Thick Club, this move hits five or six times. As a Bone move, it hits Flying-type Pokemon and Pokemon with Levitate for neutral damage. While Ground-type, this move bypasses field bans on Ground attacks and retains Ground typing instead of field-added Ice/Water typing or Midnight Zone conversion. Existing Bone-move immunity bypass, accuracy and protection rules are unchanged.",
+				"desc": "Hits two to six times. If the user holds a Thick Club, this move hits five or six times. As a Bone move, it hits airborne targets for neutral damage. Grounded targets use their normal type matchup. While Ground-type, this move bypasses field bans on Ground attacks and retains Ground typing instead of field-added Ice/Water typing or Midnight Zone conversion. Existing Bone-move immunity bypass, accuracy and protection rules are unchanged.",
 				"shortDesc": "Hits 2-6 times; Thick Club: 5-6; hits airborne neutrally.",
 				"hasSheerForceBoost": false
 			},
@@ -61737,7 +61738,7 @@
 					"metronome": 1,
 					"bone": 1
 				},
-				"desc": "Hits two to five times. After the final hit, the user restores HP equal to the damage dealt by that hit. If the target fainted, the user also restores 1/4 max HP. As a Bone move, it hits Flying-type Pokemon and Pokemon with Levitate for neutral damage.",
+				"desc": "Hits two to five times. After the final hit, the user restores HP equal to the damage dealt by that hit. If the target fainted, the user also restores 1/4 max HP. As a Bone move, it hits airborne targets for neutral damage. Grounded targets use their normal type matchup.",
 				"shortDesc": "Hits 2-5; final hit drains; KO heals 1/4; hits airborne neutrally.",
 				"hasSheerForceBoost": false
 			},
