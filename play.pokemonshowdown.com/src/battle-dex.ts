@@ -67133,7 +67133,7 @@ const CUSTOM_SPECIES: {[id: string]: {base: string, data: AnyObject}} = {
 			name: 'Gardevoir-Void-Mega',
 			baseSpecies: 'Gardevoir',
 			forme: 'Void-Mega',
-			abilities: {0: 'Execution'},
+			abilities: {0: 'Envious Shadow'},
 			requiredItem: 'Gardevoirite',
 			battleOnly: 'Gardevoir',
 			changesFrom: 'Gardevoir',
@@ -78633,10 +78633,9 @@ const CUSTOM_ABILITY_UPDATES: {[id: string]: AnyObject} = {
 		desc: "Present hits all adjacent Pokémon and rolls one extra effect per hit. Delibird gets Dark STAB on other Dark moves, but not Present. A failed extra effect is not rerolled.",
 		shortDesc: "Present hits all adjacent Pokémon and rolls one extra effect per hit.",
 	},
-	execution: {
-		name: "Execution",
-		desc: "This Pokemon has Duskilate. Its attacks deal double damage to targets at half HP or less, move KOs heal 1/8 max HP per target, Attack and Special Attack cannot fall below -1, and fields cannot lower its Speed.",
-		shortDesc: "Duskilate; 2x vs low HP; KO heals 1/8.",
+	enviousshadow: {
+		name: 'Envious Shadow',
+		shortDesc: 'Void Veil + Misaligned Stars.',
 	},
 	falsedevotion: {
 		name: "False Devotion",
@@ -98455,7 +98454,7 @@ for (const [id, update] of Object.entries({
 	},
 	"gardevoirvoidmega": {
 		"abilities": {
-			"0": "Execution",
+			"0": "Envious Shadow",
 		},
 		"baseStats": {
 			"hp": 75,
@@ -125101,13 +125100,6 @@ Object.assign(CUSTOM_ABILITY_UPDATES, {
 		"flags": {},
 		"isNonstandard": null,
 	},
-	"execution": {
-		"name": "Execution",
-		"num": 10198,
-		"rating": 4.5,
-		"desc": "Duskilate. Attacks against targets at half HP or less gain 1.3x power. Once per switch-in, a direct hit that brings a surviving foe from above half HP to half or less marks it; the next Dark or Ghost hit against that foe ignores positive defensive boosts and spends the mark. The mark ends if either Pokemon switches. Restores 1/8 maximum HP per KO; Attack and Sp. Atk cannot fall below -1, and Speed cannot be lowered while a field is active. Retains Duskilate field effects.",
-		"shortDesc": "Duskilate; stronger against low-HP foes; a hit crossing half HP marks them for defense bypass.",
-	},
 	"sovereignarsenal": {
 		"name": "Sovereign Arsenal",
 		"num": 10500,
@@ -128481,11 +128473,9 @@ const CUSTOM_ABILITY_DISPLAY_COMPONENTS: {[id: string]: string[]} = {
 		"magicguard",
 	],
 	"duskilate": [],
-	"execution": [
-		"duskilate",
-		"moldbreaker",
-		"misalignedstars",
+	"enviousshadow": [
 		"voidveil",
+		"misalignedstars",
 	],
 	"earlybird": [],
 	"eartheater": [],
@@ -131111,7 +131101,7 @@ const CUSTOM_SIGNATURE_PASSIVE_COMPONENTS: {[id: string]: readonly string[]} = {
 	],
 };
 const CUSTOM_ABILITY_COMPONENT_EXCLUSIONS: {[id: string]: readonly string[]} = {
-	"execution": [
+	"enviousshadow": [
 		"insomnia",
 		"magicguard",
 	],
@@ -131777,9 +131767,6 @@ const CUSTOM_SHARED_PASSIVE_COMPONENTS: {[id: string]: readonly string[]} = {
 	"goldentalons": [
 		"stalwart",
 	],
-	"execution": [
-		"duskilate",
-	],
 	"corrosivetouch": [
 		"technician",
 	],
@@ -132201,11 +132188,6 @@ const CUSTOM_SHARED_PASSIVE_DESCRIPTIONS: {[id: string]: {passive: string; desc:
 		"passive": "stalwart",
 		"shortDesc": "Sharpness and Good as Gold.",
 		"desc": "Sharpness and Good as Gold retain their full local field effects.",
-	},
-	"execution": {
-		"passive": "duskilate",
-		"shortDesc": "Misaligned Stars + Void Veil. Bypasses abilities, punishes weakened foes and heals on KOs.",
-		"desc": "Includes Misaligned Stars and Void Veil. Ignores bypassable abilities, deals 1.3× damage at half enemy HP or less, marks weakened foes and heals 1/8 max HP per KO. Attack and Sp. Atk cannot fall below −1. Fields protect its Speed.",
 	},
 	"corrosivetouch": {
 		"passive": "technician",
@@ -136249,6 +136231,18 @@ Object.assign(CUSTOM_ABILITY_UPDATES, {
 		},
 		"isNonstandard": null,
 	},
+	"enviousshadow": {
+		"name": "Envious Shadow",
+		"num": 10198,
+		"gen": 9,
+		"desc": "Void Veil grants Ground and allied attack immunity, protection from Gravity and access to beneficial terrain. Misaligned Stars scouts threats and remembers opposing moves across switches. Includes Anticipation. Opposing attacks deal 10% less damage. Remembers each opposing move that hits the holder for the rest of the battle, including across switches. Once per turn, a repeat attack deals half damage and heals 1/4 max HP if the holder survives. The first repeat of a remembered attack after switching back in heals 1/8 instead. A repeat targeted status move is blocked without healing. Each multihit attack counts as one use. Against Ultra Ego and Ultra Instinct, the holder ignores their matchup damage bonuses, protection and positive stat stages they grant. Ultra ability bypass cannot stop the Stars.",
+		"shortDesc": "Void Veil + Misaligned Stars.",
+		"rating": 4.5,
+		"flags": {
+			"breakable": 1,
+		},
+		"isNonstandard": null,
+	},
 	"eononslaught": {
 		"name": "Eon Onslaught",
 		"num": 32615,
@@ -136353,18 +136347,6 @@ Object.assign(CUSTOM_ABILITY_UPDATES, {
 		"shortDesc": "Intimidate. Flying then Dragon hits ready a two-turn Tailwind.",
 		"rating": 3,
 		"flags": {},
-		"isNonstandard": null,
-	},
-	"execution": {
-		"name": "Execution",
-		"num": 10198,
-		"gen": 9,
-		"desc": "Includes Duskilate, Mold Breaker, Void Veil and Misaligned Stars. Moves ignore bypassable opposing abilities. Levitate and Telepathy protect against Ground and allied attacks. Gravity cannot ground the user, and beneficial terrain effects apply while airborne. Attacks deal 1.3× damage against foes at half HP or less. Once per entry, a hit that brings a surviving foe from above half HP to half or less marks it: the next Dark or Ghost hit ignores its positive defensive stages. Either Pokémon switching clears the mark. Heals 1/8 max HP per KO. Attack and Sp. Atk cannot fall below −1. Fields protect Speed from stat drops. Includes Anticipation. Opposing attacks deal 10% less damage. Remembers each opposing move that hits the holder for the rest of the battle, including across switches. Once per turn, a repeat attack deals half damage and heals 1/4 max HP if the holder survives. The first repeat of a remembered attack after switching back in heals 1/8 instead. A repeat targeted status move is blocked without healing. Each multihit attack counts as one use. Against Ultra Ego and Ultra Instinct, the holder ignores their matchup damage bonuses, protection and positive stat stages they grant. Ultra ability bypass cannot stop the Stars.",
-		"shortDesc": "Misaligned Stars + Void Veil. Bypasses abilities, punishes weakened foes and heals on KOs.",
-		"rating": 4.5,
-		"flags": {
-			"breakable": 1,
-		},
 		"isNonstandard": null,
 	},
 	"expiration": {
@@ -147934,9 +147916,6 @@ Object.assign(CUSTOM_ABILITY_COMPONENT_OVERRIDES, {
 		"baddreams",
 	],
 	"emperorsresolve": ['swiftswim' as ID, 'competitive' as ID],
-	"execution": [
-		"duskilate",
-	],
 	"fallenstar": [
 		"moldbreaker",
 		"dualwield",
@@ -177497,6 +177476,11 @@ Object.assign(CUSTOM_ABILITY_COMPONENT_OVERRIDES, {
 		"limber",
 	],
 	"entrenched": [],
+	"enviousshadow": [
+		"voidveil",
+		"misalignedstars",
+		"telepathy",
+	],
 	"eononslaught": [],
 	"eonsanctuary": [],
 	"errorhandler": [
@@ -177517,13 +177501,6 @@ Object.assign(CUSTOM_ABILITY_COMPONENT_OVERRIDES, {
 	"evilsanta": [],
 	"exaltedaether": [
 		"intimidate",
-	],
-	"execution": [
-		"duskilate",
-		"moldbreaker",
-		"misalignedstars",
-		"voidveil",
-		"telepathy",
 	],
 	"expiration": [
 		"hydrabond",
@@ -180640,6 +180617,11 @@ const SERVER_ABILITY_COMPONENTS: {[id: string]: readonly string[]} = {
 		"limber",
 	],
 	"entrenched": [],
+	"enviousshadow": [
+		"voidveil",
+		"misalignedstars",
+		"telepathy",
+	],
 	"eononslaught": [],
 	"eonsanctuary": [],
 	"errorhandler": [
@@ -180660,13 +180642,6 @@ const SERVER_ABILITY_COMPONENTS: {[id: string]: readonly string[]} = {
 	"evilsanta": [],
 	"exaltedaether": [
 		"intimidate",
-	],
-	"execution": [
-		"duskilate",
-		"moldbreaker",
-		"misalignedstars",
-		"voidveil",
-		"telepathy",
 	],
 	"expiration": [
 		"hydrabond",
@@ -201666,6 +201641,7 @@ function ensureCustomDataPatches() {
 		delete window.BattleAliases.empoleonalt;
 		window.BattleAliases.keenlight = 'Star Lens';
 		window.BattleAliases.malignantlight = 'Star Lens';
+		window.BattleAliases.execution = 'Envious Shadow';
 		window.BattleAliases.ninetalesreborn = 'Ninetales-Alt';
 		window.BattleAliases.sandslashreborn = 'Sandslash-Alt';
 		window.BattleAliases.tentacruelreborn = 'Tentacruel-Alt';
@@ -207907,9 +207883,6 @@ const AUDITED_DESCRIPTION_COMPONENTS: {[id: string]: string[]} = {
 		"magicguard",
 	],
 	"duskilate": [],
-	"execution": [
-		"duskilate",
-	],
 	"earlybird": [],
 	"eartheater": [],
 	"caverndrake": [

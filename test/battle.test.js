@@ -915,7 +915,7 @@ describe('Team Builder sprites', () => {
 			'Clawitzer-Mega': 'Heavy Artillery',
 			'Flygon-Mega-Z': 'Tremor',
 			'Gallade-Mega-Azzy': 'Sacred Edge',
-			'Gardevoir-Void-Mega': 'Execution',
+			'Gardevoir-Void-Mega': 'Envious Shadow',
 			'Gardevoir-Mega-Z': 'Argent Devotion',
 			'Lucario-Mega-Z': 'Aura Precision',
 			'Scolipede-Mega-Azzy': 'Venom Bastion',

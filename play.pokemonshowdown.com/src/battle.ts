@@ -453,7 +453,7 @@ export class Pokemon implements PokemonDetails, PokemonHealth {
 		let autotomizeFactor = this.volatiles.autotomize?.[1] * 100 || 0;
 		let weight = Math.max(this.getSpecies(serverPokemon).weightkg - autotomizeFactor, 0.1);
 		const gravityAbility = toID(this.effectiveAbility(serverPokemon));
-		const gravityExempt = ['voidvoice', 'execution'].includes(gravityAbility) ||
+		const gravityExempt = ['voidvoice', 'enviousshadow', 'execution'].includes(gravityAbility) ||
 			(this.getSpecies(serverPokemon).id === 'gardevoir' && gravityAbility === 'voidveil');
 		if (this.side.battle.hasPseudoWeather('Gravity') && !gravityExempt) weight *= 2;
 		return weight;
@@ -544,7 +544,7 @@ export class Pokemon implements PokemonDetails, PokemonHealth {
 	isGrounded(serverPokemon?: ServerPokemon, ignoreFlyingType = false) {
 		const battle = this.side.battle;
 		const gravityAbility = toID(this.effectiveAbility(serverPokemon));
-		const gravityExempt = ['voidvoice', 'execution'].includes(gravityAbility) ||
+		const gravityExempt = ['voidvoice', 'enviousshadow', 'execution'].includes(gravityAbility) ||
 			(this.getSpecies(serverPokemon).id === 'gardevoir' && gravityAbility === 'voidveil');
 		if (battle.hasPseudoWeather('Gravity') && !gravityExempt) {
 			return true;

@@ -56,17 +56,13 @@ describe('Server data synchronization', () => {
 				assert.equal(dex.abilities.get('Soul Siphon').num, 11232);
 				assert.equal(dex.abilities.get('Soul Siphon').gen, 9);
 			});
-			it('shows the distinct Execution and Argent Devotion components', () => {
-				for (const [id, components] of [
-					['execution', ['duskilate', 'moldbreaker']],
-				]) {
-					assert(dex.getAbilityEffects('argentdevotion').has('innerfocus'));
-					assert(!dex.getAbilityEffects('argentdevotion').has('moldbreaker'));
-					assert.match(dex.abilities.get(id).desc, /ignore(?:s)? bypassable.*abilities/);
-					assert(dex.getAbilityDisplayComponents(id).includes('moldbreaker'));
-					const effects = dex.getAbilityEffects(id);
-					for (const component of components) assert(effects.has(component), `${id}: ${component}`);
-				}
+			it('shows the separate Envious Shadow, Duskilate and Argent Devotion effects', () => {
+				assert(dex.getAbilityEffects('argentdevotion').has('innerfocus'));
+				assert(!dex.getAbilityEffects('argentdevotion').has('moldbreaker'));
+				const effects = dex.getAbilityEffects('enviousshadow');
+				for (const part of ['voidveil', 'misalignedstars', 'telepathy']) assert(effects.has(part), part);
+				for (const part of ['moldbreaker', 'duskilate']) assert(!effects.has(part), part);
+				assert.equal(dex.species.get('Gardevoir-Void-Mega').abilities[0], 'Envious Shadow');
 			});
 
 			it('matches the Kanto abilities and starter stat totals in the battle Dex', () => {

@@ -1776,7 +1776,7 @@ class BattleTooltips {
 				(!Dex.getAbilityComponentExclusions(ability, passives).includes('levitate') &&
 				['levitate', 'elevate', 'solaridol', 'lunaridol', 'burningcrown',
 					'astralwitchcraft', 'phantombarrage', 'silentflight'].some(id => fieldAbilityEffects.has(id as ID)));
-			const gravityExempt = ['voidvoice', 'execution'].includes(ability) ||
+			const gravityExempt = ['voidvoice', 'enviousshadow', 'execution'].includes(ability) ||
 				(this.battle.dex.species.get(serverPokemon.speciesForme).id === 'gardevoir' && ability === 'voidveil');
 			const grounded = clientPokemon ? clientPokemon.isGrounded(serverPokemon) :
 				(this.battle.hasPseudoWeather('Gravity') && !gravityExempt) || item === 'ironball' ||
