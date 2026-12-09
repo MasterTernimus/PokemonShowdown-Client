@@ -123,6 +123,18 @@ describe('Plasma Eruption client parity', () => {
 		start('Plasma Pressure 3'); assert.equal(power('flamethrower'), 144); end('Plasma Pressure 3');
 		assert.equal(power('flamethrower'), 90);
 	});
+	it('previews Iai only on the matching ready signature cut', () => {
+		p.ability = p.baseAbility = own.ability = own.baseAbility = 'Shogun Stance';
+		for (const [species, cut] of [['Samurott', 'crestingcut'], ['Samurott-Hisui', 'moonlesscut']]) {
+			p.speciesForme = own.speciesForme = species;
+			const ordinary = power(cut), other = power('slash');
+			start('Iai Ready');
+			assert.equal(power(cut), ordinary * 1.5);
+			assert.equal(power('slash'), other);
+			end('Iai Ready');
+			assert.equal(power(cut), ordinary);
+		}
+	});
 	it('shows Strong Jaw on bites before and after Bloodwake is ready', () => {
 		p.ability = p.baseAbility = own.ability = own.baseAbility = 'Razor Current';
 		const bitePower = Dex.moves.get('crunch').basePower * 1.5;

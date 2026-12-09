@@ -3222,6 +3222,10 @@ class BattleTooltips {
 		if (pokemon.volatiles.worldaxis && move.category !== 'Status' && value.tryAbility('World Axis')) {
 			value.modify(1.5, 'World Axis charge');
 		}
+		if (pokemon.volatiles.iaiready && Dex.getStanceMoveRoute(pokemon.getSpeciesForme(),
+			pokemon.effectiveAbility(serverPokemon))?.move === move.id) {
+			value.modify(1.5, 'Iai ready');
+		}
 		if (pokemon.volatiles.chorusready && move.category !== 'Status' && move.flags.sound && value.tryAbility('Heavenly Chorus')) {
 			value.modify(1.25, 'Chorus Ready');
 		}
