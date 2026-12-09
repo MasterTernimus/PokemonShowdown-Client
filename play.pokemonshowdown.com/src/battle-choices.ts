@@ -21,6 +21,7 @@ interface BattleRequestActivePokemon {
 	megaForms?: Partial<Record<'mega' | 'megax' | 'megay', string>>;
 	megaFormStats?: Partial<Record<'mega' | 'megax' | 'megay', {atk: number, spa: number}>>;
 	pulseMoves?: BattleRequestActivePokemon['moves'];
+	megaXMoves?: BattleRequestActivePokemon['moves'];
 	moves: {
 		name: string,
 		id: ID,
@@ -182,10 +183,13 @@ class BattleChoiceBuilder {
 			return 0;
 		}
 	}
+	private projectedMoves(active: BattleRequestActivePokemon, choice: BattleMoveChoice) {
+		return (choice.megax && active.megaXMoves || choice.mega && active.pulseMoves || active.moves);
+	}
 	currentMoveRequest() {
 		if (this.request.requestType !== 'move') return null;
 		const active = this.request.active[this.index()];
-		return active?.pulseMoves && this.current.mega ? {...active, moves: active.pulseMoves} : active;
+		return active ? {...active, moves: this.projectedMoves(active, this.current)} : active;
 	}
 
 	addChoice(choiceString: string) {
@@ -283,7 +287,7 @@ class BattleChoiceBuilder {
 		if (choice.max || (activePokemon.maxMoves && !activePokemon.canDynamax)) {
 			return activePokemon.maxMoves![moveIndex];
 		}
-		const move = (choice.mega && activePokemon.pulseMoves || activePokemon.moves)[moveIndex];
+		const move = this.projectedMoves(activePokemon, choice)[moveIndex];
 		const target = Dex.getMegaTarget(move, choice.mega, choice.megax, choice.megay);
 		return target ? {...move, target} : move;
 	}
@@ -358,7 +362,7 @@ class BattleChoiceBuilder {
 				}
 			}
 
-			if (current.mega && moveRequest.pulseMoves) moveRequest = {...moveRequest, moves: moveRequest.pulseMoves};
+			moveRequest = {...moveRequest, moves: this.projectedMoves(moveRequest, current)};
 			if (/^[0-9]+$/.test(choice)) {
 				// Parse a one-based move index.
 				current.move = parseInt(choice, 10);
@@ -513,7 +517,7 @@ class BattleChoiceBuilder {
 			);
 			for (const active of request.active) {
 				if (!active) continue;
-				for (const move of [...active.moves, ...(active.pulseMoves || [])]) {
+				for (const move of [...active.moves, ...(active.pulseMoves || []), ...(active.megaXMoves || [])]) {
 					if (move.move) move.name = move.move;
 					move.id = toID(move.name);
 				}

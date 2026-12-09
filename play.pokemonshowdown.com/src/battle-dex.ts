@@ -89065,7 +89065,7 @@ for (const [id, update] of Object.entries({
 	"barboach": {
 		"abilities": {
 			"0": "Oblivious",
-			"1": "Anticipation",
+			"1": "Misaligned Stars",
 			"H": "Hydration",
 		},
 		"baseStats": {
@@ -93171,7 +93171,7 @@ for (const [id, update] of Object.entries({
 	},
 	"croagunk": {
 		"abilities": {
-			"0": "Anticipation",
+			"0": "Misaligned Stars",
 			"1": "Dry Skin",
 			"H": "Poison Touch",
 		},
@@ -95694,7 +95694,7 @@ for (const [id, update] of Object.entries({
 		"abilities": {
 			"0": "Pickup",
 			"1": "Adaptability",
-			"H": "Anticipation",
+			"H": "Misaligned Stars",
 		},
 		"baseStats": {
 			"hp": 55,
@@ -97262,7 +97262,7 @@ for (const [id, update] of Object.entries({
 	},
 	"flittle": {
 		"abilities": {
-			"0": "Anticipation",
+			"0": "Misaligned Stars",
 			"1": "Frisk",
 			"H": "Speed Boost",
 		},
@@ -98032,7 +98032,7 @@ for (const [id, update] of Object.entries({
 			"Ghost",
 		],
 		"passives": [
-			"anticipation",
+			"misalignedstars",
 		],
 		"replaceAbilities": true,
 	},
@@ -100895,7 +100895,7 @@ for (const [id, update] of Object.entries({
 	"hatenna": {
 		"abilities": {
 			"0": "Invigorate",
-			"1": "Anticipation",
+			"1": "Misaligned Stars",
 			"H": "Magic Bounce",
 		},
 		"baseStats": {
@@ -100959,7 +100959,7 @@ for (const [id, update] of Object.entries({
 	"hattrem": {
 		"abilities": {
 			"0": "Invigorate",
-			"1": "Anticipation",
+			"1": "Misaligned Stars",
 			"H": "Magic Bounce",
 		},
 		"baseStats": {
@@ -108094,7 +108094,7 @@ for (const [id, update] of Object.entries({
 	},
 	"necturine": {
 		"abilities": {
-			"0": "Anticipation",
+			"0": "Misaligned Stars",
 			"H": "Telepathy",
 		},
 		"baseStats": {
@@ -111324,7 +111324,7 @@ for (const [id, update] of Object.entries({
 		"abilities": {
 			"0": "Run Away",
 			"1": "Pastel Veil",
-			"H": "Anticipation",
+			"H": "Misaligned Stars",
 		},
 		"baseStats": {
 			"hp": 50,
@@ -115242,7 +115242,7 @@ for (const [id, update] of Object.entries({
 			"Flying",
 		],
 		"passives": [
-			"anticipation",
+			"misalignedstars",
 		],
 		"replaceAbilities": true,
 	},
@@ -119575,7 +119575,7 @@ for (const [id, update] of Object.entries({
 			"Fighting",
 		],
 		"passives": [
-			"anticipation",
+			"misalignedstars",
 		],
 		"replaceAbilities": true,
 	},
@@ -119598,7 +119598,7 @@ for (const [id, update] of Object.entries({
 			"Fighting",
 		],
 		"passives": [
-			"anticipation",
+			"misalignedstars",
 		],
 		"replaceAbilities": true,
 	},
@@ -121675,7 +121675,7 @@ for (const [id, update] of Object.entries({
 	},
 	"volkritter": {
 		"abilities": {
-			"0": "Anticipation",
+			"0": "Misaligned Stars",
 			"1": "Infiltrator",
 			"H": "Unnerve",
 		},
@@ -122500,7 +122500,7 @@ for (const [id, update] of Object.entries({
 	},
 	"wormadam": {
 		"abilities": {
-			"0": "Anticipation",
+			"0": "Misaligned Stars",
 			"H": "Leaf Guard",
 		},
 		"baseStats": {
@@ -122522,7 +122522,7 @@ for (const [id, update] of Object.entries({
 	},
 	"wormadamsandy": {
 		"abilities": {
-			"0": "Anticipation",
+			"0": "Misaligned Stars",
 			"H": "Battle Armor",
 		},
 		"baseStats": {
@@ -122544,7 +122544,7 @@ for (const [id, update] of Object.entries({
 	},
 	"wormadamtrash": {
 		"abilities": {
-			"0": "Anticipation",
+			"0": "Misaligned Stars",
 			"H": "Heatproof",
 		},
 		"baseStats": {
@@ -128738,10 +128738,7 @@ const CUSTOM_ABILITY_DISPLAY_COMPONENTS: {[id: string]: string[]} = {
 	"ironbarbs": [],
 	"armorize": [],
 	"argentdevotion": [
-		"armorize",
-		"swornduty",
-		"serenegrace",
-		"moldbreaker",
+		"innerfocus",
 	],
 	"ironfist": [],
 	"justified": [],
@@ -131780,9 +131777,6 @@ const CUSTOM_SHARED_PASSIVE_COMPONENTS: {[id: string]: readonly string[]} = {
 	"goldentalons": [
 		"stalwart",
 	],
-	"argentdevotion": [
-		"armorize",
-	],
 	"execution": [
 		"duskilate",
 	],
@@ -132208,11 +132202,6 @@ const CUSTOM_SHARED_PASSIVE_DESCRIPTIONS: {[id: string]: {passive: string; desc:
 		"shortDesc": "Sharpness and Good as Gold.",
 		"desc": "Sharpness and Good as Gold retain their full local field effects.",
 	},
-	"argentdevotion": {
-		"passive": "armorize",
-		"shortDesc": "Sworn Duty, Serene Grace and Mold Breaker.",
-		"desc": "Sworn Duty, Serene Grace and Mold Breaker retain their full local effects.",
-	},
 	"execution": {
 		"passive": "duskilate",
 		"shortDesc": "Misaligned Stars + Void Veil. Bypasses abilities, punishes weakened foes and heals on KOs.",
@@ -132365,8 +132354,8 @@ const CUSTOM_SHARED_PASSIVE_DESCRIPTIONS: {[id: string]: {passive: string; desc:
 	},
 	"enlightenment": {
 		"passive": "purepower",
-		"shortDesc": "Inner Focus + Limber.",
-		"desc": "Prevents flinching and Intimidate's Attack drop. Prevents and cures paralysis. Other Pokemon and field effects cannot lower its Speed.",
+		"shortDesc": "Inner Focus + Limber. Blocking flinch or paralysis primes Mantra Palm against that foe.",
+		"desc": "Prevents flinching and Intimidate's Attack drop. Prevents and cures paralysis. Other Pokemon and field effects cannot lower its Speed. Blocking a foe’s flinch or paralysis focuses on that foe through the end of the next turn. Mantra Palm breaks its Reflect before damage during that time.",
 	},
 	"stormfright": {
 		"passive": "intimidate",
@@ -133238,8 +133227,8 @@ Object.assign(CUSTOM_ABILITY_UPDATES, {
 		"name": "Argent Devotion",
 		"num": 10199,
 		"gen": 9,
-		"desc": "Eligible Normal moves become Steel with 1.2x power, or 1.5x on Factory, Short-Circuit, Fairy Tale, Dragon's Den, Starlight Arena, New World and Holy Field. Immune to hail damage on Cold Eclipse. On entry, heals each adjacent ally by 1/4 max HP, or 1/3 on Fairy Tale. Doubles move secondary-effect chances and removes charging turns. Moves ignore bypassable opposing abilities.",
-		"shortDesc": "Normal becomes Steel; ally entry healing; doubled secondaries; no charging; ability bypass.",
+		"desc": "Includes Inner Focus. Once per entry, damaging a foe with a slicing move guards through the following turn. The next physical contact hit from a foe deals 30% less damage. Through the following turn, the next Veil Slash against that attacker ignores positive defensive stages. Mega Evolution puts Slash in the fourth move slot.",
+		"shortDesc": "Inner Focus. First slicing hit readies a 30% contact parry and a Veil Slash riposte.",
 		"rating": 4.5,
 		"flags": {
 			"breakable": 1,
@@ -136240,8 +136229,8 @@ Object.assign(CUSTOM_ABILITY_UPDATES, {
 		"name": "Enlightenment",
 		"num": 10108,
 		"gen": 9,
-		"desc": "Prevents flinching and Intimidate's Attack drop. Prevents and cures paralysis. Other Pokemon and field effects cannot lower its Speed.",
-		"shortDesc": "Inner Focus + Limber.",
+		"desc": "Prevents flinching and Intimidate's Attack drop. Prevents and cures paralysis. Other Pokemon and field effects cannot lower its Speed. Blocking a foe’s flinch or paralysis focuses on that foe through the end of the next turn. Mantra Palm breaks its Reflect before damage during that time.",
+		"shortDesc": "Inner Focus + Limber. Blocking flinch or paralysis primes Mantra Palm against that foe.",
 		"rating": 5,
 		"flags": {
 			"breakable": 1,
@@ -155003,8 +154992,8 @@ Object.assign(CUSTOM_MOVE_UPDATES, {
 			"adaptivecategory": 1,
 			"megasignature": 1,
 		},
-		"desc": "Uses the higher of the user's Attack and Sp. Atk. High critical-hit rate. A damaging critical hit shatters Reflect, Light Screen and Aurora Veil on the target’s side.",
-		"shortDesc": "Adaptive. High crit rate. A damaging critical hit breaks screens.",
+		"desc": "Uses the higher of the user's Attack and Sp. Atk. High critical-hit rate. Before damage, breaks Reflect, Light Screen and Aurora Veil if its own Ill Omen is pending in the target’s position. Otherwise a damaging critical hit breaks them afterward.",
+		"shortDesc": "Adaptive. High crit rate. Breaks screens before damage at its own foretold disaster, or after a damaging crit.",
 		"hasSheerForceBoost": false,
 	},
 	"dreadhowl": {
@@ -163131,8 +163120,8 @@ Object.assign(CUSTOM_MOVE_UPDATES, {
 			"adaptivecategory": 1,
 			"megasignature": 1,
 		},
-		"desc": "Uses the higher of the user's Attack and Sp. Atk. 60 power. Gains 10% power after the Technician check, or 20% if its target has moved this turn.",
-		"shortDesc": "Adaptive. 60 power. Gains 10% power after the Technician check, or 20% if its target has moved this turn.",
+		"desc": "Uses the higher of the user's Attack and Sp. Atk. 60 power. Breaks Reflect before damage against a foe that hit the user this turn or triggered its Martial Focus. Keeps Force Palm’s paralysis chance.",
+		"shortDesc": "Adaptive. 60 power. Breaks Reflect before damage against a foe that hit the user this turn or triggered its Martial Focus. Keeps Force Palm’s paralysis chance.",
 		"secondaries": [
 			{
 				"chance": 30,
@@ -175314,8 +175303,8 @@ Object.assign(CUSTOM_MOVE_UPDATES, {
 			"adaptivecategory": 1,
 			"megasignature": 1,
 		},
-		"desc": "Uses the higher of the user's Attack and Sp. Atk. High critical-hit rate. Ignores positive defensive stages if the target damaged your side this turn.",
-		"shortDesc": "Adaptive. High critical-hit rate. Ignores positive defensive stages if the target damaged your side this turn.",
+		"desc": "Uses the higher of the user's Attack and Sp. Atk. High critical-hit rate. After a parry, ignores the attacker’s positive defensive stages.",
+		"shortDesc": "Adaptive. High critical-hit rate. After a parry, ignores the attacker’s positive defensive stages.",
 		"hasSheerForceBoost": false,
 	},
 	"venamskiss": {
@@ -176881,10 +176870,7 @@ Object.assign(CUSTOM_ABILITY_COMPONENT_OVERRIDES, {
 	"arcanechamber": [],
 	"arenatrap": [],
 	"argentdevotion": [
-		"armorize",
-		"swornduty",
-		"serenegrace",
-		"moldbreaker",
+		"innerfocus",
 	],
 	"armoredshell": [
 		"heatproof",
@@ -180027,10 +180013,7 @@ const SERVER_ABILITY_COMPONENTS: {[id: string]: readonly string[]} = {
 	"arcanechamber": [],
 	"arenatrap": [],
 	"argentdevotion": [
-		"armorize",
-		"swornduty",
-		"serenegrace",
-		"moldbreaker",
+		"innerfocus",
 	],
 	"armoredshell": [
 		"heatproof",

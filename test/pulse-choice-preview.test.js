@@ -23,6 +23,20 @@ describe('Pulse choices in the modern battle client', () => {
 		choices.current.mega = false;
 		assert.equal(choices.currentMoveRequest().moves, moves);
 	});
+	it('offers Veil Slash in slot four only on the chosen Gardevoir Z route', () => {
+		const moves = [{id: 'tackle', name: 'Tackle', target: 'normal'}];
+		const slash = {id: 'veilslash', name: 'Veil Slash', target: 'normal'};
+		const empty = {id: '', name: '—', disabled: true, maxpp: 0};
+		const megaXMoves = [moves[0], empty, empty, slash];
+		const choices = new ChoiceBuilder({requestType: 'move', active: [{moves, megaXMoves, canMegaEvoX: true}], side: {pokemon: []}});
+		choices.current.megax = true;
+		assert.equal(choices.currentMoveRequest().moves[3], slash);
+		const selection = choices.parseChoice('move veilslash megax');
+		assert.equal(selection.move, 4);
+		assert.equal(choices.getChosenMove(selection, 0).name, 'Veil Slash');
+		choices.current.megax = false;
+		assert.equal(choices.currentMoveRequest().moves, moves);
+	});
 	it('asks for one target on the Fault Cleave Mega turn and preserves spread Earthquake on alternate routes', () => {
 		const moves = [{name: 'Earthquake', id: 'earthquake', target: 'allAdjacent', megaTarget: 'normal', pp: 10, maxpp: 10}];
 		const active = {moves, canMegaEvo: true, canMegaEvoX: true};

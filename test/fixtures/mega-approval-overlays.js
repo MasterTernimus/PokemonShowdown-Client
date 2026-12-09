@@ -366,7 +366,7 @@ exports.abilities=(id,f)=>({...prior(id,f),...(events[id]?{S:events[id]}:{}),...
 {
  const prior = exports.passives;
  const passives = {starmie:['illuminate'], honchkrow:['moxie'], revavroom:['overcoat'], kingdra:['swiftswim'],
-  drapion:['poisontouch'], farigiraf:['armortail'], toxicroak:['anticipation'], dachsbun:['wellbakedbody'],
+  drapion:['poisontouch'], farigiraf:['armortail'], toxicroak:['misalignedstars'], dachsbun:['wellbakedbody'],
   maushold:['friendguard'], mausholdfour:['friendguard'], conkeldurr:['rockypayload']};
  exports.passives = (id, fallback) => passives[id] || prior(id, fallback);
  const slots = exports.abilities;

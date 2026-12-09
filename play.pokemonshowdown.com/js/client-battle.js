@@ -620,8 +620,9 @@
 			if (!curActive) return;
 			var pulsePreview = this.pulseMovePreview;
 			if (pulsePreview && pulsePreview.request === this.request && pulsePreview.pos === pos &&
-				pulsePreview.selected === 'megaevo' && curActive.pulseMoves) {
-				curActive = Object.assign({}, curActive, {moves: curActive.pulseMoves});
+				((pulsePreview.selected === 'megaevo' && curActive.pulseMoves) ||
+				(pulsePreview.selected === 'megaevox' && curActive.megaXMoves))) {
+				curActive = Object.assign({}, curActive, {moves: pulsePreview.selected === 'megaevox' ? curActive.megaXMoves : curActive.pulseMoves});
 			}
 			var drakeFangPreview = pulsePreview && pulsePreview.request === this.request &&
 				pulsePreview.pos === pos && pulsePreview.selected === 'megaevo' &&
@@ -806,8 +807,12 @@
 				var currentlyDynamaxed = (!canDynamax && maxMoves);
 				for (var i = 0; i < curActive.moves.length; i++) {
 					var moveData = curActive.moves[i];
+					if (!moveData.id && moveData.disabled && moveData.maxpp === 0) {
+						movebuttons += '<span class="movebutton"><button disabled>—</button></span>';
+						continue;
+					}
 					var move = this.battle.dex.moves.get(moveData.move);
-					if (previewForm && !(selectedRoute === 'mega' && curActive.pulseMoves)) {
+					if (previewForm && !(selectedRoute === 'mega' && curActive.pulseMoves || selectedRoute === 'megax' && curActive.megaXMoves)) {
 						move = Dex.getPendingMegaMove(previewForm, pokemon.moves && pokemon.moves[i] || moveData.id, moveData.move);
 					}
 					var name = move.name;
@@ -1428,7 +1433,7 @@
 				var target = e.getAttribute('data-target');
 				if (isMega || isMegaX || isMegaY) {
 					var active = this.request.active[this.choice.choices.length];
-					var slot = (isMega && active.pulseMoves || active.moves)[Number(pos) - 1];
+					var slot = (isMega && active.pulseMoves || isMegaX && active.megaXMoves || active.moves)[Number(pos) - 1];
 					if (slot) target = Dex.getMegaTarget(slot, isMega, isMegaX, isMegaY) || target;
 				}
 				var choosableTargets = {normal: 1, normalOrSelf: 1, any: 1, adjacentAlly: 1, adjacentAllyOrSelf: 1, adjacentFoe: 1};

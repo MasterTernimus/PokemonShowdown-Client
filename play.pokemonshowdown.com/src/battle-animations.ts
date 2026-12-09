@@ -1922,6 +1922,9 @@ export class PokemonSprite extends Sprite {
 		stormcharge:
 			'<span class="good" title="Next Electric attack gains 50% power. Charged Wild Charge is adaptive and recoil-free. Spent on damage to a foe or Substitute.">Electric ready</span> ',
 		crossguard: ['Crossguard', 'good'],
+		engarde: ['En Garde', 'good'],
+		martialfocus: ['Martial Focus', 'good'],
+		riposteready: ['Riposte Ready', 'good'],
 		meridianseal: ['Meridian Seal', 'bad'],
 		confusion: ['Confused', 'bad'],
 		jackpot:

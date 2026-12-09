@@ -56,11 +56,12 @@ describe('Server data synchronization', () => {
 				assert.equal(dex.abilities.get('Soul Siphon').num, 11232);
 				assert.equal(dex.abilities.get('Soul Siphon').gen, 9);
 			});
-			it('adds Mold Breaker to Execution and Argent Devotion without losing their components', () => {
+			it('shows the distinct Execution and Argent Devotion components', () => {
 				for (const [id, components] of [
 					['execution', ['duskilate', 'moldbreaker']],
-					['argentdevotion', ['armorize', 'swornduty', 'serenegrace', 'moldbreaker']],
 				]) {
+					assert(dex.getAbilityEffects('argentdevotion').has('innerfocus'));
+					assert(!dex.getAbilityEffects('argentdevotion').has('moldbreaker'));
 					assert.match(dex.abilities.get(id).desc, /ignore(?:s)? bypassable.*abilities/);
 					assert(dex.getAbilityDisplayComponents(id).includes('moldbreaker'));
 					const effects = dex.getAbilityEffects(id);

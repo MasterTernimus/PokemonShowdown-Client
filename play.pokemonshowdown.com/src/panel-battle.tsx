@@ -426,7 +426,9 @@ class BattlePanel extends PSRoomPanel<BattleRoom> {
 		const form = route && Dex.getBattleMegaForms(active, owner.speciesForme, owner.item || '')[route];
 		const stats = route && active.megaFormStats?.[route];
 		return active.moves.map((moveData, i) => {
-			const move = form && !(route === 'mega' && active.pulseMoves) ?
+			if (!moveData.id && moveData.disabled && !moveData.maxpp) return <button disabled>—</button>;
+			const projected = route === 'mega' && active.pulseMoves || route === 'megax' && active.megaXMoves;
+			const move = form && !projected ?
 				Dex.getPendingMegaMove(form, owner.moves?.[i] || moveData.id, moveData.name) : dex.moves.get(moveData.name);
 			const battle = this.props.room.battle;
 			const calledMove = move.id === 'naturepower' ? BattleTooltips.getNaturePowerMove(battle) : null;
