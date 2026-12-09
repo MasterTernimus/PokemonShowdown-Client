@@ -1,8 +1,8 @@
 {
-	"sourceHead": "58fc4e78da624efc7c285f9d087bcf6cf4644373",
+	"sourceHead": "0593f7ae4b558919c3bfff9cd9bad8e55d77c7c0",
 	"base": "origin/main",
-	"builtSourceFingerprint": "20b9be7267e08465e488447c80d052a7a3c554e7af48f94a98e932673083a407",
-	"sourceDataSHA256": "14608b268259f835020ec1e741fc05d0c9c75ab6a16f1402f20eab5746fef008",
+	"builtSourceFingerprint": "c0f92319c16ceae6620ec95881b6c4250ebed9d84338da2652756730f113b631",
+	"sourceDataSHA256": "78a2408f28192d03acf4c29957a033fcb9377774aab97cde8f626031a8dc0541",
 	"files": [
 		"data/abilities.ts",
 		"data/ability-components.ts",
@@ -26210,8 +26210,8 @@
 			},
 			"politoed": {
 				"abilities": {
-					"0": "Zen",
-					"1": "Royal Decree",
+					"0": "Water Absorb",
+					"1": "Damp",
 					"H": "Storm Song",
 					"S": "Aevian King"
 				},
@@ -26227,7 +26227,7 @@
 					"Water"
 				],
 				"passives": [
-					"oraclesrefrain"
+					"soundproof"
 				],
 				"replaceAbilities": true
 			},

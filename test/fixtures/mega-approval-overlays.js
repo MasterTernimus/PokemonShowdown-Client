@@ -329,7 +329,7 @@ exports.effects=(id,f)=>effects[id]??prior.effects(id,f);exports.description=(id
 {const prior=exports.effects;exports.effects=(id,f)=>id==='shellcracker'?['moldbreaker','shellcracker']:prior(id,f);}
 
 // Reviewed Hitmon, room-setter and Empoleon rename changes. Historical snapshots remain intact.
-{const prior={...exports};const passives={hitmonlee:['kickfiend'],hitmonchan:['punchfiend'],hitmontop:['spinfiend'],politoed:['oraclesrefrain']};const slots={unown:{0:'Lost Epoch'}};
+{const prior={...exports};const passives={hitmonlee:['kickfiend'],hitmonchan:['punchfiend'],hitmontop:['spinfiend'],politoed:['soundproof']};const slots={unown:{0:'Lost Epoch'}};
 exports.passives=(id,f)=>passives[id]||prior.passives(id,f);exports.abilities=(id,f)=>({...prior.abilities(id,f),...slots[id]});
 exports.effects=(id,f)=>id==='exalt'?['defiant','imperialedge','moldbreaker','sharpness']:prior.effects(id,f);}
 
@@ -352,7 +352,7 @@ exports.abilities=(id,f)=>({...prior(id,f),...(events[id]?{S:events[id]}:{}),...
   absol:['omensight'],absolmega:['omensight'],absolmegaz:['omensight'],garchompmega:['sharpness'],
   banette:['tatteredmemory'],qwilfish:['spinyhide'],golemalola:['galvanize'],laprasgmax:['liquidvoice'],
   machamp:['innerfocus'],machampalt:['innerfocus'],machampgmax:['innerfocus'],machampgmaxalt:['innerfocus']};
- const effects={apocalypticflame:['apocalypticflame'],railguncircuit:['lightningrod','railguncircuit'],insight:['innerfocus','insight','telepathy'],terraresolve:['solidrock','stamina','suctioncups','terraresolve'],oraclesrefrain:['oraclesrefrain','soundproof'],mountainhide:['innerfocus','mountainhide'],mountainbreaker:['mountainbreaker'],dreadpresence:['dreadpresence','unnerve'],duskdrive:['duskdrive','keeneye','ultraego'],twilightinstinct:['innerfocus','moldbreaker','opportunist','twilightinstinct','ultrainstinct'],auroraresonance:['auroraresonance'],cursedmarionette:['cursedmarionette'],
+ const effects={apocalypticflame:['apocalypticflame'],railguncircuit:['lightningrod','railguncircuit'],insight:['innerfocus','insight','telepathy'],terraresolve:['solidrock','stamina','suctioncups','terraresolve'],soundproof:['soundproof','soundproof'],mountainhide:['innerfocus','mountainhide'],mountainbreaker:['mountainbreaker'],dreadpresence:['dreadpresence','unnerve'],duskdrive:['duskdrive','keeneye','ultraego'],twilightinstinct:['innerfocus','moldbreaker','opportunist','twilightinstinct','ultrainstinct'],auroraresonance:['auroraresonance'],cursedmarionette:['cursedmarionette'],
   reapersgrip:['anticipation','misalignedstars','reapersgrip'],safeharbor:['hydration','safeharbor','waterabsorb'],
   triplethreat:['earlybird','innerfocus','keeneye','triplethreat'],oceanlullaby:['icebody','oceanlullaby','shellarmor']};
  exports.passives=(id,f)=>passives[id]||prior.passives(id,f);

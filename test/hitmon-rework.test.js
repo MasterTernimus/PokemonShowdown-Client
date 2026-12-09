@@ -41,8 +41,8 @@ describe('Hitmon client parity', () => {
   p.addVolatile('gastroacid');assert.equal(power('rapidspin'),75);assert.equal(power('icespinner'),80);
  });
  it('exports Oracle’s Refrain and previews Psychic STAB and sound power',()=>{
-  setup('Politoed','Drizzle','oraclesrefrain');
-  assert.deepEqual(Array.from(Dex.species.get('politoed').passives),['oraclesrefrain']);
+  setup('Politoed','Water Absorb','soundproof');
+  assert.deepEqual(Array.from(Dex.species.get('politoed').passives),['soundproof']);
   const ability=Dex.abilities.get('oraclesrefrain');
   assert.equal(ability.name,"Oracle's Refrain");
   assert.equal(ability.shortDesc,'Psychic STAB + Soundproof.');
@@ -50,7 +50,7 @@ describe('Hitmon client parity', () => {
   assert.equal(Dex.abilities.get('Oracular Chorus').id,'oraclesrefrain');
   assert.deepEqual(Array.from(Dex.species.get('politoedrejuv').passives),['royalremedy']);
   assert.equal(power('boomburst'),140);assert.equal(power('sparklingaria'),90);assert.equal(power('alluringvoice'),80);
-  assert(tips.showMoveTooltip(Dex.moves.get('psychic'),'',p,own).includes('receives Psychic STAB'));
+  assert(!tips.showMoveTooltip(Dex.moves.get('psychic'),'',p,own).includes('receives Psychic STAB'));
   p.addVolatile('gastroacid');assert.equal(power('boomburst'),140);
  });
  it('exports the revised PP requirement',()=>{
@@ -66,7 +66,7 @@ describe('Hitmon client parity', () => {
   assert.equal(p.moveTrack.find(m=>m[0]==='Sucker Punch')[1],4);
  });
  it('previews allied sound support but excludes FFA opponents',()=>{
-  setup('Politoed','Drizzle','oraclesrefrain','doubles');const ally=battle.p1.active[1];
+  setup('Politoed','Water Absorb','soundproof','doubles');const ally=battle.p1.active[1];
   const allyOwn={...own,speciesForme:'Mew',ability:'No Ability',baseAbility:'No Ability',passives:[]};
   ally.ability=ally.baseAbility='No Ability';
   assert.equal(tips.getMoveBasePower(Dex.moves.get('boomburst'),'Normal',new ModifiableValue(battle,ally,allyOwn),q).value,140);

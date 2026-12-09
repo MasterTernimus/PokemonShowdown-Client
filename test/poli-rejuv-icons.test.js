@@ -29,7 +29,7 @@ describe('Supplied Poli Rejuv party icons', () => {
 			const set = {species, ability:species === 'Politoed' ? 'Aevian King' : 'Aevian Ascendance', shiny:true}, before = JSON.stringify(set);
 			assert(Dex.getPokemonIcon(Dex.getAbilityFormPreviewSet(set)).includes(species.toLowerCase() + '-rejuv-shiny.png'));
 			assert.equal(JSON.stringify(set), before);
-			assert(Dex.getPokemonIcon(Dex.getAbilityFormPreviewSet({...set, ability:species === 'Politoed' ? 'Zen' : 'Reservoir'})).includes('pokemonicons-official-sheet.png'));
+			assert(Dex.getPokemonIcon(Dex.getAbilityFormPreviewSet({...set, ability:species === 'Politoed' ? 'Water Absorb' : 'Reservoir'})).includes('pokemonicons-official-sheet.png'));
 		});
 		it(species + ' live form changes use the new icon, with normal fainted treatment', () => {
 			const pokemon = {speciesForme:species, shiny:true, fainted:true, volatiles:{formechange:['formechange', species + '-Rejuv']}};
@@ -39,7 +39,7 @@ describe('Supplied Poli Rejuv party icons', () => {
 	}
 	it('preserves event ability and shiny identity in packed team strips without replacing ordinary icons', () => {
 		const S = storage(), set = (species, ability, shiny) => ({species, ability, shiny, moves:['Protect']});
-		const html = S.packedTeamIcons(S.packTeam([set('Politoed', 'Aevian King', true), set('Poliwrath', 'Aevian Ascendance', false), set('Politoed', 'Zen', false), set('Poliwrath', 'Reservoir', false)]));
+		const html = S.packedTeamIcons(S.packTeam([set('Politoed', 'Aevian King', true), set('Poliwrath', 'Aevian Ascendance', false), set('Politoed', 'Water Absorb', false), set('Poliwrath', 'Reservoir', false)]));
 		assert(html.includes('politoed-rejuv-shiny.png')); assert(html.includes('poliwrath-rejuv.png')); assert.equal((html.match(/pokemonicons-official-sheet/g) || []).length, 2);
 	});
 	it('keeps all four transparent original panel assets at their unscaled size', () => {

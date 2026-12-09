@@ -84360,7 +84360,7 @@ CUSTOM_SPECIES_UPDATES.taurospaldeacombat = {...CUSTOM_SPECIES_UPDATES.taurospal
 CUSTOM_SPECIES_UPDATES.taurospaldeablaze = {...CUSTOM_SPECIES_UPDATES.taurospaldeablaze, abilities: { 0: "Bull Rush", 1: "Gluttony", H: "Fire Mane" }};
 CUSTOM_SPECIES_UPDATES.taurospaldeaaqua = {...CUSTOM_SPECIES_UPDATES.taurospaldeaaqua, abilities: { 0: "Bull Rush", 1: "Gluttony", H: "Thick Fat" }};
 CUSTOM_SPECIES_UPDATES.typhlosionhisui = {...CUSTOM_SPECIES_UPDATES.typhlosionhisui, abilities: { 0: "Blazing Mane", 1: "Soul Fire", H: "Supreme Overlord" }};
-CUSTOM_SPECIES_UPDATES.politoed = {...CUSTOM_SPECIES_UPDATES.politoed, abilities: { 0: "Zen", 1: "Royal Decree", H: "Storm Song" }};
+CUSTOM_SPECIES_UPDATES.politoed = {...CUSTOM_SPECIES_UPDATES.politoed, abilities: { 0: "Water Absorb", 1: "Damp", H: "Storm Song", S: "Aevian King" }};
 CUSTOM_SPECIES_UPDATES.espeon = {...CUSTOM_SPECIES_UPDATES.espeon, abilities: { 0: "Trace", 1: "Astral Ward", H: "Psychic Surge", S: "Mind Freeze", E: "Eclipse" }};
 CUSTOM_SPECIES_UPDATES.umbreon = {...CUSTOM_SPECIES_UPDATES.umbreon, abilities: { 0: "Poison Heal", 1:
 	"Moonlight Vigil",                                                               H: "Dark Aura", S: "Eclipse", G: "Ascendance" }};
@@ -111087,8 +111087,8 @@ for (const [id, update] of Object.entries({
 	},
 	"politoed": {
 		"abilities": {
-			"0": "Zen",
-			"1": "Royal Decree",
+			"0": "Water Absorb",
+			"1": "Damp",
 			"H": "Storm Song",
 			"S": "Aevian King",
 		},
@@ -111104,7 +111104,7 @@ for (const [id, update] of Object.entries({
 			"Water",
 		],
 		"passives": [
-			"oraclesrefrain",
+			"soundproof",
 		],
 		"replaceAbilities": true,
 	},
