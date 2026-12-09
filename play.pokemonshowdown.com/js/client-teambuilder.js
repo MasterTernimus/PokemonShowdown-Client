@@ -2351,9 +2351,7 @@
 					}
 					return false;
 				});
-				if (!room.updatePokemonPickerStatus(rows)) {
-					rows.push(['html', '<p>No Pokemon match. <button type="button" class="button" name="resetPokemonPickerFilters">Reset view filters</button> or adjust the search, type/ability filters, or roster profile.</p>']);
-				}
+				room.updatePokemonPickerStatus(rows);
 				return rows;
 			};
 			var self = this;
@@ -5395,7 +5393,7 @@
 		if (!count && this.curChartType === 'pokemon') {
 			var lists = this.rosterData(), selected = lists.enabled && lists.profiles.find(function (p) {return p.id === lists.selected;});
 			var emptyGroup = selected && !selected.species.length;
-			this.$('.pokemon-picker-filters').after('<div class="pad picker-empty-hint">' + (emptyGroup ? escape(selected.name) + ' has no Pokémon members yet. Save nicknames with “Add Pokémon” enabled, or add members in Profiles. ' + button('showRosterProfiles', 'Add Pokémon & names') + ' ' : 'No Pokémon match this search and the active filters. ') + button('clearAllPickerFilters', 'Clear filters') + ' <small>Your search text stays unchanged; format restrictions still apply.</small></div>');
+			this.$('.pokemon-picker-filters').after('<div class="pad picker-empty-hint">' + (emptyGroup ? escape(selected.name) + ' has no Pokémon members yet. Save nicknames with “Add Pokémon” enabled, or add members in Profiles. ' + button('showRosterProfiles', 'Add Pokémon & names') + ' ' : selected ? 'No matching Pokémon in the ' + escape(selected.name) + ' list with these filters. ' : 'No Pokémon match this search and the active filters. ') + button('clearAllPickerFilters', 'Clear filters') + ' <small>Your search text stays unchanged; format restrictions still apply.</small></div>');
 		}
 		return count;
 	};

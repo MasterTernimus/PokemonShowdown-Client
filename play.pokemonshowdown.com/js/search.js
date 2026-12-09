@@ -162,6 +162,12 @@
 			}
 		}
 		if (this.rosterFilter && this.engine.typedSearch && this.engine.typedSearch.searchType === 'pokemon') {
+			// A species lookup can also match filter descriptions. Keep the picker on species results.
+			if (this.engine.query && Dex.species.get(this.engine.query).exists) {
+				this.resultSet = this.resultSet.filter(function (row) {
+					return row[0] === 'pokemon' || row[0] === 'sortpokemon';
+				});
+			}
 			this.resultSet = this.rosterFilter(this.resultSet);
 		}
 		if (this.engine.typedSearch && this.engine.typedSearch.searchType === 'pokemon' && this.$el && this.$el.closest && this.$el.closest('.teambuilder-results').length && !this.resultSet.some(function (row) {return row[0] === 'sortpokemon';})) {

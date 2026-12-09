@@ -1328,19 +1328,25 @@ License: GPLv2
  color: #243a58;
 }
 
-.statbar .status .chorus-badge {
+.statbar .status .pressure-badge {
+	--ink: #47345e;
+	--paper: #f4edf9;
+	display: inline-flex;
 	gap: 3px;
 	padding: 0 4px;
-	border: 1px solid #8b75a8;
+	border: 1px solid var(--ink);
 	border-radius: 4px;
-	background: #f4edf9;
-	color: #47345e;
+	background: var(--paper);
+	color: var(--ink);
 	font-weight: 600;
 	white-space: nowrap;
 }
-.statbar .status .chorus-ready {
-	background: #4c3566;
-	border-color: #ddc6f0;
-	color: #fff;
-}
-.statbar .status .chorus-badge b { font: bold 12px/1 "Segoe UI Symbol", sans-serif; }
+.statbar .status .pressure-ready { background: var(--ink); color: #fff; border-color: var(--paper); }
+.statbar .status .pressure-badge b { font: bold 12px/1 "Segoe UI Symbol", sans-serif; }
+.statbar .status .pressure-tide { --ink: #18526a; --paper: #e0f6ff; }
+.statbar .status .pressure-forge { --ink: #793d25; --paper: #ffe9d8; }
+.statbar .status .pressure-plasma, .statbar .status .pressure-sun { --ink: #715118; --paper: #fff1b9; }
+.statbar .status .pressure-leaf { --ink: #345d39; --paper: #e5f4e2; }
+.statbar .status .pressure-mind { --ink: #753c64; --paper: #fae8f7; }
+.statbar .status .pressure-steel { --ink: #384e65; --paper: #e6eff7; }
+.statbar .status .pressure-shadow { --ink: #473957; --paper: #eee7f6; }

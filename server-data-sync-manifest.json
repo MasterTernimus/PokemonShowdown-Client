@@ -1,8 +1,8 @@
 {
-	"sourceHead": "6dd570015db21d314ada61d9b8b25f54df4d42c8",
+	"sourceHead": "c18971ada7d34c6d3ff3967f955b36eb5a2bc1cd",
 	"base": "origin/main",
-	"builtSourceFingerprint": "e6abfc5a18f569321dea26b94f7fbde5ea9f22bba7b65cf58c97ca53ad4fd9ff",
-	"sourceDataSHA256": "d2586502e80658c91efab8d8bd58f099dbe902940e44028803fd518a5e5ff88c",
+	"builtSourceFingerprint": "8b0e97e533450565e97108c0092e82277c028afe5717aa30c991588f5b710fe2",
+	"sourceDataSHA256": "8868dc0255aab677e16814a229cd2139fb8ceaeeb4d53fd2e94b2712f12f5783",
 	"files": [
 		"data/abilities.ts",
 		"data/ability-components.ts",
@@ -58,6 +58,7 @@
 		"data/roster-expansion-wave3.ts",
 		"data/roster-expansion-wave4.ts",
 		"data/roster-expansion.ts",
+		"data/samurott-shogun.ts",
 		"data/selected-mega-simplification-data.ts",
 		"data/selected-mega-simplifications.ts",
 		"data/short-description-audit.ts",
@@ -1355,7 +1356,7 @@
 			"heavenlychorus": {
 				"passive": "pixilate",
 				"shortDesc": "Sound hits cleanse the team, then guard Altaria and ready a team heal.",
-				"desc": "Includes Cloud Nine, Fluffy and Natural Cure. Each sound attack that damages a foe or its Substitute banks one charge and heals Altaria by 1/16 max HP. The first charge clears Taunt and confusion from Altaria and its active allies. At two charges, Altaria takes 20% less damage from opposing special attacks until it uses a damaging sound move. That move has 1.25× power and heals Altaria and its active allies by 1/8 max HP on hit. Charges survive switching. Using the charged attack spends both notes even if it misses or is blocked."
+				"desc": "Includes Cloud Nine, Fluffy and Natural Cure. Each sound attack that damages a foe or its Substitute banks one charge and heals Altaria by 1/16 max HP. The first charge clears Taunt and confusion from Altaria and its active allies and sets Mist for three turns. The second sets Safeguard for three turns. Existing protections keep their timers. At two charges, Altaria takes 20% less damage from opposing special attacks until it uses a damaging sound move. That move has 1.25× power and heals Altaria and its active allies by 1/8 max HP on hit. Charges survive switching. Using the charged attack spends both notes even if it misses or is blocked."
 			},
 			"coldlogic": {
 				"passive": "toughclaws",
@@ -28749,7 +28750,7 @@
 				"abilities": {
 					"0": "Swift Swim",
 					"1": "Blade Mastery",
-					"H": "Shell Armor",
+					"H": "Sheer Force",
 					"S": "Shogun Stance"
 				},
 				"baseStats": {
@@ -28773,7 +28774,7 @@
 				"abilities": {
 					"0": "Swift Swim",
 					"1": "Blade Mastery",
-					"H": "Shell Armor",
+					"H": "Sheer Force",
 					"S": "Shogun Stance"
 				},
 				"baseStats": {
@@ -39024,8 +39025,8 @@
 				"name": "Alchemist Sight",
 				"num": 34171,
 				"gen": 9,
-				"desc": "An opposing stat drop raises Sp. Atk by 2. On Chessboard, Competitive instead increases move power as HP falls. Attacks have +1 critical-hit stage. Fracture Pressure counts Psychic attacks that damage opposing HP, once per move. The first heals 1/16 max HP, the second readies the fracture, and the third lowers the first foe hit by 1 Defense stage after damage. Charges survive switching.",
-				"shortDesc": "Competitive + Super Luck. Psychic hits charge a Defense drop.",
+				"desc": "An opposing stat drop raises Sp. Atk by 2. On Chessboard, Competitive instead increases move power as HP falls. Attacks have +1 critical-hit stage. Fracture Pressure counts Psychic attacks that damage opposing HP, once per move. The first heals 1/16 max HP. While charged, special Psychic moves ignore positive defensive stages. The second readies the fracture. The third breaks Light Screen and Aurora Veil on the first foe hit’s side after damage and lowers that foe’s Defense and Sp. Def by one stage if it survives. Charges survive switching.",
+				"shortDesc": "Competitive + Super Luck. Psychic hits charge a screen break and defensive drops.",
 				"rating": 4,
 				"flags": {},
 				"isNonstandard": null
@@ -39034,8 +39035,8 @@
 				"name": "Alchemist Surge",
 				"num": 10255,
 				"gen": 9,
-				"desc": "Status moves gain +1 priority. Opposing Dark types block Prankster moves except on Bewitched Woods. Allies take 25% less attack damage. Ward Pressure counts Psychic attacks that damage opposing HP, once per move. The first heals 1/16 max HP, the second readies the ward, and the third heals the user and active allies by 1/8 each. Charges survive switching.",
-				"shortDesc": "Prankster + Friend Guard. Psychic hits charge a team heal.",
+				"desc": "Status moves gain +1 priority. Opposing Dark types block Prankster moves except on Bewitched Woods. Allies take 25% less attack damage. Ward Pressure counts Psychic attacks that damage opposing HP, once per move. The first heals 1/16 max HP. While charged, opposing Sp. Atk drops are blocked on the holder. The second readies the ward. The third heals all active teammates and the user by 1/8 each and sets Reflect for three turns if absent. Charges survive switching.",
+				"shortDesc": "Prankster + Friend Guard. Psychic hits charge team healing and Reflect.",
 				"rating": 4,
 				"flags": {},
 				"isNonstandard": null
@@ -40338,7 +40339,7 @@
 				"name": "Caldera Core",
 				"num": 10039,
 				"gen": 9,
-				"desc": "Solid Rock + Magma Armor. Surviving an opposing attack that damages the holder grants one charge per move. Each charge heals 1/16 max HP. The first raises its higher attacking stat by 1 and the second raises Speed by 1. At full charge, its next damaging Fire or Ground move spends both charges and ends their stat boosts. If it hits a foe or its Substitute, it summons sunlight for 5 turns and heals 1/8 max HP. Switching banks charges. After spending them, the holder vents through the next two turns, even on the bench.",
+				"desc": "Solid Rock + Magma Armor. Surviving an opposing attack that damages the holder grants one charge per move. Each charge heals 1/16 max HP. With any charge it resists forced switching. At full charge it also takes 25% less damage from opposing Water attacks. At full charge, its next damaging Fire or Ground move spends both charges. If it hits a foe or its Substitute, it summons sunlight for 5 turns and heals 1/8 max HP. Switching banks charges. After spending them, the holder vents through the next two turns, even on the bench.",
 				"shortDesc": "Solid Rock + Magma Armor. Take two hits, then land a Fire/Ground hit for sun. Two-turn cooldown.",
 				"rating": 4.5,
 				"flags": {
@@ -43757,7 +43758,7 @@
 				"name": "Heavenly Chorus",
 				"num": 10115,
 				"gen": 9,
-				"desc": "Takes half contact damage and double Fire damage; contact Fire attacks deal normal damage. Switching out cures status and heals 1/8 max HP only if a status was cured. Bewitched Woods cures status at turn end without this heal. Each sound attack that damages a foe or its Substitute banks one charge and heals Altaria by 1/16 max HP. The first charge clears Taunt and confusion from Altaria and its active allies. At two charges, Altaria takes 20% less damage from opposing special attacks until it uses a damaging sound move. That move has 1.25× power and heals Altaria and its active allies by 1/8 max HP on hit. Charges survive switching. A charged attack spends both even if it misses or is blocked.",
+				"desc": "Takes half contact damage and double Fire damage; contact Fire attacks deal normal damage. Switching out cures status and heals 1/8 max HP only if a status was cured. Bewitched Woods cures status at turn end without this heal. Each sound attack that damages a foe or its Substitute banks one charge and heals Altaria by 1/16 max HP. The first charge clears Taunt and confusion from Altaria and its active allies and sets Mist for three turns. The second sets Safeguard for three turns. Existing protections keep their timers. At two charges, Altaria takes 20% less damage from opposing special attacks until it uses a damaging sound move. That move has 1.25× power and heals Altaria and its active allies by 1/8 max HP on hit. Charges survive switching. A charged attack spends both even if it misses or is blocked.",
 				"shortDesc": "Sound hits clear Taunt and confusion, then guard against special attacks and ready a team heal.",
 				"rating": 5,
 				"flags": {
@@ -47693,7 +47694,7 @@
 				"name": "Razor Current",
 				"num": 10153,
 				"gen": 9,
-				"desc": "Biting moves have 1.5× power. Contact attackers lose 1/8 max HP. Water- and Dark-type attacks that damage a foe or its Substitute build Bloodwake. The first charge raises the higher of Attack or Sp. Atk by 1 stage and restores 1/16 max HP. The second raises Speed by 1 stage, restores 1/16 max HP, and readies the next damaging bite to summon rain for 5 turns if it hits a foe or its Substitute. Using that bite spends the charges and removes the stat stages Bloodwake granted. Switching banks charges and clears their stat boosts. After spending them, the holder circles through the next two turns, even on the bench. A charged attack spends both even if it misses or is blocked.",
+				"desc": "Biting moves have 1.5× power. Contact attackers lose 1/8 max HP. Water- and Dark-type attacks that damage a foe or its Substitute build Bloodwake. Each charge heals 1/16 max HP. While charged, opposing positive-priority attacks deal 25% less damage. At full charge it also cannot flinch and readies the next damaging bite to summon rain for 5 turns if it hits a foe or its Substitute. Using that bite spends the charges. Switching banks charges. After spending them, the holder circles through the next two turns, even on the bench. A charged attack spends both even if it misses or is blocked.",
 				"shortDesc": "Strong Jaw + Rough Skin. Two Water/Dark hits charge a bite that calls rain. Two-turn cooldown.",
 				"rating": 4,
 				"flags": {},
@@ -49202,8 +49203,8 @@
 				"name": "Shogun Stance",
 				"num": 32960,
 				"gen": 9,
-				"desc": "Grants Shell Armor. Razor Shell becomes Cresting Cut for Unovan Samurott or Moonless Cut for Hisuian Samurott. Each is an 85-power Water move that uses the higher attacking stat, ignores the target’s positive defensive stages, and has a 50% chance to lower Defense. Moonless Cut also has a high critical-hit rate.",
-				"shortDesc": "Shell Armor. Samurott’s signature Razor Shell cuts through boosted defenses.",
+				"desc": "Grants Shell Armor. Razor Shell becomes Cresting Cut for Unovan Samurott or Moonless Cut for Hisuian Samurott. Each is an 85-power Water move that uses the higher attacking stat, ignores the target’s positive defensive stages, and has a 50% chance to lower Defense. Moonless Cut also has a high critical-hit rate. Two slicing moves that damage opposing HP ready Iai. The first heals 1/16 max HP. The next signature cut has 1.25x power and heals 1/8 max HP on hit. Switching banks charges.",
+				"shortDesc": "Shell Armor. Two slicing hits charge Samurott’s next signature Razor Shell.",
 				"rating": 4,
 				"flags": {},
 				"isNonstandard": null

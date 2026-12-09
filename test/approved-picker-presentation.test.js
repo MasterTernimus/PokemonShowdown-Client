@@ -12,4 +12,15 @@ describe('Compact native Pokemon picker presentation',()=>{
  it('retains all native sorting buttons while searching',()=>{const html=p.renderPokemonSortRow.call(context());for(const key of ['name','type','ability','hp','atk','def','spa','spd','spe','bst'])assert(html.includes('data-sort="'+key+'"'),key);assert(html.includes('pokemon-picker-sort'));assert(!html.includes('pokemon-identity-sort'));});
  it('keeps sorting visible during filtered search without mutating engine results',()=>{const rows=[['pokemon','garchomp'],['pokemon','greninja']],r=context();Object.assign(r,{engine:{...r.engine,typedSearch:{searchType:'pokemon'},query:'g',results:rows,find:()=>true},cancelRendering(){},updateScroll(){},rosterFilter:list=>list.filter(row=>row[1]==='garchomp')});p.find.call(r,'g');assert.deepEqual(JSON.parse(JSON.stringify(r.resultSet)),[['sortpokemon',''],['pokemon','garchomp']]);assert.equal(rows.length,2);assert.equal(rows[0][0],'pokemon');});
  it('does not crash when search initializes without a typed search',()=>{const r=context();Object.assign(r,{engine:{...r.engine,typedSearch:null,query:'g',results:[['pokemon','garchomp']],find:()=>true},cancelRendering(){},updateScroll(){}});assert.doesNotThrow(()=>p.find.call(r,'g'));assert.deepEqual(JSON.parse(JSON.stringify(r.resultSet)),[['pokemon','garchomp']]);});
+ it('hides description filter rows on an exact species lookup even when a roster excludes the species', () => {
+  const rows = [['pokemon', 'samurott'], ['ability', 'shogunstance'], ['ability', 'shogunstance']];
+  for (const allowed of [true, false]) {
+   const r = context();
+   Object.assign(r, {engine: {...r.engine, typedSearch: {searchType: 'pokemon'}, query: 'samurott', results: rows, find: () => true},
+    cancelRendering() {}, updateScroll() {}, rosterFilter: list => list.filter(row => row[0] !== 'pokemon' || allowed)});
+   p.find.call(r, 'samurott');
+   assert.deepEqual(Array.from(r.resultSet, row => row[0]), allowed ? ['sortpokemon', 'pokemon'] : ['sortpokemon']);
+  }
+  assert.equal(rows.length, 3);
+ });
 });
