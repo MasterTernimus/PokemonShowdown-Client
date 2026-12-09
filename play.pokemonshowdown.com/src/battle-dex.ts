@@ -95649,8 +95649,8 @@ for (const [id, update] of Object.entries({
 	},
 	"eelektross": {
 		"abilities": {
-			"0": "Elevate",
-			"1": "Current Coil",
+			"0": "Motor Drive",
+			"1": "Swift Swim",
 			"H": "Vital Circuit",
 		},
 		"baseStats": {
@@ -95665,7 +95665,7 @@ for (const [id, update] of Object.entries({
 			"Electric",
 		],
 		"passives": [
-			"levitate",
+			"elevate",
 		],
 		"replaceAbilities": true,
 	},
@@ -98193,7 +98193,7 @@ for (const [id, update] of Object.entries({
 	},
 	"galvantula": {
 		"abilities": {
-			"0": "Silk Sights",
+			"0": "Swarm",
 			"1": "Live Net",
 			"H": "Neutralization",
 			"S": "Aevian Web",
@@ -129167,8 +129167,8 @@ const CUSTOM_ABILITY_DISPLAY_COMPONENTS: {[id: string]: string[]} = {
 	],
 	"stormcircuit": [
 		"electricsurge",
-		"elevate",
-		"currentcoil",
+		"swiftswim",
+		"vitalcircuit",
 	],
 	"ironmountain": [
 		"stamina",
@@ -129260,9 +129260,7 @@ const CUSTOM_ABILITY_DISPLAY_COMPONENTS: {[id: string]: string[]} = {
 	"wanderingspirit": [],
 	"wastingsurge": [],
 	"waterabsorb": [],
-	"waterbubble": [
-		"waterveil",
-	],
+	"waterbubble": [],
 	"watercompaction": [],
 	"waterveil": [],
 	"weakarmor": [],
@@ -129828,10 +129826,7 @@ const CUSTOM_ABILITY_DISPLAY_COMPONENTS: {[id: string]: string[]} = {
 	"closedcircuit": [
 		"clearbody",
 	],
-	"pridecall": [
-		"competitive",
-		"unnerve",
-	],
+	"pridecall": [],
 	"hydroelectric": [
 		"dryskin",
 	],
@@ -132011,8 +132006,8 @@ const CUSTOM_SHARED_PASSIVE_DESCRIPTIONS: {[id: string]: {passive: string; desc:
 	},
 	"silksights": {
 		"passive": "compoundeyes",
-		"desc": "Keen Eye prevents external accuracy drops, ignores evasion boosts and reveals opposing Illusions. Mirror Arena entry grants +1 accuracy and Laser Focus once, shared with passive Compound Eyes. Electric attacks ignore positive defensive stages against slowed foes. Once per entry, Bug attacks dealing opposing HP damage to a foe whose Speed was already lowered attempt to Disable its last move through the following turn. Normal Disable eligibility applies; only success consumes the use.",
-		"shortDesc": "Keen Eye; Electric bypasses slowed foes' boosts; once/entry Bug HP hit on slowed foe Disables its last move.",
+		"desc": "Keen Eye prevents external accuracy drops, ignores evasion boosts and reveals opposing Illusions. Mirror Arena entry grants +1 accuracy and Laser Focus once, shared with passive Compound Eyes. Electric attacks ignore positive defensive stages against slowed foes.",
+		"shortDesc": "Keen Eye; Electric bypasses slowed foes' boosts.",
 	},
 	"lockjaw": {
 		"passive": "strongjaw",
@@ -132261,8 +132256,8 @@ const CUSTOM_SHARED_PASSIVE_DESCRIPTIONS: {[id: string]: {passive: string; desc:
 	},
 	"stormcircuit": {
 		"passive": "elevate",
-		"shortDesc": "Electric Surge, rain/water-field Speed and extra Special Attack from Coil.",
-		"desc": "Has Electric Surge, its rain and water-field Speed multiplier, and Coil's additional +1 Special Attack.",
+		"shortDesc": "Electric Surge + Swift Swim + Vital Circuit.",
+		"desc": "Sets Electric Terrain or Aura, gains Swift Swim, and adds +1 Sp. Atk to Coil. Electric attacks without native drain heal 25% of damage up to 1/4 max HP per turn.",
 	},
 	"soulcremation": {
 		"passive": "infiltrator",
@@ -135103,8 +135098,8 @@ Object.assign(CUSTOM_ABILITY_UPDATES, {
 		"name": "Current Coil",
 		"num": 10551,
 		"gen": 9,
-		"desc": "Swift Swim, including this server's eligible water fields. Coil additionally raises Sp. Atk by 1 stage, preserving its other boosts.",
-		"shortDesc": "Coil also raises Sp. Atk.",
+		"desc": "Has Swift Swim’s rain and water-field Speed boosts.",
+		"shortDesc": "Has the effects of Swift Swim.",
 		"rating": 3,
 		"flags": {},
 		"isNonstandard": null,
@@ -138864,8 +138859,8 @@ Object.assign(CUSTOM_ABILITY_UPDATES, {
 		"name": "Live Net",
 		"num": 10549,
 		"gen": 9,
-		"desc": "While it is active, it prevents opposing Pokemon from using their Berries. This Ability activates before hazards and other Abilities take effect. While active, Sticky Web placed by it also deals 1/16 max HP of Electric damage to grounded entrants. Heavy-Duty Boots, hazard immunity and Electric immunity prevent the added damage.",
-		"shortDesc": "Its Sticky Web also chips grounded entrants with Electric damage.",
+		"desc": "Has Unnerve. While the user is active, its Sticky Web also deals 1/16 max HP of Electric damage to grounded entrants, respecting Boots and hazard or Electric immunity. Once per entry, a Bug attack that damages a foe whose Speed stage was already negative can Disable its last move through the following turn. Only a successful Disable spends the use.",
+		"shortDesc": "Unnerve and electrified Sticky Web. A Bug hit can Disable a slowed foe once per entry.",
 		"rating": 1,
 		"flags": {},
 		"isNonstandard": null,
@@ -140912,8 +140907,8 @@ Object.assign(CUSTOM_ABILITY_UPDATES, {
 		"name": "Pridecall",
 		"num": 11271,
 		"gen": 9,
-		"desc": "Competitive + Unnerve. Opposing stat drops grant +2 Sp. Atk outside Chess Board; on Chess Board, has Competitive's missing-HP power boost instead. Foes cannot eat Berries or use field seeds while Unnerve is active; has its Cold Eclipse entry Speed drops.",
-		"shortDesc": "Competitive + Unnerve.",
+		"desc": "When the user knocks out a foe with a damaging move, it raises an adjacent active ally’s higher Attack or Sp. Atk by one stage. Ties favor Attack. Only one ally can benefit per turn.",
+		"shortDesc": "A move KO raises an adjacent ally’s higher attacking stat by 1, once per turn.",
 		"rating": 4,
 		"flags": {},
 		"isNonstandard": null,
@@ -142327,8 +142322,8 @@ Object.assign(CUSTOM_ABILITY_UPDATES, {
 		"name": "Royal Sun",
 		"num": 10142,
 		"gen": 9,
-		"desc": "Summons sun for 5 turns, or 8 with Heat Rock. Each fainted ally adds 10% move power, capped at 5 after Free-for-All doubles the effective count, for at most 1.5x power. At 2 fallen allies, gains Infiltrator; at 4, flinch immunity; at 5, Magic Guard and a one-time +1 Attack and Sp. Atk.",
-		"shortDesc": "Drought + Supreme Overlord.",
+		"desc": "Summons sun for 5 turns, or 8 with Heat Rock. Each fainted ally adds 10% move power, capped at 5 after Free-for-All doubles the effective count, for at most 1.5x power. At 2 fallen allies, gains Infiltrator; at 4, flinch immunity; at 5, Magic Guard and a one-time +1 Attack and Sp. Atk. Once per turn in sunlight, landing a Fire attack on opposing HP advances the cycle. The first heals the user by 1/16 max HP. The second readies High Noon. The third heals the user and its active allies by 1/8 of their own max HP. Switching banks progress.",
+		"shortDesc": "Drought + Supreme Overlord. Fire hits in sun build High Noon to heal the pride.",
 		"rating": 4.5,
 		"flags": {},
 		"isNonstandard": null,
@@ -143246,8 +143241,8 @@ Object.assign(CUSTOM_ABILITY_UPDATES, {
 		"name": "Silk Sights",
 		"num": 10548,
 		"gen": 9,
-		"desc": "Keen Eye prevents external accuracy drops, ignores evasion boosts and reveals opposing Illusions. Mirror Arena entry grants +1 accuracy and Laser Focus once, shared with passive Compound Eyes. Electric attacks ignore positive defensive stages against slowed foes. Once per entry, Bug attacks dealing opposing HP damage to a foe whose Speed was already lowered attempt to Disable its last move through the following turn. Normal Disable eligibility applies; only success consumes the use.",
-		"shortDesc": "Keen Eye; Electric ignores slowed foes’ boosts; once/entry Bug HP hit can Disable a slowed foe.",
+		"desc": "Keen Eye prevents external accuracy drops, ignores evasion boosts and reveals opposing Illusions. Mirror Arena entry grants +1 accuracy and Laser Focus once, shared with passive Compound Eyes. Electric attacks ignore positive defensive stages against slowed foes.",
+		"shortDesc": "Keen Eye; Electric bypasses slowed foes' boosts.",
 		"rating": 3,
 		"flags": {
 			"breakable": 1,
@@ -144255,8 +144250,8 @@ Object.assign(CUSTOM_ABILITY_UPDATES, {
 		"name": "Storm Circuit",
 		"num": 10156,
 		"gen": 9,
-		"desc": "On entry, creates Electric Terrain or Electric Aura for 5 turns, or 8 with Amplifield Rock, subject to field rules. Airborne: immune to Ground attacks and grounded hazards unless grounded. Move KOs raise its highest stat by 1, ignoring stat stages when choosing the stat. Doubles Speed in rain or on Water Surface, Murkwater Surface, Underwater and Midnight Zone. Coil also gives +1 Sp. Atk.",
-		"shortDesc": "Entry: Electric Terrain or Aura for 5 turns (8 with Amplifield Rock).",
+		"desc": "Sets Electric Terrain or Electric Aura on entry. Has Swift Swim’s rain and water-field Speed boosts. Coil also raises Sp. Atk by 1. Electric attacks without native drain heal 25% of damage dealt to foes, up to 1/4 max HP per turn.",
+		"shortDesc": "Electric Surge + Swift Swim + Vital Circuit.",
 		"rating": 4,
 		"flags": {},
 		"isNonstandard": null,
@@ -146116,8 +146111,8 @@ Object.assign(CUSTOM_ABILITY_UPDATES, {
 		"name": "Vital Circuit",
 		"num": 10585,
 		"gen": 9,
-		"desc": "Electric attacks without an existing drain effect restore 25% of damage dealt to foes, capped at 1/8 max HP per turn, including Big Root. Respects Liquid Ooze and Heal Block. Does not add to or cap a move's drain effect.",
-		"shortDesc": "Electric attacks drain 25% of damage, capped at 1/8 HP per turn.",
+		"desc": "Coil also raises Sp. Atk by one stage. Electric attacks without native drain restore 25% of damage dealt to foes, capped at 1/4 max HP per turn across hits and targets, including Big Root. Normal drain interactions apply.",
+		"shortDesc": "Coil also gives +1 Sp. Atk. Electric attacks drain 25% of damage, up to 1/4 HP per turn.",
 		"rating": 4,
 		"flags": {},
 		"isNonstandard": null,
@@ -146391,8 +146386,8 @@ Object.assign(CUSTOM_ABILITY_UPDATES, {
 		"name": "Water Bubble",
 		"num": 199,
 		"gen": 7,
-		"desc": "Its offensive stat is doubled while using Water attacks. Fire attacks against it use half the attacker's offensive stat. It also has Water Veil's effects.",
-		"shortDesc": "Doubles Water attacking stats; halves incoming Fire attacking stats.",
+		"desc": "Doubles the user’s attacking stat for Water attacks. Fire attacks against it use half the attacker’s offensive stat.",
+		"shortDesc": "Doubles Water attacking stats and halves incoming Fire attacking stats.",
 		"rating": 4.5,
 		"flags": {
 			"breakable": 1,
@@ -178466,10 +178461,7 @@ Object.assign(CUSTOM_ABILITY_COMPONENT_OVERRIDES, {
 	"pressure": [],
 	"pressurejet": [],
 	"pressurekiln": [],
-	"pridecall": [
-		"competitive",
-		"unnerve",
-	],
+	"pridecall": [],
 	"primalego": [
 		"hospitality",
 		"aromaveil",
@@ -179189,8 +179181,8 @@ Object.assign(CUSTOM_ABILITY_COMPONENT_OVERRIDES, {
 	],
 	"stormcircuit": [
 		"electricsurge",
-		"elevate",
-		"currentcoil",
+		"swiftswim",
+		"vitalcircuit",
 	],
 	"stormdrain": [],
 	"stormfright": [
@@ -179671,9 +179663,7 @@ Object.assign(CUSTOM_ABILITY_COMPONENT_OVERRIDES, {
 		"shellarmor",
 		"raindish",
 	],
-	"waterbubble": [
-		"waterveil",
-	],
+	"waterbubble": [],
 	"watercompaction": [],
 	"waterveil": [],
 	"weakarmor": [],
@@ -181606,10 +181596,7 @@ const SERVER_ABILITY_COMPONENTS: {[id: string]: readonly string[]} = {
 	"pressure": [],
 	"pressurejet": [],
 	"pressurekiln": [],
-	"pridecall": [
-		"competitive",
-		"unnerve",
-	],
+	"pridecall": [],
 	"primalego": [
 		"hospitality",
 		"aromaveil",
@@ -182329,8 +182316,8 @@ const SERVER_ABILITY_COMPONENTS: {[id: string]: readonly string[]} = {
 	],
 	"stormcircuit": [
 		"electricsurge",
-		"elevate",
-		"currentcoil",
+		"swiftswim",
+		"vitalcircuit",
 	],
 	"stormdrain": [],
 	"stormfright": [
@@ -182811,9 +182798,7 @@ const SERVER_ABILITY_COMPONENTS: {[id: string]: readonly string[]} = {
 		"shellarmor",
 		"raindish",
 	],
-	"waterbubble": [
-		"waterveil",
-	],
+	"waterbubble": [],
 	"watercompaction": [],
 	"waterveil": [],
 	"weakarmor": [],

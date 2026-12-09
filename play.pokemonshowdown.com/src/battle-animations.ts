@@ -2057,6 +2057,8 @@ export class PokemonSprite extends Sprite {
 		fractureready: '<span class="good" title="The next Psychic hit lowers Defense.">Fracture ready</span> ',
 		illomencharge: '<span class="good" title="One more physical bite or slicing hit readies Ill Omen.">Ill Omen 1/2</span> ',
 		illomenready: '<span class="good" title="The next physical bite or slash applies Embargo and marks the slot for a Steel hit next turn.">Ill Omen ready</span> ',
+		pridecharge: '<span class="good" title="One more Fire hit in sun readies High Noon.">Pride 1/2</span> ',
+		highnoonready: '<span class="good" title="The next Fire hit in sun heals Pyroar and its active allies.">High Noon</span> ',
 		forgecharge: '<span class="good" title="One more Fire or Fighting hit readies Forge Pressure.">Forge 1/2</span> ',
 		forgeready: '<span class="good" title="After a Fire or Fighting hit, restore one lost stage in each defense.">Forge ready</span> ',
 		jetstreamcharge: '<span class="good" title="Land a Dragon hit to ready Jetstream.">Jetstream 1/2</span> ',
