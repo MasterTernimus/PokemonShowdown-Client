@@ -79587,14 +79587,14 @@ const CUSTOM_ABILITY_UPDATES: {[id: string]: AnyObject} = {
 	},
 	zen: {
 		name: "Zen",
-		desc: "Water Absorb + Unaware + Damp. Absorbs Water moves, ignores relevant stat boosts, and prevents explosive moves.",
-		shortDesc: "Water Absorb + Unaware + Damp.",
+		desc: "Soundproof + Water Absorb. Blocks sound moves from other Pokemon and absorbs Water moves to heal 1/4 max HP.",
+		shortDesc: "Soundproof + Water Absorb.",
 	},
 	stormsong: {
 		name: "Storm Song",
 		desc:
-			"Liquid Voice + Drizzle + Soundproof. Summons rain, turns sound moves into Water moves, and blocks sound moves.",
-		shortDesc: "Liquid Voice + Drizzle + Soundproof.",
+			"Drizzle + Liquid Voice. Summons rain and boosts sound moves by 1.2x, converting them to Water or Ice on Icy Field.",
+		shortDesc: "Drizzle + Liquid Voice.",
 	},
 	astralward: {
 		name: "Astral Ward",
@@ -84360,7 +84360,7 @@ CUSTOM_SPECIES_UPDATES.taurospaldeacombat = {...CUSTOM_SPECIES_UPDATES.taurospal
 CUSTOM_SPECIES_UPDATES.taurospaldeablaze = {...CUSTOM_SPECIES_UPDATES.taurospaldeablaze, abilities: { 0: "Bull Rush", 1: "Gluttony", H: "Fire Mane" }};
 CUSTOM_SPECIES_UPDATES.taurospaldeaaqua = {...CUSTOM_SPECIES_UPDATES.taurospaldeaaqua, abilities: { 0: "Bull Rush", 1: "Gluttony", H: "Thick Fat" }};
 CUSTOM_SPECIES_UPDATES.typhlosionhisui = {...CUSTOM_SPECIES_UPDATES.typhlosionhisui, abilities: { 0: "Blazing Mane", 1: "Soul Fire", H: "Supreme Overlord" }};
-CUSTOM_SPECIES_UPDATES.politoed = {...CUSTOM_SPECIES_UPDATES.politoed, abilities: { 0: "Water Absorb", 1: "Damp", H: "Storm Song", S: "Aevian King" }};
+CUSTOM_SPECIES_UPDATES.politoed = {...CUSTOM_SPECIES_UPDATES.politoed, abilities: { 0: "Damp", 1: "Royal Decree", H: "Storm Song", S: "Aevian King" }};
 CUSTOM_SPECIES_UPDATES.espeon = {...CUSTOM_SPECIES_UPDATES.espeon, abilities: { 0: "Trace", 1: "Astral Ward", H: "Psychic Surge", S: "Mind Freeze", E: "Eclipse" }};
 CUSTOM_SPECIES_UPDATES.umbreon = {...CUSTOM_SPECIES_UPDATES.umbreon, abilities: { 0: "Poison Heal", 1:
 	"Moonlight Vigil",                                                               H: "Dark Aura", S: "Eclipse", G: "Ascendance" }};
@@ -92140,9 +92140,9 @@ for (const [id, update] of Object.entries({
 		},
 		"baseStats": {
 			"hp": 80,
-			"atk": 151,
+			"atk": 141,
 			"def": 95,
-			"spa": 75,
+			"spa": 85,
 			"spd": 85,
 			"spe": 149,
 		},
@@ -111087,8 +111087,8 @@ for (const [id, update] of Object.entries({
 	},
 	"politoed": {
 		"abilities": {
-			"0": "Water Absorb",
-			"1": "Damp",
+			"0": "Damp",
+			"1": "Royal Decree",
 			"H": "Storm Song",
 			"S": "Aevian King",
 		},
@@ -111104,7 +111104,7 @@ for (const [id, update] of Object.entries({
 			"Water",
 		],
 		"passives": [
-			"soundproof",
+			"zen",
 		],
 		"replaceAbilities": true,
 	},
@@ -124634,14 +124634,14 @@ Object.assign(CUSTOM_ABILITY_UPDATES, {
 	},
 	zen: {
 		name: "Zen",
-		desc: "Water Absorb + Unaware + Damp. Absorbs Water moves, ignores relevant stat boosts, and prevents explosive moves.",
-		shortDesc: "Water Absorb + Unaware + Damp.",
+		desc: "Soundproof + Water Absorb. Blocks sound moves from other Pokemon and absorbs Water moves to heal 1/4 max HP.",
+		shortDesc: "Soundproof + Water Absorb.",
 	},
 	stormsong: {
 		name: "Storm Song",
 		desc:
-			"Liquid Voice + Drizzle + Soundproof. Summons rain, turns sound moves into Water moves, and blocks sound moves.",
-		shortDesc: "Liquid Voice + Drizzle + Soundproof.",
+			"Drizzle + Liquid Voice. Summons rain and boosts sound moves by 1.2x, converting them to Water or Ice on Icy Field.",
+		shortDesc: "Drizzle + Liquid Voice.",
 	},
 	astralward: {
 		name: "Astral Ward",
@@ -127791,12 +127791,11 @@ const CUSTOM_ABILITY_DISPLAY_COMPONENTS: {[id: string]: string[]} = {
 	],
 	"zen": [
 		"waterabsorb",
-		"unaware",
-		"damp",
+		"soundproof",
 	],
 	"stormsong": [
-		"liquidvoice",
 		"drizzle",
+		"liquidvoice",
 	],
 	"astralward": [],
 	"moonlightvigil": [
@@ -131050,6 +131049,10 @@ const CUSTOM_SIGNATURE_PASSIVE_COMPONENTS: {[id: string]: readonly string[]} = {
 	"tempestfury": [
 		"angerpoint",
 	],
+	"zen": [
+		"waterabsorb",
+		"soundproof",
+	],
 	"oraclesrefrain": [
 		"soundproof",
 	],
@@ -131142,9 +131145,6 @@ const CUSTOM_ABILITY_COMPONENT_EXCLUSIONS: {[id: string]: readonly string[]} = {
 		"stickyhold",
 	],
 	"invisiblewall": [
-		"soundproof",
-	],
-	"stormsong": [
 		"soundproof",
 	],
 	"nobledance": [
@@ -146813,8 +146813,8 @@ Object.assign(CUSTOM_ABILITY_UPDATES, {
 		"name": "Zen",
 		"num": 11143,
 		"gen": 9,
-		"desc": "Absorbs other Pokemon's Water moves, healing 1/4 max HP instead of being hit. Heals 1/16 max HP each turn on Underwater, grounded on Water Surface, or grounded and Poison-type on Murkwater Surface. Ignores target Defense/Sp. Def/evasion stages when attacking, and attacker Attack/Defense/Sp. Atk/accuracy stages when defending. Reveals opposing Illusions on entry. Prevents Explosion, Self-Destruct, Mind Blown, Misty Explosion and Aftermath damage. Incoming Fire attacks use half the attacker's offensive stat. On Corrosive Mist, also prevents Eruption, Fire Pledge, Flame Burst, Heat Wave, Incinerate, Lava Plume, Searing Shot and Inferno Overdrive.",
-		"shortDesc": "Water-field healing; reveals Illusions; halves incoming Fire attacking stats.",
+		"desc": "Blocks other Pokemon's sound moves. Water moves heal 1/4 max HP instead of hitting, including Water-type sound moves. Heals 1/16 max HP each turn on Underwater, when grounded on Water Surface, or when grounded and Poison-type on Murkwater Surface.",
+		"shortDesc": "Soundproof + Water Absorb.",
 		"rating": 4,
 		"flags": {},
 		"isNonstandard": null,
@@ -147172,8 +147172,8 @@ const CUSTOM_ABILITY_COMPONENT_OVERRIDES: {[id: string]: readonly ID[]} = {
 	uncheckedassault: ['scrappy' as ID, 'striker' as ID, 'opportunist' as ID, 'limber' as ID],
 	astralwatcher: ['prankster' as ID, 'defragment' as ID, 'frisk' as ID],
 	lifeguard: ['friendguard' as ID, 'swornduty' as ID, 'propellertail' as ID],
-	zen: ['waterabsorb' as ID, 'unaware' as ID, 'damp' as ID],
-	stormsong: ['liquidvoice' as ID, 'drizzle' as ID, 'soundproof' as ID],
+	zen: ['waterabsorb' as ID, 'soundproof' as ID],
+	stormsong: ['drizzle' as ID, 'liquidvoice' as ID],
 	astralward: ['magicbounce' as ID, 'telepathy' as ID],
 	moonlightvigil: ['innerfocus' as ID, 'pressure' as ID, 'illuminate' as ID],
 	prismscale: ['marvelscale' as ID, 'oblivious' as ID, 'swiftswim' as ID],
@@ -179202,8 +179202,8 @@ Object.assign(CUSTOM_ABILITY_COMPONENT_OVERRIDES, {
 	"stormpower": [],
 	"stormscales": [],
 	"stormsong": [
-		"liquidvoice",
 		"drizzle",
+		"liquidvoice",
 	],
 	"stormsovereign": [
 		"updraft",
@@ -179771,8 +179771,7 @@ Object.assign(CUSTOM_ABILITY_COMPONENT_OVERRIDES, {
 	"yearningstar": [],
 	"zen": [
 		"waterabsorb",
-		"unaware",
-		"damp",
+		"soundproof",
 	],
 	"zenmode": [],
 	"zerotohero": [],
@@ -182343,8 +182342,8 @@ const SERVER_ABILITY_COMPONENTS: {[id: string]: readonly string[]} = {
 	"stormpower": [],
 	"stormscales": [],
 	"stormsong": [
-		"liquidvoice",
 		"drizzle",
+		"liquidvoice",
 	],
 	"stormsovereign": [
 		"updraft",
@@ -182912,8 +182911,7 @@ const SERVER_ABILITY_COMPONENTS: {[id: string]: readonly string[]} = {
 	"yearningstar": [],
 	"zen": [
 		"waterabsorb",
-		"unaware",
-		"damp",
+		"soundproof",
 	],
 	"zenmode": [],
 	"zerotohero": [],

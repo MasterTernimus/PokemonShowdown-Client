@@ -1,8 +1,8 @@
 {
-	"sourceHead": "0593f7ae4b558919c3bfff9cd9bad8e55d77c7c0",
+	"sourceHead": "65b8cd3c05e62c52177e04bc690909963569d7fd",
 	"base": "origin/main",
-	"builtSourceFingerprint": "c0f92319c16ceae6620ec95881b6c4250ebed9d84338da2652756730f113b631",
-	"sourceDataSHA256": "78a2408f28192d03acf4c29957a033fcb9377774aab97cde8f626031a8dc0541",
+	"builtSourceFingerprint": "72ba81ae857d0c19be5db4f13af054b6deb1eb5dea8b8b09d1b2b6e605011c3b",
+	"sourceDataSHA256": "1aa9ff0b6f94b33091e3775ba88b037be3593becd379282fd9ffbe8995312633",
 	"files": [
 		"data/abilities.ts",
 		"data/ability-components.ts",
@@ -298,6 +298,10 @@
 			"tempestfury": [
 				"angerpoint"
 			],
+			"zen": [
+				"waterabsorb",
+				"soundproof"
+			],
 			"oraclesrefrain": [
 				"soundproof"
 			],
@@ -390,9 +394,6 @@
 				"stickyhold"
 			],
 			"invisiblewall": [
-				"soundproof"
-			],
-			"stormsong": [
 				"soundproof"
 			],
 			"nobledance": [
@@ -7263,9 +7264,9 @@
 				},
 				"baseStats": {
 					"hp": 80,
-					"atk": 151,
+					"atk": 141,
 					"def": 95,
-					"spa": 75,
+					"spa": 85,
 					"spd": 85,
 					"spe": 149
 				},
@@ -26210,8 +26211,8 @@
 			},
 			"politoed": {
 				"abilities": {
-					"0": "Water Absorb",
-					"1": "Damp",
+					"0": "Damp",
+					"1": "Royal Decree",
 					"H": "Storm Song",
 					"S": "Aevian King"
 				},
@@ -26227,7 +26228,7 @@
 					"Water"
 				],
 				"passives": [
-					"soundproof"
+					"zen"
 				],
 				"replaceAbilities": true
 			},
@@ -52916,8 +52917,8 @@
 				"name": "Zen",
 				"num": 11143,
 				"gen": 9,
-				"desc": "Absorbs other Pokemon's Water moves, healing 1/4 max HP instead of being hit. Heals 1/16 max HP each turn on Underwater, grounded on Water Surface, or grounded and Poison-type on Murkwater Surface. Ignores target Defense/Sp. Def/evasion stages when attacking, and attacker Attack/Defense/Sp. Atk/accuracy stages when defending. Reveals opposing Illusions on entry. Prevents Explosion, Self-Destruct, Mind Blown, Misty Explosion and Aftermath damage. Incoming Fire attacks use half the attacker's offensive stat. On Corrosive Mist, also prevents Eruption, Fire Pledge, Flame Burst, Heat Wave, Incinerate, Lava Plume, Searing Shot and Inferno Overdrive.",
-				"shortDesc": "Water-field healing; reveals Illusions; halves incoming Fire attacking stats.",
+				"desc": "Blocks other Pokemon's sound moves. Water moves heal 1/4 max HP instead of hitting, including Water-type sound moves. Heals 1/16 max HP each turn on Underwater, when grounded on Water Surface, or when grounded and Poison-type on Murkwater Surface.",
+				"shortDesc": "Soundproof + Water Absorb.",
 				"rating": 4,
 				"flags": {},
 				"isNonstandard": null
@@ -90761,8 +90762,8 @@
 			"stormpower": [],
 			"stormscales": [],
 			"stormsong": [
-				"liquidvoice",
-				"drizzle"
+				"drizzle",
+				"liquidvoice"
 			],
 			"stormsovereign": [
 				"updraft",
@@ -91330,8 +91331,7 @@
 			"yearningstar": [],
 			"zen": [
 				"waterabsorb",
-				"unaware",
-				"damp"
+				"soundproof"
 			],
 			"zenmode": [],
 			"zerotohero": [],
@@ -91484,12 +91484,11 @@
 			],
 			"zen": [
 				"waterabsorb",
-				"unaware",
-				"damp"
+				"soundproof"
 			],
 			"stormsong": [
-				"liquidvoice",
-				"drizzle"
+				"drizzle",
+				"liquidvoice"
 			],
 			"astralward": [],
 			"moonlightvigil": [

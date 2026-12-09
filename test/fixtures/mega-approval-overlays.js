@@ -329,7 +329,7 @@ exports.effects=(id,f)=>effects[id]??prior.effects(id,f);exports.description=(id
 {const prior=exports.effects;exports.effects=(id,f)=>id==='shellcracker'?['moldbreaker','shellcracker']:prior(id,f);}
 
 // Reviewed Hitmon, room-setter and Empoleon rename changes. Historical snapshots remain intact.
-{const prior={...exports};const passives={hitmonlee:['kickfiend'],hitmonchan:['punchfiend'],hitmontop:['spinfiend'],politoed:['soundproof']};const slots={unown:{0:'Lost Epoch'}};
+{const prior={...exports};const passives={hitmonlee:['kickfiend'],hitmonchan:['punchfiend'],hitmontop:['spinfiend'],politoed:['zen']};const slots={unown:{0:'Lost Epoch'}};
 exports.passives=(id,f)=>passives[id]||prior.passives(id,f);exports.abilities=(id,f)=>({...prior.abilities(id,f),...slots[id]});
 exports.effects=(id,f)=>id==='exalt'?['defiant','imperialedge','moldbreaker','sharpness']:prior.effects(id,f);}
 

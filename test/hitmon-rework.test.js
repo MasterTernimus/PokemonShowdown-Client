@@ -41,8 +41,8 @@ describe('Hitmon client parity', () => {
   p.addVolatile('gastroacid');assert.equal(power('rapidspin'),75);assert.equal(power('icespinner'),80);
  });
  it('exports Oracle’s Refrain and previews Psychic STAB and sound power',()=>{
-  setup('Politoed','Water Absorb','soundproof');
-  assert.deepEqual(Array.from(Dex.species.get('politoed').passives),['soundproof']);
+  setup('Politoed','Damp','zen');
+  assert.deepEqual(Array.from(Dex.species.get('politoed').passives),['zen']);
   const ability=Dex.abilities.get('oraclesrefrain');
   assert.equal(ability.name,"Oracle's Refrain");
   assert.equal(ability.shortDesc,'Psychic STAB + Soundproof.');
@@ -66,7 +66,7 @@ describe('Hitmon client parity', () => {
   assert.equal(p.moveTrack.find(m=>m[0]==='Sucker Punch')[1],4);
  });
  it('previews allied sound support but excludes FFA opponents',()=>{
-  setup('Politoed','Water Absorb','soundproof','doubles');const ally=battle.p1.active[1];
+  setup('Politoed','Damp','zen','doubles');const ally=battle.p1.active[1];
   const allyOwn={...own,speciesForme:'Mew',ability:'No Ability',baseAbility:'No Ability',passives:[]};
   ally.ability=ally.baseAbility='No Ability';
   assert.equal(tips.getMoveBasePower(Dex.moves.get('boomburst'),'Normal',new ModifiableValue(battle,ally,allyOwn),q).value,140);
