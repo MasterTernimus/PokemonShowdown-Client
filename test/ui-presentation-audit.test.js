@@ -22,6 +22,17 @@ describe('Bounded presentation audit regressions',()=>{
   for(const hp of [100,50,1,0]){assert(html.includes('aria-label="HP '+hp+' of 100"'));assert(html.includes('width:'+hp+'%'));}
   assert(!html.includes('width:92px'));
  });
+ it('names partial and ready pressure on the bench and hides empty, active and fainted states',()=>{
+  for(const [ability, label] of [['ragingcurrent','Levee'], ['bloomingsun','Shelter'], ['solareruption','Brand'],
+   ['draconicforce','Lockjaw'], ['shogunstance','Iai'], ['plasmaeruption','Plasma']]){
+   assert.equal(Dex.getBankedPressureLabel({ability,bankedPressure:1}), label+' 1/2');
+   assert.equal(Dex.getBankedPressureLabel({baseAbility:ability,bankedPressure:2}), label+' ready');
+   for(const state of [{active:true},{fainted:true},{bankedPressure:0}]){
+    assert.equal(Dex.getBankedPressureLabel({ability,bankedPressure:1,...state}), '');
+   }
+  }
+  assert.equal(Dex.getBankedPressureLabel({ability:'royalsun',bankedPressure:2}), 'High Noon');
+ });
  it('ordinary switch buttons expose health without relying on color',()=>{
   const pokemon={ident:'p1: Example',hp:50,maxhp:100,bankedPressure:2,getHPColorClass:()=> 'hpbar-yellow'};
   const html=method('displayParty').call({bankedPressureHTML:method('bankedPressureHTML'),battle:{pokemonControlled:0,nearSide:{active:[]},mySide:{}},choice:{switchFlags:[]}},[pokemon],false);

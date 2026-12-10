@@ -4077,7 +4077,19 @@ a.ilink.yours {
 }
 .move-inspection { max-height:65vh; overflow-y:auto; }
 .move-inspection .tooltip { width:auto; max-width:100%; }
-.bench-pressure { display:block; font-size:11px; line-height:1.2; }
+.bench-pressure {
+	display: block;
+	width: max-content;
+	max-width: 100%;
+	margin: 1px auto 0;
+	white-space: nowrap;
+	padding: 0 3px;
+	border-radius: 3px;
+	background: #e6eff7;
+	color: #283f53;
+	font: 600 11px/1.2 sans-serif;
+}
+.bench-pressure[data-ready="true"] { background: #244853; color: #fff; }
 .battle-layer .field-return { display:block; flex-basis:100%; font-size:12px; }
 .battle-controls .field-return-preview {display:flex;align-items:center;flex-wrap:wrap;gap:4px 8px;padding:6px 8px;border:1px solid var(--ps-line, #718293);border-radius:3px;background:var(--ps-inset, #26343f);}
 .field-return-preview > span {flex:1 1 180px;}

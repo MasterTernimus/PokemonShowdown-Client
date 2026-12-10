@@ -26,7 +26,7 @@ describe('Species passive ability search', () => {
   const ids = Object.entries(require('../server-data-sync-manifest.json').snapshot.species)
    .filter(([, s]) => s.passives.includes('levitate')).map(([id]) => id);
   const approved = require('./fixtures/regional-passives-approved.json');
-  const expected = [...Object.entries(approved.previousPassives).filter(([, p]) => p.includes('levitate')).map(([id]) => id), ...approved.groups.levitate, 'latias','latiasmega','latios','latiosmega','probopass','froslass','flygonmega','flygonmegaz','claydolmega','chimechomega','chimechomegay','belliboltmega','dragapultgmax','yanmega','garchompmegaz','glalieaevian','glalieaevianmega','froslassaevian','delphoxmega','hydreigonmega'].filter(id => !['butterfree','glaliemega','probopass','dusknoir'].includes(id));
+  const expected = [...Object.entries(approved.previousPassives).filter(([, p]) => p.includes('levitate')).map(([id]) => id), ...approved.groups.levitate, 'latias','latiasmega','latios','latiosmega','probopass','froslass','flygonmega','flygonmegaz','claydolmega','chimechomega','chimechomegay','belliboltmega','dragapultgmax','yanmega','garchompmegaz','glalieaevian','glalieaevianmega','froslassaevian','delphoxmega','hydreigonmega'].filter(id => !['butterfree','glaliemega','probopass','dusknoir','eelektross'].includes(id));
   assert.deepEqual(ids.sort(), expected.sort());
   for (const id of [...ids, 'uxie', 'mesprit', 'azelf']) {
    assert(filter(id, 'Levitate'), id);

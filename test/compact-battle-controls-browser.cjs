@@ -12,7 +12,7 @@ await page.route('**/*',r=>{if(r.request().url().startsWith(base))return r.conti
 await page.goto(base+'/testclient.html');await page.waitForFunction(()=>window.app&&window.Storage&&window.Dex);
 await page.evaluate(()=>{document.documentElement.classList.add('dark');Dex.resourcePrefix='/';app.send=()=>{};const add=app.addPopup;app.addPopup=function(t,d){if(d?.cantconnect)return;return add.apply(this,arguments);};while(app.popups.length)app.closePopup();Storage.whenTeamsLoaded.load();BattleSound.setMute(true);app.playNotificationSound=()=>{};});
 if (!await page.evaluate(() => typeof BattleScene === 'function')) await page.addScriptTag({url:base+'/js/battle-animations.js'});
-const team=['Togekiss','Scolipede','Lucario','Banette','Typhlosion','Kangaskhan'].map(species=>({species,ability:species==='Togekiss'?'Serene Grace':'No Ability',teraType:'Stellar',moves:species==='Togekiss'?['gildedarrow','timeblade','protect','ancientpower']:['splash']}));
+const team=['Togekiss','Scolipede','Lucario','Banette','Typhlosion','Kangaskhan'].map(species=>({species,ability:species==='Togekiss'?'Serene Grace':species==='Typhlosion'?'Plasma Eruption':'No Ability',teraType:'Stellar',moves:species==='Togekiss'?['gildedarrow','timeblade','protect','ancientpower']:['splash']}));
 const b=new Battle({formatid:'gen9nofieldsinglesgame',challengeOptions:{gimmicks:2},p1:{name:'Preview',team},p2:{name:'Opponent',team:[{species:'Mew',ability:'No Ability',moves:['splash']}]}});b.makeChoices('team','team');
 b.p1.pokemon.find(p => p.species.id === 'typhlosion').m.bankedPlasma = 2;
 const roomid='battle-gen9nofieldsinglesgame-1002',request=b.getRequests('move')[0];
@@ -30,7 +30,7 @@ if (width === 390) {
  await controls.getByRole('button', {name:'Switch', exact:true}).tap();
  assert.equal(await controls.locator('[name=chooseSwitch]:visible').count(), 5);
  assert.equal(await controls.locator('[name=chooseSwitch] .bench-pressure:visible').count(), 1);
- assert.match(await controls.locator('[name=chooseSwitch]').filter({hasText:'Typhlosion'}).innerText(), /Pressure ready/);
+ assert.match(await controls.locator('[name=chooseSwitch]').filter({hasText:'Typhlosion'}).innerText(), /Plasma ready/);
  await controls.screenshot({path:output+'/mobile-battle-switch.png'});
  await controls.getByRole('button', {name:'Attack', exact:true}).tap();
  assert.equal(await controls.locator('[name=chooseMove]:visible').count(), 4);
@@ -97,6 +97,41 @@ await page.setViewportSize({width:1280,height:960});
 const d=new Battle({formatid:'gen9nofielddoublesbattle',p1:{name:'Preview',team:[{species:'Glimmora',ability:'No Ability',moves:['mortalspin']},{species:'Chansey',ability:'No Ability',moves:['splash']}]},p2:{name:'Opponent',team:[{species:'Chansey',ability:'No Ability',moves:['splash']},{species:'Blissey',ability:'No Ability',moves:['splash']}]}});d.makeChoices('team 12','team 12');
 await page.setViewportSize({width:390,height:680});
 const dr='battle-gen9doublescustomgame-1003';await page.evaluate(({id,log,req})=>{app.receive('>'+id+'\n|init|battle\n'+log);app.focusRoom(id);const r=app.rooms[id];r.battle.seekTurn(Infinity);r.receiveRequest(req);},{id:dr,log:d.log.join('\n'),req:d.getRequests('move')[0]});await page.locator('#room-'+dr+' [name=chooseMove]').first().tap();await page.locator('#room-'+dr+' .battle-controls').screenshot({path:output+'/mobile-battle-targets.png'});assert.equal(await page.locator('#room-'+dr+' [name=chooseMoveTarget][value="1"]').count(),1);assert.equal(await page.locator('#room-'+dr+' [name=chooseMoveTarget][value="2"]').count(),1);await page.locator('#room-'+dr+' [name=chooseMoveTarget][value="2"]').tap();assert.equal(await page.evaluate(id=>app.rooms[id].choice.choices[0],dr),'move 1 2');d.destroy();console.log('PASS Mortal Spin selects one opponent in doubles');
+const levee = new Battle({formatid:'gen9nofieldsinglesgame',
+ p1:{name:'Preview',team:[{species:'Swampert',item:'Swampertite',moves:['watergun']}]},
+ p2:{name:'Opponent',team:[{species:'Blissey',ability:'No Ability',moves:['splash']}]}});
+try {
+ const id='battle-gen9nofieldsinglesgame-1008';
+ const display=async (log,init=false)=>page.evaluate(({id,log,init})=>{
+  app.receive('>'+id+'\n'+(init?'|init|battle\n':'')+log);
+  if(init)app.focusRoom(id);
+  app.rooms[id].battle.seekTurn(Infinity);
+ },{id,log,init});
+ levee.makeChoices('team 1','team 1');
+ levee.makeChoices('move watergun mega','move splash');
+ await display(levee.log.join('\n'),true);
+ const badge=page.locator('#room-'+id+' .statbar .pressure-badge');
+ assert.equal((await badge.innerText()).trim().endsWith('Levee 1/2'),true);
+ let start=levee.log.length;
+ levee.makeChoices('move watergun','move splash');
+ await display(levee.log.slice(start).join('\n'));
+ assert.equal(await badge.count(),1);
+ assert.match(await badge.innerText(),/Levee ready/);
+ assert.match(await badge.getAttribute('title'),/Mudbank/);
+ for(const width of [1280,390]){
+  await page.setViewportSize({width,height:960});
+  await page.evaluate(id=>app.rooms[id].updateLayout(),id);
+  assert(await badge.evaluate(el=>{const r=el.getBoundingClientRect(),s=el.closest('.statbar').getBoundingClientRect();
+   return r.width>0 && r.left>=s.left-1 && r.right<=s.right+1;}));
+  if(width===390)await page.locator('#room-'+id+' .battle').first().screenshot({path:output+'/levee-ready-mobile.png'});
+ }
+ start=levee.log.length;
+ levee.makeChoices('move watergun','move splash');
+ await display(levee.log.slice(start).join('\n'));
+ assert.equal(await badge.count(),0);
+ assert(await page.evaluate(id=>app.rooms[id].battle.sides[0].sideConditions.mudbank[2]>0,id));
+ console.log('PASS real Mega Swampert charge, ready badge and release to Mudbank');
+} finally { levee.destroy(); }
 const cocoonBattle=new Battle({formatid:'gen9nofieldsinglesgame',p1:{name:'Preview',team:[{species:'Ariados',ability:'Insomnia',item:'Aridiate',moves:['splash']}]},p2:{name:'Opponent',team:[{species:'Mew',ability:'No Ability',moves:['splash','tackle']}]}});
 cocoonBattle.makeChoices('team 1','team 1');cocoonBattle.makeChoices('move splash mega','move splash');
 const cocoonRoom='battle-gen9nofieldsinglesgame-1004';

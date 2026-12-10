@@ -952,11 +952,9 @@
 			app.addPopup(Popup, {htmlMessage: '<div class="move-inspection">' + html + '</div>'});
 		},
 		bankedPressureHTML: function (pokemon) {
-			if (pokemon.active || pokemon.fainted || ![1, 2].includes(pokemon.bankedPressure)) return '';
-			var ability = pokemon.ability || pokemon.baseAbility;
-			var labels = {omenedge: 'Ill Omen', doomwarning: 'Ill Omen', burningego: 'Forge', exaltedaether: 'Jetstream', heavenlychorus: 'Chorus', ironwill: 'Iron Pressure', alchemistsurge: 'Ward', alchemistsight: 'Fracture', tremor: 'Seismic', shadowcurrent: 'Mist', wrathshield: 'Bastion'};
-			var label = labels[ability] || 'Pressure';
-			return '<small class="bench-pressure">' + label + (pokemon.bankedPressure === 2 ? ' ready' : ' 1/2') + '</small>';
+			var label = Dex.getBankedPressureLabel(pokemon);
+			if (!label) return '';
+			return '<small class="bench-pressure" data-ready="' + (pokemon.bankedPressure === 2) + '">' + label + '</small>';
 		},
 		displayParty: function (switchables, trapped) {
 			var party = '';

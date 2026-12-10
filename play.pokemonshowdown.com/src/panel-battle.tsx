@@ -197,6 +197,7 @@ function PokemonButton(props: {
 		</button>;
 	}
 
+	const pressure = 'bankedPressure' in pokemon ? Dex.getBankedPressureLabel(pokemon) : '';
 	let hpColorClass;
 	switch (BattleScene.getHPColor(pokemon)) {
 	case 'y': hpColorClass = 'hpbar hpbar-yellow'; break;
@@ -210,8 +211,8 @@ function PokemonButton(props: {
 	>
 		<span class="picon" style={Dex.getPokemonIcon(pokemon)}></span>
 		{pokemon.name}
-		{'bankedPressure' in pokemon && pokemon.bankedPressure && !pokemon.active && !pokemon.fainted &&
-			<small class="bench-pressure">{pokemon.bankedPressure === 2 ? 'Pressure ready' : 'Pressure 1/2'}</small>}
+		{pressure && 'bankedPressure' in pokemon &&
+			<small class="bench-pressure" data-ready={pokemon.bankedPressure === 2}>{pressure}</small>}
 		{
 			!props.noHPBar && !pokemon.fainted &&
 			<span class={hpColorClass}>

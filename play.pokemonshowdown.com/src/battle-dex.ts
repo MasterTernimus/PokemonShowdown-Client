@@ -133928,7 +133928,7 @@ Object.assign(CUSTOM_ABILITY_UPDATES, {
 		"num": 10182,
 		"gen": 9,
 		"desc": "Flower Veil, including its field effects. After a Grass or Fairy attack damages a foe, restores 1/16 max HP to itself and adjacent allies, once per turn. Two Grass/Fairy attacks that damage enemy HP ready Verdant Shelter. The next Mega Sol Cannon hit cures the active team and sets Reflect for three turns if absent. Charges survive switching.",
-		"shortDesc": "Flower Veil; Grass/Fairy hits heal allies and user by 1/16 once per turn. Charged Mega Sol Cannon cures the active team and sets Reflect.",
+		"shortDesc": "Flower Veil. Grass/Fairy hits heal 1/16. Charged Mega Sol Cannon cures the team and sets Reflect.",
 		"rating": 4,
 		"flags": {
 			"breakable": 1,
@@ -134983,7 +134983,7 @@ Object.assign(CUSTOM_ABILITY_UPDATES, {
 		"num": 10294,
 		"gen": 9,
 		"desc": "Prevents opposing Pokemon from choosing to switch out, unless they are holding a Shed Shell, are a Ghost type, or also have this Ability. On Haunted Field, it reveals foes' held items on entry. This Ability cannot be suppressed. Moves bypass Substitute, Reflect, Light Screen, Aurora Veil, Safeguard and Mist. Sleeping foes, including Comatose users, lose 1/8 max HP each turn. Disabled on Rainbow Field.",
-		"shortDesc": "Traps foes; 20% less damage; Infiltrator + Bad Dreams. Cannot be suppressed.",
+		"shortDesc": "Traps foes; Infiltrator + Bad Dreams. Cannot be suppressed.",
 		"rating": 5,
 		"flags": {},
 		"isNonstandard": null,
@@ -141413,7 +141413,7 @@ Object.assign(CUSTOM_ABILITY_UPDATES, {
 		"num": 10036,
 		"gen": 9,
 		"desc": "Absorbs Water for 1/4 max HP. Dry Skin gives incoming Fire moves 1.25x power; Damp independently halves their offensive stat, a combined 0.625x before rounding and other modifiers. Effective rain heals 1/8 HP; sun costs 1/8. Field healing: 1/16 on Underwater, Swamp, Misty or grounded Water Surface; 1/8 when grounded and Poison-type on Murkwater. Corrosive Mist heals Poison types by 1/8 but damages non-Steel others by 1/8; Desert costs 1/8. Damp blocks Explosion, Self-Destruct, Mind Blown, Misty Explosion and Aftermath damage. On Corrosive Mist it also blocks Eruption, Fire Pledge, Flame Burst, Heat Wave, Incinerate, Lava Plume, Searing Shot and Inferno Overdrive. Mega Swampert banks Levee with Water or Ground moves that damage opposing HP. The first heals 1/16 max HP, the second readies Levee, and the third sets three-turn Mist and Mudbank if absent. Mudbank halves the next super-effective enemy hit that damages an active teammate or Swampert, then ends. Charges survive switching.",
-		"shortDesc": "Dry Skin + Damp. Levee shields the team from one super-effective hit and sets Mist on the third Water or Ground hit.",
+		"shortDesc": "Dry Skin + Damp. Third Water/Ground hit sets Mist and halves one super-effective hit on your side.",
 		"rating": 4.5,
 		"flags": {
 			"breakable": 1,
@@ -143506,7 +143506,7 @@ Object.assign(CUSTOM_ABILITY_UPDATES, {
 		"num": 32590,
 		"gen": 9,
 		"desc": "Flame Body, including its field effects. Once per entry, a Fire attack that damages a foe raises Sp. Atk by 1 stage after the attack finishes. Two Fire/Grass attacks that damage enemy HP ready Solar Brand. The next Flare Cannon hit burns the foe if possible. Against an already burned foe, the user heals 1/4 max HP instead. Charges survive switching.",
-		"shortDesc": "Flame Body; first Fire attack to damage a foe each entry grants +1 Sp. Atk. Charged Flare Cannon burns the foe or heals the user.",
+		"shortDesc": "Flame Body. First Fire hit grants +1 Sp. Atk. Charged Flare Cannon burns or heals 1/4 HP.",
 		"rating": 4,
 		"flags": {},
 		"isNonstandard": null,
@@ -204700,6 +204700,24 @@ const Dex = new class implements ModdedDex {
 						(!closure(id).has(other) || otherIndex < index)
 				)
 		) as ID[];
+	}
+
+	getBankedPressureLabel(pokemon: {
+		active?: boolean, fainted?: boolean, bankedPressure?: number, ability?: string, baseAbility?: string,
+	}) {
+		const stage = pokemon.bankedPressure;
+		if (pokemon.active || pokemon.fainted || (stage !== 1 && stage !== 2)) return '';
+		const ability = this.abilities.get(pokemon.ability || pokemon.baseAbility || '').id;
+		const labels: {[id: string]: string} = {
+			plasmaeruption: 'Plasma', razorcurrent: 'Bloodwake', calderacore: 'Caldera', heavenlychorus: 'Chorus',
+			astralwitchcraft: 'Hex', ironwill: 'Iron Pressure', shadowcurrent: 'Mist', wrathshield: 'Bastion',
+			alchemistsurge: 'Ward', alchemistsight: 'Fracture', tremor: 'Seismic', shogunstance: 'Iai',
+			omenedge: 'Ill Omen', doomwarning: 'Ill Omen', burningego: 'Forge', exaltedaether: 'Jetstream',
+			verdantdrake: 'Canopy', blazingtempo: 'Footwork', ragingcurrent: 'Levee', draconicforce: 'Lockjaw',
+			bloomingsun: 'Shelter', solareruption: 'Brand', royalsun: 'Pride',
+		};
+		if (ability === 'royalsun' && stage === 2) return 'High Noon';
+		return (labels[ability] || 'Pressure') + (stage === 2 ? ' ready' : ' 1/2');
 	}
 
 	getAbilityEffects(abilityId: ID, visiting = new Set<ID>(), dex: ModdedDex = this): ReadonlySet<ID> {

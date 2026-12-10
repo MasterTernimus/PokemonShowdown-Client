@@ -45,8 +45,8 @@ describe('Nature Power live client display', () => {
 	});
 	it('keeps move buttons tied to Nature Power and its own PP', () => {
 		const source = fs.readFileSync('play.pokemonshowdown.com/js/client-battle.js', 'utf8');
-		const start = source.indexOf('var moveData = curActive.moves[i];');
-		const end = source.indexOf('\n\t\t\t\t}', start);
+		const start = source.indexOf('for (var i = 0; i < curActive.moves.length; i++)');
+		const end = source.indexOf('if (!hasMoves)', start);
 		const render = new Function('BattleTooltips', 'ModifiableValue', 'Dex', 'BattleLog', 'curActive',
 			'typeValueTracker', 'i', 'pos', 'previewForm',
 			source.slice(source.indexOf('var inspectButton = function'), source.indexOf('var activePos', source.indexOf('var inspectButton = function'))) + 'var movebuttons="",hasMoves=false,previewTooltip="";'+source.slice(start,end)+';return movebuttons;');
