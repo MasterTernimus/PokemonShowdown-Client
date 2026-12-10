@@ -133883,8 +133883,8 @@ Object.assign(CUSTOM_ABILITY_UPDATES, {
 		"name": "Raging Flame",
 		"num": 10035,
 		"gen": 9,
-		"desc": "Early Bird halves sleep duration. Once per entry, when a kicking move damages a foe or its Substitute, Flare Step clears one layer of Spikes from the user’s side.",
-		"shortDesc": "Early Bird. Once per entry, a kick can clear one layer of Spikes from its side.",
+		"desc": "Early Bird halves sleep duration. Once per entry, when a kicking move damages a foe or its Substitute, Flare Step clears one layer of Spikes from the user’s side. Mega Blaziken banks Footwork with kicks that damage opposing HP. The first heals 1/16 max HP, the second readies Footwork, and the third grants a guard that reduces the next opposing physical hit by 35%. Switching banks charges but clears the guard.",
+		"shortDesc": "Early Bird + Flare Step. Every third kick that hits grants Footwork Guard.",
 		"rating": 2.5,
 		"flags": {},
 		"isNonstandard": null,
@@ -141412,8 +141412,8 @@ Object.assign(CUSTOM_ABILITY_UPDATES, {
 		"name": "Raging Current",
 		"num": 10036,
 		"gen": 9,
-		"desc": "Absorbs Water for 1/4 max HP. Dry Skin gives incoming Fire moves 1.25x power; Damp independently halves their offensive stat, a combined 0.625x before rounding and other modifiers. Effective rain heals 1/8 HP; sun costs 1/8. Field healing: 1/16 on Underwater, Swamp, Misty or grounded Water Surface; 1/8 when grounded and Poison-type on Murkwater. Corrosive Mist heals Poison types by 1/8 but damages non-Steel others by 1/8; Desert costs 1/8. Damp blocks Explosion, Self-Destruct, Mind Blown, Misty Explosion and Aftermath damage. On Corrosive Mist it also blocks Eruption, Fire Pledge, Flame Burst, Heat Wave, Incinerate, Lava Plume, Searing Shot and Inferno Overdrive.",
-		"shortDesc": "Dry Skin + Damp.",
+		"desc": "Absorbs Water for 1/4 max HP. Dry Skin gives incoming Fire moves 1.25x power; Damp independently halves their offensive stat, a combined 0.625x before rounding and other modifiers. Effective rain heals 1/8 HP; sun costs 1/8. Field healing: 1/16 on Underwater, Swamp, Misty or grounded Water Surface; 1/8 when grounded and Poison-type on Murkwater. Corrosive Mist heals Poison types by 1/8 but damages non-Steel others by 1/8; Desert costs 1/8. Damp blocks Explosion, Self-Destruct, Mind Blown, Misty Explosion and Aftermath damage. On Corrosive Mist it also blocks Eruption, Fire Pledge, Flame Burst, Heat Wave, Incinerate, Lava Plume, Searing Shot and Inferno Overdrive. Mega Swampert banks Levee with Water or Ground moves that damage opposing HP. The first heals 1/16 max HP, the second readies Levee, and the third cures its major status and sets three-turn Mist if absent. Charges survive switching.",
+		"shortDesc": "Dry Skin + Damp. Levee cures status and sets Mist on the third Water or Ground hit.",
 		"rating": 4.5,
 		"flags": {
 			"breakable": 1,
@@ -146001,8 +146001,8 @@ Object.assign(CUSTOM_ABILITY_UPDATES, {
 		"name": "Raging Thicket",
 		"num": 10030,
 		"gen": 9,
-		"desc": "Switching heals 1/3 max HP. Moves bypass Substitute, Reflect, Light Screen, Aurora Veil, Safeguard and Mist.",
-		"shortDesc": "Regenerator + Infiltrator.",
+		"desc": "Switching heals 1/3 max HP. Moves bypass Substitute, Reflect, Light Screen, Aurora Veil, Safeguard and Mist. Mega Sceptile banks Canopy with Grass or slicing moves that damage opposing HP. The first heals 1/16 max HP, the second readies Canopy, and the third heals the active teammate with the lowest HP percentage by 1/4 (including Sceptile). Charges survive switching.",
+		"shortDesc": "Regenerator + Infiltrator. Canopy heals an active teammate on the third Grass or slicing hit.",
 		"rating": 4,
 		"flags": {
 			"breakable": 1,
@@ -204106,6 +204106,58 @@ const STONE_MOVE_ROUTES = [
 	},
 ];
 // END SERVER WORKING SYNC STONE MOVE ROUTES
+// BEGIN SERVER WORKING SYNC RAID PRESSURE
+const RAID_ROLES: Record<string, string> = {
+	"charizardgmax": "assault",
+	"pikachugmax": "assault",
+	"machampgmax": "assault",
+	"machampgmaxalt": "assault",
+	"kinglergmax": "assault",
+	"feraligatrgmax": "assault",
+	"cinderacegmax": "assault",
+	"inteleongmax": "assault",
+	"dragapultgmax": "assault",
+	"urshifugmax": "assault",
+	"urshifurapidstrikegmax": "assault",
+	"blastoisegmax": "bulwark",
+	"snorlaxgmax": "bulwark",
+	"melmetalgmax": "bulwark",
+	"aegislashgmax": "bulwark",
+	"corviknightgmax": "bulwark",
+	"drednawgmax": "bulwark",
+	"coalossalgmax": "bulwark",
+	"sandacondagmax": "bulwark",
+	"copperajahgmax": "bulwark",
+	"duraludongmax": "bulwark",
+	"venusaurgmax": "rally",
+	"eeveegmax": "rally",
+	"laprasgmax": "rally",
+	"laprasaeviangmax": "rally",
+	"rillaboomgmax": "rally",
+	"appletungmax": "rally",
+	"hatterenegmax": "rally",
+	"alcremiegmax": "rally",
+	"dipplingmax": "rally",
+	"butterfreegmax": "breach",
+	"meowthgmax": "breach",
+	"gengargmax": "breach",
+	"garbodorgmax": "breach",
+	"orbeetlegmax": "breach",
+	"flapplegmax": "breach",
+	"toxtricitygmax": "breach",
+	"toxtricitylowkeygmax": "breach",
+	"toxtricityaeviangmax": "breach",
+	"centiskorchgmax": "breach",
+	"grimmsnarlgmax": "breach",
+	"grimmsnarlgmaxazzy": "breach",
+};
+const RAID_PAYOFFS: Record<string, string> = {
+	"assault": "Lowers the first foe hit’s higher attacking stat by one stage if it survives.",
+	"bulwark": "Restores 1/6 of the holder’s maximum HP.",
+	"rally": "Restores 1/8 maximum HP to the holder and each active ally.",
+	"breach": "Removes Reflect, Light Screen and Aurora Veil from the first foe hit’s side, and lowers the defense hit by one stage if the foe survives.",
+};
+// END SERVER WORKING SYNC RAID PRESSURE
 // BEGIN SERVER WORKING SYNC STANCE MOVE ROUTES
 const STANCE_MOVE_ROUTES: Record<string, {ability: string, base: string, move: string, component: string}> = {
 	"samurott": {
@@ -204568,6 +204620,13 @@ const Dex = new class implements ModdedDex {
 					: this.getRKSMemoryPassive(species, ability.id, item) ?
 						'Memory passive: ' + parts.map(id => this.abilities.get(id).name).join(' + ') + '.' : 'Gains Scrappy.');
 			return {...ability, shortDesc, desc: shortDesc};
+		}
+		const raidRole = RAID_ROLES[toID(species)];
+		if (raidRole && Object.values(this.species.get(species).abilities).some(name => this.abilities.get(name).id === ability.id)) {
+			return {...ability, shortDesc: ability.shortDesc + ' Raid ' + raidRole + '.',
+				desc: ability.desc + ' Survive enemy attacks on two separate turns to ready Raid ' + raidRole +
+					'. Your next G-Max signature hit on opposing HP releases it. ' + RAID_PAYOFFS[raidRole] +
+					' Switching or a direct Z-hit clears pressure.'};
 		}
 		if (ability.id === 'perfectforecast') {
 			const details = CUSTOM_PERFECT_FORECAST_FORMS[toID(species)];

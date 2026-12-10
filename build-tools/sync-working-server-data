@@ -133,6 +133,9 @@ snapshot.stoneMoveRoutes = Object.entries(stoneSignatures).flatMap(([form, signa
 	})));
 });
 block('STONE MOVE ROUTES', 'const Dex = new class', 'const STONE_MOVE_ROUTES = ' + json(snapshot.stoneMoveRoutes) + ';');
+const {raidRoles, raidPayoffs} = require(path.join(server, 'dist/data/gmax-raid-pressure'));
+block('RAID PRESSURE', 'const Dex = new class', 'const RAID_ROLES: Record<string, string> = ' +
+	json(raidRoles) + ';\nconst RAID_PAYOFFS: Record<string, string> = ' + json(raidPayoffs) + ';');
 snapshot.stanceMoveRoutes = Object.fromEntries(Object.entries(require(path.join(server, 'dist/data/form-signatures')).FormSignatures)
 	.filter(([, route]) => route.ability === 'shogunstance')
 	.map(([species, route]) => [species, {ability: route.ability, base: route.base, move: Dex.moves.get(route.name).id, component: route.component}]));

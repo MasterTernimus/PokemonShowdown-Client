@@ -971,6 +971,9 @@ class BattleTooltips {
 		}
 		if (isZOrMax === 'zmove') {
 			text += '<p>Powered-up Z-Move from ' + baseMove.name + '.</p>';
+			if (this.battle.gen === 9) text += baseMove.category === 'Status' ?
+				'<p>Z-Power restores one stage of your lowest lowered stat.</p>' :
+				'<p>Ignores your Attack or Sp. Atk drops for this hit. Direct HP damage breaks G-Max raid pressure.</p>';
 			if (zMoveBasePower) text += '<p>Z-Move base power: ' + zMoveBasePower + '</p>';
 		}
 		const fieldNotes = (window as any).BattleFieldTooltips?.activeNotes(
