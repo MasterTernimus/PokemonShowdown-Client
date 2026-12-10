@@ -133927,8 +133927,8 @@ Object.assign(CUSTOM_ABILITY_UPDATES, {
 		"name": "Verdant Eruption",
 		"num": 10182,
 		"gen": 9,
-		"desc": "Flower Veil, including its field effects. After a Grass or Fairy attack damages a foe, restores 1/16 max HP to itself and adjacent allies, once per turn.",
-		"shortDesc": "Flower Veil; Grass/Fairy hits heal itself and allies by 1/16 HP once per turn.",
+		"desc": "Flower Veil, including its field effects. After a Grass or Fairy attack damages a foe, restores 1/16 max HP to itself and adjacent allies, once per turn. Two Grass/Fairy attacks that damage enemy HP ready Verdant Shelter. The next Mega Sol Cannon hit cures the active team and sets Reflect for three turns if absent. Charges survive switching.",
+		"shortDesc": "Flower Veil; Grass/Fairy hits heal allies and user by 1/16 once per turn. Charged Mega Sol Cannon cures the active team and sets Reflect.",
 		"rating": 4,
 		"flags": {
 			"breakable": 1,
@@ -135619,8 +135619,8 @@ Object.assign(CUSTOM_ABILITY_UPDATES, {
 		"name": "Tidal Eruption",
 		"num": 10177,
 		"gen": 9,
-		"desc": "Biting moves have 1.5x power. Contact attackers lose 1/8 of their max HP.",
-		"shortDesc": "Bites have 1.5x power. Contact attackers lose 1/8 max HP.",
+		"desc": "Biting moves have 1.5x power. Contact attackers lose 1/8 of their max HP. A damaging bite starts Lockjaw. Another damaging bite or Rough Skin damaging a foe readies it. The next Crush Bite that damages a trappable surviving foe traps it through the following turn while the user stays in. Charges survive switching.",
+		"shortDesc": "Bites have 1.5x power. Contact attackers lose 1/8 max HP. Charge Lockjaw to trap with Crush Bite.",
 		"rating": 4.5,
 		"flags": {},
 		"isNonstandard": null,
@@ -141412,8 +141412,8 @@ Object.assign(CUSTOM_ABILITY_UPDATES, {
 		"name": "Raging Current",
 		"num": 10036,
 		"gen": 9,
-		"desc": "Absorbs Water for 1/4 max HP. Dry Skin gives incoming Fire moves 1.25x power; Damp independently halves their offensive stat, a combined 0.625x before rounding and other modifiers. Effective rain heals 1/8 HP; sun costs 1/8. Field healing: 1/16 on Underwater, Swamp, Misty or grounded Water Surface; 1/8 when grounded and Poison-type on Murkwater. Corrosive Mist heals Poison types by 1/8 but damages non-Steel others by 1/8; Desert costs 1/8. Damp blocks Explosion, Self-Destruct, Mind Blown, Misty Explosion and Aftermath damage. On Corrosive Mist it also blocks Eruption, Fire Pledge, Flame Burst, Heat Wave, Incinerate, Lava Plume, Searing Shot and Inferno Overdrive. Mega Swampert banks Levee with Water or Ground moves that damage opposing HP. The first heals 1/16 max HP, the second readies Levee, and the third cures its major status and sets three-turn Mist if absent. Charges survive switching.",
-		"shortDesc": "Dry Skin + Damp. Levee cures status and sets Mist on the third Water or Ground hit.",
+		"desc": "Absorbs Water for 1/4 max HP. Dry Skin gives incoming Fire moves 1.25x power; Damp independently halves their offensive stat, a combined 0.625x before rounding and other modifiers. Effective rain heals 1/8 HP; sun costs 1/8. Field healing: 1/16 on Underwater, Swamp, Misty or grounded Water Surface; 1/8 when grounded and Poison-type on Murkwater. Corrosive Mist heals Poison types by 1/8 but damages non-Steel others by 1/8; Desert costs 1/8. Damp blocks Explosion, Self-Destruct, Mind Blown, Misty Explosion and Aftermath damage. On Corrosive Mist it also blocks Eruption, Fire Pledge, Flame Burst, Heat Wave, Incinerate, Lava Plume, Searing Shot and Inferno Overdrive. Mega Swampert banks Levee with Water or Ground moves that damage opposing HP. The first heals 1/16 max HP, the second readies Levee, and the third sets three-turn Mist and Mudbank if absent. Mudbank halves the next super-effective enemy hit that damages an active teammate or Swampert, then ends. Charges survive switching.",
+		"shortDesc": "Dry Skin + Damp. Levee shields the team from one super-effective hit and sets Mist on the third Water or Ground hit.",
 		"rating": 4.5,
 		"flags": {
 			"breakable": 1,
@@ -143505,8 +143505,8 @@ Object.assign(CUSTOM_ABILITY_UPDATES, {
 		"name": "Solar Eruption",
 		"num": 32590,
 		"gen": 9,
-		"desc": "Flame Body, including its field effects. Once per entry, a Fire attack that damages a foe raises Sp. Atk by 1 stage after the attack finishes.",
-		"shortDesc": "Flame Body; first Fire attack to damage a foe each entry grants +1 Sp. Atk.",
+		"desc": "Flame Body, including its field effects. Once per entry, a Fire attack that damages a foe raises Sp. Atk by 1 stage after the attack finishes. Two Fire/Grass attacks that damage enemy HP ready Solar Brand. The next Flare Cannon hit burns the foe if possible. Against an already burned foe, the user heals 1/4 max HP instead. Charges survive switching.",
+		"shortDesc": "Flame Body; first Fire attack to damage a foe each entry grants +1 Sp. Atk. Charged Flare Cannon burns the foe or heals the user.",
 		"rating": 4,
 		"flags": {},
 		"isNonstandard": null,
@@ -204106,58 +204106,6 @@ const STONE_MOVE_ROUTES = [
 	},
 ];
 // END SERVER WORKING SYNC STONE MOVE ROUTES
-// BEGIN SERVER WORKING SYNC RAID PRESSURE
-const RAID_ROLES: Record<string, string> = {
-	"charizardgmax": "assault",
-	"pikachugmax": "assault",
-	"machampgmax": "assault",
-	"machampgmaxalt": "assault",
-	"kinglergmax": "assault",
-	"feraligatrgmax": "assault",
-	"cinderacegmax": "assault",
-	"inteleongmax": "assault",
-	"dragapultgmax": "assault",
-	"urshifugmax": "assault",
-	"urshifurapidstrikegmax": "assault",
-	"blastoisegmax": "bulwark",
-	"snorlaxgmax": "bulwark",
-	"melmetalgmax": "bulwark",
-	"aegislashgmax": "bulwark",
-	"corviknightgmax": "bulwark",
-	"drednawgmax": "bulwark",
-	"coalossalgmax": "bulwark",
-	"sandacondagmax": "bulwark",
-	"copperajahgmax": "bulwark",
-	"duraludongmax": "bulwark",
-	"venusaurgmax": "rally",
-	"eeveegmax": "rally",
-	"laprasgmax": "rally",
-	"laprasaeviangmax": "rally",
-	"rillaboomgmax": "rally",
-	"appletungmax": "rally",
-	"hatterenegmax": "rally",
-	"alcremiegmax": "rally",
-	"dipplingmax": "rally",
-	"butterfreegmax": "breach",
-	"meowthgmax": "breach",
-	"gengargmax": "breach",
-	"garbodorgmax": "breach",
-	"orbeetlegmax": "breach",
-	"flapplegmax": "breach",
-	"toxtricitygmax": "breach",
-	"toxtricitylowkeygmax": "breach",
-	"toxtricityaeviangmax": "breach",
-	"centiskorchgmax": "breach",
-	"grimmsnarlgmax": "breach",
-	"grimmsnarlgmaxazzy": "breach",
-};
-const RAID_PAYOFFS: Record<string, string> = {
-	"assault": "Lowers the first foe hit’s higher attacking stat by one stage if it survives.",
-	"bulwark": "Restores 1/6 of the holder’s maximum HP.",
-	"rally": "Restores 1/8 maximum HP to the holder and each active ally.",
-	"breach": "Removes Reflect, Light Screen and Aurora Veil from the first foe hit’s side, and lowers the defense hit by one stage if the foe survives.",
-};
-// END SERVER WORKING SYNC RAID PRESSURE
 // BEGIN SERVER WORKING SYNC STANCE MOVE ROUTES
 const STANCE_MOVE_ROUTES: Record<string, {ability: string, base: string, move: string, component: string}> = {
 	"samurott": {
@@ -204620,13 +204568,6 @@ const Dex = new class implements ModdedDex {
 					: this.getRKSMemoryPassive(species, ability.id, item) ?
 						'Memory passive: ' + parts.map(id => this.abilities.get(id).name).join(' + ') + '.' : 'Gains Scrappy.');
 			return {...ability, shortDesc, desc: shortDesc};
-		}
-		const raidRole = RAID_ROLES[toID(species)];
-		if (raidRole && Object.values(this.species.get(species).abilities).some(name => this.abilities.get(name).id === ability.id)) {
-			return {...ability, shortDesc: ability.shortDesc + ' Raid ' + raidRole + '.',
-				desc: ability.desc + ' Survive enemy attacks on two separate turns to ready Raid ' + raidRole +
-					'. Your next G-Max signature hit on opposing HP releases it. ' + RAID_PAYOFFS[raidRole] +
-					' Switching or a direct Z-hit clears pressure.'};
 		}
 		if (ability.id === 'perfectforecast') {
 			const details = CUSTOM_PERFECT_FORECAST_FORMS[toID(species)];

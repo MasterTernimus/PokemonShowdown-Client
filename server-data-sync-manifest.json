@@ -1,8 +1,8 @@
 {
-	"sourceHead": "c195587eadc676fcb4dc806d97b3f2c79297a180",
+	"sourceHead": "43f068b10b40089360e7b0546a09760245e934a9",
 	"base": "origin/main",
-	"builtSourceFingerprint": "ab0ecb9a01de05b1f5c52aa695ae75c1c3a313408606103cbcf3c1747f20acd5",
-	"sourceDataSHA256": "f594e99577d1d134dc20e11277e90ce79ef848642249de04e76d8b179e08df09",
+	"builtSourceFingerprint": "0290c64fd3fae27397b197cafe069f07f8c0dadaa1650e7438dfa8864b969785",
+	"sourceDataSHA256": "3977ae31d10930e884fe4bf3139eb0fc756da86df670b9be31f79f1a415f3399",
 	"files": [
 		"data/abilities.ts",
 		"data/ability-components.ts",
@@ -31,7 +31,6 @@
 		"data/field-guide-reference-details.ts",
 		"data/field-guide-reviewed-reference-data.ts",
 		"data/flygon-meowstic-abilities.ts",
-		"data/gmax-raid-pressure.ts",
 		"data/hoenn-mastery.ts",
 		"data/hydreigon-approved.ts",
 		"data/johto-eruptions.ts",
@@ -40040,8 +40039,8 @@
 				"name": "Verdant Eruption",
 				"num": 10182,
 				"gen": 9,
-				"desc": "Flower Veil, including its field effects. After a Grass or Fairy attack damages a foe, restores 1/16 max HP to itself and adjacent allies, once per turn.",
-				"shortDesc": "Flower Veil; Grass/Fairy hits heal itself and allies by 1/16 HP once per turn.",
+				"desc": "Flower Veil, including its field effects. After a Grass or Fairy attack damages a foe, restores 1/16 max HP to itself and adjacent allies, once per turn. Two Grass/Fairy attacks that damage enemy HP ready Verdant Shelter. The next Mega Sol Cannon hit cures the active team and sets Reflect for three turns if absent. Charges survive switching.",
+				"shortDesc": "Flower Veil; Grass/Fairy hits heal allies and user by 1/16 once per turn. Charged Mega Sol Cannon cures the active team and sets Reflect.",
 				"rating": 4,
 				"flags": {
 					"breakable": 1
@@ -41732,8 +41731,8 @@
 				"name": "Tidal Eruption",
 				"num": 10177,
 				"gen": 9,
-				"desc": "Biting moves have 1.5x power. Contact attackers lose 1/8 of their max HP.",
-				"shortDesc": "Bites have 1.5x power. Contact attackers lose 1/8 max HP.",
+				"desc": "Biting moves have 1.5x power. Contact attackers lose 1/8 of their max HP. A damaging bite starts Lockjaw. Another damaging bite or Rough Skin damaging a foe readies it. The next Crush Bite that damages a trappable surviving foe traps it through the following turn while the user stays in. Charges survive switching.",
+				"shortDesc": "Bites have 1.5x power. Contact attackers lose 1/8 max HP. Charge Lockjaw to trap with Crush Bite.",
 				"rating": 4.5,
 				"flags": {},
 				"isNonstandard": null
@@ -47525,8 +47524,8 @@
 				"name": "Raging Current",
 				"num": 10036,
 				"gen": 9,
-				"desc": "Absorbs Water for 1/4 max HP. Dry Skin gives incoming Fire moves 1.25x power; Damp independently halves their offensive stat, a combined 0.625x before rounding and other modifiers. Effective rain heals 1/8 HP; sun costs 1/8. Field healing: 1/16 on Underwater, Swamp, Misty or grounded Water Surface; 1/8 when grounded and Poison-type on Murkwater. Corrosive Mist heals Poison types by 1/8 but damages non-Steel others by 1/8; Desert costs 1/8. Damp blocks Explosion, Self-Destruct, Mind Blown, Misty Explosion and Aftermath damage. On Corrosive Mist it also blocks Eruption, Fire Pledge, Flame Burst, Heat Wave, Incinerate, Lava Plume, Searing Shot and Inferno Overdrive. Mega Swampert banks Levee with Water or Ground moves that damage opposing HP. The first heals 1/16 max HP, the second readies Levee, and the third cures its major status and sets three-turn Mist if absent. Charges survive switching.",
-				"shortDesc": "Dry Skin + Damp. Levee cures status and sets Mist on the third Water or Ground hit.",
+				"desc": "Absorbs Water for 1/4 max HP. Dry Skin gives incoming Fire moves 1.25x power; Damp independently halves their offensive stat, a combined 0.625x before rounding and other modifiers. Effective rain heals 1/8 HP; sun costs 1/8. Field healing: 1/16 on Underwater, Swamp, Misty or grounded Water Surface; 1/8 when grounded and Poison-type on Murkwater. Corrosive Mist heals Poison types by 1/8 but damages non-Steel others by 1/8; Desert costs 1/8. Damp blocks Explosion, Self-Destruct, Mind Blown, Misty Explosion and Aftermath damage. On Corrosive Mist it also blocks Eruption, Fire Pledge, Flame Burst, Heat Wave, Incinerate, Lava Plume, Searing Shot and Inferno Overdrive. Mega Swampert banks Levee with Water or Ground moves that damage opposing HP. The first heals 1/16 max HP, the second readies Levee, and the third sets three-turn Mist and Mudbank if absent. Mudbank halves the next super-effective enemy hit that damages an active teammate or Swampert, then ends. Charges survive switching.",
+				"shortDesc": "Dry Skin + Damp. Levee shields the team from one super-effective hit and sets Mist on the third Water or Ground hit.",
 				"rating": 4.5,
 				"flags": {
 					"breakable": 1
@@ -49618,8 +49617,8 @@
 				"name": "Solar Eruption",
 				"num": 32590,
 				"gen": 9,
-				"desc": "Flame Body, including its field effects. Once per entry, a Fire attack that damages a foe raises Sp. Atk by 1 stage after the attack finishes.",
-				"shortDesc": "Flame Body; first Fire attack to damage a foe each entry grants +1 Sp. Atk.",
+				"desc": "Flame Body, including its field effects. Once per entry, a Fire attack that damages a foe raises Sp. Atk by 1 stage after the attack finishes. Two Fire/Grass attacks that damage enemy HP ready Solar Brand. The next Flare Cannon hit burns the foe if possible. Against an already burned foe, the user heals 1/4 max HP instead. Charges survive switching.",
+				"shortDesc": "Flame Body; first Fire attack to damage a foe each entry grants +1 Sp. Atk. Charged Flare Cannon burns the foe or heals the user.",
 				"rating": 4,
 				"flags": {},
 				"isNonstandard": null
