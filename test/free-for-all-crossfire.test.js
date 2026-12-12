@@ -1,0 +1,72 @@
+'use strict';
+
+const assert = require('assert').strict;
+const fs = require('fs');
+require('./battle.test');
+const sprite = new Function('$', 'window', fs.readFileSync('play.pokemonshowdown.com/js/battle-animations.js', 'utf8') +
+	'\nreturn PokemonSprite;')({easing: {}}, {});
+
+describe('FFA protection indicators', () => {
+	for (const players of [3, 4]) {
+		it(players + 'P: keeps the shield and priority badge on their respective Pokémon', () => {
+			const slots = ['p1a', 'p2a', 'p3b', 'p4b'].slice(0, players);
+			const battle = new Battle({debug: true, log: ['|gen|9', '|gametype|freeforall',
+				...slots.map(slot => '|switch|' + slot + ': Mew|Mew|100/100'),
+				'|-start|p3b: Mew|Crossfire Guard 25', '|-start|p1a: Mew|Cornered Instinct Ready']});
+			try {
+				battle.seekTurn(Infinity);
+				const protectedMon = battle.getPokemon('p3b: Mew'), priorityMon = battle.getPokemon('p1a: Mew');
+				assert(protectedMon.volatiles.crossfireguard25);
+				assert(!priorityMon.volatiles.crossfireguard25);
+				assert(priorityMon.volatiles.corneredinstinctready);
+				assert(!protectedMon.volatiles.corneredinstinctready);
+				battle.runMinor(['-end', 'p3b: Mew', 'Crossfire Guard 25'], {silent: true});
+				assert(!protectedMon.volatiles.crossfireguard25);
+				assert(priorityMon.volatiles.corneredinstinctready);
+			} finally {
+				battle.destroy();
+			}
+		});
+	}
+	it('links each half charge to its next step and release, including both Jetstream orders', () => {
+		const partial = Object.values(sprite.statusTable).filter(html => typeof html === 'string' && html.includes('1/2" data-next='));
+		assert(partial.length >= 40);
+		for (const html of partial) {
+			assert.match(html, /data-next="[^"]+"/);
+			assert.match(html, /data-help="[^"]+"/);
+		}
+		assert.match(sprite.getEffectTag('jetstreamcharge'), /Land a Dragon hit.*Strong Winds/);
+		assert.match(sprite.getEffectTag('jetstreamdragoncharge'), /Land a Flying hit.*Strong Winds/);
+		assert.match(sprite.getEffectTag('jetstreamready'), /2 turns of Tailwind/);
+	});
+	it('renders shield tiers and priority with readable text and a tooltip', () => {
+		for (const reduction of [25, 40, 50, 60]) {
+			const html = sprite.getEffectTag('crossfireguard' + reduction);
+			assert(html.includes('Crossfire −' + reduction + '%'));
+			assert(html.includes('data-tooltip="pressure"'));
+			assert.match(html, /data-help="[^"]+"/);
+		}
+		assert.match(sprite.getEffectTag('corneredinstinctready'), /Cornered \+1/);
+		assert.match(sprite.getEffectTag('crossfirebrace'), /Quick Guard/);
+	});
+	it('offers Cornered Instinct in the three event slots and describes the new move effects', () => {
+		const {Dex} = require('./helpers/isolated-dex.cjs')();
+		for (const id of ['mightyena', 'zangoose', 'granbull']) assert.equal(Dex.species.get(id).abilities.S, 'Cornered Instinct');
+		assert.match(Dex.abilities.get('corneredinstinct').desc, /half HP/);
+		for (const id of ['shelltrap', 'quickguard', 'retaliate']) assert.match(Dex.moves.get(id).shortDesc, /FFA/);
+	});
+	it('offers the new response abilities and shows both components on Bastiodon and Scrafty', () => {
+		const {Dex} = require('./helpers/isolated-dex.cjs')();
+		for (const [species, slot, name] of [
+			['stoutland', 'S', 'Rear Guard'], ['falinks', 'S', 'Rear Guard'],
+			['throh', 'S', 'Turnabout'], ['grapploct', 'S', 'Turnabout'],
+			['bastiodon', '1', 'Rampart Watch'], ['scrafty', '1', 'Gang Leader'],
+		]) assert.equal(Dex.species.get(species).abilities[slot], name);
+		assert(Dex.getAbilityEffects('rampartwatch').has('stalwart'));
+		assert(Dex.getAbilityEffects('rampartwatch').has('rearguard'));
+		assert(Dex.getAbilityEffects('gangleader').has('turnabout'));
+		assert(Dex.getAbilityEffects('gangleader').has('moxie'));
+		for (const id of ['comeuppance', 'focuspunch', 'bide', 'craftyshield']) assert.match(Dex.moves.get(id).desc, /FFA|crossfire/);
+		assert.match(sprite.getEffectTag('rearguard'), /Rear Guard/);
+	});
+});

@@ -98,7 +98,7 @@ exports.effects=(id,original)=>id==='railsight'?['innerfocus','railsight']:befor
 
 // Reviewed October support reworks and passive swaps; static expectations.
 const october = require('./october-support-approved.json');
-Object.assign(before, {gyarados:['unbridledwrath'],golisopod:['toughclaws'],corviknight:['mirrorarmor'],dragonitemega:['multiscale'],honchkrow:['stakeout'],beartic:['thickfat'],overqwil:['aftermath']});
+Object.assign(before, {gyarados:['unbridledwrath'],golisopod:['innerfocus'],corviknight:['mirrorarmor'],dragonitemega:['multiscale'],honchkrow:['stakeout'],beartic:['thickfat'],overqwil:['aftermath']});
 const beforeOctoberEffects=exports.effects, beforeOctoberDescription=exports.description;
 exports.effects=(id,original)=>october.effects[id] || beforeOctoberEffects(id,original);
 exports.description=(id,key,text)=>october.descriptions[id]?.[key] ?? beforeOctoberDescription(id,key,text);

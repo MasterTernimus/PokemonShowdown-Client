@@ -9,6 +9,33 @@ const actor=()=>tips.pokemon(null,{speciesForme:'Mew',ability:'No Ability',item:
 function evaluate(field,id,weather='',variant=0){const rule=BattleFieldRules.find(f=>f.id===field);assert(rule,field);return tips.evaluate(rule,Dex.moves.get(id),actor(),actor(),weather,variant);}
 
 describe('Field audit preview regressions',()=>{
+ it('previews stacked Mountain power, both Strong Winds bonuses and unlocked shifts',()=>{
+  for(const [field,type] of [['skyterrain','Flying'],['volcanictopterrain','Fire'],['snowymountainterrain','Ice']]){
+    assert.equal(evaluate(field,'terrainpulse','').move.type,type);
+    assert.equal(evaluate(field,'terrainpulse','').factor,3);
+  }
+  assert.equal(evaluate('skyterrain','gravapple','').factor,1.95);
+  assert.equal(evaluate('volcanictopterrain','surf','').factor,0.45);
+  assert.equal(evaluate('volcanictopterrain','mountaingale','').factor,0.65);
+  assert.equal(evaluate('snowymountainterrain','icywind','deltastream').factor,4.5);
+  assert.equal(evaluate('skyterrain','rocktomb','',0).factor,1);
+  assert.equal(evaluate('skyterrain','rocktomb','',1).factor,1.3);
+  assert.equal(evaluate('skyterrain','anchorshot').factor,1.3);
+  assert.equal(evaluate('skyterrain','airstreamassault').factor,2.25);
+  assert.equal(evaluate('skyterrain','airstreamassault','deltastream').factor,5.0625);
+  const physical={...Dex.moves.get('airstreamassault'),category:'Physical'};
+  assert.equal(tips.evaluate(BattleFieldRules.find(f=>f.id==='skyterrain'),physical,actor(),actor(),'deltastream',0).factor,3.375);
+  assert.equal(evaluate('skyterrain','razorwind','deltastream').factor,3.375);
+  assert.equal(evaluate('skyterrain','hurricane','deltastream').factor,3.375);
+  const mountain=(id,weather='')=>evaluate('mountainterrain',id,weather);
+  assert.equal(mountain('gust').factor,2.25);
+  assert.equal(mountain('gust','deltastream').factor,5.0625);
+  assert.equal(mountain('heatwave','deltastream').factor,1.5);
+  assert.equal(mountain('terrainpulse').move.type,'Rock');
+  assert.equal(mountain('terrainpulse').factor,3);
+  assert.equal(mountain('thunder','sunnyday').move.accuracy,true);
+  for(const id of ['mountaingale','eruption','fly'])assert.equal(mountain(id).factor,1.95);
+ });
  it('previews Oceanic Operetta with the Burning Field extinguishing-move bonus',()=>{
   assert.equal(evaluate('burningterrain','oceanicoperetta').factor,1.3);
   assert.equal(evaluate('burningterrain','hydrovortex').factor,1.3);

@@ -45,10 +45,110 @@ const signatureCategoryPower = {
 		return Math.max(totals.Physical, totals.Special) / before;
 	},
 };
+function mountainDestination(id, field = 'mountainterrain', fireMax = false) {
+	if (field === 'skyterrain') {
+		return [
+			'gravity',
+			'ingrain',
+			'thousandarrows',
+			'smackdown',
+			'gravapple',
+			'defog',
+			'heavyslam',
+			'anchorshot',
+			'thousandwaves',
+		].includes(id)
+			? 'mountainterrain'
+			: '';
+	}
+	if (['fly', 'bounce'].includes(id)) {
+		return 'skyterrain';
+	}
+	if (field === 'snowymountainterrain') {
+		if (['eruption', 'magmadrift'].includes(id)) {
+			return 'volcanictopterrain';
+		}
+		if (
+			fireMax ||
+			[
+				'heatwave',
+				'searingshot',
+				'flameburst',
+				'lavaplume',
+				'firepledge',
+				'mindblown',
+				'incinerate',
+				'infernooverdrive',
+				'burningjealousy',
+				'ragingfury',
+				'infernalrage',
+			].includes(id)
+		) {
+			return 'mountainterrain';
+		}
+		return '';
+	}
+	if (['blizzard', 'glaciate', 'subzeroslammer', 'mountaingale'].includes(id)) {
+		return field === 'volcanictopterrain' ? 'mountainterrain' : 'snowymountainterrain';
+	}
+	if (
+		field === 'mountainterrain' &&
+		['lavaplume', 'magmadrift', 'eruption', 'infernooverdrive'].includes(id)
+	) {
+		return 'volcanictopterrain';
+	}
+	return '';
+}
+function strongWindAttack(battle, source, target, move) {
+	if (!battle.field.isWeather('deltastream') || move.category === 'Status') {
+		return 1;
+	}
+	const named = [
+		'silverwind',
+		'twister',
+		'heatwave',
+		'hurricane',
+		'aeroblast',
+		'aircutter',
+		'gust',
+		'ominouswind',
+		'blizzard',
+		'icywind',
+		'fairywind',
+		'petalblizzard',
+		'springtidestorm',
+		'bleakwindstorm',
+		'wildboltstorm',
+		'sandsearstorm',
+		'etherealtempest',
+		'heavenlywing',
+		'airstreamassault',
+	].includes(move.id);
+	const specialFlying = move.type === 'Flying' && move.category === 'Special';
+	if (!named && !specialFlying) {
+		return 1;
+	}
+	const boost = adaptiveCycle.adaptiveFieldMultiplier(
+		battle,
+		source,
+		target,
+		named && specialFlying ? 2.25 : 1.5
+	);
+	if (boost > 1) {
+		battle.add(
+			'-message',
+			boost === 2.25
+				? 'The windy weather strengthened the attack twice!'
+				: 'The windy weather strengthened the attack!'
+		);
+	}
+	return boost;
+}
 const denCooling = {
 	surf: 1,
 	muddywater: 1,
 	blizzard: 1,
+	mountaingale: 1,
 	sparklingaria: 1,
 	waterpledge: 1,
 	glaciate: 2,
@@ -1013,11 +1113,17 @@ const BattleFieldRules = [
 			'Blaze and Flare Boost activate without their usual HP/status requirement. Steam Engine grants +1 Speed each turn. Elemental Seed gives +1 Attack/Special Attack and four-turn Fire Spin. Nature Power calls Infernal Parade.',
 			'Nasty Plot gives +3 Special Attack. Torment deals an extra 1/8 HP each turn; Nightmare works on awake targets for 1/4 HP. Bad Dreams deals 1/4 HP to sleeping or Comatose foes and traps adjacent ones; indirect-damage immunity applies. Perish Body traps only an opposing contact attacker and makes it faint at the end of the following turn if it remains active.',
 			'Flash Fire activates immediately; a field-only charge ends on leaving. Desolate Land, Flame Body and Magma Armor grant +1 Defense/Special Defense on entry. Magma Armor nullifies Fire attacks, Ice Face melts, and Pastel Veil is inactive. Burn Up restores its saved typing at turn end if no other type change intervenes and this field remains. Stealth Rock uses Fire effectiveness.',
-			'Two cooling points return to Rift Eclipse; heat cancels cooling progress. Infernal Eclipse plus Frozen Aura and Glaciate or Sheer Cold instead changes directly to Cold Eclipse, consumes Frozen Aura and adds two turns to a temporary field’s remaining duration. Purify, Judgment and Origin Pulse leave permanent Volcanic Field with normal Cave transitions, removable by Ice Spinner or Steel Roller. Geomancy and Light of Ruin create permanent Starlight Arena. All transitions respect field locks.',
+			'Two cooling points return to Rift Eclipse; heat cancels cooling progress. Infernal Eclipse plus Frozen Aura and Glaciate or Sheer Cold instead changes directly to Cold Eclipse, consumes Frozen Aura and adds two turns to a temporary field’s remaining duration. Purify, Judgment and Origin Pulse leave permanent Volcanic Top with its usual ice cooling rules, removable by Ice Spinner or Steel Roller. Geomancy and Light of Ruin create permanent Starlight Arena. All transitions respect field locks.',
 			'Ashen Seeds creates full Infernal Eclipse on no field or Volcanic Field; otherwise it creates Ashen Aura. Either side can develop that Aura with two uses of Infernal Parade or Eruption, even on a miss or through Protect (one over an active Eclipse), using the remaining field turns plus two over a temporary field, or the remaining Aura turns otherwise. Full field only: Fire-weakness damage is halved, eligible non-Fire contact attackers acquire Ashen Seeds, non-Fire holders lose Attack and Special Attack each turn, and active holders block field changes/destruction but not expiry.',
 		],
 		onBasePower(basePower, source, target, move) {
 			let modifier = 1;
+			if (
+				['judgment', 'originpulse'].includes(move.id) &&
+				!this.field.moveTransitionBlocked(source, move)
+			) {
+				modifier *= adaptiveCycle.adaptiveFieldMultiplier(this, source, target, 1.3);
+			}
 			const types = move.types || [move.type];
 			if (types.includes('Fire')) {
 				modifier *= adaptiveCycle.adaptiveFieldMultiplier(this, source, target, 1.5);
@@ -2164,50 +2270,218 @@ const BattleFieldRules = [
 		uncertain: false,
 	},
 	{
+		id: 'skyterrain',
+		name: 'Sky Terrain',
+		notes: [
+			'Flying attacks gain 1.5x. Weather and Tailwind last eight turns. Defog or two grounding points bring the battle to Mountain.',
+		],
+		onBasePower(basePower, source, target, move) {
+			if (move.category === 'Status') {
+				return;
+			}
+			let modifier = 1;
+			if (move.type === 'Flying') {
+				this.add('-message', 'The open air strengthened the attack!');
+				modifier *= adaptiveCycle.adaptiveFieldMultiplier(this, source, target, 1.5);
+			}
+			const boosted = [
+				'icywind',
+				'silverwind',
+				'ominouswind',
+				'fairywind',
+				'aeroblast',
+				'flyingpress',
+				'skyuppercut',
+				'thundershock',
+				'thunderbolt',
+				'steelwing',
+				'dragondarts',
+				'gravapple',
+				'dragonascent',
+				'thunder',
+				'twister',
+				'razorwind',
+				'dive',
+				'esperwing',
+				'bleakwindstorm',
+				'airstreamassault',
+			];
+			const power = boosted.includes(move.id)
+				? 1.5
+				: ['springtidestorm', 'wildboltstorm', 'sandsearstorm'].includes(move.id)
+					? 1.3
+					: 1;
+			if (power > 1) {
+				modifier *= adaptiveCycle.adaptiveFieldMultiplier(this, source, target, power);
+				this.add('-message', 'The open skies strengthened the attack!');
+			}
+			if (source.hasAbilityOrPassive('longreach')) {
+				modifier *= adaptiveCycle.adaptiveFieldMultiplier(this, source, target, 1.5);
+			}
+			modifier *= strongWindAttack(this, source, target, move);
+			const finishDescent =
+				move.id === 'rocktomb' &&
+				this.field.terrainState.terrainChanges?.get('skyDescent') === 1;
+			if (
+				(finishDescent || mountainDestination(move.id, 'skyterrain')) &&
+				!this.field.moveTransitionBlocked(source, move)
+			) {
+				modifier *= adaptiveCycle.adaptiveFieldMultiplier(this, source, target, 1.3);
+			}
+			return this.chainModify(modifier);
+		},
+		onTryMove(source, target, move) {
+			if (
+				[
+					'earthquake',
+					'magnitude',
+					'bulldoze',
+					'dig',
+					'rototiller',
+					'spikes',
+					'toxicspikes',
+					'stickyweb',
+				].includes(move.id)
+			) {
+				this.add('-message', 'But there is no solid ground!');
+				return false;
+			}
+		},
+		uncertain: true,
+	},
+	{
+		id: 'volcanictopterrain',
+		name: 'Volcanic Top Terrain',
+		notes: [
+			'Fire, Rock and Flying gain 1.5x. Water creates steam. Ice moves can cool the summit.',
+		],
+		onBasePower(basePower, source, target, move) {
+			if (move.category === 'Status') {
+				return;
+			}
+			let modifier = 1;
+			const boost = (amount, text) => {
+				this.add('-message', text);
+				modifier *= adaptiveCycle.adaptiveFieldMultiplier(this, source, target, amount);
+			};
+			const hotWater = ['scald', 'steameruption', 'hydrosteam'].includes(move.id);
+			if (move.type === 'Fire') {
+				boost(1.5, 'The attack was super-heated!');
+			}
+			if (move.type === 'Flying' || move.type === 'Rock') {
+				boost(1.5, 'The mountain strengthened the attack!!');
+			}
+			if (move.type === 'Ice' || (move.type === 'Water' && !hotWater)) {
+				boost(move.type === 'Ice' ? 0.5 : 0.9, 'The extreme heat softened the attack...');
+			}
+			if (
+				hotWater ||
+				[
+					'ominouswind',
+					'silverwind',
+					'razorwind',
+					'icywind',
+					'gust',
+					'twister',
+					'smog',
+					'clearsmog',
+					'precipiceblades',
+				].includes(move.id)
+			) {
+				boost(1.5, 'The field super-heated the attack!');
+			}
+			if (move.id === 'thunder') {
+				boost(1.5, 'The field powers up the attack!');
+			}
+			if (
+				[
+					'eruption',
+					'heatwave',
+					'magmastorm',
+					'lavaplume',
+					'magmadrift',
+					'infernalparade',
+				].includes(move.id)
+			) {
+				boost(
+					move.id === 'infernalparade' ? 1.5 : 1.2,
+					'The field powers up the flaming attacks!'
+				);
+			}
+			if (
+				[
+					'surf',
+					'muddywater',
+					'waterpledge',
+					'waterspout',
+					'hydropump',
+					'sparklingaria',
+					'hydrovortex',
+					'oceanicoperetta',
+				].includes(move.id)
+			) {
+				modifier *= adaptiveCycle.adaptiveFieldMultiplier(this, source, target, 0.5);
+			}
+			modifier *= strongWindAttack(this, source, target, move);
+			if (source.hasAbilityOrPassive('longreach')) {
+				modifier *= adaptiveCycle.adaptiveFieldMultiplier(this, source, target, 1.5);
+			}
+			if (
+				mountainDestination(move.id, 'volcanictopterrain') &&
+				!this.field.moveTransitionBlocked(source, move)
+			) {
+				modifier *= adaptiveCycle.adaptiveFieldMultiplier(this, source, target, 1.3);
+			}
+			return this.chainModify(modifier);
+		},
+		uncertain: false,
+	},
+	{
 		id: 'mountainterrain',
 		name: 'Mountain Terrain',
 		notes: [
-			'Sustained hail transforms the mountain into Snowy Mountain. Wind, altitude and move-specific modifiers are listed below.',
+			'Rock and Flying attacks gain 1.5x. Two turns of hail or snow in total create Snowy Mountain.',
 		],
 		onBasePower(basePower, source, target, move) {
-			const moveToMessageMap = /* @__PURE__ */ new Map([
-				['vitalthrow', target.name + ' was thrown partway down the mountain!'],
-				['circlethrow', target.name + ' was thrown partway down the mountain!'],
-				['stormthrow', target.name + ' was thrown partway down the mountain!'],
-				['mountaingale', 'The whole mountain is moving!'],
-				['thunder', 'The mountain strengthened the attack!'],
-				['eruption', 'The mountain strengthened the attack!'],
-				['avalanche', 'The mountain strengthened the attack!'],
-				['hypervoice', 'Yodelayheehoo~'],
-			]);
-			if (moveToMessageMap.has(move.id)) {
-				this.add('-message', moveToMessageMap.get(move.id));
+			if (move.category === 'Status') {
+				return;
 			}
 			let modifier = 1;
-			const boost = [
-				'vitalthrow',
-				'circlethrow',
-				'stormthrow',
-				'ominouswind',
-				'icywind',
-				'silverwind',
-				'twister',
-				'razorwind',
-				'fairywind',
-				'thunder',
-				'eruption',
-				'avalanche',
-				'hypervoice',
-			];
-			const snow = ['blizzard', 'glaciate', 'subzeroslammer', 'mountaingale'];
-			if (move.type === 'Rock' || move.type === 'Flying') {
-				this.add('-message', "The field strengthened the move's " + move.type + ' typing');
+			const boost = message => {
+				this.add('-message', message);
+				modifier *= adaptiveCycle.adaptiveFieldMultiplier(this, source, target, 1.5);
+			};
+			if (move.type === 'Rock') {
+				boost('The mountain strengthened the attack!');
+			}
+			if (move.type === 'Flying') {
+				boost('The open air strengthened the attack!');
+			}
+			if (['vitalthrow', 'circlethrow', 'stormthrow'].includes(move.id)) {
+				boost(target.name + ' was thrown partway down the mountain!');
+			} else if (
+				[
+					'ominouswind',
+					'icywind',
+					'silverwind',
+					'twister',
+					'razorwind',
+					'fairywind',
+					'mountaingale',
+					'gust',
+				].includes(move.id)
+			) {
+				boost('The mountain winds strengthened the attack!');
+			} else if (['thunder', 'eruption', 'avalanche'].includes(move.id)) {
+				boost('The mountain strengthened the attack!');
+			} else if (move.id === 'hypervoice') {
+				boost('Yodelayheehoo~');
+			}
+			modifier *= strongWindAttack(this, source, target, move);
+			if (source.hasAbilityOrPassive('longreach')) {
 				modifier *= adaptiveCycle.adaptiveFieldMultiplier(this, source, target, 1.5);
 			}
-			if (boost.includes(move.id)) {
-				modifier *= adaptiveCycle.adaptiveFieldMultiplier(this, source, target, 1.5);
-			}
-			if (snow.includes(move.id)) {
+			if (mountainDestination(move.id) && !this.field.moveTransitionBlocked(source, move)) {
 				modifier *= adaptiveCycle.adaptiveFieldMultiplier(this, source, target, 1.3);
 			}
 			return this.chainModify(modifier);
@@ -2691,81 +2965,65 @@ const BattleFieldRules = [
 			'Snow, wind, ice and mountain move bonuses are listed below. Field-history and weather conditions affect certain attacks.',
 		],
 		onBasePower(basePower, source, target, move) {
-			const moveToMessageMap = /* @__PURE__ */ new Map([
-				['vitalthrow', '{1} was thrown partway down the mountain!'],
-				['circlethrow', '{1} was thrown partway down the mountain!'],
-				['stormthrow', '{1} was thrown partway down the mountain!'],
-				['avalanche', 'The snow strengthened the attack!'],
-				['powdersnow', 'The snow strengthened the attack!'],
-				['icywind', 'The frigid wind strengthened the attack!'],
-				['hypervoice', 'Yodelayheehoo~'],
-			]);
-			if (moveToMessageMap.has(move.id)) {
-				this.add('-message', moveToMessageMap.get(move.id));
+			if (move.category === 'Status') {
+				return;
 			}
 			let modifier = 1;
-			const boostTypes = ['Rock', 'Ice', 'Flying'];
-			const boost = [
-				'vitalthrow',
-				'circlethrow',
-				'stormthrow',
-				'ominouswind',
-				'silverwind',
-				'twister',
-				'razorwind',
-				'fairywind',
-				'avalanche',
-				'powdersnow',
-				'hypervoice',
-				'glaciate',
-				'bittermalice',
-			];
-			const igniteMoves = [
-				'infernalrage',
-				'eruption',
-				'firepledge',
-				'flameburst',
-				'heatwave',
-				'incinerate',
-				'lavaplume',
-				'mindblown',
-				'searingshot',
-				'infernooverdrive',
-			];
-			if (boostTypes.includes(move.type)) {
-				this.add('-message', "The field strengthened the move's " + move.type + ' typing');
-				modifier *= adaptiveCycle.adaptiveFieldMultiplier(this, source, target, 1.5);
+			const boost = (amount, text) => {
+				this.add('-message', text);
+				modifier *= adaptiveCycle.adaptiveFieldMultiplier(this, source, target, amount);
+			};
+			if (move.type === 'Ice' || move.type === 'Rock') {
+				boost(1.5, 'The snowy mountain strengthened the attack!');
+			}
+			if (move.type === 'Flying') {
+				boost(1.5, 'The open air strengthened the attack!');
 			}
 			if (move.type === 'Fire') {
-				this.add('-message', 'The cold softened the attack');
-				modifier *= adaptiveCycle.adaptiveFieldMultiplier(this, source, target, 0.5);
+				boost(0.5, 'The cold softened the attack!');
 			}
-			if (boost.includes(move.id)) {
+			if (['vitalthrow', 'circlethrow', 'stormthrow'].includes(move.id)) {
+				boost(1.5, target.name + ' was thrown partway down the mountain!');
+			} else if (
+				[
+					'ominouswind',
+					'silverwind',
+					'twister',
+					'razorwind',
+					'fairywind',
+					'mountaingale',
+					'gust',
+				].includes(move.id)
+			) {
+				boost(1.5, 'The mountain winds strengthened the attack!');
+			} else if (
+				['avalanche', 'powdersnow', 'glaciate', 'bittermalice', 'chillingwater'].includes(
+					move.id
+				)
+			) {
+				boost(1.5, 'The snow strengthened the attack!');
+			} else if (move.id === 'hypervoice') {
+				boost(1.5, 'Yodelayheehoo~');
+			} else if (move.id === 'icywind') {
+				boost(2, 'The frigid wind strengthened the attack!');
+			} else if (['scald', 'steameruption', 'hydrosteam'].includes(move.id)) {
+				boost(0.5, 'The cold softened the attack...');
+			}
+			modifier *= strongWindAttack(this, source, target, move);
+			if (source.hasAbilityOrPassive('longreach')) {
 				modifier *= adaptiveCycle.adaptiveFieldMultiplier(this, source, target, 1.5);
-			}
-			if (['scald', 'steameruption', 'hydrosteam'].includes(move.id)) {
-				this.add('-message', 'The cold softened the attack...');
-				modifier *= adaptiveCycle.adaptiveFieldMultiplier(this, source, target, 0.5);
-			}
-			if (igniteMoves.includes(move.id) || (move.isMax && move.type === 'Fire')) {
-				modifier *= adaptiveCycle.adaptiveFieldMultiplier(this, source, target, 1.3);
 			}
 			if (
-				this.field.isWeather('deltastream') &&
-				['bleakwindstorm', 'sandsearstorm', 'wildboltstorm'].includes(move.id)
+				mountainDestination(
+					move.id,
+					'snowymountainterrain',
+					!!move.isMax && move.type === 'Fire'
+				) &&
+				!this.field.moveTransitionBlocked(source, move)
 			) {
-				this.add('-message', 'The wind strengthened the attack!');
-				modifier *= adaptiveCycle.adaptiveFieldMultiplier(this, source, target, 1.5);
-			}
-			if (move.id === 'icywind') {
-				modifier *= adaptiveCycle.adaptiveFieldMultiplier(this, source, target, 2);
+				modifier *= adaptiveCycle.adaptiveFieldMultiplier(this, source, target, 1.3);
 			}
 			return this.chainModify(modifier);
-		},
-		onModifyMove(move) {
-			if (move.type === 'Rock') {
-				move.types = ['Rock', 'Ice'];
-			}
 		},
 		uncertain: false,
 	},
@@ -3929,6 +4187,12 @@ const BattleFieldMoveRules = {
 	},
 	bittermalice: {
 		onModifyMove(move) {
+			if (this.field.isTerrain('snowymountainterrain')) {
+				move.secondaries = [
+					{chance: 100, boosts: {atk: -1}},
+					{chance: 10, status: 'frz'},
+				];
+			}
 			if (this.field.isTerrain('hauntedterrain')) {
 				move.secondaries = [];
 				move.secondaries.push(
@@ -4519,6 +4783,32 @@ const BattleFieldMoveRules = {
 		base: {critRatio: 1},
 		uncertain: false,
 	},
+	hurricane: {
+		onModifyMove(move, pokemon, target) {
+			switch (target?.effectiveWeather()) {
+				case 'raindance':
+				case 'primordialsea':
+					move.accuracy = true;
+					break;
+				case 'sunnyday':
+				case 'desolateland':
+					move.accuracy = 50;
+					break;
+			}
+			if (this.field.isTerrain('skyterrain')) {
+				move.accuracy = true;
+			}
+			if (
+				typeof move.accuracy === 'number' &&
+				move.accuracy < 70 &&
+				adaptiveCycle.adaptiveEnvironment(pokemon, 'weather')
+			) {
+				move.accuracy = 70;
+			}
+		},
+		base: {secondaries: [{chance: 30, volatileStatus: 'confusion'}], critRatio: 1},
+		uncertain: false,
+	},
 	hypnosis: {
 		onModifyMove(move) {
 			if (this.field.isTerrain('psychicterrain') || this.field.isTerrain('hauntedterrain')) {
@@ -4681,6 +4971,16 @@ const BattleFieldMoveRules = {
 			}
 		},
 		base: {critRatio: 1},
+		uncertain: false,
+	},
+	matchagotcha: {
+		onModifyMove(move) {
+			if (this.field.isTerrain('snowymountainterrain')) {
+				move.drain = [13, 20];
+				this.add('-message', 'Warm tea tastes best in the cold!');
+			}
+		},
+		base: {drain: [1, 2], secondaries: [{chance: 20, status: 'brn'}], critRatio: 1},
 		uncertain: false,
 	},
 	meanlook: {
@@ -4878,6 +5178,15 @@ const BattleFieldMoveRules = {
 			}
 		},
 		base: {critRatio: 2},
+		uncertain: false,
+	},
+	poisongas: {
+		onModifyMove(move) {
+			if (this.field.isTerrain('volcanictopterrain')) {
+				move.status = 'tox';
+			}
+		},
+		base: {critRatio: 1},
 		uncertain: false,
 	},
 	poisonpowder: {
@@ -5114,6 +5423,8 @@ const BattleFieldMoveRules = {
 				mirrorarenaterrain: [{chance: 30, boosts: {evasion: -1}}],
 				mistyterrain: [{chance: 30, boosts: {spa: -1}}],
 				mountainterrain: [{chance: 30, volatileStatus: 'flinch'}],
+				volcanictopterrain: [{chance: 30, status: 'brn'}],
+				skyterrain: [{chance: 30, volatileStatus: 'confusion'}],
 				murkwatersurfaceterrain: [{chance: 30, status: 'psn'}],
 				newworldterrain: [
 					{
@@ -5290,7 +5601,12 @@ const BattleFieldMoveRules = {
 	smokescreen: {
 		onModifyMove(move) {
 			if (
-				this.field.isTerrain(['burningterrain', 'corrosivemistterrain', 'volcanicterrain'])
+				this.field.isTerrain([
+					'burningterrain',
+					'corrosivemistterrain',
+					'volcanicterrain',
+					'volcanictopterrain',
+				])
 			) {
 				move.boosts = {
 					accuracy: -2,
@@ -5610,6 +5926,8 @@ const BattleFieldMoveRules = {
 				['mirrorarenaterrain', 'Ice'],
 				['mistyterrain', 'Fairy'],
 				['mountainterrain', 'Rock'],
+				['skyterrain', 'Flying'],
+				['volcanictopterrain', 'Fire'],
 				['murkwatersurfaceterrain', 'Poison'],
 				['midnightzoneterrain', 'Water'],
 				['newworldterrain', 'Random'],
@@ -5669,6 +5987,10 @@ const BattleFieldMoveRules = {
 					'mistyterrain',
 					'psychicterrain',
 					'rainbowterrain',
+					'mountainterrain',
+					'snowymountainterrain',
+					'volcanictopterrain',
+					'skyterrain',
 				])
 			) {
 				return this.chainModify(2);
@@ -5690,8 +6012,12 @@ const BattleFieldMoveRules = {
 					break;
 			}
 			if (
-				this.field.isTerrain('mountainterrain') ||
-				this.field.isTerrain('snowymountainterrain')
+				this.field.isTerrain([
+					'mountainterrain',
+					'snowymountainterrain',
+					'volcanictopterrain',
+					'skyterrain',
+				])
 			) {
 				move.accuracy = true;
 			}
@@ -8132,6 +8458,29 @@ const BattleFieldMoveRules = {
 		},
 		uncertain: false,
 	},
+	lanternwake: {
+		basePowerCallback(pokemon, target, move) {
+			if (
+				adaptiveCycle.adaptiveEnvironment(target, 'fields') &&
+				!target.status &&
+				!target.hasAbility('comatose') &&
+				!pokemon.hasAbility('sinisterblaze')
+			) {
+				return move.basePower;
+			}
+			if (
+				target.status ||
+				target.hasAbility('comatose') ||
+				this.field.isTerrain('hauntedterrain') ||
+				pokemon.hasAbility('sinisterblaze')
+			) {
+				return move.basePower * 2;
+			}
+			return move.basePower;
+		},
+		base: {secondaries: [{chance: 30, status: 'brn'}], critRatio: 1},
+		uncertain: false,
+	},
 };
 const BattleAuraRules = {
 	riftaura: {
@@ -8776,6 +9125,8 @@ const BattleNaturePowerMoves = {
 	icyterrain: 'icebeam',
 	inverseterrain: 'trickroom',
 	mirrorarenaterrain: 'mirrorshot',
+	skyterrain: 'skyattack',
+	volcanictopterrain: 'eruption',
 	mountainterrain: 'rockslide',
 	murkwatersurfaceterrain: 'sludgewave',
 	newworldterrain: 'spacialrend',

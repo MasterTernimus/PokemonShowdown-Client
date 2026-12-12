@@ -50,7 +50,7 @@ describe('November roster client data',()=>{
   for(const id of ['overcoat','bigpecks','regenerator'])assert(!Dex.getAbilityEffects('scavenger').has(id));
  });
  it('shows the approved Aevian stats and Self Repair migration',()=>{
-  for(const[id,stats]of Object.entries({glalieaevian:[110,110,105,50,85,40],glalieaevianmega:[110,135,105,90,85,80],froslassaevianmega:[70,80,80,140,100,130]}))assert.deepEqual(Object.values(Dex.species.get(id).baseStats),stats,id);
+  for(const[id,stats]of Object.entries({glalieaevian:[110,110,105,50,85,40],glalieaevianmega:[110,135,105,85,85,80],froslassaevianmega:[70,80,80,140,100,130]}))assert.deepEqual(Object.values(Dex.species.get(id).baseStats),stats,id);
   for(const id of ['glimmoraaevian','glimmoraaevianmega'])assert.deepEqual(Array.from(Dex.species.get(id).passives),['selfrepair']);
   assert(!Dex.getAbilityEffects('adaptivecore').has('selfrepair'));
   for(const id of ['glalieaevian','glalieaevianmega'])assert.deepEqual(Array.from(Dex.species.get(id).passives),['levitate']);

@@ -112,12 +112,18 @@ try {
  await display(levee.log.join('\n'),true);
  const badge=page.locator('#room-'+id+' .statbar .pressure-badge');
  assert.equal((await badge.innerText()).trim().endsWith('Levee 1/2'),true);
+ await badge.hover({timeout:4000});
+ const chargeTip=page.locator('#tooltipwrapper .tooltip');
+ await chargeTip.waitFor({state:'visible',timeout:3000});
+ assert.match(await chargeTip.innerText(),/Next.*Water or Ground/s);
+ assert.match(await chargeTip.innerText(),/Payoff.*Mudbank/s);
+ await page.mouse.move(0,0);
  let start=levee.log.length;
  levee.makeChoices('move watergun','move splash');
  await display(levee.log.slice(start).join('\n'));
  assert.equal(await badge.count(),1);
  assert.match(await badge.innerText(),/Levee ready/);
- assert.match(await badge.getAttribute('title'),/Mudbank/);
+ assert.match(await badge.getAttribute('data-help'),/Mudbank/);
  for(const width of [1280,390]){
   await page.setViewportSize({width,height:960});
   await page.evaluate(id=>app.rooms[id].updateLayout(),id);

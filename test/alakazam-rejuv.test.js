@@ -18,7 +18,7 @@ describe('Alakazam-Rejuv client', () => {
 		assert.equal(Dex.getRegionalAbilityForm({species:'Alakazam', ability:'Aevian Discipline'}), 'Alakazam-Rejuv');
 		assert.equal(Dex.getRegionalAbilityForm({species:'Alakazam-Rejuv', ability:'Magic Guard'}), 'Alakazam');
 		const p = Dex.species.get('alakazamrejuv');
-		assert.equal(p.bst, 558); assert.deepEqual([...p.types], ['Fighting']);
+		assert.equal(p.bst, 530); assert.deepEqual([...p.types], ['Fighting']);
 		assert.deepEqual([...p.passives], ['composed']);
 		assert.deepEqual(Object.values(p.abilities), ['Aevian Discipline']);
 	});

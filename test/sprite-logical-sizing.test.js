@@ -10,6 +10,23 @@ const approvedMegaAnimations = new Set(require('../play.pokemonshowdown.com/spri
 
 describe('Logical sprite sizing across the roster', function () {
 	this.timeout(60000);
+	it('fits both regional Arcanine silhouettes beside a doubles partner', () => {
+		const {Dex} = loadDex();
+		for (const mode of ['default', 'noanim', 'bwgfx']) {
+			Dex.prefs = key => key === mode;
+			for (const form of ['Arcanine-Aevian', 'Arcanine-Hisui']) {
+				for (const shiny of [false, true]) for (const front of [false, true]) {
+					const sprite = Dex.getSpriteData(form, front, {gen: 9, shiny});
+					const asset = sprite.url.split('/sprites/')[1].split('?')[0];
+					assert(asset.includes(form.toLowerCase()), asset);
+					const [w, h, , , visibleW, visibleH] = measureImage(fs.readFileSync(path.join(root, 'sprites', asset)));
+					const longest = Math.max(sprite.w * visibleW / w, sprite.h * visibleH / h);
+					assert(longest <= (front ? 76 : 84) + 0.5, asset + ' is too large');
+					assert(longest >= 60, asset + ' is too small');
+				}
+			}
+		}
+	});
 	it('recognizes exact enlarged pixels despite uneven transparent margins', () => {
 		for (const factor of [1, 2, 3, 4]) {
 			const width = 16 * factor + 7, height = 17 * factor + 5, bytes = Buffer.alloc(width * height * 4);
@@ -140,6 +157,11 @@ describe('Logical sprite sizing across the roster', function () {
 						assert(m, id + ': missing nonempty asset metrics ' + asset);
 						assert(data.w > 0 && data.h > 0, id);
 						assert(Math.abs(data.w / m[0] - data.h / m[1]) <= 1 / Math.min(m[0], m[1]), id + ': distorted aspect ratio');
+						if (!preview && id === 'belliboltmega') {
+							const limit = front ? 82 : 84;
+							assert(Math.max(data.w * m[4] / m[0], data.h * m[5] / m[1]) <= limit + 0.5, asset);
+						}
+						if (!preview && species.isMega) assert(data.h * m[5] / m[1] <= (front ? 104 : 102) + 0.5, asset);
 						const animatedMega = !preview && !shiny && approvedMegaAnimations.has(asset);
 						const gmax = species.name.endsWith('-Gmax'), large = species.isMega || id.includes('battlebond') || animatedMega;
 						const nativeHover = preview && id === 'hydreigon' && /^gen5ani(?:-back)?\/hydreigon\.gif$/.test(asset);

@@ -377,7 +377,7 @@ class BattleTooltips {
 
 	clickTooltipEvent = (e: Event) => {
 		const badge = e.currentTarget as HTMLElement;
-		if (badge.matches('.relic-armor-badge, .flame-mark')) {
+		if (badge.matches('.relic-armor-badge, .flame-mark, .pressure-badge')) {
 			e.preventDefault();
 			this.showTooltip(badge);
 			this.lockTooltip();
@@ -452,6 +452,14 @@ class BattleTooltips {
 
 		let buf: string;
 		switch (type) {
+		case 'pressure': {
+			const {label, next, help} = elem.dataset;
+			if (!label || !help) return false;
+			buf = '<h2>' + BattleLog.escapeHTML(label) + '</h2>' +
+				(next ? '<p><strong>Next</strong> · ' + BattleLog.escapeHTML(next) + '</p>' : '') +
+				'<p>' + (next ? '<strong>Payoff</strong> · ' : '') + BattleLog.escapeHTML(help) + '</p>';
+			break;
+		}
 		case 'apocalypticflame':
 			buf = '<h2>Apocalyptic Flame</h2><p>This Pokémon’s next damaging attack deals 30% less damage on every hit and to every target.</p><p>The mark lasts through the following turn. A fresh mark resets the timer.</p>';
 			break;
@@ -2607,6 +2615,10 @@ class BattleTooltips {
 			pokemon, serverPokemon, target);
 		if (fieldPower) move = {...move, category: fieldPower.result.move.category};
 		value.reset(fieldPower ? fieldPower.result.move.basePower : move.basePower);
+		if (moveType === 'Rock' && move.category !== 'Status' && (this.battle.hasPseudoWeather('Mountain Terrain') ||
+			this.battle.hasPseudoWeather('Snowy Mountain Terrain') || this.battle.hasPseudoWeather('Volcanic Top Terrain'))) {
+			value.abilityModify(2, 'Rocky Payload');
+		}
 		if (move.id === Dex.megaMoveConversions.watershuriken?.greninjamega && value.tryAbility('Aegis Tide')) {
 			value.set(hit === 1 ? 90 : 20, 'Aegis Tide');
 		}
@@ -3039,10 +3051,11 @@ class BattleTooltips {
 						['dragonsdenterrain', 'fairytaleterrain'].includes(this.battle.getTerrainId(field)));
 					value.powerAbilityModify(enhanced ? 1.5 : 1.2, 'Blazing Monarch');
 				}
-				value.abilityModify(this.battle.gen > 6 ? 1.2 : 1.3, "Aerilate");
+				value.abilityModify(this.battle.hasPseudoWeather('Mountain Terrain') ||
+					this.battle.hasPseudoWeather('Snowy Mountain Terrain') || this.battle.hasPseudoWeather('Sky Terrain') ? 1.5 : this.battle.gen > 6 ? 1.2 : 1.3, "Aerilate");
 				value.abilityModify(this.battle.gen > 6 ? 1.2 : 1.3, "Galvanize");
 				value.abilityModify(this.battle.gen > 6 ? 1.2 : 1.3, "Pixilate");
-				value.abilityModify(this.battle.gen > 6 ? 1.2 : 1.3, "Refrigerate");
+				value.abilityModify(this.battle.hasPseudoWeather("Snowy Mountain Terrain") ? 1.5 : this.battle.gen > 6 ? 1.2 : 1.3, "Refrigerate");
 				value.abilityModify(this.battle.hasPseudoWeather("Icy Terrain") ||
 					this.battle.hasPseudoWeather("Snowy Mountain Terrain") ? 1.5 : 1.2, "Rimebreaker");
 			}
@@ -3099,7 +3112,7 @@ class BattleTooltips {
 		}
 
 		if (move.category !== 'Status' && moveType === 'Fire' && value.tryAbility('Fire Mane')) {
-			value.powerAbilityModify(1.5, 'Fire Mane');
+			value.powerAbilityModify(this.battle.hasPseudoWeather('Volcanic Top Terrain') ? 2 : 1.5, 'Fire Mane');
 		}
 
 		if (move.category !== 'Status' && pokemon.getTypeList(serverPokemon).includes(moveType) &&

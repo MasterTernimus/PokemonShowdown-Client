@@ -329,6 +329,7 @@ const BattleFieldTooltips = {
 		const foe = this.pokemon(target);
 		const crystal = ['Fire', 'Water', 'Grass', 'Psychic'].indexOf(battle.crystalCavernType);
 		const variants =
+			field.id === 'skyterrain' ? [battle.skyGrounding || 0] :
 			field.id === 'crystalcavernterrain' && crystal >= 0
 				? [crystal]
 				: this.variantValues(field, move);

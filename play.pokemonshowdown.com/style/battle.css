@@ -708,6 +708,12 @@ License: GPLv2
     color: #441155;
 }
 
+.skyterrainweather {
+	background: #bd5720 url(../fx/weather-skyterrain.png) center / 100% 100% no-repeat;
+}
+.volcanictopterrainweather {
+	background: #441522 url(../fx/weather-volcanictopterrain.png) center / 100% 100% no-repeat;
+}
 .volcanicterrainweather {
     background: #CCAAEE url(../fx/weather-volcanicterrain.png) no-repeat scroll left top;
     color: #441155;
@@ -1328,7 +1334,16 @@ License: GPLv2
  color: #243a58;
 }
 
+.statbar .status .pressure-badge:focus-visible { outline: 2px solid #186cb0; outline-offset: 2px; }
 .statbar .status .pressure-badge {
+	position: relative;
+	z-index: 2;
+	cursor: help;
+	align-items: center;
+	font: inherit;
+	line-height: 12px;
+	text-shadow: none;
+	max-width: 100%;
 	--ink: #47345e;
 	--paper: #f4edf9;
 	display: inline-flex;

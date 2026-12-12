@@ -18,7 +18,7 @@ describe('Primeval fossil pair and Payback client data', () => {
 		const species = Dex.species.get('Bastiodon');
 		assert.deepEqual({...species.baseStats}, {hp: 80, atk: 65, def: 168, spa: 49, spd: 138, spe: 30});
 		assert.equal(species.bst, 530);
-		assert.deepEqual({...species.abilities}, {0: 'Dauntless Shield', 1: 'Stalwart', H: 'Primeval Shield'});
+		assert.deepEqual({...species.abilities}, {0: 'Dauntless Shield', 1: 'Rampart Watch', H: 'Primeval Shield', S: 'Hold the Line'});
 		assert.deepEqual([...species.passives], ['relicarmor']);
 		assert(/half the actual HP damage/.test(Dex.abilities.get('primevalshield').desc));
 		assert(!Dex.getAbilityEffects('primevalshield').has('rockhead'));

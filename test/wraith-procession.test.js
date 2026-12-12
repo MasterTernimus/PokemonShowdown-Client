@@ -12,8 +12,12 @@ describe('Wraith Procession, Infernal Parade and Moon Veil client parity', () =>
 		assert.deepEqual({...species.abilities}, {0: 'Plasma Awakening', 1: 'Soul Fire', H: 'Wraith Procession', S: 'Ashen Seeds'});
 		assert.deepEqual([...species.passives], ['blaze']);
 		const ability = Dex.abilities.get('Wraith Procession');
-		assert(ability.exists); assert(/second strike dealing 50%/.test(ability.desc));
-		assert(/first-strike burn/.test(ability.desc));
+		assert(ability.exists); assert(ability.desc.includes('Lantern Wake'));
+		assert.equal(Dex.getMegaMovePreviews('Infernal Parade', {species: 'Typhlosion-Hisui', ability: 'Wraith Procession'})[0].move.id, 'lanternwake');
+		assert.equal(Dex.getMegaMovePreviews('Infernal Parade', {species: 'Typhlosion-Hisui', ability: 'Soul Fire'}).length, 0);
+		for (const [id, label] of [['enviousshadow', 'Envy'], ['voidcraft', 'Knell'], ['wraithprocession', 'Lantern']]) {
+			assert.equal(Dex.getBankedPressureLabel({ability: id, bankedPressure: 2}), label + ' ready');
+		}
 		assert(!Dex.getAbilityEffects('wraithprocession').has('supremeoverlord'));
 	});
 	it('removes Friend Guard from Moon Veil without removing its other components', () => {

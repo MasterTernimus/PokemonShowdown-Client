@@ -19,6 +19,15 @@ describe('Field display transitions', () => {
 		battle.runMinor(['-fieldstart', name], turns === undefined ? {} : {turns: String(turns)});
 	}
 
+	it('tracks shared Sky grounding and resets when the battle descends', () => {
+		start('Sky Terrain');
+		battle.runMinor(['-message', 'Grounding 1/2'], {skygrounding: '1'});
+		assert.equal(battle.skyGrounding, 1);
+		battle.runMinor(['-fieldend', 'Sky Terrain'], {});
+		start('Sky Terrain');
+		assert.equal(battle.skyGrounding, 0);
+	});
+
 	it('keeps only the active field through repeated ice/water swaps', () => {
 		for (let i = 0; i < 5; i++) {
 			start('Icy Field', 0);

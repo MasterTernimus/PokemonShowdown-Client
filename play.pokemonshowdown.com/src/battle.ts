@@ -1340,8 +1340,10 @@ export class Battle {
 		this.resetStep();
 		this.subscription?.('paused');
 	}
+	skyGrounding = 0;
 	crystalCavernType: string = '';
 	resetStep() {
+		this.skyGrounding = 0;
 		this.crystalCavernType = '';
 		// Keep protocol availability, but rebuild values from the replay position.
 		if (this.gimmickCounters) this.gimmickCounters = {};
@@ -3349,6 +3351,7 @@ export class Battle {
 		}
 		case '-fieldend': {
 			let effect = Dex.getEffect(args[1]);
+			if (effect.id === 'skyterrain') this.skyGrounding = 0;
 			// let poke = this.getPokemon(kwArgs.of);
 			this.removePseudoWeather(effect.name);
 			this.log(args, kwArgs);
@@ -3378,6 +3381,7 @@ export class Battle {
 			break;
 		}
 		case '-hint': case '-message': case '-candynamax': {
+			if (kwArgs.skygrounding === '1') this.skyGrounding = 1;
 			this.log(args, kwArgs);
 			break;
 		}
