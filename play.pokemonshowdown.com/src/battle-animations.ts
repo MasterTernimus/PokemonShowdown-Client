@@ -2206,6 +2206,24 @@ export class PokemonSprite extends Sprite {
 		forgecharge: pressureBadge('forge', '◆', 'Forge 1/2',
 			pressurePayoffs.forgeready, false, 'Another Fire or Fighting hit readies Forge.'),
 		forgeready: pressureBadge('forge', '◆', 'Forge ready', pressurePayoffs.forgeready, true),
+		fulloutput: pressureBadge('forge', '◆', 'Full Output',
+			'Next beam, pulse or blast gains 50% power. Granite Blast targets the lower defense. ' +
+			'The stronger artillery bonus takes precedence.', true),
+		skyfoldguard: pressureBadge('tide', '◈', 'Sky Fold',
+			'The first single-target non-contact hit deals 40% less damage.'),
+		distortedspace: pressureBadge('tide', '◇', 'Distorted Space',
+			'The next attack bypasses screens and defensive boosts. ' +
+			'Thin Ice Breaker reaches 110 power and breaks screens.', true),
+		positivecharge: pressureBadge('plasma', '⚡', 'Charge 1/2',
+			'Switching preserves marks. Once polarized, the next Electric hit from that user ' +
+			'discharges for 50% more power.', false, 'Another contact hit from the same Thunder God polarizes this foe.'),
+		polarized: pressureBadge('plasma', '⚡', 'Polarized',
+			'The marking user’s next Electric hit cannot miss, gains 50% power and has a 30% paralysis chance.', true),
+		amberearned: pressureBadge('forge', '◆', 'Amber earned',
+			'At half HP or below, Thunder God awakens for three turns. Switching preserves this unlock.'),
+		mythicalbeastamber: pressureBadge('forge', '⚡', 'Amber',
+			'Three turns of +1 Speed and higher offense. Electric moves cannot miss and gain 30% power. ' +
+			'No healing. Lose 1/8 HP per turn. Switching ends Amber.', true),
 		jetstreamdragoncharge: pressureBadge('tide', '➤', 'Jetstream 1/2',
 			pressurePayoffs.jetstreamready, false, 'Dragon hit recorded. Land a Flying hit to get ready.'),
 		jetstreamcharge: pressureBadge('tide', '➤', 'Jetstream 1/2',

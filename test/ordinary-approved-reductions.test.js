@@ -65,10 +65,10 @@ describe('Electabuzz and Magmar family rosters', () => {
   ['magby', 'flamebody', 'Magma Armor', 'White Smoke', 'Furnace Heart'],
   ['magmar', 'flamebody', 'Magma Armor', 'White Smoke', 'Furnace Heart'],
   ['magmortar', 'flamebody', 'Magma Armor', 'Mega Launcher', 'Furnace Heart'],
- ]) it(id + ' shows its passive and three selectable abilities', () => {
+ ]) it(id + ' shows its passive, regular abilities and any event slot', () => {
   const s = Dex.species.get(id);
   assert.deepEqual(s.passives,[passive]);
-  assert.deepEqual(s.abilities,{0:ordinary,1:second,H:hidden});
+  assert.deepEqual(s.abilities,{0:ordinary,1:second,H:hidden, ...(id === 'electivire' ? {S: 'Thunder God'} : {})});
   assert(Dex.getAbilityEffects(Dex.abilities.get(hidden).id).has('vitalspirit'));
  });
 });

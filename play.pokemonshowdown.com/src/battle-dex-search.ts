@@ -2614,7 +2614,10 @@ class BattleMoveSearch extends BattleTypedSearch<'move'> {
 				// The first listed move is also equipped on a fresh set.
 				const stone = dex.items.get(this.set.item).megaStone;
 				const primary = toID(typeof stone === 'string' ? stone : stone?.[species.name]);
-				const index = megaMoves.findIndex(([kind, id]) => kind === 'move' && Dex.megaMoveConversions[id]?.[primary]);
+				// Prefer the primary form's original signature over extra ability conversions.
+				const preferred = Object.keys(Dex.megaMoveConversions).find(base =>
+					Dex.megaMoveConversions[base]?.[primary] && megaMoves.some(([kind, id]) => kind === 'move' && id === base));
+				const index = megaMoves.findIndex(([kind, id]) => kind === 'move' && id === preferred);
 				if (index > 1) megaMoves.splice(1, 0, ...megaMoves.splice(index, 1));
 			}
 		}

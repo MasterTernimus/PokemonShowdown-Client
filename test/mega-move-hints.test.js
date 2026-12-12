@@ -104,7 +104,7 @@ describe('Teambuilder Mega move hints', () => {
 			['Blastoise', 'Blastoisinite', ['Broadside']],
 			['Absol', 'Absolite', ['Omen Pulse']],
 			['Absol', 'Absolite Z', ['Dread Crescent']],
-			['Clawitzer', 'Clawitzerite', ['Tide Mortar']],
+			['Clawitzer', 'Clawitzerite', ['Granite Blast', 'Tide Mortar']],
 			['Raichu', 'Raichunite X', ['Surge Ram']],
 			['Raichu', 'Raichunite Y', ['Surge Rail']],
 			['Typhlosion-Hisui', 'Typhlosionite', ['Flashpoint Burst']],

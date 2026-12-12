@@ -88510,6 +88510,7 @@ for (const [id, update] of Object.entries({
 			"0": "Heat Reservoir",
 			"1": "Twin Cannons",
 			"H": "Weak Armor",
+			"S": "Maximum Output",
 		},
 		"baseStats": {
 			"hp": 85,
@@ -92225,6 +92226,7 @@ for (const [id, update] of Object.entries({
 			"0": "Mega Launcher",
 			"1": "Swift Swim",
 			"H": "Quick Draw",
+			"S": "Maximum Output",
 		},
 		"baseStats": {
 			"hp": 71,
@@ -95921,6 +95923,7 @@ for (const [id, update] of Object.entries({
 			"0": "Motor Drive",
 			"1": "Iron Fist",
 			"H": "Dynamo Heart",
+			"S": "Thunder God",
 		},
 		"baseStats": {
 			"hp": 85,
@@ -96685,6 +96688,7 @@ for (const [id, update] of Object.entries({
 			"0": "Conductivity",
 			"1": "Scrappy",
 			"H": "Resonance Force",
+			"S": "Maximum Output",
 		},
 		"baseStats": {
 			"hp": 104,
@@ -104841,6 +104845,7 @@ for (const [id, update] of Object.entries({
 			"0": "Strong Jaw",
 			"1": "Galvanize",
 			"H": "Intimidate",
+			"S": "Thunder God",
 		},
 		"baseStats": {
 			"hp": 85,
@@ -107621,6 +107626,7 @@ for (const [id, update] of Object.entries({
 			"0": "Soundproof",
 			"1": "Technician",
 			"H": "Filter",
+			"S": "Sky Fold",
 		},
 		"baseStats": {
 			"hp": 57,
@@ -108755,6 +108761,7 @@ for (const [id, update] of Object.entries({
 			"0": "Anchored Battery",
 			"1": "Sniper",
 			"H": "No Guard",
+			"S": "Maximum Output",
 		},
 		"baseStats": {
 			"hp": 81,
@@ -109118,6 +109125,7 @@ for (const [id, update] of Object.entries({
 			"0": "Magic Bounce",
 			"1": "Psychic Surge",
 			"H": "Telepathy",
+			"S": "Sky Fold",
 		},
 		"baseStats": {
 			"hp": 60,
@@ -109843,6 +109851,7 @@ for (const [id, update] of Object.entries({
 			"0": "Volt Absorb",
 			"1": "Natural Cure",
 			"H": "Iron Fist",
+			"S": "Thunder God",
 		},
 		"baseStats": {
 			"hp": 70,
@@ -112163,6 +112172,7 @@ for (const [id, update] of Object.entries({
 			"0": "Static",
 			"1": "Grounding Tail",
 			"H": "Lightning Rod",
+			"S": "Thunder God",
 		},
 		"baseStats": {
 			"hp": 60,
@@ -118135,6 +118145,7 @@ for (const [id, update] of Object.entries({
 			"0": "Unaware",
 			"1": "Hospitality",
 			"H": "Simple",
+			"S": "Sky Fold",
 		},
 		"baseStats": {
 			"hp": 92,
@@ -119686,6 +119697,7 @@ for (const [id, update] of Object.entries({
 			"0": "Punk Rock",
 			"1": "Plus",
 			"H": "Technician",
+			"S": "Thunder God",
 		},
 		"baseStats": {
 			"hp": 75,
@@ -119774,6 +119786,7 @@ for (const [id, update] of Object.entries({
 			"0": "Punk Rock",
 			"1": "Dark Aura",
 			"H": "Technician",
+			"S": "Thunder God",
 		},
 		"baseStats": {
 			"hp": 75,
@@ -122731,6 +122744,7 @@ for (const [id, update] of Object.entries({
 			"0": "Temporal Shift",
 			"1": "Neutralization",
 			"H": "Forewarn",
+			"S": "Sky Fold",
 		},
 		"baseStats": {
 			"hp": 65,
@@ -123177,6 +123191,7 @@ for (const [id, update] of Object.entries({
 			"0": "Solar Power",
 			"1": "Lightning Rod",
 			"H": "Speed Boost",
+			"S": "Thunder God",
 		},
 		"baseStats": {
 			"hp": 85,
@@ -128865,6 +128880,7 @@ const CUSTOM_ABILITY_DISPLAY_COMPONENTS: {[id: string]: string[]} = {
 	"megalauncher": [],
 	"heavyartillery": [
 		"unaware",
+		"maximumoutput",
 	],
 	"everlastingbloom": [],
 	"megasol": [],
@@ -130909,6 +130925,15 @@ const CUSTOM_ABILITY_DISPLAY_COMPONENTS: {[id: string]: string[]} = {
 	"bindingchain": [],
 	"daybreakrush": [],
 	"moonlitreprisal": [],
+	"maximumoutput": [
+		"innerfocus",
+	],
+	"skyfold": [
+		"windpower",
+	],
+	"thundergod": [
+		"static",
+	],
 };
 // END SERVER WORKING SYNC DISPLAY COMPONENTS
 // BEGIN SERVER WORKING SYNC PASSIVE COMPONENT EXCLUSIONS
@@ -131662,6 +131687,9 @@ const CUSTOM_ABILITY_COMPONENT_EXCLUSIONS: {[id: string]: readonly string[]} = {
 	],
 };
 const CUSTOM_SHARED_PASSIVE_COMPONENTS: {[id: string]: readonly string[]} = {
+	"thundergod": [
+		"static",
+	],
 	"prismscale": [
 		"friendguard",
 	],
@@ -132055,7 +132083,7 @@ const CUSTOM_SHARED_PASSIVE_DESCRIPTIONS: {[id: string]: {passive: string; desc:
 	"slipstream": {
 		"passive": "levitate",
 		"shortDesc": "Keen Eye; first Flying HP hit each entry sets three-turn Tailwind.",
-		"desc": "Full local Keen Eye prevents opposing accuracy drops, ignores opposing evasion boosts and reveals opposing Illusions on activation. Mirror Arena entry grants +1 accuracy and Laser Focus, with shared entry rewards applied once. Once per switch-in, its first Flying-type attack to damage opposing HP sets Tailwind on its side for 3 turns; Tailwind is extended to at least 3 turns, never shortened.",
+		"desc": "Full local Keen Eye prevents opposing accuracy drops, ignores opposing evasion boosts and reveals opposing Illusions on activation. Mirror Arena entry grants +1 accuracy and Laser Focus, with shared entry rewards applied once. Once per switch-in, its first Flying-type attack to damage opposing HP sets Tailwind on its side for 3 turns; Tailwind is extended to at least 3 turns, never shortened. Also calls Strong Winds on the three mountain fields for 6 turns or Sky Field for 8 turns.",
 	},
 	"echofiend": {
 		"passive": "soundproof",
@@ -137799,7 +137827,7 @@ Object.assign(CUSTOM_ABILITY_UPDATES, {
 		"name": "Heavy Artillery",
 		"num": 10383,
 		"gen": 9,
-		"desc": "Ignores target Defense/Sp. Def/evasion stages when attacking, and attacker Attack/Defense/Sp. Atk/accuracy stages when defending. Reveals opposing Illusions on entry. Damaging pulse and bullet moves have double power and hit all foes in Doubles and Free-for-All. In Free-for-All, the designated primary target takes full damage and other foes take half their otherwise-calculated damage; protection or immunity of the primary does not promote another target. If no valid primary is supplied, the first active foe in side order is selected. Positive opposing pulse/bullet HP damage breaks that side's Reflect, Light Screen, Aurora Veil, Atlantis Wall and Arenite Wall. Starts Neutral with no defensive contribution. At the end of a turn without executing a damaging move, becomes Loaded: +1 effective Defense and Sp. Def stage. Any damaging move reaching execution becomes Fired before hit resolution: -1 effective Defense and Sp. Def stage, including misses, protection and immunity. Each state replaces the previous state and never stacks. Ordinary boosts remain separate; effective stages stay within -6 to +6. Status moves, charging, recharge and inability to act count as idle turns. Switching, Haze, Clear Smog, defensive stage replacement and ability replacement clear the state to Neutral. Simple and Contrary do not alter these contributions. Suppression pauses the contribution and prevents loading; an existing state still becomes Fired when attacking. No screen removal on Substitute-only damage or failed hits. Salvo Pressure: Pulse or bullet attacks build once per move that damages opposing HP. Switching banks progress. The first heals 1/16 HP. After two charges the next qualifying hit releases the effect. Lower the foe’s higher attacking stat by one stage and heal 1/8 HP.",
+		"desc": "Ignores target Defense/Sp. Def/evasion stages when attacking, and attacker Attack/Defense/Sp. Atk/accuracy stages when defending. Reveals opposing Illusions on entry. Damaging pulse and bullet moves have double power and hit all foes in Doubles and Free-for-All. In Free-for-All, the designated primary target takes full damage and other foes take half their otherwise-calculated damage; protection or immunity of the primary does not promote another target. If no valid primary is supplied, the first active foe in side order is selected. Positive opposing pulse/bullet HP damage breaks that side's Reflect, Light Screen, Aurora Veil, Atlantis Wall and Arenite Wall. Starts Neutral with no defensive contribution. At the end of a turn without executing a damaging move, becomes Loaded: +1 effective Defense and Sp. Def stage. Any damaging move reaching execution becomes Fired before hit resolution: -1 effective Defense and Sp. Def stage, including misses, protection and immunity. Each state replaces the previous state and never stacks. Ordinary boosts remain separate; effective stages stay within -6 to +6. Status moves, charging, recharge and inability to act count as idle turns. Switching, Haze, Clear Smog, defensive stage replacement and ability replacement clear the state to Neutral. Simple and Contrary do not alter these contributions. Suppression pauses the contribution and prevents loading; an existing state still becomes Fired when attacking. No screen removal on Substitute-only damage or failed hits. Salvo Pressure: Pulse or bullet attacks build once per move that damages opposing HP. Switching banks progress. The first heals 1/16 HP. After two charges the next qualifying hit releases the effect. Lower the foe’s higher attacking stat by one stage and heal 1/8 HP. Includes Maximum Output and Inner Focus. Artillery uses its stronger 2x multiplier without stacking. Focus Blast becomes Granite Blast.",
 		"shortDesc": "Unaware and custom pulse/bullet artillery. Salvo: Pulse or bullet hits.",
 		"rating": 5,
 		"flags": {
@@ -139398,6 +139426,18 @@ Object.assign(CUSTOM_ABILITY_UPDATES, {
 		"desc": "Full local Thick Fat, Power Drill and Friend Guard. Drill and horn moves have 1.5x power, or 2x on Rocky, Mountain, Snowy Mountain, Cave and Volcanic fields, where they bypass protection. Once per genuine entry, after it or an adjacent ally survives an opposing whole damaging move that takes it from above half HP to half HP or less, the injured Pokemon gains +1 Defense and +1 Sp. Def after all hits. One shared activation per entry. Residual damage, friendly fire and Substitute-only damage do not qualify. Ability restarts do not reset the budget. Friend Guard reduces damage to other allies by 25%, independently stacking with the separate Rivalry passive. Neither ally reduction protects its own holder.",
 		"shortDesc": "Thick Fat + Power Drill + Friend Guard; once/entry, crossing half HP grants Def/SpD.",
 		"rating": 0,
+		"flags": {
+			"breakable": 1,
+		},
+		"isNonstandard": null,
+	},
+	"maximumoutput": {
+		"name": "Maximum Output",
+		"num": 33981,
+		"gen": 9,
+		"desc": "Inner Focus prevents flinching and Intimidate. Special moves ignore negative Sp. Atk stages. Beams, pulse moves and blasts have 1.2× power. Taking opposing attack damage readies 1.5× instead for the next such attack, at most every other turn. Focus Blast becomes Granite Blast, which ignores screens and uses the lower defense at Full Output.",
+		"shortDesc": "Inner Focus. Beams, pulses and blasts gain 20%, or 50% after taking a hit.",
+		"rating": 4,
 		"flags": {
 			"breakable": 1,
 		},
@@ -143509,6 +143549,18 @@ Object.assign(CUSTOM_ABILITY_UPDATES, {
 		"flags": {},
 		"isNonstandard": null,
 	},
+	"skyfold": {
+		"name": "Sky Fold",
+		"num": 33982,
+		"gen": 9,
+		"desc": "Includes Wind Power. The first single-target non-contact opposing attack deals 40% less damage. The next attack ignores screens and positive defensive stages. After two turns, a Flying or Psychic hit restores the guard. Psychic becomes Thin Ice Breaker, using the lower defense and breaking screens at 110 power instead of 90 when empowered.",
+		"shortDesc": "Wind Power. Folds a ranged hit for 40% less damage and empowers the next attack.",
+		"rating": 4,
+		"flags": {
+			"breakable": 1,
+		},
+		"isNonstandard": null,
+	},
 	"skywarden": {
 		"name": "Skywarden",
 		"num": 10558,
@@ -143523,7 +143575,7 @@ Object.assign(CUSTOM_ABILITY_UPDATES, {
 		"name": "Slipstream",
 		"num": 10435,
 		"gen": 9,
-		"desc": "Airborne: immune to Ground attacks, Spikes, Toxic Spikes, Sticky Web and Arena Trap unless grounded. Thousand Arrows can still hit. Once per switch-in, its first Flying-type attack to damage a foe sets Tailwind on its side for 3 turns. Existing Tailwind is extended to at least 3 turns, never shortened. Keen Eye prevents opposing accuracy drops, ignores evasion boosts and reveals opposing Illusions on activation. Mirror Arena grants +1 accuracy and Laser Focus; shared accuracy entry rewards apply once.",
+		"desc": "Airborne: immune to Ground attacks, Spikes, Toxic Spikes, Sticky Web and Arena Trap unless grounded. Thousand Arrows can still hit. Once per switch-in, its first Flying-type attack to damage a foe sets Tailwind on its side for 3 turns. Existing Tailwind is extended to at least 3 turns, never shortened. Starting Tailwind calls Strong Winds for 6 turns on Mountain, Snowy Mountain and Volcanic Top or 8 on Sky Field. Keen Eye prevents opposing accuracy drops, ignores evasion boosts and reveals opposing Illusions on activation. Mirror Arena grants +1 accuracy and Laser Focus; shared accuracy entry rewards apply once.",
 		"shortDesc": "Airborne; first landed Flying attack each entry sets 3-turn Tailwind.",
 		"rating": 4,
 		"flags": {
@@ -145199,6 +145251,16 @@ Object.assign(CUSTOM_ABILITY_UPDATES, {
 		"desc": "Successfully using Silk Trap or Sticky Web stores one guard. The next damaging move to hit it deals 25% less damage across every hit, including Substitute damage. Guards do not stack and end on switching. Failed moves do not grant a guard.",
 		"shortDesc": "Successful Silk Trap/Sticky Web stores one 25% guard for the next damaging move.",
 		"rating": 3,
+		"flags": {},
+		"isNonstandard": null,
+	},
+	"thundergod": {
+		"name": "Thunder God",
+		"num": 33983,
+		"gen": 9,
+		"desc": "Static. Contact gains 15% power and marks each foe once per move. Two marks polarize a foe (one if paralyzed). Both sides keep progress through switches. The next Electric hit on that foe cannot miss, gains 50% instead, resets marks and has a 30% paralysis chance. Thunder Punch becomes Lightning Rend and ignores Defense boosts on discharge. Once per battle after a discharge, at or below half HP, Mythical Beast Amber cures status and grants +1 Speed and higher offense for three turns. Electric moves cannot miss and gain 30% power (50% on discharge). No healing. Lose 1/8 HP each turn. Switching ends Amber.",
+		"shortDesc": "Static. Contact builds charge. Discharge, then reach half HP for Mythical Beast Amber.",
+		"rating": 4,
 		"flags": {},
 		"isNonstandard": null,
 	},
@@ -159142,6 +159204,35 @@ Object.assign(CUSTOM_MOVE_UPDATES, {
 		"shortDesc": "Base move affects power. Ends Terrain, hazards.",
 		"hasSheerForceBoost": false,
 	},
+	"graniteblast": {
+		"name": "Granite Blast",
+		"num": 33971,
+		"type": "Fighting",
+		"category": "Special",
+		"basePower": 100,
+		"accuracy": 100,
+		"critRatio": 1,
+		"pp": 5,
+		"priority": 0,
+		"target": "normal",
+		"flags": {
+			"protect": 1,
+			"mirror": 1,
+			"metronome": 1,
+			"bullet": 1,
+		},
+		"desc": "Special Fighting beam. Bypasses screens. Full Output targets the lower defense. Retains Focus Blast’s Sp. Def drop.",
+		"shortDesc": "Ignores screens. Full Output targets the lower defense.",
+		"secondaries": [
+			{
+				"chance": 10,
+				"boosts": {
+					"spd": -1,
+				},
+			},
+		],
+		"hasSheerForceBoost": false,
+	},
 	"grassknot": {
 		"name": "Grass Knot",
 		"num": 447,
@@ -162541,6 +162632,36 @@ Object.assign(CUSTOM_MOVE_UPDATES, {
 		},
 		"desc": "Each Pokemon on the user's side restores 1/4 of its maximum HP, rounded half up. On Water Surface, Underwater, and Midnight Zone, the user and its allies also gain Aqua Ring, even if already at full HP.",
 		"shortDesc": "Heals allies by 1/4; grants Aqua Ring on three water fields.",
+		"hasSheerForceBoost": false,
+	},
+	"lightningrend": {
+		"name": "Lightning Rend",
+		"num": 33973,
+		"type": "Electric",
+		"category": "Physical",
+		"basePower": 85,
+		"accuracy": 100,
+		"critRatio": 1,
+		"pp": 15,
+		"priority": 0,
+		"target": "normal",
+		"flags": {
+			"contact": 1,
+			"protect": 1,
+			"mirror": 1,
+			"punch": 1,
+			"metronome": 1,
+		},
+		"desc": "A physical Electric punch. Against a Polarized foe, ignores positive Defense stages and discharges Thunder God.",
+		"shortDesc": "A discharge ignores Defense boosts. 20% chance to lower Defense.",
+		"secondaries": [
+			{
+				"chance": 20,
+				"boosts": {
+					"def": -1,
+				},
+			},
+		],
 		"hasSheerForceBoost": false,
 	},
 	"lightofruin": {
@@ -174195,6 +174316,35 @@ Object.assign(CUSTOM_MOVE_UPDATES, {
 		"shortDesc": "If the user has no item, it steals the target's.",
 		"hasSheerForceBoost": false,
 	},
+	"thinicebreaker": {
+		"name": "Thin Ice Breaker",
+		"num": 33972,
+		"type": "Psychic",
+		"category": "Special",
+		"basePower": 90,
+		"accuracy": 100,
+		"critRatio": 1,
+		"pp": 10,
+		"priority": 0,
+		"target": "normal",
+		"flags": {
+			"protect": 1,
+			"mirror": 1,
+			"metronome": 1,
+			"adaptivecategory": 1,
+		},
+		"desc": "Adaptive Psychic attack targeting the lower defense. Distorted Space raises power to 110 and breaks screens on hit.",
+		"shortDesc": "Adaptive. Targets lower defense. Distorted Space breaks screens.",
+		"secondaries": [
+			{
+				"chance": 10,
+				"boosts": {
+					"spd": -1,
+				},
+			},
+		],
+		"hasSheerForceBoost": false,
+	},
 	"thousandarrows": {
 		"name": "Thousand Arrows",
 		"num": 614,
@@ -178109,6 +178259,7 @@ Object.assign(CUSTOM_ABILITY_COMPONENT_OVERRIDES, {
 	],
 	"heavyartillery": [
 		"unaware",
+		"maximumoutput",
 	],
 	"heavymetal": [],
 	"helios": [
@@ -178428,6 +178579,9 @@ Object.assign(CUSTOM_ABILITY_COMPONENT_OVERRIDES, {
 		"thickfat",
 		"powerdrill",
 		"friendguard",
+	],
+	"maximumoutput": [
+		"innerfocus",
 	],
 	"measuredcounsel": [
 		"owntempo",
@@ -179293,6 +179447,9 @@ Object.assign(CUSTOM_ABILITY_COMPONENT_OVERRIDES, {
 		"venamsstrike",
 	],
 	"skilllink": [],
+	"skyfold": [
+		"windpower",
+	],
 	"skywarden": [
 		"windrider",
 	],
@@ -179645,6 +179802,9 @@ Object.assign(CUSTOM_ABILITY_COMPONENT_OVERRIDES, {
 	"thickfat": [],
 	"thorntempered": [],
 	"threadshelter": [],
+	"thundergod": [
+		"static",
+	],
 	"tidalbellecho": [],
 	"tidaldominion": [
 		"swiftswim",
@@ -181255,6 +181415,7 @@ const SERVER_ABILITY_COMPONENTS: {[id: string]: readonly string[]} = {
 	],
 	"heavyartillery": [
 		"unaware",
+		"maximumoutput",
 	],
 	"heavymetal": [],
 	"helios": [
@@ -181574,6 +181735,9 @@ const SERVER_ABILITY_COMPONENTS: {[id: string]: readonly string[]} = {
 		"thickfat",
 		"powerdrill",
 		"friendguard",
+	],
+	"maximumoutput": [
+		"innerfocus",
 	],
 	"measuredcounsel": [
 		"owntempo",
@@ -182439,6 +182603,9 @@ const SERVER_ABILITY_COMPONENTS: {[id: string]: readonly string[]} = {
 		"venamsstrike",
 	],
 	"skilllink": [],
+	"skyfold": [
+		"windpower",
+	],
 	"skywarden": [
 		"windrider",
 	],
@@ -182791,6 +182958,9 @@ const SERVER_ABILITY_COMPONENTS: {[id: string]: readonly string[]} = {
 	"thickfat": [],
 	"thorntempered": [],
 	"threadshelter": [],
+	"thundergod": [
+		"static",
+	],
 	"tidalbellecho": [],
 	"tidaldominion": [
 		"swiftswim",
@@ -204522,6 +204692,71 @@ const STANCE_MOVE_ROUTES: Record<string, {ability: string, base: string, move: s
 		"base": "spiritshackle",
 		"move": "phantomquill",
 	},
+	"clawitzer": {
+		"ability": "maximumoutput",
+		"base": "focusblast",
+		"move": "graniteblast",
+	},
+	"octillery": {
+		"ability": "maximumoutput",
+		"base": "focusblast",
+		"move": "graniteblast",
+	},
+	"armarouge": {
+		"ability": "maximumoutput",
+		"base": "focusblast",
+		"move": "graniteblast",
+	},
+	"exploud": {
+		"ability": "maximumoutput",
+		"base": "focusblast",
+		"move": "graniteblast",
+	},
+	"xatu": {
+		"ability": "skyfold",
+		"base": "psychic",
+		"move": "thinicebreaker",
+	},
+	"mrmime": {
+		"ability": "skyfold",
+		"base": "psychic",
+		"move": "thinicebreaker",
+	},
+	"orbeetle": {
+		"ability": "skyfold",
+		"base": "psychic",
+		"move": "thinicebreaker",
+	},
+	"swoobat": {
+		"ability": "skyfold",
+		"base": "psychic",
+		"move": "thinicebreaker",
+	},
+	"electivire": {
+		"ability": "thundergod",
+		"base": "thunderpunch",
+		"move": "lightningrend",
+	},
+	"pawmot": {
+		"ability": "thundergod",
+		"base": "thunderpunch",
+		"move": "lightningrend",
+	},
+	"raichu": {
+		"ability": "thundergod",
+		"base": "thunderpunch",
+		"move": "lightningrend",
+	},
+	"toxtricity": {
+		"ability": "thundergod",
+		"base": "thunderpunch",
+		"move": "lightningrend",
+	},
+	"toxtricitylowkey": {
+		"ability": "thundergod",
+		"base": "thunderpunch",
+		"move": "lightningrend",
+	},
 	"typhlosionhisui": {
 		"ability": "wraithprocession",
 		"base": "infernalparade",
@@ -206096,6 +206331,9 @@ const Dex = new class implements ModdedDex {
 		(moves[route.base] ||= {})[route.form] = route.move;
 		return moves;
 	}, {
+		// Keep Water Pulse first for automatic selection when both signatures are available.
+		waterpulse: {clawitzermega: 'tidemortar'},
+		focusblast: {clawitzermega: 'graniteblast'},
 		psychocut: {gallademega: 'saberparry', gallademegaazzy: 'saberparry'},
 		hypervoice: {gardevoirmega: 'guardsong', gardevoirmegaalt: 'guardsong'},
 		slash: {gardevoirmegaz: 'veilslash'},
@@ -206143,7 +206381,8 @@ const Dex = new class implements ModdedDex {
 		const stance = this.getStanceMoveRoute(set.species, set.ability);
 		if (stance && move === stance.base) {
 			const signature = dex.moves.get(stance.move);
-			const category = this.adaptiveSetCategory(signature, set, dex.species.get(set.species));
+			const category = signature.flags.adaptivecategory ?
+				this.adaptiveSetCategory(signature, set, dex.species.get(set.species)) : signature.category;
 			const label = dex.abilities.get(stance.ability).name + ' → ' + signature.name;
 			return [{label, move: {...signature, category}}];
 		}
@@ -206225,7 +206464,7 @@ const Dex = new class implements ModdedDex {
 
 	getStoneMoveOptions(set: Partial<PokemonSet>, dex: ModdedDex = this) {
 		const stance = set.species && this.getStanceMoveRoute(set.species, set.ability);
-		if (stance) {
+		if (stance && !(toID(set.species) === 'clawitzer' && toID(set.item) === 'clawitzerite')) {
 			const preview = this.getMegaMovePreview(stance.base, set, dex);
 			return preview ? [{base: dex.moves.get(stance.base).name, ...preview}] : [];
 		}

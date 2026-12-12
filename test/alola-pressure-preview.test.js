@@ -2,6 +2,22 @@
 const assert = require('node:assert/strict');
 const {Dex} = require('./helpers/isolated-dex.cjs')();
 describe('Pressure and performer previews', () => {
+	for (const [species, ability, move, name, category] of [
+		['Clawitzer', 'Maximum Output', 'Focus Blast', 'Granite Blast', 'Special'],
+		['Xatu', 'Sky Fold', 'Psychic', 'Thin Ice Breaker', 'Special'],
+		['Raichu', 'Thunder God', 'Thunder Punch', 'Lightning Rend', 'Physical'],
+		['Toxtricity', 'Thunder God', 'Thunder Punch', 'Lightning Rend', 'Physical'],
+	]) it(species + ' previews ' + name + ' with the correct category', () => {
+		const preview = Dex.getMegaMovePreview(move, {species, ability});
+		assert.equal(preview.move.name, name);
+		assert.equal(preview.move.category, category);
+		assert(!Dex.getMegaMovePreview(move, {species, ability: 'No Ability'}));
+	});
+	it('keeps both Clawitzerite upgrades available', () => {
+		const set = {species: 'Clawitzer', ability: 'Maximum Output', item: 'Clawitzerite'};
+		const ids = Dex.getStoneMoveOptions(set).map(row => row.move.id);
+		assert(ids.includes('graniteblast') && ids.includes('tidemortar'));
+	});
 	for (const [species, ability, base, name] of [
 		['Primarina', 'Encore Aria', 'Sparkling Aria', 'Tide Aria'],
 		['Incineroar', 'Ring Performer', 'Darkest Lariat', 'Ring Breaker'],

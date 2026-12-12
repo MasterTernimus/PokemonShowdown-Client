@@ -4,7 +4,7 @@ require('./battle.test');
 
 // Static expectations for the newly approved distributions, independent of older approval fixtures.
 const selected = {
- luxray: {0: 'Strong Jaw', 1: 'Galvanize', H: 'Intimidate'},
+ luxray: {0: 'Strong Jaw', 1: 'Galvanize', H: 'Intimidate', S: 'Thunder God'},
  beautifly: {0: 'Windy Surge', 1: 'Pastel Sanctuary', H: 'Gale Bloom'},
  dustox: {0: 'Night Forager', 1: 'Unaware', H: 'Toxic Cocoon'},
  pyroar: {0: 'Fire Mane', 1: 'Royal Decree', H: 'Pridecall'},

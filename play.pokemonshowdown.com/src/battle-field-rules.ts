@@ -4634,15 +4634,6 @@ const BattleFieldMoveRules = {
 		base: {boosts: {accuracy: -1}, critRatio: 1},
 		uncertain: false,
 	},
-	focusblast: {
-		onModifyMove(move) {
-			if (this.field.isTerrain('ashenbeachterrain')) {
-				move.accuracy = 90;
-			}
-		},
-		base: {secondaries: [{chance: 10, boosts: {spd: -1}}], critRatio: 1},
-		uncertain: false,
-	},
 	glitzyglow: {
 		onModifyMove(move, source) {
 			if (this.field.isTerrain('mirrorarenaterrain')) {
@@ -8479,6 +8470,15 @@ const BattleFieldMoveRules = {
 			return move.basePower;
 		},
 		base: {secondaries: [{chance: 30, status: 'brn'}], critRatio: 1},
+		uncertain: false,
+	},
+	graniteblast: {
+		onModifyMove(move) {
+			if (this.field.isTerrain('ashenbeachterrain')) {
+				move.accuracy = 90;
+			}
+		},
+		base: {secondaries: [{chance: 10, boosts: {spd: -1}}], critRatio: 1},
 		uncertain: false,
 	},
 };

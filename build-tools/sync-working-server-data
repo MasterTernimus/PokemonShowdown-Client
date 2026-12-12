@@ -134,7 +134,7 @@ snapshot.stoneMoveRoutes = Object.entries(stoneSignatures).flatMap(([form, signa
 });
 block('STONE MOVE ROUTES', 'const Dex = new class', 'const STONE_MOVE_ROUTES = ' + json(snapshot.stoneMoveRoutes) + ';');
 snapshot.stanceMoveRoutes = Object.fromEntries(Object.entries(require(path.join(server, 'dist/data/form-signatures')).FormSignatures)
-	.filter(([, route]) => ['shogunstance', 'wraithprocession', 'encorearia', 'ringmaster', 'canopyarcher'].includes(route.ability))
+	.filter(([, route]) => ['shogunstance', 'wraithprocession', 'encorearia', 'ringmaster', 'canopyarcher', 'maximumoutput', 'skyfold', 'thundergod'].includes(route.ability))
 	.map(([species, route]) => [species, {ability: route.ability, base: route.base, move: Dex.moves.get(route.name).id, component: route.component}]));
 block('STANCE MOVE ROUTES', 'const Dex = new class', 'const STANCE_MOVE_ROUTES: Record<string, {ability: string, base: string, move: string, component?: string}> = ' + json(snapshot.stanceMoveRoutes) + ';');
 snapshot.learnsetExclusions = require(path.join(server, 'dist/sim/dex-species')).Gen9MoveLearnsetExclusions;
