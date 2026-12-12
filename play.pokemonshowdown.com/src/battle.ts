@@ -2921,6 +2921,9 @@ export class Battle {
 			}
 			if (!(effect.id === 'typechange' && poke.terastallized)) {
 				poke.addVolatile(effect.id);
+				if (/^projection(4|8|12|16|20|24|speed)$/.test(effect.id)) {
+					poke.volatiles[effect.id][1] = {turn: this.turn, frames: Number(kwArgs.speedframes) || 0};
+				}
 				if (effect.id === 'powershift') poke.volatiles[effect.id][1] = !!kwArgs.fullshift;
 				if (kwArgs.until && ['firespin', 'desertsmark', 'barbedweb', 'swarmsnare'].includes(effect.id)) {
 					poke.volatiles[effect.id][1] = {expiresTurn: Number(kwArgs.until)};

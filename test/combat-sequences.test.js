@@ -2,8 +2,33 @@
 const assert = require('assert').strict;
 require('./battle.test');
 describe('Combat sequence ability data', () => {
+	it('shows current Speed separately from the next turn’s frames and clears a shattered frame', () => {
+		const {BattleTooltips} = new Function(require('fs').readFileSync('play.pokemonshowdown.com/js/battle-tooltips.js', 'utf8') +
+			'\nreturn {BattleTooltips};')();
+		const battle = new Battle({debug: true, log: ['|init|battle', '|gen|9', '|gametype|singles', '|start',
+			'|switch|p1a: Mienshao|Mienshao, L100|100/100', '|switch|p2a: Mew|Mew, L100|100/100', '|turn|2',
+			'|-start|p1a: Mienshao|Projection 16|[speedframes] 8|[silent]']});
+		battle.seekTurn(Infinity);
+		const p = battle.p1.active[0];
+		const stats = {speciesForme: 'Mienshao', ability: 'Frame Perfect', item: '', hp: 100, maxhp: 100, level: 100,
+			stats: {atk: 100, def: 100, spa: 100, spd: 100, spe: 100}};
+		const speed = () => new BattleTooltips(battle).calculateModifiedStats(p, stats).spe;
+		assert.equal(speed(), 116);
+		battle.add('|turn|3');
+		battle.seekTurn(Infinity);
+		assert.equal(speed(), 132);
+		battle.add('|-start|p1a: Mienshao|Freeze Frame|[silent]');
+		battle.seekTurn(Infinity);
+		assert.equal(speed(), 66);
+		battle.add('|-end|p1a: Mienshao|Freeze Frame|[silent]');
+		battle.seekTurn(Infinity);
+		assert.equal(speed(), 132);
+		battle.destroy();
+	});
 	it('describes the revised momentum and frost rules', () => {
 		assert.match(Dex.abilities.get('frameperfect').desc, /Changing attacks, misses and blocked attacks preserve momentum/);
+		assert.match(Dex.abilities.get('frameperfect').desc, /24 frames/);
+		assert.match(Dex.abilities.get('frameperfect').desc, /25% more damage/);
 		const frost = Dex.abilities.get('purifyingfrost').desc;
 		assert.match(frost, /half damage from Fire/); assert.match(frost, /3 turns of Safeguard/);
 		assert.match(frost, /Immune to major status/); assert(!/cures.*allies|5 turns/.test(frost));

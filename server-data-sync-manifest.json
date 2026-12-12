@@ -1,10 +1,16 @@
 {
-	"sourceHead": "ed82554ed04f6cd0ed08859c646108af369e959c",
-	"base": "4bf48df0b4f0e7b37242306a97326ee8981c4bd3",
-	"builtSourceFingerprint": "f47b10da032ec430096d530df74c2f43737ef51e8b46ee732d3a04d1eb3c390d",
-	"sourceDataSHA256": "10342553b203b6405785f7aa82295d34acdf63b784acba208c134b918543803d",
+	"sourceHead": "b8d8d41395c896573cf99028ed8aeed190d8a56c",
+	"base": "ed82554ed04f6cd0ed08859c646108af369e959c",
+	"builtSourceFingerprint": "e705c903acd0d6d7796ce633ae26e3f9cab52deb1dcf72d2f52bef998ed99d75",
+	"sourceDataSHA256": "1a868420e527498dd1aaba6f39a59571f0b1ae25e166d753227cbcd4b25fb2ef",
 	"files": [
-		"data/rulesets.ts",
+		"data/abilities.ts",
+		"data/ability-components.ts",
+		"data/ability-descriptions.ts",
+		"data/combat-sequences.ts",
+		"data/conditions.ts",
+		"data/nov16-balance-descriptions.ts",
+		"data/text/abilities.ts",
 		"sim/dex-species.ts"
 	],
 	"deletedFiles": [],
@@ -42936,8 +42942,8 @@
 				"name": "Frame Perfect",
 				"num": 32595,
 				"gen": 9,
-				"desc": "Prevents flinching and Intimidate's Attack drop. Includes Inner Focus. Each successful opposing hit adds one momentum after the move finishes, up to 10. Each point grants 5% Speed, 3% damage and 1% less attack damage. Multihits count separately; spread targets count once per hit. Speed changes take effect next turn. Changing attacks, misses and blocked attacks preserve momentum. Status moves, inability to attack and switching clear momentum. Stacks normally with Metronome.",
-				"shortDesc": "Inner Focus; any attacks build up to +50% Speed, +30% damage and 10% attack protection.",
+				"desc": "Prevents flinching and Intimidate's Attack drop. Gain 4 frames per hit on a foe or its Substitute, plus 4 once per move if faster than a foe hit. Each 4 frames adds 8% Speed next turn and 4% damage after the move, up to 24 frames. Once per sequence at 24, the next contact attack to damage a surviving foe halves its Speed through the following turn. The next opposing hit deals 25% more damage and breaks the frame. Changing attacks, misses and blocked attacks preserve momentum. Status moves, inability to act and switching reset it.",
+				"shortDesc": "Inner Focus. Hits build Speed and damage. At 24 frames, the next contact hit sets up Freeze Frame.",
 				"rating": 4,
 				"flags": {},
 				"isNonstandard": null
@@ -45557,8 +45563,8 @@
 				"name": "Tidal Awakening",
 				"num": 10308,
 				"gen": 9,
-				"desc": "On entry, lowers adjacent foes’ Attack with Intimidate. Same-type attacks have 1.3x power and biting attacks have 1.5x power. Both apply to a same-type bite. Biting moves gain +2 priority on its first action after switching in.",
-				"shortDesc": "1.3x same-type power, 1.5x bite power, Intimidate. Opening bites gain +2 priority.",
+				"desc": "On entry, lowers adjacent foes’ Attack with Intimidate. Strong Jaw gives biting moves 1.5x power. Biting moves gain +2 priority on the first action after switching in.",
+				"shortDesc": "Strong Jaw + Intimidate. Biting moves gain +2 priority on the first action after entry.",
 				"rating": 4,
 				"flags": {},
 				"isNonstandard": null
@@ -90166,7 +90172,8 @@
 			"meridianseal": [],
 			"meteorcore": [],
 			"mightyjaw": [
-				"proficient"
+				"strongjaw",
+				"intimidate"
 			],
 			"mimecraft": [],
 			"mimicry": [],
@@ -93316,7 +93323,10 @@
 				"strongjaw",
 				"moxie"
 			],
-			"mightyjaw": [],
+			"mightyjaw": [
+				"strongjaw",
+				"intimidate"
+			],
 			"sturdy": [],
 			"suctioncups": [],
 			"superluck": [],

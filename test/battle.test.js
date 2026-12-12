@@ -33,6 +33,35 @@ require('../play.pokemonshowdown.com/js/battle-text-parser.js');
 require('../play.pokemonshowdown.com/js/battle.js');
 
 describe('Battle', () => {
+	it('shows the shared weather announcement for both Cloud Nine and Air Lock', () => {
+		const parser = new BattleTextParser();
+		for (const ability of ['Cloud Nine', 'Air Lock']) {
+			const log = parser.extractMessage('|-ability|p1a: Golduck|' + ability);
+			assert.ok(log.includes(ability));
+			assert.match(log, /effects of the weather disappeared/i);
+		}
+		assert.equal(parser.template('end', 'Power Trick'), parser.template('start', 'Power Trick'));
+	});
+
+	it('continues the replay when shared ability text is missing or cyclic', () => {
+		const parser = new BattleTextParser();
+		const airLock = BattleText.airlock;
+		try {
+			delete BattleText.airlock;
+			const log = parser.extractMessage('|-ability|p1a: Golduck|Cloud Nine\n|-message|Still playing!');
+			assert.match(log, /Cloud Nine/);
+			assert.match(log, /Still playing!/);
+			assert.doesNotMatch(log, /undefined|#airlock|\[EFFECT\]/);
+			assert.equal(parser.template('start', 'Cloud Nine', 'Power Trick'), parser.template('start', 'Power Trick'));
+			BattleText.airlock = {start: '#cloudnine'};
+			assert.equal(parser.template('start', 'Cloud Nine', 'NODEFAULT'), '');
+			BattleText.airlock = {start: ''};
+			assert.equal(parser.template('start', 'Cloud Nine', 'Power Trick'), '');
+		} finally {
+			BattleText.airlock = airLock;
+		}
+	});
+
 	it('hides the Ability Shield announcement in replays and keeps other block messages', () => {
 		const parser = new BattleTextParser();
 		assert.equal(parser.extractMessage('|-block|p1a: Espeon|item: Ability Shield').trim(), '');

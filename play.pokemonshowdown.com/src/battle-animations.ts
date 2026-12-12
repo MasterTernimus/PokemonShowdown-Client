@@ -1945,6 +1945,14 @@ function pressureBadge(theme: string, icon: string, label: string, help: string,
 		'"><b aria-hidden="true">' + icon + '</b> ' + escape(label) + '</button> ';
 }
 
+function projectionBadge(frames: number) {
+	return pressureBadge('plasma', '»', frames + '/24',
+		'Frame Perfect grants +' + frames + '% damage and +' + (2 * frames) + '% Speed from next turn. ' +
+		'Status moves, losing an action or switching reset the sequence.', frames === 24,
+		frames === 24 ? 'A contact hit on a surviving foe halves its Speed. The next opposing hit shatters the frame for 25% more damage.' :
+			'Gain 4 frames per foe hit and 4 more once per move if faster. Reach 24 to ready Freeze Frame.');
+}
+
 export class PokemonSprite extends Sprite {
 	// HTML strings are constructed from this table and stored back in it to cache them
 	protected static statusTable: {[id: string]: [string, 'good' | 'bad' | 'neutral'] | null | string} = {
@@ -2214,6 +2222,16 @@ export class PokemonSprite extends Sprite {
 		distortedspace: pressureBadge('tide', '◇', 'Distorted Space',
 			'The next attack bypasses screens and defensive boosts. ' +
 			'Thin Ice Breaker reaches 110 power and breaks screens.', true),
+		projection4: projectionBadge(4),
+		projection8: projectionBadge(8),
+		projection12: projectionBadge(12),
+		projection16: projectionBadge(16),
+		projection20: projectionBadge(20),
+		projection24: projectionBadge(24),
+		projectionspeed: pressureBadge('plasma', '»', 'Top speed',
+			'Freeze Frame spent. Keep attacking to retain +24% damage and +48% Speed.'),
+		freezeframe: pressureBadge('shadow', '◫', 'Framed',
+			'Half Speed through the end of the next turn. The next opposing hit deals 25% more damage and breaks the frame. You can still act or switch.'),
 		obsessioncharge: pressureBadge('forge', '♦', 'Obsession 1/3',
 			'Each foe hit or burned adds a charge. At three, The Great Fire starts for three turns.',
 			false, 'Next charge reduces incoming attack damage by 25%.'),

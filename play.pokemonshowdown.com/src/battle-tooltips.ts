@@ -1934,6 +1934,17 @@ class BattleTooltips {
 			}
 		}
 		const sideConditions = this.battle.mySide.sideConditions;
+		if (clientPokemon?.volatiles.freezeframe) speedModifiers.push(0.5);
+		if (clientPokemon) {
+			for (const stage of [4, 8, 12, 16, 20, 24, 'speed']) {
+				const marker = clientPokemon.volatiles['projection' + stage];
+				if (!marker) continue;
+				const previous = marker[1] as {turn: number, frames: number} | undefined;
+				const frames = previous?.turn === this.battle.turn ? previous.frames : stage === 'speed' ? 24 : Number(stage);
+				speedModifiers.push(1 + 0.02 * frames);
+				break;
+			}
+		}
 		if (sideConditions['tailwind']) {
 			speedModifiers.push(2);
 		}

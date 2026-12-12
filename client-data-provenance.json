@@ -1,13 +1,13 @@
 {
-  "sourceHead": "ed82554ed04f6cd0ed08859c646108af369e959c",
-  "sourceDataSHA256": "10342553b203b6405785f7aa82295d34acdf63b784acba208c134b918543803d",
-  "builtSourceFingerprint": "f47b10da032ec430096d530df74c2f43737ef51e8b46ee732d3a04d1eb3c390d",
+  "sourceHead": "b8d8d41395c896573cf99028ed8aeed190d8a56c",
+  "sourceDataSHA256": "1a868420e527498dd1aaba6f39a59571f0b1ae25e166d753227cbcd4b25fb2ef",
+  "builtSourceFingerprint": "e705c903acd0d6d7796ce633ae26e3f9cab52deb1dcf72d2f52bef998ed99d75",
   "outputs": {
-    "data/abilities.js": "22916e177966823326c7697b7f47f034246c003b986c8865dd643db5d8ad5340",
+    "data/abilities.js": "8d827aeede9dc4ca68d4d5cef614f4ad6ea812b98496e95866cb8829132c1d4e",
     "data/aliases.js": "b5685b630cf5dc038aae04140a9d424ddc40387d00624a081b6c2d7197694f67",
     "data/formats-data.js": "088eb0fb8b3fd74e6595d2571cb11b998ec312b841ed3f2ef05191736e208e63",
     "data/formats.js": "0bfe7862cc99edfc986fcae58cff37db8ef2fe9ec7e5a73daf2c3711566351f6",
-    "data/graphics.js": "f5641610c06198e50939eb9cdc7ef16edc36ac9fa05e4206e5207ef4d2b5d7e7",
+    "data/graphics.js": "14868d34247c6260945e75ee1645d37d8697f06f4f6bed1be2aefbdea3c4bc71",
     "data/items.js": "c017483ce677af9ee3cd7160a8d237a5bad3ec5b57d76d280f51ba787744c104",
     "data/learnsets-g6.js": "16d772ff625644e44a370c851917c4a1a2c39d99d297aa4d885547ee2e6447e1",
     "data/learnsets.js": "39e5330311579dca15fde3ad8377be1b116db861fd83f1771091499300874da1",
@@ -18,7 +18,7 @@
     "data/search-index.js": "33b09a70a2c2770bc238501db4645dbd9218f1744673920f593a03d44cc1e24a",
     "data/teambuilder-tables.js": "aae1670dd5d271ea643bd83608e261751fe9e35c450060191b4aca298ba4742f",
     "data/text-afd.js": "ad7aa4f4e2ab22178221a36969b9ae849e350c59edde865271deeb543ca3bf6e",
-    "data/text.js": "d0281f7bc5e2bf387d960e1a57f265ed269c36947e68c4d244cbb29e509f82ec",
+    "data/text.js": "03127784773ee3ba82c3907c5535c99d9023fe8bf82add984c5de54538553ee3",
     "data/typechart.js": "1f28413cf01f8f52c6ab35b694fafc52a537dfe31e68dcea6b9c97d41c7b9523"
   }
 }

@@ -342,11 +342,23 @@ class BattleTextParser {
 				return '';
 			}
 			let id = BattleTextParser.effectId(namespace);
-			if (BattleText[id] && type in BattleText[id]) {
-				if (BattleText[id][type].charAt(1) === '.') type = BattleText[id][type].slice(2) as ID;
-				if (BattleText[id][type].charAt(0) === '#') id = BattleText[id][type].slice(1) as ID;
-				if (!BattleText[id][type]) return '';
-				return BattleText[id][type] + '\n';
+			let key = type;
+			let seen: Set<string> | undefined;
+			// A stale text bundle can lack an alias target. Try the next namespace
+			// in that case, while respecting explicitly silent messages.
+			while (true) {
+				const message = BattleText[id]?.[key];
+				if (typeof message !== 'string') break;
+				if (!message.startsWith('#')) return message ? message + '\n' : '';
+				const ref = id + '.' + key;
+				if (!seen) seen = new Set();
+				if (seen.has(ref)) break;
+				seen.add(ref);
+				if (message.startsWith('#.')) {
+					key = message.slice(2);
+				} else {
+					id = message.slice(1) as ID;
+				}
 			}
 		}
 		if (!BattleText.default[type]) return '';
