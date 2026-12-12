@@ -5053,3 +5053,49 @@ a.ilink.yours {
 	}
 	.battle-controls .battle-target-row:not(:has([name=chooseMoveTarget])) { display: none; }
 }
+
+.training-room {
+	overflow: auto;
+	background: #111e31;
+	color: #eaf2fd;
+	font-size: 14px;
+	line-height: 1.45;
+}
+.training-room main {max-width: 940px; margin: auto; padding: 18px;}
+.training-room h1, .training-room h2 {margin: 0; color: #fff; line-height: 1.25;}
+.training-room h2 {font-size: 17px;}
+.training-room header, .training-room footer, .training-room .train-row {
+	display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin: 12px 0;
+}
+.training-room header {justify-content: space-between;}
+.training-room small, .training-room .train-status {color: #ffd289;}
+.training-room small {letter-spacing: .14em; font-weight: bold;}
+.training-room .train-row label:first-child {flex: 1; min-width: 185px;}
+.training-room .train-row input {width: 125px;}
+.training-room .train-pair {display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 12px;}
+.training-room article {background: #20324a; border: 1px solid #3d5775; border-radius: 10px; padding: 14px; min-width: 0;}
+.training-room .train-pair article:first-child {border-top: 3px solid #71ceff;}
+.training-room .train-pair article:last-child {border-top: 3px solid #fc9389;}
+.training-room label {display: block; margin-top: 8px; color: #c6d9ee; font-size: 13px;}
+.training-room select, .training-room input, .training-room textarea {
+	display: block; background: #101d2f; border: 1px solid #58728f; color: #fff; border-radius: 5px;
+	padding: 8px; margin-top: 4px; font-size: 15px; width: 100%; box-sizing: border-box; min-height: 38px;
+}
+.training-room textarea {height: 240px; resize: vertical; font: 14px/1.45 monospace;}
+.training-room .button {min-height: 36px;}
+.training-room .train-primary {background: #84e2cb; color: #0b2631; border: 1px solid #a8f4df; text-shadow: none; font-weight: bold;}
+.training-room .train-primary:hover {background: #bcf8eb;}
+.training-room .train-mon {margin: 10px 0; border-bottom: 1px solid #405978; padding-bottom: 10px;}
+.training-room .train-mon b {display: inline-flex; align-items: center; vertical-align: middle; gap: 5px;}
+.training-room .train-mon meter {display: block; width: 100%; height: 15px;}
+.training-room .train-bench, .training-room footer span {font-size: 13px; color: #c1d4ea;}
+.training-room .train-effect {display: inline-block; background: #354e68; color: #b8fae7; padding: 2px 6px; margin: 4px 4px 0 0; border-radius: 4px;}
+.training-room .train-report {margin: 14px 0;}
+.training-room .train-report h2, .training-room details {margin: 8px 0;}
+.training-room summary {cursor: pointer; color: #a9dcff;}
+.training-room pre {white-space: pre-wrap; overflow-wrap: anywhere;}
+@media (max-width: 500px) {
+	.training-room main {padding: 8px;}
+	.training-room select, .training-room input, .training-room textarea {font-size: 16px;}
+	.training-room footer {position: sticky; bottom: 0; background: #111e31; padding: 8px 0; z-index: 1;}
+}

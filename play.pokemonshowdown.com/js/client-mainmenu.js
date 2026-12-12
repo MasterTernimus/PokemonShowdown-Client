@@ -4,6 +4,7 @@
 		type: 'mainmenu',
 		openPublicFieldGuide: function () { window.openPublicFieldGuide(); },
 		openRulesEncyclopedia: function () { window.openRulesEncyclopedia(); },
+		openTraining: function () { window.openTraining(); },
 		customCalculator: function () { if (!app.rooms.calculator) app.addRoom('calculator', CustomCalculatorRoom, true, 'Calculator'); app.focusRoom('calculator'); app.topbar.updateTabbar(); },
 		tinyWidth: 340,
 		bestWidth: 628,
@@ -26,6 +27,7 @@
 			'keyup input': 'selectTeammate'
 		},
 		initialize: function () {
+			this.listenTo(app, 'response:training', function (data) { if (data && data.open) window.openTraining(); });
 			this.listenTo(app, 'response:interactiontest', function (data) { if (data && data.open) window.openInteractionTest(); });
 			this.listenTo(app, 'response:customrules', function (data) { if (data && data.open) window.openRulesEncyclopedia(); });
 			this.$el.addClass('scrollable');
@@ -57,7 +59,7 @@
 
 			buf += '<div class="menugroup">';
 			buf += '<p><button class="button mainmenu2" name="joinRoom" value="teambuilder">Teambuilder</button></p>';
-			buf += '<p><button class="button mainmenu3" name="customCalculator">Custom calculator</button></p><p><button class="button mainmenu3" name="openPublicFieldGuide">Field Guide</button></p>';
+			buf += '<p><button class="button mainmenu3" name="customCalculator">Custom calculator</button></p><p><button class="button mainmenu3" name="openTraining">Training grounds</button></p><p><button class="button mainmenu3" name="openPublicFieldGuide">Field Guide</button></p>';
 
 			buf += '<p><button class="button mainmenu4" name="send" value="/smogtours">Tournaments</button></p>';
 			buf += '</div>';
@@ -2808,5 +2810,178 @@
 		calculate:function () {var snapshot = JSON.stringify(this.scenario()); this.pendingScenario = {json:snapshot, revision:this.scenarioRevision}; this.$('.calc-status').removeClass('calc-error').text('Executing sampled engine actions…'); this.$('[name=calculate]').prop('disabled', true); this.requestCalculator(snapshot);},
 		receiveCalculator:function (data) {if (!this.requestId || data.requestId !== this.requestId) return; clearTimeout(this.calcTimer); this.$('[name=calculate]').prop('disabled', false); if (data.error) {this.$('.calc-status').addClass('calc-error').text(data.error); return;} if (data.formats) {this.metadata = data; this.renderCalculator(); return;} if (!this.pendingScenario || this.pendingScenario.json !== JSON.stringify(this.scenario())) return; this.interactionResult = data; this.$('.calc-status').text(data.samples + ' sampled executions · seed ' + data.seed + '. Frequencies are not exact probabilities.'); this.$('.calc-results').html('<h3>' + esc(data.move) + '</h3>' + this.renderResolvedSummary(data.resolved) + '<label>Inspect execution<select name="test-sample">' + data.actionOutcomes.map(function (o, i) {return '<option value="' + i + '">Sample ' + (i + 1) + '</option>';}).join('') + '</select></label><div class="interaction-outcome"></div><details><summary>Scope and limitations</summary><ul>' + data.assumptions.map(function (a) {return '<li>' + esc(a) + '</li>';}).join('') + '</ul></details>'); this.showInteractionSample();},
 		showInteractionSample:function () {var r = this.interactionResult; if (!r) return; var o = r.actionOutcomes[Number(this.$('[name=test-sample]').val()) || 0]; var html = '<p>Field: ' + esc(o.before.field || 'none') + ' → ' + esc(o.after.field || 'none') + '<br>Aura: ' + esc(o.before.aura || 'none') + ' → ' + esc(o.after.aura || 'none') + '<br>Weather: ' + esc(o.before.weather || 'none') + ' → ' + esc(o.after.weather || 'none') + '</p>'; o.after.actors.forEach(function (a, i) {var b = o.before.actors[i], changes = Object.keys(a.boosts).filter(function (k) {return a.boosts[k] !== b.boosts[k];}).map(function (k) {return k + ' ' + b.boosts[k] + ' → ' + a.boosts[k];}); html += '<article class="interaction-actor-outcome"><strong>' + esc(r.results[i].label) + '</strong><p>HP ' + b.hp + ' → ' + a.hp + ' / ' + a.maxhp + '; status ' + esc(b.status || 'none') + ' → ' + esc(a.status || 'none') + '; ability suppressed ' + (a.abilitySuppressed ? 'yes' : 'no') + '</p><p>' + esc(changes.join(', ') || 'No stage change.') + ' Substitute ' + b.substituteHP + ' → ' + a.substituteHP + '</p></article>';}); html += '<details open><summary>Actual engine messages for this sample</summary><pre>' + esc((o.log || []).join('\n')) + '</pre></details>'; this.$('.interaction-outcome').html(html);}
+	});
+})();
+
+// Private, deterministic practice. The server replays only this room's choices.
+(function () {
+	var esc = function (s) { return BattleLog.escapeHTML(String(s)); };
+	var names = ['Blue', 'Red'];
+	var defaults = [
+		'Chandelure\nAbility: World in Ashes\n- Heat Wave\n- Will-O-Wisp\n- Shadow Ball\n- Protect\n\n' +
+		'Weavile\nAbility: Witchbeast Tamer\n- Beat Up\n- Ice Shard\n- Protect\n- Knock Off',
+		'Blissey\nAbility: Natural Cure\n- Soft-Boiled\n- Thunder Wave\n- Seismic Toss\n- Protect\n\n' +
+		'Snorlax\nAbility: Thick Fat\n- Body Slam\n- Rest\n- Crunch\n- Protect',
+	];
+	function pretty(id) {
+		return String(id || '').replace(/terrain$/, '').replace(/^./, function (c) { return c.toUpperCase(); }) || 'None';
+	}
+	function effectName(id) {
+		return ({obsessioncharge: 'Obsession 1/3', obsessionguard: 'Obsession 2/3', thegreatfire: 'The Great Fire',
+			frenzycharge: 'Frenzy 1/2', frenzyready: 'Frenzy ready', dollrevenge: 'Cursed Doll', packfear: 'Pack Fear'})[id] ||
+			pretty(id).replace(/charge$/, ' 1/2').replace(/ready$/, ' ready');
+	}
+	function report(lines) {
+		return lines.map(function (line) {
+			var parts = line.split('|'), kind = parts[1];
+			var who = function (s) { return (s || '').replace(/^p1[a-z]?: /, 'Blue · ').replace(/^p2[a-z]?: /, 'Red · '); };
+			var p = who(parts[2]), action = parts[3];
+			switch (kind) {
+			case 'move': return p + ' used ' + action + (parts[4] ? ' → ' + who(parts[4]) : '');
+			case '-damage': case '-heal': return p + (kind === '-heal' ? ' recovered to ' : ' fell to ') + action +
+				(parts[4] && parts[4].startsWith('[from] ') ? ' · ' + parts[4].slice(7) : '');
+			case 'switch': case 'drag': return p + ' entered the battle';
+			case '-boost': case '-unboost': return p + ' · ' + action + (kind === '-boost' ? ' +' : ' −') + parts[4];
+			case '-message': case 'message': return p;
+			case '-status': case '-start': case '-ability': case '-activate': return p + ' · ' + action;
+			case '-end': return p + ' · ' + action + ' ended';
+			case '-immune': return p + ' was immune';
+			case '-miss': return p + ' missed';
+			case '-crit': return 'Critical hit on ' + p;
+			case '-fail': return p + ' failed';
+			case 'faint': return p + ' fainted';
+			case '-weather': return 'Weather · ' + p;
+			case '-fieldstart': case '-sidestart': return p + (action ? ' · ' + action : '');
+			default: return '';
+			}
+		}).filter(Boolean);
+	}
+	window.openTraining = function () {
+		if (!app.rooms.training) app.addRoom('training', window.TrainingRoom, true, 'Training');
+		app.focusRoom('training');
+		app.topbar.updateTabbar();
+	};
+	window.TrainingRoom = Room.extend({
+		type: 'training', title: 'Training', workspace: true, minWidth: 320, maxWidth: 1150,
+		events: {'change .train-import': 'loadTeam'},
+		initialize: function () {
+			this.$el.addClass('training-room scrollable').html(
+				'<main><header><div><small>PRIVATE PRACTICE</small><h1>Training grounds</h1></div>' +
+				'<button class="button" name="closeTraining">Close</button></header>' +
+				'<p role="status" class="train-status"></p><section class="train-setup"></section><section class="train-game"></section></main>');
+			this.listenTo(app, 'response:customcalc', this.trainingResponse);
+			this.loadFormats();
+		},
+		closeTraining: function () { app.leaveRoom(this.id); },
+		remove: function () {
+			clearTimeout(this.timer);
+			return Room.prototype.remove.call(this);
+		},
+		loadFormats: function () {
+			this.$('.train-setup').html('<button class="button" name="loadFormats">Reload formats</button>');
+			this.requestTraining(null);
+		},
+		requestTraining: function (input) {
+			if (this.pending) return;
+			var payload = input ? JSON.stringify(input) : '';
+			if (payload.length > 16000) return this.$('.train-status').text('Team data is too long. Try smaller teams.');
+			var room = this;
+			this.pending = 'train' + Date.now().toString(36) + Math.random().toString(36).slice(2, 8);
+			this.nextState = input;
+			this.$('section button, section input, section select, section textarea').prop('disabled', true);
+			this.$('.train-status').text(input ? 'Running battle…' : 'Loading formats…');
+			this.timer = setTimeout(function () {
+				room.lastSent = Date.now();
+				app.send('/cmd customcalc ' + room.pending + (payload ? ' ' + payload : ''));
+				room.timer = setTimeout(function () {
+					room.trainingResponse({requestId: room.pending, error: 'No response. Reconnect and try again.'});
+				}, 18000);
+			}, Math.max(0, (this.lastSent || 0) + 1050 - Date.now()));
+		},
+		trainingResponse: function (data) {
+			if (!this.pending || data.requestId !== this.pending) return;
+			this.pending = null;
+			clearTimeout(this.timer);
+			this.$('section button, section input, section select, section textarea').prop('disabled', false);
+			this.$('.train-status').text(data.error || '');
+			if (data.error) return;
+			if (data.formats) return this.renderSetup(data.formats);
+			if (!data.training) return this.$('.train-status').text('Training needs the updated battle server.');
+			this.state = this.nextState;
+			this.renderTurn(data);
+		},
+		renderSetup: function (formats) {
+			var choices = formats.filter(function (f) {return f.mode === 'singles' || f.mode === 'doubles';});
+			var teams = (Storage.teams || []).map(function (t, i) {
+				return '<option value="' + i + '">' + esc(t.name || 'Untitled ' + (i + 1)) + '</option>';
+			}).join('');
+			this.$('.train-setup').html('<p>Control both sides. Try the example, paste sets or load saved teams. ' +
+				'The first Pokémon lead. No rating changes or public replay.</p><div class="train-row"><label>Format and field' +
+				'<select name="trainFormat">' + choices.map(function (f) {
+				return '<option value="' + esc(f.id) + '"' + (f.id === 'gen9nofielddoublesbattle' ? ' selected' : '') +
+						'>' + esc(f.name) + '</option>';
+			}).join('') + '</select></label><label>Random seed<input type="number" min="1" max="2147483647" value="4" name="trainSeed" /></label></div>' +
+				'<div class="train-pair">' + names.map(function (name, i) {
+				return '<article><h2>' + name + ' team</h2><label>Load a team<select class="train-import" data-team="' + i +
+						'"><option value="">Example team</option>' + teams + '</select></label><label>Showdown sets<textarea spellcheck="false" name="train' +
+						i + '">' + esc(defaults[i]) + '</textarea></label></article>';
+			}).join('') + '</div><footer><button class="button train-primary" name="startTraining">Start training</button>' +
+				'<span>Experiment with sets outside normal legality. Same seed and choices repeat the rolls.</span></footer>');
+		},
+		loadTeam: function (event) {
+			var select = event.currentTarget, i = select.getAttribute('data-team');
+			var t = select.value === '' ? null : Storage.teams[Number(select.value)];
+			this.$('[name=train' + i + ']').val(t ? Storage.exportTeam(t.team, t.gen) : defaults[i]);
+		},
+		startTraining: function () {
+			this.requestTraining({training: true, format: this.$('[name=trainFormat]').val(), seed: Number(this.$('[name=trainSeed]').val()),
+				teams: [this.$('[name=train0]').val(), this.$('[name=train1]').val()], history: []});
+		},
+		editTraining: function () {
+			this.$('.train-game').empty();
+			this.$('.train-status').empty();
+			this.$('.train-setup').show();
+		},
+		undoTraining: function () { this.requestTraining(Object.assign({}, this.state, {history: this.state.history.slice(0, -1)})); },
+		playTraining: function () {
+			var room = this;
+			var step = names.map(function (_, i) {
+				return room.$('.train-side-' + i + ' select').map(function () {return this.value;}).get();
+			});
+			this.requestTraining(Object.assign({}, this.state, {history: this.state.history.concat([step])}));
+		},
+		renderTurn: function (result) {
+			var length = this.state.history.length;
+			this.$('.train-setup').hide();
+			var heading = result.ended ? (result.winner ? result.winner + ' won' : 'Draw') : 'Turn ' + result.turn;
+			var summary = ['Field · ' + pretty(result.field), 'Weather · ' + pretty(result.weather)];
+			if (result.aura) summary.push('Aura · ' + pretty(result.aura));
+			var html = '<header><h2>' + esc(heading) + '</h2><span>' + esc(summary.join('   /   ')) + '</span></header>';
+			html += '<div class="train-pair">' + result.sides.map(function (side, index) {
+				return '<article class="train-side-' + index + '"><h2>' + names[index] + '</h2>' + side.party.map(function (p, slot) {
+					var stats = Object.keys(p.boosts).filter(function (k) {return p.boosts[k];}).map(function (k) {
+						return k + ' ' + (p.boosts[k] > 0 ? '+' : '') + p.boosts[k];
+					});
+					var effects = [p.status].concat(stats, p.effects.map(effectName)).filter(Boolean);
+					var list = side.options[slot];
+					if (!p.active && !list) return '<div class="train-bench">' + esc(p.name) + ' · ' + p.hp + '/' + p.maxhp + '</div>';
+					return '<div class="train-mon"><b><span class="picon" style="' + esc(Dex.getPokemonIcon(p.name)) + '"></span>' +
+						esc(p.name) + '</b> ' + p.hp + '/' + p.maxhp + '<meter min="0" max="' + p.maxhp + '" value="' + p.hp + '"></meter>' +
+						esc([p.ability, p.item].filter(Boolean).join(' · ')) + '<div>' +
+						effects.map(function (s) {return '<span class="train-effect">' + esc(s) + '</span>';}).join('') + '</div>' +
+						(list ? '<select aria-label="' + names[index] + ' ' + esc(p.name) + ' action">' + list.map(function (o) {
+							return '<option value="' + esc(o.choice) + '">' + esc(o.label) + '</option>';
+						}).join('') + '</select>' : '') + '</div>';
+				}).join('') + '</article>';
+			}).join('') + '</div><footer>';
+			if (!result.ended && length < result.limit) html += '<button class="button train-primary" name="playTraining">Play actions</button>';
+			if (length >= result.limit) html += '<span>Practice limit reached.</span>';
+			if (length) html += '<button class="button" name="undoTraining">Undo</button><button class="button" name="startTraining">Restart</button>';
+			html += '<button class="button" name="editTraining">Edit teams</button><span>' + length + ' / ' + result.limit + ' steps</span></footer>';
+			html += '<article class="train-report"><h2>Last action</h2>' + report(result.log).map(function (line) {
+				return '<div>' + esc(line) + '</div>';
+			}).join('') + '<details><summary>Engine log</summary><pre>' + esc(result.log.join('\n')) + '</pre></details></article>';
+			this.$('.train-game').html(html);
+		},
 	});
 })();

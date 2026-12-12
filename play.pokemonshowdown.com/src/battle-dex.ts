@@ -86695,6 +86695,7 @@ for (const [id, update] of Object.entries({
 			"0": "Pressure",
 			"1": "Beast Fang",
 			"H": "Magic Bounce",
+			"S": "Bloodstained Smile",
 		},
 		"baseStats": {
 			"hp": 65,
@@ -88987,6 +88988,7 @@ for (const [id, update] of Object.entries({
 			"0": "Cursed Keepsake",
 			"1": "Intimidate",
 			"H": "Cursed Doll",
+			"S": "Bloodstained Smile",
 		},
 		"baseStats": {
 			"hp": 75,
@@ -91354,7 +91356,7 @@ for (const [id, update] of Object.entries({
 		"abilities": {
 			"0": "Soul Siphon",
 			"1": "Flame Body",
-			"H": "Berserk",
+			"H": "World in Ashes",
 			"S": "Soul Fire",
 		},
 		"baseStats": {
@@ -101458,6 +101460,7 @@ for (const [id, update] of Object.entries({
 			"0": "Pressure",
 			"1": "Void Command",
 			"H": "Supreme Overlord",
+			"S": "Witchbeast Tamer",
 		},
 		"baseStats": {
 			"hp": 100,
@@ -101674,6 +101677,7 @@ for (const [id, update] of Object.entries({
 			"0": "Agony Flame",
 			"1": "Insomnia",
 			"H": "Unnerve",
+			"S": "World in Ashes",
 		},
 		"baseStats": {
 			"hp": 75,
@@ -109994,6 +109998,7 @@ for (const [id, update] of Object.entries({
 			"0": "Fur Coat",
 			"1": "Competitive",
 			"H": "Stakeout",
+			"S": "Witchbeast Tamer",
 		},
 		"baseStats": {
 			"hp": 95,
@@ -114836,6 +114841,7 @@ for (const [id, update] of Object.entries({
 			"0": "Strong Jaw",
 			"1": "Whiplash",
 			"H": "Venam's Strike",
+			"S": "Bloodstained Smile",
 		},
 		"baseStats": {
 			"hp": 75,
@@ -116713,6 +116719,7 @@ for (const [id, update] of Object.entries({
 			"0": "Unburden",
 			"1": "Sharpness",
 			"H": "Hisuian Oath",
+			"S": "Bloodstained Smile",
 		},
 		"baseStats": {
 			"hp": 80,
@@ -118934,6 +118941,7 @@ for (const [id, update] of Object.entries({
 			"0": "Technician",
 			"1": "Unburden",
 			"H": "Stakeout",
+			"S": "Witchbeast Tamer",
 		},
 		"baseStats": {
 			"hp": 75,
@@ -120986,6 +120994,7 @@ for (const [id, update] of Object.entries({
 			"0": "Royal Presence",
 			"1": "Queenly Majesty",
 			"H": "Hive Sanctuary",
+			"S": "Witchbeast Tamer",
 		},
 		"baseStats": {
 			"hp": 78,
@@ -122092,7 +122101,7 @@ for (const [id, update] of Object.entries({
 		"abilities": {
 			"0": "Cold Open",
 			"1": "Pressure",
-			"H": "Technician",
+			"H": "Witchbeast Tamer",
 			"S": "Bad Seeds",
 		},
 		"baseStats": {
@@ -128113,6 +128122,7 @@ const CUSTOM_ABILITY_DISPLAY_COMPONENTS: {[id: string]: string[]} = {
 		"whiplash",
 		"strongjaw",
 		"venamsstrike",
+		"bloodstainedsmile",
 	],
 	"apexpredator": [
 		"windrider",
@@ -128383,6 +128393,7 @@ const CUSTOM_ABILITY_DISPLAY_COMPONENTS: {[id: string]: string[]} = {
 	"omenedge": [
 		"sharpness",
 		"beastfang",
+		"bloodstainedsmile",
 	],
 	"dreadmaw": [
 		"hugepower",
@@ -129113,6 +129124,7 @@ const CUSTOM_ABILITY_DISPLAY_COMPONENTS: {[id: string]: string[]} = {
 		"soulsiphon",
 		"flamebody",
 		"berserk",
+		"worldinashes",
 	],
 	"soulheart": [],
 	"highnoon": [
@@ -129214,6 +129226,7 @@ const CUSTOM_ABILITY_DISPLAY_COMPONENTS: {[id: string]: string[]} = {
 		"stakeout",
 		"sharpness",
 		"refrigerate",
+		"witchbeasttamer",
 	],
 	"stakeout": [],
 	"stall": [],
@@ -130945,6 +130958,15 @@ const CUSTOM_ABILITY_DISPLAY_COMPONENTS: {[id: string]: string[]} = {
 	"thundergod": [
 		"static",
 	],
+	"worldinashes": [
+		"infiltrator",
+	],
+	"bloodstainedsmile": [
+		"superluck",
+	],
+	"witchbeasttamer": [
+		"unnerve",
+	],
 };
 // END SERVER WORKING SYNC DISPLAY COMPONENTS
 // BEGIN SERVER WORKING SYNC PASSIVE COMPONENT EXCLUSIONS
@@ -132026,6 +132048,9 @@ const CUSTOM_SHARED_PASSIVE_COMPONENTS: {[id: string]: readonly string[]} = {
 	"sweetresonance": [
 		"selfsufficient",
 	],
+	"worldinashes": [
+		"infiltrator",
+	],
 };
 const CUSTOM_SHARED_PASSIVE_ADDITIONS: {[id: string]: {passive: string; component: string}} = {
 	"orchardbond": {
@@ -132249,7 +132274,7 @@ const CUSTOM_SHARED_PASSIVE_DESCRIPTIONS: {[id: string]: {passive: string; desc:
 	"heavenlychorus": {
 		"passive": "pixilate",
 		"shortDesc": "Sound hits cleanse the team, then guard Altaria and ready a team heal.",
-		"desc": "Includes Cloud Nine, Fluffy and Natural Cure. Each sound attack that damages a foe or its Substitute banks one charge and heals Altaria by 1/16 max HP. The first charge clears Taunt and confusion from Altaria and its active allies and sets Mist for three turns. The second sets Safeguard for three turns. Existing protections keep their timers. At two charges, Altaria takes 20% less damage from opposing special attacks until it uses a damaging sound move. That move has 1.25× power and heals Altaria and its active allies by 1/8 max HP on hit. Charges survive switching. Using the charged attack spends both notes even if it misses or is blocked.",
+		"desc": "Includes Cloud Nine, Fluffy and Natural Cure. Each foe or its Substitute damaged by a sound attack banks one charge per move and heals Altaria by 1/16 max HP. The first charge clears Taunt and confusion from Altaria and its active allies and sets Mist for three turns. The second sets Safeguard for three turns. Existing protections keep their timers. At two charges, Altaria takes 20% less damage from opposing special attacks until it uses a damaging sound move. That move has 1.25× power and heals Altaria and its active allies by 1/8 max HP on hit. Charges survive switching. Using the charged attack spends both notes even if it misses or is blocked.",
 	},
 	"coldlogic": {
 		"passive": "toughclaws",
@@ -132329,7 +132354,7 @@ const CUSTOM_SHARED_PASSIVE_DESCRIPTIONS: {[id: string]: {passive: string; desc:
 	"tremor": {
 		"passive": "levitate",
 		"shortDesc": "Resonance Force + Shield Dust. Sound hits charge a screen break and a guard.",
-		"desc": "Allied sound attacks have 1.5× power and spare allies. Shield Dust blocks secondary effects of incoming attacks. Its damaging sound moves use its higher attacking stat and ignore screens. Dune Echo also adapts its category. Seismic Pressure counts sound attacks that damage opposing HP, once per move. The first heals 1/16 max HP, the second readies the tremor, and the third removes Reflect, Light Screen and Aurora Veil from the first foe hit’s side and grants Aftershock Guard, even without screens. One guard reduces the next opposing attack that damages Flygon by 25% across all hits. Switching clears the guard and banks pressure.",
+		"desc": "Allied sound attacks have 1.5× power and spare allies. Shield Dust blocks secondary effects of incoming attacks. Its damaging sound moves use its higher attacking stat and ignore screens. Dune Echo also adapts its category. Seismic Pressure counts sound attacks that damage opposing HP, once per foe per move. The first heals 1/16 max HP, the second readies the tremor, and the third removes Reflect, Light Screen and Aurora Veil from the first foe hit’s side and grants Aftershock Guard, even without screens. One guard reduces the next opposing attack that damages Flygon by 25% across all hits. Switching clears the guard and banks pressure.",
 	},
 	"windchime": {
 		"passive": "levitate",
@@ -132359,7 +132384,7 @@ const CUSTOM_SHARED_PASSIVE_DESCRIPTIONS: {[id: string]: {passive: string; desc:
 	"voidcraft": {
 		"passive": "elevate",
 		"shortDesc": "Temporal Shift, Shadow Shield and Fairy STAB. Ghost/Fairy hits charge Witch Moon to block healing.",
-		"desc": "Temporal Shift queues a 100-power Future Sight of the user’s primary type on the turn after a damaging move and prevents opposing stat drops. Includes Anticipation. Opposing attacks deal 10% less damage. Remembers each opposing move that hits the holder for the rest of the battle, including across switches. Once per turn, a repeat attack deals half damage and heals 1/4 max HP if the holder survives. The first repeat of a remembered attack after switching back in heals 1/8 instead. A repeat targeted status move is blocked without healing. Each multihit attack counts as one use. Against Ultra Ego and Ultra Instinct, the holder ignores their matchup damage bonuses, protection and positive stat stages they grant. Ultra ability bypass cannot stop the Stars. Fairy attacks gain STAB. Shadow Shield halves attack damage at full HP and protects against hail on Cold Eclipse. Ghost or Fairy attacks that damage opposing HP build Knell once per move, excluding delayed attacks. The first charge heals 1/16 max HP. At two charges, the next Witch Moon hit blocks healing for three turns and restores 1/8 max HP. Switching banks charges.",
+		"desc": "Temporal Shift queues a 100-power Future Sight of the user’s primary type on the turn after a damaging move and prevents opposing stat drops. Includes Anticipation. Opposing attacks deal 10% less damage. Remembers each opposing move that hits the holder for the rest of the battle, including across switches. Once per turn, a repeat attack deals half damage and heals 1/4 max HP if the holder survives. The first repeat of a remembered attack after switching back in heals 1/8 instead. A repeat targeted status move is blocked without healing. Each multihit attack counts as one use. Against Ultra Ego and Ultra Instinct, the holder ignores their matchup damage bonuses, protection and positive stat stages they grant. Ultra ability bypass cannot stop the Stars. Fairy attacks gain STAB. Shadow Shield halves attack damage at full HP and protects against hail on Cold Eclipse. Ghost or Fairy attacks that damage opposing HP build Knell once per foe per move, excluding delayed attacks. The first charge heals 1/16 max HP. At two charges, the next Witch Moon hit blocks healing for three turns and restores 1/8 max HP. Switching banks charges.",
 	},
 	"stormbell": {
 		"passive": "mirrorarmor",
@@ -132368,8 +132393,8 @@ const CUSTOM_SHARED_PASSIVE_DESCRIPTIONS: {[id: string]: {passive: string; desc:
 	},
 	"froststalker": {
 		"passive": "stakeout",
-		"shortDesc": "Sharpness and Refrigerate.",
-		"desc": "Full local Sharpness and Refrigerate.",
+		"shortDesc": "Stakeout + Sharpness + Refrigerate + Witchbeast Tamer. Ice and Dark hits build Cold Snap.",
+		"desc": "Full local Sharpness, Refrigerate and Witchbeast Tamer. Witchbeast Tamer: Unnerve. Beat Up becomes Witchbeast Parade. Hunts the first foe damaged until it faints, even across switches. Deal 20% more and take 20% less against it. Feeding Frenzy counts each foe damaged per attack. First heals 1/8 HP. Second weakens the hunted foe’s next attack by 40%. Next damaging move adds one 40-power adaptive Dark strike. Switching banks progress. With a Tamer, Pride has a 20% burn chance against Hunted foes and Elsa’s slices bypass Reflect against them. A fallen Smile ally grants one Obsession. With all three, the last survivor heals 1/4 HP once.",
 	},
 	"reapersgrip": {
 		"passive": "unaware",
@@ -132393,8 +132418,8 @@ const CUSTOM_SHARED_PASSIVE_DESCRIPTIONS: {[id: string]: {passive: string; desc:
 	},
 	"soulcremation": {
 		"passive": "infiltrator",
-		"shortDesc": "Soul Siphon + Flame Body + Berserk.",
-		"desc": "Combines Soul Siphon, Flame Body and Berserk. Mega Chandelure with active Soul Cremation bypasses Soul Fire's Fire/Ghost attack absorption only. Ordinary type effectiveness and type immunities remain; this grants neither general Mold Breaker nor a damage multiplier. Will-O-Wisp and Soul Fire redirection are unchanged.",
+		"shortDesc": "Soul Siphon + Flame Body + Berserk + World in Ashes.",
+		"desc": "Combines Soul Siphon, Flame Body and Berserk. Mega Chandelure with active Soul Cremation bypasses Soul Fire's Fire/Ghost attack absorption only. Ordinary type effectiveness and type immunities remain; this grants neither general Mold Breaker nor a damage multiplier. Will-O-Wisp and Soul Fire redirection are unchanged. World in Ashes: Infiltrator. Will-O-Wisp becomes Capital Ablaze. Gain one Obsession per foe damaged per move and one per foe burned. Switching banks charges. First heals 1/8 HP, second reduces attack damage by 25%. Third starts The Great Fire once for three turns. Fire moves gain STAB and 30% power, attacks ignore positive defenses. Each turn foes lose 1/16 HP (1/8 if burned). Cannot heal and loses 1/8 HP. Switching ends it. With a Tamer, Pride has a 20% burn chance against Hunted foes and Elsa’s slices bypass Reflect against them. A fallen Smile ally grants one Obsession. With all three, the last survivor heals 1/4 HP once.",
 	},
 	"phantomfist": {
 		"passive": "noguard",
@@ -132573,8 +132598,8 @@ const CUSTOM_SHARED_PASSIVE_DESCRIPTIONS: {[id: string]: {passive: string; desc:
 	},
 	"sirius": {
 		"passive": "rivalmalice",
-		"desc": "Combines Whiplash, Strong Jaw and Venam's Strike. Mega Seviper turns Poison Fang into Drake Fang, an 85-power Dragon bite with separate 30% bad poison and 10% flinch chances. Drake Fang gets Strong Jaw's boost and Venam's Strike's Steel matchup, healing and Heal Block.",
-		"shortDesc": "Whiplash, Strong Jaw and Venam's Strike. Poison Fang becomes Drake Fang.",
+		"desc": "Combines Whiplash, Strong Jaw and Venam's Strike. Mega Seviper turns Poison Fang into Drake Fang, an 85-power Dragon bite with separate 30% bad poison and 10% flinch chances. Drake Fang gets Strong Jaw's boost and Venam's Strike's Steel matchup, healing and Heal Block. Bloodstained Smile: Super Luck. Night Slash becomes Crimson Carve. Slices without existing drain heal 20% of damage, or 1/3 on critical hits. Ignores positive Defense stages against foes below half HP. Once per battle, surviving below 1/4 HP activates Cursed Doll, curing status, restoring 50% max HP and guaranteeing the next slicing crit. With a Tamer, Pride has a 20% burn chance against Hunted foes and Elsa’s slices bypass Reflect against them. A fallen Smile ally grants one Obsession. With all three, the last survivor heals 1/4 HP once.",
+		"shortDesc": "Whiplash, Strong Jaw, Venam’s Strike and Bloodstained Smile. Poison Fang becomes Drake Fang.",
 	},
 };
 // END SERVER WORKING SYNC PASSIVE COMPONENT EXCLUSIONS
@@ -132594,7 +132619,7 @@ Object.assign(CUSTOM_ABILITY_UPDATES, {
 		"name": "Absolute Zero",
 		"num": 10397,
 		"gen": 9,
-		"desc": "On entry, it summons Snow. Moves ignore bypassable opposing abilities. Takes 10% less attack damage, or 32.5% less from super-effective attacks. Whiteout Pressure: Ice or Electric attacks build once per move that damages opposing HP. Switching banks progress. The first heals 1/16 HP. After two charges the next qualifying hit releases the effect. Snow or hail fills both charges. Set a 3-turn Aurora Veil in snow or hail, otherwise start snow.",
+		"desc": "On entry, it summons Snow. Moves ignore bypassable opposing abilities. Takes 10% less attack damage, or 32.5% less from super-effective attacks. Whiteout Pressure: Ice or Electric attacks build once per foe damaged per move. Switching banks progress. The first heals 1/16 HP. After two charges the next qualifying hit releases the effect. Snow or hail fills both charges. Set a 3-turn Aurora Veil in snow or hail, otherwise start snow.",
 		"shortDesc": "Snow Warning + Mold Breaker + Filter. Whiteout: Ice or Electric hits.",
 		"rating": 5,
 		"flags": {
@@ -132756,7 +132781,7 @@ Object.assign(CUSTOM_ABILITY_UPDATES, {
 		"name": "Adaptive Core",
 		"num": 10417,
 		"gen": 9,
-		"desc": "Download grants an attacking-stat boost on entry and a critical hit on its first damaging move. Defragment raises a defense on entry and locks onto active foes. Laser Focus and Lock-On are once per battle unless rearmed. Retains their field effects. Reboot Pressure: Any damaging attacks build once per move that damages opposing HP. Switching banks progress. Two attacks rearm Download’s Laser Focus and Defragment’s Lock-On for the next entry.",
+		"desc": "Download grants an attacking-stat boost on entry and a critical hit on its first damaging move. Defragment raises a defense on entry and locks onto active foes. Laser Focus and Lock-On are once per battle unless rearmed. Retains their field effects. Reboot Pressure: Any damaging attacks build once per foe damaged per move. Switching banks progress. Two attacks rearm Download’s Laser Focus and Defragment’s Lock-On for the next entry.",
 		"shortDesc": "Download + Defragment. Reboot: Any damaging hits.",
 		"rating": 5,
 		"flags": {
@@ -133045,7 +133070,7 @@ Object.assign(CUSTOM_ABILITY_UPDATES, {
 		"name": "Alchemist Sight",
 		"num": 34171,
 		"gen": 9,
-		"desc": "An opposing stat drop raises Sp. Atk by 2. On Chessboard, Competitive instead increases move power as HP falls. Attacks have +1 critical-hit stage. Fracture Pressure counts Psychic attacks that damage opposing HP, once per move. The first heals 1/16 max HP. While charged, special Psychic moves ignore positive defensive stages. The second readies the fracture. The third breaks Light Screen and Aurora Veil on the first foe hit’s side after damage and lowers that foe’s Defense and Sp. Def by one stage if it survives. Charges survive switching.",
+		"desc": "An opposing stat drop raises Sp. Atk by 2. On Chessboard, Competitive instead increases move power as HP falls. Attacks have +1 critical-hit stage. Fracture Pressure counts Psychic attacks that damage opposing HP, once per foe per move. The first heals 1/16 max HP. While charged, special Psychic moves ignore positive defensive stages. The second readies the fracture. The third breaks Light Screen and Aurora Veil on the first foe hit’s side after damage and lowers that foe’s Defense and Sp. Def by one stage if it survives. Charges survive switching.",
 		"shortDesc": "Competitive + Super Luck. Psychic hits charge a screen break and defensive drops.",
 		"rating": 4,
 		"flags": {},
@@ -133055,7 +133080,7 @@ Object.assign(CUSTOM_ABILITY_UPDATES, {
 		"name": "Alchemist Surge",
 		"num": 10255,
 		"gen": 9,
-		"desc": "Status moves gain +1 priority. Opposing Dark types block Prankster moves except on Bewitched Woods. Allies take 25% less attack damage. Ward Pressure counts Psychic attacks that damage opposing HP, once per move. The first heals 1/16 max HP. While charged, opposing Sp. Atk drops are blocked on the holder. The second readies the ward. The third heals all active teammates and the user by 1/8 each and sets Reflect for three turns if absent. Charges survive switching.",
+		"desc": "Status moves gain +1 priority. Opposing Dark types block Prankster moves except on Bewitched Woods. Allies take 25% less attack damage. Ward Pressure counts Psychic attacks that damage opposing HP, once per foe per move. The first heals 1/16 max HP. While charged, opposing Sp. Atk drops are blocked on the holder. The second readies the ward. The third heals all active teammates and the user by 1/8 each and sets Reflect for three turns if absent. Charges survive switching.",
 		"shortDesc": "Prankster + Friend Guard. Psychic hits charge team healing and Reflect.",
 		"rating": 4,
 		"flags": {},
@@ -133518,7 +133543,7 @@ Object.assign(CUSTOM_ABILITY_UPDATES, {
 		"name": "Aegis Flame",
 		"num": 10034,
 		"gen": 9,
-		"desc": "Magic Guard prevents indirect damage and Magician can take an item after a damaging hit. Once per turn, damaging a foe with a major status or Curse, or lowering its Attack/Sp. Atk with Mystical Fire or Hexfire, builds 1 Hex Pressure. At 1/2, raises Delphox’s higher Attack or Sp. Atk by 1 and heals 1/16 max HP; at 2/2, raises Speed by 1 and heals 1/16. The next special Fire, Psychic or Ghost move gains 1.3× power. A full-pressure Hexfire lowers the target’s higher Attack or Sp. Atk by 2 instead of 1. When the boosted move deals damage, it spends both charges, removes the stat stages Hex Pressure granted and heals 1/8 max HP. Charges persist through switching, but stat boosts reset normally.",
+		"desc": "Magic Guard prevents indirect damage and Magician can take an item after a damaging hit. Once per foe per move, damaging a foe with a major status or Curse, or lowering its Attack/Sp. Atk with Mystical Fire or Hexfire, builds 1 Hex Pressure. At 1/2, raises Delphox’s higher Attack or Sp. Atk by 1 and heals 1/16 max HP; at 2/2, raises Speed by 1 and heals 1/16. The next special Fire, Psychic or Ghost move gains 1.3× power. A full-pressure Hexfire lowers the target’s higher Attack or Sp. Atk by 2 instead of 1. When the boosted move deals damage, it spends both charges, removes the stat stages Hex Pressure granted and heals 1/8 max HP. Charges persist through switching, but stat boosts reset normally.",
 		"shortDesc": "Statused foes and Mystical Fire/Hexfire stat drops charge Hex Pressure for boosts and healing.",
 		"rating": 5,
 		"flags": {
@@ -134055,6 +134080,16 @@ Object.assign(CUSTOM_ABILITY_UPDATES, {
 		},
 		"isNonstandard": null,
 	},
+	"bloodstainedsmile": {
+		"name": "Bloodstained Smile",
+		"num": 33985,
+		"gen": 9,
+		"desc": "Super Luck. Night Slash becomes Crimson Carve. Slices without existing drain heal 20% of damage, or 1/3 on critical hits. Ignores positive Defense stages against foes below half HP. Once per battle, surviving below 1/4 HP activates Cursed Doll, curing status, restoring 50% max HP and guaranteeing the next slicing crit. With a Tamer, Pride has a 20% burn chance against Hunted foes and Elsa’s slices bypass Reflect against them. A fallen Smile ally grants one Obsession. With all three, the last survivor heals 1/4 HP once.",
+		"shortDesc": "Super Luck. Slices drain 20% or 1/3 on crits. Once below 25% HP, heals half and cures status.",
+		"rating": 4,
+		"flags": {},
+		"isNonstandard": null,
+	},
 	"bloomingsun": {
 		"name": "Verdant Eruption",
 		"num": 10182,
@@ -134071,7 +134106,7 @@ Object.assign(CUSTOM_ABILITY_UPDATES, {
 		"name": "Bog Body",
 		"num": 10315,
 		"gen": 9,
-		"desc": "Airborne: immune to Ground attacks, Spikes, Toxic Spikes, Sticky Web and Arena Trap unless grounded. Thousand Arrows can still hit. Absorbs Water moves for 1/4 max HP; incoming Fire moves have 1.25x power. Effective rain heals 1/8 HP per turn; sun costs 1/8. Field healing per turn: 1/16 on Underwater, Swamp, Misty or grounded Water Surface; 1/8 when grounded and Poison-type on Murkwater. Corrosive Mist heals Poison types by 1/8 but damages non-Steel others by 1/8. Desert costs 1/8 HP per turn. Incoming Fire and Ice attacks also use half the attacker's offensive stat. Capacitor Pressure: Electric or Water attacks build once per move that damages opposing HP. Switching banks progress. The first heals 1/16 HP. After two charges the next qualifying hit releases the effect. Paralyze the foe and heal 1/8 HP.",
+		"desc": "Airborne: immune to Ground attacks, Spikes, Toxic Spikes, Sticky Web and Arena Trap unless grounded. Thousand Arrows can still hit. Absorbs Water moves for 1/4 max HP; incoming Fire moves have 1.25x power. Effective rain heals 1/8 HP per turn; sun costs 1/8. Field healing per turn: 1/16 on Underwater, Swamp, Misty or grounded Water Surface; 1/8 when grounded and Poison-type on Murkwater. Corrosive Mist heals Poison types by 1/8 but damages non-Steel others by 1/8. Desert costs 1/8 HP per turn. Incoming Fire and Ice attacks also use half the attacker's offensive stat. Capacitor Pressure: Electric or Water attacks build once per foe damaged per move. Switching banks progress. The first heals 1/16 HP. After two charges the next qualifying hit releases the effect. Paralyze the foe and heal 1/8 HP.",
 		"shortDesc": "Rain/field healing; Fire/Ice protection with Dry Skin's Fire penalty.",
 		"rating": 4,
 		"flags": {
@@ -135302,7 +135337,7 @@ Object.assign(CUSTOM_ABILITY_UPDATES, {
 		"name": "Cursed Marionette",
 		"num": 10104,
 		"gen": 9,
-		"desc": "Once per entry per foe, a successful status move curses that foe. This Curse deals 1/8 max HP each turn. Attacks deal 1.3x damage to cursed foes. On entry and opposing switch-ins, reveals foes' Illusions and a super-effective or OHKO move. Takes 25% less damage from the latest warned move until switching out, excluding OHKO moves. On Psychic Terrain, gains +2 Sp. Atk for each foe with no threat. Includes Anticipation. Opposing attacks deal 10% less damage. Remembers each opposing move that hits the holder for the rest of the battle, including across switches. Once per turn, a repeat attack deals half damage and heals 1/4 max HP if the holder survives. The first repeat of a remembered attack after switching back in heals 1/8 instead. A repeat targeted status move is blocked without healing. Each multihit attack counts as one use. Against Ultra Ego and Ultra Instinct, the holder ignores their matchup damage bonuses, protection and positive stat stages they grant. Ultra ability bypass cannot stop the Stars. Grudge Pressure: Ghost or Normal attacks build once per move that damages opposing HP. Switching banks progress. The first heals 1/16 HP. After two charges the next qualifying hit releases the effect. A cursed foe fills both charges. Curse the foe or disable its last move if already cursed.",
+		"desc": "Once per entry per foe, a successful status move curses that foe. This Curse deals 1/8 max HP each turn. Attacks deal 1.3x damage to cursed foes. On entry and opposing switch-ins, reveals foes' Illusions and a super-effective or OHKO move. Takes 25% less damage from the latest warned move until switching out, excluding OHKO moves. On Psychic Terrain, gains +2 Sp. Atk for each foe with no threat. Includes Anticipation. Opposing attacks deal 10% less damage. Remembers each opposing move that hits the holder for the rest of the battle, including across switches. Once per turn, a repeat attack deals half damage and heals 1/4 max HP if the holder survives. The first repeat of a remembered attack after switching back in heals 1/8 instead. A repeat targeted status move is blocked without healing. Each multihit attack counts as one use. Against Ultra Ego and Ultra Instinct, the holder ignores their matchup damage bonuses, protection and positive stat stages they grant. Ultra ability bypass cannot stop the Stars. Grudge Pressure: Ghost or Normal attacks build once per foe damaged per move. Switching banks progress. The first heals 1/16 HP. After two charges the next qualifying hit releases the effect. A cursed foe fills both charges. Curse the foe or disable its last move if already cursed.",
 		"shortDesc": "Misaligned Stars. First status hit per foe each entry curses it; 1.3× damage to cursed foes.",
 		"rating": 4,
 		"flags": {},
@@ -135572,7 +135607,7 @@ Object.assign(CUSTOM_ABILITY_UPDATES, {
 		"name": "Desert Shell",
 		"num": 10267,
 		"gen": 9,
-		"desc": "Combines Skill Link and Sand Stream, including their field effects. Sandwall Pressure: Ground or Bug attacks build once per move that damages opposing HP. Switching banks progress. The first heals 1/16 HP. After two charges the next qualifying hit releases the effect. Sandstorm fills both charges. Set a 3-turn Reflect and heal 1/8 HP in sand, otherwise start sandstorm.",
+		"desc": "Combines Skill Link and Sand Stream, including their field effects. Sandwall Pressure: Ground or Bug attacks build once per foe damaged per move. Switching banks progress. The first heals 1/16 HP. After two charges the next qualifying hit releases the effect. Sandstorm fills both charges. Set a 3-turn Reflect and heal 1/8 HP in sand, otherwise start sandstorm.",
 		"shortDesc": "Skill Link + Sand Stream. Sandwall: Ground or Bug hits.",
 		"rating": 5,
 		"flags": {
@@ -135995,7 +136030,7 @@ Object.assign(CUSTOM_ABILITY_UPDATES, {
 		"name": "Dune Carver",
 		"num": 12065,
 		"gen": 9,
-		"desc": "Physical attacks deal 20% less damage. Successful slicing attacks clear entry hazards from its side, including hits against a Substitute. Fault Line Pressure: Ground, Dragon or slicing attacks build once per move that damages opposing HP. Switching banks progress. The first heals 1/16 HP. After two charges the next qualifying hit releases the effect. Remove screens, lower Defense by one stage and heal 1/8 HP.",
+		"desc": "Physical attacks deal 20% less damage. Successful slicing attacks clear entry hazards from its side, including hits against a Substitute. Fault Line Pressure: Ground, Dragon or slicing attacks build once per foe damaged per move. Switching banks progress. The first heals 1/16 HP. After two charges the next qualifying hit releases the effect. Remove screens, lower Defense by one stage and heal 1/8 HP.",
 		"shortDesc": "Takes 20% less physical damage. Slicing hits clear hazards from its side.",
 		"rating": 4,
 		"flags": {
@@ -136392,7 +136427,7 @@ Object.assign(CUSTOM_ABILITY_UPDATES, {
 		"name": "Envious Shadow",
 		"num": 10198,
 		"gen": 9,
-		"desc": "Void Veil grants Ground and allied attack immunity, protection from Gravity and access to beneficial terrain. Misaligned Stars scouts threats and remembers opposing moves across switches. Includes Anticipation. Opposing attacks deal 10% less damage. Remembers each opposing move that hits the holder for the rest of the battle, including across switches. Once per turn, a repeat attack deals half damage and heals 1/4 max HP if the holder survives. The first repeat of a remembered attack after switching back in heals 1/8 instead. A repeat targeted status move is blocked without healing. Each multihit attack counts as one use. Against Ultra Ego and Ultra Instinct, the holder ignores their matchup damage bonuses, protection and positive stat stages they grant. Ultra ability bypass cannot stop the Stars. Dark or Fairy attacks that damage opposing HP build Envy once per move. The first charge heals 1/16 max HP. At two charges, the next Void Volley hit steals one stage from the foe’s more boosted offense (Attack on ties), or lowers Sp. Atk by one if neither is boosted. Switching banks charges. Sky Fold includes Wind Power. The first single-target non-contact hit deals 40% less damage. The next attack ignores screens and defensive boosts. Psychic becomes Thin Ice Breaker, targeting the lower defense. When empowered it breaks screens and rises from 90 to 110 BP. After two turns a Flying or Psychic hit restores the guard.",
+		"desc": "Void Veil grants Ground and allied attack immunity, protection from Gravity and access to beneficial terrain. Misaligned Stars scouts threats and remembers opposing moves across switches. Includes Anticipation. Opposing attacks deal 10% less damage. Remembers each opposing move that hits the holder for the rest of the battle, including across switches. Once per turn, a repeat attack deals half damage and heals 1/4 max HP if the holder survives. The first repeat of a remembered attack after switching back in heals 1/8 instead. A repeat targeted status move is blocked without healing. Each multihit attack counts as one use. Against Ultra Ego and Ultra Instinct, the holder ignores their matchup damage bonuses, protection and positive stat stages they grant. Ultra ability bypass cannot stop the Stars. Dark or Fairy attacks that damage opposing HP build Envy once per foe per move. The first charge heals 1/16 max HP. At two charges, the next Void Volley hit steals one stage from the foe’s more boosted offense (Attack on ties), or lowers Sp. Atk by one if neither is boosted. Switching banks charges. Sky Fold includes Wind Power. The first single-target non-contact hit deals 40% less damage. The next attack ignores screens and defensive boosts. Psychic becomes Thin Ice Breaker, targeting the lower defense. When empowered it breaks screens and rises from 90 to 110 BP. After two turns a Flying or Psychic hit restores the guard.",
 		"shortDesc": "Sky Fold, Void Veil and Misaligned Stars. Dark/Fairy hits charge Void Volley.",
 		"rating": 4.5,
 		"flags": {
@@ -136593,7 +136628,7 @@ Object.assign(CUSTOM_ABILITY_UPDATES, {
 		"name": "Family Guardian",
 		"num": 11451,
 		"gen": 9,
-		"desc": "Friend Guard reduces damage to other allies by 25%; full local Healer gives each adjacent statused ally a 30% chance to be cured each turn. Once per genuine entry, after the user or an adjacent ally survives an opposing whole damaging attack that takes it from above half HP to half HP or less, it heals 1/4 of its max HP after all hits. One shared budget is spent only when healing succeeds. Heal Block prevents healing; residual damage, friendly fire and Substitute-only damage do not qualify. Ability restarts do not refresh the budget. Kinship Pressure: Normal or Fighting attacks build once per move that damages opposing HP. Switching banks progress. The first heals 1/16 HP. After two charges the next qualifying hit releases the effect. Heal the user and its active allies by 1/6 HP and clear their major status.",
+		"desc": "Friend Guard reduces damage to other allies by 25%; full local Healer gives each adjacent statused ally a 30% chance to be cured each turn. Once per genuine entry, after the user or an adjacent ally survives an opposing whole damaging attack that takes it from above half HP to half HP or less, it heals 1/4 of its max HP after all hits. One shared budget is spent only when healing succeeds. Heal Block prevents healing; residual damage, friendly fire and Substitute-only damage do not qualify. Ability restarts do not refresh the budget. Kinship Pressure: Normal or Fighting attacks build once per foe damaged per move. Switching banks progress. The first heals 1/16 HP. After two charges the next qualifying hit releases the effect. Heal the user and its active allies by 1/6 HP and clear their major status.",
 		"shortDesc": "Friend Guard + Healer; once/entry heals self or a nearby ally 1/4 HP after crossing half HP.",
 		"rating": 4,
 		"flags": {
@@ -137029,8 +137064,8 @@ Object.assign(CUSTOM_ABILITY_UPDATES, {
 		"name": "Frost Stalker",
 		"num": 11096,
 		"gen": 9,
-		"desc": "Attacks use double the offensive stat against targets that entered this turn. Slicing moves have 1.5x power, except on Cold Eclipse. Eligible Normal moves become Ice and have 1.2x power, or 1.5x on Icy and Snowy Mountain. Excludes moves whose type is set by their own effect, damaging Z-Moves and Terastallized Tera Blast. Doubles attacking stats against foes that just entered battle. Slicing moves have 1.5x power except on Cold Eclipse. Eligible Normal moves become Ice with 1.2x power, or 1.5x on Icy and Snowy Mountain fields. Cold Snap Pressure: Ice or Dark attacks build once per move that damages opposing HP. Switching banks progress. The first heals 1/16 HP. After two charges the next qualifying hit releases the effect. Lower Speed by one stage and block healing for 3 turns.",
-		"shortDesc": "Attacks use double the offensive stat against targets that entered this turn.",
+		"desc": "Attacks use double the offensive stat against targets that entered this turn. Slicing moves have 1.5x power, except on Cold Eclipse. Eligible Normal moves become Ice and have 1.2x power, or 1.5x on Icy and Snowy Mountain. Excludes moves whose type is set by their own effect, damaging Z-Moves and Terastallized Tera Blast. Doubles attacking stats against foes that just entered battle. Slicing moves have 1.5x power except on Cold Eclipse. Eligible Normal moves become Ice with 1.2x power, or 1.5x on Icy and Snowy Mountain fields. Cold Snap Pressure: Ice or Dark attacks build once per foe damaged per move. Switching banks progress. The first heals 1/16 HP. After two charges the next qualifying hit releases the effect. Lower Speed by one stage and block healing for 3 turns. Witchbeast Tamer: Unnerve. Beat Up becomes Witchbeast Parade. Hunts the first foe damaged until it faints, even across switches. Deal 20% more and take 20% less against it. Feeding Frenzy counts each foe damaged per attack. First heals 1/8 HP. Second weakens the hunted foe’s next attack by 40%. Next damaging move adds one 40-power adaptive Dark strike. Switching banks progress. With a Tamer, Pride has a 20% burn chance against Hunted foes and Elsa’s slices bypass Reflect against them. A fallen Smile ally grants one Obsession. With all three, the last survivor heals 1/4 HP once.",
+		"shortDesc": "Stakeout + Sharpness + Refrigerate + Witchbeast Tamer. Ice and Dark hits build Cold Snap.",
 		"rating": 5,
 		"flags": {},
 		"isNonstandard": null,
@@ -137826,7 +137861,7 @@ Object.assign(CUSTOM_ABILITY_UPDATES, {
 		"name": "Heavenly Chorus",
 		"num": 10115,
 		"gen": 9,
-		"desc": "Takes half contact damage and double Fire damage; contact Fire attacks deal normal damage. Switching out cures status and heals 1/8 max HP only if a status was cured. Bewitched Woods cures status at turn end without this heal. Each sound attack that damages a foe or its Substitute banks one charge and heals Altaria by 1/16 max HP. The first charge clears Taunt and confusion from Altaria and its active allies and sets Mist for three turns. The second sets Safeguard for three turns. Existing protections keep their timers. At two charges, Altaria takes 20% less damage from opposing special attacks until it uses a damaging sound move. That move has 1.25× power and heals Altaria and its active allies by 1/8 max HP on hit. Charges survive switching. A charged attack spends both even if it misses or is blocked.",
+		"desc": "Takes half contact damage and double Fire damage; contact Fire attacks deal normal damage. Switching out cures status and heals 1/8 max HP only if a status was cured. Bewitched Woods cures status at turn end without this heal. Each foe or its Substitute damaged by a sound attack banks one charge per move and heals Altaria by 1/16 max HP. The first charge clears Taunt and confusion from Altaria and its active allies and sets Mist for three turns. The second sets Safeguard for three turns. Existing protections keep their timers. At two charges, Altaria takes 20% less damage from opposing special attacks until it uses a damaging sound move. That move has 1.25× power and heals Altaria and its active allies by 1/8 max HP on hit. Charges survive switching. A charged attack spends both even if it misses or is blocked.",
 		"shortDesc": "Sound hits clear Taunt and confusion, then guard against special attacks and ready a team heal.",
 		"rating": 5,
 		"flags": {
@@ -137838,7 +137873,7 @@ Object.assign(CUSTOM_ABILITY_UPDATES, {
 		"name": "Heavy Artillery",
 		"num": 10383,
 		"gen": 9,
-		"desc": "Ignores target Defense/Sp. Def/evasion stages when attacking, and attacker Attack/Defense/Sp. Atk/accuracy stages when defending. Reveals opposing Illusions on entry. Damaging pulse and bullet moves have double power and hit all foes in Doubles and Free-for-All. In Free-for-All, the designated primary target takes full damage and other foes take half their otherwise-calculated damage; protection or immunity of the primary does not promote another target. If no valid primary is supplied, the first active foe in side order is selected. Positive opposing pulse/bullet HP damage breaks that side's Reflect, Light Screen, Aurora Veil, Atlantis Wall and Arenite Wall. Starts Neutral with no defensive contribution. At the end of a turn without executing a damaging move, becomes Loaded: +1 effective Defense and Sp. Def stage. Any damaging move reaching execution becomes Fired before hit resolution: -1 effective Defense and Sp. Def stage, including misses, protection and immunity. Each state replaces the previous state and never stacks. Ordinary boosts remain separate; effective stages stay within -6 to +6. Status moves, charging, recharge and inability to act count as idle turns. Switching, Haze, Clear Smog, defensive stage replacement and ability replacement clear the state to Neutral. Simple and Contrary do not alter these contributions. Suppression pauses the contribution and prevents loading; an existing state still becomes Fired when attacking. No screen removal on Substitute-only damage or failed hits. Salvo Pressure: Pulse or bullet attacks build once per move that damages opposing HP. Switching banks progress. The first heals 1/16 HP. After two charges the next qualifying hit releases the effect. Lower the foe’s higher attacking stat by one stage and heal 1/8 HP. Includes Maximum Output and Inner Focus. Artillery uses its stronger 2x multiplier without stacking. Focus Blast becomes Granite Blast.",
+		"desc": "Ignores target Defense/Sp. Def/evasion stages when attacking, and attacker Attack/Defense/Sp. Atk/accuracy stages when defending. Reveals opposing Illusions on entry. Damaging pulse and bullet moves have double power and hit all foes in Doubles and Free-for-All. In Free-for-All, the designated primary target takes full damage and other foes take half their otherwise-calculated damage; protection or immunity of the primary does not promote another target. If no valid primary is supplied, the first active foe in side order is selected. Positive opposing pulse/bullet HP damage breaks that side's Reflect, Light Screen, Aurora Veil, Atlantis Wall and Arenite Wall. Starts Neutral with no defensive contribution. At the end of a turn without executing a damaging move, becomes Loaded: +1 effective Defense and Sp. Def stage. Any damaging move reaching execution becomes Fired before hit resolution: -1 effective Defense and Sp. Def stage, including misses, protection and immunity. Each state replaces the previous state and never stacks. Ordinary boosts remain separate; effective stages stay within -6 to +6. Status moves, charging, recharge and inability to act count as idle turns. Switching, Haze, Clear Smog, defensive stage replacement and ability replacement clear the state to Neutral. Simple and Contrary do not alter these contributions. Suppression pauses the contribution and prevents loading; an existing state still becomes Fired when attacking. No screen removal on Substitute-only damage or failed hits. Salvo Pressure: Pulse or bullet attacks build once per foe damaged per move. Switching banks progress. The first heals 1/16 HP. After two charges the next qualifying hit releases the effect. Lower the foe’s higher attacking stat by one stage and heal 1/8 HP. Includes Maximum Output and Inner Focus. Artillery uses its stronger 2x multiplier without stacking. Focus Blast becomes Granite Blast.",
 		"shortDesc": "Unaware and custom pulse/bullet artillery. Salvo: Pulse or bullet hits.",
 		"rating": 5,
 		"flags": {
@@ -137862,7 +137897,7 @@ Object.assign(CUSTOM_ABILITY_UPDATES, {
 		"name": "Helios",
 		"num": 10402,
 		"gen": 9,
-		"desc": "On entry, it summons harsh sunlight. Its moves ignore opposing Abilities. Berserk raises Attack and Sp. Atk by 1 when an attack crosses half HP. On Dragon's Den, its higher Attack or Sp. Atk rises by 1 on entry and by 2 on crossing half HP. Swift Swim doubles its Speed in rain, Water Surface, Murkwater Surface, Underwater, or Midnight Zone. Sunflare Pressure: Fire or Dragon attacks build once per move that damages opposing HP. Switching banks progress. The first heals 1/16 HP. After two charges the next qualifying hit releases the effect. Sun fills both charges. Burn the foe and heal 1/8 HP in sun, otherwise start sun.",
+		"desc": "On entry, it summons harsh sunlight. Its moves ignore opposing Abilities. Berserk raises Attack and Sp. Atk by 1 when an attack crosses half HP. On Dragon's Den, its higher Attack or Sp. Atk rises by 1 on entry and by 2 on crossing half HP. Swift Swim doubles its Speed in rain, Water Surface, Murkwater Surface, Underwater, or Midnight Zone. Sunflare Pressure: Fire or Dragon attacks build once per foe damaged per move. Switching banks progress. The first heals 1/16 HP. After two charges the next qualifying hit releases the effect. Sun fills both charges. Burn the foe and heal 1/8 HP in sun, otherwise start sun.",
 		"shortDesc": "On entry, it summons harsh sunlight. Its moves ignore opposing Abilities.",
 		"rating": 5,
 		"flags": {},
@@ -137872,7 +137907,7 @@ Object.assign(CUSTOM_ABILITY_UPDATES, {
 		"name": "Hellfire Eclipse",
 		"num": 10100,
 		"gen": 9,
-		"desc": "Dark Aura boosts all damaging Dark moves by 4/3, or multiplies them by 0.75 with Aura Break; multiple users do not stack. Immune to hail damage on Cold Eclipse. After a Fire or Dark move damages a foe directly, blocks healing for 2 turns and has a 30% chance to burn. Rolls once per damaged foe per move. Hellfire Pressure: Fire or Dark attacks build once per move that damages opposing HP. Switching banks progress. The first heals 1/16 HP. After two charges the next qualifying hit releases the effect. Sun or hitting a burned foe fills both charges. The payoff burns the foe or heals 1/4 HP if already burned. Void Mega also accelerates in New World.",
+		"desc": "Dark Aura boosts all damaging Dark moves by 4/3, or multiplies them by 0.75 with Aura Break; multiple users do not stack. Immune to hail damage on Cold Eclipse. After a Fire or Dark move damages a foe directly, blocks healing for 2 turns and has a 30% chance to burn. Rolls once per damaged foe per move. Hellfire Pressure: Fire or Dark attacks build once per foe damaged per move. Switching banks progress. The first heals 1/16 HP. After two charges the next qualifying hit releases the effect. Sun or hitting a burned foe fills both charges. The payoff burns the foe or heals 1/4 HP if already burned. Void Mega also accelerates in New World.",
 		"shortDesc": "Dark Aura + Agony Flame. Hellfire: Fire or Dark hits.",
 		"rating": 4.5,
 		"flags": {},
@@ -138579,7 +138614,7 @@ Object.assign(CUSTOM_ABILITY_UPDATES, {
 		"name": "Iron Vise",
 		"num": 10283,
 		"gen": 9,
-		"desc": "Contact moves have 1.3x power. Once per switch-in, the first opposing direct hit deals 25% less damage and lowers the attacker's Attack by 1 stage. Multi-hit moves spend this protection on the first hit. Reforge Pressure: Bug or Steel attacks build once per move that damages opposing HP. Switching banks progress. The first heals 1/16 HP. After two charges the next qualifying hit releases the effect. Heal 1/4 HP and clear burn.",
+		"desc": "Contact moves have 1.3x power. Once per switch-in, the first opposing direct hit deals 25% less damage and lowers the attacker's Attack by 1 stage. Multi-hit moves spend this protection on the first hit. Reforge Pressure: Bug or Steel attacks build once per foe damaged per move. Switching banks progress. The first heals 1/16 HP. After two charges the next qualifying hit releases the effect. Heal 1/4 HP and clear burn.",
 		"shortDesc": "Tough Claws + Decoy Pincers. Reforge: Bug or Steel hits.",
 		"rating": 4.5,
 		"flags": {},
@@ -140330,8 +140365,8 @@ Object.assign(CUSTOM_ABILITY_UPDATES, {
 		"name": "Omen Edge",
 		"num": 10102,
 		"gen": 9,
-		"desc": "Sharpness boosts slicing moves by 1.5x outside Cold Eclipse. Beast Fang makes physical bites and slices target the weaker defense and deal super-effective damage with a 1.3x bonus against Dragons. Two physical biting or slicing attacks that damage opposing HP ready Ill Omen. The next such hit on a surviving foe applies Embargo for two turns and marks its slot. At the end of the following turn, a 60-power physical Steel hit strikes the occupant. Switching banks charges. A pending future attack in that slot preserves the charge. On fainting, its own pending omen becomes a 140-power physical Doom Desire with the same deadline. Other opposing slots receive its usual Doom Desire or delay an existing future attack by two turns.",
-		"shortDesc": "Sharpness + Beast Fang. Bites and slices ready Embargo and a delayed Steel hit.",
+		"desc": "Sharpness boosts slicing moves by 1.5x outside Cold Eclipse. Beast Fang makes physical bites and slices target the weaker defense and deal super-effective damage with a 1.3x bonus against Dragons. Two physical biting or slicing attacks that damage opposing HP ready Ill Omen. The next such hit on a surviving foe applies Embargo for two turns and marks its slot. At the end of the following turn, a 60-power physical Steel hit strikes the occupant. Switching banks charges. A pending future attack in that slot preserves the charge. On fainting, its own pending omen becomes a 140-power physical Doom Desire with the same deadline. Other opposing slots receive its usual Doom Desire or delay an existing future attack by two turns. Bloodstained Smile: Super Luck. Night Slash becomes Crimson Carve. Slices without existing drain heal 20% of damage, or 1/3 on critical hits. Ignores positive Defense stages against foes below half HP. Once per battle, surviving below 1/4 HP activates Cursed Doll, curing status, restoring 50% max HP and guaranteeing the next slicing crit. With a Tamer, Pride has a 20% burn chance against Hunted foes and Elsa’s slices bypass Reflect against them. A fallen Smile ally grants one Obsession. With all three, the last survivor heals 1/4 HP once.",
+		"shortDesc": "Sharpness + Beast Fang + Bloodstained Smile. Bites and slices ready Ill Omen.",
 		"rating": 4,
 		"flags": {
 			"breakable": 1,
@@ -140809,7 +140844,7 @@ Object.assign(CUSTOM_ABILITY_UPDATES, {
 		"name": "Phalanx Form",
 		"num": 10284,
 		"gen": 9,
-		"desc": "Eligible single-target attacks hit three times. In singles and doubles, native variable multi-hit moves use their maximum hit count, keeping native per-hit accuracy and damage. Remaining native hits can continue into another living opposing active Pokemon after a KO at 70% damage. Excludes non-FFA spread, charge, delayed, Z/Max and extra-hit-barred moves. Follow-ups deal 30% damage, retargeting another living opposing active Pokemon after a KO. In FFA, single-target moves hit all foes at 1.3x power; spread moves hit all foes three times with 30% follow-ups. Full-power spread stays full power. Moves have 1.2x power on Dragon's Den. Allies take 25% less attack damage; this does not protect the holder. Prevents critical hits and takes 20% less attack damage. Gains +1 Defense on Fairy Tale entry and +2 Defense when a foe lowers its stats.Cannot be trapped. Formation Pressure: Fighting or Steel attacks build once per move that damages opposing HP. Switching banks progress. The first heals 1/16 HP. After two charges the next qualifying hit releases the effect. Set Reflect for 3 turns and clear the user’s Defense and Sp. Def drops.",
+		"desc": "Eligible single-target attacks hit three times. In singles and doubles, native variable multi-hit moves use their maximum hit count, keeping native per-hit accuracy and damage. Remaining native hits can continue into another living opposing active Pokemon after a KO at 70% damage. Excludes non-FFA spread, charge, delayed, Z/Max and extra-hit-barred moves. Follow-ups deal 30% damage, retargeting another living opposing active Pokemon after a KO. In FFA, single-target moves hit all foes at 1.3x power; spread moves hit all foes three times with 30% follow-ups. Full-power spread stays full power. Moves have 1.2x power on Dragon's Den. Allies take 25% less attack damage; this does not protect the holder. Prevents critical hits and takes 20% less attack damage. Gains +1 Defense on Fairy Tale entry and +2 Defense when a foe lowers its stats.Cannot be trapped. Formation Pressure: Fighting or Steel attacks build once per foe damaged per move. Switching banks progress. The first heals 1/16 HP. After two charges the next qualifying hit releases the effect. Set Reflect for 3 turns and clear the user’s Defense and Sp. Def drops.",
 		"shortDesc": "Hydra Bond, Friend Guard, Battle Armor and trap escape. Formation: Fighting or Steel hits.",
 		"rating": 4.5,
 		"flags": {},
@@ -141796,7 +141831,7 @@ Object.assign(CUSTOM_ABILITY_UPDATES, {
 		"name": "Razor Current",
 		"num": 10153,
 		"gen": 9,
-		"desc": "Biting moves have 1.5× power. Contact attackers lose 1/8 max HP. Water- and Dark-type attacks that damage a foe or its Substitute build Bloodwake. Each charge heals 1/16 max HP. While charged, opposing positive-priority attacks deal 25% less damage. At full charge it also cannot flinch and readies the next damaging bite to summon rain for 5 turns if it hits a foe or its Substitute. Using that bite spends the charges. Switching banks charges. After spending them, the holder circles through the next two turns, even on the bench. A successful release grants Feeding Current during that cooldown: subsequent bites heal 1/4 of the HP damage they deal to foes. A charged attack spends both even if it misses or is blocked.",
+		"desc": "Biting moves have 1.5× power. Contact attackers lose 1/8 max HP. Water- and Dark-type attacks build Bloodwake once per foe or its Substitute damaged per move. Each charge heals 1/16 max HP. While charged, opposing positive-priority attacks deal 25% less damage. At full charge it also cannot flinch and readies the next damaging bite to summon rain for 5 turns if it hits a foe or its Substitute. Using that bite spends the charges. Switching banks charges. After spending them, the holder circles through the next two turns, even on the bench. A successful release grants Feeding Current during that cooldown: subsequent bites heal 1/4 of the HP damage they deal to foes. A charged attack spends both even if it misses or is blocked.",
 		"shortDesc": "Strong Jaw + Rough Skin. Two Water/Dark hits charge a bite that calls rain. Two-turn cooldown.",
 		"rating": 4,
 		"flags": {},
@@ -142197,7 +142232,7 @@ Object.assign(CUSTOM_ABILITY_UPDATES, {
 		"name": "Rime Knuckle",
 		"num": 10118,
 		"gen": 9,
-		"desc": "Takes 10% less attack damage, or 32.5% less from super-effective attacks. Punching moves have 1.4x power. Contact attackers have a 30% chance of frostbite. Heals 1/16 max HP each turn in hail or snow, or on Icy, Snowy Mountain and Cold Eclipse without those weathers; hail on Cold Eclipse heals 1/8 instead. Immune to hail damage. Damaging moves have a 20% chance to cause frostbite (40% on Icy or Snowy Field). KOs restore 1/8 max HP, or 1/4 against Mega, G-Max, Terastallized, Stellar or Z-Move item targets. Ice Body adds a 30% chance to frostbite contact attackers, hail immunity, and healing in hail/snow or on Icy, Snowy Mountain and Cold Eclipse fields. Healing is 1/16 max HP, or 1/8 in hail on Cold Eclipse. Icebreaker Pressure: Punching attacks build once per move that damages opposing HP. Switching banks progress. The first heals 1/16 HP. After two charges the next qualifying hit releases the effect. Lower the foe’s Defense and Speed by one stage each.",
+		"desc": "Takes 10% less attack damage, or 32.5% less from super-effective attacks. Punching moves have 1.4x power. Contact attackers have a 30% chance of frostbite. Heals 1/16 max HP each turn in hail or snow, or on Icy, Snowy Mountain and Cold Eclipse without those weathers; hail on Cold Eclipse heals 1/8 instead. Immune to hail damage. Damaging moves have a 20% chance to cause frostbite (40% on Icy or Snowy Field). KOs restore 1/8 max HP, or 1/4 against Mega, G-Max, Terastallized, Stellar or Z-Move item targets. Ice Body adds a 30% chance to frostbite contact attackers, hail immunity, and healing in hail/snow or on Icy, Snowy Mountain and Cold Eclipse fields. Healing is 1/16 max HP, or 1/8 in hail on Cold Eclipse. Icebreaker Pressure: Punching attacks build once per foe damaged per move. Switching banks progress. The first heals 1/16 HP. After two charges the next qualifying hit releases the effect. Lower the foe’s Defense and Speed by one stage each.",
 		"shortDesc": "Frostbite chance; KO healing. Icebreaker: Punching hits.",
 		"rating": 4,
 		"flags": {
@@ -142546,7 +142581,7 @@ Object.assign(CUSTOM_ABILITY_UPDATES, {
 		"name": "Royal Sun",
 		"num": 10142,
 		"gen": 9,
-		"desc": "Summons sun for 5 turns, or 8 with Heat Rock. Each fainted ally adds 10% move power, capped at 5 after Free-for-All doubles the effective count, for at most 1.5x power. At 2 fallen allies, gains Infiltrator; at 4, flinch immunity; at 5, Magic Guard and a one-time +1 Attack and Sp. Atk. Once per turn in sunlight, landing a Fire attack on opposing HP advances the cycle. The first heals the user by 1/16 max HP. The second readies High Noon. The third cures the user and its active allies of major status and restores 1/8 of their own max HP. Switching banks progress.",
+		"desc": "Summons sun for 5 turns, or 8 with Heat Rock. Each fainted ally adds 10% move power, capped at 5 after Free-for-All doubles the effective count, for at most 1.5x power. At 2 fallen allies, gains Infiltrator; at 4, flinch immunity; at 5, Magic Guard and a one-time +1 Attack and Sp. Atk. In sunlight a Fire attack advances the cycle once per foe damaged. The first heals the user by 1/16 max HP. The second readies High Noon. The third cures the user and its active allies of major status and restores 1/8 of their own max HP. Switching banks progress.",
 		"shortDesc": "Drought + Supreme Overlord. Fire hits in sun build High Noon to heal the pride.",
 		"rating": 4.5,
 		"flags": {},
@@ -143088,7 +143123,7 @@ Object.assign(CUSTOM_ABILITY_UPDATES, {
 		"name": "Aegis Tide",
 		"num": 10033,
 		"gen": 9,
-		"desc": "On entry and opposing switch-ins, reveals foes' Illusions and a super-effective or OHKO move. Takes 25% less damage from the latest warned move until switching out, excluding OHKO moves. On Psychic Terrain, gains +2 Sp. Atk for each foe with no threat. Moves bypass Substitute, Reflect, Light Screen, Aurora Veil, Safeguard and Mist. Mist Pressure counts Water or Dark attacks that damage opposing HP, once per move. The first heals 1/16 max HP, the second readies the mist, and the third clears the user’s negative stat stages. Switching banks charges.",
+		"desc": "On entry and opposing switch-ins, reveals foes' Illusions and a super-effective or OHKO move. Takes 25% less damage from the latest warned move until switching out, excluding OHKO moves. On Psychic Terrain, gains +2 Sp. Atk for each foe with no threat. Moves bypass Substitute, Reflect, Light Screen, Aurora Veil, Safeguard and Mist. Mist Pressure counts Water or Dark attacks that damage opposing HP, once per foe per move. The first heals 1/16 max HP, the second readies the mist, and the third clears the user’s negative stat stages. Switching banks charges.",
 		"shortDesc": "Anticipation + Infiltrator. Water/Dark hits build Mist Pressure.",
 		"rating": 4.5,
 		"flags": {},
@@ -143537,8 +143572,8 @@ Object.assign(CUSTOM_ABILITY_UPDATES, {
 		"name": "Sirius",
 		"num": 10404,
 		"gen": 9,
-		"desc": "Combines Whiplash, Strong Jaw and Venam's Strike. Mega Seviper turns Poison Fang into Drake Fang, an 85-power Dragon bite with separate 30% bad poison and 10% flinch chances. Drake Fang gets Strong Jaw's boost and Venam's Strike's Steel matchup, healing and Heal Block.",
-		"shortDesc": "Whiplash, Strong Jaw and Venam's Strike. Poison Fang becomes Drake Fang.",
+		"desc": "Combines Whiplash, Strong Jaw and Venam's Strike. Mega Seviper turns Poison Fang into Drake Fang, an 85-power Dragon bite with separate 30% bad poison and 10% flinch chances. Drake Fang gets Strong Jaw's boost and Venam's Strike's Steel matchup, healing and Heal Block. Bloodstained Smile: Super Luck. Night Slash becomes Crimson Carve. Slices without existing drain heal 20% of damage, or 1/3 on critical hits. Ignores positive Defense stages against foes below half HP. Once per battle, surviving below 1/4 HP activates Cursed Doll, curing status, restoring 50% max HP and guaranteeing the next slicing crit. With a Tamer, Pride has a 20% burn chance against Hunted foes and Elsa’s slices bypass Reflect against them. A fallen Smile ally grants one Obsession. With all three, the last survivor heals 1/4 HP once.",
+		"shortDesc": "Whiplash, Strong Jaw, Venam’s Strike and Bloodstained Smile. Poison Fang becomes Drake Fang.",
 		"rating": 5,
 		"flags": {
 			"cantsuppress": 1,
@@ -143901,8 +143936,8 @@ Object.assign(CUSTOM_ABILITY_UPDATES, {
 		"name": "Soul Cremation",
 		"num": 11259,
 		"gen": 9,
-		"desc": "Absorbs Fire for a 1.5x Fire boost. Direct Fire and Ghost hits drain 1/3 of damage dealt, capped at 1/6 max HP per turn, and block healing through the following turn. Moves with their own drain keep it. Contact has a 30% burn chance (60% on Volcanic). Cold Eclipse disables contact burns and Fire absorption. Once per turn, a Ghost hit lowers a burned foe's Sp. Def by 1. If a foe takes burn damage, a separate heal restores 1/8 max HP at turn end. Crossing half HP from an attack raises Attack and Sp. Atk by 1. On Dragon’s Den, Berserk raises the higher offense by 1 on entry and by 2 when crossing half HP. Mega Chandelure's Fire and Ghost attacks bypass Soul Fire's absorption.",
-		"shortDesc": "Soul Siphon + Flame Body + Berserk.",
+		"desc": "Absorbs Fire for a 1.5x Fire boost. Direct Fire and Ghost hits drain 1/3 of damage dealt, capped at 1/6 max HP per turn, and block healing through the following turn. Moves with their own drain keep it. Contact has a 30% burn chance (60% on Volcanic). Cold Eclipse disables contact burns and Fire absorption. Once per turn, a Ghost hit lowers a burned foe's Sp. Def by 1. If a foe takes burn damage, a separate heal restores 1/8 max HP at turn end. Crossing half HP from an attack raises Attack and Sp. Atk by 1. On Dragon’s Den, Berserk raises the higher offense by 1 on entry and by 2 when crossing half HP. Mega Chandelure's Fire and Ghost attacks bypass Soul Fire's absorption. World in Ashes: Infiltrator. Will-O-Wisp becomes Capital Ablaze. Gain one Obsession per foe damaged per move and one per foe burned. Switching banks charges. First heals 1/8 HP, second reduces attack damage by 25%. Third starts The Great Fire once for three turns. Fire moves gain STAB and 30% power, attacks ignore positive defenses. Each turn foes lose 1/16 HP (1/8 if burned). Cannot heal and loses 1/8 HP. Switching ends it. With a Tamer, Pride has a 20% burn chance against Hunted foes and Elsa’s slices bypass Reflect against them. A fallen Smile ally grants one Obsession. With all three, the last survivor heals 1/4 HP once.",
+		"shortDesc": "Soul Siphon + Flame Body + Berserk + World in Ashes.",
 		"rating": 5,
 		"flags": {
 			"breakable": 1,
@@ -144474,7 +144509,7 @@ Object.assign(CUSTOM_ABILITY_UPDATES, {
 		"name": "Storm Calling",
 		"num": 10392,
 		"gen": 9,
-		"desc": "Drizzle summons rain. Liquid Voice changes sound moves to Water, or Ice on Icy Field, with 1.2x power. Dissonant Echo adds repeatable shared marks after the holder or an adjacent ally deals resisted sound HP damage to a foe. The next allied sound attempt against that foe through next turn consumes the mark and ignores resistance, not immunity. One mark per side; no same-attack rearming. Provider suppression/departure or target departure clears it. The two sound power components share a single 1.2x boost, not 1.44x. Monsoon Pressure: Water or Grass attacks build once per move that damages opposing HP. Switching banks progress. The first heals 1/16 HP. After two charges the next qualifying hit releases the effect. Rain fills both charges. Heal the user and active allies by 1/5 HP in rain, otherwise start rain.",
+		"desc": "Drizzle summons rain. Liquid Voice changes sound moves to Water, or Ice on Icy Field, with 1.2x power. Dissonant Echo adds repeatable shared marks after the holder or an adjacent ally deals resisted sound HP damage to a foe. The next allied sound attempt against that foe through next turn consumes the mark and ignores resistance, not immunity. One mark per side; no same-attack rearming. Provider suppression/departure or target departure clears it. The two sound power components share a single 1.2x boost, not 1.44x. Monsoon Pressure: Water or Grass attacks build once per foe damaged per move. Switching banks progress. The first heals 1/16 HP. After two charges the next qualifying hit releases the effect. Rain fills both charges. Heal the user and active allies by 1/5 HP in rain, otherwise start rain.",
 		"shortDesc": "Drizzle + Liquid Voice + shared Dissonant Echo marks; sound power is 1.2x once.",
 		"rating": 5,
 		"flags": {
@@ -144508,7 +144543,7 @@ Object.assign(CUSTOM_ABILITY_UPDATES, {
 		"name": "Storm Fright",
 		"num": 10107,
 		"gen": 9,
-		"desc": "Rain multiplies Sp. Atk by 1.5 and costs 1/8 max HP at turn end. Redirects eligible Electric moves, including allied moves, and absorbs them for +1 Attack and Sp. Atk. Electric Terrain entry grants both boosts. Stormfang Pressure: Electric attacks build once per move that damages opposing HP. Switching banks progress. The first heals 1/16 HP. After two charges the next qualifying hit releases the effect. Rain or hitting a paralyzed foe fills both charges. The payoff paralyzes the foe or heals 1/4 HP if already paralyzed.",
+		"desc": "Rain multiplies Sp. Atk by 1.5 and costs 1/8 max HP at turn end. Redirects eligible Electric moves, including allied moves, and absorbs them for +1 Attack and Sp. Atk. Electric Terrain entry grants both boosts. Stormfang Pressure: Electric attacks build once per foe damaged per move. Switching banks progress. The first heals 1/16 HP. After two charges the next qualifying hit releases the effect. Rain or hitting a paralyzed foe fills both charges. The payoff paralyzes the foe or heals 1/4 HP if already paralyzed.",
 		"shortDesc": "Storm Power + Lightning Rod. Stormfang: Electric hits.",
 		"rating": 4.5,
 		"flags": {
@@ -145628,7 +145663,7 @@ Object.assign(CUSTOM_ABILITY_UPDATES, {
 		"name": "Tremor",
 		"num": 10017,
 		"gen": 9,
-		"desc": "Allied sound attacks have 1.5× power and spare allies. Shield Dust blocks secondary effects of incoming attacks. Its damaging sound moves use its higher attacking stat and ignore screens. Dune Echo also adapts its category. Seismic Pressure counts sound attacks that damage opposing HP, once per move. The first heals 1/16 max HP, the second readies the tremor, and the third removes Reflect, Light Screen and Aurora Veil from the first foe hit’s side and grants Aftershock Guard, even without screens. One guard reduces the next opposing attack that damages Flygon by 25% across all hits. Switching clears the guard and banks pressure.",
+		"desc": "Allied sound attacks have 1.5× power and spare allies. Shield Dust blocks secondary effects of incoming attacks. Its damaging sound moves use its higher attacking stat and ignore screens. Dune Echo also adapts its category. Seismic Pressure counts sound attacks that damage opposing HP, once per foe per move. The first heals 1/16 max HP, the second readies the tremor, and the third removes Reflect, Light Screen and Aurora Veil from the first foe hit’s side and grants Aftershock Guard, even without screens. One guard reduces the next opposing attack that damages Flygon by 25% across all hits. Switching clears the guard and banks pressure.",
 		"shortDesc": "Resonance Force + Shield Dust. Sound hits charge a screen break and a guard.",
 		"rating": 3.5,
 		"flags": {},
@@ -146423,7 +146458,7 @@ Object.assign(CUSTOM_ABILITY_UPDATES, {
 		"name": "Void Craft",
 		"num": 10121,
 		"gen": 9,
-		"desc": "Temporal Shift queues a 100-power Future Sight of the user’s primary type on the turn after a damaging move and prevents opposing stat drops. Includes Anticipation. Opposing attacks deal 10% less damage. Remembers each opposing move that hits the holder for the rest of the battle, including across switches. Once per turn, a repeat attack deals half damage and heals 1/4 max HP if the holder survives. The first repeat of a remembered attack after switching back in heals 1/8 instead. A repeat targeted status move is blocked without healing. Each multihit attack counts as one use. Against Ultra Ego and Ultra Instinct, the holder ignores their matchup damage bonuses, protection and positive stat stages they grant. Ultra ability bypass cannot stop the Stars. Fairy attacks gain STAB. Shadow Shield halves attack damage at full HP and protects against hail on Cold Eclipse. Ghost or Fairy attacks that damage opposing HP build Knell once per move, excluding delayed attacks. The first charge heals 1/16 max HP. At two charges, the next Witch Moon hit blocks healing for three turns and restores 1/8 max HP. Switching banks charges.",
+		"desc": "Temporal Shift queues a 100-power Future Sight of the user’s primary type on the turn after a damaging move and prevents opposing stat drops. Includes Anticipation. Opposing attacks deal 10% less damage. Remembers each opposing move that hits the holder for the rest of the battle, including across switches. Once per turn, a repeat attack deals half damage and heals 1/4 max HP if the holder survives. The first repeat of a remembered attack after switching back in heals 1/8 instead. A repeat targeted status move is blocked without healing. Each multihit attack counts as one use. Against Ultra Ego and Ultra Instinct, the holder ignores their matchup damage bonuses, protection and positive stat stages they grant. Ultra ability bypass cannot stop the Stars. Fairy attacks gain STAB. Shadow Shield halves attack damage at full HP and protects against hail on Cold Eclipse. Ghost or Fairy attacks that damage opposing HP build Knell once per foe per move, excluding delayed attacks. The first charge heals 1/16 max HP. At two charges, the next Witch Moon hit blocks healing for three turns and restores 1/8 max HP. Switching banks charges.",
 		"shortDesc": "Temporal Shift, Shadow Shield and Fairy STAB. Ghost/Fairy hits charge Witch Moon to block healing.",
 		"rating": 4,
 		"flags": {
@@ -146918,6 +146953,16 @@ Object.assign(CUSTOM_ABILITY_UPDATES, {
 		},
 		"isNonstandard": null,
 	},
+	"witchbeasttamer": {
+		"name": "Witchbeast Tamer",
+		"num": 33986,
+		"gen": 9,
+		"desc": "Unnerve. Beat Up becomes Witchbeast Parade. Hunts the first foe damaged until it faints, even across switches. Deal 20% more and take 20% less against it. Feeding Frenzy counts each foe damaged per attack. First heals 1/8 HP. Second weakens the hunted foe’s next attack by 40%. Next damaging move adds one 40-power adaptive Dark strike. Switching banks progress. With a Tamer, Pride has a 20% burn chance against Hunted foes and Elsa’s slices bypass Reflect against them. A fallen Smile ally grants one Obsession. With all three, the last survivor heals 1/4 HP once.",
+		"shortDesc": "Unnerve. Hunts the first foe hit for +20% damage dealt and −20% received. Beat Up changes.",
+		"rating": 4,
+		"flags": {},
+		"isNonstandard": null,
+	},
 	"witheringshell": {
 		"name": "Withering Shell",
 		"num": 10369,
@@ -146970,7 +147015,7 @@ Object.assign(CUSTOM_ABILITY_UPDATES, {
 		"name": "Wooly Conductor",
 		"num": 10192,
 		"gen": 9,
-		"desc": "Takes half damage from contact attacks and double damage from Fire attacks; contact Fire attacks deal normal damage. Prevents other Pokemon's accuracy drops and ignores evasion boosts. Reveals opposing Illusions on activation. Mirror Arena entry lowers foes' accuracy by 1. Starlight Arena entry gives +2 Sp. Atk and puts Spotlight on its first adjacent ally. Lumina Crash, special Photon Geyser and special moves in the /relicbeam list use the target’s lower Defense or Sp. Def. They still use the holder’s Sp. Atk and retain their type, category and other effects. This effect adds no power multiplier. Tempest Pressure: Electric or Dragon attacks build once per move that damages opposing HP. Switching banks progress. Tempest Dragon heals 1/16 on each of two hits, then summons rain and Electric Aura for 5 turns without changing the field.",
+		"desc": "Takes half damage from contact attacks and double damage from Fire attacks; contact Fire attacks deal normal damage. Prevents other Pokemon's accuracy drops and ignores evasion boosts. Reveals opposing Illusions on activation. Mirror Arena entry lowers foes' accuracy by 1. Starlight Arena entry gives +2 Sp. Atk and puts Spotlight on its first adjacent ally. Lumina Crash, special Photon Geyser and special moves in the /relicbeam list use the target’s lower Defense or Sp. Def. They still use the holder’s Sp. Atk and retain their type, category and other effects. This effect adds no power multiplier. Tempest Pressure: Electric or Dragon attacks build once per foe damaged per move. Switching banks progress. Tempest Dragon heals 1/16 on each of two hits, then summons rain and Electric Aura for 5 turns without changing the field.",
 		"shortDesc": "Fluffy + Star Lens. Special light moves target the lower defense. Tempest: Electric or Dragon hits.",
 		"rating": 4.5,
 		"flags": {
@@ -146982,7 +147027,7 @@ Object.assign(CUSTOM_ABILITY_UPDATES, {
 		"name": "World Axis",
 		"num": 11988,
 		"gen": 9,
-		"desc": "Starts Wonder Room on entry, including Mega Evolution, using its normal duration rules. An existing Wonder Room is not toggled off or refreshed. Successfully using Guard Split, Power Split, Guard Swap, Power Swap, Heart Swap, Speed Swap, Pain Split, Power Trick, or Power Shift charges the next damaging move to 1.5x power. Charges do not stack. The charge is spent when the attack is attempted, including misses and Protect; being unable to move preserves it. All hits and targets of that move receive the bonus. Fixed damage is unchanged. Two-turn attacks spend the charge on their attacking turn; delayed attacks retain the bonus in their queued attack. Switching out or losing the ability clears the charge; Baton Pass cannot transfer it. Orbit Shift Pressure: Ground or Psychic attacks build once per move that damages opposing HP. Switching banks progress. The first heals 1/16 HP. After two charges the next qualifying hit releases the effect. Set Light Screen for 3 turns and remove hazards from your side.",
+		"desc": "Starts Wonder Room on entry, including Mega Evolution, using its normal duration rules. An existing Wonder Room is not toggled off or refreshed. Successfully using Guard Split, Power Split, Guard Swap, Power Swap, Heart Swap, Speed Swap, Pain Split, Power Trick, or Power Shift charges the next damaging move to 1.5x power. Charges do not stack. The charge is spent when the attack is attempted, including misses and Protect; being unable to move preserves it. All hits and targets of that move receive the bonus. Fixed damage is unchanged. Two-turn attacks spend the charge on their attacking turn; delayed attacks retain the bonus in their queued attack. Switching out or losing the ability clears the charge; Baton Pass cannot transfer it. Orbit Shift Pressure: Ground or Psychic attacks build once per foe damaged per move. Switching banks progress. The first heals 1/16 HP. After two charges the next qualifying hit releases the effect. Set Light Screen for 3 turns and remove hazards from your side.",
 		"shortDesc": "Starts Wonder Room. Successful split/swap moves charge the next attack: 1.5x power.",
 		"rating": 4,
 		"flags": {},
@@ -147008,11 +147053,21 @@ Object.assign(CUSTOM_ABILITY_UPDATES, {
 		"flags": {},
 		"isNonstandard": null,
 	},
+	"worldinashes": {
+		"name": "World in Ashes",
+		"num": 33984,
+		"gen": 9,
+		"desc": "Infiltrator. Will-O-Wisp becomes Capital Ablaze. Gain one Obsession per foe damaged per move and one per foe burned. Switching banks charges. First heals 1/8 HP, second reduces attack damage by 25%. Third starts The Great Fire once for three turns. Fire moves gain STAB and 30% power, attacks ignore positive defenses. Each turn foes lose 1/16 HP (1/8 if burned). Cannot heal and loses 1/8 HP. Switching ends it. With a Tamer, Pride has a 20% burn chance against Hunted foes and Elsa’s slices bypass Reflect against them. A fallen Smile ally grants one Obsession. With all three, the last survivor heals 1/4 HP once.",
+		"shortDesc": "Infiltrator. Hits and burns build Obsession. Will-O-Wisp becomes Capital Ablaze.",
+		"rating": 4,
+		"flags": {},
+		"isNonstandard": null,
+	},
 	"wraithprocession": {
 		"name": "Wraith Procession",
 		"num": 11984,
 		"gen": 9,
-		"desc": "Hisuian Typhlosion turns Infernal Parade into Lantern Wake. Fire or Ghost attacks that damage an opposing Pokémon build one charge per move. The first charge heals 1/16 max HP. At two charges, the next Lantern Wake that damages a foe spends both to heal 1/4 max HP. Switching banks charges. On entry and opposing switch-ins, reveals foes' Illusions and a super-effective or OHKO move. Takes 25% less damage from the latest warned move until switching out, excluding OHKO moves. On Psychic Terrain, gains +2 Sp. Atk for each foe with no threat. Includes Anticipation. Opposing attacks deal 10% less damage. Remembers each opposing move that hits the holder for the rest of the battle, including across switches. Once per turn, a repeat attack deals half damage and heals 1/4 max HP if the holder survives. The first repeat of a remembered attack after switching back in heals 1/8 instead. A repeat targeted status move is blocked without healing. Each multihit attack counts as one use. Against Ultra Ego and Ultra Instinct, the holder ignores their matchup damage bonuses, protection and positive stat stages they grant. Ultra ability bypass cannot stop the Stars.",
+		"desc": "Hisuian Typhlosion turns Infernal Parade into Lantern Wake. Fire or Ghost attacks that damage an opposing Pokémon build one charge per foe per move. The first charge heals 1/16 max HP. At two charges, the next Lantern Wake that damages a foe spends both to heal 1/4 max HP. Switching banks charges. On entry and opposing switch-ins, reveals foes' Illusions and a super-effective or OHKO move. Takes 25% less damage from the latest warned move until switching out, excluding OHKO moves. On Psychic Terrain, gains +2 Sp. Atk for each foe with no threat. Includes Anticipation. Opposing attacks deal 10% less damage. Remembers each opposing move that hits the holder for the rest of the battle, including across switches. Once per turn, a repeat attack deals half damage and heals 1/4 max HP if the holder survives. The first repeat of a remembered attack after switching back in heals 1/8 instead. A repeat targeted status move is blocked without healing. Each multihit attack counts as one use. Against Ultra Ego and Ultra Instinct, the holder ignores their matchup damage bonuses, protection and positive stat stages they grant. Ultra ability bypass cannot stop the Stars.",
 		"shortDesc": "Misaligned Stars. Fire/Ghost hits charge Lantern Wake, which restores 1/4 max HP when ready.",
 		"rating": 4,
 		"flags": {},
@@ -152331,6 +152386,32 @@ Object.assign(CUSTOM_MOVE_UPDATES, {
 		"shortDesc": "Changes user's type by terrain (default Normal).",
 		"hasSheerForceBoost": false,
 	},
+	"capitalablaze": {
+		"name": "Capital Ablaze",
+		"num": 33974,
+		"type": "Fire",
+		"category": "Special",
+		"basePower": 100,
+		"accuracy": 100,
+		"critRatio": 1,
+		"pp": 15,
+		"priority": 0,
+		"target": "normal",
+		"flags": {
+			"protect": 1,
+			"mirror": 1,
+			"adaptivecategory": 1,
+		},
+		"desc": "Uses the higher offense. Has a 50% chance to burn. During The Great Fire, has 130 power and always burns.",
+		"shortDesc": "Adaptive. 50% burn. Great Fire raises power to 130 and guarantees burn.",
+		"secondaries": [
+			{
+				"chance": 50,
+				"status": "brn",
+			},
+		],
+		"hasSheerForceBoost": false,
+	},
 	"capsize": {
 		"name": "Capsize",
 		"num": 33251,
@@ -153769,6 +153850,29 @@ Object.assign(CUSTOM_MOVE_UPDATES, {
 		],
 		"hasSheerForceBoost": false,
 	},
+	"crimsoncarve": {
+		"name": "Crimson Carve",
+		"num": 32971,
+		"type": "Dark",
+		"category": "Physical",
+		"basePower": 85,
+		"accuracy": 100,
+		"critRatio": 2,
+		"pp": 15,
+		"priority": 0,
+		"target": "normal",
+		"flags": {
+			"protect": 1,
+			"mirror": 1,
+			"adaptivecategory": 1,
+			"megasignature": 1,
+			"slicing": 1,
+			"contact": 1,
+		},
+		"desc": "Uses the higher of the user's Attack and Sp. Atk. Uses the higher offense. High critical rate. A foe left below half HP cannot heal for 2 turns. Mega Absol Z retains the screen breaks of Dread Crescent.",
+		"shortDesc": "Adaptive. Adaptive. High critical rate. Blocks healing below half HP for 2 turns.",
+		"hasSheerForceBoost": false,
+	},
 	"crosschop": {
 		"name": "Cross Chop",
 		"num": 238,
@@ -155200,30 +155304,6 @@ Object.assign(CUSTOM_MOVE_UPDATES, {
 				"volatileStatus": "flinch",
 			},
 		],
-		"hasSheerForceBoost": false,
-	},
-	"dreadcrescent": {
-		"name": "Dread Crescent",
-		"num": 32971,
-		"type": "Dark",
-		"category": "Physical",
-		"basePower": 80,
-		"accuracy": 100,
-		"critRatio": 2,
-		"pp": 15,
-		"priority": 0,
-		"target": "normal",
-		"flags": {
-			"contact": 1,
-			"protect": 1,
-			"mirror": 1,
-			"metronome": 1,
-			"slicing": 1,
-			"adaptivecategory": 1,
-			"megasignature": 1,
-		},
-		"desc": "Uses the higher of the user's Attack and Sp. Atk. High critical-hit rate. Before damage, breaks Reflect, Light Screen and Aurora Veil if its own Ill Omen is pending in the target’s position. Otherwise a damaging critical hit breaks them afterward.",
-		"shortDesc": "Adaptive. High crit rate. Breaks screens before damage at its own foretold disaster, or after a damaging crit.",
 		"hasSheerForceBoost": false,
 	},
 	"dreadhowl": {
@@ -176742,6 +176822,27 @@ Object.assign(CUSTOM_MOVE_UPDATES, {
 			"laura",
 		],
 	},
+	"witchbeastparade": {
+		"name": "Witchbeast Parade",
+		"num": 33976,
+		"type": "Dark",
+		"category": "Physical",
+		"basePower": 30,
+		"accuracy": 100,
+		"critRatio": 1,
+		"pp": 10,
+		"priority": 0,
+		"target": "normal",
+		"flags": {
+			"protect": 1,
+			"mirror": 1,
+			"adaptivecategory": 1,
+		},
+		"desc": "Uses the higher offense. Hits three times at 30 power, or 35 against an already Hunted foe. The third hit lowers the higher attack stat by 1.",
+		"shortDesc": "Adaptive. 3 hits, 35 power each vs Hunted. Last hit lowers higher offense.",
+		"hasSheerForceBoost": false,
+		"multihit": 3,
+	},
 	"witchinghex": {
 		"name": "Witching Hex",
 		"num": 32930,
@@ -177450,6 +177551,9 @@ Object.assign(CUSTOM_ABILITY_COMPONENT_OVERRIDES, {
 	"bloodsickle": [
 		"hypercutter",
 	],
+	"bloodstainedsmile": [
+		"superluck",
+	],
 	"bloomingsun": [
 		"flowerveil",
 	],
@@ -178068,6 +178172,7 @@ Object.assign(CUSTOM_ABILITY_COMPONENT_OVERRIDES, {
 		"stakeout",
 		"sharpness",
 		"refrigerate",
+		"witchbeasttamer",
 	],
 	"frozenfeast": [
 		"strongjaw",
@@ -178778,6 +178883,7 @@ Object.assign(CUSTOM_ABILITY_COMPONENT_OVERRIDES, {
 	"omenedge": [
 		"sharpness",
 		"beastfang",
+		"bloodstainedsmile",
 	],
 	"omensight": [
 		"misalignedstars",
@@ -179458,6 +179564,7 @@ Object.assign(CUSTOM_ABILITY_COMPONENT_OVERRIDES, {
 		"whiplash",
 		"strongjaw",
 		"venamsstrike",
+		"bloodstainedsmile",
 	],
 	"skilllink": [],
 	"skyfold": [
@@ -179536,6 +179643,7 @@ Object.assign(CUSTOM_ABILITY_COMPONENT_OVERRIDES, {
 		"soulsiphon",
 		"flamebody",
 		"berserk",
+		"worldinashes",
 	],
 	"soulescort": [],
 	"soulfire": [],
@@ -180206,6 +180314,9 @@ Object.assign(CUSTOM_ABILITY_COMPONENT_OVERRIDES, {
 		"magicbounce",
 		"triage",
 	],
+	"witchbeasttamer": [
+		"unnerve",
+	],
 	"witheringshell": [
 		"crumblingshell",
 		"raindish",
@@ -180226,6 +180337,9 @@ Object.assign(CUSTOM_ABILITY_COMPONENT_OVERRIDES, {
 		"moldbreaker",
 	],
 	"worldforged": [],
+	"worldinashes": [
+		"infiltrator",
+	],
 	"wraithprocession": [
 		"misalignedstars",
 	],
@@ -180609,6 +180723,9 @@ const SERVER_ABILITY_COMPONENTS: {[id: string]: readonly string[]} = {
 	"bloodsickle": [
 		"hypercutter",
 	],
+	"bloodstainedsmile": [
+		"superluck",
+	],
 	"bloomingsun": [
 		"flowerveil",
 	],
@@ -181227,6 +181344,7 @@ const SERVER_ABILITY_COMPONENTS: {[id: string]: readonly string[]} = {
 		"stakeout",
 		"sharpness",
 		"refrigerate",
+		"witchbeasttamer",
 	],
 	"frozenfeast": [
 		"strongjaw",
@@ -181937,6 +182055,7 @@ const SERVER_ABILITY_COMPONENTS: {[id: string]: readonly string[]} = {
 	"omenedge": [
 		"sharpness",
 		"beastfang",
+		"bloodstainedsmile",
 	],
 	"omensight": [
 		"misalignedstars",
@@ -182617,6 +182736,7 @@ const SERVER_ABILITY_COMPONENTS: {[id: string]: readonly string[]} = {
 		"whiplash",
 		"strongjaw",
 		"venamsstrike",
+		"bloodstainedsmile",
 	],
 	"skilllink": [],
 	"skyfold": [
@@ -182695,6 +182815,7 @@ const SERVER_ABILITY_COMPONENTS: {[id: string]: readonly string[]} = {
 		"soulsiphon",
 		"flamebody",
 		"berserk",
+		"worldinashes",
 	],
 	"soulescort": [],
 	"soulfire": [],
@@ -183365,6 +183486,9 @@ const SERVER_ABILITY_COMPONENTS: {[id: string]: readonly string[]} = {
 		"magicbounce",
 		"triage",
 	],
+	"witchbeasttamer": [
+		"unnerve",
+	],
 	"witheringshell": [
 		"crumblingshell",
 		"raindish",
@@ -183385,6 +183509,9 @@ const SERVER_ABILITY_COMPONENTS: {[id: string]: readonly string[]} = {
 		"moldbreaker",
 	],
 	"worldforged": [],
+	"worldinashes": [
+		"infiltrator",
+	],
 	"wraithprocession": [
 		"misalignedstars",
 	],
@@ -203632,6 +203759,7 @@ const ABILITY_FORM_PREVIEWS: {[species: string]: {[ability: string]: string}} = 
 
 // BEGIN SERVER WORKING SYNC FORM MOVE ALIASES
 const FORMER_FORM_MOVES: Partial<Record<string, string>> = {
+	"dreadcrescent": "crimsoncarve",
 	"canopysever": "leafrush",
 	"flareheel": "blazerush",
 	"deltabreaker": "tiderush",
@@ -204024,13 +204152,6 @@ const STONE_MOVE_ROUTES = [
 		"stone": "absolite",
 		"base": "darkpulse",
 		"move": "omenpulse",
-	},
-	{
-		"form": "absolmegaz",
-		"species": "absol",
-		"stone": "absolitez",
-		"base": "nightslash",
-		"move": "dreadcrescent",
 	},
 	{
 		"form": "clawitzermega",
@@ -204641,6 +204762,34 @@ const STONE_MOVE_ROUTES = [
 		"base": "poisonfang",
 		"move": "drakefang",
 	},
+	{
+		"form": "chandeluremega",
+		"species": "chandelure",
+		"stone": "chandelurite",
+		"base": "willowisp",
+		"move": "capitalablaze",
+	},
+	{
+		"form": "sevipermega",
+		"species": "seviper",
+		"stone": "sevipite",
+		"base": "nightslash",
+		"move": "crimsoncarve",
+	},
+	{
+		"form": "absolmegaz",
+		"species": "absol",
+		"stone": "absolitez",
+		"base": "nightslash",
+		"move": "crimsoncarve",
+	},
+	{
+		"form": "weavilemega",
+		"species": "weavile",
+		"stone": "weavilite",
+		"base": "beatup",
+		"move": "witchbeastparade",
+	},
 ];
 // END SERVER WORKING SYNC STONE MOVE ROUTES
 // BEGIN SERVER WORKING SYNC STANCE MOVE ROUTES
@@ -204808,6 +204957,61 @@ const STANCE_MOVE_ROUTES: Record<string, {ability: string, base: string, move: s
 		"ability": "wraithprocession",
 		"base": "infernalparade",
 		"move": "lanternwake",
+	},
+	"houndoomvoid": {
+		"ability": "worldinashes",
+		"base": "willowisp",
+		"move": "capitalablaze",
+	},
+	"chandelure": {
+		"ability": "worldinashes",
+		"base": "willowisp",
+		"move": "capitalablaze",
+	},
+	"sneasler": {
+		"ability": "bloodstainedsmile",
+		"base": "nightslash",
+		"move": "crimsoncarve",
+	},
+	"banette": {
+		"ability": "bloodstainedsmile",
+		"base": "nightslash",
+		"move": "crimsoncarve",
+	},
+	"seviper": {
+		"ability": "bloodstainedsmile",
+		"base": "nightslash",
+		"move": "crimsoncarve",
+	},
+	"absol": {
+		"ability": "bloodstainedsmile",
+		"base": "nightslash",
+		"move": "crimsoncarve",
+	},
+	"weavile": {
+		"ability": "witchbeasttamer",
+		"base": "beatup",
+		"move": "witchbeastparade",
+	},
+	"thievul": {
+		"ability": "witchbeasttamer",
+		"base": "beatup",
+		"move": "witchbeastparade",
+	},
+	"honchkrow": {
+		"ability": "witchbeasttamer",
+		"base": "beatup",
+		"move": "witchbeastparade",
+	},
+	"persianalola": {
+		"ability": "witchbeasttamer",
+		"base": "beatup",
+		"move": "witchbeastparade",
+	},
+	"vespiquen": {
+		"ability": "witchbeasttamer",
+		"base": "beatup",
+		"move": "witchbeastparade",
 	},
 };
 // END SERVER WORKING SYNC STANCE MOVE ROUTES

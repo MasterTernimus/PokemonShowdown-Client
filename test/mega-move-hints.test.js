@@ -5,6 +5,22 @@ const {Dex, BattleSearch, MoveSearch} = context;
 const DexSearch = require('vm').runInContext('DexSearch', context);
 
 describe('Teambuilder Mega move hints', () => {
+	it('shows Pride IF conversions only with the matching ability or Mega Stone', () => {
+		for (const [species, ability, base, name, power] of [
+			['Chandelure', 'World in Ashes', 'Will-O-Wisp', 'Capital Ablaze', 100],
+			['Seviper', 'Bloodstained Smile', 'Night Slash', 'Crimson Carve', 85],
+			['Weavile', 'Witchbeast Tamer', 'Beat Up', 'Witchbeast Parade', 30],
+		]) {
+			const preview = Dex.getMegaMovePreview(base, {species, ability}).move;
+			assert.equal(preview.name, name);
+			assert.equal(preview.basePower, power);
+			assert(preview.flags.adaptivecategory);
+			if (name === 'Witchbeast Parade') assert.equal(preview.multihit, 3);
+			assert(!Dex.getMegaMovePreviews(base, {species, ability: 'Pressure'}).length);
+			const item = Dex.species.get(species + '-Mega').requiredItems[0];
+			assert.equal(Dex.getMegaMovePreview(base, {species, item}).move.name, name);
+		}
+	});
 	it('opens the inherited move list when a Mega with multiple possible origins is selected directly', () => {
 		for (const [species, learned] of [['Typhlosion-Mega', 'eruption'], ['Breloom-Mega', 'machpunch']]) {
 			const set = {species, ability: Dex.species.get(species).abilities[0], moves: []};
@@ -103,7 +119,7 @@ describe('Teambuilder Mega move hints', () => {
 			['Venusaur', 'Venusaurite', ['Blight Bloom']],
 			['Blastoise', 'Blastoisinite', ['Broadside']],
 			['Absol', 'Absolite', ['Omen Pulse']],
-			['Absol', 'Absolite Z', ['Dread Crescent']],
+			['Absol', 'Absolite Z', ['Crimson Carve']],
 			['Clawitzer', 'Clawitzerite', ['Granite Blast', 'Tide Mortar']],
 			['Raichu', 'Raichunite X', ['Surge Ram']],
 			['Raichu', 'Raichunite Y', ['Surge Rail']],

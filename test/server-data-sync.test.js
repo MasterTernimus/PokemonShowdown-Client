@@ -103,8 +103,8 @@ describe('Server data synchronization', () => {
 
 			it('explains Soul Cremation while preserving its component identities', () => {
 				const soul = dex.abilities.get('soulcremation');
-				assert.equal(soul.shortDesc, 'Soul Siphon + Flame Body + Berserk.'); assert(dex.getAbilityDisplayComponents('soulcremation').includes('soulsiphon'));
-				for (const component of ['soulsiphon', 'berserk', 'flamebody']) {
+				assert.equal(soul.shortDesc, 'Soul Siphon + Flame Body + Berserk + World in Ashes.'); assert(dex.getAbilityDisplayComponents('soulcremation').includes('soulsiphon'));
+				for (const component of ['soulsiphon', 'berserk', 'flamebody', 'worldinashes']) {
 					assert(dex.getAbilityEffects('soulcremation').has(component), component);
 				}
 				assert(dex.getAbilityEffects('malicewell').has('flamebody'));
