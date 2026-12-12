@@ -1,16 +1,18 @@
 {
-	"sourceHead": "b8d8d41395c896573cf99028ed8aeed190d8a56c",
+	"sourceHead": "83c56176eb13efdf846dad02b47e8705e0f714c5",
 	"base": "ed82554ed04f6cd0ed08859c646108af369e959c",
-	"builtSourceFingerprint": "e705c903acd0d6d7796ce633ae26e3f9cab52deb1dcf72d2f52bef998ed99d75",
-	"sourceDataSHA256": "1a868420e527498dd1aaba6f39a59571f0b1ae25e166d753227cbcd4b25fb2ef",
+	"builtSourceFingerprint": "971f0189cd61812a2243c0a49248549bf6c39dcce4da57daad18ab61e8d222a9",
+	"sourceDataSHA256": "8168cb695a59b427692901b5839d9bcd501f7ec71fd130f567a7a473c9d6679d",
 	"files": [
 		"data/abilities.ts",
 		"data/ability-components.ts",
 		"data/ability-descriptions.ts",
 		"data/combat-sequences.ts",
 		"data/conditions.ts",
+		"data/moves.ts",
 		"data/nov16-balance-descriptions.ts",
 		"data/text/abilities.ts",
+		"data/text/moves.ts",
 		"sim/dex-species.ts"
 	],
 	"deletedFiles": [],
@@ -63504,8 +63506,8 @@
 					"adaptivecategory": 1,
 					"megasignature": 1
 				},
-				"desc": "Uses the higher of the user's Attack and Sp. Atk. Hits both foes. A damaging hit shields your side from one damaging sound move through the end of next turn.",
-				"shortDesc": "Adaptive. Hits both foes. A damaging hit shields your side from one damaging sound move through the end of next turn.",
+				"desc": "Uses the higher of the user's Attack and Sp. Atk. Hits both foes. Once per switch-in, the first damaging hit shields your side from one damaging sound move through the end of the next turn.",
+				"shortDesc": "Adaptive. Hits both foes. Once per switch-in, the first damaging hit shields your side from one damaging sound move through the end of the next turn.",
 				"hasSheerForceBoost": false
 			},
 			"guardsplit": {

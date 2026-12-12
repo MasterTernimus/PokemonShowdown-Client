@@ -159622,8 +159622,8 @@ Object.assign(CUSTOM_MOVE_UPDATES, {
 			"adaptivecategory": 1,
 			"megasignature": 1,
 		},
-		"desc": "Uses the higher of the user's Attack and Sp. Atk. Hits both foes. A damaging hit shields your side from one damaging sound move through the end of next turn.",
-		"shortDesc": "Adaptive. Hits both foes. A damaging hit shields your side from one damaging sound move through the end of next turn.",
+		"desc": "Uses the higher of the user's Attack and Sp. Atk. Hits both foes. Once per switch-in, the first damaging hit shields your side from one damaging sound move through the end of the next turn.",
+		"shortDesc": "Adaptive. Hits both foes. Once per switch-in, the first damaging hit shields your side from one damaging sound move through the end of the next turn.",
 		"hasSheerForceBoost": false,
 	},
 	"guardsplit": {
