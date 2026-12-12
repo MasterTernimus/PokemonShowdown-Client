@@ -320,8 +320,14 @@ describe('Team Builder sprites', () => {
 
 	it('groups Meteor portraits together and preserves duplicate saved aliases', () => {
         const rows = Dex.getRebornAvatars();
-        assert.equal(rows.length, 61);
-        assert.equal(new Set(rows.map(row => row.id)).size, 61);
+        assert.equal(rows.length, 62);
+        for (const id of ['zero', 'reborn-zero']) {
+            const file = '/sprites/trainers/' + id + '.png';
+            assert.equal(Dex.resolveAvatar(id), file);
+            assert.equal(Dex.getRebornAvatarGroup(rows.find(row => row.id === id)), 'meteor');
+            assert(fs.existsSync(path.join(__dirname, '../play.pokemonshowdown.com', file)));
+        }
+        assert.equal(new Set(rows.map(row => row.id)).size, 62);
         for (const id of ['reborn-taka', 'reborn-sirius', 'reborn-sigmund', 'reborn-lin-young', 'reborn-ace-hearts']) {
             assert.equal(Dex.getRebornAvatarGroup(rows.find(row => row.id === id)), 'meteor');
         }

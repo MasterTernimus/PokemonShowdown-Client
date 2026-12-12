@@ -952,7 +952,8 @@ preact.h("button",{"class":"button",onClick:this.reset},"Try another name")
 
 
 AvatarsPanel=function(_PSRoomPanel7){function AvatarsPanel(){var _this1;for(var _len6=arguments.length,args=new Array(_len6),_key6=0;_key6<_len6;_key6++){args[_key6]=arguments[_key6];}_this1=_PSRoomPanel7.call.apply(_PSRoomPanel7,[this].concat(args))||this;_this1.
-avatarTab=Dex.canonicalRebornAvatar(PS.user.avatar).startsWith('reborn-')?'reborn':'basic';_this1.
+avatarTab=Dex.getRebornAvatars().some(function(row){return row.id===Dex.canonicalRebornAvatar(PS.user.avatar);})?
+'reborn':'basic';_this1.
 avatarSearch='';return _this1;}_inheritsLoose(AvatarsPanel,_PSRoomPanel7);var _proto9=AvatarsPanel.prototype;_proto9.
 matchesAvatar=function matchesAvatar(label){return label.toLowerCase().includes(this.avatarSearch.toLowerCase().trim());};_proto9.
 

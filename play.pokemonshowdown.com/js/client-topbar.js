@@ -813,7 +813,8 @@
 
 			buf += '<p><button name="close" class="button">Cancel</button></p>';
 			this.$el.html(buf).css('max-width', 780);
-			this.avatarTab(Dex.canonicalRebornAvatar(cur).indexOf('reborn-') === 0 ? 'reborn' : 'basic');
+			var activeAvatar = Dex.canonicalRebornAvatar(cur);
+			this.avatarTab(reborn.some(function (row) { return row.id === activeAvatar; }) ? 'reborn' : 'basic');
 		},
 		setAvatar: function (avatar) {
 			// Replace avatar number with name before sending it to the server, only the client knows what to do with the numbers

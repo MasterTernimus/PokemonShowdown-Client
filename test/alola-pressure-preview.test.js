@@ -4,7 +4,8 @@ const {Dex} = require('./helpers/isolated-dex.cjs')();
 describe('Pressure and performer previews', () => {
 	for (const [species, ability, move, name, category] of [
 		['Clawitzer', 'Maximum Output', 'Focus Blast', 'Granite Blast', 'Special'],
-		['Xatu', 'Sky Fold', 'Psychic', 'Thin Ice Breaker', 'Special'],
+		...['Xatu', 'Sigilyph', 'Gardevoir', 'Gardevoir-Void', 'Starmie', 'Noctowl', 'Drifblim'].map(species =>
+			[species, 'Sky Fold', 'Psychic', 'Thin Ice Breaker', 'Special']),
 		['Raichu', 'Thunder God', 'Thunder Punch', 'Lightning Rend', 'Physical'],
 		['Toxtricity', 'Thunder God', 'Thunder Punch', 'Lightning Rend', 'Physical'],
 	]) it(species + ' previews ' + name + ' with the correct category', () => {
@@ -12,6 +13,11 @@ describe('Pressure and performer previews', () => {
 		assert.equal(preview.move.name, name);
 		assert.equal(preview.move.category, category);
 		assert(!Dex.getMegaMovePreview(move, {species, ability: 'No Ability'}));
+	});
+	it('lists Thin Ice Breaker once alongside Gardevoirite signatures even when Sky Fold is selected', () => {
+		const set = {species: 'Gardevoir', ability: 'Sky Fold', item: 'Gardevoirite'};
+		const rows = Array.from(Dex.getStoneMoveOptions(set), option => option.move.id);
+		assert.deepEqual(rows, ['guardsong', 'veilslash', 'voidvolley', 'thinicebreaker']);
 	});
 	it('keeps both Clawitzerite upgrades available', () => {
 		const set = {species: 'Clawitzer', ability: 'Maximum Output', item: 'Clawitzerite'};

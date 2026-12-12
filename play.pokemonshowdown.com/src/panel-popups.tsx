@@ -952,7 +952,8 @@ class LoginPanel extends PSRoomPanel {
 }
 
 class AvatarsPanel extends PSRoomPanel {
- avatarTab = Dex.canonicalRebornAvatar(PS.user.avatar).startsWith('reborn-') ? 'reborn' : 'basic';
+ avatarTab = Dex.getRebornAvatars().some(row => row.id === Dex.canonicalRebornAvatar(PS.user.avatar)) ?
+		'reborn' : 'basic';
  avatarSearch = '';
  matchesAvatar(label: string) { return label.toLowerCase().includes(this.avatarSearch.toLowerCase().trim()); }
 

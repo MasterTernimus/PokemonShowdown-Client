@@ -44,6 +44,8 @@ describe('Empoleon X/Y client parity',()=>{
  });
  it('displays Crown Crash and its recoil without changing the PP tracker',()=>{
   setup();const text=tips.showMoveTooltip(Dex.moves.get('wavecrash'),'',p,own);assert(text.includes('Crown Crash'));assert(text.includes('10%'));assert(text.includes('Water and Ice'));
+  assert(text.includes('Fire and Steel each count as 2x'));
+  assert(text.includes('Water counts as 0.5x'));
   assert.equal(Dex.moves.get('crowncrash').recoil[1],10);p.rememberMove('Crown Crash',1);assert.equal(p.moveTrack.find(m=>m[0]==='Wave Crash')[1],1);
   p.addVolatile('gastroacid');assert(!tips.showMoveTooltip(Dex.moves.get('wavecrash'),'',p,own).includes('Crown Crash'));
  });

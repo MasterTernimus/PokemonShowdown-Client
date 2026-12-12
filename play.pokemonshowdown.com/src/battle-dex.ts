@@ -65097,6 +65097,11 @@ const REBORN_AVATARS = [
 		"group": "meteor-story",
 	},
 	{
+		"id": "zero",
+		"name": "Zero (Custom)",
+		"group": "meteor-story",
+	},
+	{
 		"id": "reborn-zero",
 		"name": "Zero",
 		"group": "meteor-story",
@@ -95123,6 +95128,7 @@ for (const [id, update] of Object.entries({
 			"0": "Windy Surge",
 			"1": "Unburden",
 			"H": "Aftermath",
+			"S": "Sky Fold",
 		},
 		"baseStats": {
 			"hp": 150,
@@ -98405,6 +98411,7 @@ for (const [id, update] of Object.entries({
 			"0": "Trace",
 			"1": "Dream Guardian",
 			"H": "Void Veil",
+			"S": "Sky Fold",
 		},
 		"baseStats": {
 			"hp": 75,
@@ -108528,6 +108535,7 @@ for (const [id, update] of Object.entries({
 			"0": "Duskilate",
 			"1": "Night Watch",
 			"H": "Tinted Lens",
+			"S": "Sky Fold",
 		},
 		"baseStats": {
 			"hp": 100,
@@ -115312,7 +115320,7 @@ for (const [id, update] of Object.entries({
 	},
 	"sigilyph": {
 		"abilities": {
-			"0": "Tablets of Ruin",
+			"0": "Sky Fold",
 			"1": "Magic Guard",
 			"H": "Tinted Lens",
 			"S": "Aevian Grief",
@@ -117501,6 +117509,7 @@ for (const [id, update] of Object.entries({
 			"0": "Cosmic Analysis",
 			"1": "Misaligned Stars",
 			"H": "Victory Star",
+			"S": "Sky Fold",
 		},
 		"baseStats": {
 			"hp": 60,
@@ -128587,6 +128596,7 @@ const CUSTOM_ABILITY_DISPLAY_COMPONENTS: {[id: string]: string[]} = {
 	"enviousshadow": [
 		"voidveil",
 		"misalignedstars",
+		"skyfold",
 	],
 	"earlybird": [],
 	"eartheater": [],
@@ -128840,6 +128850,7 @@ const CUSTOM_ABILITY_DISPLAY_COMPONENTS: {[id: string]: string[]} = {
 	"armorize": [],
 	"argentdevotion": [
 		"innerfocus",
+		"skyfold",
 	],
 	"ironfist": [],
 	"justified": [],
@@ -133325,8 +133336,8 @@ Object.assign(CUSTOM_ABILITY_UPDATES, {
 		"name": "Argent Devotion",
 		"num": 10199,
 		"gen": 9,
-		"desc": "Includes Inner Focus. Once per entry, damaging a foe with a slicing move guards through the following turn. The next physical contact hit from a foe deals 30% less damage. Through the following turn, the next Veil Slash against that attacker ignores positive defensive stages. Mega Evolution puts Slash in the fourth move slot.",
-		"shortDesc": "Inner Focus. First slicing hit readies a 30% contact parry and a Veil Slash riposte.",
+		"desc": "Includes Inner Focus. Once per entry, damaging a foe with a slicing move guards through the following turn. The next physical contact hit from a foe deals 30% less damage. Through the following turn, the next Veil Slash against that attacker ignores positive defensive stages. Mega Evolution puts Slash in the fourth move slot. Sky Fold: Includes Wind Power. The first single-target non-contact opposing attack deals 40% less damage. The next attack ignores screens and positive defensive stages. After two turns, a Flying or Psychic hit restores the guard. Psychic becomes Thin Ice Breaker, using the lower defense and breaking screens at 110 power instead of 90 when empowered.",
+		"shortDesc": "Sky Fold and Inner Focus. First slicing hit readies a 30% contact parry and Veil Slash riposte.",
 		"rating": 4.5,
 		"flags": {
 			"breakable": 1,
@@ -136381,8 +136392,8 @@ Object.assign(CUSTOM_ABILITY_UPDATES, {
 		"name": "Envious Shadow",
 		"num": 10198,
 		"gen": 9,
-		"desc": "Void Veil grants Ground and allied attack immunity, protection from Gravity and access to beneficial terrain. Misaligned Stars scouts threats and remembers opposing moves across switches. Includes Anticipation. Opposing attacks deal 10% less damage. Remembers each opposing move that hits the holder for the rest of the battle, including across switches. Once per turn, a repeat attack deals half damage and heals 1/4 max HP if the holder survives. The first repeat of a remembered attack after switching back in heals 1/8 instead. A repeat targeted status move is blocked without healing. Each multihit attack counts as one use. Against Ultra Ego and Ultra Instinct, the holder ignores their matchup damage bonuses, protection and positive stat stages they grant. Ultra ability bypass cannot stop the Stars. Dark or Fairy attacks that damage opposing HP build Envy once per move. The first charge heals 1/16 max HP. At two charges, the next Void Volley hit steals one stage from the foe’s more boosted offense (Attack on ties), or lowers Sp. Atk by one if neither is boosted. Switching banks charges.",
-		"shortDesc": "Void Veil + Misaligned Stars. Dark/Fairy hits charge Void Volley to steal an offensive stage.",
+		"desc": "Void Veil grants Ground and allied attack immunity, protection from Gravity and access to beneficial terrain. Misaligned Stars scouts threats and remembers opposing moves across switches. Includes Anticipation. Opposing attacks deal 10% less damage. Remembers each opposing move that hits the holder for the rest of the battle, including across switches. Once per turn, a repeat attack deals half damage and heals 1/4 max HP if the holder survives. The first repeat of a remembered attack after switching back in heals 1/8 instead. A repeat targeted status move is blocked without healing. Each multihit attack counts as one use. Against Ultra Ego and Ultra Instinct, the holder ignores their matchup damage bonuses, protection and positive stat stages they grant. Ultra ability bypass cannot stop the Stars. Dark or Fairy attacks that damage opposing HP build Envy once per move. The first charge heals 1/16 max HP. At two charges, the next Void Volley hit steals one stage from the foe’s more boosted offense (Attack on ties), or lowers Sp. Atk by one if neither is boosted. Switching banks charges. Sky Fold includes Wind Power. The first single-target non-contact hit deals 40% less damage. The next attack ignores screens and defensive boosts. Psychic becomes Thin Ice Breaker, targeting the lower defense. When empowered it breaks screens and rises from 90 to 110 BP. After two turns a Flying or Psychic hit restores the guard.",
+		"shortDesc": "Sky Fold, Void Veil and Misaligned Stars. Dark/Fairy hits charge Void Volley.",
 		"rating": 4.5,
 		"flags": {
 			"breakable": 1,
@@ -139731,7 +139742,7 @@ Object.assign(CUSTOM_ABILITY_UPDATES, {
 		"name": "Imperial Ascendant",
 		"num": 12004,
 		"gen": 9,
-		"desc": "Includes Competitive. Gains Ice STAB and Ice-type field and weather benefits. Damaging moves have a 30% frostbite chance, subject to normal secondary-effect modifiers. Attacks critically hit frostbitten foes unless critical hits are prevented, then thaw damaged foes after the attack. Wave Crash becomes Crown Crash: Water/Ice effectiveness, always super effective against Fire or Steel targets, 10% recoil, and ignores target abilities. Remains Water/Steel.",
+		"desc": "Includes Competitive. Gains Ice STAB and Ice-type field and weather benefits. Damaging moves have a 30% frostbite chance, subject to normal secondary-effect modifiers. Attacks critically hit frostbitten foes unless critical hits are prevented, then thaw damaged foes after the attack. Wave Crash becomes Crown Crash: Water/Ice effectiveness with a 2x weakness for each Fire or Steel typing and a single 0.5x resistance for Water. Other types still count. Deals 10% recoil and ignores target abilities. Remains Water/Steel.",
 		"shortDesc": "Competitive + Ice STAB/field benefits. 30% frostbite; crits frostbitten foes, then thaws.",
 		"rating": 5,
 		"flags": {},
@@ -140094,8 +140105,8 @@ Object.assign(CUSTOM_ABILITY_UPDATES, {
 		"name": "Neutralization",
 		"num": 10011,
 		"gen": 9,
-		"desc": "Once per target per move, when it deals direct damage to an opposing Pokemon with a single-target damaging move, the target's higher attacking stat is lowered by 1 stage. Spread hits do not trigger this effect. This does not affect other Neutralization users or Pokemon immune to stat drops. While active, base field changes are neutralized, but Auras can still be created and remain active; Trick Room, Magic Room, and Wonder Room end on entry but can be established afterward; and Rainbow Field ends on entry. It also suppresses Royal Decree's stat reset, screen removal, and ongoing restrictions, including those granted by Empress and Royal Sun. Ice Spinner and Steel Roller still remove terrain normally.",
-		"shortDesc": "Hits lower higher offense by 1; clears Rooms on entry; locks base fields, not Auras.",
+		"desc": "Once per target per move, when it deals direct damage to an opposing Pokemon with a single-target damaging move, the target's higher attacking stat is lowered by 1 stage. Spread hits do not trigger this effect. This does not affect other Neutralization users or Pokemon immune to stat drops. While active, base field changes are neutralized, but Auras can still be created and remain active; Magic Room and Wonder Room end on entry but can be established afterward. Trick Room continues normally. Rainbow Field ends on entry. It also suppresses Royal Decree's stat reset, screen removal, and ongoing restrictions, including those granted by Empress and Royal Sun. Ice Spinner and Steel Roller still remove terrain normally.",
+		"shortDesc": "Hits lower higher offense by 1; ends Magic and Wonder Room; locks base fields, not Auras.",
 		"rating": 3,
 		"flags": {},
 		"isNonstandard": null,
@@ -146531,8 +146542,8 @@ Object.assign(CUSTOM_ABILITY_UPDATES, {
 		"name": "Void Voice",
 		"num": 10113,
 		"gen": 9,
-		"desc": "Blocks opposing priority moves aimed at the holder or its allies. Damaging moves deal 1.5× damage on Fairy Tale or on Chessboard unless the holder is the Queen. Void Veil grants Levitate and Telepathy, doubles Speed in Psychic Terrain or Psychic Aura, and allows beneficial field effects while airborne. Gravity does not ground the holder or disable its airborne moves.",
-		"shortDesc": "Queenly Majesty + Void Veil. Blocks opposing priority and avoids allied attacks.",
+		"desc": "Blocks opposing priority moves aimed at the holder or its allies. Damaging moves deal 1.5× damage on Fairy Tale or on Chessboard unless the holder is the Queen. Void Veil grants Levitate and Telepathy, doubles Speed in Psychic Terrain or Psychic Aura, and allows beneficial field effects while airborne. Gravity does not ground the holder or disable its airborne moves. Sky Fold: Includes Wind Power. The first single-target non-contact opposing attack deals 40% less damage. The next attack ignores screens and positive defensive stages. After two turns, a Flying or Psychic hit restores the guard. Psychic becomes Thin Ice Breaker, using the lower defense and breaking screens at 110 power instead of 90 when empowered.",
+		"shortDesc": "Sky Fold, Queenly Majesty and Void Veil. Blocks priority and avoids allied attacks.",
 		"rating": 5,
 		"flags": {
 			"breakable": 1,
@@ -153856,8 +153867,8 @@ Object.assign(CUSTOM_MOVE_UPDATES, {
 			"adaptivecategory": 1,
 			"megasignature": 1,
 		},
-		"desc": "Uses the higher of the user's Attack and Sp. Atk. Monarch of Ice changes Wave Crash into this attack. Remains a Water move, combines Water and Ice effectiveness, is always super effective against Fire or Steel targets, ignores the target's ability, and deals 10% of damage dealt as recoil.",
-		"shortDesc": "Adaptive. Water/Ice; super effective on Fire and Steel; 10% recoil; ignores abilities.",
+		"desc": "Uses the higher of the user's Attack and Sp. Atk. Monarch of Ice changes Wave Crash into this attack. It combines Water and Ice effectiveness for each target type. Fire and Steel each count as 2x and Water counts as 0.5x. Both types still matter. Ignores the target's ability and takes 10% recoil.",
+		"shortDesc": "Adaptive. Water/Ice. Fire and Steel each count 2x, Water 0.5x. 10% recoil. Ignores abilities.",
 		"hasSheerForceBoost": false,
 	},
 	"crownrend": {
@@ -177293,6 +177304,7 @@ Object.assign(CUSTOM_ABILITY_COMPONENT_OVERRIDES, {
 	"arenatrap": [],
 	"argentdevotion": [
 		"innerfocus",
+		"skyfold",
 	],
 	"armoredshell": [
 		"heatproof",
@@ -177925,6 +177937,7 @@ Object.assign(CUSTOM_ABILITY_COMPONENT_OVERRIDES, {
 		"voidveil",
 		"misalignedstars",
 		"telepathy",
+		"skyfold",
 	],
 	"eononslaught": [],
 	"eonsanctuary": [],
@@ -180113,6 +180126,7 @@ Object.assign(CUSTOM_ABILITY_COMPONENT_OVERRIDES, {
 		"queenlymajesty",
 		"voidveil",
 		"telepathy",
+		"skyfold",
 	],
 	"voidwrath": [
 		"moldbreaker",
@@ -180449,6 +180463,7 @@ const SERVER_ABILITY_COMPONENTS: {[id: string]: readonly string[]} = {
 	"arenatrap": [],
 	"argentdevotion": [
 		"innerfocus",
+		"skyfold",
 	],
 	"armoredshell": [
 		"heatproof",
@@ -181081,6 +181096,7 @@ const SERVER_ABILITY_COMPONENTS: {[id: string]: readonly string[]} = {
 		"voidveil",
 		"misalignedstars",
 		"telepathy",
+		"skyfold",
 	],
 	"eononslaught": [],
 	"eonsanctuary": [],
@@ -183269,6 +183285,7 @@ const SERVER_ABILITY_COMPONENTS: {[id: string]: readonly string[]} = {
 		"queenlymajesty",
 		"voidveil",
 		"telepathy",
+		"skyfold",
 	],
 	"voidwrath": [
 		"moldbreaker",
@@ -204712,6 +204729,36 @@ const STANCE_MOVE_ROUTES: Record<string, {ability: string, base: string, move: s
 		"base": "focusblast",
 		"move": "graniteblast",
 	},
+	"noctowl": {
+		"ability": "skyfold",
+		"base": "psychic",
+		"move": "thinicebreaker",
+	},
+	"starmie": {
+		"ability": "skyfold",
+		"base": "psychic",
+		"move": "thinicebreaker",
+	},
+	"gardevoir": {
+		"ability": "skyfold",
+		"base": "psychic",
+		"move": "thinicebreaker",
+	},
+	"gardevoirvoid": {
+		"ability": "skyfold",
+		"base": "psychic",
+		"move": "thinicebreaker",
+	},
+	"drifblim": {
+		"ability": "skyfold",
+		"base": "psychic",
+		"move": "thinicebreaker",
+	},
+	"sigilyph": {
+		"ability": "skyfold",
+		"base": "psychic",
+		"move": "thinicebreaker",
+	},
 	"xatu": {
 		"ability": "skyfold",
 		"base": "psychic",
@@ -206338,6 +206385,10 @@ const Dex = new class implements ModdedDex {
 		hypervoice: {gardevoirmega: 'guardsong', gardevoirmegaalt: 'guardsong'},
 		slash: {gardevoirmegaz: 'veilslash'},
 		swift: {gardevoirvoidmega: 'voidvolley'},
+		psychic: {
+			gardevoirmega: 'thinicebreaker', gardevoirmegaalt: 'thinicebreaker',
+			gardevoirmegaz: 'thinicebreaker', gardevoirvoidmega: 'thinicebreaker',
+		},
 		airslash: {pidgeotmega: 'galeslice'},
 		bulletpunch: {scizormega: 'pincerjab'},
 		carapacejab: {ledianmega: 'cometjab'},
@@ -206464,18 +206515,19 @@ const Dex = new class implements ModdedDex {
 
 	getStoneMoveOptions(set: Partial<PokemonSet>, dex: ModdedDex = this) {
 		const stance = set.species && this.getStanceMoveRoute(set.species, set.ability);
-		if (stance && !(toID(set.species) === 'clawitzer' && toID(set.item) === 'clawitzerite')) {
+		const forms = this.getStoneMegaForms(set, dex);
+		if (stance && !forms?.length) {
 			const preview = this.getMegaMovePreview(stance.base, set, dex);
 			return preview ? [{base: dex.moves.get(stance.base).name, ...preview}] : [];
 		}
-		const forms = this.getStoneMegaForms(set, dex);
 		if (!forms?.length || dex.gen !== 9) return [];
 		const ids = forms.map(toID);
 		const candidates = Object.keys(this.megaMoveConversions).filter(base =>
 			ids.some(id => this.megaMoveConversions[base][id]));
 		if (ids.includes('empoleonmegax' as ID)) candidates.push('wavecrash');
 		return candidates.flatMap(id => this.getMegaMovePreviews(id, set, dex)
-			.map(preview => ({base: dex.moves.get(id).name, ...preview})));
+			.map(preview => ({base: dex.moves.get(id).name, ...preview})))
+			.filter((row, index, rows) => rows.findIndex(other => other.move.id === row.move.id) === index);
 	}
 
 	getMegaMoveHint(moveName: string, set?: Partial<PokemonSet> | null, dex: ModdedDex = this): string {

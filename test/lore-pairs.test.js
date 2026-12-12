@@ -42,7 +42,7 @@ describe('Lore partnership client metadata', () => {
             assert(dex.abilities.get('defragment').desc.includes('Once per battle'));
             const gardevoir = dex.species.get('gardevoir');
 			assert.deepEqual(Array.from(gardevoir.passives), ['breakingnews']);
-			assert.deepEqual(JSON.parse(JSON.stringify(gardevoir.abilities)), {0: 'Trace', 1: 'Dream Guardian', H: 'Void Veil'});
+			assert.deepEqual(JSON.parse(JSON.stringify(gardevoir.abilities)), {0: 'Trace', 1: 'Dream Guardian', H: 'Void Veil', S: 'Sky Fold'});
 			assert(dex.hasAbilityEffect(gardevoir, 'forewarn'));
 			assert(!dex.hasAbility(gardevoir, 'breakingnews'));
 			assert(dex.abilities.get('breakingnews').desc.includes('opposing switch-in'));
