@@ -21,6 +21,30 @@ const PULSE_FIXED_MOVES: {[species: string]: readonly string[]} = {
 		"heavyslam",
 	],
 };
+// Longest painted side before battle perspective. Some BW backs have no native
+// reference, and small differences between palettes can hide doubled pixels.
+const BW_BATTLE_LIMITS: {[id: string]: {front?: number, back?: number}} = {
+	slowbrogalar: {back: 76}, clodsire: {back: 80}, weezinggalar: {back: 93},
+	kitsuneon: {back: 78}, miloticaevian: {front: 77}, toxeon: {front: 51},
+	tatsugiri: {back: 38}, tatsugiridroopy: {back: 37}, tatsugiristretchy: {back: 42},
+	palafinhero: {front: 74}, cinderace: {front: 96},
+};
+// Only scale oversized XY animation fallbacks. Keep the original BW poses
+// and the same scale throughout each animation, including frames with spread wings.
+const XY_BATTLE_LIMITS: {[id: string]: {front?: number, back?: number}} = {
+	slowpokegalar: {back: 72}, corsolagalar: {front: 54, back: 54}, zigzagoongalar: {back: 64},
+	sandslashalola: {back: 68}, articunogalar: {back: 94}, zapdosgalar: {front: 88, back: 88},
+	darmanitangalar: {front: 82, back: 82}, stunfiskgalar: {front: 72, back: 72},
+	zoruahisui: {front: 64, back: 68}, floette: {front: 70, back: 70}, hakamoo: {back: 80},
+	bunnelby: {front: 70, back: 70}, fletchinder: {front: 84, back: 84}, staravia: {front: 72, back: 72},
+	skwovet: {front: 60, back: 60}, greedent: {front: 86, back: 86}, scorbunny: {front: 62, back: 62},
+	carkol: {front: 74, back: 74}, sizzlipede: {back: 68}, fluttermane: {front: 76, back: 76},
+	cramorant: {front: 88, back: 88}, cramorantgulping: {front: 90, back: 90},
+	cramorantgorging: {front: 94, back: 94}, quaquaval: {front: 98, back: 98},
+	brambleghast: {front: 64, back: 64}, wiglett: {front: 56, back: 56},
+	squawkabilly: {front: 78, back: 72}, squawkabillyblue: {front: 78, back: 72},
+	squawkabillyyellow: {front: 78, back: 72}, squawkabillywhite: {front: 78, back: 72},
+};
 // Animated Z-A Mega sprites by Aronousqui20; exact forms only. See sprites/za-bw-credits.json.
 const APPROVED_MEGA_BW_ANIMATIONS = new Set([
 	'absolmegaz',
@@ -205983,6 +206007,12 @@ const Dex = new class implements ModdedDex {
 			/^gen5(?:-shiny)?\/(?:ceruledge|tsareena)\.png$/.test(asset!);
 		const density = nativeAlolanRaichuPreviewBack ? 1.4 : doubleSizeArt ? 2 : pixelScale;
 		let scale = Math.min(1 / density, visibleLimit / visibleWidth, visibleLimit / visibleHeight);
+		if (!options.teamPreview) {
+			const limits = asset!.startsWith('gen5-') || asset!.startsWith('gen5/') ? BW_BATTLE_LIMITS :
+				asset!.startsWith('ani') ? XY_BATTLE_LIMITS : undefined;
+			const bound = limits?.[species.id]?.[facing];
+			if (bound) scale = Math.min(scale, bound / Math.max(visibleWidth, visibleHeight));
+		}
 		if (!options.teamPreview && (species.id === 'arcanineaevian' || species.id === 'arcaninehisui')) {
 			const battleLimit = isFront ? 76 : 84;
 			scale = Math.min(scale, battleLimit / Math.max(visibleWidth, visibleHeight));

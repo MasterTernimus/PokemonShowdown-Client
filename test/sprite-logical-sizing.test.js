@@ -10,6 +10,49 @@ const approvedMegaAnimations = new Set(require('../play.pokemonshowdown.com/spri
 
 describe('Logical sprite sizing across the roster', function () {
 	this.timeout(60000);
+	it('matches Galarian Slowbro’s back to regular Slowbro without shrinking its front or preview', () => {
+		const context = loadDex(), {Dex} = context;
+		const bounds = vm.runInContext('SPRITE_IMAGE_METRICS', context);
+		function painted(id, front, options) {
+			const d = Dex.getSpriteData(id, front, {gen: 9, ...options});
+			const m = bounds[d.url.split('/sprites/')[1].split('?')[0]];
+			return [d.w * m[4] / m[0], d.h * m[5] / m[1]];
+		}
+		for (const mode of ['default', 'noanim', 'nogif', 'bwgfx']) {
+			Dex.prefs = key => key === mode;
+			for (const shiny of [false, true]) {
+				const [width, height] = painted('Slowbro-Galar', false, {shiny});
+				assert(Math.abs(width - painted('Slowbro', false, {shiny})[0]) <= 1);
+				assert(height >= 64 && height <= 67);
+				assert.equal(Math.round(painted('Slowbro-Galar', true, {shiny})[0]), 82);
+				assert.equal(Math.round(painted('Slowbro-Galar', false, {shiny, teamPreview: true})[0]), 80);
+				assert(Math.abs(painted('Slowbro-Galar', false, {shiny, dynamax: true})[0] - 2 * width) <= 1);
+			}
+		}
+	});
+	it('keeps oversized BW sheets and XY animation fallbacks within their battle limits', () => {
+		const context = loadDex(), {Dex} = context;
+		const bounds = vm.runInContext('SPRITE_IMAGE_METRICS', context);
+		const limits = vm.runInContext('[BW_BATTLE_LIMITS, XY_BATTLE_LIMITS]', context);
+		for (const [index, table] of limits.entries()) {
+			for (const [id, sides] of Object.entries(table)) {
+				let selected = false;
+				for (const [side, limit] of Object.entries(sides)) {
+					for (const shiny of [false, true]) for (const mode of ['default', 'noanim', 'bwgfx']) {
+						Dex.prefs = key => key === mode;
+						const d = Dex.getSpriteData(id, side === 'front', {gen: 9, shiny});
+						const asset = d.url.split('/sprites/')[1].split('?')[0];
+						if (!(index ? /^ani/ : /^gen5[-/]/).test(asset)) continue;
+						selected = true;
+						const m = bounds[asset];
+						const longest = Math.max(d.w * m[4] / m[0], d.h * m[5] / m[1]);
+						assert(longest <= limit + 0.5 && longest >= limit * 0.75, asset + ' ' + longest);
+					}
+				}
+				assert(selected, id + ' has no matching sprite');
+			}
+		}
+	});
 	it('fits both regional Arcanine silhouettes beside a doubles partner', () => {
 		const {Dex} = loadDex();
 		for (const mode of ['default', 'noanim', 'bwgfx']) {
