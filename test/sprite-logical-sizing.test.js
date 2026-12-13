@@ -10,6 +10,26 @@ const approvedMegaAnimations = new Set(require('../play.pokemonshowdown.com/spri
 
 describe('Logical sprite sizing across the roster', function () {
 	this.timeout(60000);
+	it('keeps base Lapras’s BW back at native battle size without enlarging the front, preview or stills', () => {
+		const {Dex} = loadDex();
+		for (const mode of ['default', 'bwgfx', 'nogif', 'noanim']) {
+			Dex.prefs = key => key === mode;
+			const size = (front, options = {}) => {
+				const sprite = Dex.getSpriteData('Lapras', front, {gen: 9, ...options});
+				return [sprite.w, sprite.h];
+			};
+			if (mode === 'default' || mode === 'bwgfx') {
+				assert.match(Dex.getSpriteData('Lapras', false, {gen: 9}).url, /gen5ani-back\/lapras\.gif/);
+				assert.deepEqual(size(false), [86, 83]);
+				assert.deepEqual(size(true), [68, 72]);
+				assert.deepEqual(size(false, {teamPreview: true}), [75, 72]);
+				assert.deepEqual(size(false, {dynamax: true}), [172, 166]);
+			} else {
+				assert.deepEqual(size(false), [75, 71]);
+			}
+			assert.deepEqual(size(false, {shiny: true}), [75, 71]);
+		}
+	});
 	it('matches Galarian Slowbro’s back to regular Slowbro without shrinking its front or preview', () => {
 		const context = loadDex(), {Dex} = context;
 		const bounds = vm.runInContext('SPRITE_IMAGE_METRICS', context);

@@ -205996,7 +205996,10 @@ const Dex = new class implements ModdedDex {
 		// ordinary preview cap shrinks its body along with that space; retain native pixels.
 		const nativeHydreigonPreview = options.teamPreview && species.id === 'hydreigon' &&
 			/^gen5ani(?:-back)?\/hydreigon\.gif$/.test(asset!);
-		const visibleLimit = nativeHydreigonPreview ? Math.max(width, height) / pixelScale :
+		// Lapras's 86×83 BW back already has a 74×70 body inside its animation margins.
+		const nativeLaprasBack = !options.teamPreview && !isFront && species.id === 'lapras' &&
+			asset === 'gen5ani-back/lapras.gif';
+		const visibleLimit = nativeHydreigonPreview || nativeLaprasBack ? Math.max(width, height) / pixelScale :
 			nativeAlolanRaichuPreviewBack ? 88 :
 			useMegaAnimationBounds || nativeMegaClefableFront ? limit :
 				Math.min(limit, referenceLimit);

@@ -1,13 +1,31 @@
 const assert = require('assert').strict;
 const fs = require('fs');
 const path = require('path');
-const {measureImage} = require('../../build-tools/sprite-image-metrics.cjs');
+const {GifReader} = require('omggif');
+const {measureImage, measureRGBA} = require('../../build-tools/sprite-image-metrics.cjs');
 const reference = require('../../build-tools/data/showdown-sprite-reference.json');
 const cache = new Map();
 // Check actual visible pixels against upstream references, independently of renderer metadata.
 module.exports = function assertLogicalSize(data, species, front, preview = false) {
 	const asset = data.url.split('/sprites/')[1].split('?')[0];
-	if (!cache.has(asset)) cache.set(asset, measureImage(fs.readFileSync(path.join(__dirname, '../../play.pokemonshowdown.com/sprites', asset))));
+	if (!cache.has(asset)) {
+		const bytes = fs.readFileSync(path.join(__dirname, '../../play.pokemonshowdown.com/sprites', asset));
+		const metrics = measureImage(bytes);
+		if (asset === 'gen5ani-back/lapras.gif') {
+			// Compare the largest visible pose to the still reference, excluding travel space.
+			const gif = new GifReader(bytes);
+			metrics[4] = metrics[5] = 0;
+			for (let i = 0; i < gif.numFrames(); i++) {
+				if (i) assert.equal(gif.frameInfo(i - 1).disposal, 2, 'Expected independent Lapras poses');
+				const rgba = Buffer.alloc(gif.width * gif.height * 4);
+				gif.decodeAndBlitFrameRGBA(i, rgba);
+				const pose = measureRGBA(gif.width, gif.height, rgba);
+				metrics[4] = Math.max(metrics[4], pose[4]);
+				metrics[5] = Math.max(metrics[5], pose[5]);
+			}
+		}
+		cache.set(asset, metrics);
+	}
 	const m = cache.get(asset);
 	assert(m, asset);
 	const id = species.toLowerCase().replace(/[^a-z0-9]/g, '');
