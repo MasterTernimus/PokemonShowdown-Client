@@ -33,7 +33,8 @@ describe('October Pulse/Chandelure/bone client parity', () => {
   assert.match(Dex.abilities.get('soulsiphon').desc, /1\/8 max HP at turn end/);
   const components = Dex.getAbilityEffects('soulcremation');
   assert(!components.has('malicewell'));
-  for (const id of ['flashfire', 'soulsiphon', 'berserk', 'flamebody']) assert(components.has(id));
+  assert(!components.has('berserk'));
+  for (const id of ['flashfire', 'soulsiphon', 'worldinashes', 'flamebody']) assert(components.has(id));
  });
  it('documents latest Swalot, Camerupt, Substitute and bone mechanics without stale Poison Heal', () => {
   const swalot = Dex.abilities.get('pulsefiltration');

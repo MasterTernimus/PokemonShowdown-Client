@@ -129128,7 +129128,6 @@ const CUSTOM_ABILITY_DISPLAY_COMPONENTS: {[id: string]: string[]} = {
 	"soulcremation": [
 		"soulsiphon",
 		"flamebody",
-		"berserk",
 		"worldinashes",
 	],
 	"soulheart": [],
@@ -132454,8 +132453,8 @@ const CUSTOM_SHARED_PASSIVE_DESCRIPTIONS: {[id: string]: {passive: string; desc:
 	},
 	"soulcremation": {
 		"passive": "infiltrator",
-		"shortDesc": "Soul Siphon + Flame Body + Berserk + World in Ashes.",
-		"desc": "Combines Soul Siphon, Flame Body and Berserk. Mega Chandelure with active Soul Cremation bypasses Soul Fire's Fire/Ghost attack absorption only. Ordinary type effectiveness and type immunities remain; this grants neither general Mold Breaker nor a damage multiplier. Will-O-Wisp and Soul Fire redirection are unchanged. World in Ashes: Infiltrator. Will-O-Wisp becomes Capital Ablaze. Gain one Obsession per foe damaged per move and one per foe burned. Switching banks charges. First heals 1/8 HP, second reduces attack damage by 25%. Third starts The Great Fire once for three turns. Fire moves gain STAB and 30% power, attacks ignore positive defenses. Each turn foes lose 1/16 HP (1/8 if burned). Cannot heal and loses 1/8 HP. Switching ends it. With a Tamer, Pride has a 20% burn chance against Hunted foes and Elsa’s slices bypass Reflect against them. A fallen Smile ally grants one Obsession. With all three, the last survivor heals 1/4 HP once.",
+		"shortDesc": "Soul Siphon + Flame Body + World in Ashes.",
+		"desc": "Combines Soul Siphon, Flame Body and World in Ashes. Mega Chandelure with active Soul Cremation bypasses Soul Fire's Fire/Ghost attack absorption only. Ordinary type effectiveness and type immunities remain; this grants neither general Mold Breaker nor a damage multiplier. Will-O-Wisp and Soul Fire redirection are unchanged. World in Ashes: Infiltrator. Will-O-Wisp becomes Capital Ablaze. Gain one Obsession per foe damaged per move and one per foe burned. Switching banks charges. First heals 1/8 HP, second reduces attack damage by 25%. Third starts The Great Fire once for three turns. Fire moves gain STAB and 30% power, attacks ignore positive defenses. Each turn foes lose 1/16 HP (1/8 if burned). Cannot heal and loses 1/8 HP. Switching ends it. With a Tamer, Pride has a 20% burn chance against Hunted foes and Elsa’s slices bypass Reflect against them. A fallen Smile ally grants one Obsession. With all three, the last survivor heals 1/4 HP once.",
 	},
 	"phantomfist": {
 		"passive": "noguard",
@@ -144060,8 +144059,8 @@ Object.assign(CUSTOM_ABILITY_UPDATES, {
 		"name": "Soul Cremation",
 		"num": 11259,
 		"gen": 9,
-		"desc": "Absorbs Fire for a 1.5x Fire boost. Direct Fire and Ghost hits drain 1/3 of damage dealt, capped at 1/6 max HP per turn, and block healing through the following turn. Moves with their own drain keep it. Contact has a 30% burn chance (60% on Volcanic). Cold Eclipse disables contact burns and Fire absorption. Once per turn, a Ghost hit lowers a burned foe's Sp. Def by 1. If a foe takes burn damage, a separate heal restores 1/8 max HP at turn end. Crossing half HP from an attack raises Attack and Sp. Atk by 1. On Dragon’s Den, Berserk raises the higher offense by 1 on entry and by 2 when crossing half HP. Mega Chandelure's Fire and Ghost attacks bypass Soul Fire's absorption. World in Ashes: Infiltrator. Will-O-Wisp becomes Capital Ablaze. Gain one Obsession per foe damaged per move and one per foe burned. Switching banks charges. First heals 1/8 HP, second reduces attack damage by 25%. Third starts The Great Fire once for three turns. Fire moves gain STAB and 30% power, attacks ignore positive defenses. Each turn foes lose 1/16 HP (1/8 if burned). Cannot heal and loses 1/8 HP. Switching ends it. With a Tamer, Pride has a 20% burn chance against Hunted foes and Elsa’s slices bypass Reflect against them. A fallen Smile ally grants one Obsession. With all three, the last survivor heals 1/4 HP once.",
-		"shortDesc": "Soul Siphon + Flame Body + Berserk + World in Ashes.",
+		"desc": "Absorbs Fire for a 1.5x Fire boost. Direct Fire and Ghost hits drain 1/3 of damage dealt, capped at 1/6 max HP per turn, and block healing through the following turn. Moves with their own drain keep it. Contact has a 30% burn chance (60% on Volcanic). Cold Eclipse disables contact burns and Fire absorption. Once per turn, a Ghost hit lowers a burned foe's Sp. Def by 1. If a foe takes burn damage, a separate heal restores 1/8 max HP at turn end. Mega Chandelure's Fire and Ghost attacks bypass Soul Fire's absorption. World in Ashes: Infiltrator. Will-O-Wisp becomes Capital Ablaze. Gain one Obsession per foe damaged per move and one per foe burned. Switching banks charges. First heals 1/8 HP, second reduces attack damage by 25%. Third starts The Great Fire once for three turns. Fire moves gain STAB and 30% power, attacks ignore positive defenses. Each turn foes lose 1/16 HP (1/8 if burned). Cannot heal and loses 1/8 HP. Switching ends it. With a Tamer, Pride has a 20% burn chance against Hunted foes and Elsa’s slices bypass Reflect against them. A fallen Smile ally grants one Obsession. With all three, the last survivor heals 1/4 HP once.",
+		"shortDesc": "Soul Siphon + Flame Body + World in Ashes.",
 		"rating": 5,
 		"flags": {
 			"breakable": 1,
@@ -179805,7 +179804,6 @@ Object.assign(CUSTOM_ABILITY_COMPONENT_OVERRIDES, {
 	"soulcremation": [
 		"soulsiphon",
 		"flamebody",
-		"berserk",
 		"worldinashes",
 	],
 	"soulescort": [],
@@ -183009,7 +183007,6 @@ const SERVER_ABILITY_COMPONENTS: {[id: string]: readonly string[]} = {
 	"soulcremation": [
 		"soulsiphon",
 		"flamebody",
-		"berserk",
 		"worldinashes",
 	],
 	"soulescort": [],
