@@ -1,8 +1,8 @@
 {
-	"sourceHead": "78dd17068a018e54564f61c4f41f00ed3c59e6a5",
+	"sourceHead": "58a4d7fa9d80037eff308ca80f9b3d354e40cacb",
 	"base": "83c56176eb13efdf846dad02b47e8705e0f714c5",
-	"builtSourceFingerprint": "4dbb8a674213505e97d224f75c49ddf530c1c899712bb100bf02fb7444106bb6",
-	"sourceDataSHA256": "a07f6d1ba63af3d3fcc4509fa91e11e4736a08aac244db7a90eabdf12824c374",
+	"builtSourceFingerprint": "b61ea10b0b7f82d1e28403a2b5f3a064791fe1c7e8fa3e4aaa7f232d7bcdb2bf",
+	"sourceDataSHA256": "08ab420f135f2eb9fb9ca6739a9383f022d54330d01299827ea29311fb944b91",
 	"files": [
 		"data/abilities.ts",
 		"data/ability-components.ts",
@@ -28,6 +28,7 @@
 		"data/mega-meters.ts",
 		"data/mega-signature-expansion.ts",
 		"data/mega-signatures-nov26-b.ts",
+		"data/mega-signatures-wave-three.ts",
 		"data/mirrored-techniques.ts",
 		"data/moves.ts",
 		"data/nov16-balance-descriptions.ts",
@@ -40322,8 +40323,8 @@
 				"name": "Burning Ego",
 				"num": 10256,
 				"gen": 9,
-				"desc": "Prevents freezing outside Cold Eclipse and cures freeze. Incoming Water and Ice attacks use half the attacker's offensive stat. Dragon's Den and Infernal Eclipse block Fire moves. On Dragon's Den, Volcanic or Infernal Eclipse entry, gains +1 Defense and Sp. Def. Forge Pressure builds once per Fire or Fighting move that damages opposing HP. After two such moves, the next qualifying attack restores one lost Defense and Sp. Def stage after the move resolves. Each stat can recover up to neutral. Switching banks progress, and the charge waits if neither defense is lowered.",
-				"shortDesc": "Magma Armor. Fire/Fighting hits ready a recovery of lost defenses.",
+				"desc": "Prevents freezing outside Cold Eclipse and cures freeze. Incoming Water and Ice attacks use half the attacker's offensive stat. Dragon's Den and Infernal Eclipse block Fire moves. On Dragon's Den, Volcanic or Infernal Eclipse entry, gains +1 Defense and Sp. Def. Forge Pressure gains one charge per foe damaged by each Fire or Fighting move. Switching saves charges. One charge prevents forced switching and halves recoil. At two, recoil is blocked and Furnace Crash has at least 100 BP. The next Fire or Fighting hit spends both charges after the move, restoring one lost stage each of Atk, Def, Sp. Def and Speed, up to neutral. Tempered Hide then reduces all hits of the next opposing attack by 30% and pauses charging until used or the end of the following turn.",
+				"shortDesc": "Magma Armor. Fire/Fighting hits reduce recoil, repair drops and guard the next attack.",
 				"rating": 4,
 				"flags": {},
 				"isNonstandard": null
@@ -62094,8 +62095,8 @@
 					"adaptivecategory": 1,
 					"megasignature": 1
 				},
-				"desc": "Uses the higher of the user's Attack and Sp. Atk. Power scales with the user’s weight relative to its target, with a minimum of 70 power.",
-				"shortDesc": "Adaptive. Power scales with the user’s weight relative to its target, with a minimum of 70 power.",
+				"desc": "Uses the higher of the user's Attack and Sp. Atk. Power scales with relative weight. Minimum 70 BP, or 100 BP when Forge is ready.",
+				"shortDesc": "Adaptive. Power scales with relative weight. Minimum 70 BP, or 100 BP when Forge is ready.",
 				"hasSheerForceBoost": false
 			},
 			"furyattack": {

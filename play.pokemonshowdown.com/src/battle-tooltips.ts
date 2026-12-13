@@ -2866,7 +2866,8 @@ class BattleTooltips {
 		// Moves which have base power changed according to weight
 		if (['lowkick', 'grassknot', 'heavyslam', 'heatcrash'].includes(learnedMove) && this.battle.gen > 2) {
 			const isGKLK = ['lowkick', 'grassknot'].includes(learnedMove);
-			const minimum = isGKLK ? 20 : move.id === 'furnacecrash' ? 70 : 40;
+			const furnaceFloor = pokemon.volatiles.forgeready ? 100 : 70;
+			const minimum = isGKLK ? 20 : move.id === 'furnacecrash' ? furnaceFloor : 40;
 			if (target) {
 				let targetWeight = target.getWeightKg();
 				let pokemonWeight = pokemon.getWeightKg(serverPokemon);
@@ -2882,7 +2883,7 @@ class BattleTooltips {
 					basePower = minimum;
 					if (pokemonWeight >= targetWeight * 5) basePower = 120;
 					else if (pokemonWeight >= targetWeight * 4) basePower = 100;
-					else if (pokemonWeight >= targetWeight * 3) basePower = 80;
+					else if (pokemonWeight >= targetWeight * 3) basePower = Math.max(minimum, 80);
 					else if (pokemonWeight >= targetWeight * 2) basePower = Math.max(minimum, 60);
 				}
 				if (target.volatiles['dynamax']) {

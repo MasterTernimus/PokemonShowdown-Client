@@ -70,6 +70,14 @@ describe('Mega signature battle forecasts', () => {
 		const unknownWeight = power('furnacecrash', null);
 		assert.equal(unknownWeight.value, 70);
 		assert.equal(unknownWeight.maxValue, 120);
+		user.volatiles.forgeready = ['forgeready'];
+		assert.equal(power('furnacecrash', null).value, 100);
+		assert.equal(power('furnacecrash').value, 120);
+		foe.getWeightKg = () => 30;
+		assert.equal(power('furnacecrash').value, 100);
+		assert.equal(power('heatcrash').value, 80);
+		delete user.volatiles.forgeready;
+		assert.equal(power('furnacecrash').value, 80);
 		foe.volatiles.dynamax = ['dynamax'];
 		assert.equal(power('furnacecrash').value, 0);
 	});

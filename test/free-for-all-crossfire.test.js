@@ -39,6 +39,37 @@ describe('FFA protection indicators', () => {
 		assert.match(sprite.getEffectTag('jetstreamdragoncharge'), /Land a Flying hit.*Strong Winds/);
 		assert.match(sprite.getEffectTag('jetstreamready'), /2 turns of Tailwind/);
 	});
+	it('shows Forge perks, release and Tempered Hide on the holder', () => {
+		const battle = new Battle({debug: true, log: ['|gen|9', '|switch|p1a: Emboar|Emboar-Mega, L100|100/100',
+			'|switch|p2a: Mew|Mew, L100|100/100', '|-start|p1a: Emboar|Forge Charge']});
+		try {
+			battle.seekTurn(Infinity);
+			const holder = battle.getPokemon('p1a: Emboar');
+			for (const [id, label] of [['forgecharge', 'Forge Charge'], ['forgeready', 'Forge Ready'], ['temperedhide', 'Tempered Hide']]) {
+				if (id !== 'forgecharge') battle.runMinor(['-start', 'p1a: Emboar', label], {});
+				assert(holder.volatiles[id]);
+				assert(!battle.getPokemon('p2a: Mew').volatiles[id]);
+				battle.runMinor(['-end', 'p1a: Emboar', label], {silent: true});
+				assert(!holder.volatiles[id]);
+			}
+		} finally {
+			battle.destroy();
+		}
+		const partial = sprite.getEffectTag('forgecharge');
+		assert.match(partial, /Half recoil and no forced switching/);
+		assert.match(partial, /Switching saves charges/);
+		const ready = sprite.getEffectTag('forgeready');
+		assert.match(ready, /No recoil or forced switching/);
+		for (const html of [partial, ready]) {
+			assert.match(html, /Furnace Crash has at least 100 BP/);
+			assert.match(html, /Atk, Def, Sp. Def and Speed/);
+			assert.match(html, /Tempered Hide.*30%/);
+		}
+		const hide = sprite.getEffectTag('temperedhide');
+		assert.match(hide, /data-tooltip="pressure"/);
+		assert.match(hide, /30% less damage across all hits/);
+		assert.match(hide, /Forge pauses.*end of the following turn/);
+	});
 	it('shows the Blessing meter and explains Verdict on the holder alone', () => {
 		for (const [id, label] of [['blessing1', 'Blessing 1/3'], ['blessing2', 'Blessing 2/3'], ['verdictready', 'Verdict Ready']]) {
 			const html = sprite.getEffectTag(id);
