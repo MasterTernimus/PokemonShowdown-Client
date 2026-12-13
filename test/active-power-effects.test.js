@@ -60,8 +60,11 @@ describe('Active aura and team power displays', () => {
 		const move = {...Dex.moves.get('darkpulse'), basePower, category: 'Special', type, flags};
 		return tips.getMoveBasePower(move, type, new ModifiableValue(battle, p, own), q);
 	}
-	for (const [field, factor] of [['Dragon\'s Den Terrain', 1.5], ['Fairy Tale Terrain', 1.5],
-		['Rocky Terrain', 1.5], ['Cold Eclipse Terrain', 1.5], ['Forest Terrain', 1.5], ['', 1]]) {
+	for (const [field, factor] of [
+		...["Dragon's Den", 'Fairy Tale', 'Rocky', 'Volcanic', 'Crystal Cavern', 'Cave',
+			'Big Top', 'Mountain', 'Snowy Mountain', 'New World'].map(name => [name + ' Terrain', 1.3]),
+		['Cold Eclipse Terrain', 1], ['Forest Terrain', 1], ['Desert Terrain', 1], ['', 1],
+	]) {
 		it(`shows Relentless Hunt's single ${factor}x bonus on ${field || 'no field'}`, () => {
 			battle.pseudoWeather = field ? [[field, 5, 5]] : [];
 			const limit = field === 'Cold Eclipse Terrain' ? 80 : 60;

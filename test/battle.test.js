@@ -919,7 +919,7 @@ describe('Team Builder sprites', () => {
 		assert.match(Dex.abilities.get('Omen Edge').desc, /Embargo for two turns/);
 		assert.doesNotMatch(Dex.abilities.get('Omen Edge').desc, /Tough Claws/);
 		assert(!Dex.getAbilityEffects('omenedge').has('pressure'));
-		assert(Dex.getAbilityEffects('omenedge').has('beastfang'));
+		assert(Dex.getAbilityEffects('omenedge').has('disastercall'));
 		assert(!Dex.getAbilityEffects('omenedge').has('toughclaws'));
 		assert(Dex.getAbilityEffects('fortressshell').has('stalwart'));
 		assert(Dex.getAbilityEffects('fortressshell').has('shellarmor'));

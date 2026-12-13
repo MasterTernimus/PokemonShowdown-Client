@@ -2,8 +2,17 @@
 const assert=require('assert').strict;
 require('./battle.test');
 describe('Thematic passive UI and protocol',()=>{
- it('publishes exactly the 14 approved slot replacements with no stat or extra-slot changes',()=>{
-  for(const[id,before]of Object.entries(require('./fixtures/thematic-selected-slots.json'))){const species=Dex.species.get(id);assert.deepEqual(species.abilities,id==='claydol'?{0:'Misaligned Stars',1:'Relic Beam',H:'Filter'}:id==='rotomfan'?{0:'Eject',1:'Windy Surge',H:'Air Lock'}:{...before.abilities,[before.slot]:before.replacement,...(['rotomheat','rotomwash','rotomfrost','rotommow','rotomfan'].includes(id)?(id==='rotomfan'?{0:'Eject',1:'Windy Surge',H:'Air Lock'}:{0:'Eject'}):{})});assert.deepEqual(species.baseStats,before.baseStats);assert.deepEqual(species.passives,['levitate']);}
+ it('keeps Levitate and original stats alongside later approved ability changes',()=>{
+  const reviewed = require('./fixtures/mega-approval-overlays');
+  for (const [id, before] of Object.entries(require('./fixtures/thematic-selected-slots.json'))) {
+   const species = Dex.species.get(id);
+   const expected = reviewed.abilities(id, {...before.abilities, [before.slot]: before.replacement});
+   if (['rotomheat', 'rotomwash', 'rotomfrost', 'rotommow', 'rotomfan'].includes(id)) expected[0] = 'Eject';
+   if (id === 'rotomfan') delete expected.S;
+   assert.deepEqual(species.abilities, expected, id);
+   assert.deepEqual(species.baseStats, before.baseStats, id);
+   assert.deepEqual(species.passives, ['levitate'], id);
+  }
  });
  it('uses innate Levitate in groundedness previews through suppression while honoring grounding',()=>{
   const battle=new Battle({debug:true,log:['|init|battle','|gen|9','|gametype|singles','|switch|p1a: Baltoy|Baltoy, L100|100/100','|switch|p2a: Mew|Mew, L100|100/100']});

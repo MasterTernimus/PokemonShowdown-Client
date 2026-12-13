@@ -1366,3 +1366,51 @@ License: GPLv2
 .statbar .status .pressure-mind { --ink: #753c64; --paper: #fae8f7; }
 .statbar .status .pressure-steel { --ink: #384e65; --paper: #e6eff7; }
 .statbar .status .pressure-shadow { --ink: #473957; --paper: #eee7f6; }
+.statbar .status .raid-ravager, .statbar .status .pressure-ravager { --ink: #922338; --paper: #ffe5e6; }
+.statbar .status .raid-titan { --ink: #6b460a; --paper: #ffedb7; }
+.statbar .status .raid-overlord { --ink: #542680; --paper: #efe1ff; }
+.statbar .status .raid-badge {
+	order: -1;
+	border-radius: 5px;
+	font: 700 10px/14px "Segoe UI", sans-serif;
+	padding: 0 4px;
+	gap: 4px;
+	box-shadow: 0 0 0 1px #fffb, 0 1px 3px #0005;
+}
+.statbar .status .raid-badge strong {
+	display: inline;
+	position: static;
+	margin: 0;
+	padding: 0;
+	font: inherit;
+	color: inherit;
+	text-shadow: none;
+	font-variant-numeric: tabular-nums;
+}
+.statbar .status .raid-badge i { display: flex; gap: 2px; transform: skewX(-14deg); }
+.statbar .status .raid-badge em { background: currentColor; opacity: .22; width: 5px; height: 8px; }
+.statbar .status .raid-badge em.lit { opacity: 1; }
+.statbar .status .raid-badge.is-active { background: var(--ink); color: white; }
+.statbar .status .raid-badge.is-enraged { border-color: #ffc34d; box-shadow: 0 0 0 1px #491e02, 0 0 5px #ff943b; }
+.statbar .status .raid-badge.is-resting { color: #354152; background: #e7edf3; border-color: #657586; }
+.statbar .status .raid-badge:hover { outline: 1px solid white; }
+.statbar .status > .raid-barrier {
+	cursor: help;
+	pointer-events: auto;
+	position: relative;
+	z-index: 2;
+	order: -2;
+	flex: 0 0 100%;
+	height: 6px;
+	min-height: 6px;
+	border: 1px solid #60400d;
+	padding: 0;
+	background: #44321f;
+	border-radius: 3px;
+	overflow: hidden;
+}
+.statbar .status .raid-barrier i {
+	pointer-events: none;
+	height: 100%;
+	background: repeating-linear-gradient(110deg, #0000 0 9px, #94640966 9px 11px), linear-gradient(#fff8bd, #fcb735);
+}

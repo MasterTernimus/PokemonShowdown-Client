@@ -1895,6 +1895,14 @@ const pressurePayoffs = {
 	tempestready: 'Heal another 1/16 HP and call 5 turns of rain and Electric Aura where allowed. The field stays in place.',
 	hellfireready: 'Next Fire or Dark hit — Sun or hitting a burned foe fills both charges. The payoff burns the foe or heals 1/4 HP if already burned. Void Mega also accelerates in New World.',
 	stormfangready: 'Next Electric hit — Rain or hitting a paralyzed foe fills both charges. The payoff paralyzes the foe or heals 1/4 HP if already paralyzed.',
+	devotionready: 'Next Fairy or Psychic hit — Heal yourself and active allies by 1/8 max HP and set Safeguard for 3 turns.',
+	threefoldruinready: 'Next Dark or Dragon hit — Threefold Ruin removes Reflect, Light Screen and Aurora Veil after damage and Taunts one surviving foe for 2 turns.',
+	cosmicspinready: 'Next Water or Psychic hit — Cosmic Spin clears entry hazards on your side and raises Speed by 1 stage.',
+	shakedownready: 'Next Dark or Fighting hit — Lower one surviving foe’s Attack and Defense by 1 stage each.',
+	forbiddenknowledgeready: 'Next Dark or Ghost hit — Forbidden Knowledge drains 2 PP from each recorded move the foe knows. Stays ready until it drains PP.',
+	limitlessready: 'Convergence boosts the next attack by 50% and ignores screens, resistances and positive defensive stages.',
+	shrineready: 'The next attack deals 50% more damage and bypasses accuracy, Substitute and positive defensive stages.',
+	mantraready: 'Next Fighting or Psychic hit clears your stat drops and restores 1/6 max HP. Switching keeps Mantra.',
 	reforgeready: 'Next Bug or Steel hit — Heal 1/4 HP and clear burn.',
 	capacitorready: 'Next Electric or Water hit — Paralyze the foe and heal 1/8 HP.',
 	orbitshiftready: 'Next Ground or Psychic hit — Set Light Screen for 3 turns and remove hazards from your side.',
@@ -1920,7 +1928,7 @@ const pressurePayoffs = {
 	bastionready: 'The next Grass or Fighting hit sets three turns of Reflect if absent.',
 	wardready: 'The next Psychic hit heals the active team by 1/8 HP and sets Reflect for 3 turns if absent.',
 	fractureready: 'The next Psychic hit breaks Light Screen and Aurora Veil and lowers both defenses by one stage after damage.',
-	illomenready: 'The next physical bite or slash applies Embargo for 2 turns and schedules a 60 BP physical Doom Desire. A KO or existing delayed attack saves the charge.',
+	illomenready: 'The next bite, slice or Razor Wind applies Embargo for 2 turns and schedules a 60 BP Steel hit of the same category. A KO or existing delayed attack saves the charge.',
 	highnoonready: 'The next sunny Fire hit cures major status and heals the active team by 1/8.',
 	forgeready: 'A Fire or Fighting hit restores one lost stage in each lowered defense.',
 	jetstreamready: 'A Flying or Dragon hit starts 2 turns of Tailwind if absent. Strong Winds also last 6 turns on Mountain, Snowy Mountain and Volcanic Top, or 8 on Sky Field.',
@@ -1937,12 +1945,87 @@ const pressurePayoffs = {
 	iaiready: 'Both cuts gain 50% power and heal 1/4 max HP on hit. Cresting Cut clears your hazards. Moonless Cut gains +1 priority.',
 };
 
+function immutableBadge(pokemon: Pokemon) {
+	const battle = pokemon.side.battle;
+	const slot = battle.sides.length > 2 ? 0 : pokemon.slot;
+	const own = pokemon.side === battle.mySide ? battle.myPokemon?.[slot] : undefined;
+	if (!pokemon.hasKnownAbilityEffect('immutable' as ID, own) ||
+		Object.values(pokemon.boosts).some(stage => !!stage)) return '';
+	return pressureBadge('steel', '◈', 'Immutable', 'Takes 20% less attack damage while all stat stages are zero. Self-inflicted drops disable this guard. Divine Favor bypasses it.');
+}
+
 function pressureBadge(theme: string, icon: string, label: string, help: string, ready = false, next = '') {
 	const escape = (text: string) => text.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
 	return '<button type="button" class="pressure-badge has-tooltip pressure-' + theme + (ready ? ' pressure-ready' : '') +
 		'" data-tooltip="pressure" data-ownheight="1" data-label="' + escape(label) + '" data-next="' + escape(next) +
 		'" data-help="' + escape(help) + '" aria-label="' + escape([label, next, help].filter(Boolean).join(' ')) +
 		'"><b aria-hidden="true">' + icon + '</b> ' + escape(label) + '</button> ';
+}
+
+/** Replays carry only the phase and percentages. Never infer hidden HP or ability information. */
+function raidBadge(state: Record<string, string>, ffa: boolean) {
+	const meterValue = (key: string, max: number) => Math.max(0, Math.min(max, Math.floor(Number(state[key]) || 0)));
+	const turns = meterValue('turns', 3);
+	const rest = meterValue('rest', 2);
+	const charge = meterValue('charge', 3);
+	const rage = meterValue('rage', 2);
+	const shield = meterValue('shield', 100);
+	const role = state.role;
+	const active = !!turns;
+	const enraged = rage === 2;
+	const icons = {
+		ravager: 'M2 1l5 2-4 11H1L4 5zM8 2l4 1-5 12H5l4-10zM13 3l3 1-6 10H9z',
+		titan: 'M8 0L1 3v4c0 4 3 7 7 9 4-2 7-5 7-9V3zm0 3 4 2v2c0 2-1 4-4 6z',
+		overlord: 'M0 3l5 3 3-5 3 5 5-3-2 9H2zm3 10h10v2H3z',
+	};
+	if (role !== 'ravager' && role !== 'titan' && role !== 'overlord') return '';
+	const name = {ravager: 'Ravager', titan: 'Titan', overlord: 'Overlord'}[role];
+	const phase = {ravager: 'Rampage', titan: 'Fortress', overlord: 'Dominion'}[role];
+	const final = {ravager: 'Cataclysm', titan: 'Last Bastion', overlord: 'Absolute Dominion'}[role];
+	const trait = {
+		ravager: 'G-Max signature deals 10% more. Attackers are marked through next turn. Ignore their positive defenses.',
+		titan: (meterValue('guard', 1) ? 'First super-effective attack this entry deals 20% less.' : 'Entry guard spent.') +
+			' Heal 1/16 HP at turn end if two or more foes damaged you.',
+		overlord: 'Secondary chances up to 50% are multiplied by 1.3. Inflicting a major status heals 1/16 HP once per turn.',
+	}[role];
+	const effect = {
+		ravager: 'Deal 20% more, bypass screens and heal 1/8 HP on a KO once per turn.',
+		titan: 'Gain a 20% HP barrier that prevents opposing stat drops. Heal 1/16 HP per turn.',
+		overlord: 'Clear enemy screens and Tailwind. Statused foes deal 20% less. Your signature lowers one foe’s higher offense once per turn.',
+	}[role];
+	const enrage = {
+		ravager: '30% replaces 20%. The first hit on a marked foe clears its positive stages.',
+		titan: '30% barrier instead. Clear status and harmful effects. No critical hits while shielded.',
+		overlord: 'Clear enemy boosts. Statused foes deal 30% less instead. The first signature hit blocks healing for two turns.',
+	}[role];
+	const label = active ? (enraged ? final : phase) : name;
+	const meter = active ? turns + 'T' : rest ? 'Rest ' + rest + 'T' : charge + '/3';
+	const status = active ? turns + (turns === 1 ? ' turn' : ' turns') + ' left including this turn. Then rest for 2 turns.' :
+		rest ? 'Charging resumes after ' + rest + (rest === 1 ? ' turn.' : ' turns.') :
+		'Gain 1 per enemy attack that damages HP or foe hit by your signature. At 3, awaken for 3 turns. Charges survive switches.';
+	const lines = [
+		[active ? name : rest ? 'Recovery' : 'Charge', status],
+		['Trait', trait],
+		[phase, effect],
+		[final, (rage === 0 ? 'Once, survive a hit at half HP or less to clear stat drops and awaken. ' :
+			enraged ? 'Active. ' : 'Already used. ') + enrage],
+	];
+	if (ffa) lines.push(['Raid Resistance', 'The second and third attackers deal 20% and 35% less each turn. Z-Moves bypass this. Only the stronger of this and Crossfire applies.']);
+	if (shield) lines.unshift(['Barrier', shield + '% remaining. Damage beyond the barrier reaches HP.']);
+	const title = label + ' · ' + meter;
+	const icon = '<svg width="12" height="12" viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="' +
+		icons[role] + '"/></svg>';
+	const pips = active || rest ? '' : '<i aria-hidden="true">' + [1, 2, 3].map(i =>
+		'<em class="' + (i <= charge ? 'lit' : '') + '"></em>').join('') + '</i>';
+	const barrier = shield ? '<span class="raid-barrier has-tooltip" tabindex="0" data-tooltip="pressure" ' +
+		'data-label="Raid Barrier · ' + shield + '%" data-help="Absorbs direct damage before HP and blocks enemy stat drops. ' +
+		'Behemoth Blade, Behemoth Bash and Dynamax Cannon deal double damage."><i style="width:' + shield + '%"></i></span>' : '';
+	return barrier + '<button type="button" class="pressure-badge raid-badge has-tooltip raid-' + role +
+		(active ? ' is-active' : '') + (enraged ? ' is-enraged' : '') + (rest ? ' is-resting' : '') +
+		'" data-ownheight="1" data-tooltip="raid" data-label="' + title +
+		'" data-lines="' + BattleLog.escapeHTML(JSON.stringify(lines)) + '" aria-label="' +
+		BattleLog.escapeHTML(title + '. ' + lines.map(line => line.join(' ')).join(' ')) + '">' +
+		icon + label + pips + '<strong>' + meter + '</strong></button> ';
 }
 
 function projectionBadge(frames: number) {
@@ -1956,6 +2039,7 @@ function projectionBadge(frames: number) {
 export class PokemonSprite extends Sprite {
 	// HTML strings are constructed from this table and stored back in it to cache them
 	protected static statusTable: {[id: string]: [string, 'good' | 'bad' | 'neutral'] | null | string} = {
+		raidmark: pressureBadge('ravager', '◆', 'Marked', 'The Ravager you hit ignores your positive defensive stages through the following turn.'),
 		solarpledge: ['Solar ready', 'good'],
 		lunarpledge: ['Lunar shield', 'good'],
 		sirensveil:
@@ -1988,7 +2072,6 @@ export class PokemonSprite extends Sprite {
 			'<span class="good" title="Next Electric attack gains 50% power. Charged Wild Charge is adaptive and recoil-free. Spent on damage to a foe or Substitute.">Electric ready</span> ',
 		crossguard: ['Crossguard', 'good'],
 		engarde: ['En Garde', 'good'],
-		martialfocus: ['Martial Focus', 'good'],
 		riposteready: ['Riposte Ready', 'good'],
 		meridianseal: ['Meridian Seal', 'bad'],
 		confusion: ['Confused', 'bad'],
@@ -2112,6 +2195,36 @@ export class PokemonSprite extends Sprite {
 		stormfangcharge: pressureBadge('plasma', 'ϟ', 'Stormfang 1/2',
 			pressurePayoffs.stormfangready, false, 'Land another Electric attack to get ready.'),
 		stormfangready: pressureBadge('plasma', 'ϟ', 'Stormfang ready', pressurePayoffs.stormfangready, true),
+		devotioncharge: pressureBadge('mind', '♡', 'Devotion 1/2',
+			pressurePayoffs.devotionready, false, 'Land another Fairy or Psychic hit to finish charging.'),
+		devotionready: pressureBadge('mind', '♡', 'Devotion ready', pressurePayoffs.devotionready, true),
+		threefoldruincharge: pressureBadge('shadow', '▼', 'Ruin 1/2',
+			pressurePayoffs.threefoldruinready, false, 'Land another Dark or Dragon hit to finish charging.'),
+		threefoldruinready: pressureBadge('shadow', '▼', 'Ruin ready', pressurePayoffs.threefoldruinready, true),
+		cosmicspincharge: pressureBadge('plasma', '✧', 'Spin 1/2',
+			pressurePayoffs.cosmicspinready, false, 'Land another Water or Psychic hit to finish charging.'),
+		cosmicspinready: pressureBadge('plasma', '✧', 'Spin ready', pressurePayoffs.cosmicspinready, true),
+		shakedowncharge: pressureBadge('forge', '↓', 'Shakedown 1/2',
+			pressurePayoffs.shakedownready, false, 'Land another Dark or Fighting hit to finish charging.'),
+		shakedownready: pressureBadge('forge', '↓', 'Shakedown ready', pressurePayoffs.shakedownready, true),
+		forbiddenknowledgecharge: pressureBadge('shadow', '◈', 'Knowledge 1/2',
+			pressurePayoffs.forbiddenknowledgeready, false, 'Take damage from a new opposing move to finish charging.'),
+		forbiddenknowledgeready: pressureBadge('shadow', '◈', 'Knowledge ready',
+			pressurePayoffs.forbiddenknowledgeready, true),
+		limitlessphysical: pressureBadge('mind', '∞', 'Physical 1/2',
+			pressurePayoffs.limitlessready, false, 'Land a special attack to activate Infinity and finish charging.'),
+		limitlessspecial: pressureBadge('mind', '∞', 'Special 1/2',
+			pressurePayoffs.limitlessready, false, 'Land a physical attack to activate Infinity and finish charging.'),
+		infinityready: pressureBadge('mind', '∞', 'Infinity', pressurePayoffs.limitlessready, true,
+			'Before release, halve one incoming attack, including every hit.'),
+		limitlessready: pressureBadge('mind', '∞', 'Limitless ready',
+			pressurePayoffs.limitlessready, true, 'Infinity spent.'),
+		shrineslice: pressureBadge('forge', '✦', 'Shrine 1/2', pressurePayoffs.shrineready, false, 'Land a non-slicing attack.'),
+		shrineother: pressureBadge('forge', '✦', 'Shrine 1/2', pressurePayoffs.shrineready, false, 'Land a slicing attack.'),
+		shrineready: pressureBadge('forge', '✦', 'Shrine ready', pressurePayoffs.shrineready, true),
+		mantracharge: pressureBadge('mind', '◉', 'Mantra 1/2',
+			pressurePayoffs.mantraready, false, 'Damage another foe with a Fighting or Psychic move to get ready.'),
+		mantraready: pressureBadge('mind', '◉', 'Mantra ready', pressurePayoffs.mantraready, true),
 		reforgecharge: pressureBadge('steel', '⚒', 'Reforge 1/2',
 			pressurePayoffs.reforgeready, false, 'Land another Bug or Steel attack to get ready.'),
 		reforgeready: pressureBadge('steel', '⚒', 'Reforge ready', pressurePayoffs.reforgeready, true),
@@ -2206,7 +2319,7 @@ export class PokemonSprite extends Sprite {
 			pressurePayoffs.fractureready, false, 'Special Psychic attacks bypass positive defensive stages. Another Psychic hit readies Fracture.'),
 		fractureready: pressureBadge('mind', '✦', 'Fracture ready', pressurePayoffs.fractureready, true),
 		illomencharge: pressureBadge('shadow', '☽', 'Ill Omen 1/2',
-			pressurePayoffs.illomenready, false, 'Another physical bite or slicing hit readies the omen.'),
+			pressurePayoffs.illomenready, false, 'Another bite, slice or Razor Wind hit readies the omen.'),
 		illomenready: pressureBadge('shadow', '☾', 'Ill Omen ready', pressurePayoffs.illomenready, true),
 		pridecharge: pressureBadge('sun', '☀', 'Pride 1/2',
 			pressurePayoffs.highnoonready, false, 'Damage another foe with Fire in sunlight to ready High Noon. Each foe counts once per move.'),
@@ -2276,7 +2389,15 @@ export class PokemonSprite extends Sprite {
 		crossfireguard40: pressureBadge('steel', '⬟', 'Crossfire −40%',
 			'This attacker deals 40% less damage to this Pokémon under Crossfire Guard.'),
 		crossfireguard50: pressureBadge('steel', '⬟', 'Crossfire −50%',
-			'Hold the Line halves damage from the third opposing player to hit this Pokémon this turn.'),
+			'Divine Favor and Immutable halve damage from the second opposing player this turn. Hold the Line halves damage from the third.'),
+		crossfireguard70: pressureBadge('steel', '⬟', 'Crossfire −70%',
+			'The third opposing player to damage this Pokémon this turn deals 70% less damage.'),
+		blessing1: pressureBadge('steel', '✦', 'Blessing 1/3',
+			'Earn a blessing for resisting a super-effective hit, healing below half HP or cutting a boost with a slice. Each works once per entry. Blessings survive switching.'),
+		blessing2: pressureBadge('steel', '✦', 'Blessing 2/3',
+			'One more blessing readies Heaven’s Verdict. Each protection works once per entry. Blessings survive switching.'),
+		verdictready: pressureBadge('steel', '⚔', 'Verdict Ready',
+			'The next slice to damage a foe gains 50% power instead of 20%, bypasses screens, clears positive stages and heals 1/4 HP. Once per battle. Does not stack with Sharpness.', true),
 		crossfireguard60: pressureBadge('steel', '⬟', 'Crossfire −60%',
 			'Quick Guard reduces damage from the second and third opposing players by 60% this turn.'),
 		corneredinstinctready: pressureBadge('forge', '!', 'Cornered +1',
@@ -3294,6 +3415,7 @@ export class PokemonSprite extends Sprite {
 			const type = pokemon.volatiles.typeadd[1];
 			status += '+<img src="' + Dex.resourcePrefix + 'sprites/types/' + type + '.png" alt="' + type + '" class="pixelated" /> ';
 		}
+		status += immutableBadge(pokemon);
 		for (const stat in pokemon.boosts) {
 			if (pokemon.boosts[stat]) {
 				status += '<span class="' + pokemon.getBoostType(stat as BoostStatName) + '">' + pokemon.getBoost(stat as BoostStatName) + '</span> ';
@@ -3316,6 +3438,10 @@ export class PokemonSprite extends Sprite {
 				'"><span aria-hidden="true">&#8635;</span> Adapted:&nbsp;' + count + (pokemon.adaptation.active ? '' : '&nbsp;(paused)') + '</span> ';
 		}
 		for (let i in pokemon.volatiles) {
+		if (i === 'raid') {
+			status = raidBadge(pokemon.volatiles[i][1], this.scene.battle.gameType === 'freeforall') + status;
+			continue;
+		}
 		if (i === 'prepared') {
 		const owners = (pokemon.volatiles.prepared[1] || []) as string[];
 		status += '<span class="bad" title="' + BattleLog.escapeHTML('Prepared for: ' + owners.join(', ') + '. Only its owner can use this opening; ends when this foe switches.') + '">Prepared</span> ';

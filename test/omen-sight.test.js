@@ -26,11 +26,11 @@ describe('Omen Sight and concise warning displays', () => {
 		}
 		assert(Dex.getAbilityEffects('omensight').has('misalignedstars'));
 		const edge = Dex.getAbilityEffects('omenedge');
-		assert(edge.has('beastfang') && edge.has('sharpness'));
+		assert(edge.has('disastercall') && edge.has('sharpness'));
 		assert(!edge.has('pressure') && !edge.has('dualwield'));
 		for (const id of ['omenedge', 'doomwarning']) {
 			assert.match(Dex.abilities.get(id).desc, /Embargo for two turns/);
-			assert.match(Dex.abilities.get(id).desc, /60-power physical Steel hit/);
+			assert.match(Dex.abilities.get(id).desc, /60-power Steel hit/);
 		}
 		for (const id of ['shadowtag', 'crueltag']) {
 			assert.doesNotMatch(Dex.abilities.get(id).desc, /0\.[78]\d*x damage|less attack damage/);

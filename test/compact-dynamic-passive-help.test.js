@@ -26,6 +26,6 @@ describe('Dynamic passive help stays outside compact Moves', () => {
  it('Klefki exposes the new active/passive split exactly', () => {
   const s = Dex.species.get('Klefki');
   assert.deepEqual(s.passives, ['prankster']);
-  assert.deepEqual(s.abilities, {0: 'Adhesive Armor', 1: 'Master Key', H: 'Magician'});
+  assert.deepEqual(s.abilities, {0: 'Adhesive Armor', 1: 'Immutable', H: 'Magician'});
  });
 });

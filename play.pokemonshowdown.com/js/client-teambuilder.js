@@ -4917,7 +4917,7 @@
 			html = html.replace(/(<div class="setchart" style=")[^"]*/, '$1' + Dex.getTeambuilderSprite(display, this.curTeam.gen));
 			html = html.replace(/(<input[^>]*name="ability"[^>]*value=")[^"]*("[^>]*>)/, '$1' + escape(selected.ability) + '$2');
 			var abilityHelp = Dex.getAbilityDisplayDetails(this.curTeam.dex.abilities.get(selected.ability), this.curTeam.dex.species.get(selected.name).passives, selected.name);
-			html = html.replace(/(<input[^>]*name="ability")([^>]*>)/, function (match, head, tail) { return head + ' readonly title="' + escape(selected.ability + ': ' + (abilityHelp.desc || abilityHelp.shortDesc || '') + ' Return to base to edit.') + '"' + tail.replace('chartinput', ''); });
+			html = html.replace(/(<input[^>]*name="ability")([^>]*>)/, function (match, head, tail) { return head + ' readonly title="' + escape(selected.ability + ': ' + (abilityHelp.shortDesc || abilityHelp.desc || '') + ' Return to base to edit.') + '"' + tail.replace('chartinput', ''); });
 			html = html.replace(/(<div class="setcell setcell-typeicons">)[\s\S]*?<\/div>/, '$1' + selected.types.map(function (type) { return Dex.getTypeIcon(type); }).join('') + '</div>');
 			html = html.replace(/<!-- SET PASSIVES -->[\s\S]*?<!-- END SET PASSIVES -->/, function () { return '<!-- SET PASSIVES -->' + renderStarterPassives(this.curTeam.dex.species.get(selected.name)) + '<!-- END SET PASSIVES -->'; }.bind(this));
 		}
@@ -5321,7 +5321,33 @@
 	};
 	proto.showAbilityPickerDetails = function (event) {
 		event.preventDefault(); event.stopPropagation();
-		app.addPopupMessage($(event.currentTarget).attr('data-description'));
+		var button = $(event.currentTarget);
+		var title = button.attr('data-name'), summary = button.attr('data-summary');
+		var description = button.attr('data-description') || '';
+		if (!title || !summary) return app.addPopupMessage(description);
+		var rules = description.split('\n').map(function (line) {
+			return line.replace(/^• /, '').trim();
+		}).filter(function (line) {
+			return line && line !== summary && line !== 'Includes: ' + summary.replace(/\.$/, '');
+		});
+		app.addPopup(Popup.extend({
+			initialize: function () {
+				this.type = 'semimodal';
+				var box = $('<div class="effect-reader"></div>').appendTo(this.$el);
+				$('<h3></h3>').text(title).appendTo(box);
+				$('<p></p>').text(summary).appendTo(box);
+				if (rules.length) {
+					var list = $('<ul></ul>');
+					rules.forEach(function (line) { $('<li></li>').text(line).appendTo(list); });
+					if (rules.length > 4 || description.length > 360) {
+						box.append($('<details><summary>Full rules</summary></details>').append(list));
+					} else {
+						box.append(list);
+					}
+				}
+				this.$el.append('<p class="buttonbar"><button type="button" name="close" class="button autofocus">Close</button></p>');
+			},
+		}));
 	};
 	proto.events['click .ability-picker-info'] = 'showAbilityPickerDetails';
 

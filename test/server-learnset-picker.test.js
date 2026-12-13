@@ -8,7 +8,7 @@ describe('Server-exported Gen 9 move picker', () => {
   ['hypno','Insomnia','hex',true], ['phione','Hydration','takeheart',true],
   ['toxtricityaevian','Punk Rock','feverpitch',true], ['glalieaevian','No Ability','mudbarrage',true],
   ['umbreon','Ascendance','radiantassault',true], ['umbreon','Poison Heal','radiantassault',false],
-  ['raichu','Static','iciclecrash',false], ['raichualola','Static','petaldance',false],
+  ['raichu','Quick Feet','iciclecrash',false], ['raichualola','Static','petaldance',false],
   ['raichumegax','Surge Conduit','iciclecrash',false], ['raichumegay','Railgun Circuit','petaldance',false],
   ['jynx','Forewarn','psychoboost',false], ['jynxalt','Forewarn','psychoboost',false],
  ]) it(species + ' / ' + ability + ' / ' + move, () => {

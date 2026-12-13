@@ -116,6 +116,7 @@ class ModifiableValue {
 					'Rivalry',
 					'Pure Power',
 					'Sharpness',
+					'Divine Favor',
 					'Dual Wield',
 					'Power Drill',
 					'Tyrant Stream',
@@ -377,7 +378,7 @@ class BattleTooltips {
 
 	clickTooltipEvent = (e: Event) => {
 		const badge = e.currentTarget as HTMLElement;
-		if (badge.matches('.relic-armor-badge, .flame-mark, .pressure-badge')) {
+		if (badge.matches('.relic-armor-badge, .flame-mark, .pressure-badge, .raid-barrier')) {
 			e.preventDefault();
 			this.showTooltip(badge);
 			this.lockTooltip();
@@ -452,6 +453,15 @@ class BattleTooltips {
 
 		let buf: string;
 		switch (type) {
+		case 'raid': {
+			const {label, lines} = elem.dataset;
+			if (!label || !lines) return false;
+			const info = JSON.parse(lines) as string[][];
+			buf = '<h2>' + BattleLog.escapeHTML(label) + '</h2>' + info.map(([key, value]) =>
+				'<p><strong>' + BattleLog.escapeHTML(key) + '</strong> · ' + BattleLog.escapeHTML(value) + '</p>'
+			).join('');
+			break;
+		}
 		case 'pressure': {
 			const {label, next, help} = elem.dataset;
 			if (!label || !help) return false;
@@ -960,7 +970,15 @@ class BattleTooltips {
 		}
 		if (naturePowerPreview) text += '<p>Calls this move in the current environment. Uses Nature Power\'s PP and status-move priority. Details below describe the called move.</p>';
 		if (rupturedHeaven) text += '<p>Ruptured Heaven: slicing moves are non-contact and receive Sharpness.</p>';
-		if (toID(pokemon.effectiveAbility(serverPokemon || undefined)) === 'burningquake') text += '<p>Burning Quake: +1 critical-hit ratio; after a move deals critical opposing HP damage, +1 Speed once per turn.</p>';
+		if (toID(pokemon.effectiveAbility(serverPokemon || undefined)) === 'burningquake' && move.category !== 'Status') {
+			text += '<p>Burning Quake grants +1 critical-hit ratio. A critical hit burns a surviving foe once per switch-in. Only a successful burn counts.</p>';
+		}
+		if (move.id === 'razorwind' && pokemon.getSpecies(serverPokemon || undefined).baseSpecies === 'Absol') {
+			text += '<p>Absol uses the higher of Attack and Sp. Atk and gets STAB on Razor Wind.</p>';
+		}
+		if (move.id === 'razorwind' && pokemon.hasKnownAbilityEffect('disastercall' as ID, serverPokemon || undefined)) {
+			text += '<p>Disaster Call targets each foe’s lower defense. The first charge each entry is skipped and still sets Tailwind.</p>';
+		}
 		if (['superumdmove', 'beasthunter', 'attackorder'].includes(move.id)) text += '<p>Chooses the category dealing greater calculated damage to the actual target; depends on both Pokémon and battle conditions.</p>';
 		if (move.id === 'thunderraid') text += '<p>Hit power: 20 / 40 / 60. Each hit checks accuracy separately; stops on a miss. Base power below is the first hit.</p>';
 		if (crescentRend) {
@@ -2393,7 +2411,8 @@ class BattleTooltips {
 			const stats = this.calculateModifiedStats(pokemon, serverPokemon, true);
 			category = stats.atk >= stats.spa ? 'Physical' : 'Special';
 		}
-		const adaptive = !forMaxMove && !move.isZ && !move.isMax && move.flags.adaptivecategory;
+		const adaptive = !forMaxMove && !move.isZ && !move.isMax && (move.flags.adaptivecategory ||
+			(move.id === 'razorwind' && pokemon.getSpecies(serverPokemon).baseSpecies === 'Absol'));
 		const specialTie = adaptive || [
 			'swift', 'venamskiss', 'firepledge', 'waterpledge', 'grasspledge',
 			'photongeyser', 'lightthatburnsthesky', 'radiantassault', 'roaroftime', 'spacialrend',
@@ -2610,7 +2629,7 @@ class BattleTooltips {
 		const modifiedStats = this.calculateModifiedStats(pokemon, serverPokemon);
 
 		// Adaptive signatures select category from staged stats before field previews.
-		if (move.flags.adaptivecategory || ['swift',
+		if (move.flags.adaptivecategory || (move.id === 'razorwind' && pokemon.getSpecies(serverPokemon).baseSpecies === 'Absol') || ['swift',
 			'kaboom', 'corrosivestrike', 'feverpitch', 'spectralscream', 'barbedweb', 'bunrakubeatdown', 'lastrespects', 'sheercold', 'queensgambit', 'winddance', 'timeblade', 'crestcleave', 'swarmsnare',
 			'wisteriamaelstrom', 'airstreamassault', 'dragonrend', 'sirenswrath', 'blacktestament', 'shockdoctrine', 'coldshoulder', 'solarpledge', 'lunarpledge', 'rebelanthem', 'laurellash'].includes(move.id) || (move.id === 'aurasphere' && value.tryAbility('Aura Sight'))) {
 			const staged = this.calculateModifiedStats(
@@ -2974,11 +2993,11 @@ class BattleTooltips {
 		if (move.type === 'Normal' && moveType !== 'Normal') value.abilityModify(1.2, 'Seasonal Stride');
 		if (move.category !== 'Status' && move.basePower <= (drillField === 'coldeclipseterrain' ? 80 : 60) &&
 			value.tryAbility('Relentless Hunt')) {
-			const huntPower = ['dragonsdenterrain', 'fairytaleterrain',
-				'rockyterrain', 'bigtopterrain', 'mountainterrain', 'snowymountainterrain', 'coldeclipseterrain',
-				'desertterrain', 'forestterrain', 'burningterrain', 'superheatedterrain', 'ashenbeachterrain',
-					'watersurfaceterrain', 'caveterrain', 'starlightarenaterrain', 'newworldterrain'].includes(drillField) ? 1.5 : 1;
-			if (huntPower !== 1) value.abilityModify(huntPower, 'Relentless Hunt');
+			const huntFields = [
+				'caveterrain', 'fairytaleterrain', 'volcanicterrain', 'crystalcavernterrain', 'bigtopterrain',
+				'rockyterrain', 'mountainterrain', 'snowymountainterrain', 'newworldterrain', 'dragonsdenterrain',
+			];
+			if (huntFields.includes(drillField)) value.abilityModify(1.3, 'Relentless Hunt');
 		}
 		if (move.category === 'Physical') {
 			if (['psn', 'tox'].includes(pokemon.status)) {
@@ -2999,13 +3018,14 @@ class BattleTooltips {
 		const duskTiming = move.category !== 'Status' && toID(forme) === 'lycanrocdusk' &&
 			passives.includes('toughclaws') && pokemon.hasKnownAbilityEffect('ultrainstinct' as ID, serverPokemon) &&
 			target && target.side !== pokemon.side && target.side !== pokemon.side.ally &&
-			!target.hasKnownAbilityEffect('battlebond' as ID) &&
+			!target.hasKnownAbilityEffect('misalignedstars' as ID) &&
 			!this.battle.pseudoWeather.some(([field]) =>
 				['bewitchedwoodsterrain', 'hauntedterrain', 'holyterrain'].includes(this.battle.getTerrainId(field)));
 		if (duskTiming && move.flags.contact) {
-			value.powerAbilityModify(1.3, 'Ultra Instinct or Tough Claws');
+			value.setRange(value.value * 1.2, (value.maxValue || value.value) * 1.3,
+				'Ultra Instinct or Tough Claws, depending on turn order');
 		} else if (duskTiming && value.value) {
-			value.setRange(value.value, (value.maxValue || value.value) * 1.3, 'Ultra Instinct if the foe just switched in or is queued to move');
+			value.setRange(value.value, (value.maxValue || value.value) * 1.2, 'Ultra Instinct if the foe just switched in or is queued to move');
 		} else if (move.flags['contact']) {
 			value.abilityModify(1.3, "Tough Claws");
 		}
@@ -3024,8 +3044,13 @@ class BattleTooltips {
 			if (move.category !== 'Status' && !tidalBoosted && !value.abilityModify(1.2, 'Dissonant Echo') &&
 				!value.abilityModify(1.2, 'Liquid Voice')) value.abilityModify(1.2, 'Storm Calling');
 		}
-		if (!drillProfile && move.flags['slicing'] && !this.battle.hasPseudoWeather('Cold Eclipse Terrain')) {
-			value.abilityModify(1.5, "Sharpness");
+		if (move.flags.slicing && move.category !== 'Status') {
+			const cold = drillField === 'coldeclipseterrain';
+			if (!drillProfile && !cold) value.abilityModify(1.5, 'Sharpness');
+			// Sacred Edge uses Sharpness instead of Favor unless Cold Eclipse disables it.
+			if (cold || !value.tryAbility('Sacred Edge')) {
+				value.abilityModify(pokemon.volatiles.verdictready ? 1.5 : 1.2, 'Divine Favor');
+			}
 		}
 		if ((move.flags['slicing'] || (Dex.signatureFieldBases[move.id] || move.id) === 'steelwing') &&
 			(!move.flags.slicing || !value.tryAbility('Sharpness')) &&
@@ -3180,7 +3205,7 @@ class BattleTooltips {
 		(value.tryAbility('Queenly Majesty') || value.tryAbility('Empress') || value.tryAbility('Void Voice'))) {
 			value.dualWieldPotentialDamage = true;
 		}
-		for (const ability of ['Sniper', 'Abyss Sniper', 'Patient Marksman', 'Neuroforce', 'Tinted Lens', 'Desert Spirit', 'Prism Wings', 'Fresh Plumage', 'Ruined Sky', 'Eternal Flower', 'RKS System']) {
+		for (const ability of ['Sniper', 'Abyss Sniper', 'Patient Marksman', 'Neuroforce', 'Tinted Lens', 'Desert Spirit', 'Prism Wings', 'Fresh Plumage', 'Eternal Flower', 'RKS System']) {
 		if (!value.tryAbility(ability)) continue;
 		if (['Sniper', 'Abyss Sniper', 'Patient Marksman'].includes(ability) && (move as any).willCrit) {
 			value.dualWieldBoosted = true;

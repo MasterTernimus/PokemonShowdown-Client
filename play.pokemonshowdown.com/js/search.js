@@ -635,6 +635,13 @@
 		return buf;
 	};
 
+	function effectInfoButton(name, shortText, text) {
+		return '<button type="button" class="ability-picker-info" aria-label="Full details for ' +
+			BattleLog.escapeHTML(name) + '" data-name="' + BattleLog.escapeHTML(name) +
+			'" data-summary="' + BattleLog.escapeHTML(shortText) + '" data-description="' +
+			BattleLog.escapeHTML(text) + '">ⓘ</button>';
+	}
+
 	Search.prototype.renderItemRow = function (item, matchStart, matchLength, errorMessage, attrs) {
 		if (!attrs) attrs = '';
 		if (!item) return '<li class="result">Unrecognized item</li>';
@@ -666,9 +673,13 @@
 		}
 
 		// desc
-		buf += '<span class="col itemdesccol">' + BattleLog.escapeHTML(item.shortDesc) + '</span> ';
-
-		buf += '</a></li>';
+		var summary = item.shortDesc || item.desc || '';
+		var more = item.desc && item.desc !== summary && item.desc.length > summary.length &&
+			!/^If held by an? .+, this item allows it to Mega Evolve/.test(item.desc);
+		buf += '<span class="col itemdesccol" title="' + BattleLog.escapeHTML(more ? item.desc : summary) + '">' +
+			BattleLog.escapeHTML(summary) + '</span></a>';
+		if (more && this.renderAll) buf += effectInfoButton(item.name, summary, item.desc);
+		buf += '</li>';
 
 		return buf;
 	};
@@ -708,7 +719,7 @@
 			(summary ? '<span class="ability-extra-effects">' + BattleLog.escapeHTML(summary) + '</span>' : '') + '</span> ';
 
 		buf += '</a>';
-		if (this.renderAll) buf += '<button type="button" class="ability-picker-info" aria-label="Full details for ' + BattleLog.escapeHTML(ability.name) + '" data-description="' + BattleLog.escapeHTML(fullDescription) + '">ⓘ</button>';
+		if (this.renderAll) buf += effectInfoButton(ability.name, ability.shortDesc, fullDescription);
 		buf += '</li>';
 
 		return buf;

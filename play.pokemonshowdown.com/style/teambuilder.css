@@ -626,3 +626,10 @@
 .unstable-evo-guide summary { cursor: pointer; font-weight: bold; }
 .unstable-evo-guide table { border-collapse: collapse; margin-top: 4px; }
 .unstable-evo-guide th, .unstable-evo-guide td { padding: 3px 8px 3px 0; text-align: left; }
+
+.teambuilder-results .item-with-favorite:has(.ability-picker-info) > a { margin-right: 28px; }
+.effect-reader { width: min(390px, 78vw); max-height: 62vh; overflow: auto; padding: 3px 8px; line-height: 1.45; }
+.effect-reader h3, .effect-reader p { margin: 0 0 8px; }
+.effect-reader summary { cursor: pointer; font-weight: bold; }
+.effect-reader ul { margin: 8px 0 0; padding-left: 18px; }
+.effect-reader li + li { margin-top: 5px; }

@@ -86693,15 +86693,15 @@ for (const [id, update] of Object.entries({
 	"absol": {
 		"abilities": {
 			"0": "Pressure",
-			"1": "Beast Fang",
+			"1": "Disaster Call",
 			"H": "Magic Bounce",
 			"S": "Bloodstained Smile",
 		},
 		"baseStats": {
 			"hp": 65,
-			"atk": 130,
+			"atk": 105,
 			"def": 65,
-			"spa": 75,
+			"spa": 100,
 			"spd": 65,
 			"spe": 100,
 		},
@@ -86801,9 +86801,9 @@ for (const [id, update] of Object.entries({
 	},
 	"aegislash": {
 		"abilities": {
-			"0": "Stalwart",
-			"1": "Cursed Body",
-			"H": "Misaligned Stars",
+			"0": "Convergence",
+			"1": "Divine Favor",
+			"H": "Stalwart",
 		},
 		"baseStats": {
 			"hp": 80,
@@ -86824,9 +86824,9 @@ for (const [id, update] of Object.entries({
 	},
 	"aegislashblade": {
 		"abilities": {
-			"0": "Stalwart",
-			"1": "Cursed Body",
-			"H": "Misaligned Stars",
+			"0": "Convergence",
+			"1": "Divine Favor",
+			"H": "Stalwart",
 		},
 		"baseStats": {
 			"hp": 80,
@@ -91291,6 +91291,7 @@ for (const [id, update] of Object.entries({
 			"0": "Soul Fire",
 			"1": "Twin Blades",
 			"H": "Weak Armor",
+			"S": "Divine Favor",
 		},
 		"baseStats": {
 			"hp": 75,
@@ -91416,7 +91417,7 @@ for (const [id, update] of Object.entries({
 			"Fire",
 		],
 		"passives": [
-			"infiltrator",
+			"cursedbody",
 		],
 		"replaceAbilities": true,
 	},
@@ -93376,7 +93377,7 @@ for (const [id, update] of Object.entries({
 		"abilities": {
 			"0": "Ice Body",
 			"1": "Mirror Armor",
-			"H": "Purifying Frost",
+			"H": "Immutable",
 		},
 		"baseStats": {
 			"hp": 80,
@@ -98147,7 +98148,7 @@ for (const [id, update] of Object.entries({
 		"abilities": {
 			"0": "Dual Wield",
 			"1": "Blade Guardian",
-			"H": "Inner Focus",
+			"H": "Divine Favor",
 			"S": "Ruptured Heaven",
 		},
 		"baseStats": {
@@ -98171,7 +98172,7 @@ for (const [id, update] of Object.entries({
 		"abilities": {
 			"0": "Dual Wield",
 			"1": "Blade Guardian",
-			"H": "Inner Focus",
+			"H": "Divine Favor",
 			"S": "Ruptured Heaven",
 		},
 		"baseStats": {
@@ -98921,9 +98922,9 @@ for (const [id, update] of Object.entries({
 	},
 	"gholdengo": {
 		"abilities": {
-			"0": "Own Tempo",
-			"1": "Pickup",
-			"H": "Sticky Hold",
+			"0": "Rattled",
+			"1": "Magician",
+			"H": "Immutable",
 		},
 		"baseStats": {
 			"hp": 87,
@@ -103113,7 +103114,7 @@ for (const [id, update] of Object.entries({
 	"klang": {
 		"abilities": {
 			"0": "Plus",
-			"1": "Minus",
+			"1": "Sturdy",
 			"H": "Clear Body",
 		},
 		"baseStats": {
@@ -103178,7 +103179,7 @@ for (const [id, update] of Object.entries({
 	"klefki": {
 		"abilities": {
 			"0": "Adhesive Armor",
-			"1": "Master Key",
+			"1": "Immutable",
 			"H": "Magician",
 		},
 		"baseStats": {
@@ -103201,7 +103202,7 @@ for (const [id, update] of Object.entries({
 	"klink": {
 		"abilities": {
 			"0": "Plus",
-			"1": "Minus",
+			"1": "Sturdy",
 			"H": "Clear Body",
 		},
 		"baseStats": {
@@ -104022,6 +104023,7 @@ for (const [id, update] of Object.entries({
 			"0": "Triage",
 			"1": "Chlorophyll",
 			"H": "Sharpness",
+			"S": "Divine Favor",
 		},
 		"baseStats": {
 			"hp": 75,
@@ -105981,9 +105983,9 @@ for (const [id, update] of Object.entries({
 	},
 	"medicham": {
 		"abilities": {
-			"0": "Still Mind",
-			"1": "Unburden",
-			"H": "Limber",
+			"0": "Limber",
+			"1": "Telepathy",
+			"H": "Apophyll Mind",
 		},
 		"baseStats": {
 			"hp": 80,
@@ -106130,7 +106132,7 @@ for (const [id, update] of Object.entries({
 	},
 	"melmetalgmax": {
 		"abilities": {
-			"0": "Sheer Force",
+			"0": "Liquid Fortress",
 		},
 		"baseStats": {
 			"hp": 203,
@@ -106406,8 +106408,7 @@ for (const [id, update] of Object.entries({
 	},
 	"meowthgmax": {
 		"abilities": {
-			"0": "Technician",
-			"H": "Unnerve",
+			"0": "Golden Tyrant",
 		},
 		"baseStats": {
 			"hp": 60,
@@ -109972,7 +109973,7 @@ for (const [id, update] of Object.entries({
 	},
 	"persian": {
 		"abilities": {
-			"0": "Competitive",
+			"0": "Immutable",
 			"1": "Technician",
 			"H": "Gilded Grace",
 		},
@@ -112182,7 +112183,7 @@ for (const [id, update] of Object.entries({
 	},
 	"raichu": {
 		"abilities": {
-			"0": "Static",
+			"0": "Quick Feet",
 			"1": "Grounding Tail",
 			"H": "Lightning Rod",
 			"S": "Thunder God",
@@ -113512,7 +113513,7 @@ for (const [id, update] of Object.entries({
 	},
 	"sableye": {
 		"abilities": {
-			"0": "Gem Eye",
+			"0": "Immutable",
 			"1": "Last Laugh",
 			"H": "Acquired Taste",
 		},
@@ -116422,7 +116423,7 @@ for (const [id, update] of Object.entries({
 	"slowkinggalar": {
 		"abilities": {
 			"0": "Neutralization",
-			"1": "Own Tempo",
+			"1": "Sticky Hold",
 			"H": "Regenerator",
 		},
 		"baseStats": {
@@ -118226,7 +118227,7 @@ for (const [id, update] of Object.entries({
 		"abilities": {
 			"0": "Competitive",
 			"1": "Soothing Presence",
-			"H": "Aroma Veil",
+			"H": "Natural Cure",
 		},
 		"baseStats": {
 			"hp": 95,
@@ -120586,7 +120587,7 @@ for (const [id, update] of Object.entries({
 	},
 	"urshifugmax": {
 		"abilities": {
-			"0": "Guts",
+			"0": "Unseen Tyrant",
 		},
 		"baseStats": {
 			"hp": 150,
@@ -120628,7 +120629,7 @@ for (const [id, update] of Object.entries({
 	},
 	"urshifurapidstrikegmax": {
 		"abilities": {
-			"0": "Quick Feet",
+			"0": "Endless Torrent",
 		},
 		"baseStats": {
 			"hp": 150,
@@ -122739,6 +122740,7 @@ for (const [id, update] of Object.entries({
 			"0": "Intimidate",
 			"1": "Magic Guard",
 			"H": "Hisuian Path",
+			"S": "Limitless",
 		},
 		"baseStats": {
 			"hp": 103,
@@ -128388,11 +128390,13 @@ const CUSTOM_ABILITY_DISPLAY_COMPONENTS: {[id: string]: string[]} = {
 	],
 	"sacrededge": [
 		"sharpness",
+		"dualwield",
 		"swornduty",
+		"divinefavor",
 	],
 	"omenedge": [
 		"sharpness",
-		"beastfang",
+		"disastercall",
 		"bloodstainedsmile",
 	],
 	"dreadmaw": [
@@ -128429,8 +128433,8 @@ const CUSTOM_ABILITY_DISPLAY_COMPONENTS: {[id: string]: string[]} = {
 		"lightningrod",
 	],
 	"enlightenment": [
-		"innerfocus",
 		"limber",
+		"apophyllmind",
 	],
 	"relentlesslink": [
 		"skilllink",
@@ -128492,7 +128496,7 @@ const CUSTOM_ABILITY_DISPLAY_COMPONENTS: {[id: string]: string[]} = {
 	],
 	"doomwarning": [
 		"magicbounce",
-		"magicguard",
+		"disastercall",
 	],
 	"perfectego": [
 		"ultraego",
@@ -128582,6 +128586,7 @@ const CUSTOM_ABILITY_DISPLAY_COMPONENTS: {[id: string]: string[]} = {
 		"thickfat",
 		"sweetveil",
 		"gluttony",
+		"ripen",
 	],
 	"sweetsanctuary": [
 		"stamina",
@@ -129413,7 +129418,7 @@ const CUSTOM_ABILITY_DISPLAY_COMPONENTS: {[id: string]: string[]} = {
 		"toughclaws",
 		"aftermath",
 		"forewarn",
-		"convergence",
+		"limitless",
 	],
 	"whitesmoke": [],
 	"whiplash": [
@@ -129960,6 +129965,9 @@ const CUSTOM_ABILITY_DISPLAY_COMPONENTS: {[id: string]: string[]} = {
 	"dreamrefuge": [
 		"telepathy",
 	],
+	"immutable": [
+		"clearbody",
+	],
 	"closedcircuit": [
 		"clearbody",
 	],
@@ -130124,6 +130132,9 @@ const CUSTOM_ABILITY_DISPLAY_COMPONENTS: {[id: string]: string[]} = {
 	"crossfire": [],
 	"auraconvergence": [],
 	"crescentrend": [],
+	"apophyllmind": [
+		"innerfocus",
+	],
 	"crushingdepths": [],
 	"afterlifegate": [
 		"shadowshield",
@@ -130173,7 +130184,7 @@ const CUSTOM_ABILITY_DISPLAY_COMPONENTS: {[id: string]: string[]} = {
 	"ruinedsky": [
 		"moldbreaker",
 	],
-	"beastfang": [],
+	"disastercall": [],
 	"apocalypticflame": [],
 	"rupturedheaven": [
 		"sharpness",
@@ -130233,7 +130244,7 @@ const CUSTOM_ABILITY_DISPLAY_COMPONENTS: {[id: string]: string[]} = {
 	],
 	"royalpresence": [
 		"pressure",
-		"unnerve",
+		"battlearmor",
 	],
 	"hivesanctuary": [
 		"sweetveil",
@@ -130581,7 +130592,7 @@ const CUSTOM_ABILITY_DISPLAY_COMPONENTS: {[id: string]: string[]} = {
 		"limber",
 	],
 	"insight": [
-		"convergence",
+		"limitless",
 		"ultrainstinct",
 	],
 	"forsakensleeper": [
@@ -130657,9 +130668,7 @@ const CUSTOM_ABILITY_DISPLAY_COMPONENTS: {[id: string]: string[]} = {
 		"sharpness",
 		"moldbreaker",
 	],
-	"monarchofice": [
-		"competitive",
-	],
+	"monarchofice": [],
 	"opencage": [],
 	"dunecaller": [
 		"sandstream",
@@ -130758,6 +130767,7 @@ const CUSTOM_ABILITY_DISPLAY_COMPONENTS: {[id: string]: string[]} = {
 	],
 	"tomeofavarice": [
 		"misalignedstars",
+		"immutable",
 	],
 	"twinfocus": [],
 	"cosmicanalysis": [
@@ -130823,6 +130833,10 @@ const CUSTOM_ABILITY_DISPLAY_COMPONENTS: {[id: string]: string[]} = {
 	"frameperfect": [
 		"innerfocus",
 	],
+	"limitless": [
+		"convergence",
+	],
+	"malevolentshrine": [],
 	"starlens": [
 		"illuminate",
 	],
@@ -130969,6 +130983,25 @@ const CUSTOM_ABILITY_DISPLAY_COMPONENTS: {[id: string]: string[]} = {
 	],
 	"witchbeasttamer": [
 		"unnerve",
+	],
+	"goldentyrant": [
+		"technician",
+		"unnerve",
+	],
+	"liquidfortress": [
+		"sheerforce",
+		"heatproof",
+	],
+	"unseentyrant": [
+		"guts",
+		"unseenfist",
+	],
+	"endlesstorrent": [
+		"quickfeet",
+		"unseenfist",
+	],
+	"divinefavor": [
+		"innerfocus",
 	],
 };
 // END SERVER WORKING SYNC DISPLAY COMPONENTS
@@ -132301,8 +132334,8 @@ const CUSTOM_SHARED_PASSIVE_DESCRIPTIONS: {[id: string]: {passive: string; desc:
 	},
 	"sacrededge": {
 		"passive": "sharpness",
-		"desc": "Dual Wield and entry healing for adjacent allies, including the Fairy Tale bonus.",
-		"shortDesc": "Dual Wield and entry healing for adjacent allies, including the Fairy Tale bonus.",
+		"desc": "Divine Favor and Dual Wield. Entry heals adjacent allies by 1/4 HP or 1/3 on Fairy Tale. Sharpness supplies the slicing multiplier.",
+		"shortDesc": "Divine Favor + Dual Wield. Heals adjacent allies on entry.",
 	},
 	"neurotoxin": {
 		"passive": "shedskin",
@@ -132396,7 +132429,7 @@ const CUSTOM_SHARED_PASSIVE_DESCRIPTIONS: {[id: string]: {passive: string; desc:
 	},
 	"froststalker": {
 		"passive": "stakeout",
-		"shortDesc": "Stakeout + Sharpness + Refrigerate + Witchbeast Tamer. Ice and Dark hits build Cold Snap.",
+		"shortDesc": "Stakeout + Sharpness + Refrigerate + Witchbeast Tamer. Cold Snap slows foes and blocks healing.",
 		"desc": "Full local Sharpness, Refrigerate and Witchbeast Tamer. Witchbeast Tamer: Unnerve. Beat Up becomes Witchbeast Parade. Hunts the first foe damaged until it faints, even across switches. Deal 20% more and take 20% less against it. Feeding Frenzy counts each foe damaged per attack. First heals 1/8 HP. Second weakens the hunted foe’s next attack by 40%. Next damaging move adds one 40-power adaptive Dark strike. Switching banks progress. With a Tamer, Pride has a 20% burn chance against Hunted foes and Elsa’s slices bypass Reflect against them. A fallen Smile ally grants one Obsession. With all three, the last survivor heals 1/4 HP once.",
 	},
 	"reapersgrip": {
@@ -132491,8 +132524,8 @@ const CUSTOM_SHARED_PASSIVE_DESCRIPTIONS: {[id: string]: {passive: string; desc:
 	},
 	"enlightenment": {
 		"passive": "purepower",
-		"shortDesc": "Inner Focus + Limber. Blocking flinch or paralysis primes Mantra Palm against that foe.",
-		"desc": "Prevents flinching and Intimidate's Attack drop. Prevents and cures paralysis. Other Pokemon and field effects cannot lower its Speed. Blocking a foe’s flinch or paralysis focuses on that foe through the end of the next turn. Mantra Palm breaks its Reflect before damage during that time.",
+		"shortDesc": "Limber + Apophyll Mind. Fighting and Psychic hits build Mantra.",
+		"desc": "Limber prevents paralysis and outside Speed drops. Apophyll Mind blocks flinching and Intimidate. Once per entry, damaging a foe with a Fighting or Psychic move while afflicted cures the user’s major status.",
 	},
 	"stormfright": {
 		"passive": "intimidate",
@@ -132623,7 +132656,7 @@ Object.assign(CUSTOM_ABILITY_UPDATES, {
 		"num": 10397,
 		"gen": 9,
 		"desc": "On entry, it summons Snow. Moves ignore bypassable opposing abilities. Takes 10% less attack damage, or 32.5% less from super-effective attacks. Whiteout Pressure: Ice or Electric attacks build once per foe damaged per move. Switching banks progress. The first heals 1/16 HP. After two charges the next qualifying hit releases the effect. Snow or hail fills both charges. Set a 3-turn Aurora Veil in snow or hail, otherwise start snow.",
-		"shortDesc": "Snow Warning + Mold Breaker + Filter. Whiteout: Ice or Electric hits.",
+		"shortDesc": "Snow Warning + Mold Breaker + Filter. Ice or Electric hits charge snow or Aurora Veil.",
 		"rating": 5,
 		"flags": {
 			"breakable": 1,
@@ -132785,7 +132818,7 @@ Object.assign(CUSTOM_ABILITY_UPDATES, {
 		"num": 10417,
 		"gen": 9,
 		"desc": "Download grants an attacking-stat boost on entry and a critical hit on its first damaging move. Defragment raises a defense on entry and locks onto active foes. Laser Focus and Lock-On are once per battle unless rearmed. Retains their field effects. Reboot Pressure: Any damaging attacks build once per foe damaged per move. Switching banks progress. Two attacks rearm Download’s Laser Focus and Defragment’s Lock-On for the next entry.",
-		"shortDesc": "Download + Defragment. Reboot: Any damaging hits.",
+		"shortDesc": "Download + Defragment. Two damaging hits rearm Laser Focus and Lock-On for the next entry.",
 		"rating": 5,
 		"flags": {
 			"breakable": 1,
@@ -133322,10 +133355,22 @@ Object.assign(CUSTOM_ABILITY_UPDATES, {
 		"name": "Apocalyptic Flame",
 		"num": 11454,
 		"gen": 9,
-		"desc": "Steel moves are super effective against Dragon targets and deal 1.3x damage to Flying or Dragon targets. A damaging single-target hit marks the foe through the following turn. Its next damaging attack deals 30% less damage to every target on every hit, then the mark clears. Gigaton Hammer also lowers the foe’s higher attacking stat by 1 stage (Attack on ties).",
-		"shortDesc": "Steel is super effective against Dragons; single-target hits weaken the foe’s next attack by 30%.",
+		"desc": "A damaging single-target hit marks the foe through the following turn. Its next damaging attack deals 30% less damage to every target on every hit, then the mark clears. Gigaton Hammer also lowers the foe’s higher attacking stat by 1 stage (Attack on ties).",
+		"shortDesc": "Single-target hits weaken the foe’s next attack by 30%.",
 		"rating": 3.5,
 		"flags": {},
+		"isNonstandard": null,
+	},
+	"apophyllmind": {
+		"name": "Apophyll Mind",
+		"num": 33993,
+		"gen": 9,
+		"desc": "Kiki’s training at Apophyll prevents flinching and Intimidate. Once per entry, damaging a foe with a Fighting or Psychic move while afflicted cures the user’s major status.",
+		"shortDesc": "Inner Focus. Once per entry, a Fighting or Psychic hit cures the user’s status.",
+		"rating": 3.5,
+		"flags": {
+			"breakable": 1,
+		},
 		"isNonstandard": null,
 	},
 	"aquashell": {
@@ -133500,8 +133545,8 @@ Object.assign(CUSTOM_ABILITY_UPDATES, {
 		"name": "Astral Core",
 		"num": 10261,
 		"gen": 9,
-		"desc": "Prevents other Pokemon's accuracy drops and ignores evasion boosts. Reveals opposing Illusions on activation. Mirror Arena entry lowers foes' accuracy by 1. Starlight Arena entry gives +2 Sp. Atk and puts Spotlight on its first adjacent ally. Lumina Crash, special Photon Geyser and special moves in the /relicbeam list use the target’s lower Defense or Sp. Def. They still use the holder’s Sp. Atk and retain their type, category and other effects. This effect adds no power multiplier. On entry and opposing switch-ins, reveals foes' Illusions and a super-effective or OHKO move. Takes 25% less damage from the latest warned move until switching out, excluding OHKO moves. On Psychic Terrain, gains +2 Sp. Atk for each foe with no threat. Includes Anticipation. Opposing attacks deal 10% less damage. Remembers each opposing move that hits the holder for the rest of the battle, including across switches. Once per turn, a repeat attack deals half damage and heals 1/4 max HP if the holder survives. The first repeat of a remembered attack after switching back in heals 1/8 instead. A repeat targeted status move is blocked without healing. Each multihit attack counts as one use. Against Ultra Ego and Ultra Instinct, the holder ignores their matchup damage bonuses, protection and positive stat stages they grant. Ultra ability bypass cannot stop the Stars. Victory Star gives the user and its allies 1.1× accuracy. Foes take 1.5× damage on New World and Starlight Arena.",
-		"shortDesc": "Star Lens + Misaligned Stars + Victory Star.",
+		"desc": "Prevents other Pokemon's accuracy drops and ignores evasion boosts. Reveals opposing Illusions on activation. Mirror Arena entry lowers foes' accuracy by 1. Starlight Arena entry gives +2 Sp. Atk and puts Spotlight on its first adjacent ally. Lumina Crash, special Photon Geyser and special moves in the /relicbeam list use the target’s lower Defense or Sp. Def. They still use the holder’s Sp. Atk and retain their type, category and other effects. This effect adds no power multiplier. On entry and opposing switch-ins, reveals foes' Illusions and a super-effective or OHKO move. Takes 25% less damage from the latest warned move until switching out, excluding OHKO moves. On Psychic Terrain, gains +2 Sp. Atk for each foe with no threat. Includes Anticipation. Opposing attacks deal 10% less damage. Remembers each opposing move that hits the holder for the rest of the battle, including across switches. Once per turn, a repeat attack deals half damage and heals 1/4 max HP if the holder survives. The first repeat of a remembered attack after switching back in heals 1/8 instead. A repeat targeted status move is blocked without healing. Each multihit attack counts as one use. Against Ultra Ego and Ultra Instinct, the holder ignores their matchup damage bonuses, protection and positive stat stages they grant. Ultra ability bypass cannot stop the Stars. Victory Star gives the user and its allies 1.1× accuracy. Foes take 1.5× damage on New World and Starlight Arena. Cosmic Spin Pressure: Water or Psychic attacks build once per foe damaged per move. Switching banks progress. The first heals 1/16 HP. After two charges the next qualifying hit releases the effect. Clear entry hazards from the user’s side and raise Speed by one stage.",
+		"shortDesc": "Star Lens, Misaligned Stars and Victory Star. Cosmic Spin clears hazards and raises Speed.",
 		"rating": 5,
 		"flags": {},
 		"isNonstandard": null,
@@ -133728,8 +133773,8 @@ Object.assign(CUSTOM_ABILITY_UPDATES, {
 		"name": "Baked Bliss",
 		"num": 10062,
 		"gen": 9,
-		"desc": "Absorbs Fire moves for +2 Defense. Gains +1 Defense each turn on Burning, Superheated, Dragon's Den and Volcanic. Incoming Fire and Ice attacks use half the attacker's offensive stat. Immune to hail damage. Prevents sleep and Yawn for itself and allies, including Rest. Does not cure sleep. Berries normally eaten at 1/4 HP activate at 1/2 HP instead.",
-		"shortDesc": "Absorbs Fire moves for +2 Defense.",
+		"desc": "Absorbs Fire moves for +2 Defense. Gains +1 Defense each turn on Burning, Superheated, Dragon's Den and Volcanic. Incoming Fire and Ice attacks use half the attacker's offensive stat. Immune to hail damage. Prevents sleep and Yawn for itself and allies, including Rest. Does not cure sleep. Berries normally eaten at 1/4 HP activate at 1/2 HP instead. Includes Ripen. Eating a Berry repairs a surviving Raid Barrier by 1/16 max HP, up to its original strength.",
+		"shortDesc": "Fire absorption, Thick Fat, Sweet Veil and Ripen. Berries repair the Raid Barrier.",
 		"rating": 4,
 		"flags": {
 			"breakable": 1,
@@ -133864,16 +133909,6 @@ Object.assign(CUSTOM_ABILITY_UPDATES, {
 		"desc": "Its highest stat is raised by 1 stage if it attacks and knocks out another Pokemon. Stat stage changes are not considered. If multiple stats are tied, Attack, Defense, Special Attack, Special Defense, and Speed are prioritized in that order.",
 		"shortDesc": "Its highest stat is raised by 1 if it attacks and KOes another Pokemon.",
 		"rating": 3.5,
-		"flags": {},
-		"isNonstandard": null,
-	},
-	"beastfang": {
-		"name": "Beast Fang",
-		"num": 12192,
-		"gen": 9,
-		"desc": "Physical biting and slicing moves target whichever of the foe’s Defense or Sp. Def would take more damage. These moves are super effective against Dragon types and deal 1.3x damage to them.",
-		"shortDesc": "Physical bites and slices target the lower defense and are super effective against Dragons.",
-		"rating": 4,
 		"flags": {},
 		"isNonstandard": null,
 	},
@@ -134110,7 +134145,7 @@ Object.assign(CUSTOM_ABILITY_UPDATES, {
 		"num": 10315,
 		"gen": 9,
 		"desc": "Airborne: immune to Ground attacks, Spikes, Toxic Spikes, Sticky Web and Arena Trap unless grounded. Thousand Arrows can still hit. Absorbs Water moves for 1/4 max HP; incoming Fire moves have 1.25x power. Effective rain heals 1/8 HP per turn; sun costs 1/8. Field healing per turn: 1/16 on Underwater, Swamp, Misty or grounded Water Surface; 1/8 when grounded and Poison-type on Murkwater. Corrosive Mist heals Poison types by 1/8 but damages non-Steel others by 1/8. Desert costs 1/8 HP per turn. Incoming Fire and Ice attacks also use half the attacker's offensive stat. Capacitor Pressure: Electric or Water attacks build once per foe damaged per move. Switching banks progress. The first heals 1/16 HP. After two charges the next qualifying hit releases the effect. Paralyze the foe and heal 1/8 HP.",
-		"shortDesc": "Rain/field healing; Fire/Ice protection with Dry Skin's Fire penalty.",
+		"shortDesc": "Rain healing and Fire/Ice protection. Electric or Water hits charge paralysis and a 1/8 HP heal.",
 		"rating": 4,
 		"flags": {
 			"breakable": 1,
@@ -134311,8 +134346,8 @@ Object.assign(CUSTOM_ABILITY_UPDATES, {
 		"name": "Burning Quake",
 		"num": 11456,
 		"gen": 9,
-		"desc": "Raises the critical-hit ratio by 1 stage. Physical attacks are super effective against Dragon types and deal 1.3x damage to them.",
-		"shortDesc": "Super Luck; physical attacks are super effective and deal 1.3x damage to Dragons.",
+		"desc": "Super Luck raises the critical-hit ratio by 1 stage. Once per switch-in, a direct critical hit that damages a surviving foe’s HP burns it. Only a successful burn spends this effect, even against multiple foes.",
+		"shortDesc": "Super Luck raises the critical-hit ratio. Once per entry, a critical hit burns a foe.",
 		"rating": 3.5,
 		"flags": {},
 		"isNonstandard": null,
@@ -134729,8 +134764,8 @@ Object.assign(CUSTOM_ABILITY_UPDATES, {
 		"name": "Cold Logic",
 		"num": 10128,
 		"gen": 9,
-		"desc": "Forewarn reveals a strongest opposing move and removes foe Illusions on entry. Takes 20% less move damage, or 25% less from the revealed move until switching out; these reductions do not stack, and OHKO moves are excluded from learned-move protection. A successful reveal on Psychic Terrain grants +2 Sp. Atk. Opponents cannot lower its accuracy stages. An opposing move that knocks it out triggers Aftermath even without contact: the attacker loses 1/4 max HP, or 1/2 on Corrosive Mist. Damp prevents this, and indirect-damage protection applies. Rechecks incoming foes on every switch-in. Prevents other Pokemon's accuracy drops and ignores evasion boosts. Reveals opposing Illusions on activation. Mirror Arena entry gives +1 accuracy and Laser Focus. Includes Keen Eye. Land a physical and a special attack in either order to charge the next attack: 1.5× damage, ignoring positive defensive stages, type resistances and screens. Weaknesses and immunities still apply. Each move grants one charge. The charged attack consumes both charges even on a miss or block and earns no charge. Charges persist through switching.",
-		"shortDesc": "Forewarn + Aftermath + Convergence; accuracy-drop protection and noncontact KO retaliation.",
+		"desc": "Forewarn reveals a strongest opposing move and removes foe Illusions on entry. Takes 20% less move damage, or 25% less from the revealed move until switching out; these reductions do not stack, and OHKO moves are excluded from learned-move protection. A successful reveal on Psychic Terrain grants +2 Sp. Atk. Opponents cannot lower its accuracy stages. An opposing move that knocks it out triggers Aftermath even without contact: the attacker loses 1/4 max HP, or 1/2 on Corrosive Mist. Damp prevents this, and indirect-damage protection applies. Rechecks incoming foes on every switch-in. Prevents other Pokemon's accuracy drops and ignores evasion boosts. Reveals opposing Illusions on activation. Mirror Arena entry gives +1 accuracy and Laser Focus. Limitless includes Convergence. Includes Keen Eye. Land a physical and a special attack in either order to charge the next attack: 1.5× damage, ignoring positive defensive stages, type resistances and screens. Weaknesses and immunities still apply. Each move grants one charge. The charged attack consumes both charges even on a miss or block and earns no charge. Charges persist through switching. While fully charged, Infinity halves one opposing attack, including all hits. Switching does not restore the shield.",
+		"shortDesc": "Forewarn + Aftermath + Limitless. At full charge, Infinity halves one incoming attack.",
 		"rating": 4.5,
 		"flags": {},
 		"isNonstandard": null,
@@ -135341,7 +135376,7 @@ Object.assign(CUSTOM_ABILITY_UPDATES, {
 		"num": 10104,
 		"gen": 9,
 		"desc": "Once per entry per foe, a successful status move curses that foe. This Curse deals 1/8 max HP each turn. Attacks deal 1.3x damage to cursed foes. On entry and opposing switch-ins, reveals foes' Illusions and a super-effective or OHKO move. Takes 25% less damage from the latest warned move until switching out, excluding OHKO moves. On Psychic Terrain, gains +2 Sp. Atk for each foe with no threat. Includes Anticipation. Opposing attacks deal 10% less damage. Remembers each opposing move that hits the holder for the rest of the battle, including across switches. Once per turn, a repeat attack deals half damage and heals 1/4 max HP if the holder survives. The first repeat of a remembered attack after switching back in heals 1/8 instead. A repeat targeted status move is blocked without healing. Each multihit attack counts as one use. Against Ultra Ego and Ultra Instinct, the holder ignores their matchup damage bonuses, protection and positive stat stages they grant. Ultra ability bypass cannot stop the Stars. Grudge Pressure: Ghost or Normal attacks build once per foe damaged per move. Switching banks progress. The first heals 1/16 HP. After two charges the next qualifying hit releases the effect. A cursed foe fills both charges. Curse the foe or disable its last move if already cursed.",
-		"shortDesc": "Misaligned Stars. First status hit per foe each entry curses it; 1.3× damage to cursed foes.",
+		"shortDesc": "Misaligned Stars. Curses foes and deals 30% more to them. Grudge can disable their last move.",
 		"rating": 4,
 		"flags": {},
 		"isNonstandard": null,
@@ -135611,7 +135646,7 @@ Object.assign(CUSTOM_ABILITY_UPDATES, {
 		"num": 10267,
 		"gen": 9,
 		"desc": "Combines Skill Link and Sand Stream, including their field effects. Sandwall Pressure: Ground or Bug attacks build once per foe damaged per move. Switching banks progress. The first heals 1/16 HP. After two charges the next qualifying hit releases the effect. Sandstorm fills both charges. Set a 3-turn Reflect and heal 1/8 HP in sand, otherwise start sandstorm.",
-		"shortDesc": "Skill Link + Sand Stream. Sandwall: Ground or Bug hits.",
+		"shortDesc": "Skill Link + Sand Stream. Ground or Bug hits charge sand or a 3-turn Reflect and heal in sand.",
 		"rating": 5,
 		"flags": {
 			"breakable": 1,
@@ -135658,6 +135693,16 @@ Object.assign(CUSTOM_ABILITY_UPDATES, {
 		"gen": 9,
 		"desc": "Direct Poison-type attacks heal it for 1/3 of actual opposing HP damage, capped at 1/8 of its max HP per turn across all hits and targets. Native draining moves do not receive additional healing. Does not drain substitutes, allies, or delayed attacks; normal healing prevention and Liquid Ooze apply.",
 		"shortDesc": "Poison attacks drain 1/3 actual foe HP damage; healing capped at 1/8 max HP each turn.",
+		"rating": 4,
+		"flags": {},
+		"isNonstandard": null,
+	},
+	"disastercall": {
+		"name": "Disaster Call",
+		"num": 12192,
+		"gen": 9,
+		"desc": "Bites, slices and Razor Wind target the lower defense. Razor Wind skips its first charge per entry and still sets Tailwind. Absol uses its higher offense and gets STAB.",
+		"shortDesc": "Bites, slices and Razor Wind hit the lower defense. First Razor Wind skips charging.",
 		"rating": 4,
 		"flags": {},
 		"isNonstandard": null,
@@ -135735,6 +135780,18 @@ Object.assign(CUSTOM_ABILITY_UPDATES, {
 		},
 		"isNonstandard": null,
 	},
+	"divinefavor": {
+		"name": "Divine Favor",
+		"num": 33992,
+		"gen": 9,
+		"desc": "Inner Focus. Slices gain 20% power and ignore defensive boosts. Once each per entry, reduce the first super-effective attack by 25%, heal 1/4 HP when damage drops you below half HP, and cut a foe’s highest boost by one with a slice. Each earns a blessing, banked through switches. At three, the next slice that damages a foe gets 50% instead, bypasses screens, clears positive stages and heals 1/4 HP once per battle. Immutable and Divine Favor bypass each other’s personal damage guards. In FFAs, the second and third opposing players deal 50% and 70% less damage that turn.",
+		"shortDesc": "Inner Focus. Stronger slices ignore defensive boosts. Three blessings ready Heaven’s Verdict.",
+		"rating": 4,
+		"flags": {
+			"breakable": 1,
+		},
+		"isNonstandard": null,
+	},
 	"divineintervention": {
 		"name": "Divine Intervention",
 		"num": 10120,
@@ -135763,8 +135820,8 @@ Object.assign(CUSTOM_ABILITY_UPDATES, {
 		"name": "Doom Warning",
 		"num": 10115,
 		"gen": 9,
-		"desc": "Magic Bounce + Magic Guard. Two physical biting or slicing attacks that damage opposing HP ready Ill Omen. The next such hit on a surviving foe applies Embargo for two turns and marks its slot. At the end of the following turn, a 60-power physical Steel hit strikes the occupant. Switching banks charges. A pending future attack in that slot preserves the charge. On fainting, its own pending omen becomes a 140-power special Doom Desire at the same time. Other opposing slots receive its usual special Doom Desire or delay an existing future attack by two turns. On Mirror Arena, reflecting a targeted move raises its original user's evasion by 1.",
-		"shortDesc": "Magic Bounce + Magic Guard. Bites and slices foretell a delayed Steel hit.",
+		"desc": "Magic Bounce reflects status moves and hazards. Disaster Call: Bites, slices and Razor Wind target the lower defense. Razor Wind skips its first charge per entry and still sets Tailwind. Absol uses its higher offense and gets STAB. Two bites, slices or Razor Wind hits ready Ill Omen. The next one applies Embargo for two turns and schedules a 60-power Steel hit of the same category at the end of the next turn. Switching banks progress. A KO or occupied slot saves the charge. Fainting strengthens its pending omen to a 140-power special Doom Desire, schedules one in empty opposing slots and delays other future attacks by two turns. On Mirror Arena, reflecting a targeted move raises its original user’s evasion by 1.",
+		"shortDesc": "Magic Bounce + Disaster Call. Bites, slices and Razor Wind build Ill Omen.",
 		"rating": 5,
 		"flags": {
 			"breakable": 1,
@@ -136034,7 +136091,7 @@ Object.assign(CUSTOM_ABILITY_UPDATES, {
 		"num": 12065,
 		"gen": 9,
 		"desc": "Physical attacks deal 20% less damage. Successful slicing attacks clear entry hazards from its side, including hits against a Substitute. Fault Line Pressure: Ground, Dragon or slicing attacks build once per foe damaged per move. Switching banks progress. The first heals 1/16 HP. After two charges the next qualifying hit releases the effect. Remove screens, lower Defense by one stage and heal 1/8 HP.",
-		"shortDesc": "Takes 20% less physical damage. Slicing hits clear hazards from its side.",
+		"shortDesc": "Takes 20% less physical damage. Slices clear hazards. Fault Line breaks screens and heals 1/8 HP.",
 		"rating": 4,
 		"flags": {
 			"breakable": 1,
@@ -136402,12 +136459,22 @@ Object.assign(CUSTOM_ABILITY_UPDATES, {
 		"flags": {},
 		"isNonstandard": null,
 	},
+	"endlesstorrent": {
+		"name": "Endless Torrent",
+		"num": 34004,
+		"gen": 9,
+		"desc": "Combines Quick Feet and Unseen Fist. Status boosts Speed by 50% (100% on Electric Terrain) and ignores paralysis slowing. Contact moves pierce ordinary protection at 1/4 damage.",
+		"shortDesc": "Quick Feet + Unseen Fist. Status boosts Speed and contact pierces Protect.",
+		"rating": 4,
+		"flags": {},
+		"isNonstandard": null,
+	},
 	"enlightenment": {
 		"name": "Enlightenment",
 		"num": 10108,
 		"gen": 9,
-		"desc": "Prevents flinching and Intimidate's Attack drop. Prevents and cures paralysis. Other Pokemon and field effects cannot lower its Speed. Blocking a foe’s flinch or paralysis focuses on that foe through the end of the next turn. Mantra Palm breaks its Reflect before damage during that time.",
-		"shortDesc": "Inner Focus + Limber. Blocking flinch or paralysis primes Mantra Palm against that foe.",
+		"desc": "Limber prevents paralysis and outside Speed drops. Apophyll Mind blocks flinching and Intimidate. Once per entry, damaging a foe with a Fighting or Psychic move while afflicted cures the user’s major status. Mantra Pressure: Fighting or Psychic attacks build once per foe damaged per move. Switching banks progress. The first heals 1/16 HP. After two charges the next qualifying hit releases the effect. Clear the user’s negative stat stages and heal 1/6 max HP.",
+		"shortDesc": "Limber + Apophyll Mind. Fighting and Psychic hits build to heal 1/6 HP and clear stat drops.",
 		"rating": 5,
 		"flags": {
 			"breakable": 1,
@@ -136546,8 +136613,8 @@ Object.assign(CUSTOM_ABILITY_UPDATES, {
 		"name": "Expiration",
 		"num": 11980,
 		"gen": 9,
-		"desc": "Hydra Bond and Berserk. When Berserk activates, the next successful attack with standard Hydra Bond follow-ups hits at 100%, 50%, and 50% power. Switching clears the charge. Fairy attacks are neutral against the user’s Dark typing and still super effective against Dragon.",
-		"shortDesc": "Hydra Bond + Berserk. Berserk charges the next pair of follow-ups. Fairy hits for 2×.",
+		"desc": "Hydra Bond and Berserk. When Berserk activates, the next successful attack with standard Hydra Bond follow-ups hits at 100%, 50%, and 50% power. Switching clears the charge. Fairy attacks are neutral against the user’s Dark typing and still super effective against Dragon. Threefold Ruin Pressure: Dark or Dragon attacks build once per foe damaged per move. Switching banks progress. The first heals 1/16 HP. After two charges the next qualifying hit releases the effect. Break Reflect, Light Screen and Aurora Veil after damage and Taunt one surviving foe for 2 turns.",
+		"shortDesc": "Hydra Bond + Berserk. Dark and Dragon hits build to break screens and Taunt.",
 		"rating": 5,
 		"flags": {},
 		"isNonstandard": null,
@@ -136632,7 +136699,7 @@ Object.assign(CUSTOM_ABILITY_UPDATES, {
 		"num": 11451,
 		"gen": 9,
 		"desc": "Friend Guard reduces damage to other allies by 25%; full local Healer gives each adjacent statused ally a 30% chance to be cured each turn. Once per genuine entry, after the user or an adjacent ally survives an opposing whole damaging attack that takes it from above half HP to half HP or less, it heals 1/4 of its max HP after all hits. One shared budget is spent only when healing succeeds. Heal Block prevents healing; residual damage, friendly fire and Substitute-only damage do not qualify. Ability restarts do not refresh the budget. Kinship Pressure: Normal or Fighting attacks build once per foe damaged per move. Switching banks progress. The first heals 1/16 HP. After two charges the next qualifying hit releases the effect. Heal the user and its active allies by 1/6 HP and clear their major status.",
-		"shortDesc": "Friend Guard + Healer; once/entry heals self or a nearby ally 1/4 HP after crossing half HP.",
+		"shortDesc": "Friend Guard + Healer. Normal or Fighting hits build to a team cure and 1/6 HP heal.",
 		"rating": 4,
 		"flags": {
 			"breakable": 1,
@@ -137067,8 +137134,8 @@ Object.assign(CUSTOM_ABILITY_UPDATES, {
 		"name": "Frost Stalker",
 		"num": 11096,
 		"gen": 9,
-		"desc": "Attacks use double the offensive stat against targets that entered this turn. Slicing moves have 1.5x power, except on Cold Eclipse. Eligible Normal moves become Ice and have 1.2x power, or 1.5x on Icy and Snowy Mountain. Excludes moves whose type is set by their own effect, damaging Z-Moves and Terastallized Tera Blast. Doubles attacking stats against foes that just entered battle. Slicing moves have 1.5x power except on Cold Eclipse. Eligible Normal moves become Ice with 1.2x power, or 1.5x on Icy and Snowy Mountain fields. Cold Snap Pressure: Ice or Dark attacks build once per foe damaged per move. Switching banks progress. The first heals 1/16 HP. After two charges the next qualifying hit releases the effect. Lower Speed by one stage and block healing for 3 turns. Witchbeast Tamer: Unnerve. Beat Up becomes Witchbeast Parade. Hunts the first foe damaged until it faints, even across switches. Deal 20% more and take 20% less against it. Feeding Frenzy counts each foe damaged per attack. First heals 1/8 HP. Second weakens the hunted foe’s next attack by 40%. Next damaging move adds one 40-power adaptive Dark strike. Switching banks progress. With a Tamer, Pride has a 20% burn chance against Hunted foes and Elsa’s slices bypass Reflect against them. A fallen Smile ally grants one Obsession. With all three, the last survivor heals 1/4 HP once.",
-		"shortDesc": "Stakeout + Sharpness + Refrigerate + Witchbeast Tamer. Ice and Dark hits build Cold Snap.",
+		"desc": "Attacks use double the offensive stat against targets that entered this turn. Slicing moves have 1.5x power, except on Cold Eclipse. Eligible Normal moves become Ice and have 1.2x power, or 1.5x on Icy and Snowy Mountain. Excludes moves whose type is set by their own effect, damaging Z-Moves and Terastallized Tera Blast. Cold Snap Pressure: Ice or Dark attacks build once per foe damaged per move. Switching banks progress. The first heals 1/16 HP. After two charges the next qualifying hit releases the effect. Lower Speed by one stage and block healing for 3 turns. Witchbeast Tamer: Unnerve. Beat Up becomes Witchbeast Parade. Hunts the first foe damaged until it faints, even across switches. Deal 20% more and take 20% less against it. Feeding Frenzy counts each foe damaged per attack. First heals 1/8 HP. Second weakens the hunted foe’s next attack by 40%. Next damaging move adds one 40-power adaptive Dark strike. Switching banks progress. With a Tamer, Pride has a 20% burn chance against Hunted foes and Elsa’s slices bypass Reflect against them. A fallen Smile ally grants one Obsession. With all three, the last survivor heals 1/4 HP once.",
+		"shortDesc": "Stakeout + Sharpness + Refrigerate + Witchbeast Tamer. Cold Snap slows foes and blocks healing.",
 		"rating": 5,
 		"flags": {},
 		"isNonstandard": null,
@@ -137321,8 +137388,8 @@ Object.assign(CUSTOM_ABILITY_UPDATES, {
 		"name": "Gigavolt",
 		"num": 11126,
 		"gen": 9,
-		"desc": "Moves ignore bypassable opposing abilities. Redirects single-target Electric moves to itself and absorbs Electric moves for +1 Attack and Sp. Atk. Electric Terrain entry also grants both boosts. Contact attackers have a 30% paralysis chance, or 60% on Electric Terrain and Short-Circuit.",
-		"shortDesc": "Moves ignore bypassable opposing abilities.",
+		"desc": "Moves ignore bypassable opposing abilities. Redirects single-target Electric moves to itself and absorbs Electric moves for +1 Attack and Sp. Atk. Electric Terrain entry also grants both boosts. Contact attackers have a 30% paralysis chance, or 60% on Electric Terrain and Short-Circuit. Absorbing an Electric move adds a Raid Charge while charging.",
+		"shortDesc": "Mold Breaker + Lightning Rod. Absorbing Electric moves adds a Raid Charge.",
 		"rating": 5,
 		"flags": {
 			"breakable": 1,
@@ -137413,6 +137480,16 @@ Object.assign(CUSTOM_ABILITY_UPDATES, {
 		"flags": {
 			"breakable": 1,
 		},
+		"isNonstandard": null,
+	},
+	"goldentyrant": {
+		"name": "Golden Tyrant",
+		"num": 34001,
+		"gen": 9,
+		"desc": "Combines Technician and Unnerve. Once per turn, successfully confusing an opponent restores 1/8 max HP.",
+		"shortDesc": "Technician + Unnerve. Confusing a foe heals 1/8 HP once per turn.",
+		"rating": 4,
+		"flags": {},
 		"isNonstandard": null,
 	},
 	"goodasgold": {
@@ -137877,7 +137954,7 @@ Object.assign(CUSTOM_ABILITY_UPDATES, {
 		"num": 10383,
 		"gen": 9,
 		"desc": "Ignores target Defense/Sp. Def/evasion stages when attacking, and attacker Attack/Defense/Sp. Atk/accuracy stages when defending. Reveals opposing Illusions on entry. Damaging pulse and bullet moves have double power and hit all foes in Doubles and Free-for-All. In Free-for-All, the designated primary target takes full damage and other foes take half their otherwise-calculated damage; protection or immunity of the primary does not promote another target. If no valid primary is supplied, the first active foe in side order is selected. Positive opposing pulse/bullet HP damage breaks that side's Reflect, Light Screen, Aurora Veil, Atlantis Wall and Arenite Wall. Starts Neutral with no defensive contribution. At the end of a turn without executing a damaging move, becomes Loaded: +1 effective Defense and Sp. Def stage. Any damaging move reaching execution becomes Fired before hit resolution: -1 effective Defense and Sp. Def stage, including misses, protection and immunity. Each state replaces the previous state and never stacks. Ordinary boosts remain separate; effective stages stay within -6 to +6. Status moves, charging, recharge and inability to act count as idle turns. Switching, Haze, Clear Smog, defensive stage replacement and ability replacement clear the state to Neutral. Simple and Contrary do not alter these contributions. Suppression pauses the contribution and prevents loading; an existing state still becomes Fired when attacking. No screen removal on Substitute-only damage or failed hits. Salvo Pressure: Pulse or bullet attacks build once per foe damaged per move. Switching banks progress. The first heals 1/16 HP. After two charges the next qualifying hit releases the effect. Lower the foe’s higher attacking stat by one stage and heal 1/8 HP. Includes Maximum Output and Inner Focus. Artillery uses its stronger 2x multiplier without stacking. Focus Blast becomes Granite Blast.",
-		"shortDesc": "Unaware and custom pulse/bullet artillery. Salvo: Pulse or bullet hits.",
+		"shortDesc": "Unaware. 2x pulse and bullet power. Salvo heals 1/8 HP and lowers the foe’s higher offense.",
 		"rating": 5,
 		"flags": {
 			"breakable": 1,
@@ -137901,7 +137978,7 @@ Object.assign(CUSTOM_ABILITY_UPDATES, {
 		"num": 10402,
 		"gen": 9,
 		"desc": "On entry, it summons harsh sunlight. Its moves ignore opposing Abilities. Berserk raises Attack and Sp. Atk by 1 when an attack crosses half HP. On Dragon's Den, its higher Attack or Sp. Atk rises by 1 on entry and by 2 on crossing half HP. Swift Swim doubles its Speed in rain, Water Surface, Murkwater Surface, Underwater, or Midnight Zone. Sunflare Pressure: Fire or Dragon attacks build once per foe damaged per move. Switching banks progress. The first heals 1/16 HP. After two charges the next qualifying hit releases the effect. Sun fills both charges. Burn the foe and heal 1/8 HP in sun, otherwise start sun.",
-		"shortDesc": "On entry, it summons harsh sunlight. Its moves ignore opposing Abilities.",
+		"shortDesc": "Summons sun and ignores abilities. Fire or Dragon hits charge sun or a burn and heal in sun.",
 		"rating": 5,
 		"flags": {},
 		"isNonstandard": null,
@@ -137911,7 +137988,7 @@ Object.assign(CUSTOM_ABILITY_UPDATES, {
 		"num": 10100,
 		"gen": 9,
 		"desc": "Dark Aura boosts all damaging Dark moves by 4/3, or multiplies them by 0.75 with Aura Break; multiple users do not stack. Immune to hail damage on Cold Eclipse. After a Fire or Dark move damages a foe directly, blocks healing for 2 turns and has a 30% chance to burn. Rolls once per damaged foe per move. Hellfire Pressure: Fire or Dark attacks build once per foe damaged per move. Switching banks progress. The first heals 1/16 HP. After two charges the next qualifying hit releases the effect. Sun or hitting a burned foe fills both charges. The payoff burns the foe or heals 1/4 HP if already burned. Void Mega also accelerates in New World.",
-		"shortDesc": "Dark Aura + Agony Flame. Hellfire: Fire or Dark hits.",
+		"shortDesc": "Dark Aura + Agony Flame. Fire or Dark hits build to a burn or 1/4 HP heal. Sun speeds this up.",
 		"rating": 4.5,
 		"flags": {},
 		"isNonstandard": null,
@@ -138352,6 +138429,18 @@ Object.assign(CUSTOM_ABILITY_UPDATES, {
 		},
 		"isNonstandard": null,
 	},
+	"immutable": {
+		"name": "Immutable",
+		"num": 33991,
+		"gen": 9,
+		"desc": "Clear Body blocks stat drops from other Pokémon. Attacks ignore positive Defense and Sp. Def stages. Takes 20% less attack damage while all seven stat stages are at zero. Even self-inflicted drops disable this protection until all stages return to zero. Divine Favor and Immutable bypass each other’s personal damage guards. In FFAs, the second and third opposing players deal 50% and 70% less damage that turn.",
+		"shortDesc": "Clear Body. Ignores Defense and Sp. Def boosts. Takes 20% less attack damage at neutral stages.",
+		"rating": 4,
+		"flags": {
+			"breakable": 1,
+		},
+		"isNonstandard": null,
+	},
 	"imperialedge": {
 		"name": "Imperial Legacy",
 		"num": 10350,
@@ -138367,7 +138456,7 @@ Object.assign(CUSTOM_ABILITY_UPDATES, {
 		"num": 10258,
 		"gen": 9,
 		"desc": "Outside boosted fields: at 50% HP or higher, attacks have 2x power; below 50%, Speed is doubled. On Fairy Tale, Chessboard, New World, Starlight Arena, and Cold Eclipse: at 50% HP or higher, grants +1 Defense and Special Defense with no attack boost; below 50%, removes its granted defense stages and grants 1.5x attack power and double Speed. Field defense stages do not stack and are removed on leaving these fields.",
-		"shortDesc": "At half HP or more: power boost. Below half: Speed boost. Certain fields change the bonuses.",
+		"shortDesc": "Normally doubles attack power at 50% HP or more and Speed below 50%. Field bonuses vary.",
 		"rating": 5,
 		"flags": {},
 		"isNonstandard": null,
@@ -138453,8 +138542,8 @@ Object.assign(CUSTOM_ABILITY_UPDATES, {
 		"name": "Insight",
 		"num": 11979,
 		"gen": 9,
-		"desc": "Prevents other Pokemon's accuracy drops and ignores evasion boosts. Reveals opposing Illusions on activation. Mirror Arena entry gives +1 accuracy and Laser Focus. Includes Keen Eye. Land a physical and a special attack in either order to charge the next attack: 1.5× damage, ignoring positive defensive stages, type resistances and screens. Weaknesses and immunities still apply. Each move grants one charge. The charged attack consumes both charges even on a miss or block and earns no charge. Charges persist through switching. Inner Focus prevents flinching and Intimidate's Attack drop. Attacks gain 1.2x power against foes still queued to move or that switched in this turn. The first opposing attack to damage its HP each turn deals 30% less damage across all hits. After an attack damages a foe's HP, the user heals 1/16 max HP once per turn. On Ashen Beach, New World, Starlight Arena and Cold Eclipse, the reduction rises to 35% and healing rises to 1/8. The per-turn limits carry through switching, changing form or ability, and Transform. Ultra Ego cannot bypass active Ultra Instinct, including as part of another ability. Against Ultra Ego, the protected move deals 40% less damage and ignores the attacker's positive Attack or Sp. Atk stages. Ultra Ego ignores its own negative Attack or Sp. Atk stages against Ultra Instinct. Bewitched Woods, Haunted and Holy Field disable Ultra Instinct.",
-		"shortDesc": "Convergence + Ultra Instinct.",
+		"desc": "Prevents other Pokemon's accuracy drops and ignores evasion boosts. Reveals opposing Illusions on activation. Mirror Arena entry gives +1 accuracy and Laser Focus. Limitless includes Convergence. Includes Keen Eye. Land a physical and a special attack in either order to charge the next attack: 1.5× damage, ignoring positive defensive stages, type resistances and screens. Weaknesses and immunities still apply. Each move grants one charge. The charged attack consumes both charges even on a miss or block and earns no charge. Charges persist through switching. While fully charged, Infinity halves one opposing attack, including all hits. Switching does not restore the shield. Inner Focus prevents flinching and Intimidate's Attack drop. Attacks gain 1.2x power against foes still queued to move or that switched in this turn. The first opposing attack to damage its HP each turn deals 30% less damage across all hits. After an attack damages a foe's HP, the user heals 1/16 max HP once per turn. On Ashen Beach, New World, Starlight Arena and Cold Eclipse, the reduction rises to 35% and healing rises to 1/8. The per-turn limits carry through switching, changing form or ability, and Transform. Ultra Ego cannot bypass active Ultra Instinct, including as part of another ability. Against Ultra Ego, the protected move deals 40% less damage and ignores the attacker's positive Attack or Sp. Atk stages. Ultra Ego ignores its own negative Attack or Sp. Atk stages against Ultra Instinct. Bewitched Woods, Haunted and Holy Field disable Ultra Instinct.",
+		"shortDesc": "Limitless + Ultra Instinct. At full charge, Infinity halves one incoming attack.",
 		"rating": 4,
 		"flags": {},
 		"isNonstandard": null,
@@ -138552,7 +138641,7 @@ Object.assign(CUSTOM_ABILITY_UPDATES, {
 		"num": 10051,
 		"gen": 9,
 		"desc": "On entry or G-Max activation, it activates Pressure and Mirror Armor's effects and heals its ally like Sworn Duty. Outside Cold Eclipse, its Defense and Sp. Def drop is attempted only once per opposing Pokemon per battle for each Pressure user. Switching, Transform and ability loss or regain do not reset that allowance; a blocked or reflected attempt spends it. Cold Eclipse retains repeatable -2 drops on entry and neither spends nor resets the ordinary allowance.",
-		"shortDesc": "Entry and Gigantamax activation trigger its stat effects and ally healing.",
+		"shortDesc": "Pressure + Mirror Armor. On entry or Gigantamax, heals its ally with Sworn Duty.",
 		"rating": 4,
 		"flags": {
 			"breakable": 1,
@@ -138618,7 +138707,7 @@ Object.assign(CUSTOM_ABILITY_UPDATES, {
 		"num": 10283,
 		"gen": 9,
 		"desc": "Contact moves have 1.3x power. Once per switch-in, the first opposing direct hit deals 25% less damage and lowers the attacker's Attack by 1 stage. Multi-hit moves spend this protection on the first hit. Reforge Pressure: Bug or Steel attacks build once per foe damaged per move. Switching banks progress. The first heals 1/16 HP. After two charges the next qualifying hit releases the effect. Heal 1/4 HP and clear burn.",
-		"shortDesc": "Tough Claws + Decoy Pincers. Reforge: Bug or Steel hits.",
+		"shortDesc": "Tough Claws + Decoy Pincers. Bug or Steel hits build up to heal 1/4 HP and cure burn.",
 		"rating": 4.5,
 		"flags": {},
 		"isNonstandard": null,
@@ -139025,6 +139114,16 @@ Object.assign(CUSTOM_ABILITY_UPDATES, {
 		},
 		"isNonstandard": null,
 	},
+	"limitless": {
+		"name": "Limitless",
+		"num": 33994,
+		"gen": 9,
+		"desc": "Includes Keen Eye. Land a physical and a special attack in either order to charge the next attack: 1.5× damage, ignoring positive defensive stages, type resistances and screens. Weaknesses and immunities still apply. Each move grants one charge. The charged attack consumes both charges even on a miss or block and earns no charge. Charges persist through switching. While fully charged, Infinity halves one opposing attack, including all hits. Switching does not restore the shield.",
+		"shortDesc": "Convergence. At full charge, halves one incoming attack before releasing the 1.5× hit.",
+		"rating": 4,
+		"flags": {},
+		"isNonstandard": null,
+	},
 	"lingeringaroma": {
 		"name": "Lingering Aroma",
 		"num": 268,
@@ -139051,6 +139150,16 @@ Object.assign(CUSTOM_ABILITY_UPDATES, {
 		"gen": 9,
 		"desc": "Technician: moves with effective power 60 or less gain 1.5x power (80 or less on Factory). Water attacks use the lower of the target's current, fully modified Defense and Sp. Def while keeping their category and normal attacking stat. Ties keep the normal defense. Explicit defensive-stat overrides and fixed-damage rules retain precedence. Blocking a damaging move with Protect or Spiky Shield stores one 1.2x boost for the next damaging Water move. Attempting that move or switching spends the charge.",
 		"shortDesc": "Technician; Water attacks use the target's lower Defense or Sp. Def without changing category.",
+		"rating": 4,
+		"flags": {},
+		"isNonstandard": null,
+	},
+	"liquidfortress": {
+		"name": "Liquid Fortress",
+		"num": 34002,
+		"gen": 9,
+		"desc": "Combines Sheer Force and Heatproof. A Steel hit that damages but does not break the Raid Barrier restores 1/16 max HP to the barrier, up to its original strength.",
+		"shortDesc": "Sheer Force + Heatproof. Steel hits repair a surviving barrier.",
 		"rating": 4,
 		"flags": {},
 		"isNonstandard": null,
@@ -139356,6 +139465,16 @@ Object.assign(CUSTOM_ABILITY_UPDATES, {
 		"gen": 3,
 		"desc": "Prevents opposing Steel-type Pokemon from choosing to switch out, unless they are holding a Shed Shell or are a Ghost type.",
 		"shortDesc": "Prevents opposing Steel-type Pokemon from choosing to switch out.",
+		"rating": 4,
+		"flags": {},
+		"isNonstandard": null,
+	},
+	"malevolentshrine": {
+		"name": "Malevolent Shrine",
+		"num": 33995,
+		"gen": 9,
+		"desc": "Land a slicing and a non-slicing attack on foes or their Substitutes in either order. The next attack deals 1.5× damage, skips accuracy checks and ignores Substitute and positive defensive stages. Protect, resistances and immunities still apply. Charges persist through switching. The charged attack spends both charges even if blocked and earns no charge.",
+		"shortDesc": "Slicing + other hits charge a 1.5× attack that bypasses accuracy, Substitute and defensive boosts.",
 		"rating": 4,
 		"flags": {},
 		"isNonstandard": null,
@@ -139780,8 +139899,8 @@ Object.assign(CUSTOM_ABILITY_UPDATES, {
 		"name": "Imperial Ascendant",
 		"num": 12004,
 		"gen": 9,
-		"desc": "Includes Competitive. Gains Ice STAB and Ice-type field and weather benefits. Damaging moves have a 30% frostbite chance, subject to normal secondary-effect modifiers. Attacks critically hit frostbitten foes unless critical hits are prevented, then thaw damaged foes after the attack. Wave Crash becomes Crown Crash: Water/Ice effectiveness with a 2x weakness for each Fire or Steel typing and a single 0.5x resistance for Water. Other types still count. Deals 10% recoil and ignores target abilities. Remains Water/Steel.",
-		"shortDesc": "Competitive + Ice STAB/field benefits. 30% frostbite; crits frostbitten foes, then thaws.",
+		"desc": "Gains Ice STAB and Ice-type field and weather benefits. Damaging moves have a 30% frostbite chance, subject to normal secondary-effect modifiers. Attacks critically hit frostbitten foes unless critical hits are prevented, then thaw damaged foes after the attack. Wave Crash becomes Crown Crash: Water/Ice effectiveness with a 2x weakness for each Fire or Steel typing and a single 0.5x resistance for Water. Other types still count. Deals 10% recoil and ignores target abilities. Remains Water/Steel.",
+		"shortDesc": "Ice STAB and field benefits. 30% frostbite; crits frostbitten foes, then thaws.",
 		"rating": 5,
 		"flags": {},
 		"isNonstandard": null,
@@ -139916,8 +140035,8 @@ Object.assign(CUSTOM_ABILITY_UPDATES, {
 		"name": "Mountain Hunger",
 		"num": 10050,
 		"gen": 9,
-		"desc": "Absorbs Grass moves for +1 Attack and Sp. Atk; allied Grass moves also grant both boosts. Heals 1/8 max HP each turn on Forest and 1/16 on Grassy Field. Incoming Fire and Ice attacks use half the attacker's offensive stat. Immune to hail damage. Sleep lasts half as long, rounded down.",
-		"shortDesc": "Absorbs Grass for attacking boosts; no hail damage; shorter sleep.",
+		"desc": "Absorbs Grass moves for +1 Attack and Sp. Atk; allied Grass moves also grant both boosts. Heals 1/8 max HP each turn on Forest and 1/16 on Grassy Field. Incoming Fire and Ice attacks use half the attacker's offensive stat. Immune to hail damage. Sleep lasts half as long, rounded down. Entering Fortress or Last Bastion restores the last eaten Berry if empty-handed.",
+		"shortDesc": "Sap Sipper + Thick Fat + Early Bird. Fortress restores a consumed Berry.",
 		"rating": 4,
 		"flags": {
 			"breakable": 1,
@@ -140368,8 +140487,8 @@ Object.assign(CUSTOM_ABILITY_UPDATES, {
 		"name": "Omen Edge",
 		"num": 10102,
 		"gen": 9,
-		"desc": "Sharpness boosts slicing moves by 1.5x outside Cold Eclipse. Beast Fang makes physical bites and slices target the weaker defense and deal super-effective damage with a 1.3x bonus against Dragons. Two physical biting or slicing attacks that damage opposing HP ready Ill Omen. The next such hit on a surviving foe applies Embargo for two turns and marks its slot. At the end of the following turn, a 60-power physical Steel hit strikes the occupant. Switching banks charges. A pending future attack in that slot preserves the charge. On fainting, its own pending omen becomes a 140-power physical Doom Desire with the same deadline. Other opposing slots receive its usual Doom Desire or delay an existing future attack by two turns. Bloodstained Smile: Super Luck. Night Slash becomes Crimson Carve. Slices without existing drain heal 20% of damage, or 1/3 on critical hits. Ignores positive Defense stages against foes below half HP. Once per battle, surviving below 1/4 HP activates Cursed Doll, curing status, restoring 50% max HP and guaranteeing the next slicing crit. With a Tamer, Pride has a 20% burn chance against Hunted foes and Elsa’s slices bypass Reflect against them. A fallen Smile ally grants one Obsession. With all three, the last survivor heals 1/4 HP once.",
-		"shortDesc": "Sharpness + Beast Fang + Bloodstained Smile. Bites and slices ready Ill Omen.",
+		"desc": "Sharpness boosts slicing moves by 1.5x outside Cold Eclipse. Disaster Call: Bites, slices and Razor Wind target the lower defense. Razor Wind skips its first charge per entry and still sets Tailwind. Absol uses its higher offense and gets STAB. Two bites, slices or Razor Wind hits ready Ill Omen. The next one applies Embargo for two turns and schedules a 60-power Steel hit of the same category at the end of the next turn. Switching banks progress. A KO or occupied slot saves the charge. Fainting strengthens its pending omen to a 140-power physical Doom Desire, schedules one in empty opposing slots and delays other future attacks by two turns. Bloodstained Smile: Super Luck. Night Slash becomes Crimson Carve. Slices without existing drain heal 20% of damage, or 1/3 on critical hits. Ignores positive Defense stages against foes below half HP. Once per battle, surviving below 1/4 HP activates Cursed Doll, curing status, restoring 50% max HP and guaranteeing the next slicing crit. With a Tamer, Pride has a 20% burn chance against Hunted foes and Elsa’s slices bypass Reflect against them. A fallen Smile ally grants one Obsession. With all three, the last survivor heals 1/4 HP once.",
+		"shortDesc": "Sharpness + Disaster Call + Bloodstained Smile. Razor Wind, bites and slices build Ill Omen.",
 		"rating": 4,
 		"flags": {
 			"breakable": 1,
@@ -140848,7 +140967,7 @@ Object.assign(CUSTOM_ABILITY_UPDATES, {
 		"num": 10284,
 		"gen": 9,
 		"desc": "Eligible single-target attacks hit three times. In singles and doubles, native variable multi-hit moves use their maximum hit count, keeping native per-hit accuracy and damage. Remaining native hits can continue into another living opposing active Pokemon after a KO at 70% damage. Excludes non-FFA spread, charge, delayed, Z/Max and extra-hit-barred moves. Follow-ups deal 30% damage, retargeting another living opposing active Pokemon after a KO. In FFA, single-target moves hit all foes at 1.3x power; spread moves hit all foes three times with 30% follow-ups. Full-power spread stays full power. Moves have 1.2x power on Dragon's Den. Allies take 25% less attack damage; this does not protect the holder. Prevents critical hits and takes 20% less attack damage. Gains +1 Defense on Fairy Tale entry and +2 Defense when a foe lowers its stats.Cannot be trapped. Formation Pressure: Fighting or Steel attacks build once per foe damaged per move. Switching banks progress. The first heals 1/16 HP. After two charges the next qualifying hit releases the effect. Set Reflect for 3 turns and clear the user’s Defense and Sp. Def drops.",
-		"shortDesc": "Hydra Bond, Friend Guard, Battle Armor and trap escape. Formation: Fighting or Steel hits.",
+		"shortDesc": "Hydra Bond + Friend Guard + Battle Armor. Fighting or Steel hits charge a 3-turn Reflect.",
 		"rating": 4.5,
 		"flags": {},
 		"isNonstandard": null,
@@ -140928,7 +141047,7 @@ Object.assign(CUSTOM_ABILITY_UPDATES, {
 		"num": 10149,
 		"gen": 9,
 		"desc": "Galvanize converts eligible Normal moves to Electric. They keep its power bonus when Plasma Eruption changes them to Fire. Fire/Electric attacks have a 50% chance to swap types, avoiding immunity on the first opponent when possible. The final type stays fixed: Electric adds 30% burn; Fire adds 30% paralysis. The holder is immune to both statuses. Outside its airborne phase, Fire and Electric attacks charge the core once per distinct target damaged, including Substitutes. An ally hit by a spread move counts if the same move also hits a foe. Each charging stage restores 1/16 max HP. The first gives +1 to the higher of Attack and Sp. Atk (Sp. Atk on ties). The second gives +1 Speed and readies the core. The next Fire or Electric attack has 1.30× power and restores 1/8 max HP if it damages a foe or its Substitute. A spread move reaching the third hit discharges immediately after damage. Its aftershock deals 30% of the primary foe’s actual HP loss to it and the other foes instead of boosting the initial hit. Discharge healing occurs once. Discharge resets Pressure and its remaining stat boosts. When the core was already ready before the attack, other foes take extra damage equal to 75% of the primary foe’s actual HP loss. All affected foes receive the opposite status if possible. After discharge, flies for two end-of-turn ticks: Ground immunity, +20% Electric power, and no Pressure gain. Iron Ball, Gravity, Smack Down and Ingrain prevent flight. Landing powers up the next Fire attack by 30%. Discharge and landing bonuses are spent even on a miss or block. Switching banks Pressure, but clears stat stages, flight and the landing bonus. Returning restores only the charge count. Losing the ability clears active Pressure. Strongest field bonus only: Fire +15% on Volcanic, Burning, Superheated or Dragon's Den; Electric +15% on Electric Terrain/Aura, Factory or Short Circuit; both +10% on Mountain, Cave, Crystal Cavern, Desert, Ashen Beach or effective sun; both +5% on Haunted, New World, Inverse, Big Top or Fairy Tale.",
-		"shortDesc": "Fire/Electric attacks charge its core; Galvanize is its passive.",
+		"shortDesc": "Fire and Electric attacks can swap types. Charge hits heal. Discharge adds damage and flight.",
 		"rating": 5,
 		"flags": {},
 		"isNonstandard": null,
@@ -141405,7 +141524,7 @@ Object.assign(CUSTOM_ABILITY_UPDATES, {
 		"num": 11225,
 		"gen": 9,
 		"desc": "Camerupt-Pulse automatically receives Eruption, Snarl, Shadow Ball, and Earth Power in that order. Sturdy: OHKO moves fail, and direct move damage cannot KO it from full HP. On entry, attempts to create or refresh Super-Heated Terrain for 3 turns, respecting normal field restrictions. Skill Swap fails. At Camerupt-Pulse's fixed 1 HP, Sturdy can prevent repeated direct hits; indirect damage and ability bypass remain effective. Field creation or refresh is attempted only once per battle per holder, even if blocked; switching, suppression, revival, or ability changes never reset this use. Camerupt must be at full HP immediately before Pulse Evolution or it faints before its HP is converted to 1. Its field creation, refresh and conversion last exactly 3 turns; Amplifield Rock does not extend them.",
-		"shortDesc": "5-turn Super-Heated field on entry; no Skill Swap.",
+		"shortDesc": "Once per battle, tries to set Super-Heated Field for 3 turns. Blocks Skill Swap.",
 		"rating": 5,
 		"flags": {
 			"breakable": 1,
@@ -141430,7 +141549,7 @@ Object.assign(CUSTOM_ABILITY_UPDATES, {
 		"num": 11228,
 		"gen": 9,
 		"desc": "Eligible single-target attacks hit three times. In singles and doubles, native variable multi-hit moves use their maximum hit count, keeping native per-hit accuracy and damage. Remaining native hits can continue into another living opposing active Pokemon after a KO at 70% damage. Excludes non-FFA spread, charge, delayed, Z/Max and extra-hit-barred moves. Follow-ups deal 30% damage, retargeting another living opposing active Pokemon after a KO. In FFA, single-target moves hit all foes at 1.3x power; spread moves hit all foes three times with 30% follow-ups. Full-power spread stays full power. Moves have 1.2x power on Dragon's Den. Airborne: immune to Ground attacks, Spikes, Toxic Spikes, Sticky Web and Arena Trap unless grounded. Thousand Arrows can still hit. Prevents opposing stat drops. On entry, sets Factory Field for 3 turns. Eligible single-target attacks hit three times, it is ungrounded, and opponents cannot lower its stats. Field creation or refresh is attempted only once per battle per holder, even if blocked; switching, suppression, revival, or ability changes never reset this use. Magnezone-Pulse automatically receives Flash Cannon, Discharge, Recover, and Autotomize in that order. Its field creation, refresh and conversion last exactly 3 turns; Amplifield Rock does not extend them.",
-		"shortDesc": "5-turn Factory Field on entry.",
+		"shortDesc": "Once per battle, tries to set Factory Field for 3 turns on entry.",
 		"rating": 5,
 		"flags": {
 			"breakable": 1,
@@ -141442,7 +141561,7 @@ Object.assign(CUSTOM_ABILITY_UPDATES, {
 		"num": 10353,
 		"gen": 9,
 		"desc": "Muk-Pulse summons Swamp Field for 3 turns, subject to field-generation blockers. Before using a move, changes to that move's type. Excludes reflected, delayed, Snatched and move-calling attacks; type-change restrictions still apply. Contact hits have a 30% chance to poison the target. Shield Dust and Covert Cloak block this effect. Heals 1/3 max HP on switching out. Muk-Pulse always uses Sludge Wave, Earth Power, Muddy Water, and Discharge. Field creation or refresh is attempted only once per battle per holder, even if blocked; switching, suppression, revival, or ability changes never reset this use. Its field creation, refresh and conversion last exactly 3 turns; Amplifield Rock does not extend them.",
-		"shortDesc": "Once per battle, attempts to set 5-turn Swamp Field; uses a fixed moveset.",
+		"shortDesc": "Once per battle, tries to set Swamp Field for 3 turns. Uses a fixed moveset.",
 		"rating": 4.5,
 		"flags": {},
 		"isNonstandard": null,
@@ -142236,7 +142355,7 @@ Object.assign(CUSTOM_ABILITY_UPDATES, {
 		"num": 10118,
 		"gen": 9,
 		"desc": "Takes 10% less attack damage, or 32.5% less from super-effective attacks. Punching moves have 1.4x power. Contact attackers have a 30% chance of frostbite. Heals 1/16 max HP each turn in hail or snow, or on Icy, Snowy Mountain and Cold Eclipse without those weathers; hail on Cold Eclipse heals 1/8 instead. Immune to hail damage. Damaging moves have a 20% chance to cause frostbite (40% on Icy or Snowy Field). KOs restore 1/8 max HP, or 1/4 against Mega, G-Max, Terastallized, Stellar or Z-Move item targets. Ice Body adds a 30% chance to frostbite contact attackers, hail immunity, and healing in hail/snow or on Icy, Snowy Mountain and Cold Eclipse fields. Healing is 1/16 max HP, or 1/8 in hail on Cold Eclipse. Icebreaker Pressure: Punching attacks build once per foe damaged per move. Switching banks progress. The first heals 1/16 HP. After two charges the next qualifying hit releases the effect. Lower the foe’s Defense and Speed by one stage each.",
-		"shortDesc": "Frostbite chance; KO healing. Icebreaker: Punching hits.",
+		"shortDesc": "Frostbite chance; KO healing. Punches charge a drop to Defense and Speed.",
 		"rating": 4,
 		"flags": {
 			"breakable": 1,
@@ -142300,7 +142419,7 @@ Object.assign(CUSTOM_ABILITY_UPDATES, {
 		"num": 10133,
 		"gen": 9,
 		"desc": "Eligible Normal moves become Electric with 1.2x power. Its side's sound moves have 1.5x power and cannot damage allies; its sound moves use its higher attacking stat. Absorbs other Pokemon's Electric moves, healing 1/4 max HP instead of being hit. Heals 1/16 max HP each turn on Electric Terrain and Short-Circuit.",
-		"shortDesc": "Normal moves become Electric; stronger sound moves spare allies.",
+		"shortDesc": "Turns Normal moves Electric. Team sound moves gain 50% power and spare allies. Absorbs Electric.",
 		"rating": 5,
 		"flags": {},
 		"isNonstandard": null,
@@ -142533,7 +142652,7 @@ Object.assign(CUSTOM_ABILITY_UPDATES, {
 		"num": 10020,
 		"gen": 9,
 		"desc": "On entry, all active Pokemon's stat stages are reset to 0, except Pokemon on a side protected by Safeguard, and Reflect, Light Screen, and Aurora Veil are removed from both sides. While it is active, Reflect, Light Screen, and Aurora Veil cannot be created, enemy stat boosts fail, enemy-caused stat drops fail, and charge moves fire immediately. Its own self-inflicted stat drops still work. Neutralization disables these Royal Decree effects while active. If Neutralization is already active on entry, the stat and screen reset does not happen; it does not happen later when Neutralization leaves. The Royal Decree or Empress holder may gain its own self-caused stat boosts and pay its own move-induced stat drops. Opponent-caused changes and changes to other Pokemon retain the restrictions.",
-		"shortDesc": "Resets/locks foe stats/screens; Safeguard guards stats; skips charges. Neutralization stops it.",
+		"shortDesc": "Resets stat stages and removes screens. Blocks opposing boosts and skips move charge turns.",
 		"rating": 4,
 		"flags": {},
 		"isNonstandard": null,
@@ -142552,10 +142671,12 @@ Object.assign(CUSTOM_ABILITY_UPDATES, {
 		"name": "Royal Presence",
 		"num": 11241,
 		"gen": 9,
-		"desc": "Pressure and Unnerve. Opposing moves targeting it cost extra PP (2 extra in Midnight Zone); entry lowers opposing Defense and Sp. Def, and Underwater becomes Midnight Zone. Unnerve prevents opposing berry use and has its field effects. Outside Cold Eclipse, its Defense and Sp. Def drop is attempted only once per opposing Pokemon per battle for each Pressure user. Switching, Transform and ability loss or regain do not reset that allowance; a blocked or reflected attempt spends it. Cold Eclipse has repeatable -2 drops on entry and neither spends nor resets the ordinary allowance.",
-		"shortDesc": "Pressure + Unnerve.",
+		"desc": "Targeting it costs 1 extra PP (2 in Midnight Zone). Entry lowers foes' Defense and Sp. Def by 1 once per foe per battle, or by 2 every entry on Cold Eclipse. Underwater becomes Midnight Zone. Blocks critical hits and takes 20% less attack damage. Gains +1 Defense on Fairy Tale entry and +2 Defense when a foe lowers its stats.",
+		"shortDesc": "Pressure + Battle Armor.",
 		"rating": 4,
-		"flags": {},
+		"flags": {
+			"breakable": 1,
+		},
 		"isNonstandard": null,
 	},
 	"royalremedy": {
@@ -142604,8 +142725,8 @@ Object.assign(CUSTOM_ABILITY_UPDATES, {
 		"name": "Ruined Sky",
 		"num": 11453,
 		"gen": 9,
-		"desc": "Its moves have the effects of Mold Breaker. Damage is multiplied by 1.3 if the target is currently Flying-type or Dragon-type; the bonus applies only once against Flying/Dragon targets. This does not bypass type immunities, including Flying's Ground immunity.",
-		"shortDesc": "Mold Breaker; 1.3x damage against Flying or Dragon targets (once).",
+		"desc": "Mold Breaker lets moves ignore breakable abilities. It does not bypass type immunities. Direct HP damage ends Tailwind on the target’s side.",
+		"shortDesc": "Mold Breaker. Damaging a foe ends Tailwind on its side.",
 		"rating": 4,
 		"flags": {},
 		"isNonstandard": null,
@@ -142673,8 +142794,8 @@ Object.assign(CUSTOM_ABILITY_UPDATES, {
 		"name": "Sacred Edge",
 		"num": 10101,
 		"gen": 9,
-		"desc": "Slicing moves have 1.5x power, except on Cold Eclipse. Eligible slicing, pulse, bullet, horn, drill, and Arrow moves normally hit twice at 60% power, each with its own accuracy check. If an offensive ability power or damage multiplier applies, the first hit retains its full ability boosts and the second uses 15% of original move power without those offensive ability multipliers. Stat multipliers, items, STAB and ordinary weather or field modifiers remain separate. In Free-for-All, the second hit targets another random living foe when possible; Siege Launcher retains its full-power pair. Existing multi-hit moves do not gain an extra pair. On entry or Mega Evolution, heals adjacent allies by 1/4 max HP, or 1/3 on Fairy Tale.",
-		"shortDesc": "Slicing moves have 1.5x power, except on Cold Eclipse.",
+		"desc": "Dual Wield. Entry heals adjacent allies by 1/4 HP (1/3 on Fairy Tale). Sharpness replaces the slicing multiplier while active. Inner Focus. Slices gain 20% power and ignore defensive boosts. Once each per entry, reduce the first super-effective attack by 25%, heal 1/4 HP when damage drops you below half HP, and cut a foe’s highest boost by one with a slice. Each earns a blessing, banked through switches. At three, the next slice that damages a foe gets 50% instead, bypasses screens, clears positive stages and heals 1/4 HP once per battle. Immutable and Divine Favor bypass each other’s personal damage guards. In FFAs, the second and third opposing players deal 50% and 70% less damage that turn.",
+		"shortDesc": "Divine Favor + Dual Wield. Heals adjacent allies on entry. Sharpness replaces the slice boost.",
 		"rating": 4,
 		"flags": {
 			"breakable": 1,
@@ -143917,8 +144038,8 @@ Object.assign(CUSTOM_ABILITY_UPDATES, {
 		"name": "Soothing Presence",
 		"num": 11200,
 		"gen": 9,
-		"desc": "Allies take 25% less attack damage; this does not protect the holder. Protects itself and allies from Attract, Disable, Encore, Heal Block, Taunt and Torment. Other allies take 25% less attack damage; this does not reduce the holder's damage taken. The holder and its allies are protected from Attract, Disable, Encore, Heal Block, Taunt, and Torment.",
-		"shortDesc": "Allies take 25% less attack damage; this does not protect the holder.",
+		"desc": "Allies take 25% less attack damage. The user takes normal damage. Aroma Veil shields the user and allies from Attract, Disable, Encore, Heal Block, Taunt and Torment.",
+		"shortDesc": "Allies take 25% less attack damage. Aroma Veil protects the user and allies.",
 		"rating": 3.5,
 		"flags": {
 			"breakable": 1,
@@ -144513,7 +144634,7 @@ Object.assign(CUSTOM_ABILITY_UPDATES, {
 		"num": 10392,
 		"gen": 9,
 		"desc": "Drizzle summons rain. Liquid Voice changes sound moves to Water, or Ice on Icy Field, with 1.2x power. Dissonant Echo adds repeatable shared marks after the holder or an adjacent ally deals resisted sound HP damage to a foe. The next allied sound attempt against that foe through next turn consumes the mark and ignores resistance, not immunity. One mark per side; no same-attack rearming. Provider suppression/departure or target departure clears it. The two sound power components share a single 1.2x boost, not 1.44x. Monsoon Pressure: Water or Grass attacks build once per foe damaged per move. Switching banks progress. The first heals 1/16 HP. After two charges the next qualifying hit releases the effect. Rain fills both charges. Heal the user and active allies by 1/5 HP in rain, otherwise start rain.",
-		"shortDesc": "Drizzle + Liquid Voice + shared Dissonant Echo marks; sound power is 1.2x once.",
+		"shortDesc": "Drizzle + Liquid Voice. Water or Grass hits build to summon rain or heal active allies in rain.",
 		"rating": 5,
 		"flags": {
 			"breakable": 1,
@@ -144547,7 +144668,7 @@ Object.assign(CUSTOM_ABILITY_UPDATES, {
 		"num": 10107,
 		"gen": 9,
 		"desc": "Rain multiplies Sp. Atk by 1.5 and costs 1/8 max HP at turn end. Redirects eligible Electric moves, including allied moves, and absorbs them for +1 Attack and Sp. Atk. Electric Terrain entry grants both boosts. Stormfang Pressure: Electric attacks build once per foe damaged per move. Switching banks progress. The first heals 1/16 HP. After two charges the next qualifying hit releases the effect. Rain or hitting a paralyzed foe fills both charges. The payoff paralyzes the foe or heals 1/4 HP if already paralyzed.",
-		"shortDesc": "Storm Power + Lightning Rod. Stormfang: Electric hits.",
+		"shortDesc": "Storm Power + Lightning Rod. Electric hits build to paralysis or a 1/4 HP heal. Faster in rain.",
 		"rating": 4.5,
 		"flags": {
 			"breakable": 1,
@@ -144634,8 +144755,8 @@ Object.assign(CUSTOM_ABILITY_UPDATES, {
 		"name": "Street Tyrant",
 		"num": 10119,
 		"gen": 9,
-		"desc": "On entry, lowers adjacent foes' Attack by 1 with normal Substitute and Intimidate protections. Moves ignore bypassable opposing abilities.",
-		"shortDesc": "Intimidate + Mold Breaker.",
+		"desc": "On entry, lowers adjacent foes' Attack by 1 with normal Substitute and Intimidate protections. Moves ignore bypassable opposing abilities. Shakedown Pressure: Dark or Fighting attacks build once per foe damaged per move. Switching banks progress. The first heals 1/16 HP. After two charges the next qualifying hit releases the effect. Lower one surviving foe’s Attack and Defense by one stage each.",
+		"shortDesc": "Intimidate + Mold Breaker. Dark and Fighting hits build to lower Attack and Defense.",
 		"rating": 4.5,
 		"flags": {
 			"breakable": 1,
@@ -145449,8 +145570,8 @@ Object.assign(CUSTOM_ABILITY_UPDATES, {
 		"name": "Tome of Avarice",
 		"num": 12194,
 		"gen": 9,
-		"desc": "Attacks that previously damaged the user’s HP deal 30% less damage to it for the rest of the battle, including after it switches back in. Includes Anticipation. Opposing attacks deal 10% less damage. Remembers each opposing move that hits the holder for the rest of the battle, including across switches. Once per turn, a repeat attack deals half damage and heals 1/4 max HP if the holder survives. The first repeat of a remembered attack after switching back in heals 1/8 instead. A repeat targeted status move is blocked without healing. Each multihit attack counts as one use. Against Ultra Ego and Ultra Instinct, the holder ignores their matchup damage bonuses, protection and positive stat stages they grant. Ultra ability bypass cannot stop the Stars.",
-		"shortDesc": "Misaligned Stars. Attacks that previously damaged the user deal 30% less, even after switching.",
+		"desc": "Attacks that previously damaged the user’s HP deal 30% less damage to it for the rest of the battle, including after it switches back in. Forbidden Knowledge: each new attack recorded gives one charge, kept through switches. At two, the next Dark or Ghost hit drains up to 2 PP from each recorded move the surviving foe knows. No drain saves the charges. Immutable blocks opposing stat drops and ignores positive defensive stages. At neutral stages, attacks deal 20% less unless the attacker has Divine Favor. In FFAs, the second and third attackers deal 50% and 70% less that turn. Includes Anticipation. Opposing attacks deal 10% less damage. Remembers each opposing move that hits the holder for the rest of the battle, including across switches. Once per turn, a repeat attack deals half damage and heals 1/4 max HP if the holder survives. The first repeat of a remembered attack after switching back in heals 1/8 instead. A repeat targeted status move is blocked without healing. Each multihit attack counts as one use. Against Ultra Ego and Ultra Instinct, the holder ignores their matchup damage bonuses, protection and positive stat stages they grant. Ultra ability bypass cannot stop the Stars.",
+		"shortDesc": "Immutable + Misaligned Stars. Records attacks for 30% resistance and a PP drain.",
 		"rating": 4,
 		"flags": {
 			"breakable": 1,
@@ -146096,6 +146217,16 @@ Object.assign(CUSTOM_ABILITY_UPDATES, {
 		"flags": {},
 		"isNonstandard": null,
 	},
+	"unseentyrant": {
+		"name": "Unseen Tyrant",
+		"num": 34003,
+		"gen": 9,
+		"desc": "Combines Guts and Unseen Fist. Status boosts Attack by 50% and burn does not weaken physical attacks. Contact moves pierce ordinary protection at 1/4 damage.",
+		"shortDesc": "Guts + Unseen Fist. Status boosts Attack and contact pierces Protect.",
+		"rating": 4,
+		"flags": {},
+		"isNonstandard": null,
+	},
 	"unstableevo": {
 		"name": "Unstable Evo",
 		"num": 10363,
@@ -146580,8 +146711,8 @@ Object.assign(CUSTOM_ABILITY_UPDATES, {
 		"name": "Void Voice",
 		"num": 10113,
 		"gen": 9,
-		"desc": "Blocks opposing priority moves aimed at the holder or its allies. Damaging moves deal 1.5× damage on Fairy Tale or on Chessboard unless the holder is the Queen. Void Veil grants Levitate and Telepathy, doubles Speed in Psychic Terrain or Psychic Aura, and allows beneficial field effects while airborne. Gravity does not ground the holder or disable its airborne moves. Sky Fold: Includes Wind Power. The first single-target non-contact opposing attack deals 40% less damage. The next attack ignores screens and positive defensive stages. After two turns, a Flying or Psychic hit restores the guard. Psychic becomes Thin Ice Breaker, using the lower defense and breaking screens at 110 power instead of 90 when empowered.",
-		"shortDesc": "Sky Fold, Queenly Majesty and Void Veil. Blocks priority and avoids allied attacks.",
+		"desc": "Blocks opposing priority moves aimed at the holder or its allies. Damaging moves deal 1.5× damage on Fairy Tale or on Chessboard unless the holder is the Queen. Void Veil grants Levitate and Telepathy, doubles Speed in Psychic Terrain or Psychic Aura, and allows beneficial field effects while airborne. Gravity does not ground the holder or disable its airborne moves. Devotion Pressure: Fairy or Psychic attacks build once per foe damaged per move. Switching banks progress. The first heals 1/16 HP. After two charges the next qualifying hit releases the effect. Heal the user and active allies by 1/8 max HP and set Safeguard for 3 turns. Sky Fold: Includes Wind Power. The first single-target non-contact opposing attack deals 40% less damage. The next attack ignores screens and positive defensive stages. After two turns, a Flying or Psychic hit restores the guard. Psychic becomes Thin Ice Breaker, using the lower defense and breaking screens at 110 power instead of 90 when empowered.",
+		"shortDesc": "Sky Fold, Queenly Majesty and Void Veil. Devotion heals allies and sets Safeguard.",
 		"rating": 5,
 		"flags": {
 			"breakable": 1,
@@ -147019,7 +147150,7 @@ Object.assign(CUSTOM_ABILITY_UPDATES, {
 		"num": 10192,
 		"gen": 9,
 		"desc": "Takes half damage from contact attacks and double damage from Fire attacks; contact Fire attacks deal normal damage. Prevents other Pokemon's accuracy drops and ignores evasion boosts. Reveals opposing Illusions on activation. Mirror Arena entry lowers foes' accuracy by 1. Starlight Arena entry gives +2 Sp. Atk and puts Spotlight on its first adjacent ally. Lumina Crash, special Photon Geyser and special moves in the /relicbeam list use the target’s lower Defense or Sp. Def. They still use the holder’s Sp. Atk and retain their type, category and other effects. This effect adds no power multiplier. Tempest Pressure: Electric or Dragon attacks build once per foe damaged per move. Switching banks progress. Tempest Dragon heals 1/16 on each of two hits, then summons rain and Electric Aura for 5 turns without changing the field.",
-		"shortDesc": "Fluffy + Star Lens. Special light moves target the lower defense. Tempest: Electric or Dragon hits.",
+		"shortDesc": "Fluffy + Star Lens. Two Electric or Dragon hits summon rain and Electric Aura for 5 turns.",
 		"rating": 4.5,
 		"flags": {
 			"breakable": 1,
@@ -147031,7 +147162,7 @@ Object.assign(CUSTOM_ABILITY_UPDATES, {
 		"num": 11988,
 		"gen": 9,
 		"desc": "Starts Wonder Room on entry, including Mega Evolution, using its normal duration rules. An existing Wonder Room is not toggled off or refreshed. Successfully using Guard Split, Power Split, Guard Swap, Power Swap, Heart Swap, Speed Swap, Pain Split, Power Trick, or Power Shift charges the next damaging move to 1.5x power. Charges do not stack. The charge is spent when the attack is attempted, including misses and Protect; being unable to move preserves it. All hits and targets of that move receive the bonus. Fixed damage is unchanged. Two-turn attacks spend the charge on their attacking turn; delayed attacks retain the bonus in their queued attack. Switching out or losing the ability clears the charge; Baton Pass cannot transfer it. Orbit Shift Pressure: Ground or Psychic attacks build once per foe damaged per move. Switching banks progress. The first heals 1/16 HP. After two charges the next qualifying hit releases the effect. Set Light Screen for 3 turns and remove hazards from your side.",
-		"shortDesc": "Starts Wonder Room. Successful split/swap moves charge the next attack: 1.5x power.",
+		"shortDesc": "Starts Wonder Room. Ground or Psychic hits build to clear hazards and set Light Screen.",
 		"rating": 4,
 		"flags": {},
 		"isNonstandard": null,
@@ -147385,7 +147516,7 @@ const CUSTOM_ABILITY_COMPONENT_OVERRIDES: {[id: string]: readonly ID[]} = {
 	celestialheart: ['soulheart' as ID, 'friendguard' as ID, 'serenegrace' as ID],
 
 	calderacore: ['magmaarmor' as ID, 'sheerforce' as ID, 'drought' as ID],
-	doomwarning: ['magicbounce' as ID, 'magicguard' as ID],
+	doomwarning: ['magicbounce' as ID, 'disastercall' as ID],
 	draconicforce: ['dragonize' as ID, 'strongjaw' as ID, 'moldbreaker' as ID, 'proficient' as ID],
 	tidaljaw: ['strongjaw' as ID, 'swiftswim' as ID, 'filter' as ID, 'proficient' as ID],
 
@@ -150125,6 +150256,29 @@ Object.assign(CUSTOM_MOVE_UPDATES, {
 		},
 		"desc": "Raises the target's Special Defense by 1 stage. Fails if there is no ally adjacent to the user.",
 		"shortDesc": "Raises an ally's Sp. Def by 1.",
+		"hasSheerForceBoost": false,
+	},
+	"ashenpalm": {
+		"name": "Ashen Palm",
+		"num": 33252,
+		"type": "Fighting",
+		"category": "Physical",
+		"basePower": 85,
+		"accuracy": true,
+		"critRatio": 1,
+		"pp": 15,
+		"priority": 0,
+		"target": "normal",
+		"flags": {
+			"protect": 1,
+			"mirror": 1,
+			"metronome": 1,
+			"contact": 1,
+			"adaptivecategory": 1,
+			"megasignature": 1,
+		},
+		"desc": "Uses the higher of the user's Attack and Sp. Atk. Kiki’s Chi Strike perfected. Never misses, ignores positive defensive stages and deals double damage on critical hits.",
+		"shortDesc": "Adaptive. Kiki’s Chi Strike perfected. Never misses, ignores positive defensive stages and deals double damage on critical hits.",
 		"hasSheerForceBoost": false,
 	},
 	"assist": {
@@ -153781,7 +153935,7 @@ Object.assign(CUSTOM_MOVE_UPDATES, {
 		"num": 32827,
 		"type": "Steel",
 		"category": "Special",
-		"basePower": 85,
+		"basePower": 90,
 		"accuracy": 100,
 		"critRatio": 1,
 		"pp": 10,
@@ -153795,8 +153949,16 @@ Object.assign(CUSTOM_MOVE_UPDATES, {
 			"adaptivecategory": 1,
 			"megasignature": 1,
 		},
-		"desc": "Uses the higher of the user's Attack and Sp. Atk. Removes one stage from the foe’s larger positive Attack or Sp. Atk boost. Ties favor Attack.",
-		"shortDesc": "Adaptive. Removes one stage from the foe’s larger positive Attack or Sp. Atk boost. Ties favor Attack.",
+		"desc": "Uses the higher of the user's Attack and Sp. Atk. Removes one stage from the foe’s larger positive Attack or Sp. Atk boost. Ties favor Attack. Also has a 10% chance to lower Sp. Def.",
+		"shortDesc": "Adaptive. Removes one stage from the foe’s larger positive Attack or Sp. Atk boost. Ties favor Attack. Also has a 10% chance to lower Sp. Def.",
+		"secondaries": [
+			{
+				"chance": 10,
+				"boosts": {
+					"spd": -1,
+				},
+			},
+		],
 		"hasSheerForceBoost": false,
 	},
 	"crestcleave": {
@@ -163501,35 +163663,6 @@ Object.assign(CUSTOM_MOVE_UPDATES, {
 		],
 		"hasSheerForceBoost": false,
 	},
-	"mantrapalm": {
-		"name": "Mantra Palm",
-		"num": 33252,
-		"type": "Fighting",
-		"category": "Physical",
-		"basePower": 60,
-		"accuracy": 100,
-		"critRatio": 1,
-		"pp": 10,
-		"priority": 0,
-		"target": "normal",
-		"flags": {
-			"contact": 1,
-			"protect": 1,
-			"mirror": 1,
-			"metronome": 1,
-			"adaptivecategory": 1,
-			"megasignature": 1,
-		},
-		"desc": "Uses the higher of the user's Attack and Sp. Atk. 60 power. Breaks Reflect before damage against a foe that hit the user this turn or triggered its Martial Focus. Keeps Force Palm’s paralysis chance.",
-		"shortDesc": "Adaptive. 60 power. Breaks Reflect before damage against a foe that hit the user this turn or triggered its Martial Focus. Keeps Force Palm’s paralysis chance.",
-		"secondaries": [
-			{
-				"chance": 30,
-				"status": "par",
-			},
-		],
-		"hasSheerForceBoost": false,
-	},
 	"matblock": {
 		"name": "Mat Block",
 		"num": 561,
@@ -168530,7 +168663,7 @@ Object.assign(CUSTOM_MOVE_UPDATES, {
 			"nosleeptalk": 1,
 			"failinstruct": 1,
 		},
-		"desc": "Has a higher chance for a critical hit. This attack charges on the first turn and executes on the second. On the charge turn, it creates Tailwind for 2 turns, with normal field interactions. If Tailwind is already active on the user's side, the move completes in one turn. If the user is holding a Power Herb, the move completes in one turn.",
+		"desc": "Absol and its Megas use their higher attacking stat and gain STAB. High critical-hit chance. This attack charges on the first turn and executes on the second. On the charge turn, it creates Tailwind for 2 turns, with normal field interactions. If Tailwind is already active on the user's side, the move completes in one turn. If the user is holding a Power Herb, the move completes in one turn.",
 		"shortDesc": "Charges with 2-turn Tailwind; fires immediately in Tailwind.",
 		"hasSheerForceBoost": false,
 	},
@@ -177400,6 +177533,9 @@ Object.assign(CUSTOM_ABILITY_COMPONENT_OVERRIDES, {
 		"shedskin",
 	],
 	"apocalypticflame": [],
+	"apophyllmind": [
+		"innerfocus",
+	],
 	"aquashell": [
 		"heatproof",
 		"frisk",
@@ -177491,6 +177627,7 @@ Object.assign(CUSTOM_ABILITY_COMPONENT_OVERRIDES, {
 		"thickfat",
 		"sweetveil",
 		"gluttony",
+		"ripen",
 	],
 	"ballastplating": [],
 	"ballfetch": [],
@@ -177510,7 +177647,6 @@ Object.assign(CUSTOM_ABILITY_COMPONENT_OVERRIDES, {
 	"battlespoils": [],
 	"beadsofruin": [],
 	"beastboost": [],
-	"beastfang": [],
 	"beguilingbouquet": [
 		"aromaveil",
 	],
@@ -177708,7 +177844,7 @@ Object.assign(CUSTOM_ABILITY_COMPONENT_OVERRIDES, {
 		"toughclaws",
 		"aftermath",
 		"forewarn",
-		"convergence",
+		"limitless",
 	],
 	"coldopen": [],
 	"coldreserve": [],
@@ -177890,6 +178026,7 @@ Object.assign(CUSTOM_ABILITY_COMPONENT_OVERRIDES, {
 	],
 	"desolateland": [],
 	"digestivesap": [],
+	"disastercall": [],
 	"disguise": [],
 	"dishearten": [],
 	"disorientingmind": [
@@ -177899,6 +178036,9 @@ Object.assign(CUSTOM_ABILITY_COMPONENT_OVERRIDES, {
 	"dissonantecho": [],
 	"divefisher": [
 		"waterveil",
+	],
+	"divinefavor": [
+		"innerfocus",
 	],
 	"divineintervention": [
 		"vitalsigns",
@@ -177911,7 +178051,7 @@ Object.assign(CUSTOM_ABILITY_COMPONENT_OVERRIDES, {
 	],
 	"doomwarning": [
 		"magicbounce",
-		"magicguard",
+		"disastercall",
 	],
 	"doublestrike": [
 		"skilllink",
@@ -178035,9 +178175,13 @@ Object.assign(CUSTOM_ABILITY_COMPONENT_OVERRIDES, {
 		"serenegrace",
 	],
 	"endlessgullet": [],
+	"endlesstorrent": [
+		"quickfeet",
+		"unseenfist",
+	],
 	"enlightenment": [
-		"innerfocus",
 		"limber",
+		"apophyllmind",
 	],
 	"entrenched": [],
 	"enviousshadow": [
@@ -178269,6 +178413,10 @@ Object.assign(CUSTOM_ABILITY_COMPONENT_OVERRIDES, {
 		"goodasgold",
 		"sharpness",
 	],
+	"goldentyrant": [
+		"technician",
+		"unnerve",
+	],
 	"goodasgold": [],
 	"gooey": [],
 	"gorillatactics": [],
@@ -178473,6 +178621,9 @@ Object.assign(CUSTOM_ABILITY_COMPONENT_OVERRIDES, {
 	"illusion": [],
 	"immaculateform": [],
 	"immunity": [],
+	"immutable": [
+		"clearbody",
+	],
 	"imperialedge": [
 		"defiant",
 		"sharpness",
@@ -178490,7 +178641,7 @@ Object.assign(CUSTOM_ABILITY_COMPONENT_OVERRIDES, {
 	"innardsout": [],
 	"innerfocus": [],
 	"insight": [
-		"convergence",
+		"limitless",
 		"ultrainstinct",
 	],
 	"insomnia": [],
@@ -178609,10 +178760,17 @@ Object.assign(CUSTOM_ABILITY_COMPONENT_OVERRIDES, {
 		"swarm",
 	],
 	"limber": [],
+	"limitless": [
+		"convergence",
+	],
 	"lingeringaroma": [],
 	"linkedminds": [],
 	"liquidarsenal": [
 		"technician",
+	],
+	"liquidfortress": [
+		"sheerforce",
+		"heatproof",
 	],
 	"liquidooze": [],
 	"liquidvoice": [],
@@ -178675,6 +178833,7 @@ Object.assign(CUSTOM_ABILITY_COMPONENT_OVERRIDES, {
 		"stalwart",
 	],
 	"magnetpull": [],
+	"malevolentshrine": [],
 	"malicewell": [
 		"flamebody",
 	],
@@ -178751,9 +178910,7 @@ Object.assign(CUSTOM_ABILITY_COMPONENT_OVERRIDES, {
 	"mistwingveil": [],
 	"mistysurge": [],
 	"moldbreaker": [],
-	"monarchofice": [
-		"competitive",
-	],
+	"monarchofice": [],
 	"moody": [],
 	"moonlightvigil": [
 		"innerfocus",
@@ -178886,7 +179043,7 @@ Object.assign(CUSTOM_ABILITY_COMPONENT_OVERRIDES, {
 	],
 	"omenedge": [
 		"sharpness",
-		"beastfang",
+		"disastercall",
 		"bloodstainedsmile",
 	],
 	"omensight": [
@@ -179346,7 +179503,7 @@ Object.assign(CUSTOM_ABILITY_COMPONENT_OVERRIDES, {
 	"royalhive": [],
 	"royalpresence": [
 		"pressure",
-		"unnerve",
+		"battlearmor",
 	],
 	"royalremedy": [
 		"naturalcure",
@@ -179380,7 +179537,9 @@ Object.assign(CUSTOM_ABILITY_COMPONENT_OVERRIDES, {
 	],
 	"sacrededge": [
 		"sharpness",
+		"dualwield",
 		"swornduty",
+		"divinefavor",
 	],
 	"sacredpower": [
 		"duskilate",
@@ -179965,6 +180124,7 @@ Object.assign(CUSTOM_ABILITY_COMPONENT_OVERRIDES, {
 	],
 	"tomeofavarice": [
 		"misalignedstars",
+		"immutable",
 	],
 	"torrent": [],
 	"toughclaws": [],
@@ -180119,6 +180279,10 @@ Object.assign(CUSTOM_ABILITY_COMPONENT_OVERRIDES, {
 	],
 	"unsealedcurrent": [],
 	"unseenfist": [],
+	"unseentyrant": [
+		"guts",
+		"unseenfist",
+	],
 	"unstableevo": [],
 	"unyielding": [
 		"innerfocus",
@@ -180573,6 +180737,9 @@ const SERVER_ABILITY_COMPONENTS: {[id: string]: readonly string[]} = {
 		"shedskin",
 	],
 	"apocalypticflame": [],
+	"apophyllmind": [
+		"innerfocus",
+	],
 	"aquashell": [
 		"heatproof",
 		"frisk",
@@ -180664,6 +180831,7 @@ const SERVER_ABILITY_COMPONENTS: {[id: string]: readonly string[]} = {
 		"thickfat",
 		"sweetveil",
 		"gluttony",
+		"ripen",
 	],
 	"ballastplating": [],
 	"ballfetch": [],
@@ -180683,7 +180851,6 @@ const SERVER_ABILITY_COMPONENTS: {[id: string]: readonly string[]} = {
 	"battlespoils": [],
 	"beadsofruin": [],
 	"beastboost": [],
-	"beastfang": [],
 	"beguilingbouquet": [
 		"aromaveil",
 	],
@@ -180881,7 +181048,7 @@ const SERVER_ABILITY_COMPONENTS: {[id: string]: readonly string[]} = {
 		"toughclaws",
 		"aftermath",
 		"forewarn",
-		"convergence",
+		"limitless",
 	],
 	"coldopen": [],
 	"coldreserve": [],
@@ -181063,6 +181230,7 @@ const SERVER_ABILITY_COMPONENTS: {[id: string]: readonly string[]} = {
 	],
 	"desolateland": [],
 	"digestivesap": [],
+	"disastercall": [],
 	"disguise": [],
 	"dishearten": [],
 	"disorientingmind": [
@@ -181072,6 +181240,9 @@ const SERVER_ABILITY_COMPONENTS: {[id: string]: readonly string[]} = {
 	"dissonantecho": [],
 	"divefisher": [
 		"waterveil",
+	],
+	"divinefavor": [
+		"innerfocus",
 	],
 	"divineintervention": [
 		"vitalsigns",
@@ -181084,7 +181255,7 @@ const SERVER_ABILITY_COMPONENTS: {[id: string]: readonly string[]} = {
 	],
 	"doomwarning": [
 		"magicbounce",
-		"magicguard",
+		"disastercall",
 	],
 	"doublestrike": [
 		"skilllink",
@@ -181208,9 +181379,13 @@ const SERVER_ABILITY_COMPONENTS: {[id: string]: readonly string[]} = {
 		"serenegrace",
 	],
 	"endlessgullet": [],
+	"endlesstorrent": [
+		"quickfeet",
+		"unseenfist",
+	],
 	"enlightenment": [
-		"innerfocus",
 		"limber",
+		"apophyllmind",
 	],
 	"entrenched": [],
 	"enviousshadow": [
@@ -181442,6 +181617,10 @@ const SERVER_ABILITY_COMPONENTS: {[id: string]: readonly string[]} = {
 		"goodasgold",
 		"sharpness",
 	],
+	"goldentyrant": [
+		"technician",
+		"unnerve",
+	],
 	"goodasgold": [],
 	"gooey": [],
 	"gorillatactics": [],
@@ -181646,6 +181825,9 @@ const SERVER_ABILITY_COMPONENTS: {[id: string]: readonly string[]} = {
 	"illusion": [],
 	"immaculateform": [],
 	"immunity": [],
+	"immutable": [
+		"clearbody",
+	],
 	"imperialedge": [
 		"defiant",
 		"sharpness",
@@ -181663,7 +181845,7 @@ const SERVER_ABILITY_COMPONENTS: {[id: string]: readonly string[]} = {
 	"innardsout": [],
 	"innerfocus": [],
 	"insight": [
-		"convergence",
+		"limitless",
 		"ultrainstinct",
 	],
 	"insomnia": [],
@@ -181782,10 +181964,17 @@ const SERVER_ABILITY_COMPONENTS: {[id: string]: readonly string[]} = {
 		"swarm",
 	],
 	"limber": [],
+	"limitless": [
+		"convergence",
+	],
 	"lingeringaroma": [],
 	"linkedminds": [],
 	"liquidarsenal": [
 		"technician",
+	],
+	"liquidfortress": [
+		"sheerforce",
+		"heatproof",
 	],
 	"liquidooze": [],
 	"liquidvoice": [],
@@ -181848,6 +182037,7 @@ const SERVER_ABILITY_COMPONENTS: {[id: string]: readonly string[]} = {
 		"stalwart",
 	],
 	"magnetpull": [],
+	"malevolentshrine": [],
 	"malicewell": [
 		"flamebody",
 	],
@@ -181924,9 +182114,7 @@ const SERVER_ABILITY_COMPONENTS: {[id: string]: readonly string[]} = {
 	"mistwingveil": [],
 	"mistysurge": [],
 	"moldbreaker": [],
-	"monarchofice": [
-		"competitive",
-	],
+	"monarchofice": [],
 	"moody": [],
 	"moonlightvigil": [
 		"innerfocus",
@@ -182059,7 +182247,7 @@ const SERVER_ABILITY_COMPONENTS: {[id: string]: readonly string[]} = {
 	],
 	"omenedge": [
 		"sharpness",
-		"beastfang",
+		"disastercall",
 		"bloodstainedsmile",
 	],
 	"omensight": [
@@ -182519,7 +182707,7 @@ const SERVER_ABILITY_COMPONENTS: {[id: string]: readonly string[]} = {
 	"royalhive": [],
 	"royalpresence": [
 		"pressure",
-		"unnerve",
+		"battlearmor",
 	],
 	"royalremedy": [
 		"naturalcure",
@@ -182553,7 +182741,9 @@ const SERVER_ABILITY_COMPONENTS: {[id: string]: readonly string[]} = {
 	],
 	"sacrededge": [
 		"sharpness",
+		"dualwield",
 		"swornduty",
+		"divinefavor",
 	],
 	"sacredpower": [
 		"duskilate",
@@ -183138,6 +183328,7 @@ const SERVER_ABILITY_COMPONENTS: {[id: string]: readonly string[]} = {
 	],
 	"tomeofavarice": [
 		"misalignedstars",
+		"immutable",
 	],
 	"torrent": [],
 	"toughclaws": [],
@@ -183292,6 +183483,10 @@ const SERVER_ABILITY_COMPONENTS: {[id: string]: readonly string[]} = {
 	],
 	"unsealedcurrent": [],
 	"unseenfist": [],
+	"unseentyrant": [
+		"guts",
+		"unseenfist",
+	],
 	"unstableevo": [],
 	"unyielding": [
 		"innerfocus",
@@ -194222,8 +194417,8 @@ Object.assign(CUSTOM_ITEM_UPDATES, {
 	"abomasite": {
 		"name": "Abomasite",
 		"num": 674,
-		"desc": "If held by an Abomasnow, this item allows it to Mega Evolve in battle.",
-		"shortDesc": "If held by an Abomasnow, this item allows it to Mega Evolve in battle.",
+		"desc": "Abomasnow can Mega Evolve.",
+		"shortDesc": "Abomasnow can Mega Evolve.",
 		"gen": 6,
 		"isNonstandard": "Past",
 		"megaStone": {
@@ -194239,8 +194434,8 @@ Object.assign(CUSTOM_ITEM_UPDATES, {
 	"absolite": {
 		"name": "Absolite",
 		"num": 677,
-		"desc": "If held by an Absol, this item allows it to Mega Evolve into Mega Absol in battle.",
-		"shortDesc": "If held by an Absol, this item allows it to Mega Evolve into Mega Absol in battle.",
+		"desc": "Absol can Mega Evolve.",
+		"shortDesc": "Absol can Mega Evolve.",
 		"gen": 6,
 		"isNonstandard": "Past",
 		"megaStone": {
@@ -194256,8 +194451,8 @@ Object.assign(CUSTOM_ITEM_UPDATES, {
 	"absolitez": {
 		"name": "Absolite Z",
 		"num": 2638,
-		"desc": "If held by an Absol, this item allows it to Mega Evolve into Mega Absol Z in battle.",
-		"shortDesc": "If held by an Absol, this item allows it to Mega Evolve into Mega Absol Z in battle.",
+		"desc": "Absol can Mega Evolve into Mega Absol Z.",
+		"shortDesc": "Absol can Mega Evolve into Mega Absol Z.",
 		"gen": 9,
 		"isNonstandard": "Future",
 		"megaStone": {
@@ -194320,8 +194515,8 @@ Object.assign(CUSTOM_ITEM_UPDATES, {
 	"aerodactylite": {
 		"name": "Aerodactylite",
 		"num": 672,
-		"desc": "If held by an Aerodactyl, this item allows it to Mega Evolve in battle.",
-		"shortDesc": "If held by an Aerodactyl, this item allows it to Mega Evolve in battle.",
+		"desc": "Aerodactyl can Mega Evolve.",
+		"shortDesc": "Aerodactyl can Mega Evolve.",
 		"gen": 6,
 		"isNonstandard": "Past",
 		"megaStone": {
@@ -194337,8 +194532,8 @@ Object.assign(CUSTOM_ITEM_UPDATES, {
 	"aggronite": {
 		"name": "Aggronite",
 		"num": 667,
-		"desc": "If held by an Aggron, this item allows it to Mega Evolve in battle.",
-		"shortDesc": "If held by an Aggron, this item allows it to Mega Evolve in battle.",
+		"desc": "Aggron can Mega Evolve.",
+		"shortDesc": "Aggron can Mega Evolve.",
 		"gen": 6,
 		"isNonstandard": "Past",
 		"megaStone": {
@@ -194380,8 +194575,8 @@ Object.assign(CUSTOM_ITEM_UPDATES, {
 	"alakazite": {
 		"name": "Alakazite",
 		"num": 679,
-		"desc": "If held by an Alakazam, this item allows it to Mega Evolve in battle.",
-		"shortDesc": "If held by an Alakazam, this item allows it to Mega Evolve in battle.",
+		"desc": "Alakazam can Mega Evolve.",
+		"shortDesc": "Alakazam can Mega Evolve.",
 		"gen": 6,
 		"isNonstandard": "Past",
 		"megaStone": {
@@ -194411,8 +194606,8 @@ Object.assign(CUSTOM_ITEM_UPDATES, {
 	"altarianite": {
 		"name": "Altarianite",
 		"num": 755,
-		"desc": "If held by an Altaria, this item allows it to Mega Evolve in battle.",
-		"shortDesc": "If held by an Altaria, this item allows it to Mega Evolve in battle.",
+		"desc": "Altaria can Mega Evolve.",
+		"shortDesc": "Altaria can Mega Evolve.",
 		"gen": 6,
 		"isNonstandard": "Past",
 		"megaStone": {
@@ -194428,8 +194623,8 @@ Object.assign(CUSTOM_ITEM_UPDATES, {
 	"ampharosite": {
 		"name": "Ampharosite",
 		"num": 658,
-		"desc": "If held by an Ampharos, this item allows it to Mega Evolve in battle.",
-		"shortDesc": "If held by an Ampharos, this item allows it to Mega Evolve in battle.",
+		"desc": "Ampharos can Mega Evolve.",
+		"shortDesc": "Ampharos can Mega Evolve.",
 		"gen": 6,
 		"isNonstandard": "Past",
 		"megaStone": {
@@ -194529,8 +194724,8 @@ Object.assign(CUSTOM_ITEM_UPDATES, {
 	"arbokite": {
 		"name": "Arbokite",
 		"num": 2658,
-		"desc": "If held by an Arbok, this item allows it to Mega Evolve into either Arbok-Mega-X or Arbok-Mega-Y in battle.",
-		"shortDesc": "If held by an Arbok, this item allows it to Mega Evolve into either Arbok-Mega-X or Arbok-Mega-Y in battle.",
+		"desc": "Arbok can Mega Evolve into either Mega Arbok X or Mega Arbok Y.",
+		"shortDesc": "Arbok can Mega Evolve into either Mega Arbok X or Mega Arbok Y.",
 		"gen": 9,
 		"isNonstandard": null,
 		"megaStone": {
@@ -194546,8 +194741,8 @@ Object.assign(CUSTOM_ITEM_UPDATES, {
 	"arbolivite": {
 		"name": "Arbolivite",
 		"num": 2666,
-		"desc": "",
-		"shortDesc": "",
+		"desc": "Arboliva can Mega Evolve.",
+		"shortDesc": "Arboliva can Mega Evolve.",
 		"gen": 9,
 		"isNonstandard": null,
 		"megaStone": {
@@ -194563,8 +194758,8 @@ Object.assign(CUSTOM_ITEM_UPDATES, {
 	"aridiate": {
 		"name": "Aridiate",
 		"num": 2654,
-		"desc": "",
-		"shortDesc": "",
+		"desc": "Ariados can Mega Evolve.",
+		"shortDesc": "Ariados can Mega Evolve.",
 		"gen": 9,
 		"isNonstandard": null,
 		"megaStone": {
@@ -194617,8 +194812,8 @@ Object.assign(CUSTOM_ITEM_UPDATES, {
 	"audinite": {
 		"name": "Audinite",
 		"num": 757,
-		"desc": "If held by an Audino, this item allows it to Mega Evolve in battle.",
-		"shortDesc": "If held by an Audino, this item allows it to Mega Evolve in battle.",
+		"desc": "Audino can Mega Evolve.",
+		"shortDesc": "Audino can Mega Evolve.",
 		"gen": 6,
 		"isNonstandard": "Past",
 		"megaStone": {
@@ -194634,8 +194829,8 @@ Object.assign(CUSTOM_ITEM_UPDATES, {
 	"aurorite": {
 		"name": "Aurorite",
 		"num": 2716,
-		"desc": "",
-		"shortDesc": "",
+		"desc": "Aurorus can Mega Evolve.",
+		"shortDesc": "Aurorus can Mega Evolve.",
 		"gen": 9,
 		"isNonstandard": "Custom",
 		"megaStone": {
@@ -194677,8 +194872,8 @@ Object.assign(CUSTOM_ITEM_UPDATES, {
 	"banettite": {
 		"name": "Banettite",
 		"num": 668,
-		"desc": "If held by a Banette, this item allows it to Mega Evolve in battle.",
-		"shortDesc": "If held by a Banette, this item allows it to Mega Evolve in battle.",
+		"desc": "Banette can Mega Evolve.",
+		"shortDesc": "Banette can Mega Evolve.",
 		"gen": 6,
 		"isNonstandard": "Past",
 		"megaStone": {
@@ -194694,8 +194889,8 @@ Object.assign(CUSTOM_ITEM_UPDATES, {
 	"barbaracite": {
 		"name": "Barbaracite",
 		"num": 2581,
-		"desc": "If held by a Barbaracle, this item allows it to Mega Evolve in battle.",
-		"shortDesc": "If held by a Barbaracle, this item allows it to Mega Evolve in battle.",
+		"desc": "Barbaracle can Mega Evolve.",
+		"shortDesc": "Barbaracle can Mega Evolve.",
 		"gen": 9,
 		"isNonstandard": "Future",
 		"megaStone": {
@@ -194711,8 +194906,8 @@ Object.assign(CUSTOM_ITEM_UPDATES, {
 	"baxcalibrite": {
 		"name": "Baxcalibrite",
 		"num": 2648,
-		"desc": "If held by a Baxcalibur, this item allows it to Mega Evolve in battle.",
-		"shortDesc": "If held by a Baxcalibur, this item allows it to Mega Evolve in battle.",
+		"desc": "Baxcalibur can Mega Evolve.",
+		"shortDesc": "Baxcalibur can Mega Evolve.",
 		"gen": 9,
 		"isNonstandard": "Future",
 		"megaStone": {
@@ -194736,8 +194931,8 @@ Object.assign(CUSTOM_ITEM_UPDATES, {
 	"beedrillite": {
 		"name": "Beedrillite",
 		"num": 770,
-		"desc": "If held by a Beedrill, this item allows it to Mega Evolve in battle.",
-		"shortDesc": "If held by a Beedrill, this item allows it to Mega Evolve in battle.",
+		"desc": "Beedrill can Mega Evolve.",
+		"shortDesc": "Beedrill can Mega Evolve.",
 		"gen": 6,
 		"isNonstandard": "Past",
 		"megaStone": {
@@ -194754,7 +194949,7 @@ Object.assign(CUSTOM_ITEM_UPDATES, {
 		"name": "Belliboltite",
 		"num": 2661,
 		"desc": "If held by a Bellibolt, this item allows it to Mega Evolve in battle.",
-		"shortDesc": "If held by a Bellibolt, this item allows it to Mega Evolve in battle.",
+		"shortDesc": "Bellibolt can Mega Evolve.",
 		"gen": 9,
 		"isNonstandard": null,
 		"megaStone": {
@@ -194858,8 +195053,8 @@ Object.assign(CUSTOM_ITEM_UPDATES, {
 	"blastoisinite": {
 		"name": "Blastoisinite",
 		"num": 661,
-		"desc": "If held by a Blastoise, this item allows it to Mega Evolve in battle.",
-		"shortDesc": "If held by a Blastoise, this item allows it to Mega Evolve in battle.",
+		"desc": "Blastoise can Mega Evolve.",
+		"shortDesc": "Blastoise can Mega Evolve.",
 		"gen": 6,
 		"isNonstandard": "Past",
 		"megaStone": {
@@ -194875,8 +195070,8 @@ Object.assign(CUSTOM_ITEM_UPDATES, {
 	"blazikenite": {
 		"name": "Blazikenite",
 		"num": 664,
-		"desc": "If held by a Blaziken, this item allows it to Mega Evolve in battle.",
-		"shortDesc": "If held by a Blaziken, this item allows it to Mega Evolve in battle.",
+		"desc": "Blaziken can Mega Evolve.",
+		"shortDesc": "Blaziken can Mega Evolve.",
 		"gen": 6,
 		"isNonstandard": "Past",
 		"megaStone": {
@@ -195029,8 +195224,8 @@ Object.assign(CUSTOM_ITEM_UPDATES, {
 	"cameruptite": {
 		"name": "Cameruptite",
 		"num": 767,
-		"desc": "If held by a Camerupt, this item allows it to Mega Evolve in battle.",
-		"shortDesc": "If held by a Camerupt, this item allows it to Mega Evolve in battle.",
+		"desc": "Camerupt can Mega Evolve.",
+		"shortDesc": "Camerupt can Mega Evolve.",
 		"gen": 6,
 		"isNonstandard": "Past",
 		"megaStone": {
@@ -195065,8 +195260,8 @@ Object.assign(CUSTOM_ITEM_UPDATES, {
 	"chandelurite": {
 		"name": "Chandelurite",
 		"num": 2574,
-		"desc": "If held by a Chandelure, this item allows it to Mega Evolve in battle.",
-		"shortDesc": "If held by a Chandelure, this item allows it to Mega Evolve in battle.",
+		"desc": "Chandelure can Mega Evolve.",
+		"shortDesc": "Chandelure can Mega Evolve.",
 		"gen": 9,
 		"isNonstandard": "Future",
 		"megaStone": {
@@ -195093,8 +195288,8 @@ Object.assign(CUSTOM_ITEM_UPDATES, {
 	"charizarditex": {
 		"name": "Charizardite X",
 		"num": 660,
-		"desc": "If held by a Charizard, this item allows it to Mega Evolve into either Mega Charizard X or Mega Charizard Y.",
-		"shortDesc": "If held by a Charizard, this item allows it to Mega Evolve into either Mega Charizard X or Mega Charizard Y.",
+		"desc": "Charizard can Mega Evolve into either Mega Charizard X or Mega Charizard Y.",
+		"shortDesc": "Charizard can Mega Evolve into either Mega Charizard X or Mega Charizard Y.",
 		"gen": 6,
 		"isNonstandard": "Past",
 		"megaStone": {
@@ -195110,8 +195305,8 @@ Object.assign(CUSTOM_ITEM_UPDATES, {
 	"charizarditey": {
 		"name": "Charizardite Y",
 		"num": 678,
-		"desc": "If held by a Charizard, this item allows it to Mega Evolve into either Mega Charizard X or Mega Charizard Y.",
-		"shortDesc": "If held by a Charizard, this item allows it to Mega Evolve into either Mega Charizard X or Mega Charizard Y.",
+		"desc": "Charizard can Mega Evolve into either Mega Charizard X or Mega Charizard Y.",
+		"shortDesc": "Charizard can Mega Evolve into either Mega Charizard X or Mega Charizard Y.",
 		"gen": 6,
 		"isNonstandard": "Past",
 		"megaStone": {
@@ -195165,8 +195360,8 @@ Object.assign(CUSTOM_ITEM_UPDATES, {
 	"chesnaughtite": {
 		"name": "Chesnaughtite",
 		"num": 2575,
-		"desc": "If held by a Chesnaught, this item allows it to Mega Evolve in battle.",
-		"shortDesc": "If held by a Chesnaught, this item allows it to Mega Evolve in battle.",
+		"desc": "Chesnaught can Mega Evolve.",
+		"shortDesc": "Chesnaught can Mega Evolve.",
 		"gen": 9,
 		"isNonstandard": "Future",
 		"megaStone": {
@@ -195226,8 +195421,8 @@ Object.assign(CUSTOM_ITEM_UPDATES, {
 	"chimechite": {
 		"name": "Chimechite",
 		"num": 2637,
-		"desc": "If held by a Chimecho, this item allows it to Mega Evolve into either Chimecho-Mega or Chimecho-Mega-Y in battle.",
-		"shortDesc": "If held by a Chimecho, this item allows it to Mega Evolve into either Chimecho-Mega or Chimecho-Mega-Y in battle.",
+		"desc": "Chimecho can Mega Evolve into either Mega Chimecho or Mega Chimecho Y.",
+		"shortDesc": "Chimecho can Mega Evolve into either Mega Chimecho or Mega Chimecho Y.",
 		"gen": 9,
 		"isNonstandard": "Future",
 		"megaStone": {
@@ -195302,8 +195497,8 @@ Object.assign(CUSTOM_ITEM_UPDATES, {
 	"cinderite": {
 		"name": "Cinderite",
 		"num": 2652,
-		"desc": "",
-		"shortDesc": "",
+		"desc": "Cinderace can Mega Evolve.",
+		"shortDesc": "Cinderace can Mega Evolve.",
 		"gen": 9,
 		"isNonstandard": null,
 		"megaStone": {
@@ -195330,8 +195525,8 @@ Object.assign(CUSTOM_ITEM_UPDATES, {
 	"clawitzerite": {
 		"name": "Clawitzerite",
 		"num": 2655,
-		"desc": "",
-		"shortDesc": "",
+		"desc": "Clawitzer can Mega Evolve.",
+		"shortDesc": "Clawitzer can Mega Evolve.",
 		"gen": 9,
 		"isNonstandard": null,
 		"megaStone": {
@@ -195348,7 +195543,7 @@ Object.assign(CUSTOM_ITEM_UPDATES, {
 		"name": "Claydolite",
 		"num": 2659,
 		"desc": "If held by a Claydol, this item allows it to Mega Evolve in battle.",
-		"shortDesc": "If held by a Claydol, this item allows it to Mega Evolve in battle.",
+		"shortDesc": "Claydol can Mega Evolve.",
 		"gen": 9,
 		"isNonstandard": null,
 		"megaStone": {
@@ -195375,8 +195570,8 @@ Object.assign(CUSTOM_ITEM_UPDATES, {
 	"clefablite": {
 		"name": "Clefablite",
 		"num": 2559,
-		"desc": "If held by a Clefable, this item allows it to Mega Evolve in battle.",
-		"shortDesc": "If held by a Clefable, this item allows it to Mega Evolve in battle.",
+		"desc": "Clefable can Mega Evolve.",
+		"shortDesc": "Clefable can Mega Evolve.",
 		"gen": 9,
 		"isNonstandard": "Future",
 		"megaStone": {
@@ -195458,8 +195653,8 @@ Object.assign(CUSTOM_ITEM_UPDATES, {
 	"covertcloak": {
 		"name": "Covert Cloak",
 		"num": 1885,
-		"desc": "The holder is not affected by the secondary effect of another Pokemon's attack. Attacks with secondary effects that are prevented include those with a chance (even 100%) to paralyze, sleep, freeze, burn, poison, confuse, cause the holder to flinch, cause the holder's stat stages to be lowered, as well as Anchor Shot, Eerie Spell, Fling, Psychic Noise, Salt Cure, Spirit Shackle, Syrup Bomb, and Throat Chop. The effect of Sparkling Aria is prevented if the holder is the only target. Secondary effects added by King's Rock, Razor Fang, and the Poison Touch, Stench, and Toxic Chain Abilities are also prevented against the holder.",
-		"shortDesc": "Holder is not affected by the secondary effect of another Pokemon's attack.",
+		"desc": "Blocks secondary effects from other Pokémon’s attacks, even at 100% chance. This includes status, flinching, stat drops, trapping, PP loss and healing restrictions. It also blocks effects from items and abilities such as King’s Rock and Poison Touch. It blocks Sparkling Aria’s effect only when the holder is the sole target.",
+		"shortDesc": "Blocks secondary effects from attacks, even those with a 100% chance.",
 		"gen": 9,
 		"isNonstandard": null,
 		"fling": {
@@ -195469,8 +195664,8 @@ Object.assign(CUSTOM_ITEM_UPDATES, {
 	"crabominite": {
 		"name": "Crabominite",
 		"num": 2644,
-		"desc": "If held by a Crabominable, this item allows it to Mega Evolve in battle.",
-		"shortDesc": "If held by a Crabominable, this item allows it to Mega Evolve in battle.",
+		"desc": "Crabominable can Mega Evolve.",
+		"shortDesc": "Crabominable can Mega Evolve.",
 		"gen": 9,
 		"isNonstandard": "Future",
 		"megaStone": {
@@ -195497,8 +195692,8 @@ Object.assign(CUSTOM_ITEM_UPDATES, {
 	"crucibellite": {
 		"name": "Crucibellite",
 		"num": -1,
-		"desc": "If held by a Crucibelle, this item allows it to Mega Evolve in battle.",
-		"shortDesc": "If held by a Crucibelle, this item allows it to Mega Evolve in battle.",
+		"desc": "Crucibelle can Mega Evolve.",
+		"shortDesc": "Crucibelle can Mega Evolve.",
 		"gen": 6,
 		"isNonstandard": "CAP",
 		"megaStone": {
@@ -195572,8 +195767,8 @@ Object.assign(CUSTOM_ITEM_UPDATES, {
 	"darkranite": {
 		"name": "Darkranite",
 		"num": 2568,
-		"desc": "If held by a Darkrai, this item allows it to Mega Evolve in battle.",
-		"shortDesc": "If held by a Darkrai, this item allows it to Mega Evolve in battle.",
+		"desc": "Darkrai can Mega Evolve.",
+		"shortDesc": "Darkrai can Mega Evolve.",
 		"gen": 9,
 		"isNonstandard": "Future",
 		"megaStone": {
@@ -195648,8 +195843,8 @@ Object.assign(CUSTOM_ITEM_UPDATES, {
 	"delphoxite": {
 		"name": "Delphoxite",
 		"num": 2576,
-		"desc": "If held by a Delphox, this item allows it to Mega Evolve in battle.",
-		"shortDesc": "If held by a Delphox, this item allows it to Mega Evolve in battle.",
+		"desc": "Delphox can Mega Evolve.",
+		"shortDesc": "Delphox can Mega Evolve.",
 		"gen": 9,
 		"isNonstandard": "Future",
 		"megaStone": {
@@ -195676,8 +195871,8 @@ Object.assign(CUSTOM_ITEM_UPDATES, {
 	"diancite": {
 		"name": "Diancite",
 		"num": 764,
-		"desc": "If held by a Diancie, this item allows it to Mega Evolve in battle.",
-		"shortDesc": "If held by a Diancie, this item allows it to Mega Evolve in battle.",
+		"desc": "Diancie can Mega Evolve.",
+		"shortDesc": "Diancie can Mega Evolve.",
 		"gen": 6,
 		"isNonstandard": "Past",
 		"megaStone": {
@@ -195737,8 +195932,8 @@ Object.assign(CUSTOM_ITEM_UPDATES, {
 	"dragalgite": {
 		"name": "Dragalgite",
 		"num": 2582,
-		"desc": "If held by a Dragalge, this item allows it to Mega Evolve in battle.",
-		"shortDesc": "If held by a Dragalge, this item allows it to Mega Evolve in battle.",
+		"desc": "Dragalge can Mega Evolve.",
+		"shortDesc": "Dragalge can Mega Evolve.",
 		"gen": 9,
 		"isNonstandard": "Future",
 		"megaStone": {
@@ -195773,8 +195968,8 @@ Object.assign(CUSTOM_ITEM_UPDATES, {
 	"dragoninite": {
 		"name": "Dragoninite",
 		"num": 2562,
-		"desc": "If held by a Dragonite, this item allows it to Mega Evolve in battle.",
-		"shortDesc": "If held by a Dragonite, this item allows it to Mega Evolve in battle.",
+		"desc": "Dragonite can Mega Evolve.",
+		"shortDesc": "Dragonite can Mega Evolve.",
 		"gen": 9,
 		"isNonstandard": "Future",
 		"megaStone": {
@@ -195825,8 +196020,8 @@ Object.assign(CUSTOM_ITEM_UPDATES, {
 	"drampanite": {
 		"name": "Drampanite",
 		"num": 2585,
-		"desc": "If held by a Drampa, this item allows it to Mega Evolve in battle.",
-		"shortDesc": "If held by a Drampa, this item allows it to Mega Evolve in battle.",
+		"desc": "Drampa can Mega Evolve.",
+		"shortDesc": "Drampa can Mega Evolve.",
 		"gen": 9,
 		"isNonstandard": "Future",
 		"megaStone": {
@@ -195927,8 +196122,8 @@ Object.assign(CUSTOM_ITEM_UPDATES, {
 	"eelektrossite": {
 		"name": "Eelektrossite",
 		"num": 2573,
-		"desc": "If held by an Eelektross, this item allows it to Mega Evolve in battle.",
-		"shortDesc": "If held by an Eelektross, this item allows it to Mega Evolve in battle.",
+		"desc": "Eelektross can Mega Evolve.",
+		"shortDesc": "Eelektross can Mega Evolve.",
 		"gen": 9,
 		"isNonstandard": "Future",
 		"megaStone": {
@@ -196028,8 +196223,8 @@ Object.assign(CUSTOM_ITEM_UPDATES, {
 	"elementalseed": {
 		"name": "Elemental Seed",
 		"num": 884,
-		"desc": "If the terrain is a Elemental Terrain, boosts the holder in a unique way. Single use.",
-		"shortDesc": "",
+		"desc": "Triggers once on a matching Elemental field. The effect depends on the field.",
+		"shortDesc": "Triggers once on a matching Elemental field. The effect depends on the field.",
 		"gen": 7,
 		"isNonstandard": null,
 		"fling": {
@@ -196039,8 +196234,8 @@ Object.assign(CUSTOM_ITEM_UPDATES, {
 	"emboarite": {
 		"name": "Emboarite",
 		"num": 2569,
-		"desc": "",
-		"shortDesc": "",
+		"desc": "Emboar, Emboar-Reborn and Emboar-Ego can Mega Evolve into their matching forms.",
+		"shortDesc": "Emboar, Emboar-Reborn and Emboar-Ego can Mega Evolve into their matching forms.",
 		"gen": 9,
 		"isNonstandard": null,
 		"megaStone": {
@@ -196103,7 +196298,7 @@ Object.assign(CUSTOM_ITEM_UPDATES, {
 		"name": "Enigma Berry",
 		"num": 208,
 		"desc": "Restores 1/4 max HP after holder is hit by a supereffective move. Single use.",
-		"shortDesc": "",
+		"shortDesc": "Heals 1/4 max HP after a super-effective hit. Single use.",
 		"gen": 3,
 		"isNonstandard": null,
 		"fling": {
@@ -196128,8 +196323,8 @@ Object.assign(CUSTOM_ITEM_UPDATES, {
 	"excadrite": {
 		"name": "Excadrite",
 		"num": 2570,
-		"desc": "If held by an Excadrill, this item allows it to Mega Evolve in battle.",
-		"shortDesc": "If held by an Excadrill, this item allows it to Mega Evolve in battle.",
+		"desc": "Excadrill can Mega Evolve.",
+		"shortDesc": "Excadrill can Mega Evolve.",
 		"gen": 9,
 		"isNonstandard": "Future",
 		"megaStone": {
@@ -196199,8 +196394,8 @@ Object.assign(CUSTOM_ITEM_UPDATES, {
 	"falinksite": {
 		"name": "Falinksite",
 		"num": 2587,
-		"desc": "If held by a Falinks, this item allows it to Mega Evolve in battle.",
-		"shortDesc": "If held by a Falinks, this item allows it to Mega Evolve in battle.",
+		"desc": "Falinks can Mega Evolve.",
+		"shortDesc": "Falinks can Mega Evolve.",
 		"gen": 9,
 		"isNonstandard": "Future",
 		"megaStone": {
@@ -196224,8 +196419,8 @@ Object.assign(CUSTOM_ITEM_UPDATES, {
 	"feraligite": {
 		"name": "Feraligite",
 		"num": 2564,
-		"desc": "If held by a Feraligatr, this item allows it to Mega Evolve in battle.",
-		"shortDesc": "If held by a Feraligatr, this item allows it to Mega Evolve in battle.",
+		"desc": "Feraligatr can Mega Evolve.",
+		"shortDesc": "Feraligatr can Mega Evolve.",
 		"gen": 9,
 		"isNonstandard": "Future",
 		"megaStone": {
@@ -196376,8 +196571,8 @@ Object.assign(CUSTOM_ITEM_UPDATES, {
 	"floettite": {
 		"name": "Floettite",
 		"num": 2579,
-		"desc": "If held by an Eternal Flower Floette, this item allows it to Mega Evolve in battle.",
-		"shortDesc": "If held by an Eternal Flower Floette, this item allows it to Mega Evolve in battle.",
+		"desc": "Eternal Flower Floette can Mega Evolve.",
+		"shortDesc": "Eternal Flower Floette can Mega Evolve.",
 		"gen": 9,
 		"isNonstandard": "Future",
 		"megaStone": {
@@ -196527,8 +196722,8 @@ Object.assign(CUSTOM_ITEM_UPDATES, {
 	"froslassite": {
 		"name": "Froslassite",
 		"num": 2566,
-		"desc": "If held by a Froslass, this item allows it to Mega Evolve in battle.",
-		"shortDesc": "If held by a Froslass, this item allows it to Mega Evolve in battle.",
+		"desc": "Froslass can Mega Evolve.",
+		"shortDesc": "Froslass can Mega Evolve.",
 		"gen": 9,
 		"isNonstandard": "Future",
 		"megaStone": {
@@ -196579,8 +196774,8 @@ Object.assign(CUSTOM_ITEM_UPDATES, {
 	"galladite": {
 		"name": "Galladite",
 		"num": 756,
-		"desc": "If held by a Gallade, this item allows it to Mega Evolve in battle.",
-		"shortDesc": "If held by a Gallade, this item allows it to Mega Evolve in battle.",
+		"desc": "Gallade can Mega Evolve.",
+		"shortDesc": "Gallade can Mega Evolve.",
 		"gen": 6,
 		"isNonstandard": "Past",
 		"megaStone": {
@@ -196628,8 +196823,8 @@ Object.assign(CUSTOM_ITEM_UPDATES, {
 	"garchompitez": {
 		"name": "Garchompite Z",
 		"num": 2640,
-		"desc": "If held by a Garchomp, this item allows it to Mega Evolve into Mega Garchomp Z.",
-		"shortDesc": "If held by a Garchomp, this item allows it to Mega Evolve into Mega Garchomp Z.",
+		"desc": "Garchomp can Mega Evolve into Mega Garchomp Z.",
+		"shortDesc": "Garchomp can Mega Evolve into Mega Garchomp Z.",
 		"gen": 9,
 		"isNonstandard": "Future",
 		"megaStone": {
@@ -196645,8 +196840,8 @@ Object.assign(CUSTOM_ITEM_UPDATES, {
 	"gardevoirite": {
 		"name": "Gardevoirite",
 		"num": 657,
-		"desc": "If held by a Gardevoir, this item allows it to Mega Evolve in battle.",
-		"shortDesc": "If held by a Gardevoir, this item allows it to Mega Evolve in battle.",
+		"desc": "Gardevoir can Mega Evolve.",
+		"shortDesc": "Gardevoir can Mega Evolve.",
 		"gen": 6,
 		"isNonstandard": "Past",
 		"megaStone": {
@@ -196664,8 +196859,8 @@ Object.assign(CUSTOM_ITEM_UPDATES, {
 	"gengarite": {
 		"name": "Gengarite",
 		"num": 656,
-		"desc": "If held by a Gengar, this item allows it to Mega Evolve in battle.",
-		"shortDesc": "If held by a Gengar, this item allows it to Mega Evolve in battle.",
+		"desc": "Gengar can Mega Evolve.",
+		"shortDesc": "Gengar can Mega Evolve.",
 		"gen": 6,
 		"isNonstandard": "Past",
 		"megaStone": {
@@ -196713,8 +196908,8 @@ Object.assign(CUSTOM_ITEM_UPDATES, {
 	"glalitite": {
 		"name": "Glalitite",
 		"num": 763,
-		"desc": "If held by a Glalie, this item allows it to Mega Evolve in battle.",
-		"shortDesc": "If held by a Glalie, this item allows it to Mega Evolve in battle.",
+		"desc": "Glalie can Mega Evolve.",
+		"shortDesc": "Glalie can Mega Evolve.",
 		"gen": 6,
 		"isNonstandard": "Past",
 		"megaStone": {
@@ -196732,8 +196927,8 @@ Object.assign(CUSTOM_ITEM_UPDATES, {
 	"glimmoranite": {
 		"name": "Glimmoranite",
 		"num": 2650,
-		"desc": "If held by a Glimmora, this item allows it to Mega Evolve in battle.",
-		"shortDesc": "If held by a Glimmora, this item allows it to Mega Evolve in battle.",
+		"desc": "Glimmora can Mega Evolve.",
+		"shortDesc": "Glimmora can Mega Evolve.",
 		"gen": 9,
 		"isNonstandard": "Future",
 		"megaStone": {
@@ -196781,8 +196976,8 @@ Object.assign(CUSTOM_ITEM_UPDATES, {
 	"golurkite": {
 		"name": "Golurkite",
 		"num": 2642,
-		"desc": "If held by a Golurk, this item allows it to Mega Evolve in battle.",
-		"shortDesc": "If held by a Golurk, this item allows it to Mega Evolve in battle.",
+		"desc": "Golurk can Mega Evolve.",
+		"shortDesc": "Golurk can Mega Evolve.",
 		"gen": 9,
 		"isNonstandard": "Future",
 		"megaStone": {
@@ -196838,8 +197033,8 @@ Object.assign(CUSTOM_ITEM_UPDATES, {
 	"greninjite": {
 		"name": "Greninjite",
 		"num": 2577,
-		"desc": "If held by a Greninja, this item allows it to Mega Evolve in battle.",
-		"shortDesc": "If held by a Greninja, this item allows it to Mega Evolve in battle.",
+		"desc": "Greninja can Mega Evolve.",
+		"shortDesc": "Greninja can Mega Evolve.",
 		"gen": 9,
 		"isNonstandard": "Future",
 		"megaStone": {
@@ -196945,8 +197140,8 @@ Object.assign(CUSTOM_ITEM_UPDATES, {
 	"gyaradosite": {
 		"name": "Gyaradosite",
 		"num": 676,
-		"desc": "If held by a Gyarados, this item allows it to Mega Evolve in battle.",
-		"shortDesc": "If held by a Gyarados, this item allows it to Mega Evolve in battle.",
+		"desc": "Gyarados can Mega Evolve.",
+		"shortDesc": "Gyarados can Mega Evolve.",
 		"gen": 6,
 		"isNonstandard": "Past",
 		"megaStone": {
@@ -196990,8 +197185,8 @@ Object.assign(CUSTOM_ITEM_UPDATES, {
 	"hawluchanite": {
 		"name": "Hawluchanite",
 		"num": 2583,
-		"desc": "If held by a Hawlucha, this item allows it to Mega Evolve in battle.",
-		"shortDesc": "If held by a Hawlucha, this item allows it to Mega Evolve in battle.",
+		"desc": "Hawlucha can Mega Evolve.",
+		"shortDesc": "Hawlucha can Mega Evolve.",
 		"gen": 9,
 		"isNonstandard": "Future",
 		"megaStone": {
@@ -197007,8 +197202,8 @@ Object.assign(CUSTOM_ITEM_UPDATES, {
 	"haxorite": {
 		"name": "Haxorite",
 		"num": 2657,
-		"desc": "If held by a Haxorus, this item allows it to Mega Evolve into Haxorus-Mega in battle.",
-		"shortDesc": "If held by a Haxorus, this item allows it to Mega Evolve into Haxorus-Mega in battle.",
+		"desc": "Haxorus can Mega Evolve.",
+		"shortDesc": "Haxorus can Mega Evolve.",
 		"gen": 9,
 		"isNonstandard": "Future",
 		"megaStone": {
@@ -197046,8 +197241,8 @@ Object.assign(CUSTOM_ITEM_UPDATES, {
 	"heatranite": {
 		"name": "Heatranite",
 		"num": 2567,
-		"desc": "If held by a Heatran, this item allows it to Mega Evolve in battle.",
-		"shortDesc": "If held by a Heatran, this item allows it to Mega Evolve in battle.",
+		"desc": "Heatran can Mega Evolve.",
+		"shortDesc": "Heatran can Mega Evolve.",
 		"gen": 9,
 		"isNonstandard": "Future",
 		"megaStone": {
@@ -197104,8 +197299,8 @@ Object.assign(CUSTOM_ITEM_UPDATES, {
 	"heracronite": {
 		"name": "Heracronite",
 		"num": 680,
-		"desc": "If held by a Heracross, this item allows it to Mega Evolve in battle.",
-		"shortDesc": "If held by a Heracross, this item allows it to Mega Evolve in battle.",
+		"desc": "Heracross can Mega Evolve.",
+		"shortDesc": "Heracross can Mega Evolve.",
 		"gen": 6,
 		"isNonstandard": "Past",
 		"megaStone": {
@@ -197121,8 +197316,8 @@ Object.assign(CUSTOM_ITEM_UPDATES, {
 	"houndoominite": {
 		"name": "Houndoominite",
 		"num": 666,
-		"desc": "If held by a Houndoom, this item allows it to Mega Evolve in battle.",
-		"shortDesc": "If held by a Houndoom, this item allows it to Mega Evolve in battle.",
+		"desc": "Houndoom can Mega Evolve.",
+		"shortDesc": "Houndoom can Mega Evolve.",
 		"gen": 6,
 		"isNonstandard": "Past",
 		"megaStone": {
@@ -197250,8 +197445,8 @@ Object.assign(CUSTOM_ITEM_UPDATES, {
 	"infernite": {
 		"name": "Infernite",
 		"num": 2719,
-		"desc": "",
-		"shortDesc": "",
+		"desc": "Infernape can Mega Evolve.",
+		"shortDesc": "Infernape can Mega Evolve.",
 		"gen": 9,
 		"isNonstandard": "Custom",
 		"megaStone": {
@@ -197323,11 +197518,28 @@ Object.assign(CUSTOM_ITEM_UPDATES, {
 			"basePower": 100,
 		},
 	},
+	"jirachite": {
+		"name": "Jirachite",
+		"num": 20001,
+		"desc": "Jirachi can Mega Evolve.",
+		"shortDesc": "Jirachi can Mega Evolve.",
+		"gen": 9,
+		"isNonstandard": null,
+		"megaStone": {
+			"Jirachi": "Jirachi-Mega",
+		},
+		"itemUser": [
+			"Jirachi",
+		],
+		"fling": {
+			"basePower": 80,
+		},
+	},
 	"kangaskhanite": {
 		"name": "Kangaskhanite",
 		"num": 675,
-		"desc": "If held by a Kangaskhan, this item allows it to Mega Evolve in battle.",
-		"shortDesc": "If held by a Kangaskhan, this item allows it to Mega Evolve in battle.",
+		"desc": "Kangaskhan can Mega Evolve.",
+		"shortDesc": "Kangaskhan can Mega Evolve.",
 		"gen": 6,
 		"isNonstandard": "Past",
 		"megaStone": {
@@ -197440,8 +197652,8 @@ Object.assign(CUSTOM_ITEM_UPDATES, {
 	"latiasite": {
 		"name": "Latiasite",
 		"num": 684,
-		"desc": "If held by a Latias, this item allows it to Mega Evolve in battle.",
-		"shortDesc": "If held by a Latias, this item allows it to Mega Evolve in battle.",
+		"desc": "Latias can Mega Evolve.",
+		"shortDesc": "Latias can Mega Evolve.",
 		"gen": 6,
 		"isNonstandard": "Past",
 		"megaStone": {
@@ -197457,8 +197669,8 @@ Object.assign(CUSTOM_ITEM_UPDATES, {
 	"latiosite": {
 		"name": "Latiosite",
 		"num": 685,
-		"desc": "If held by a Latios, this item allows it to Mega Evolve in battle.",
-		"shortDesc": "If held by a Latios, this item allows it to Mega Evolve in battle.",
+		"desc": "Latios can Mega Evolve.",
+		"shortDesc": "Latios can Mega Evolve.",
 		"gen": 6,
 		"isNonstandard": "Past",
 		"megaStone": {
@@ -197496,8 +197708,8 @@ Object.assign(CUSTOM_ITEM_UPDATES, {
 	"ledianite": {
 		"name": "Ledianite",
 		"num": 2653,
-		"desc": "",
-		"shortDesc": "",
+		"desc": "Ledian can Mega Evolve.",
+		"shortDesc": "Ledian can Mega Evolve.",
 		"gen": 9,
 		"isNonstandard": null,
 		"megaStone": {
@@ -197641,8 +197853,8 @@ Object.assign(CUSTOM_ITEM_UPDATES, {
 	"lopunnite": {
 		"name": "Lopunnite",
 		"num": 768,
-		"desc": "If held by a Lopunny, this item allows it to Mega Evolve in battle.",
-		"shortDesc": "If held by a Lopunny, this item allows it to Mega Evolve in battle.",
+		"desc": "Lopunny can Mega Evolve.",
+		"shortDesc": "Lopunny can Mega Evolve.",
 		"gen": 6,
 		"isNonstandard": "Past",
 		"megaStone": {
@@ -197677,8 +197889,8 @@ Object.assign(CUSTOM_ITEM_UPDATES, {
 	"lucarionite": {
 		"name": "Lucarionite",
 		"num": 673,
-		"desc": "If held by a Lucario, this item allows it to Mega Evolve into Mega Lucario in battle.",
-		"shortDesc": "If held by a Lucario, this item allows it to Mega Evolve into Mega Lucario in battle.",
+		"desc": "Lucario can Mega Evolve.",
+		"shortDesc": "Lucario can Mega Evolve.",
 		"gen": 6,
 		"isNonstandard": "Past",
 		"megaStone": {
@@ -197694,8 +197906,8 @@ Object.assign(CUSTOM_ITEM_UPDATES, {
 	"lucarionitez": {
 		"name": "Lucarionite Z",
 		"num": 2641,
-		"desc": "If held by a Lucario, this item allows it to Mega Evolve into Mega Lucario Z in battle.",
-		"shortDesc": "If held by a Lucario, this item allows it to Mega Evolve into Mega Lucario Z in battle.",
+		"desc": "Lucario can Mega Evolve into Mega Lucario Z.",
+		"shortDesc": "Lucario can Mega Evolve into Mega Lucario Z.",
 		"gen": 9,
 		"isNonstandard": "Custom",
 		"megaStone": {
@@ -197726,7 +197938,7 @@ Object.assign(CUSTOM_ITEM_UPDATES, {
 		"name": "Lum Berry",
 		"num": 157,
 		"desc": "Holder cures itself if it has a non-volatile status or is confused. Single use.",
-		"shortDesc": "",
+		"shortDesc": "Cures a major status or confusion. Single use.",
 		"gen": 3,
 		"isNonstandard": null,
 		"fling": {
@@ -197741,7 +197953,7 @@ Object.assign(CUSTOM_ITEM_UPDATES, {
 		"name": "Luminous Moss",
 		"num": 648,
 		"desc": "Raises holder's Sp. Def by 1 stage if hit by a Water-type attack. Single use.",
-		"shortDesc": "",
+		"shortDesc": "A Water hit raises Sp. Def by 1. Single use.",
 		"gen": 6,
 		"isNonstandard": null,
 		"fling": {
@@ -197752,7 +197964,7 @@ Object.assign(CUSTOM_ITEM_UPDATES, {
 		"name": "Lunalium Z",
 		"num": 922,
 		"desc": "Lunala or Dawn Wings Necrozma with Moongeist Beam can use Menacing Moonraze Maelstrom once per battle.",
-		"shortDesc": "Lunala or Dawn Wings Necrozma with Moongeist Beam can use Menacing Moonraze Maelstrom once per battle.",
+		"shortDesc": "Lunala or Dawn Wings Necrozma can turn Moongeist Beam into Menacing Moonraze Maelstrom.",
 		"gen": 7,
 		"isNonstandard": "Past",
 		"itemUser": [
@@ -197766,7 +197978,7 @@ Object.assign(CUSTOM_ITEM_UPDATES, {
 		"name": "Lure Ball",
 		"num": 494,
 		"desc": "A Poke Ball for catching Pokemon hooked by a Rod when fishing.",
-		"shortDesc": "",
+		"shortDesc": "A Poke Ball for catching Pokemon hooked by a Rod when fishing.",
 		"gen": 2,
 		"isNonstandard": null,
 	},
@@ -197774,7 +197986,7 @@ Object.assign(CUSTOM_ITEM_UPDATES, {
 		"name": "Lustrous Globe",
 		"num": 1778,
 		"desc": "If held by a Palkia, its Water- and Dragon-type attacks have 1.2x power.",
-		"shortDesc": "",
+		"shortDesc": "Palkia gains 20% more power on Water and Dragon attacks.",
 		"gen": 8,
 		"isNonstandard": null,
 		"itemUser": [
@@ -197785,7 +197997,7 @@ Object.assign(CUSTOM_ITEM_UPDATES, {
 		"name": "Lustrous Orb",
 		"num": 136,
 		"desc": "If held by a Palkia, its Water- and Dragon-type attacks have 1.2x power.",
-		"shortDesc": "",
+		"shortDesc": "Palkia gains 20% more power on Water and Dragon attacks.",
 		"gen": 4,
 		"isNonstandard": null,
 		"itemUser": [
@@ -197816,7 +198028,7 @@ Object.assign(CUSTOM_ITEM_UPDATES, {
 		"name": "Luxury Ball",
 		"num": 11,
 		"desc": "A comfortable Poke Ball that makes a caught wild Pokemon quickly grow friendly.",
-		"shortDesc": "",
+		"shortDesc": "A comfortable Poke Ball that makes a caught wild Pokemon quickly grow friendly.",
 		"gen": 3,
 		"isNonstandard": null,
 	},
@@ -197839,7 +198051,7 @@ Object.assign(CUSTOM_ITEM_UPDATES, {
 		"name": "Macho Brace",
 		"num": 215,
 		"desc": "Holder's Speed is halved. The Klutz Ability does not ignore this effect.",
-		"shortDesc": "",
+		"shortDesc": "Halves Speed, even with Klutz.",
 		"gen": 3,
 		"isNonstandard": "Past",
 		"fling": {
@@ -197849,8 +198061,8 @@ Object.assign(CUSTOM_ITEM_UPDATES, {
 	"magearnite": {
 		"name": "Magearnite",
 		"num": 2646,
-		"desc": "If held by a Magearna, this item allows it to Mega Evolve in battle.",
-		"shortDesc": "If held by a Magearna, this item allows it to Mega Evolve in battle.",
+		"desc": "Magearna can Mega Evolve.",
+		"shortDesc": "Magearna can Mega Evolve.",
 		"gen": 9,
 		"isNonstandard": null,
 		"megaStone": {
@@ -197864,8 +198076,8 @@ Object.assign(CUSTOM_ITEM_UPDATES, {
 	"magicalseed": {
 		"name": "Magical Seed",
 		"num": 883,
-		"desc": "If the terrain is a Magical Terrain, boosts the holder in a unique way. Single use.",
-		"shortDesc": "",
+		"desc": "Triggers once on a matching Magical field. The effect depends on the field.",
+		"shortDesc": "Triggers once on a matching Magical field. The effect depends on the field.",
 		"gen": 7,
 		"isNonstandard": null,
 		"fling": {
@@ -197876,7 +198088,7 @@ Object.assign(CUSTOM_ITEM_UPDATES, {
 		"name": "Magmarizer",
 		"num": 323,
 		"desc": "Evolves Magmar into Magmortar when traded.",
-		"shortDesc": "",
+		"shortDesc": "Evolves Magmar into Magmortar when traded.",
 		"gen": 4,
 		"isNonstandard": null,
 		"fling": {
@@ -197887,7 +198099,7 @@ Object.assign(CUSTOM_ITEM_UPDATES, {
 		"name": "Magnet",
 		"num": 242,
 		"desc": "Holder's Electric-type attacks have 1.2x power.",
-		"shortDesc": "",
+		"shortDesc": "Electric attacks deal 20% more damage.",
 		"gen": 2,
 		"isNonstandard": null,
 		"fling": {
@@ -197920,8 +198132,8 @@ Object.assign(CUSTOM_ITEM_UPDATES, {
 	"malamarite": {
 		"name": "Malamarite",
 		"num": 2580,
-		"desc": "If held by a Malamar, this item allows it to Mega Evolve in battle.",
-		"shortDesc": "If held by a Malamar, this item allows it to Mega Evolve in battle.",
+		"desc": "Malamar can Mega Evolve.",
+		"shortDesc": "Malamar can Mega Evolve.",
 		"gen": 9,
 		"isNonstandard": "Future",
 		"megaStone": {
@@ -197948,8 +198160,8 @@ Object.assign(CUSTOM_ITEM_UPDATES, {
 	"manectite": {
 		"name": "Manectite",
 		"num": 682,
-		"desc": "If held by a Manectric, this item allows it to Mega Evolve in battle.",
-		"shortDesc": "If held by a Manectric, this item allows it to Mega Evolve in battle.",
+		"desc": "Manectric can Mega Evolve.",
+		"shortDesc": "Manectric can Mega Evolve.",
 		"gen": 6,
 		"isNonstandard": "Past",
 		"megaStone": {
@@ -198012,8 +198224,8 @@ Object.assign(CUSTOM_ITEM_UPDATES, {
 	"mawilite": {
 		"name": "Mawilite",
 		"num": 681,
-		"desc": "If held by a Mawile, this item allows it to Mega Evolve in battle.",
-		"shortDesc": "If held by a Mawile, this item allows it to Mega Evolve in battle.",
+		"desc": "Mawile can Mega Evolve.",
+		"shortDesc": "Mawile can Mega Evolve.",
 		"gen": 6,
 		"isNonstandard": "Past",
 		"megaStone": {
@@ -198040,8 +198252,8 @@ Object.assign(CUSTOM_ITEM_UPDATES, {
 	"medichamite": {
 		"name": "Medichamite",
 		"num": 665,
-		"desc": "If held by a Medicham, this item allows it to Mega Evolve in battle.",
-		"shortDesc": "If held by a Medicham, this item allows it to Mega Evolve in battle.",
+		"desc": "Medicham can Mega Evolve.",
+		"shortDesc": "Medicham can Mega Evolve.",
 		"gen": 6,
 		"isNonstandard": "Past",
 		"megaStone": {
@@ -198057,8 +198269,8 @@ Object.assign(CUSTOM_ITEM_UPDATES, {
 	"megagolisopite": {
 		"name": "Mega Golisopite",
 		"num": 2645,
-		"desc": "If held by a regular Golisopod, this item allows it to Mega Evolve in battle.",
-		"shortDesc": "If held by a regular Golisopod, this item allows it to Mega Evolve in battle.",
+		"desc": "regular Golisopod can Mega Evolve.",
+		"shortDesc": "regular Golisopod can Mega Evolve.",
 		"gen": 9,
 		"isNonstandard": "Future",
 		"megaStone": {
@@ -198074,8 +198286,8 @@ Object.assign(CUSTOM_ITEM_UPDATES, {
 	"meganiumite": {
 		"name": "Meganiumite",
 		"num": 2563,
-		"desc": "If held by a Meganium, this item allows it to Mega Evolve into either Meganium-Mega or Meganium-Mega-Y in battle.",
-		"shortDesc": "If held by a Meganium, this item allows it to Mega Evolve into either Meganium-Mega or Meganium-Mega-Y in battle.",
+		"desc": "Meganium can Mega Evolve into either Mega Meganium or Mega Meganium Y.",
+		"shortDesc": "Meganium can Mega Evolve into either Mega Meganium or Mega Meganium Y.",
 		"gen": 9,
 		"isNonstandard": "Future",
 		"megaStone": {
@@ -198102,8 +198314,8 @@ Object.assign(CUSTOM_ITEM_UPDATES, {
 	"meowsticite": {
 		"name": "Meowsticite",
 		"num": 2643,
-		"desc": "If held by a Meowstic, this item allows it to Mega Evolve in battle.",
-		"shortDesc": "If held by a Meowstic, this item allows it to Mega Evolve in battle.",
+		"desc": "Meowstic can Mega Evolve.",
+		"shortDesc": "Meowstic can Mega Evolve.",
 		"gen": 9,
 		"isNonstandard": "Future",
 		"megaStone": {
@@ -198121,8 +198333,8 @@ Object.assign(CUSTOM_ITEM_UPDATES, {
 	"metagrossite": {
 		"name": "Metagrossite",
 		"num": 758,
-		"desc": "If held by a Metagross, this item allows it to Mega Evolve in battle.",
-		"shortDesc": "If held by a Metagross, this item allows it to Mega Evolve in battle.",
+		"desc": "Metagross can Mega Evolve.",
+		"shortDesc": "Metagross can Mega Evolve.",
 		"gen": 6,
 		"isNonstandard": "Past",
 		"megaStone": {
@@ -198195,8 +198407,8 @@ Object.assign(CUSTOM_ITEM_UPDATES, {
 	"mewtwonitex": {
 		"name": "Mewtwonite X",
 		"num": 662,
-		"desc": "If held by a Mewtwo, this item allows it to Mega Evolve into Mega Mewtwo X in battle.",
-		"shortDesc": "If held by a Mewtwo, this item allows it to Mega Evolve into Mega Mewtwo X in battle.",
+		"desc": "Mewtwo can Mega Evolve into Mega Mewtwo X.",
+		"shortDesc": "Mewtwo can Mega Evolve into Mega Mewtwo X.",
 		"gen": 6,
 		"isNonstandard": "Past",
 		"megaStone": {
@@ -198212,8 +198424,8 @@ Object.assign(CUSTOM_ITEM_UPDATES, {
 	"mewtwonitey": {
 		"name": "Mewtwonite Y",
 		"num": 663,
-		"desc": "If held by a Mewtwo, this item allows it to Mega Evolve into Mega Mewtwo Y in battle.",
-		"shortDesc": "If held by a Mewtwo, this item allows it to Mega Evolve into Mega Mewtwo Y in battle.",
+		"desc": "Mewtwo can Mega Evolve into Mega Mewtwo Y.",
+		"shortDesc": "Mewtwo can Mega Evolve into Mega Mewtwo Y.",
 		"gen": 6,
 		"isNonstandard": "Past",
 		"megaStone": {
@@ -198244,8 +198456,8 @@ Object.assign(CUSTOM_ITEM_UPDATES, {
 	"miloticide": {
 		"name": "Miloticide",
 		"num": 2717,
-		"desc": "",
-		"shortDesc": "",
+		"desc": "Milotic can Mega Evolve.",
+		"shortDesc": "Milotic can Mega Evolve.",
 		"gen": 9,
 		"isNonstandard": "Custom",
 		"megaStone": {
@@ -198597,8 +198809,8 @@ Object.assign(CUSTOM_ITEM_UPDATES, {
 	"pidgeotite": {
 		"name": "Pidgeotite",
 		"num": 762,
-		"desc": "If held by a Pidgeot, this item allows it to Mega Evolve in battle.",
-		"shortDesc": "If held by a Pidgeot, this item allows it to Mega Evolve in battle.",
+		"desc": "Pidgeot can Mega Evolve.",
+		"shortDesc": "Pidgeot can Mega Evolve.",
 		"gen": 6,
 		"isNonstandard": "Past",
 		"megaStone": {
@@ -198655,8 +198867,8 @@ Object.assign(CUSTOM_ITEM_UPDATES, {
 	"pinsirite": {
 		"name": "Pinsirite",
 		"num": 671,
-		"desc": "If held by a Pinsir, this item allows it to Mega Evolve in battle.",
-		"shortDesc": "If held by a Pinsir, this item allows it to Mega Evolve in battle.",
+		"desc": "Pinsir can Mega Evolve.",
+		"shortDesc": "Pinsir can Mega Evolve.",
 		"gen": 6,
 		"isNonstandard": "Past",
 		"megaStone": {
@@ -198860,6 +199072,17 @@ Object.assign(CUSTOM_ITEM_UPDATES, {
 		"zMove": "Oceanic Operetta",
 		"zMoveFrom": "Sparkling Aria",
 	},
+	"primordialorb": {
+		"name": "Primordial Orb",
+		"num": 20002,
+		"desc": "On entry, Regigigas becomes Primordial. Its Dragon, Electric, Ice, Rock and Steel attacks gain 50% power. The orb cannot be taken from Regigigas.",
+		"shortDesc": "Regigigas becomes Primordial and powers up Dragon, Electric, Ice, Rock and Steel attacks by 50%.",
+		"gen": 9,
+		"isNonstandard": null,
+		"itemUser": [
+			"Regigigas",
+		],
+	},
 	"prismscale": {
 		"name": "Prism Scale",
 		"num": 537,
@@ -198939,8 +199162,8 @@ Object.assign(CUSTOM_ITEM_UPDATES, {
 	"pyroarite": {
 		"name": "Pyroarite",
 		"num": 2578,
-		"desc": "If held by a Pyroar, this item allows it to Mega Evolve in battle.",
-		"shortDesc": "If held by a Pyroar, this item allows it to Mega Evolve in battle.",
+		"desc": "Pyroar can Mega Evolve.",
+		"shortDesc": "Pyroar can Mega Evolve.",
 		"gen": 9,
 		"isNonstandard": "Future",
 		"megaStone": {
@@ -198989,8 +199212,8 @@ Object.assign(CUSTOM_ITEM_UPDATES, {
 	"raichunitex": {
 		"name": "Raichunite X",
 		"num": 2635,
-		"desc": "If held by a Raichu, this item allows it to Mega Evolve into Mega Raichu X in battle.",
-		"shortDesc": "If held by a Raichu, this item allows it to Mega Evolve into Mega Raichu X in battle.",
+		"desc": "Raichu can Mega Evolve into Mega Raichu X.",
+		"shortDesc": "Raichu can Mega Evolve into Mega Raichu X.",
 		"gen": 9,
 		"isNonstandard": "Future",
 		"megaStone": {
@@ -199006,8 +199229,8 @@ Object.assign(CUSTOM_ITEM_UPDATES, {
 	"raichunitey": {
 		"name": "Raichunite Y",
 		"num": 2636,
-		"desc": "If held by a Raichu, this item allows it to Mega Evolve into Mega Raichu Y in battle.",
-		"shortDesc": "If held by a Raichu, this item allows it to Mega Evolve into Mega Raichu Y in battle.",
+		"desc": "Raichu can Mega Evolve into Mega Raichu Y.",
+		"shortDesc": "Raichu can Mega Evolve into Mega Raichu Y.",
 		"gen": 9,
 		"isNonstandard": "Future",
 		"megaStone": {
@@ -199269,8 +199492,8 @@ Object.assign(CUSTOM_ITEM_UPDATES, {
 	"roseradite": {
 		"name": "Roseradite",
 		"num": 2651,
-		"desc": "",
-		"shortDesc": "",
+		"desc": "Roserade can Mega Evolve.",
+		"shortDesc": "Roserade can Mega Evolve.",
 		"gen": 9,
 		"isNonstandard": null,
 		"megaStone": {
@@ -199323,8 +199546,8 @@ Object.assign(CUSTOM_ITEM_UPDATES, {
 	"sablenite": {
 		"name": "Sablenite",
 		"num": 754,
-		"desc": "If held by a Sableye, this item allows it to Mega Evolve in battle.",
-		"shortDesc": "If held by a Sableye, this item allows it to Mega Evolve in battle.",
+		"desc": "Sableye can Mega Evolve.",
+		"shortDesc": "Sableye can Mega Evolve.",
 		"gen": 6,
 		"isNonstandard": "Past",
 		"megaStone": {
@@ -199396,8 +199619,8 @@ Object.assign(CUSTOM_ITEM_UPDATES, {
 	"salamencite": {
 		"name": "Salamencite",
 		"num": 769,
-		"desc": "If held by a Salamence, this item allows it to Mega Evolve in battle.",
-		"shortDesc": "If held by a Salamence, this item allows it to Mega Evolve in battle.",
+		"desc": "Salamence can Mega Evolve.",
+		"shortDesc": "Salamence can Mega Evolve.",
 		"gen": 6,
 		"isNonstandard": "Past",
 		"megaStone": {
@@ -199413,8 +199636,8 @@ Object.assign(CUSTOM_ITEM_UPDATES, {
 	"salazzite": {
 		"name": "Salazzite",
 		"num": 2665,
-		"desc": "",
-		"shortDesc": "",
+		"desc": "Salazzle can Mega Evolve.",
+		"shortDesc": "Salazzle can Mega Evolve.",
 		"gen": 9,
 		"isNonstandard": null,
 		"megaStone": {
@@ -199430,8 +199653,8 @@ Object.assign(CUSTOM_ITEM_UPDATES, {
 	"sceptilite": {
 		"name": "Sceptilite",
 		"num": 753,
-		"desc": "If held by a Sceptile, this item allows it to Mega Evolve in battle.",
-		"shortDesc": "If held by a Sceptile, this item allows it to Mega Evolve in battle.",
+		"desc": "Sceptile can Mega Evolve.",
+		"shortDesc": "Sceptile can Mega Evolve.",
 		"gen": 6,
 		"isNonstandard": "Past",
 		"megaStone": {
@@ -199447,8 +199670,8 @@ Object.assign(CUSTOM_ITEM_UPDATES, {
 	"scizorite": {
 		"name": "Scizorite",
 		"num": 670,
-		"desc": "If held by a Scizor, this item allows it to Mega Evolve in battle.",
-		"shortDesc": "If held by a Scizor, this item allows it to Mega Evolve in battle.",
+		"desc": "Scizor can Mega Evolve.",
+		"shortDesc": "Scizor can Mega Evolve.",
 		"gen": 6,
 		"isNonstandard": "Past",
 		"megaStone": {
@@ -199464,8 +199687,8 @@ Object.assign(CUSTOM_ITEM_UPDATES, {
 	"scolipite": {
 		"name": "Scolipite",
 		"num": 2571,
-		"desc": "If held by a Scolipede, this item allows it to Mega Evolve in battle.",
-		"shortDesc": "If held by a Scolipede, this item allows it to Mega Evolve in battle.",
+		"desc": "Scolipede can Mega Evolve.",
+		"shortDesc": "Scolipede can Mega Evolve.",
 		"gen": 9,
 		"isNonstandard": "Future",
 		"megaStone": {
@@ -199492,8 +199715,8 @@ Object.assign(CUSTOM_ITEM_UPDATES, {
 	"scovillainite": {
 		"name": "Scovillainite",
 		"num": 2647,
-		"desc": "If held by a Scovillain, this item allows it to Mega Evolve in battle.",
-		"shortDesc": "If held by a Scovillain, this item allows it to Mega Evolve in battle.",
+		"desc": "Scovillain can Mega Evolve.",
+		"shortDesc": "Scovillain can Mega Evolve.",
 		"gen": 9,
 		"isNonstandard": "Future",
 		"megaStone": {
@@ -199509,8 +199732,8 @@ Object.assign(CUSTOM_ITEM_UPDATES, {
 	"scraftinite": {
 		"name": "Scraftinite",
 		"num": 2572,
-		"desc": "If held by a Scrafty, this item allows it to Mega Evolve in battle.",
-		"shortDesc": "If held by a Scrafty, this item allows it to Mega Evolve in battle.",
+		"desc": "Scrafty can Mega Evolve.",
+		"shortDesc": "Scrafty can Mega Evolve.",
 		"gen": 9,
 		"isNonstandard": "Future",
 		"megaStone": {
@@ -199537,8 +199760,8 @@ Object.assign(CUSTOM_ITEM_UPDATES, {
 	"sevipite": {
 		"name": "Sevipite",
 		"num": 2664,
-		"desc": "",
-		"shortDesc": "",
+		"desc": "Seviper can Mega Evolve.",
+		"shortDesc": "Seviper can Mega Evolve.",
 		"gen": 9,
 		"isNonstandard": null,
 		"megaStone": {
@@ -199565,8 +199788,8 @@ Object.assign(CUSTOM_ITEM_UPDATES, {
 	"sharpedonite": {
 		"name": "Sharpedonite",
 		"num": 759,
-		"desc": "If held by a Sharpedo, this item allows it to Mega Evolve in battle.",
-		"shortDesc": "If held by a Sharpedo, this item allows it to Mega Evolve in battle.",
+		"desc": "Sharpedo can Mega Evolve.",
+		"shortDesc": "Sharpedo can Mega Evolve.",
 		"gen": 6,
 		"isNonstandard": "Past",
 		"megaStone": {
@@ -199687,8 +199910,8 @@ Object.assign(CUSTOM_ITEM_UPDATES, {
 	"skarmorite": {
 		"name": "Skarmorite",
 		"num": 2565,
-		"desc": "If held by a Skarmory, this item allows it to Mega Evolve in battle.",
-		"shortDesc": "If held by a Skarmory, this item allows it to Mega Evolve in battle.",
+		"desc": "Skarmory can Mega Evolve.",
+		"shortDesc": "Skarmory can Mega Evolve.",
 		"gen": 9,
 		"isNonstandard": null,
 		"megaStone": {
@@ -199726,8 +199949,8 @@ Object.assign(CUSTOM_ITEM_UPDATES, {
 	"slowbronite": {
 		"name": "Slowbronite",
 		"num": 760,
-		"desc": "If held by a Slowbro, this item allows it to Mega Evolve in battle.",
-		"shortDesc": "If held by a Slowbro, this item allows it to Mega Evolve in battle.",
+		"desc": "Slowbro can Mega Evolve.",
+		"shortDesc": "Slowbro can Mega Evolve.",
 		"gen": 6,
 		"isNonstandard": "Past",
 		"megaStone": {
@@ -199860,8 +200083,8 @@ Object.assign(CUSTOM_ITEM_UPDATES, {
 	"staraptite": {
 		"name": "Staraptite",
 		"num": 2639,
-		"desc": "If held by a Staraptor, this item allows it to Mega Evolve in battle.",
-		"shortDesc": "If held by a Staraptor, this item allows it to Mega Evolve in battle.",
+		"desc": "Staraptor can Mega Evolve.",
+		"shortDesc": "Staraptor can Mega Evolve.",
 		"gen": 9,
 		"isNonstandard": "Future",
 		"megaStone": {
@@ -199892,8 +200115,8 @@ Object.assign(CUSTOM_ITEM_UPDATES, {
 	"starminite": {
 		"name": "Starminite",
 		"num": 2561,
-		"desc": "If held by a Starmie, this item allows it to Mega Evolve in battle.",
-		"shortDesc": "If held by a Starmie, this item allows it to Mega Evolve in battle.",
+		"desc": "Starmie can Mega Evolve.",
+		"shortDesc": "Starmie can Mega Evolve.",
 		"gen": 9,
 		"isNonstandard": null,
 		"megaStone": {
@@ -199927,8 +200150,8 @@ Object.assign(CUSTOM_ITEM_UPDATES, {
 	"steelixite": {
 		"name": "Steelixite",
 		"num": 761,
-		"desc": "If held by a Steelix, this item allows it to Mega Evolve in battle.",
-		"shortDesc": "If held by a Steelix, this item allows it to Mega Evolve in battle.",
+		"desc": "Steelix can Mega Evolve.",
+		"shortDesc": "Steelix can Mega Evolve.",
 		"gen": 6,
 		"isNonstandard": "Past",
 		"megaStone": {
@@ -200014,7 +200237,7 @@ Object.assign(CUSTOM_ITEM_UPDATES, {
 		"name": "Sunflorite",
 		"num": 2660,
 		"desc": "If held by a Sunflora, this item allows it to Mega Evolve in battle.",
-		"shortDesc": "If held by a Sunflora, this item allows it to Mega Evolve in battle.",
+		"shortDesc": "Sunflora can Mega Evolve.",
 		"gen": 9,
 		"isNonstandard": null,
 		"megaStone": {
@@ -200041,8 +200264,8 @@ Object.assign(CUSTOM_ITEM_UPDATES, {
 	"swampertite": {
 		"name": "Swampertite",
 		"num": 752,
-		"desc": "If held by a Swampert, this item allows it to Mega Evolve in battle.",
-		"shortDesc": "",
+		"desc": "Swampert can Mega Evolve.",
+		"shortDesc": "Swampert can Mega Evolve.",
 		"gen": 6,
 		"isNonstandard": "Past",
 		"megaStone": {
@@ -200059,7 +200282,7 @@ Object.assign(CUSTOM_ITEM_UPDATES, {
 		"name": "Sweet Apple",
 		"num": 1116,
 		"desc": "Evolves Applin into Appletun when used.",
-		"shortDesc": "",
+		"shortDesc": "Evolves Applin into Appletun when used.",
 		"gen": 8,
 		"isNonstandard": null,
 		"fling": {
@@ -200069,8 +200292,8 @@ Object.assign(CUSTOM_ITEM_UPDATES, {
 	"syntheticseed": {
 		"name": "Synthetic Seed",
 		"num": 882,
-		"desc": "If the terrain is a Synthetic Terrain, boosts the holder in a unique way. Single use.",
-		"shortDesc": "",
+		"desc": "Triggers once on a matching Synthetic field. The effect depends on the field.",
+		"shortDesc": "Triggers once on a matching Synthetic field. The effect depends on the field.",
 		"gen": 7,
 		"isNonstandard": null,
 		"fling": {
@@ -200081,7 +200304,7 @@ Object.assign(CUSTOM_ITEM_UPDATES, {
 		"name": "Syrupy Apple",
 		"num": 2402,
 		"desc": "Evolves Applin into Dipplin when used.",
-		"shortDesc": "",
+		"shortDesc": "Evolves Applin into Dipplin when used.",
 		"gen": 9,
 		"isNonstandard": null,
 		"fling": {
@@ -200092,7 +200315,7 @@ Object.assign(CUSTOM_ITEM_UPDATES, {
 		"name": "Tanga Berry",
 		"num": 194,
 		"desc": "Halves damage taken from a supereffective Bug-type attack. Single use.",
-		"shortDesc": "",
+		"shortDesc": "Halves the damage of one super-effective Bug hit.",
 		"gen": 4,
 		"isNonstandard": null,
 		"fling": {
@@ -200123,7 +200346,7 @@ Object.assign(CUSTOM_ITEM_UPDATES, {
 		"name": "Tart Apple",
 		"num": 1117,
 		"desc": "Evolves Applin into Flapple when used.",
-		"shortDesc": "",
+		"shortDesc": "Evolves Applin into Flapple when used.",
 		"gen": 8,
 		"isNonstandard": null,
 		"fling": {
@@ -200133,8 +200356,8 @@ Object.assign(CUSTOM_ITEM_UPDATES, {
 	"tatsugirinite": {
 		"name": "Tatsugirinite",
 		"num": 2649,
-		"desc": "If held by a Tatsugiri, this item allows it to Mega Evolve in battle.",
-		"shortDesc": "If held by a Tatsugiri, this item allows it to Mega Evolve in battle.",
+		"desc": "Tatsugiri can Mega Evolve.",
+		"shortDesc": "Tatsugiri can Mega Evolve.",
 		"gen": 9,
 		"isNonstandard": "Future",
 		"megaStone": {
@@ -200154,8 +200377,8 @@ Object.assign(CUSTOM_ITEM_UPDATES, {
 	"telluricseed": {
 		"name": "Telluric Seed",
 		"num": 881,
-		"desc": "If the terrain is a Telluric Terrain, boosts the holder in a unique way. Single use.",
-		"shortDesc": "",
+		"desc": "Triggers once on a matching Telluric field. The effect depends on the field.",
+		"shortDesc": "Triggers once on a matching Telluric field. The effect depends on the field.",
 		"gen": 7,
 		"isNonstandard": null,
 		"fling": {
@@ -200166,7 +200389,7 @@ Object.assign(CUSTOM_ITEM_UPDATES, {
 		"name": "Thick Club",
 		"num": 258,
 		"desc": "If held by a Cubone or a Marowak, its Attack is doubled.",
-		"shortDesc": "",
+		"shortDesc": "Doubles Attack for Cubone and Marowak.",
 		"gen": 2,
 		"isNonstandard": "Past",
 		"itemUser": [
@@ -200183,7 +200406,7 @@ Object.assign(CUSTOM_ITEM_UPDATES, {
 		"name": "Throat Spray",
 		"num": 1118,
 		"desc": "Raises holder's Special Attack by 1 stage after it uses a sound move. Single use.",
-		"shortDesc": "",
+		"shortDesc": "Using a sound move raises Sp. Atk by 1. Single use.",
 		"gen": 8,
 		"isNonstandard": null,
 		"fling": {
@@ -200218,8 +200441,8 @@ Object.assign(CUSTOM_ITEM_UPDATES, {
 	"torterranite": {
 		"name": "Torterranite",
 		"num": 2718,
-		"desc": "",
-		"shortDesc": "",
+		"desc": "Torterra can Mega Evolve into either Mega Torterra X or Mega Torterra Y.",
+		"shortDesc": "Torterra can Mega Evolve into either Mega Torterra X or Mega Torterra Y.",
 		"gen": 9,
 		"isNonstandard": "Custom",
 		"megaStone": {
@@ -201390,8 +201613,8 @@ Object.assign(CUSTOM_ITEM_UPDATES, {
 	"tyranitarite": {
 		"name": "Tyranitarite",
 		"num": 669,
-		"desc": "If held by a Tyranitar, this item allows it to Mega Evolve in battle.",
-		"shortDesc": "If held by a Tyranitar, this item allows it to Mega Evolve in battle.",
+		"desc": "Tyranitar can Mega Evolve.",
+		"shortDesc": "Tyranitar can Mega Evolve.",
 		"gen": 6,
 		"isNonstandard": "Past",
 		"megaStone": {
@@ -201407,8 +201630,8 @@ Object.assign(CUSTOM_ITEM_UPDATES, {
 	"tyrantrumite": {
 		"name": "Tyrantrumite",
 		"num": 2715,
-		"desc": "",
-		"shortDesc": "",
+		"desc": "Tyrantrum can Mega Evolve.",
+		"shortDesc": "Tyrantrum can Mega Evolve.",
 		"gen": 9,
 		"isNonstandard": "Custom",
 		"megaStone": {
@@ -201433,7 +201656,7 @@ Object.assign(CUSTOM_ITEM_UPDATES, {
 		"name": "Ultranecrozium Z",
 		"num": 923,
 		"desc": "Dusk Mane or Dawn Wings Necrozma can Ultra Burst; with Photon Geyser, it can use Light That Burns the Sky once per battle.",
-		"shortDesc": "Dusk Mane or Dawn Wings Necrozma can Ultra Burst; with Photon Geyser, it can use Light That Burns the Sky once per battle.",
+		"shortDesc": "Dusk Mane or Dawn Wings Necrozma can Ultra Burst, then use its Z-Move with Photon Geyser.",
 		"gen": 7,
 		"isNonstandard": "Past",
 		"itemUser": [
@@ -201478,8 +201701,8 @@ Object.assign(CUSTOM_ITEM_UPDATES, {
 	"venusaurite": {
 		"name": "Venusaurite",
 		"num": 659,
-		"desc": "If held by a Venusaur, this item allows it to Mega Evolve in battle.",
-		"shortDesc": "If held by a Venusaur, this item allows it to Mega Evolve in battle.",
+		"desc": "Venusaur can Mega Evolve.",
+		"shortDesc": "Venusaur can Mega Evolve.",
 		"gen": 6,
 		"isNonstandard": "Past",
 		"megaStone": {
@@ -201495,8 +201718,8 @@ Object.assign(CUSTOM_ITEM_UPDATES, {
 	"victreebelite": {
 		"name": "Victreebelite",
 		"num": 2560,
-		"desc": "If held by a Victreebel, this item allows it to Mega Evolve in battle.",
-		"shortDesc": "If held by a Victreebel, this item allows it to Mega Evolve in battle.",
+		"desc": "Victreebel can Mega Evolve.",
+		"shortDesc": "Victreebel can Mega Evolve.",
 		"gen": 9,
 		"isNonstandard": "Future",
 		"megaStone": {
@@ -201711,8 +201934,8 @@ Object.assign(CUSTOM_ITEM_UPDATES, {
 	"zangoosite": {
 		"name": "Zangoosite",
 		"num": 2656,
-		"desc": "",
-		"shortDesc": "",
+		"desc": "Zangoose can Mega Evolve.",
+		"shortDesc": "Zangoose can Mega Evolve.",
 		"gen": 9,
 		"isNonstandard": null,
 		"megaStone": {
@@ -201739,8 +201962,8 @@ Object.assign(CUSTOM_ITEM_UPDATES, {
 	"zeraorite": {
 		"name": "Zeraorite",
 		"num": 2586,
-		"desc": "If held by a Zeraora, this item allows it to Mega Evolve in battle.",
-		"shortDesc": "If held by a Zeraora, this item allows it to Mega Evolve in battle.",
+		"desc": "Zeraora can Mega Evolve.",
+		"shortDesc": "Zeraora can Mega Evolve.",
 		"gen": 9,
 		"isNonstandard": "Future",
 		"megaStone": {
@@ -201767,8 +201990,8 @@ Object.assign(CUSTOM_ITEM_UPDATES, {
 	"zygardite": {
 		"name": "Zygardite",
 		"num": 2584,
-		"desc": "If held by a Zygarde in Complete Forme, this item allows it to Mega Evolve in battle.",
-		"shortDesc": "If held by a Zygarde in Complete Forme, this item allows it to Mega Evolve in battle.",
+		"desc": "Zygarde in Complete Forme can Mega Evolve.",
+		"shortDesc": "Zygarde in Complete Forme can Mega Evolve.",
 		"gen": 9,
 		"isNonstandard": "Future",
 		"megaStone": {
@@ -203764,6 +203987,7 @@ const ABILITY_FORM_PREVIEWS: {[species: string]: {[ability: string]: string}} = 
 
 // BEGIN SERVER WORKING SYNC FORM MOVE ALIASES
 const FORMER_FORM_MOVES: Partial<Record<string, string>> = {
+	"mantrapalm": "ashenpalm",
 	"dreadcrescent": "crimsoncarve",
 	"canopysever": "leafrush",
 	"flareheel": "blazerush",
@@ -204442,8 +204666,8 @@ const STONE_MOVE_ROUTES = [
 		"form": "medichammega",
 		"species": "medicham",
 		"stone": "medichamite",
-		"base": "forcepalm",
-		"move": "mantrapalm",
+		"base": "chistrike",
+		"move": "ashenpalm",
 	},
 	{
 		"form": "meowsticfmega",
@@ -205601,7 +205825,9 @@ const Dex = new class implements ModdedDex {
 			bloomingsun: 'Shelter', solareruption: 'Brand', royalsun: 'Pride',
 			enviousshadow: 'Envy', voidcraft: 'Knell', wraithprocession: 'Lantern',
 			woolyconductor: 'Tempest', hellfireeclipse: 'Hellfire', stormfright: 'Stormfang',
-			ironvise: 'Reforge', bogbody: 'Capacitor', worldaxis: 'Orbit Shift',
+			voidvoice: 'Devotion', tomeofavarice: 'Forbidden Knowledge', expiration: 'Threefold Ruin',
+			astralcore: 'Cosmic Spin', streettyrant: 'Shakedown',
+			enlightenment: 'Mantra', ironvise: 'Reforge', bogbody: 'Capacitor', worldaxis: 'Orbit Shift',
 			heavyartillery: 'Salvo', rimeknuckle: 'Icebreaker', phalanxform: 'Formation',
 			familyguardian: 'Kinship', froststalker: 'Cold Snap', absolutezero: 'Whiteout',
 			stormcalling: 'Monsoon', desertshell: 'Sandwall', helios: 'Sunflare',
@@ -206822,6 +207048,14 @@ const Dex = new class implements ModdedDex {
 
 	getTeambuilderMoveCategory(move: Move, set: PokemonSet | null | undefined, dex: ModdedDex = this): Move['category'] {
 		if (!set?.species) return move.category;
+		if (move.id === 'razorwind' && dex.species.get(set.species).baseSpecies === 'Absol') {
+			const selected = dex.species.get(set.species);
+			const stone = dex.items.get(set.item || '').megaStone;
+			const mega = typeof stone === 'object' ? stone[selected.name] : stone;
+			const form = mega && !selected.isMega && dex.species.get(mega).baseSpecies === selected.baseSpecies ?
+				dex.species.get(mega) : selected;
+			return this.adaptiveSetCategory(move, set, form);
+		}
 		const base = move.flags.megasignature ? this.signatureFieldBases[move.id] : move.id;
 		if (this.getStanceMoveRoute(set.species, set.ability)?.base === base ||
 			((this.megaMoveConversions[base] || base === 'wavecrash') &&

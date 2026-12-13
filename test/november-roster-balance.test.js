@@ -15,13 +15,14 @@ describe('November roster client data',()=>{
   for(const id of ['ancientbloom','fortressshell','burningcrown','royalscales','fallenstar','atrocity','ragingstorm'])assert(!Dex.getAbilityEffects(id).has('selfsufficient'),id);
   assert(!Dex.getAbilityEffects('greatmarsh').has('anticipation'));
   assert.match(Dex.abilities.get('freshplumage').shortDesc,/accuracy/);
-  assert.match(Dex.abilities.get('burningquake').shortDesc,/Dragons/);
+  assert.match(Dex.abilities.get('burningquake').shortDesc,/critical-hit.*burns a foe/);
+  assert.match(Dex.abilities.get('burningquake').desc,/Only a successful burn/);
   assert(!/20%|KOs boost/.test(Dex.abilities.get('voidcommand').shortDesc));
  });
  it('shows the latest selectable abilities and composite components',()=>{
   assert.equal(Dex.species.get('farigiraf').abilities[1],'Twin Focus');
   assert.equal(Dex.species.get('starmie').abilities[0],'Cosmic Analysis');
-  assert.equal(Dex.species.get('sylveon').abilities.H,'Aroma Veil');
+  assert.equal(Dex.species.get('sylveon').abilities.H,'Natural Cure');
   assert.deepEqual(Object.values(Dex.species.get('tyranitar').abilities),['Earth Eater','Battle Armor','Dread Presence']);
   for(const id of ['punchfiend','kickfiend'])assert(!Dex.getAbilityEffects(id).has('serenegrace'));
   assert(!Dex.getAbilityEffects('spinfiend').has('vitalspirit'));
@@ -31,7 +32,7 @@ describe('November roster client data',()=>{
   assert.equal(Dex.abilities.get('worldbreaker').id,'stringsofruin');
   assert.equal(Dex.abilities.get('worldbreaker').name,'Strings of Ruin');
   assert.equal(Dex.species.get('hydreigon').abilities[1],'Puppet Strings');
-  assert(Object.values(Dex.species.get('slowkinggalar').abilities).includes('Own Tempo'));
+  assert(Object.values(Dex.species.get('slowkinggalar').abilities).includes('Sticky Hold'));
   assert(!Object.values(Dex.species.get('slowkinggalar').abilities).includes('Telepathy'));
   assert.deepEqual(Array.from(Dex.species.get('delphoxmega').passives),['levitate']);
   const effects=Dex.getAbilityEffects('astralwitchcraft');

@@ -44,16 +44,20 @@ describe('Dusk Lycanroc move power previews', () => {
  }
  it('shows one contact multiplier and a conditional non-contact bonus', () => {
   const contact = power('accelerock');
-  assert.equal(contact.value, 52);
-  assert.equal(contact.maxValue, 0);
+  assert.equal(contact.value, 48);
+  assert.equal(contact.maxValue, 52);
   assert.match(contact.toString(), /Ultra Instinct or Tough Claws/);
   const ranged = power('stoneedge');
-  assert.deepEqual([ranged.value, ranged.maxValue], [100, 130]);
+  assert.deepEqual([ranged.value, ranged.maxValue], [100, 120]);
  });
- for (const blocked of ['Gastro Acid', 'Battle Bond', 'Holy Terrain']) {
+ it('retains the timing bonus against Battle Bond', () => {
+  foe.ability = 'Battle Bond';
+  assert.equal(power('stoneedge').maxValue, 120);
+ });
+ for (const blocked of ['Gastro Acid', 'Misaligned Stars', 'Holy Terrain']) {
   it('shows only the contact bonus with ' + blocked, () => {
    if (blocked === 'Gastro Acid') user.volatiles.gastroacid = ['gastroacid'];
-   if (blocked === 'Battle Bond') foe.ability = 'Battle Bond';
+   if (blocked === 'Misaligned Stars') foe.ability = 'Misaligned Stars';
    if (blocked === 'Holy Terrain') battle.addPseudoWeather(blocked, 0, 0);
    assert(!power('accelerock').toString().includes('Ultra Instinct'));
    assert.equal(power('accelerock').value, 52);

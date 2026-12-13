@@ -39,8 +39,25 @@ describe('FFA protection indicators', () => {
 		assert.match(sprite.getEffectTag('jetstreamdragoncharge'), /Land a Flying hit.*Strong Winds/);
 		assert.match(sprite.getEffectTag('jetstreamready'), /2 turns of Tailwind/);
 	});
+	it('shows the Blessing meter and explains Verdict on the holder alone', () => {
+		for (const [id, label] of [['blessing1', 'Blessing 1/3'], ['blessing2', 'Blessing 2/3'], ['verdictready', 'Verdict Ready']]) {
+			const html = sprite.getEffectTag(id);
+			assert(html.includes(label));
+			assert.match(html, /data-tooltip="pressure"/);
+		}
+		assert.match(sprite.getEffectTag('verdictready'), /1\/4 HP/);
+		const {Dex} = require('./helpers/isolated-dex.cjs')();
+		assert(Dex.getAbilityEffects('sacrededge').has('divinefavor'));
+		assert(Dex.getAbilityEffects('divinefavor').has('innerfocus'));
+		assert(!Dex.getAbilityEffects('monarchofice').has('competitive'));
+		assert(Dex.getAbilityEffects('emperorsresolve').has('competitive'));
+		assert.equal(Dex.moves.get('crestcannon').basePower, 90);
+		for (const id of ['aegislash', 'aegislashblade', 'gallade', 'ceruledge', 'leavanny']) {
+			assert(Object.values(Dex.species.get(id).abilities).includes('Divine Favor'));
+		}
+	});
 	it('renders shield tiers and priority with readable text and a tooltip', () => {
-		for (const reduction of [25, 40, 50, 60]) {
+		for (const reduction of [25, 40, 50, 60, 70]) {
 			const html = sprite.getEffectTag('crossfireguard' + reduction);
 			assert(html.includes('Crossfire −' + reduction + '%'));
 			assert(html.includes('data-tooltip="pressure"'));
