@@ -1503,7 +1503,7 @@ export class Battle {
 				this.weatherTimeLeft = this.weatherMinTimeLeft = 4;
 			} else if (poke) {
 				if (ability) {
-					this.activateAbility(poke, ability.name);
+					this.activateAbility(poke, ability);
 				}
 				this.weatherTimeLeft = (this.gen <= 5 || isExtremeWeather) ? 0 : 8;
 				this.weatherMinTimeLeft = (this.gen <= 5 || isExtremeWeather) ? 0 : 5;

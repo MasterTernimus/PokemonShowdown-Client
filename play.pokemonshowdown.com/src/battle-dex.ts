@@ -149768,8 +149768,8 @@ Object.assign(CUSTOM_MOVE_UPDATES, {
 			"protect": 1,
 			"mirror": 1,
 		},
-		"desc": "Heather's move. Uses higher staged Attack or Sp. Atk with matching defense (Special on ties). After a hit, clears own-side entry hazards. Bypasses accuracy checks in Strong Winds. Clears fields that existing blowing moves clear. After successful HP or Substitute damage while the user survives, removes the active Aura once per whole move, preserving the underlying field. With no Aura, retains its normal field eligibility and transformations. Misses, protection and immunity do not clear it. Does not prevent later Auras. Additional field effects: Mountain or Snowy Mountain: a damaging hit creates 3-turn Tailwind if absent, without refresh or extension. Opposing HP damage also frees the user from binding.",
-		"shortDesc": "Adaptive; clears own hazards. Mountains: 3-turn Tailwind if absent.",
+		"desc": "Heather's move. Uses higher staged Attack or Sp. Atk with matching defense (Special on ties). After a hit, clears own-side entry hazards. Bypasses accuracy checks in Strong Winds. Clears fields that existing blowing moves clear. After successful HP or Substitute damage while the user survives, removes the active Aura once per whole move, preserving the underlying field. With no Aura, retains its normal field eligibility and transformations. Misses, protection and immunity do not clear it. Does not prevent later Auras. Additional field effects: A hit starts 3 turns of Strong Winds on Mountain, Snowy Mountain, Volcanic Top or Sky Field. On Mountain and Snowy Mountain it also starts 3 turns of Tailwind and frees the user from binding on direct HP damage. Existing timers stay unchanged.",
+		"shortDesc": "Adaptive. Clears own hazards. Field bonuses include 3-turn Strong Winds and Tailwind.",
 		"hasSheerForceBoost": false,
 		"signatureCharacters": [
 			"heather",
