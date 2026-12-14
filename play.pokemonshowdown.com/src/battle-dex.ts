@@ -132508,8 +132508,8 @@ const CUSTOM_SHARED_PASSIVE_DESCRIPTIONS: {[id: string]: {passive: string; desc:
 	},
 	"royalsun": {
 		"passive": "flamebody",
-		"shortDesc": "Drought + Supreme Overlord.",
-		"desc": "Summons sun for 5 turns, or 8 with Heat Rock. Each fainted ally adds 10% move power, capped at 5 after Free-for-All doubles the effective count, for at most 1.5x power. At 2 fallen allies, gains Infiltrator; at 4, flinch immunity; at 5, Magic Guard and a one-time +1 Attack and Sp. Atk.",
+		"shortDesc": "Drought + Supreme Overlord. Sunny Fire hits and Pride Roar charge team healing.",
+		"desc": "Summons sun for 5 turns, or 8 with Heat Rock. Each fainted ally adds 10% move power, capped at 5 after Free-for-All doubles the effective count, for at most 1.5x power. At 2 fallen allies, gains Infiltrator; at 4, flinch immunity; at 5, Magic Guard and a one-time +1 Attack and Sp. Atk. In sunlight, Fire attacks and Pride Roar advance the cycle once per foe damaged. The first heals the user by 1/16 max HP. The second readies High Noon. The next qualifying attack cures the user and its active allies of major status and restores 1/8 of their own max HP. Releasing High Noon with Pride Roar also lowers each damaged foe’s higher Attack or Sp. Atk by 1. Switching banks progress.",
 	},
 	"inversion": {
 		"passive": "contrary",
@@ -142768,8 +142768,8 @@ Object.assign(CUSTOM_ABILITY_UPDATES, {
 		"name": "Royal Sun",
 		"num": 10142,
 		"gen": 9,
-		"desc": "Summons sun for 5 turns, or 8 with Heat Rock. Each fainted ally adds 10% move power, capped at 5 after Free-for-All doubles the effective count, for at most 1.5x power. At 2 fallen allies, gains Infiltrator; at 4, flinch immunity; at 5, Magic Guard and a one-time +1 Attack and Sp. Atk. In sunlight a Fire attack advances the cycle once per foe damaged. The first heals the user by 1/16 max HP. The second readies High Noon. The third cures the user and its active allies of major status and restores 1/8 of their own max HP. Switching banks progress.",
-		"shortDesc": "Drought + Supreme Overlord. Fire hits in sun build High Noon to heal the pride.",
+		"desc": "Summons sun for 5 turns, or 8 with Heat Rock. Each fainted ally adds 10% move power, capped at 5 after Free-for-All doubles the effective count, for at most 1.5x power. At 2 fallen allies, gains Infiltrator; at 4, flinch immunity; at 5, Magic Guard and a one-time +1 Attack and Sp. Atk. In sunlight, Fire attacks and Pride Roar advance the cycle once per foe damaged. The first heals the user by 1/16 max HP. The second readies High Noon. The next qualifying attack cures the user and its active allies of major status and restores 1/8 of their own max HP. Releasing High Noon with Pride Roar also lowers each damaged foe’s higher Attack or Sp. Atk by 1. Switching banks progress.",
+		"shortDesc": "Drought + Supreme Overlord. Sunny Fire hits and Pride Roar charge team healing.",
 		"rating": 4.5,
 		"flags": {},
 		"isNonstandard": null,
@@ -147298,8 +147298,8 @@ Object.assign(CUSTOM_ABILITY_UPDATES, {
 		"name": "Wraith Procession",
 		"num": 11984,
 		"gen": 9,
-		"desc": "Hisuian Typhlosion turns Infernal Parade into Lantern Wake. Fire or Ghost attacks that damage an opposing Pokémon build one charge per foe per move. The first charge heals 1/16 max HP. At two charges, the next Lantern Wake that damages a foe spends both to heal 1/4 max HP. Switching banks charges. On entry and opposing switch-ins, reveals foes' Illusions and a super-effective or OHKO move. Takes 25% less damage from the latest warned move until switching out, excluding OHKO moves. On Psychic Terrain, gains +2 Sp. Atk for each foe with no threat. Includes Anticipation. Opposing attacks deal 10% less damage. Remembers each opposing move that hits the holder for the rest of the battle, including across switches. Once per turn, a repeat attack deals half damage and heals 1/4 max HP if the holder survives. The first repeat of a remembered attack after switching back in heals 1/8 instead. A repeat targeted status move is blocked without healing. Each multihit attack counts as one use. Against Ultra Ego and Ultra Instinct, the holder ignores their matchup damage bonuses, protection and positive stat stages they grant. Ultra ability bypass cannot stop the Stars.",
-		"shortDesc": "Misaligned Stars. Fire/Ghost hits charge Lantern Wake, which restores 1/4 max HP when ready.",
+		"desc": "Hisuian Typhlosion turns Infernal Parade into Lantern Wake. Fire or Ghost attacks build one charge per foe damaged. The first charge heals 1/16 max HP. Hitting a burned foe or burning one with that attack fills both charges. Switching keeps them. At full charge, Lantern Wake has 90 power and a 100% burn chance. Damaging a foe spends both charges and heals 1/4 max HP. On entry and opposing switch-ins, reveals foes' Illusions and a super-effective or OHKO move. Takes 25% less damage from the latest warned move until switching out, excluding OHKO moves. On Psychic Terrain, gains +2 Sp. Atk for each foe with no threat. Includes Anticipation. Opposing attacks deal 10% less damage. Remembers each opposing move that hits the holder for the rest of the battle, including across switches. Once per turn, a repeat attack deals half damage and heals 1/4 max HP if the holder survives. The first repeat of a remembered attack after switching back in heals 1/8 instead. A repeat targeted status move is blocked without healing. Each multihit attack counts as one use. Against Ultra Ego and Ultra Instinct, the holder ignores their matchup damage bonuses, protection and positive stat stages they grant. Ultra ability bypass cannot stop the Stars.",
+		"shortDesc": "Misaligned Stars. Fire/Ghost hits charge Lantern Wake. Burns fill it faster.",
 		"rating": 4,
 		"flags": {},
 		"isNonstandard": null,
@@ -162718,8 +162718,8 @@ Object.assign(CUSTOM_MOVE_UPDATES, {
 			"adaptivecategory": 1,
 			"megasignature": 1,
 		},
-		"desc": "Uses the higher of the user's Attack and Sp. Atk. Wraith Procession turns Infernal Parade into this 70-power adaptive Ghost move. Keeps Infernal Parade’s burn chance, status bonus and field effects. At full charge, damaging a foe heals the user by 1/4 max HP.",
-		"shortDesc": "Adaptive. Adaptive Infernal Parade. At full charge a hit restores 1/4 max HP.",
+		"desc": "Uses the higher of the user's Attack and Sp. Atk. With Wraith Procession, Infernal Parade becomes Lantern Wake. It has 70 power and a 30% burn chance. At full charge it has 90 power, a 100% burn chance and heals 1/4 max HP on hit. Power doubles against a statused target. Infernal Parade’s field effects still apply.",
+		"shortDesc": "Adaptive. Doubles against status. Charged hits have 90 power, burn and heal 1/4 HP.",
 		"secondaries": [
 			{
 				"chance": 30,
@@ -167727,7 +167727,7 @@ Object.assign(CUSTOM_MOVE_UPDATES, {
 		"num": 33277,
 		"type": "Normal",
 		"category": "Special",
-		"basePower": 100,
+		"basePower": 95,
 		"accuracy": 100,
 		"critRatio": 1,
 		"pp": 10,
@@ -167742,8 +167742,8 @@ Object.assign(CUSTOM_MOVE_UPDATES, {
 			"adaptivecategory": 1,
 			"megasignature": 1,
 		},
-		"desc": "Uses the higher of the user's Attack and Sp. Atk. 100 power. The first damaging use in sunlight each entry lowers each damaged foe’s higher Attack or Sp. Atk by one stage (Sp. Atk on ties). That drop also clears the same negative stage from one adjacent ally.",
-		"shortDesc": "Adaptive. 100 power. The first damaging use in sunlight each entry lowers each damaged foe’s higher Attack or Sp. Atk by one stage (Sp. Atk on ties). That drop also clears the same negative stage from one adjacent ally.",
+		"desc": "Uses the higher of the user's Attack and Sp. Atk. 95 power. In sun, charges High Noon. Releasing High Noon lowers each damaged foe’s higher Attack or Sp. Atk by 1. Ties favor Sp. Atk.",
+		"shortDesc": "Adaptive. 95 power. In sun, charges High Noon. Releasing High Noon lowers each damaged foe’s higher Attack or Sp. Atk by 1. Ties favor Sp. Atk.",
 		"hasSheerForceBoost": false,
 	},
 	"prismaticlaser": {
@@ -204497,6 +204497,9 @@ const ABILITY_GUIDES: Record<string, {summary: string, points?: string[]}> = {
 	},
 	"insight": {
 		"summary": "Land physical and special hits to charge a 1.5× attack and halve one incoming attack.",
+		"points": [
+			"∞ appears when Limitless is ready. Hover to check whether the shield is still active.",
+		],
 	},
 	"mourningsnow": {
 		"summary": "Summons hail, heals in snow or hail and adds a 30% frostbite chance to attacks.",
@@ -204512,6 +204515,9 @@ const ABILITY_GUIDES: Record<string, {summary: string, points?: string[]}> = {
 	},
 	"coldlogic": {
 		"summary": "Scouts threats. Physical and special hits charge a 1.5× attack and a one-hit guard.",
+		"points": [
+			"Mega Metagross shows a light ∞ while charging and a filled ∞ when ready. Hover to check the shield.",
+		],
 	},
 	"tomeofavarice": {
 		"summary": "Remembers attacks, takes 30% less from them and can drain their PP.",
@@ -204523,7 +204529,19 @@ const ABILITY_GUIDES: Record<string, {summary: string, points?: string[]}> = {
 		"summary": "Once per entry, a Ghost hit cuts the next incoming attack’s damage by 25%.",
 	},
 	"wraithprocession": {
-		"summary": "Fire and Ghost hits charge Lantern Wake to restore ¼ HP.",
+		"summary": "Fire and Ghost hits charge Lantern Wake. Burns fill it faster. Release to burn and heal ¼ HP.",
+		"points": [
+			"✦ Lantern 1/2 means one charge. ✦ Lantern ready gives Lantern Wake 90 BP, a 100% burn chance and ¼ HP healing.",
+			"Each foe damaged adds one charge. The first heals 1/16 HP. Hitting a burned foe or burning one fills both.",
+			"Status doubles Lantern Wake’s power. Switching keeps your charges.",
+		],
+	},
+	"royalsun": {
+		"summary": "Starts sun. Fire hits and Pride Roar in sun charge a team cleanse and heal.",
+		"points": [
+			"☀ Pride 1/2 means one charge. ☀ High Noon is ready to heal the team. Release with Pride Roar to lower each damaged foe’s higher offense by 1.",
+			"After two charges, the next sunny Fire hit or Pride Roar cures status and heals ⅛ HP for your active side.",
+		],
 	},
 	"froststalker": {
 		"summary": "Ice and Dark hits charge Cold Snap to slow a foe and block healing.",
@@ -204559,6 +204577,9 @@ const ABILITY_GUIDES: Record<string, {summary: string, points?: string[]}> = {
 	},
 	"limitless": {
 		"summary": "Charge with physical and special hits to halve one incoming attack and strike at 1.5×.",
+		"points": [
+			"A filled ∞ means the 1.5× attack is ready. Hover to check the shield. Mega Metagross also shows a light ∞ while charging.",
+		],
 	},
 	"skyfold": {
 		"summary": "Cuts a ranged hit by 40%. Your next attack bypasses screens and defensive boosts.",

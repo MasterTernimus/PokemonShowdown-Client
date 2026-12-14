@@ -19,6 +19,19 @@ describe('Active aura and team power displays', () => {
 			stats: {atk: 100, def: 100, spa: 100, spd: 100, spe: 100}};
 		tips = new BattleTooltips(battle);
 	});
+	it('shows Lantern Wake at 70/90 power and doubles the correct value against status', () => {
+		const power = () => tips.getMoveBasePower(
+			Dex.moves.get('lanternwake'), 'Ghost', new ModifiableValue(battle, p, own), q
+		).value;
+		assert.equal(power(), 70);
+		q.status = 'brn';
+		assert.equal(power(), 140);
+		p.volatiles.lanternready = ['lanternready'];
+		assert.equal(power(), 180);
+		q.status = '';
+		assert.equal(power(), 90);
+		assert.equal(Dex.moves.get('lanternwake').basePower, 70);
+	});
 	afterEach(() => battle.destroy());
 	it('shows Seasonal Stride at 1.2x without restoring the removed kick bonus', () => {
 		own.passives = ['seasonalstride'];

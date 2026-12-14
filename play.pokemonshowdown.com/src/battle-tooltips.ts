@@ -2645,6 +2645,8 @@ class BattleTooltips {
 			if (move.flags.megasignature && category === 'Special') move = {...move, overrideOffensiveStat: undefined};
 		}
 		if (move.id === 'ancestralwrath') moveType = this.ancestralWrathType(pokemon, serverPokemon, target);
+		const lantern = move.id === 'lanternwake' || (move.id === 'infernalparade' && move.name === 'Lantern Wake');
+		if (lantern && pokemon.volatiles.lanternready) move = {...move, basePower: 90};
 		if (move.id === 'greedgospel') moveType = this.greedGospelType(serverPokemon, target);
 		const fieldPower = (window as any).BattleFieldTooltips?.preview(this.battle,
 			{...move, type: moveType, midnightGround: move.type === 'Ground' && this.battle.hasPseudoWeather('Midnight Zone Terrain')},
@@ -2751,7 +2753,8 @@ class BattleTooltips {
 			if (knownCondition || (!fieldPower && this.battle.hasPseudoWeather('Infernal Eclipse Terrain'))) {
 				value.modify(2, move.name);
 			}
-		} else if (['infernalparade', 'irritation'].includes(move.id) && target?.status) {
+		} else if ((lantern || ['infernalparade', 'irritation'].includes(move.id)) &&
+			(target?.status || (lantern && target?.hasKnownAbilityEffect('comatose' as ID)))) {
 			value.modify(2, move.name + ' + status');
 		}
 		if (move.id === 'multiattack' && value.tryAbility('Adaptive Arsenal')) {

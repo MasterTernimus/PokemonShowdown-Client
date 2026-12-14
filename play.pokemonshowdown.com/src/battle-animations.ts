@@ -1945,7 +1945,7 @@ const pressurePayoffs = {
 	faultlineready: 'Next Ground, Dragon or slicing hit — Remove screens, lower Defense by one stage and heal 1/8 HP.',
 	envyready: 'Void Volley steals one offensive stage, or lowers Sp. Atk if neither offense is boosted.',
 	knellready: 'Witch Moon blocks healing for three turns and heals its user by 1/8.',
-	lanternready: 'Land Lantern Wake to recover 1/4 max HP.',
+	lanternready: 'Lantern Wake has 90 BP (180 vs. status), a 100% burn chance and heals ¼ HP on hit.',
 	plasmacoreready: 'The next Fire or Electric attack gains 30% power. After discharge, Airborne boosts Electric attacks by 20%, then Landing boosts the next Fire attack by 30%.',
 	bloodwakeready: 'At full charge, flinches fail. The next bite calls 5 turns of rain on hit. For 2 turns afterward, bites heal 1/4 of damage dealt to foes.',
 	calderaready: 'Anchored and takes 25% less Water damage. A Fire or Ground hit calls 5 turns of sun and heals 1/8 HP. Physical attacks deal 25% less for 2 turns afterward.',
@@ -1954,7 +1954,8 @@ const pressurePayoffs = {
 	wardready: 'The next Psychic hit heals the active team by 1/8 HP and sets Reflect for 3 turns if absent.',
 	fractureready: 'The next Psychic hit breaks Light Screen and Aurora Veil and lowers both defenses by one stage after damage.',
 	illomenready: 'The next bite, slice or Razor Wind applies Embargo for 2 turns and schedules a 60 BP Steel hit of the same category. A KO or existing delayed attack saves the charge.',
-	highnoonready: 'The next sunny Fire hit cures major status and heals the active team by 1/8.',
+	highnoonready: 'In sun, a Fire hit or Pride Roar cures status and heals the active team by ⅛ HP. ' +
+		'Pride Roar also lowers each damaged foe’s higher Attack or Sp. Atk by 1.',
 	forgeready: 'The next Fire or Fighting hit restores 1 lost stage each of Atk, Def, Sp. Def and Speed after the move. Tempered Hide then cuts damage from the next opposing attack by 30%.',
 	jetstreamready: 'Your next Flying or Dragon attack ignores screens. On damage, lower all foes’ Attack by 1 and start 2 turns of Tailwind if absent. Starting Tailwind calls Strong Winds for 6 turns on Mountain, Snowy Mountain or Volcanic Top, or 8 on Sky Field. In Strong Winds, these attacks ignore defensive boosts.',
 	seismicready: 'The next sound hit breaks screens and cuts damage from the next opposing attack by 25%, including all its hits.',
@@ -1979,12 +1980,14 @@ function immutableBadge(pokemon: Pokemon) {
 	return pressureBadge('steel', '◈', 'Immutable', 'Takes 20% less attack damage while all stat stages are zero. Self-inflicted drops disable this guard. Divine Favor bypasses it.');
 }
 
-function pressureBadge(theme: string, icon: string, label: string, help: string, ready = false, next = '') {
+function pressureBadge(
+	theme: string, icon: string, label: string, help: string, ready = false, next = '', iconOnly = false
+) {
 	const escape = (text: string) => text.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
 	return '<button type="button" class="pressure-badge has-tooltip pressure-' + theme + (ready ? ' pressure-ready' : '') +
 		'" data-tooltip="pressure" data-ownheight="1" data-label="' + escape(label) + '" data-next="' + escape(next) +
 		'" data-help="' + escape(help) + '" aria-label="' + escape([label, next, help].filter(Boolean).join(' ')) +
-		'"><b aria-hidden="true">' + icon + '</b> ' + escape(label) + '</button> ';
+		'"><b aria-hidden="true">' + icon + '</b>' + (iconOnly ? '' : ' ' + escape(label)) + '</button> ';
 }
 
 /** Replays carry only the phase and percentages. Never infer hidden HP or ability information. */
@@ -2318,14 +2321,13 @@ export class PokemonSprite extends Sprite {
 			pressurePayoffs.forbiddenknowledgeready, false, 'Take damage from a new opposing move to finish charging.'),
 		forbiddenknowledgeready: pressureBadge('shadow', '◈', 'Knowledge ready',
 			pressurePayoffs.forbiddenknowledgeready, true),
-		limitlessphysical: pressureBadge('mind', '∞', 'Physical 1/2',
-			pressurePayoffs.limitlessready, false, 'Land a special attack to activate Infinity and finish charging.'),
-		limitlessspecial: pressureBadge('mind', '∞', 'Special 1/2',
-			pressurePayoffs.limitlessready, false, 'Land a physical attack to activate Infinity and finish charging.'),
+		// Partial charges are hidden by default. Mega Metagross has a single shared icon.
+		limitlessphysical: null,
+		limitlessspecial: null,
 		infinityready: pressureBadge('mind', '∞', 'Infinity', pressurePayoffs.limitlessready, true,
-			'Before release, halve one incoming attack, including every hit.'),
-		limitlessready: pressureBadge('mind', '∞', 'Limitless ready',
-			pressurePayoffs.limitlessready, true, 'Infinity spent.'),
+			'Before release, halve one incoming attack, including every hit.', true),
+		limitlessready: pressureBadge('mind', '∞', 'Limitless ready · Infinity spent',
+			pressurePayoffs.limitlessready, true, '', true),
 		shrineslice: pressureBadge('forge', '✦', 'Shrine 1/2', pressurePayoffs.shrineready, false, 'Land a non-slicing attack.'),
 		shrineother: pressureBadge('forge', '✦', 'Shrine 1/2', pressurePayoffs.shrineready, false, 'Land a slicing attack.'),
 		shrineready: pressureBadge('forge', '✦', 'Shrine ready', pressurePayoffs.shrineready, true),
@@ -2384,7 +2386,7 @@ export class PokemonSprite extends Sprite {
 			pressurePayoffs.knellready, false, 'Another Ghost or Fairy hit readies Witch Moon.'),
 		knellready: pressureBadge('mind', '♪', 'Knell ready', pressurePayoffs.knellready, true),
 		lanterncharge: pressureBadge('forge', '✦', 'Lantern 1/2',
-			pressurePayoffs.lanternready, false, 'Another Fire or Ghost hit readies Lantern Wake.'),
+			pressurePayoffs.lanternready, false, 'Another Fire or Ghost hit readies Lantern Wake. Burns fill both charges.'),
 		lanternready: pressureBadge('forge', '✦', 'Lantern ready', pressurePayoffs.lanternready, true),
 		plasmacharge: pressureBadge('plasma', '⚡', 'Plasma 1/2',
 			pressurePayoffs.plasmacoreready, false, 'One more Fire or Electric target readies the core.'),
@@ -2429,7 +2431,7 @@ export class PokemonSprite extends Sprite {
 			pressurePayoffs.illomenready, false, 'Another bite, slice or Razor Wind hit readies the omen.'),
 		illomenready: pressureBadge('shadow', '☾', 'Ill Omen ready', pressurePayoffs.illomenready, true),
 		pridecharge: pressureBadge('sun', '☀', 'Pride 1/2',
-			pressurePayoffs.highnoonready, false, 'Damage another foe with Fire in sunlight to ready High Noon. Each foe counts once per move.'),
+			pressurePayoffs.highnoonready, false, 'In sun, one more Fire hit or Pride Roar will ready High Noon.'),
 		highnoonready: pressureBadge('sun', '☀', 'High Noon', pressurePayoffs.highnoonready, true),
 		forgecharge: pressureBadge('forge', '◆', 'Forge 1/2',
 			'At full charge, recoil stops and Furnace Crash has at least 100 BP. ' + pressurePayoffs.forgeready,
@@ -3567,7 +3569,7 @@ export class PokemonSprite extends Sprite {
 				status += '<span class="bad" title="Binding ends after turn ' + expiry + '. Normal escape effects still apply.">' + BattleLog.escapeHTML(Dex.moves.get(i).name) + ' (ends T' + expiry + ')</span> ';
 				continue;
 			}
-		status += PokemonSprite.getEffectTag(i);
+		status += PokemonSprite.getEffectTag(i, pokemon);
 		}
 		for (let i in pokemon.turnstatuses) {
 			if (i === 'roost' && !pokemon.getTypeList().includes('Flying')) continue;
@@ -3586,7 +3588,10 @@ export class PokemonSprite extends Sprite {
 			' Caps at +3. Switching clears the boost.', layers === 3);
 	}
 
-	private static getEffectTag(id: string) {
+	private static getEffectTag(id: string, pokemon?: Pokemon) {
+		if ((id === 'limitlessphysical' || id === 'limitlessspecial') && pokemon?.getSpecies().id === 'metagrossmega') {
+			return pressureBadge('mind', '∞', 'Limitless', 'Charging. Infinity is not active yet.', false, '', true);
+		}
 		let effect = PokemonSprite.statusTable[id];
 		if (typeof effect === 'string') return effect;
 		if (effect === null) return PokemonSprite.statusTable[id] = '';

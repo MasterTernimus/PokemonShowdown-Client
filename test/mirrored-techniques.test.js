@@ -3,9 +3,10 @@
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
 require('./battle.test');
-const badges = new Function('$', 'window',
+const Sprite = new Function('$', 'window',
 	fs.readFileSync('play.pokemonshowdown.com/js/battle-animations.js', 'utf8') +
-	'\nreturn PokemonSprite.statusTable;')({easing: {}}, {});
+	'\nreturn PokemonSprite;')({easing: {}}, {});
+const badges = Sprite.statusTable;
 
 describe('New Mega meters and mirrored techniques', () => {
 	for (const [ability, title, effect] of [
@@ -38,13 +39,36 @@ describe('New Mega meters and mirrored techniques', () => {
 			assert.match(Dex.abilities.get(id).desc, /Infinity/);
 		}
 	});
-	it('shows the missing hit type and whether Infinity has been spent', () => {
+	it('shows a single light infinity symbol for either first hit on Mega Metagross only', () => {
+		const holder = id => ({getSpecies: () => Dex.species.get(id)});
+		const mega = holder('metagrossmega');
+		const charging = Sprite.getEffectTag('limitlessphysical', mega);
+		assert.equal(charging.replace(/<[^>]+>/g, '').trim(), '∞');
+		assert.match(charging, /Charging/);
+		assert.doesNotMatch(charging, /pressure-ready|physical|special|1\/2/i);
+		for (const id of ['metagross', 'lucariomega', 'wyrdeer']) {
+			assert.equal(Sprite.getEffectTag('limitlessphysical', holder(id)), '');
+			assert.equal(Sprite.getEffectTag('limitlessspecial', holder(id)), '');
+		}
+		assert.equal(Sprite.getEffectTag('limitlessspecial', mega), charging);
+		assert.match(Sprite.getEffectTag('infinityready', mega), /pressure-ready/);
+	});
+	it('hides progress by default and shows only the infinity symbol when ready', () => {
+		for (const id of ['limitlessphysical', 'limitlessspecial']) {
+			assert.equal(Sprite.getEffectTag(id), '');
+		}
+		for (const id of ['infinityready', 'limitlessready']) {
+			const tag = Sprite.getEffectTag(id);
+			assert.equal(tag.replace(/<[^>]+>/g, '').trim(), '∞');
+			assert.match(tag, /aria-label="[^"]*50%/);
+			assert.match(tag, /data-tooltip="pressure"/);
+		}
+		assert.match(Sprite.getEffectTag('infinityready'), /halve one incoming/);
+		assert.match(Sprite.getEffectTag('limitlessready'), /Infinity spent/);
+	});
+	it('keeps the other mirrored technique indicators intact', () => {
 		assert(Dex.getAbilityEffects('limitless').has('convergence'));
 		assert.match(Dex.abilities.get('malevolentshrine').desc, /Substitute/);
-		assert.match(badges.limitlessphysical, /special attack/);
-		assert.match(badges.limitlessspecial, /physical attack/);
-		assert.match(badges.infinityready, /halve one incoming/);
-		assert.match(badges.limitlessready, /Infinity spent/);
 		assert.match(badges.shrineslice, /non-slicing attack/);
 		assert.match(badges.shrineother, /a slicing attack/);
 		assert.match(badges.shrineready, /50% more damage/);
