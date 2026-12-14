@@ -26,8 +26,11 @@ const stats = {native: 0, babel: 0, reused: 0};
 
 // Use the native emitter only for the explicitly selected large catalogs.
 // Other files retain Babel's established JSX and class transformations.
-function transformCatalog(input, src, opts) {
-  const swc = require('@swc/core');
+function stripModuleSyntax(input, swc) {
+  // Most of the Dex is data. Avoid materializing its entire SWC syntax tree
+  // in JS just to find zero module declarations. "export(" is a method name
+  // in the team exporter, and import(...) is a dynamic expression.
+  if (!/\b(?:import|export)\b(?!\s*\()/.test(input)) return input;
   const program = swc.parseSync(input, {syntax: 'typescript'});
   // Remove only top-level module syntax, preserving line/column positions.
   // Passing source text avoids serializing the full catalog AST back to Rust.
@@ -39,7 +42,12 @@ function transformCatalog(input, src, opts) {
   }).map(([start, end]) => [bytes.subarray(0, start).toString().length, bytes.subarray(0, end).toString().length]);
   let script = input;
   for (const [start, end] of ranges.reverse()) script = script.slice(0, start) + script.slice(start, end).replace(/[^\r\n]/g, ' ') + script.slice(end);
-  const result = swc.transformSync(script, {
+  return script;
+}
+
+function transformCatalog(input, src, opts) {
+  const swc = require('@swc/core');
+  const result = swc.transformSync(stripModuleSyntax(input, swc), {
     filename: src, configFile: false, swcrc: false,
     sourceMaps: !!opts.sourceMaps, minify: !!opts.compact,
     jsc: {parser: {syntax: 'typescript'}, target: 'es3', loose: true},
@@ -56,8 +64,33 @@ function transformCatalog(input, src, opts) {
   return {code: result.code, map};
 }
 
-// Large generated JSON catalogs contain no executable TypeScript. Keep them out
-// of Babel's AST traversal and source-map generation, then restore their values.
+// Generated TypeScript tables often have trailing commas. Only strip them
+// outside strings, after a value (never an array hole), for JSON validation.
+function isDataLiteral(literal, allowTrailingComma) {
+  const json = !allowTrailingComma ? literal : literal.replace(/"(?:[^"\\]|\\.)*"|,(?=\s*[}\]])/g, (token, index) => {
+    if (token !== ',') return token;
+    let i = index - 1;
+    while (i >= 0 && /\s/.test(literal[i])) i--;
+    return /[,\[{]/.test(literal[i]) ? ',' : '';
+  });
+  try { JSON.parse(json); return true; } catch { return false; }
+}
+
+// Emit one data table at a time without building a source map for every
+// property. Use the same native printer for escaping and legacy JS syntax.
+function compactTable(literal) {
+  const result = require('@swc/core').transformSync('var table=' + literal + ';', {
+    configFile: false, swcrc: false, minify: true, sourceMaps: false,
+    jsc: {target: 'es3', loose: true},
+  });
+  if (!result.code.startsWith('var table=') || !result.code.endsWith(';')) {
+    throw new Error('Unexpected native catalog output');
+  }
+  return result.code.slice('var table='.length, -1);
+}
+
+// Large generated catalogs contain no executable TypeScript. Keep them out
+// of the module transform and source-map generation, then restore their values.
 function transformFile(src, opts) {
   const {fastFiles, ...transformOptions} = opts;
   const fast = (fastFiles || []).includes(path.basename(src));
@@ -65,8 +98,10 @@ function transformFile(src, opts) {
   delete options.incremental;
   delete options.sourceFileName;
   const input = fs.readFileSync(src, 'utf8');
-  const key = currentBuildContext + path.resolve(src) + fast + JSON.stringify(options) + input;
+  const key = currentBuildContext + path.resolve(src) + fast + JSON.stringify(options) +
+    crypto.createHash('sha256').update(input).digest('hex');
   if (transformedFiles.has(key)) { stats.reused++; return transformedFiles.get(key); }
+  if (fast) console.log('  Compiling ' + path.basename(src));
   const catalogs = [];
   const candidates = /^(?:\b(?:const|let|var)\s+[A-Z_][A-Z_0-9]*[^=\r\n]*=\s*|Object\.(?:assign|entries)\(\s*(?:[A-Z_][A-Z_0-9]*\s*,\s*)?)(?=[{\[])/gm;
   let masked = '', cursor = 0, match;
@@ -82,10 +117,10 @@ function transformFile(src, opts) {
     }
     const literal = input.slice(start, end);
     if (literal.length < 16384) continue;
-    try { JSON.parse(literal); } catch { continue; }
+    if (depth !== 0 || !isDataLiteral(literal, fast && opts.compact)) continue;
     const token = '__PS_RAW_CATALOG_' + catalogs.length + '__';
     if (input.includes(token)) throw new Error('Reserved catalog token in ' + src);
-    catalogs.push(literal);
+    catalogs.push(fast && opts.compact ? compactTable(literal) : literal);
     masked += input.slice(cursor, start) + token;
     cursor = end;
     candidates.lastIndex = end;

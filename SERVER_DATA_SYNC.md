@@ -32,6 +32,10 @@ Sprite metadata (`data/pokedex-mini.js` and `data/pokedex-mini-bw.js`) is genera
 
 ## Compiler performance
 
+The client build prints the current compilation stage and peak process memory (RSS in MiB). The update subprocess defaults to a 256 MiB V8 old-space limit so garbage collection runs between large transforms. Native SWC, source maps and buffers use additional memory. An explicit old-space limit in `NODE_OPTIONS` takes precedence.
+
+The compiler processes large generated data tables separately, including TypeScript tables with trailing commas. It omits maps for files with extracted tables and preserves mapping offsets for later files in the bundle. To check a local paired release, run `npm run build:dev`. If the server cache is absent, the update step can read the formatter from `../server` when its HEAD matches the sync manifest. An explicit `PS_SERVER_SOURCE` always wins. Release preparation still requires the approved source path.
+
 The build uses the pinned `@swc/core` native compiler for the two large Dex and move-animation catalogs, preserving ES3 output and browser-global declarations. Other files continue using Babel. `node build` installs missing compiler packages using the existing dependency-install step; do not omit npm's platform-specific optional packages when installing SWC.
 
 The compilation summary reports native, Babel and reused transformations. A rebuild that includes both catalogs should show `2 native`; an unchanged incremental build can correctly show zero for all three. Compiler or build-driver changes invalidate the timestamp shortcut so old generated output is rebuilt. Compare a full rebuild with a full rebuild when measuring performance—an incremental timing does not represent a fresh deployment.

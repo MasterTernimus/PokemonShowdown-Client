@@ -72,41 +72,40 @@ ${AUTOCONFIG_END}`;
  * Compile TS files
  *********************************************************/
 
-	process.stdout.write("Compiling TS files... ");
+	console.log("Compiling TS files...");
+
+	// A paired release checkout may already have the pinned server beside it.
+	// Never replace an explicit source or mix revisions with an existing cache.
+	const formatter = 'server/chat-formatter.ts';
+	let serverDir = process.env.PS_SERVER_SOURCE || 'caches/PokemonShowdown-Reborn';
+	if (!process.env.PS_SERVER_SOURCE && !fs.existsSync(serverDir) && fs.existsSync('../server/.git')) {
+		const head = child_process.execFileSync('git', ['rev-parse', 'HEAD'], {cwd: '../server', encoding: 'utf8'}).trim();
+		if (head === require('../server-data-sync-manifest.json').sourceHead) serverDir = '../server';
+	}
+	const chatFormatter = path.join(serverDir, formatter);
+	if (!fs.existsSync(chatFormatter)) {
+		throw new Error('Missing ' + chatFormatter + '. Set PS_SERVER_SOURCE to the approved server checkout.');
+	}
 
 	let compileStartTime = process.hrtime();
 	let compiledFiles = 0;
 
 	// Babel can't find babelrc if we try to compile stuff in caches/pokemon-showdown/ fsr
-	let compileOpts = Object.assign(eval('(' + fs.readFileSync('.babelrc') + ')'), {
+	const compileOpts = Object.assign(eval('(' + fs.readFileSync('.babelrc') + ')'), {
 		babelrc: false,
 		incremental: true,
 		fastFiles: ['battle-dex.ts', 'battle-animations-moves.ts'],
-		ignore: ['play.pokemonshowdown.com/src/battle-animations.js', 'play.pokemonshowdown.com/src/battle-animations-moves.js'],
 	});
-	if (process.argv[2] === 'full' || !fs.existsSync('play.pokemonshowdown.com/js/server/chat-formatter.js')) {
-		delete compileOpts.ignore;
-		compiler.compileToDir(
-			[path.join(process.env.PS_SERVER_SOURCE || 'caches/PokemonShowdown-Reborn', 'server/chat-formatter.ts')],
-			'play.pokemonshowdown.com/js/server/',
-			compileOpts
-		);
-	} else {
-		try {
-			fs.statSync('play.pokemonshowdown.com/data/graphics.js');
-			// graphics.js exists, recompile it
-			delete compileOpts.ignore;
-		} catch (e) {
-			if (e.code !== 'ENOENT') throw e;
-			// A clean checkout must create graphics before fingerprinting templates.
-			delete compileOpts.ignore;
-		}
-	}
+	delete compileOpts.ignore;
+	console.log('  Checking chat formatter and client sources');
+	compiledFiles += compiler.compileToDir([chatFormatter], 'play.pokemonshowdown.com/js/server/', compileOpts);
 
 	compiledFiles += compiler.compileToDir(`play.pokemonshowdown.com/src`, `play.pokemonshowdown.com/js`, compileOpts);
 
+	console.log('  Checking replay sources');
 	compiledFiles += compiler.compileToDir(`replay.pokemonshowdown.com/src`, `replay.pokemonshowdown.com/js`, compileOpts);
 
+	console.log('  Bundling battledata.js');
 	compiledFiles += await compiler.compileToFile(
 		[
 			'play.pokemonshowdown.com/src/battle-field-rules.ts',
@@ -115,7 +114,7 @@ ${AUTOCONFIG_END}`;
 			'play.pokemonshowdown.com/src/battle-dex-data.ts',
 			'play.pokemonshowdown.com/src/battle-log.ts',
 			'play.pokemonshowdown.com/src/battle-log-misc.js',
-			path.join(process.env.PS_SERVER_SOURCE || 'caches/PokemonShowdown-Reborn', 'server/chat-formatter.ts'),
+			chatFormatter,
 			'play.pokemonshowdown.com/data/text.js',
 			'play.pokemonshowdown.com/src/battle-text-parser.ts',
 		],
@@ -123,18 +122,17 @@ ${AUTOCONFIG_END}`;
 		compileOpts
 	);
 
-	if (!compileOpts.ignore) {
-		compiledFiles += await compiler.compileToFile(
-			['play.pokemonshowdown.com/src/battle-animations.ts', 'play.pokemonshowdown.com/src/battle-animations-moves.ts'],
-			'play.pokemonshowdown.com/data/graphics.js',
-			compileOpts
-		);
-	}
+	console.log('  Bundling graphics.js');
+	compiledFiles += await compiler.compileToFile(
+		['play.pokemonshowdown.com/src/battle-animations.ts', 'play.pokemonshowdown.com/src/battle-animations-moves.ts'],
+		'play.pokemonshowdown.com/data/graphics.js',
+		compileOpts
+	);
 
 	const diff = process.hrtime(compileStartTime);
 	const compileStats = compiler.getStats();
 	console.log(
-		`(${compiledFiles} ${compiledFiles !== 1 ? "files" : "file"} in ${diff[0] + Math.round(diff[1] / 1e6) / 1e3}s; ${compileStats.native} native, ${compileStats.babel} Babel, ${compileStats.reused} reused) DONE`
+		`(${compiledFiles} ${compiledFiles !== 1 ? "files" : "file"} in ${diff[0] + Math.round(diff[1] / 1e6) / 1e3}s; ${compileStats.native} native, ${compileStats.babel} Babel, ${compileStats.reused} reused; peak RSS ${Math.round(process.resourceUsage().maxRSS / 1024)} MiB) DONE`
 	);
 
 	/*********************************************************

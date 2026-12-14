@@ -5,6 +5,41 @@ const compiler = require('../build-tools/compiler');
 const standard = {...eval('(' + fs.readFileSync('.babelrc', 'utf8') + ')'), babelrc: false};
 
 describe('Native catalog compiler', () => {
+ it('compiles generated trailing-comma tables without mapping every entry or changing strings', async () => {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'native-tables-'));
+  try {
+   const input = path.join(dir, 'table.ts'), output = path.join(dir, 'bundle.js');
+   const text = '♀ "quoted",} and ,] ' + 'a'.repeat(17000);
+   fs.writeFileSync(input, [
+    'const TABLE: any = {"data": [' + JSON.stringify(text) + ', 7,],};',
+    'Object.assign(TABLE, {"more": {"name": ' + JSON.stringify(text) + ',},});',
+    'class Exporter { export() { return TABLE; } }',
+    'globalThis.result = new Exporter().export();',
+   ].join('\n'));
+   await compiler.compileToFile(input, output, {...standard, fastFiles: ['table.ts']});
+   const code = fs.readFileSync(output, 'utf8');
+   assert(!code.includes('__PS_RAW_CATALOG_'));
+   assert(!code.includes('sourceMappingURL'));
+   const scope = {};
+   vm.runInNewContext(code, scope);
+   assert.deepEqual(JSON.parse(JSON.stringify(scope.result)), {data: [text, 7], more: {name: text}});
+  } finally {fs.rmSync(dir, {recursive: true, force: true});}
+ });
+ it('keeps executable tables and sparse arrays in the TypeScript transform', async () => {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'native-sparse-'));
+  try {
+   const input = path.join(dir, 'sparse.ts'), output = path.join(dir, 'bundle.js');
+   fs.writeFileSync(input, 'const TABLE = ["' + 'x'.repeat(17000) + '",,];\n' +
+    'const ACTIVE = {"text":"' + 'y'.repeat(17000) + '","call": (n: number) => n + 1,};\n' +
+    'globalThis.result = [TABLE.length, 1 in TABLE, ACTIVE.call(5)];');
+   await compiler.compileToFile(input, output, {...standard, fastFiles: ['sparse.ts']});
+   const code = fs.readFileSync(output, 'utf8');
+   assert(code.includes('sourceMappingURL'));
+   const scope = {};
+   vm.runInNewContext(code, scope);
+   assert.deepEqual(Array.from(scope.result), [2, false, 6]);
+  } finally {fs.rmSync(dir, {recursive: true, force: true});}
+ });
  it('matches Babel globals, closures, class fields, inheritance and module stripping', async () => {
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'native-catalog-'));
   try {
