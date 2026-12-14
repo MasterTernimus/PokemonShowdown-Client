@@ -3,16 +3,29 @@ const assert = require('assert').strict;
 const loadDex = require('./helpers/isolated-dex.cjs');
 describe('Approved Awakening dragon client data', () => {
 	const {Dex} = loadDex();
-	it('shows Rightful Exalt and both components on regular Salamence', () => {
+	it('shows all three Rightful Exalt components on regular Salamence', () => {
 		assert.equal(Dex.species.get('Salamence').abilities.H, 'Rightful Exalt');
+		assert.deepEqual([...Dex.species.get('Salamence').passives], ['moxie']);
 		const effects = Dex.getAbilityEffects('rightfulexalt');
 		assert(effects.has('serenegrace')); assert(effects.has('innerfocus'));
+		assert(effects.has('windpower'));
 		assert(/flinching/.test(Dex.abilities.get('rightfulexalt').desc));
 	});
-	it('shows Free Flight as Wind Power and Moxie, including passive component lookup', () => {
+	it('shows Chimecho’s new pressure rewards without the former components', () => {
+		for (const [id, retained, removed, reward] of [
+			['windchime', 'armorize', 'punkrock', 'Heal Bell'],
+			['hauntedchime', 'restorativechime', 'windpower', 'Light Screen and Mist'],
+		]) {
+			const effects = Dex.getAbilityEffects(id);
+			assert(effects.has(retained));
+			assert(!effects.has(removed));
+			assert(Dex.abilities.get(id).desc.includes(reward));
+		}
+	});
+	it('shows Free Flight as Moxie alone', () => {
 		const effects = Dex.getPassiveAbilityEffects('freeflight');
-		assert(effects.has('windpower')); assert(effects.has('moxie'));
-		assert(/Wind Power/.test(Dex.abilities.get('freeflight').desc));
+		assert(!effects.has('windpower')); assert(effects.has('moxie'));
+		assert(!/Wind Power/.test(Dex.abilities.get('freeflight').desc));
 		assert(!/can switch despite/.test(Dex.abilities.get('freeflight').desc));
 	});
 	it('shows Exalted Aether and preserves Hydreigon’s existing ability', () => {

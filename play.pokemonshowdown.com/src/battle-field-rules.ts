@@ -5625,15 +5625,6 @@ const BattleFieldMoveRules = {
 		base: {secondaries: [{chance: 100, boosts: {spa: -1}}], critRatio: 1},
 		uncertain: false,
 	},
-	snipeshot: {
-		onModifyMove(move) {
-			if (this.field.isTerrain('icyterrain')) {
-				move.types = [move.type, 'Ice'];
-			}
-		},
-		base: {critRatio: 2},
-		uncertain: false,
-	},
 	solarbeam: {
 		onModifyMove(move) {
 			if (this.field.isTerrain('starlightarenaterrain')) {
@@ -6632,84 +6623,6 @@ const BattleFieldMoveRules = {
 		uncertain: false,
 	},
 	chistrike: {
-		function(active, source, target) {
-			const result = modify?.call(this, active, source, target);
-			const move = active;
-			const field = this.field.terrain;
-			const aura = this.field.auraField;
-			const full = yangField(id, field);
-			move.yang = {
-				field,
-				aura,
-				startingHP: source.hp,
-				stage: this.field.flowerGardenStage(),
-				full,
-				eligible: full || (YangBonusAuras[id] || []).includes(aura),
-				seen: [],
-				hits: [],
-				once: false,
-				messages: [],
-			};
-			if (!move.yang.eligible) {
-				return result;
-			}
-			switch (id) {
-				case 'kaboom':
-					delete move.recoil;
-					break;
-				case 'chistrike':
-					move.ignoreNegativeOffensive = true;
-					break;
-				case 'gunkrock':
-					move.yangSecondaryTargets = [];
-					move.secondaries = move.secondaries?.map(s => ({...s, chance: 40}));
-					if (move.secondary) {
-						move.secondary = {...move.secondary, chance: 40};
-					}
-					break;
-				case 'queensgambit':
-					move.self = {boosts: move.category === 'Physical' ? {def: -1} : {spd: -1}};
-					break;
-				case 'crestcleave':
-					move.drain = [1, 2];
-					break;
-				case 'rocknroll':
-					move.boosts = {def: -2};
-					break;
-				case 'dragonrend':
-					move.ignoreScreens = true;
-					break;
-				case 'infernalrage':
-					move.yangSecondaryTargets = [];
-					move.yangPreserveField = full;
-					move.secondaries = [
-						...(move.secondaries || []),
-						{
-							chance: 30,
-							onHit(defender, attacker, effect) {
-								const attack = effect;
-								if (
-									defender.isAlly(attacker) ||
-									(defender.getMoveHitData(effect).damage || 0) <= 0 ||
-									attack.yang?.seen.includes(defender)
-								) {
-									return;
-								}
-								attack.yang?.seen.push(defender);
-								if (defender.trySetStatus('brn', attacker, effect)) {
-									message(
-										this,
-										attack,
-										'Charlotte\u2019s inferno left a searing brand!'
-									);
-								}
-							},
-						},
-					];
-					break;
-			}
-			return result;
-		},
 		onBasePower(bp, source, target) {
 			if (this.field.isTerrain('ashenbeachterrain')) {
 				return this.chainModify(
@@ -8470,6 +8383,104 @@ const BattleFieldMoveRules = {
 			return move.basePower;
 		},
 		base: {secondaries: [{chance: 30, status: 'brn'}], critRatio: 1},
+		uncertain: false,
+	},
+	fourfoldchi: {
+		function(active, source, target) {
+			const result = modify?.call(this, active, source, target);
+			const move = active;
+			const field = this.field.terrain;
+			const aura = this.field.auraField;
+			const full = yangField(id, field);
+			move.yang = {
+				field,
+				aura,
+				startingHP: source.hp,
+				stage: this.field.flowerGardenStage(),
+				full,
+				eligible: full || (YangBonusAuras[id] || []).includes(aura),
+				seen: [],
+				hits: [],
+				once: false,
+				messages: [],
+			};
+			if (!move.yang.eligible) {
+				return result;
+			}
+			switch (id) {
+				case 'kaboom':
+					delete move.recoil;
+					break;
+				case 'chistrike':
+					move.ignoreNegativeOffensive = true;
+					break;
+				case 'gunkrock':
+					move.yangSecondaryTargets = [];
+					move.secondaries = move.secondaries?.map(s => ({...s, chance: 40}));
+					if (move.secondary) {
+						move.secondary = {...move.secondary, chance: 40};
+					}
+					break;
+				case 'queensgambit':
+					move.self = {boosts: move.category === 'Physical' ? {def: -1} : {spd: -1}};
+					break;
+				case 'crestcleave':
+					move.drain = [1, 2];
+					break;
+				case 'rocknroll':
+					move.boosts = {def: -2};
+					break;
+				case 'dragonrend':
+					move.ignoreScreens = true;
+					break;
+				case 'infernalrage':
+					move.yangSecondaryTargets = [];
+					move.yangPreserveField = full;
+					move.secondaries = [
+						...(move.secondaries || []),
+						{
+							chance: 30,
+							onHit(defender, attacker, effect) {
+								const attack = effect;
+								if (
+									defender.isAlly(attacker) ||
+									(defender.getMoveHitData(effect).damage || 0) <= 0 ||
+									attack.yang?.seen.includes(defender)
+								) {
+									return;
+								}
+								attack.yang?.seen.push(defender);
+								if (defender.trySetStatus('brn', attacker, effect)) {
+									message(
+										this,
+										attack,
+										'Charlotte\u2019s inferno left a searing brand!'
+									);
+								}
+							},
+						},
+					];
+					break;
+			}
+			return result;
+		},
+		onBasePower(bp, source, target) {
+			if (this.field.isTerrain('ashenbeachterrain')) {
+				return this.chainModify(
+					adaptiveCycle.adaptiveFieldMultiplier(this, source, target, 1.3)
+				);
+			}
+		},
+		base: {critRatio: 1},
+		uncertain: false,
+	},
+	abyssshot: {
+		onModifyMove(move) {
+			if (this.field.isTerrain('icyterrain')) {
+				move.types = [move.type, 'Ice'];
+			}
+		},
+		base: {critRatio: 2},
 		uncertain: false,
 	},
 	graniteblast: {

@@ -38,6 +38,7 @@ describe('FFA protection indicators', () => {
 		assert.match(sprite.getEffectTag('jetstreamcharge'), /Land a Dragon hit.*Strong Winds/);
 		assert.match(sprite.getEffectTag('jetstreamdragoncharge'), /Land a Flying hit.*Strong Winds/);
 		assert.match(sprite.getEffectTag('jetstreamready'), /2 turns of Tailwind/);
+		assert.match(sprite.getEffectTag('jetstreamready'), /1.2× in Tailwind or 1.5× in Strong Winds/);
 	});
 	it('shows Forge perks, release and Tempered Hide on the holder', () => {
 		const battle = new Battle({debug: true, log: ['|gen|9', '|switch|p1a: Emboar|Emboar-Mega, L100|100/100',

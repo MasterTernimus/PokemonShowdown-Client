@@ -2108,7 +2108,8 @@ export class Battle {
 				const volatilesToCopy = ['focusenergy', 'gmaxchistrike', 'laserfocus'];
 				for (const volatile of volatilesToCopy) {
 					if (frompoke.volatiles[volatile]) {
-						poke.addVolatile(volatile as ID);
+						if (volatile === 'gmaxchistrike') poke.addVolatile(volatile as ID, frompoke.volatiles[volatile][1] || 1);
+						else poke.addVolatile(volatile as ID);
 					} else {
 						poke.removeVolatile(volatile as ID);
 					}
@@ -2926,6 +2927,11 @@ export class Battle {
 			}
 			if (!(effect.id === 'typechange' && poke.terastallized)) {
 				poke.addVolatile(effect.id);
+				if (effect.id === 'gmaxchistrike') {
+					const chi = poke.volatiles[effect.id];
+					chi[1] = Math.min(3, (chi[1] || 0) + 1);
+					this.scene.resultAnim(poke, 'Crit +' + chi[1], 'good');
+				}
 				if (/^projection(4|8|12|16|20|24|speed)$/.test(effect.id)) {
 					poke.volatiles[effect.id][1] = {turn: this.turn, frames: Number(kwArgs.speedframes) || 0};
 				}

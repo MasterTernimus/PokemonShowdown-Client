@@ -1892,9 +1892,24 @@ export class Sprite {
 
 // Charging and ready badges use the same payoff text.
 const pressurePayoffs = {
+	bedrockready: 'Next Ground or Steel hit — Set Reflect for 3 turns and lower one foe’s Speed by 1.',
+	feverready: 'Next Fire or Poison hit — Badly poison a healthy foe. Against a poisoned foe, block healing for 3 turns and heal 1/6 HP.',
+	pincerready: 'Next Dark, Poison, Bug or biting hit — Lower one foe’s Defense and Speed by 1 and recover 1/8 HP.',
+	kiaiready: 'Next Fighting or punching hit — Heal 1/8 HP and gain Laser Focus for your next attack.',
+	titanchiready: 'Next Fighting or punching hit — Set Reflect and Mist for 3 turns and recover 1/8 HP.',
+	dynamoready: 'Next Electric or Fighting hit — Paralyze one foe and set Light Screen for 3 turns.',
+	furnaceready: 'Next Fire or Fighting hit — Burn one foe and set Reflect for 3 turns.',
+	siegeready: 'Next Poison or Ground hit — Break opposing screens after damage and lower one foe’s Defense and Sp. Def by 1.',
+	regencyready: 'Next Poison or Ground hit — Heal the active team by 1/6 HP and set Mist for 3 turns.',
+	bloodwingready: 'Next Flying, Poison or draining hit — Poison one foe and heal 1/8 HP. Heal 1/4 instead if they are already poisoned.',
+	dewdropready: 'Next Dragon or Water hit — Heal the active team by 1/8 HP and set Safeguard for 3 turns.',
+	shellguardready: 'Next Dragon or Steel hit — Clear your stat drops and set Reflect for 3 turns.',
+	deadeyeready: 'Next Water or Dragon hit — Gain Laser Focus for your next attack.',
 	tempestready: 'Heal another 1/16 HP and call 5 turns of rain and Electric Aura where allowed. The field stays in place.',
 	hellfireready: 'Next Fire or Dark hit — Sun or hitting a burned foe fills both charges. The payoff burns the foe or heals 1/4 HP if already burned. Void Mega also accelerates in New World.',
 	stormfangready: 'Next Electric hit — Rain or hitting a paralyzed foe fills both charges. The payoff paralyzes the foe or heals 1/4 HP if already paralyzed.',
+	pealready: 'Next sound or Steel hit — Heal Bell cures party status, sets Safeguard and heals you by 1/8 max HP (1/4 if cured).',
+	requiemready: 'Next sound or Ghost hit — Set Light Screen and Mist for 3 turns to reduce special damage and block opposing stat drops.',
 	devotionready: 'Next Fairy or Psychic hit — Heal yourself and active allies by 1/8 max HP and set Safeguard for 3 turns.',
 	threefoldruinready: 'Next Dark or Dragon hit — Threefold Ruin removes Reflect, Light Screen and Aurora Veil after damage and Taunts one surviving foe for 2 turns.',
 	cosmicspinready: 'Next Water or Psychic hit — Cosmic Spin clears entry hazards on your side and raises Speed by 1 stage.',
@@ -1931,7 +1946,7 @@ const pressurePayoffs = {
 	illomenready: 'The next bite, slice or Razor Wind applies Embargo for 2 turns and schedules a 60 BP Steel hit of the same category. A KO or existing delayed attack saves the charge.',
 	highnoonready: 'The next sunny Fire hit cures major status and heals the active team by 1/8.',
 	forgeready: 'The next Fire or Fighting hit restores 1 lost stage each of Atk, Def, Sp. Def and Speed after the move. Tempered Hide then cuts damage from the next opposing attack by 30%.',
-	jetstreamready: 'A Flying or Dragon hit starts 2 turns of Tailwind if absent. Strong Winds also last 6 turns on Mountain, Snowy Mountain and Volcanic Top, or 8 on Sky Field.',
+	jetstreamready: 'A Flying or Dragon hit starts 2 turns of Tailwind if absent. Strong Winds also last 6 turns on Mountain, Snowy Mountain and Volcanic Top, or 8 on Sky Field. Both offenses and defenses are 1.2× in Tailwind or 1.5× in Strong Winds. Only the larger bonus applies.',
 	seismicready: 'The next sound hit breaks screens and cuts damage from the next opposing attack by 25%, including all its hits.',
 	ironpressureready: 'A Steel hit or surviving another attack at 1/4 HP or less heals 1/8 HP.',
 	chorusready: 'Takes 20% less special damage. The next damaging sound move gains 25% power and heals the active team by 1/8 HP on hit.',
@@ -2195,6 +2210,51 @@ export class PokemonSprite extends Sprite {
 		stormfangcharge: pressureBadge('plasma', 'ϟ', 'Stormfang 1/2',
 			pressurePayoffs.stormfangready, false, 'Land another Electric attack to get ready.'),
 		stormfangready: pressureBadge('plasma', 'ϟ', 'Stormfang ready', pressurePayoffs.stormfangready, true),
+		bedrockcharge: pressureBadge('steel', '⬟', 'Bedrock 1/2',
+			pressurePayoffs.bedrockready, false, 'Land another Ground or Steel hit. Switching saves charges.'),
+		bedrockready: pressureBadge('steel', '⬟', 'Bedrock ready', pressurePayoffs.bedrockready, true),
+		fevercharge: pressureBadge('forge', '♨', 'Fever 1/2',
+			pressurePayoffs.feverready, false, 'Land another Fire or Poison hit. Switching saves charges.'),
+		feverready: pressureBadge('forge', '♨', 'Fever ready', pressurePayoffs.feverready, true),
+		pincercharge: pressureBadge('shadow', '✧', 'Pincer 1/2',
+			pressurePayoffs.pincerready, false, 'Land another Dark, Poison, Bug or biting hit. Switching saves charges.'),
+		pincerready: pressureBadge('shadow', '✧', 'Pincer ready', pressurePayoffs.pincerready, true),
+		kiaicharge: pressureBadge('forge', '✦', 'Kiai 1/2',
+			pressurePayoffs.kiaiready, false, 'Land another Fighting or punching hit. Switching saves charges.'),
+		kiaiready: pressureBadge('forge', '✦', 'Kiai ready', pressurePayoffs.kiaiready, true),
+		titanchicharge: pressureBadge('forge', '✦', 'Titan Chi 1/2',
+			pressurePayoffs.titanchiready, false, 'Land another Fighting or punching hit. Switching saves charges.'),
+		titanchiready: pressureBadge('forge', '✦', 'Titan Chi ready', pressurePayoffs.titanchiready, true),
+		dynamocharge: pressureBadge('plasma', 'ϟ', 'Dynamo 1/2',
+			pressurePayoffs.dynamoready, false, 'Land another Electric or Fighting hit. Switching saves charges.'),
+		dynamoready: pressureBadge('plasma', 'ϟ', 'Dynamo ready', pressurePayoffs.dynamoready, true),
+		furnacecharge: pressureBadge('forge', '♨', 'Furnace 1/2',
+			pressurePayoffs.furnaceready, false, 'Land another Fire or Fighting hit. Switching saves charges.'),
+		furnaceready: pressureBadge('forge', '♨', 'Furnace ready', pressurePayoffs.furnaceready, true),
+		siegecharge: pressureBadge('shadow', '♚', 'Siege 1/2',
+			pressurePayoffs.siegeready, false, 'Land another Poison or Ground hit. Switching saves charges.'),
+		siegeready: pressureBadge('shadow', '♚', 'Siege ready', pressurePayoffs.siegeready, true),
+		regencycharge: pressureBadge('mind', '♛', 'Regency 1/2',
+			pressurePayoffs.regencyready, false, 'Land another Poison or Ground hit. Switching saves charges.'),
+		regencyready: pressureBadge('mind', '♛', 'Regency ready', pressurePayoffs.regencyready, true),
+		bloodwingcharge: pressureBadge('shadow', '☾', 'Bloodwing 1/2',
+			pressurePayoffs.bloodwingready, false, 'Land another Flying, Poison or draining hit. Switching saves charges.'),
+		bloodwingready: pressureBadge('shadow', '☾', 'Bloodwing ready', pressurePayoffs.bloodwingready, true),
+		dewdropcharge: pressureBadge('tide', '◇', 'Dewdrop 1/2',
+			pressurePayoffs.dewdropready, false, 'Land another Dragon or Water hit or survive an opposing attack. Switching saves charges.'),
+		dewdropready: pressureBadge('tide', '◇', 'Dewdrop ready', pressurePayoffs.dewdropready, true),
+		shellguardcharge: pressureBadge('steel', '⬡', 'Shellguard 1/2',
+			pressurePayoffs.shellguardready, false, 'Land another Dragon or Steel hit or survive an opposing attack. Switching saves charges.'),
+		shellguardready: pressureBadge('steel', '⬡', 'Shellguard ready', pressurePayoffs.shellguardready, true),
+		deadeyecharge: pressureBadge('tide', '◎', 'Deadeye 1/2',
+			pressurePayoffs.deadeyeready, false, 'Land another Water or Dragon hit. Switching saves charges.'),
+		deadeyeready: pressureBadge('tide', '◎', 'Deadeye ready', pressurePayoffs.deadeyeready, true),
+		pealcharge: pressureBadge('mind', '♫', 'Peal 1/2',
+			pressurePayoffs.pealready, false, 'Land another sound or Steel hit to finish charging.'),
+		pealready: pressureBadge('mind', '♫', 'Peal ready', pressurePayoffs.pealready, true),
+		requiemcharge: pressureBadge('shadow', '♪', 'Requiem 1/2',
+			pressurePayoffs.requiemready, false, 'Land another sound or Ghost hit to finish charging.'),
+		requiemready: pressureBadge('shadow', '♪', 'Requiem ready', pressurePayoffs.requiemready, true),
 		devotioncharge: pressureBadge('mind', '♡', 'Devotion 1/2',
 			pressurePayoffs.devotionready, false, 'Land another Fairy or Psychic hit to finish charging.'),
 		devotionready: pressureBadge('mind', '♡', 'Devotion ready', pressurePayoffs.devotionready, true),
@@ -3451,6 +3511,10 @@ export class PokemonSprite extends Sprite {
 		status += '<span class="bad" title="' + BattleLog.escapeHTML('Prepared for: ' + owners.join(', ') + '. Only its owner can use this opening; ends when this foe switches.') + '">Prepared</span> ';
 		continue;
 		}
+		if (i === 'gmaxchistrike') {
+			status += PokemonSprite.chiStrikeBadge(pokemon.volatiles[i][1] || 1);
+			continue;
+		}
 		const expiry = pokemon.volatiles[i]?.[1]?.expiresTurn;
 		if (expiry && ['firespin', 'desertsmark', 'barbedweb', 'swarmsnare'].includes(i)) {
 				status += '<span class="bad" title="Binding ends after turn ' + expiry + '. Normal escape effects still apply.">' + BattleLog.escapeHTML(Dex.moves.get(i).name) + ' (ends T' + expiry + ')</span> ';
@@ -3467,6 +3531,12 @@ export class PokemonSprite extends Sprite {
 		}
 		let statusbar = this.$statbar.find('.status');
 		statusbar.html(status);
+	}
+
+	private static chiStrikeBadge(layers: number) {
+		return pressureBadge('forge', '✦', 'Crit +' + layers,
+			'G-Max Chi Strike raised your critical-hit ratio by ' + layers + (layers === 1 ? ' stage.' : ' stages.') +
+			' Caps at +3. Switching clears the boost.', layers === 3);
 	}
 
 	private static getEffectTag(id: string) {

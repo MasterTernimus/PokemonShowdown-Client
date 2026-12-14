@@ -22,7 +22,7 @@ describe('Lore partnership client metadata', () => {
 			for (const [id, slot, ability, component] of [
 				['flygon', '0', 'Mirage Drift', 'overcoat'], ['flygon', 'H', 'Dune Caller', 'sandstream'],
 				['krookodile', 'H', 'Dune Hunter', 'innerfocus'], ['dhelmise', '1', 'Blackwater Anchor', 'steelworker'],
-				['dragalge', '1', 'Blackwater Venom', 'blackwatervenom'], ['espeon', '1', 'Remembered Step', 'rememberedstep'],
+				['dragalge', '1', 'Blackwater Venom', 'blackwatervenom'], ['espeon', '1', 'Competitive', 'competitive'],
 				['arcanine', '0', 'Remembered Flame', 'flashfire'], ['lapras', 'H', 'Storm Memory', 'stormmemory'],
 				['swanna', '0', 'Jetstream Ballet', 'windrider'],
 			]) {

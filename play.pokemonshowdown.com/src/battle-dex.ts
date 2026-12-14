@@ -79183,13 +79183,13 @@ const CUSTOM_ABILITY_UPDATES: {[id: string]: AnyObject} = {
 	},
 	windchime: {
 		name: "Wind Chime",
-		desc: "This Pokemon has Armorize, Punk Rock, and Levitate's effects.",
-		shortDesc: "Armorize + Punk Rock + Levitate.",
+		desc: "Armorize and Levitate. Sound or Steel hits build Peal for a free Heal Bell.",
+		shortDesc: "Armorize + Levitate. Peal rings Heal Bell.",
 	},
 	hauntedchime: {
 		name: "Haunted Chime",
-		desc: "This Pokemon has Elevate, Wind Power, and Cursed Body's effects.",
-		shortDesc: "Elevate + Wind Power + Cursed Body.",
+		desc: "Cursed Body and Restorative Chime. Sound or Ghost hits build Requiem for Light Screen and Mist.",
+		shortDesc: "Cursed Body + Restorative Chime. Requiem protects the team.",
 	},
 	shadowtag: {
 		name: "Shadow Tag",
@@ -96525,7 +96525,7 @@ for (const [id, update] of Object.entries({
 	"espeon": {
 		"abilities": {
 			"0": "Trace",
-			"1": "Remembered Step",
+			"1": "Competitive",
 			"H": "Psychic Surge",
 			"S": "Mind Freeze",
 			"E": "Eclipse",
@@ -113638,7 +113638,7 @@ for (const [id, update] of Object.entries({
 			"Flying",
 		],
 		"passives": [
-			"freeflight",
+			"moxie",
 		],
 		"replaceAbilities": true,
 	},
@@ -120412,9 +120412,9 @@ for (const [id, update] of Object.entries({
 	},
 	"umbreon": {
 		"abilities": {
-			"0": "Poison Heal",
+			"0": "Dark Aura",
 			"1": "Lunar Ward",
-			"H": "Dark Aura",
+			"H": "Defiant",
 			"S": "Eclipse",
 			"G": "Ascendance",
 		},
@@ -120436,9 +120436,9 @@ for (const [id, update] of Object.entries({
 	},
 	"umbreonperfect": {
 		"abilities": {
-			"0": "Poison Heal",
+			"0": "Dark Aura",
 			"1": "Moonlight Vigil",
-			"H": "Dark Aura",
+			"H": "Defiant",
 			"S": "Eclipse",
 			"G": "Ascendance",
 		},
@@ -128114,12 +128114,11 @@ const CUSTOM_ABILITY_DISPLAY_COMPONENTS: {[id: string]: string[]} = {
 	],
 	"windchime": [
 		"armorize",
-		"punkrock",
 		"levitate",
 	],
 	"hauntedchime": [
-		"windpower",
 		"cursedbody",
+		"restorativechime",
 	],
 	"auramaster": [
 		"dualwield",
@@ -130134,7 +130133,6 @@ const CUSTOM_ABILITY_DISPLAY_COMPONENTS: {[id: string]: string[]} = {
 	"dredger": [],
 	"steadyswimmer": [],
 	"freeflight": [
-		"windpower",
 		"moxie",
 	],
 	"entrenched": [],
@@ -130658,6 +130656,7 @@ const CUSTOM_ABILITY_DISPLAY_COMPONENTS: {[id: string]: string[]} = {
 	"rightfulexalt": [
 		"serenegrace",
 		"innerfocus",
+		"windpower",
 	],
 	"carryon": [
 		"innerfocus",
@@ -131135,7 +131134,6 @@ const CUSTOM_SIGNATURE_PASSIVE_COMPONENTS: {[id: string]: readonly string[]} = {
 		"healer",
 	],
 	"freeflight": [
-		"windpower",
 		"moxie",
 	],
 	"cactuschorus": [
@@ -132417,8 +132415,8 @@ const CUSTOM_SHARED_PASSIVE_DESCRIPTIONS: {[id: string]: {passive: string; desc:
 	},
 	"windchime": {
 		"passive": "levitate",
-		"shortDesc": "Armorize and Punk Rock.",
-		"desc": "Full local Armorize and Punk Rock, including field interactions.",
+		"shortDesc": "Armorize. Sound or Steel hits charge a free Heal Bell.",
+		"desc": "Eligible Normal moves become Steel with 1.2x power, or 1.5x on Factory, Short-Circuit, Fairy Tale, Dragon's Den, Starlight Arena, New World and Holy Field. Levitate grants Ground immunity unless grounded. Peal Pressure: Sound or Steel attacks build once per foe damaged per move. Switching banks progress. The first heals 1/16 HP. After two charges the next qualifying hit releases the effect. Ring Heal Bell to cure party status, set Safeguard and heal 1/8 HP (1/4 if the user is cured).",
 	},
 	"astralengine": {
 		"passive": "levitate",
@@ -132427,8 +132425,8 @@ const CUSTOM_SHARED_PASSIVE_DESCRIPTIONS: {[id: string]: {passive: string; desc:
 	},
 	"hauntedchime": {
 		"passive": "levitate",
-		"shortDesc": "Wind Power + Cursed Body.",
-		"desc": "Airborne: immune to Ground attacks and grounded hazards unless grounded. Absorbs wind moves for +1 Sp. Atk. Gains +1 Sp. Atk when Tailwind starts on its side or it enters during Tailwind. Strong Winds gives +1 Attack and Sp. Atk each turn. Damaging attacks have a 30% chance to be disabled, guaranteed on Haunted and disabled on Holy Field. Excludes Max moves, delayed attacks and Struggle. On fainting, active foes are cursed for two end-of-turn ticks of 1/8 max HP each, then the curse ends.",
+		"shortDesc": "Cursed Body + Restorative Chime. Sound or Ghost hits charge Light Screen and Mist.",
+		"desc": "Successful sound moves heal the user and adjacent allies by 1/8 max HP once per turn. Damaging attacks have a 30% chance to be disabled, guaranteed on Haunted and disabled on Holy Field. Excludes Max moves, delayed attacks and Struggle. On fainting, active foes are cursed for two turns of 1/8 max HP damage each. Requiem Pressure: Sound or Ghost attacks build once per foe damaged per move. Switching banks progress. The first heals 1/16 HP. After two charges the next qualifying hit releases the effect. Set Light Screen and Mist for 3 turns to protect the team from special attacks and stat drops.",
 	},
 	"predator": {
 		"passive": "contrary",
@@ -132764,8 +132762,8 @@ Object.assign(CUSTOM_ABILITY_UPDATES, {
 		"name": "Abyss Sniper",
 		"num": 10123,
 		"gen": 9,
-		"desc": "It gains 1 Accuracy on entry. Its critical hits deal 2.25x damage instead of 1.5x. Moves cannot be redirected. On New World, Starlight Arena, Fairy Tale and Chessboard entry, gains +1 Sp. Atk. Its critical hits deal increased damage, and its moves cannot be redirected.",
-		"shortDesc": "Critical hits deal 2.25x damage; +1 Sp. Atk on specified fields.",
+		"desc": "It gains 1 Accuracy on entry. Its critical hits deal 2.25x damage instead of 1.5x. Moves cannot be redirected. On New World, Starlight Arena, Fairy Tale and Chessboard entry, gains +1 Sp. Atk. Its critical hits deal increased damage, and its moves cannot be redirected. Deadeye Pressure: Water or Dragon attacks build once per foe damaged per move. Switching banks progress. The first heals 1/16 HP. After two charges the next qualifying hit releases the effect. Gain Laser Focus for the next attack. Signature move: Abyss Shot.",
+		"shortDesc": "Sniper + Stalwart. Water and Dragon hits build to Laser Focus for the next attack.",
 		"rating": 4,
 		"flags": {},
 		"isNonstandard": null,
@@ -135074,8 +135072,8 @@ Object.assign(CUSTOM_ABILITY_UPDATES, {
 		"name": "Corrosive Burn",
 		"num": 10406,
 		"gen": 9,
-		"desc": "Corrosion allows poisoning Poison/Steel types and Poison attacks to hit Steel; newly poisoned foes lose 1 Defense and Sp. Def stage, with field effects retained. Oblivious blocks and cures attraction/Taunt, blocks Captivate and prevents Intimidate. Fire damaging attacks deal 1.2x damage if the target is poisoned or badly poisoned when damage is calculated, once per hit.",
-		"shortDesc": "Fire damage 1.2x against poisoned targets.",
+		"desc": "Corrosion allows poisoning Poison/Steel types and Poison attacks to hit Steel; newly poisoned foes lose 1 Defense and Sp. Def stage, with field effects retained. Oblivious blocks and cures attraction/Taunt, blocks Captivate and prevents Intimidate. Fire damaging attacks deal 1.2x damage if the target is poisoned or badly poisoned when damage is calculated, once per hit. Fever Pressure: Fire or Poison attacks build once per foe damaged per move. Switching banks progress. The first heals 1/16 HP. After two charges the next qualifying hit releases the effect. Badly poison one healthy foe. Against a poisoned foe, block healing for 3 turns and recover 1/6 HP.",
+		"shortDesc": "Corrosion + Oblivious. Fever inflicts toxic poison or blocks healing and restores 1/6 HP.",
 		"rating": 5,
 		"flags": {
 			"breakable": 1,
@@ -135260,8 +135258,8 @@ Object.assign(CUSTOM_ABILITY_UPDATES, {
 		"name": "Crushing Venom",
 		"num": 11296,
 		"gen": 9,
-		"desc": "Strong Jaw gives biting moves 1.5x power. Once per entry, its first damaging bite against a foe applies two-turn Heal Block after HP damage. A hit absorbed by Substitute spends the use without affecting its holder; misses, protection and immunity do not spend it.",
-		"shortDesc": "First damaging bite each entry applies two-turn Heal Block after damage.",
+		"desc": "Strong Jaw gives biting moves 1.5x power. Once per entry, its first damaging bite against a foe applies two-turn Heal Block after HP damage. A hit absorbed by Substitute spends the use without affecting its holder; misses, protection and immunity do not spend it. Bug attacks also get STAB. Pincer Pressure: Dark, Poison, Bug or biting attacks build once per foe damaged per move. Switching banks progress. The first heals 1/16 HP. After two charges the next qualifying hit releases the effect. Lower one surviving foe’s Defense and Speed by one stage each and recover 1/8 HP. Signature move: Vise Crunch.",
+		"shortDesc": "Strong Jaw, Bug STAB and first-bite Heal Block. Pincer lowers Defense and Speed and heals 1/8 HP.",
 		"rating": 4,
 		"flags": {},
 		"isNonstandard": null,
@@ -135570,8 +135568,8 @@ Object.assign(CUSTOM_ABILITY_UPDATES, {
 		"name": "Deep Bore",
 		"num": 11350,
 		"gen": 9,
-		"desc": "Full Mold Breaker and Power Drill. Moves ignore bypassable opposing abilities. Drill and horn moves have 1.5x power, or 2x on Rocky, Mountain, Snowy Mountain, Cave and Volcanic, where they bypass protection at full damage. Once per entry, after a directly selected drill or horn move damages an opponent's HP and the holder survives, clears its side's entry hazards and its own Leech Seed and binding. Only spends the use when something is removed.",
-		"shortDesc": "Once per entry, a selected drill/horn HP hit clears own hazards, seed and binding.",
+		"desc": "Full Mold Breaker and Power Drill. Moves ignore bypassable opposing abilities. Drill and horn moves have 1.5x power, or 2x on Rocky, Mountain, Snowy Mountain, Cave and Volcanic, where they bypass protection at full damage. Once per entry, after a directly selected drill or horn move damages an opponent's HP and the holder survives, clears its side's entry hazards and its own Leech Seed and binding. Only spends the use when something is removed. Bedrock Pressure: Ground or Steel attacks build once per foe damaged per move. Switching banks progress. The first heals 1/16 HP. After two charges the next qualifying hit releases the effect. Set Reflect for 3 turns and lower one surviving foe’s Speed by one stage.",
+		"shortDesc": "Mold Breaker + Power Drill. Ground and Steel hits charge Reflect and a Speed drop.",
 		"rating": 4,
 		"flags": {},
 		"isNonstandard": null,
@@ -136199,8 +136197,8 @@ Object.assign(CUSTOM_ABILITY_UPDATES, {
 		"name": "Dynamo Heart",
 		"num": 10597,
 		"gen": 9,
-		"desc": "Includes Vital Spirit: prevents and cures sleep, blocks Yawn, and gives Fighting attacks 1.3x Attack or Sp. Atk. Once per switch-in, the first damaging Electric hit against a foe raises the higher of its current Attack and Sp. Atk by 1 stage. A tie raises Attack.",
-		"shortDesc": "Vital Spirit. First Electric hit on a foe each entry raises its higher attacking stat by 1.",
+		"desc": "Includes Vital Spirit: prevents and cures sleep, blocks Yawn, and gives Fighting attacks 1.3x Attack or Sp. Atk. Once per switch-in, the first damaging Electric hit against a foe raises the higher of its current Attack and Sp. Atk by 1 stage. A tie raises Attack. Dynamo Pressure: Electric or Fighting attacks build once per foe damaged per move. Switching banks progress. The first heals 1/16 HP. After two charges the next qualifying hit releases the effect. Paralyze one surviving foe and set Light Screen for 3 turns. Signature move: Voltage Fist.",
+		"shortDesc": "Vital Spirit and an Electric opening boost. Dynamo charges paralysis and Light Screen.",
 		"rating": 1.5,
 		"flags": {
 			"breakable": 1,
@@ -136626,8 +136624,8 @@ Object.assign(CUSTOM_ABILITY_UPDATES, {
 		"name": "Exalted Aether",
 		"num": 11986,
 		"gen": 9,
-		"desc": "On entry, Intimidate lowers adjacent foes’ Attack by one stage. Once per switch-in, the first single-target Dragon or Flying attack to damage a surviving foe lowers its Speed by one stage. Jetstream Pressure builds once per move that damages opposing HP. Land a Flying hit and a Dragon hit in either order, then either to start Tailwind for two turns. This also calls Strong Winds for six turns on Mountain, Snowy Mountain or Volcanic Top, or eight on Sky Field. Aerilate-converted attacks count. Switching banks progress. While Tailwind is active, the ready charge waits.",
-		"shortDesc": "Intimidate. Flying and Dragon hits in either order ready a two-turn Tailwind.",
+		"desc": "Intimidate lowers adjacent foes’ Attack on entry. Its Attack, Sp. Atk, Defense and Sp. Def are 1.2x in allied Tailwind or 1.5x in Strong Winds. Only the larger bonus applies. Once per switch-in, the first single-target Dragon or Flying attack to damage a surviving foe lowers its Speed by one stage. Jetstream Pressure builds once per move that damages opposing HP. Land a Flying hit and a Dragon hit in either order, then either to start Tailwind for two turns. This also calls Strong Winds for six turns on Mountain, Snowy Mountain or Volcanic Top, or eight on Sky Field. Aerilate-converted attacks count. Switching banks progress. While Tailwind is active, the ready charge waits.",
+		"shortDesc": "Intimidate + Jetstream. Offenses and defenses rise 1.2x in Tailwind or 1.5x in Strong Winds.",
 		"rating": 3,
 		"flags": {},
 		"isNonstandard": null,
@@ -137059,8 +137057,8 @@ Object.assign(CUSTOM_ABILITY_UPDATES, {
 		"name": "Free Flight",
 		"num": 11342,
 		"gen": 9,
-		"desc": "Full local Wind Power and Moxie. Absorbs wind moves for +1 Sp. Atk. Tailwind activation or entry under Tailwind grants +1 Sp. Atk. Strong Winds grant +1 Sp. Atk per turn on Mountain, Snowy Mountain and Volcanic Top, both offenses elsewhere except Sky. Successfully setting its own Tailwind clears confusion and negative accuracy stages. Gains +1 Attack for each Pokemon knocked out by its move.",
-		"shortDesc": "Wind Power + Moxie.",
+		"desc": "Moxie raises Attack by one stage for each Pokémon knocked out by the user’s move.",
+		"shortDesc": "Moxie. Raises Attack by 1 for each direct KO.",
 		"rating": 2,
 		"flags": {},
 		"isNonstandard": null,
@@ -137241,8 +137239,8 @@ Object.assign(CUSTOM_ABILITY_UPDATES, {
 		"name": "Furnace Heart",
 		"num": 10598,
 		"gen": 9,
-		"desc": "Includes Vital Spirit: prevents and cures sleep, blocks Yawn, and gives Fighting attacks 1.3x Attack or Sp. Atk. Once per switch-in, the first damaging Fire hit against a foe raises the higher of its current Attack and Sp. Atk by 1 stage. A tie raises Attack.",
-		"shortDesc": "Vital Spirit. First Fire hit on a foe each entry raises its higher attacking stat by 1.",
+		"desc": "Includes Vital Spirit: prevents and cures sleep, blocks Yawn, and gives Fighting attacks 1.3x Attack or Sp. Atk. Once per switch-in, the first damaging Fire hit against a foe raises the higher of its current Attack and Sp. Atk by 1 stage. A tie raises Attack. Furnace Pressure: Fire or Fighting attacks build once per foe damaged per move. Switching banks progress. The first heals 1/16 HP. After two charges the next qualifying hit releases the effect. Burn one surviving foe and set Reflect for 3 turns. Signature move: Furnace Jet.",
+		"shortDesc": "Vital Spirit and a Fire opening boost. Furnace charges burn and Reflect.",
 		"rating": 1.5,
 		"flags": {
 			"breakable": 1,
@@ -137349,8 +137347,8 @@ Object.assign(CUSTOM_ABILITY_UPDATES, {
 		"name": "Gentle Embrace",
 		"num": 12087,
 		"gen": 9,
-		"desc": "Contact attacks deal 20% less damage. Cures major status at turn end in effective rain or on Water Surface, Underwater and Midnight Zone. The first Life Dew each entry also cures burns on the user and adjacent allies.",
-		"shortDesc": "Hydration. Takes 20% less contact damage. First Life Dew each entry also cures burns.",
+		"desc": "Contact attacks deal 20% less damage. Cures major status at turn end in effective rain or on Water Surface, Underwater and Midnight Zone. The first Life Dew each entry also cures burns on the user and adjacent allies. Surviving a direct enemy attack also adds one charge. Dewdrop Pressure: Dragon or Water attacks build once per foe damaged per move. Switching banks progress. The first heals 1/16 HP. After two charges the next qualifying hit releases the effect. Heal the user and active allies by 1/8 HP and set Safeguard for 3 turns. Signature move: Shelter Pulse.",
+		"shortDesc": "Hydration and 20% less contact damage. Dewdrop heals the active team and sets Safeguard.",
 		"rating": 3,
 		"flags": {
 			"breakable": 1,
@@ -137848,8 +137846,8 @@ Object.assign(CUSTOM_ABILITY_UPDATES, {
 		"name": "Haunted Chime",
 		"num": 10286,
 		"gen": 9,
-		"desc": "Airborne: immune to Ground attacks and grounded hazards unless grounded. Absorbs wind moves for +1 Sp. Atk. Gains +1 Sp. Atk when Tailwind starts on its side or it enters during Tailwind. Strong Winds gives +1 Attack and Sp. Atk each turn. Damaging attacks have a 30% chance to be disabled, guaranteed on Haunted and disabled on Holy Field. Excludes Max moves, delayed attacks and Struggle. On fainting, active foes are cursed for two end-of-turn ticks of 1/8 max HP each, then the curse ends.",
-		"shortDesc": "Wind Power + Cursed Body.",
+		"desc": "Successful sound moves heal the user and adjacent allies by 1/8 max HP once per turn. Damaging attacks have a 30% chance to be disabled, guaranteed on Haunted and disabled on Holy Field. Excludes Max moves, delayed attacks and Struggle. On fainting, active foes are cursed for two turns of 1/8 max HP damage each. Requiem Pressure: Sound or Ghost attacks build once per foe damaged per move. Switching banks progress. The first heals 1/16 HP. After two charges the next qualifying hit releases the effect. Set Light Screen and Mist for 3 turns to protect the team from special attacks and stat drops.",
+		"shortDesc": "Cursed Body + Restorative Chime. Sound or Ghost hits charge Light Screen and Mist.",
 		"rating": 4,
 		"flags": {},
 		"isNonstandard": null,
@@ -139614,8 +139612,8 @@ Object.assign(CUSTOM_ABILITY_UPDATES, {
 		"name": "Royal Aegis",
 		"num": 11445,
 		"gen": 9,
-		"desc": "Full local Thick Fat, Power Drill and Friend Guard. Drill and horn moves have 1.5x power, or 2x on Rocky, Mountain, Snowy Mountain, Cave and Volcanic fields, where they bypass protection. Once per genuine entry, after it or an adjacent ally survives an opposing whole damaging move that takes it from above half HP to half HP or less, the injured Pokemon gains +1 Defense and +1 Sp. Def after all hits. One shared activation per entry. Residual damage, friendly fire and Substitute-only damage do not qualify. Ability restarts do not reset the budget. Friend Guard reduces damage to other allies by 25%, independently stacking with the separate Rivalry passive. Neither ally reduction protects its own holder.",
-		"shortDesc": "Thick Fat + Power Drill + Friend Guard; once/entry, crossing half HP grants Def/SpD.",
+		"desc": "Full local Thick Fat, Power Drill and Friend Guard. Drill and horn moves have 1.5x power, or 2x on Rocky, Mountain, Snowy Mountain, Cave and Volcanic fields, where they bypass protection. Once per genuine entry, after it or an adjacent ally survives an opposing whole damaging move that takes it from above half HP to half HP or less, the injured Pokemon gains +1 Defense and +1 Sp. Def after all hits. One shared activation per entry. Residual damage, friendly fire and Substitute-only damage do not qualify. Ability restarts do not reset the budget. Friend Guard reduces damage to other allies by 25%, independently stacking with the separate Rivalry passive. Neither ally reduction protects its own holder. Regency Pressure: Poison or Ground attacks build once per foe damaged per move. Switching banks progress. The first heals 1/16 HP. After two charges the next qualifying hit releases the effect. Set Mist for 3 turns and heal the user and active allies by 1/6 HP. Signature move: Crown Quake.",
+		"shortDesc": "Thick Fat, Power Drill and Friend Guard. Regency heals active allies and sets Mist.",
 		"rating": 0,
 		"flags": {
 			"breakable": 1,
@@ -140768,8 +140766,8 @@ Object.assign(CUSTOM_ABILITY_UPDATES, {
 		"name": "Royal Onslaught",
 		"num": 11444,
 		"gen": 9,
-		"desc": "Power Drill boosts drill and horn moves by 1.5x, or 2x with protection bypass on its supported rocky fields. Whiplash grants +1 critical-hit stage and 1.5x tail-move power. Poison and Ground attacks use the higher Attack/Defense or Sp. Atk/Sp. Def ratio to choose their damage category. Horn and tail moves gain one critical-hit stage.",
-		"shortDesc": "Power Drill + Whiplash; adaptive Poison/Ground category; horn/tail +1 critical stage.",
+		"desc": "Power Drill boosts drill and horn moves by 1.5x, or 2x with protection bypass on its supported rocky fields. Whiplash grants +1 critical-hit stage and 1.5x tail-move power. Poison and Ground attacks use the higher Attack/Defense or Sp. Atk/Sp. Def ratio to choose their damage category. Horn and tail moves gain one critical-hit stage. Siege Pressure: Poison or Ground attacks build once per foe damaged per move. Switching banks progress. The first heals 1/16 HP. After two charges the next qualifying hit releases the effect. Break Reflect, Light Screen and Aurora Veil after damage and lower one foe’s Defense and Sp. Def by 1. Signature move: Crown Jab.",
+		"shortDesc": "Power Drill + Whiplash. Siege breaks screens and lowers both defenses.",
 		"rating": 4,
 		"flags": {},
 		"isNonstandard": null,
@@ -140901,8 +140899,8 @@ Object.assign(CUSTOM_ABILITY_UPDATES, {
 		"name": "Perfect Form",
 		"num": 12085,
 		"gen": 9,
-		"desc": "Punching attacks gain 40% power and ignore the target’s positive Defense stages. Accuracy checks still apply.",
-		"shortDesc": "Punches have 1.4x power and ignore positive Defense stages.",
+		"desc": "Punching attacks gain 40% power and ignore the target’s positive Defense stages. Accuracy checks still apply. Kiai Pressure: Fighting or punching attacks build once per foe damaged per move. Switching banks progress. The first heals 1/16 HP. After two charges the next qualifying hit releases the effect. Gain Laser Focus for the next attack and heal 1/8 HP. Signature move: Fourfold Chi.",
+		"shortDesc": "Punches gain 40% power and bypass Defense boosts. Kiai heals 1/8 HP and grants Laser Focus.",
 		"rating": 3,
 		"flags": {},
 		"isNonstandard": null,
@@ -142335,8 +142333,8 @@ Object.assign(CUSTOM_ABILITY_UPDATES, {
 		"name": "Rightful Exalt",
 		"num": 11985,
 		"gen": 9,
-		"desc": "Full local Serene Grace and Inner Focus. Doubles eligible move secondary-effect chances, with Serene Grace's existing exceptions and field interactions. Prevents flinching and Intimidate's Attack drop.",
-		"shortDesc": "Serene Grace + Inner Focus.",
+		"desc": "Doubles eligible secondary chances and blocks flinching and Intimidate. Wind Power absorbs wind moves for +1 Sp. Atk and grants +1 Sp. Atk when Tailwind starts or on entry under Tailwind. Setting Tailwind clears confusion and accuracy drops. Strong Winds boost Sp. Atk each turn on Mountain, Snowy Mountain and Volcanic Top, both offenses elsewhere except Sky.",
+		"shortDesc": "Serene Grace + Inner Focus + Wind Power.",
 		"rating": 4,
 		"flags": {},
 		"isNonstandard": null,
@@ -143416,8 +143414,8 @@ Object.assign(CUSTOM_ABILITY_UPDATES, {
 		"name": "Shellbound Fury",
 		"num": 12063,
 		"gen": 9,
-		"desc": "After surviving a physical attack that damages its HP, gains +1 Sp. Atk, once per turn. Allied attacks do not trigger this effect.",
-		"shortDesc": "Surviving a foe physical hit grants +1 Sp. Atk, once per turn.",
+		"desc": "After surviving a physical attack that damages its HP, gains +1 Sp. Atk, once per turn. Allied attacks do not trigger this effect. Surviving a direct enemy attack also adds one charge. Shellguard Pressure: Dragon or Steel attacks build once per foe damaged per move. Switching banks progress. The first heals 1/16 HP. After two charges the next qualifying hit releases the effect. Set Reflect for 3 turns and remove the user’s negative stat stages. Signature move: Shell Cannon.",
+		"shortDesc": "Physical hits raise Sp. Atk once a turn. Shellguard clears stat drops and sets Reflect.",
 		"rating": 3,
 		"flags": {},
 		"isNonstandard": null,
@@ -145583,8 +145581,8 @@ Object.assign(CUSTOM_ABILITY_UPDATES, {
 		"name": "Titan's Knuckles",
 		"num": 12086,
 		"gen": 9,
-		"desc": "Punching attacks gain 40% power and break Reflect, Light Screen and Aurora Veil before damage. A critical hit damaging an opponent or its Substitute restores 1/8 max HP, once per turn.",
-		"shortDesc": "Punches: 1.4x power, break screens. Critical hits heal 1/8 HP once per turn.",
+		"desc": "Punching attacks gain 40% power and break Reflect, Light Screen and Aurora Veil before damage. A critical hit damaging an opponent or its Substitute restores 1/8 max HP, once per turn. Titan Chi Pressure: Fighting or punching attacks build once per foe damaged per move. Switching banks progress. The first heals 1/16 HP. After two charges the next qualifying hit releases the effect. Set Reflect and Mist for 3 turns and heal 1/8 HP.",
+		"shortDesc": "Punches gain 40% power and break screens. Crits heal. Titan Chi sets Reflect and Mist.",
 		"rating": 3,
 		"flags": {},
 		"isNonstandard": null,
@@ -146986,8 +146984,8 @@ Object.assign(CUSTOM_ABILITY_UPDATES, {
 		"name": "Wind Chime",
 		"num": 10285,
 		"gen": 9,
-		"desc": "Eligible Normal moves become Steel with 1.2x power, or 1.5x on Factory, Short-Circuit, Fairy Tale, Dragon's Den, Starlight Arena, New World and Holy Field. Sound moves have 1.3x power, or 1.5x on Big Top and Cave. Takes half damage from sound moves. Airborne: immune to Ground attacks, Spikes, Toxic Spikes, Sticky Web and Arena Trap unless grounded. Thousand Arrows can still hit.",
-		"shortDesc": "Normal moves become Steel; boosted sound moves; half sound damage.",
+		"desc": "Eligible Normal moves become Steel with 1.2x power, or 1.5x on Factory, Short-Circuit, Fairy Tale, Dragon's Den, Starlight Arena, New World and Holy Field. Levitate grants Ground immunity unless grounded. Peal Pressure: Sound or Steel attacks build once per foe damaged per move. Switching banks progress. The first heals 1/16 HP. After two charges the next qualifying hit releases the effect. Ring Heal Bell to cure party status, set Safeguard and heal 1/8 HP (1/4 if the user is cured).",
+		"shortDesc": "Armorize. Sound or Steel hits charge a free Heal Bell.",
 		"rating": 4,
 		"flags": {},
 		"isNonstandard": null,
@@ -147028,8 +147026,8 @@ Object.assign(CUSTOM_ABILITY_UPDATES, {
 		"name": "Winged Wraith",
 		"num": 10370,
 		"gen": 9,
-		"desc": "Infiltrator bypasses Substitute and opposing screens, Safeguard and Mist. Merciless makes attacks critical hits against poisoned foes and on its corrosive fields. On Chessboard, its critical-hit rate rises as the target loses HP.",
-		"shortDesc": "Infiltrator + Merciless. Bypasses screens and Substitute; critical hits against poisoned foes.",
+		"desc": "Infiltrator bypasses Substitute and opposing screens, Safeguard and Mist. Merciless makes attacks critical hits against poisoned foes and on its corrosive fields. On Chessboard, its critical-hit rate rises as the target loses HP. Bloodwing Pressure: Flying, Poison or draining attacks build once per foe damaged per move. Switching banks progress. The first heals 1/16 HP. After two charges the next qualifying hit releases the effect. Poison one surviving foe and heal 1/8 HP, or heal 1/4 HP if the foe is already poisoned. Signature move: Crimson Drain.",
+		"shortDesc": "Infiltrator + Merciless. Bloodwing poisons foes and restores HP.",
 		"rating": 4,
 		"flags": {},
 		"isNonstandard": null,
@@ -147431,8 +147429,8 @@ const CUSTOM_ABILITY_COMPONENT_OVERRIDES: {[id: string]: readonly ID[]} = {
 		'prankster' as ID,
 	],
 	argentdevotion: ['armorize' as ID, 'swornduty' as ID],
-	windchime: ['armorize' as ID, 'punkrock' as ID, 'levitate' as ID],
-	hauntedchime: ['elevate' as ID, 'windpower' as ID, 'cursedbody' as ID],
+	windchime: ['armorize' as ID, 'levitate' as ID],
+	hauntedchime: ['cursedbody' as ID, 'restorativechime' as ID],
 	auramaster: ['dualwield' as ID, 'innerfocus' as ID, 'technician' as ID],
 	doublestrike: ['ironfist' as ID, 'technician' as ID, 'skilllink' as ID],
 	lunarorbit: ['magicbounce' as ID, 'serenegrace' as ID, 'triage' as ID, 'magicguard' as ID],
@@ -148278,7 +148276,6 @@ Object.assign(CUSTOM_ABILITY_COMPONENT_OVERRIDES, {
 	],
 	"windchime": [
 		"armorize",
-		"punkrock",
 		"levitate",
 	],
 	"bogbody": [
@@ -148300,9 +148297,8 @@ Object.assign(CUSTOM_ABILITY_COMPONENT_OVERRIDES, {
 		"analytic",
 	],
 	"hauntedchime": [
-		"elevate",
-		"windpower",
 		"cursedbody",
+		"restorativechime",
 	],
 	"auramaster": [
 		"dualwield",
@@ -149465,6 +149461,30 @@ Object.assign(CUSTOM_MOVE_UPDATES, {
 		},
 		"desc": "The user recovers 1/2 the HP lost by the target, rounded half up. If Big Root is held by the user, the HP recovered is 1.3x normal, rounded half down.",
 		"shortDesc": "User recovers 50% of the damage dealt.",
+		"hasSheerForceBoost": false,
+	},
+	"abyssshot": {
+		"name": "Abyss Shot",
+		"num": 33380,
+		"type": "Water",
+		"category": "Special",
+		"basePower": 95,
+		"accuracy": 100,
+		"critRatio": 2,
+		"pp": 15,
+		"priority": 0,
+		"target": "normal",
+		"flags": {
+			"protect": 1,
+			"mirror": 1,
+			"metronome": 1,
+			"pulse": 1,
+			"arrow": 1,
+			"adaptivecategory": 1,
+			"megasignature": 1,
+		},
+		"desc": "Uses the higher of the user's Attack and Sp. Atk. Has a high critical-hit rate and ignores redirection.",
+		"shortDesc": "Adaptive. High crit rate. Cannot be redirected.",
 		"hasSheerForceBoost": false,
 	},
 	"accelerock": {
@@ -153131,7 +153151,7 @@ Object.assign(CUSTOM_MOVE_UPDATES, {
 		"num": 32807,
 		"type": "Ground",
 		"category": "Physical",
-		"basePower": 85,
+		"basePower": 95,
 		"accuracy": 100,
 		"critRatio": 2,
 		"pp": 10,
@@ -154061,6 +154081,30 @@ Object.assign(CUSTOM_MOVE_UPDATES, {
 		"shortDesc": "Adaptive. Adaptive. High critical rate. Blocks healing below half HP for 2 turns.",
 		"hasSheerForceBoost": false,
 	},
+	"crimsondrain": {
+		"name": "Crimson Drain",
+		"num": 33377,
+		"type": "Bug",
+		"category": "Physical",
+		"basePower": 90,
+		"accuracy": 100,
+		"critRatio": 1,
+		"pp": 10,
+		"priority": 0,
+		"target": "normal",
+		"flags": {
+			"contact": 1,
+			"protect": 1,
+			"mirror": 1,
+			"heal": 1,
+			"metronome": 1,
+			"adaptivecategory": 1,
+			"megasignature": 1,
+		},
+		"desc": "Uses the higher of the user's Attack and Sp. Atk. Restores HP equal to 75% of the damage dealt.",
+		"shortDesc": "Adaptive. Recovers 75% of damage dealt.",
+		"hasSheerForceBoost": false,
+	},
 	"crosschop": {
 		"name": "Cross Chop",
 		"num": 238,
@@ -154161,6 +154205,66 @@ Object.assign(CUSTOM_MOVE_UPDATES, {
 		},
 		"desc": "Uses the higher of the user's Attack and Sp. Atk. Monarch of Ice changes Wave Crash into this attack. It combines Water and Ice effectiveness for each target type. Fire and Steel each count as 2x and Water counts as 0.5x. Both types still matter. Ignores the target's ability and takes 10% recoil.",
 		"shortDesc": "Adaptive. Water/Ice. Fire and Steel each count 2x, Water 0.5x. 10% recoil. Ignores abilities.",
+		"hasSheerForceBoost": false,
+	},
+	"crownjab": {
+		"name": "Crown Jab",
+		"num": 33375,
+		"type": "Poison",
+		"category": "Physical",
+		"basePower": 95,
+		"accuracy": 100,
+		"critRatio": 1,
+		"pp": 20,
+		"priority": 0,
+		"target": "normal",
+		"flags": {
+			"contact": 1,
+			"protect": 1,
+			"mirror": 1,
+			"metronome": 1,
+			"adaptivecategory": 1,
+			"megasignature": 1,
+		},
+		"desc": "Uses the higher of the user's Attack and Sp. Atk. Has a 30% chance to poison the target.",
+		"shortDesc": "Adaptive. 30% chance to poison.",
+		"secondaries": [
+			{
+				"chance": 30,
+				"status": "psn",
+			},
+		],
+		"hasSheerForceBoost": false,
+	},
+	"crownquake": {
+		"name": "Crown Quake",
+		"num": 33376,
+		"type": "Ground",
+		"category": "Special",
+		"basePower": 100,
+		"accuracy": 100,
+		"critRatio": 1,
+		"pp": 10,
+		"priority": 0,
+		"target": "normal",
+		"flags": {
+			"protect": 1,
+			"mirror": 1,
+			"nonsky": 1,
+			"metronome": 1,
+			"adaptivecategory": 1,
+			"megasignature": 1,
+		},
+		"desc": "Uses the higher of the user's Attack and Sp. Atk. Has a 10% chance to lower the target’s Sp. Def by 1.",
+		"shortDesc": "Adaptive. 10% to lower Sp. Def.",
+		"secondaries": [
+			{
+				"chance": 10,
+				"boosts": {
+					"spd": -1,
+				},
+			},
+		],
 		"hasSheerForceBoost": false,
 	},
 	"crownrend": {
@@ -154392,7 +154496,6 @@ Object.assign(CUSTOM_MOVE_UPDATES, {
 		"basePower": 85,
 		"accuracy": 100,
 		"critRatio": 1,
-		"overrideOffensiveStat": "spd",
 		"pp": 10,
 		"priority": 0,
 		"target": "normal",
@@ -154401,8 +154504,8 @@ Object.assign(CUSTOM_MOVE_UPDATES, {
 			"mirror": 1,
 			"metronome": 1,
 		},
-		"desc": "Luna's move. Uses the user’s Sp. Def instead of Sp. Atk against the target’s Sp. Def. Field effects: Dark Crystal Cavern: 1.5x power. Changes Cave or Crystal Cavern to Dark Crystal Cavern, and Factory to Short Circuit, after damage. Field locks apply. Additional field effects: Dark Crystal: opposing HP damage heals the user by 1/16 maximum HP, once per attack.",
-		"shortDesc": "Luna's move. Uses user's Sp. Def to attack.",
+		"desc": "Luna's move. Uses Sp. Atk normally. Only in Dark Crystal Cavern does it attack with the user’s Sp. Def. Field effects: Dark Crystal Cavern: 1.5x power. Changes Cave or Crystal Cavern to Dark Crystal Cavern, and Factory to Short Circuit, after damage. Field locks apply. Additional field effects: Dark Crystal: opposing HP damage heals the user by 1/16 maximum HP, once per attack.",
+		"shortDesc": "Luna's move. Uses Sp. Def only in Dark Crystal Cavern.",
 		"hasSheerForceBoost": false,
 		"signatureCharacters": [
 			"luna",
@@ -157939,6 +158042,30 @@ Object.assign(CUSTOM_MOVE_UPDATES, {
 		"shortDesc": "Uses target's Attack stat in damage calculation.",
 		"hasSheerForceBoost": false,
 	},
+	"fourfoldchi": {
+		"name": "Fourfold Chi",
+		"num": 33372,
+		"type": "Fighting",
+		"category": "Physical",
+		"basePower": 85,
+		"accuracy": true,
+		"critRatio": 1,
+		"pp": 15,
+		"priority": 0,
+		"target": "normal",
+		"flags": {
+			"protect": 1,
+			"mirror": 1,
+			"metronome": 1,
+			"contact": 1,
+			"punch": 1,
+			"adaptivecategory": 1,
+			"megasignature": 1,
+		},
+		"desc": "Uses the higher of the user's Attack and Sp. Atk. One punch that always hits. Critical hits deal 2x damage. Keeps Chi Strike’s field effects.",
+		"shortDesc": "Adaptive. Punch. Always hits. Critical hits deal double damage.",
+		"hasSheerForceBoost": false,
+	},
 	"fracturepulse": {
 		"name": "Fracture Pulse",
 		"num": 33253,
@@ -158234,6 +158361,34 @@ Object.assign(CUSTOM_MOVE_UPDATES, {
 		},
 		"desc": "Uses the higher of the user's Attack and Sp. Atk. Power scales with relative weight. Minimum 70 BP, or 100 BP when Forge is ready.",
 		"shortDesc": "Adaptive. Power scales with relative weight. Minimum 70 BP, or 100 BP when Forge is ready.",
+		"hasSheerForceBoost": false,
+	},
+	"furnacejet": {
+		"name": "Furnace Jet",
+		"num": 33374,
+		"type": "Fire",
+		"category": "Special",
+		"basePower": 80,
+		"accuracy": 100,
+		"critRatio": 1,
+		"pp": 15,
+		"priority": 0,
+		"target": "normal",
+		"flags": {
+			"protect": 1,
+			"mirror": 1,
+			"metronome": 1,
+			"adaptivecategory": 1,
+			"megasignature": 1,
+		},
+		"desc": "Uses the higher of the user's Attack and Sp. Atk. Has a 10% chance to burn the target.",
+		"shortDesc": "Adaptive. 10% chance to burn.",
+		"secondaries": [
+			{
+				"chance": 10,
+				"status": "brn",
+			},
+		],
 		"hasSheerForceBoost": false,
 	},
 	"furyattack": {
@@ -158909,8 +159064,8 @@ Object.assign(CUSTOM_MOVE_UPDATES, {
 		"priority": 0,
 		"target": "adjacentFoe",
 		"flags": {},
-		"desc": "Power is equal to the base move's Max Move power. If this move is successful, each Pokemon on the user's side has their critical hit ratio raised by 1 stage, even if they have a substitute.",
-		"shortDesc": "Base move affects power. Allies: Crit Ratio +1.",
+		"desc": "Uses the base move's Max power. Raises the user’s and active allies’ critical-hit ratio by 1 stage, up to 3. G-Max Machamp also restores 1/8 max HP to each of them.",
+		"shortDesc": "Team crit rate +1, up to +3. G-Max Machamp heals the active team by 1/8 HP.",
 		"hasSheerForceBoost": false,
 	},
 	"gmaxcuddle": {
@@ -170588,6 +170743,37 @@ Object.assign(CUSTOM_MOVE_UPDATES, {
 		],
 		"hasSheerForceBoost": false,
 	},
+	"shellcannon": {
+		"name": "Shell Cannon",
+		"num": 33379,
+		"type": "Steel",
+		"category": "Special",
+		"basePower": 100,
+		"accuracy": 100,
+		"critRatio": 1,
+		"pp": 10,
+		"priority": 0,
+		"target": "normal",
+		"flags": {
+			"protect": 1,
+			"mirror": 1,
+			"metronome": 1,
+			"pulse": 1,
+			"adaptivecategory": 1,
+			"megasignature": 1,
+		},
+		"desc": "Uses the higher of the user's Attack and Sp. Atk. Pulse move with a 10% chance to lower the target’s Sp. Def by 1.",
+		"shortDesc": "Adaptive. Pulse. 10% to lower Sp. Def.",
+		"secondaries": [
+			{
+				"chance": 10,
+				"boosts": {
+					"spd": -1,
+				},
+			},
+		],
+		"hasSheerForceBoost": false,
+	},
 	"shellkettle": {
 		"name": "Shell Kettle",
 		"num": 33286,
@@ -170702,6 +170888,38 @@ Object.assign(CUSTOM_MOVE_UPDATES, {
 		},
 		"desc": "Raises the user's Defense by 2 stages. After use, the user takes 20% less damage from the next damaging hit this turn.",
 		"shortDesc": "+2 Def; next hit this turn deals 20% less.",
+		"hasSheerForceBoost": false,
+	},
+	"shelterpulse": {
+		"name": "Shelter Pulse",
+		"num": 33378,
+		"type": "Dragon",
+		"category": "Special",
+		"basePower": 100,
+		"accuracy": 100,
+		"critRatio": 1,
+		"pp": 10,
+		"priority": 0,
+		"target": "any",
+		"flags": {
+			"protect": 1,
+			"mirror": 1,
+			"distance": 1,
+			"metronome": 1,
+			"pulse": 1,
+			"adaptivecategory": 1,
+			"megasignature": 1,
+		},
+		"desc": "Uses the higher of the user's Attack and Sp. Atk. Pulse move with a 30% chance to lower the target’s Sp. Def by 1.",
+		"shortDesc": "Adaptive. Pulse. 30% to lower Sp. Def.",
+		"secondaries": [
+			{
+				"chance": 30,
+				"boosts": {
+					"spd": -1,
+				},
+			},
+		],
 		"hasSheerForceBoost": false,
 	},
 	"shiftgear": {
@@ -176034,7 +176252,7 @@ Object.assign(CUSTOM_MOVE_UPDATES, {
 		"num": 33281,
 		"type": "Poison",
 		"category": "Special",
-		"basePower": 70,
+		"basePower": 80,
 		"accuracy": 100,
 		"critRatio": 1,
 		"pp": 10,
@@ -176047,8 +176265,8 @@ Object.assign(CUSTOM_MOVE_UPDATES, {
 			"adaptivecategory": 1,
 			"megasignature": 1,
 		},
-		"desc": "Uses the higher of the user's Attack and Sp. Atk. 70 power, doubled by Venoshock’s usual conditions. Damaging a poisoned foe primes the next Fire attack this entry for 15% more power, once per turn. The first charged Fire attack to damage a foe each entry restores 1/8 max HP.",
-		"shortDesc": "Adaptive. 70 power, doubled by Venoshock’s usual conditions. Damaging a poisoned foe primes the next Fire attack this entry for 15% more power, once per turn. The first charged Fire attack to damage a foe each entry restores 1/8 max HP.",
+		"desc": "Uses the higher of the user's Attack and Sp. Atk. 80 power, doubled by Venoshock’s usual conditions. Damaging a poisoned foe primes the next Fire attack this entry for 15% more power, once per turn. The first charged Fire attack to damage a foe each entry restores 1/8 max HP.",
+		"shortDesc": "Adaptive. 80 power, doubled by Venoshock’s usual conditions. Damaging a poisoned foe primes the next Fire attack this entry for 15% more power, once per turn. The first charged Fire attack to damage a foe each entry restores 1/8 max HP.",
 		"hasSheerForceBoost": false,
 	},
 	"venoshock": {
@@ -176194,6 +176412,38 @@ Object.assign(CUSTOM_MOVE_UPDATES, {
 		"shortDesc": "No additional effect.",
 		"hasSheerForceBoost": false,
 	},
+	"visecrunch": {
+		"name": "Vise Crunch",
+		"num": 33371,
+		"type": "Dark",
+		"category": "Physical",
+		"basePower": 90,
+		"accuracy": 100,
+		"critRatio": 2,
+		"pp": 15,
+		"priority": 0,
+		"target": "normal",
+		"flags": {
+			"contact": 1,
+			"protect": 1,
+			"mirror": 1,
+			"metronome": 1,
+			"bite": 1,
+			"adaptivecategory": 1,
+			"megasignature": 1,
+		},
+		"desc": "Uses the higher of the user's Attack and Sp. Atk. Biting move with a high critical-hit rate and a 20% chance to lower Defense by 1.",
+		"shortDesc": "Adaptive. Bite. High crit rate. 20% to lower Defense.",
+		"secondaries": [
+			{
+				"chance": 20,
+				"boosts": {
+					"def": -1,
+				},
+			},
+		],
+		"hasSheerForceBoost": false,
+	},
 	"visegrip": {
 		"name": "Vise Grip",
 		"num": 11,
@@ -176306,6 +176556,38 @@ Object.assign(CUSTOM_MOVE_UPDATES, {
 			{
 				"chance": 10,
 				"status": "brn",
+			},
+		],
+		"hasSheerForceBoost": false,
+	},
+	"voltagefist": {
+		"name": "Voltage Fist",
+		"num": 33373,
+		"type": "Electric",
+		"category": "Physical",
+		"basePower": 80,
+		"accuracy": 100,
+		"critRatio": 1,
+		"pp": 15,
+		"priority": 0,
+		"target": "normal",
+		"flags": {
+			"contact": 1,
+			"protect": 1,
+			"mirror": 1,
+			"punch": 1,
+			"metronome": 1,
+			"adaptivecategory": 1,
+			"megasignature": 1,
+		},
+		"desc": "Uses the higher of the user's Attack and Sp. Atk. Punching move with a 20% chance to lower Defense by 1.",
+		"shortDesc": "Adaptive. Punch. 20% to lower Defense.",
+		"secondaries": [
+			{
+				"chance": 20,
+				"boosts": {
+					"def": -1,
+				},
 			},
 		],
 		"hasSheerForceBoost": false,
@@ -178313,7 +178595,6 @@ Object.assign(CUSTOM_ABILITY_COMPONENT_OVERRIDES, {
 		"innerfocus",
 	],
 	"freeflight": [
-		"windpower",
 		"moxie",
 	],
 	"freezerburn": [
@@ -178518,8 +178799,8 @@ Object.assign(CUSTOM_ABILITY_COMPONENT_OVERRIDES, {
 	],
 	"harvest": [],
 	"hauntedchime": [
-		"windpower",
 		"cursedbody",
+		"restorativechime",
 	],
 	"hauntedwick": [],
 	"hauntingpresence": [
@@ -179448,6 +179729,7 @@ Object.assign(CUSTOM_ABILITY_COMPONENT_OVERRIDES, {
 	"rightfulexalt": [
 		"serenegrace",
 		"innerfocus",
+		"windpower",
 	],
 	"rimebark": [
 		"thickfat",
@@ -180466,7 +180748,6 @@ Object.assign(CUSTOM_ABILITY_COMPONENT_OVERRIDES, {
 	"wimpout": [],
 	"windchime": [
 		"armorize",
-		"punkrock",
 		"levitate",
 	],
 	"windpower": [],
@@ -181516,7 +181797,6 @@ const SERVER_ABILITY_COMPONENTS: {[id: string]: readonly string[]} = {
 		"innerfocus",
 	],
 	"freeflight": [
-		"windpower",
 		"moxie",
 	],
 	"freezerburn": [
@@ -181721,8 +182001,8 @@ const SERVER_ABILITY_COMPONENTS: {[id: string]: readonly string[]} = {
 	],
 	"harvest": [],
 	"hauntedchime": [
-		"windpower",
 		"cursedbody",
+		"restorativechime",
 	],
 	"hauntedwick": [],
 	"hauntingpresence": [
@@ -182651,6 +182931,7 @@ const SERVER_ABILITY_COMPONENTS: {[id: string]: readonly string[]} = {
 	"rightfulexalt": [
 		"serenegrace",
 		"innerfocus",
+		"windpower",
 	],
 	"rimebark": [
 		"thickfat",
@@ -183669,7 +183950,6 @@ const SERVER_ABILITY_COMPONENTS: {[id: string]: readonly string[]} = {
 	"wimpout": [],
 	"windchime": [
 		"armorize",
-		"punkrock",
 		"levitate",
 	],
 	"windpower": [],
@@ -185853,6 +186133,16 @@ for (const id of ['raichu', 'raichualola', 'raichumegax', 'raichumegay']) { CUST
 for (const id of ['pidgey', 'pidgeotto']) CUSTOM_LEARNSET_REMOVALS[id] = [...(CUSTOM_LEARNSET_REMOVALS[id] || []), 'sing'];
 // BEGIN SERVER WORKING SYNC LEARNSET EXCLUSIONS
 const SERVER_GEN9_LEARNSET_EXCLUSIONS: {[id: string]: readonly string[]} = {
+	"umbreon": [
+		"cosmicpower",
+		"naturalgift",
+		"seedflare",
+	],
+	"umbreonperfect": [
+		"cosmicpower",
+		"naturalgift",
+		"seedflare",
+	],
 	"hippowdon": [
 		"shoreup",
 		"naturalgift",
@@ -188446,14 +188736,6 @@ const SERVER_GEN9_LEARNSET_EXCLUSIONS: {[id: string]: readonly string[]} = {
 		"flashcannon",
 		"freezingglare",
 		"psystrike",
-	],
-	"umbreon": [
-		"naturalgift",
-		"seedflare",
-	],
-	"umbreonperfect": [
-		"naturalgift",
-		"seedflare",
 	],
 	"murkrow": [
 		"naturalgift",
@@ -205263,6 +205545,66 @@ const STANCE_MOVE_ROUTES: Record<string, {ability: string, base: string, move: s
 		"base": "beatup",
 		"move": "witchbeastparade",
 	},
+	"nidoking:patriarchswrath": {
+		"ability": "patriarchswrath",
+		"base": "poisonjab",
+		"move": "crownjab",
+	},
+	"nidoqueen:matriarchsvigil": {
+		"ability": "matriarchsvigil",
+		"base": "earthpower",
+		"move": "crownquake",
+	},
+	"crobat:wingedwraith": {
+		"ability": "wingedwraith",
+		"base": "leechlife",
+		"move": "crimsondrain",
+	},
+	"crobatalt:wingedwraith": {
+		"ability": "wingedwraith",
+		"base": "leechlife",
+		"move": "crimsondrain",
+	},
+	"goodra:gentleembrace": {
+		"ability": "gentleembrace",
+		"base": "dragonpulse",
+		"move": "shelterpulse",
+	},
+	"goodrahisui:shellboundfury": {
+		"ability": "shellboundfury",
+		"base": "flashcannon",
+		"move": "shellcannon",
+	},
+	"kingdra:abysssniper": {
+		"ability": "abysssniper",
+		"base": "snipeshot",
+		"move": "abyssshot",
+	},
+	"drapion:crushingvenom": {
+		"ability": "crushingvenom",
+		"base": "crunch",
+		"move": "visecrunch",
+	},
+	"machamp:perfectform": {
+		"ability": "perfectform",
+		"base": "chistrike",
+		"move": "fourfoldchi",
+	},
+	"machampalt:perfectform": {
+		"ability": "perfectform",
+		"base": "chistrike",
+		"move": "fourfoldchi",
+	},
+	"electivire:dynamoheart": {
+		"ability": "dynamoheart",
+		"base": "thunderpunch",
+		"move": "voltagefist",
+	},
+	"magmortar:furnaceheart": {
+		"ability": "furnaceheart",
+		"base": "flamethrower",
+		"move": "furnacejet",
+	},
 };
 // END SERVER WORKING SYNC STANCE MOVE ROUTES
 const Dex = new class implements ModdedDex {
@@ -205838,6 +206180,10 @@ const Dex = new class implements ModdedDex {
 		if (pokemon.active || pokemon.fainted || (stage !== 1 && stage !== 2)) return '';
 		const ability = this.abilities.get(pokemon.ability || pokemon.baseAbility || '').id;
 		const labels: {[id: string]: string} = {
+			deepbore: 'Bedrock', corrosiveburn: 'Fever', crushingvenom: 'Pincer', perfectform: 'Kiai',
+			titansknuckles: 'Titan Chi', dynamoheart: 'Dynamo', furnaceheart: 'Furnace', abysssniper: 'Deadeye',
+			patriarchswrath: 'Siege', matriarchsvigil: 'Regency', wingedwraith: 'Bloodwing',
+			gentleembrace: 'Dewdrop', shellboundfury: 'Shellguard',
 			plasmaeruption: 'Plasma', razorcurrent: 'Bloodwake', calderacore: 'Caldera', heavenlychorus: 'Chorus',
 			astralwitchcraft: 'Hex', ironwill: 'Iron Pressure', shadowcurrent: 'Mist', wrathshield: 'Bastion',
 			alchemistsurge: 'Ward', alchemistsight: 'Fracture', tremor: 'Seismic', shogunstance: 'Iai',
@@ -206886,8 +207232,11 @@ const Dex = new class implements ModdedDex {
 	};
 
 	getStanceMoveRoute(species: string, ability?: string) {
-		const route = STANCE_MOVE_ROUTES[toID(species)];
-		return route && ability && route.ability === this.abilities.get(ability).id ? route : null;
+		if (!ability) return null;
+		const id = toID(species);
+		const abilityID = this.abilities.get(ability).id;
+		const route = STANCE_MOVE_ROUTES[id + ':' + abilityID] || STANCE_MOVE_ROUTES[id];
+		return route?.ability === abilityID ? route : null;
 	}
 
 	getMegaMovePreviews(moveName: string, set?: Partial<PokemonSet> | null, dex: ModdedDex = this) {
@@ -208537,12 +208886,10 @@ const AUDITED_DESCRIPTION_COMPONENTS: {[id: string]: string[]} = {
 	"windchime": [
 		"armorize",
 		"levitate",
-		"punkrock",
 	],
 	"hauntedchime": [
-		"elevate",
 		"cursedbody",
-		"windpower",
+		"restorativechime",
 	],
 	"auramaster": [
 		"dualwield",

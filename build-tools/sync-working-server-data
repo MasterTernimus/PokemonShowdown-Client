@@ -140,6 +140,10 @@ block('STONE MOVE ROUTES', 'const Dex = new class', 'const STONE_MOVE_ROUTES = '
 snapshot.stanceMoveRoutes = Object.fromEntries(Object.entries({...require(path.join(server, 'dist/data/form-signatures')).FormSignatures, ...pride})
 	.filter(([, route]) => ['shogunstance', 'wraithprocession', 'encorearia', 'ringmaster', 'canopyarcher', 'maximumoutput', 'skyfold', 'thundergod', 'worldinashes', 'bloodstainedsmile', 'witchbeasttamer'].includes(route.ability))
 	.map(([species, route]) => [species, {ability: route.ability, base: route.base, move: Dex.moves.get(route.name).id, component: route.component}]));
+// One species may have multiple conversions of the same move, e.g. Electivire's Thunder Punch.
+for (const [species, {ability, base, name}] of Object.entries(require(path.join(server, 'dist/data/pressure-signatures')).PressureSignatures)) {
+	snapshot.stanceMoveRoutes[species + ':' + ability] = {ability, base, move: Dex.moves.get(name).id};
+}
 block('STANCE MOVE ROUTES', 'const Dex = new class', 'const STANCE_MOVE_ROUTES: Record<string, {ability: string, base: string, move: string, component?: string}> = ' + json(snapshot.stanceMoveRoutes) + ';');
 snapshot.learnsetExclusions = require(path.join(server, 'dist/sim/dex-species')).Gen9MoveLearnsetExclusions;
 block('LEARNSET EXCLUSIONS', 'const CUSTOM_LEARNSET_REMOVAL_IDS =', `const SERVER_GEN9_LEARNSET_EXCLUSIONS: {[id: string]: readonly string[]} = ${json(snapshot.learnsetExclusions)};`);

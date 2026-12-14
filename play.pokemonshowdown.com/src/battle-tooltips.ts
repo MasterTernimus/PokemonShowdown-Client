@@ -1698,6 +1698,12 @@ class BattleTooltips {
 		}
 
 		const weather = new ModifiableValue(this.battle, clientPokemon!, serverPokemon).effectiveWeather();
+		if (ability === 'exaltedaether' && clientPokemon?.isActive()) {
+			const factor = weather === 'deltastream' ? 6144 : clientPokemon.side.sideConditions.tailwind ? 4915 : 4096;
+			for (const stat of ['atk', 'spa', 'def', 'spd'] as const) {
+				stats[stat] = Math.floor((stats[stat] * factor + 2047) / 4096);
+			}
+		}
 
 		if (item === 'choiceband' && !clientPokemon?.volatiles['dynamax']) {
 			stats.atk = Math.floor(stats.atk * 1.5);
@@ -3264,8 +3270,9 @@ class BattleTooltips {
 		if (this.battle.hasPseudoWeather('Magic Room') && ['Psychic', 'Ghost', 'Fairy'].includes(moveType)) {
 			value.modify(4915 / 4096, 'Magic Room');
 		}
-		if (this.battle.hasPseudoWeather('Wonder Room') && !move.isZ && !move.isMax &&
-			move.overrideOffensiveStat && ['def', 'spd'].includes(move.overrideOffensiveStat)) {
+		const usesDefensiveStat = move.id === 'darkclasp' ? fieldPower?.field.id === 'darkcrystalcavernterrain' :
+			move.overrideOffensiveStat && ['def', 'spd'].includes(move.overrideOffensiveStat);
+		if (this.battle.hasPseudoWeather('Wonder Room') && !move.isZ && !move.isMax && usesDefensiveStat) {
 			value.modify(4915 / 4096, 'Wonder Room');
 		}
 		if (pokemon.volatiles['sirensveil'] && move.category !== 'Status') value.modify(1.3, 'Siren’s Veil ready');
