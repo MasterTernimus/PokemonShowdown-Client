@@ -1,8 +1,8 @@
 {
-	"sourceHead": "977336873f1c1a28e71260102d99a89ef49dfa58",
+	"sourceHead": "f5b9c3511586cb7ba9a8f432c6c1a670429ef556",
 	"base": "83c56176eb13efdf846dad02b47e8705e0f714c5",
-	"builtSourceFingerprint": "407b2359906d9cf576865515893f0b5d36c332b7d93da109c9cff5a713ad452b",
-	"sourceDataSHA256": "aea0dcb57aed5363913bea782639a12752d6a49efbccefc2e0d71f03f0fe0cdc",
+	"builtSourceFingerprint": "861a41ebe68d5ecbc99fa7eca3d4324da9aa887e097af1fe407c076fe053e192",
+	"sourceDataSHA256": "48323627548f48ca04b4a40e1c9d0f5b4530dc0700a9b63e4626809809376428",
 	"files": [
 		"data/abilities.ts",
 		"data/ability-components.ts",
@@ -14,6 +14,7 @@
 		"data/absorption.ts",
 		"data/aliases.ts",
 		"data/archbishop-abilities.ts",
+		"data/audit-cleanup-approved.ts",
 		"data/awakening-dragons.ts",
 		"data/cleanse-ailments.ts",
 		"data/combat-sequences.ts",
@@ -21,6 +22,8 @@
 		"data/conditions.ts",
 		"data/divine-favor.ts",
 		"data/empoleon-megas.ts",
+		"data/field-guide-reference-details.ts",
+		"data/field-guide-reviewed-reference-data.ts",
 		"data/final-passive-migrations.ts",
 		"data/fire-emblem-signatures.ts",
 		"data/form-move-aliases.ts",
@@ -28,6 +31,7 @@
 		"data/items.ts",
 		"data/jackpot-salvation.ts",
 		"data/learnsets.ts",
+		"data/lore-pairs.ts",
 		"data/mega-charge-perks.ts",
 		"data/mega-meters.ts",
 		"data/mega-signature-expansion.ts",
@@ -44742,7 +44746,7 @@
 				"name": "Island Current",
 				"num": 10220,
 				"gen": 9,
-				"desc": "Doubles Speed in rain or on Water Surface, Murkwater Surface, Underwater and Midnight Zone. Absorbs wind moves for +1 Attack. Gains +1 Attack when Tailwind starts on its side or it enters during Tailwind. Strong Winds gives +1 Attack and Sp. Atk each turn.",
+				"desc": "Doubles Speed in rain or on Water Surface, Murkwater Surface, Underwater and Midnight Zone. Absorbs wind moves for +1 Attack. Gains +1 Attack when allied Tailwind starts or it enters during Tailwind. Strong Winds raise Attack each turn on Mountain, Snowy Mountain and Volcanic Top, both offenses elsewhere except Sky.",
 				"shortDesc": "Double Speed in rain and water fields; Tailwind/Strong Winds raise Attack.",
 				"rating": 4,
 				"flags": {
@@ -44774,7 +44778,7 @@
 				"name": "Jetstream Ballet",
 				"num": 12020,
 				"gen": 9,
-				"desc": "Full Wind Rider: absorbs wind moves for +1 Attack, gains +1 Attack on entering or starting Tailwind, and gains +1 Attack/Sp. Atk each turn in Strong Winds. During its side's Tailwind, physical Water attacks gain 20% power and do not make contact.",
+				"desc": "Absorbs wind moves for +1 Attack. Gains +1 Attack when allied Tailwind starts or it enters during Tailwind. Strong Winds raise Attack each turn on Mountain, Snowy Mountain and Volcanic Top, both offenses elsewhere except Sky. During allied Tailwind, physical Water attacks gain 20% power and do not make contact.",
 				"shortDesc": "Wind Rider; Tailwind boosts physical Water attacks by 20% and removes contact.",
 				"rating": 4,
 				"flags": {},
@@ -48996,7 +49000,7 @@
 				"name": "Scarecrow",
 				"num": 10345,
 				"gen": 9,
-				"desc": "Absorbs wind moves for +1 Attack. Gains +1 Attack when Tailwind starts on its side or it enters during Tailwind. Strong Winds gives +1 Attack and Sp. Atk each turn. Steel moves receive STAB and use 1.5x Attack or Sp. Atk (2x on Factory). On Short-Circuit, Steel moves also gain Electric typing.",
+				"desc": "Absorbs wind moves for +1 Attack. Gains +1 Attack when allied Tailwind starts or it enters during Tailwind. Strong Winds raise Attack each turn on Mountain, Snowy Mountain and Volcanic Top, both offenses elsewhere except Sky. Steel moves get STAB and use 1.5x Attack or Sp. Atk (2x on Factory). On Short-Circuit, they also gain Electric typing.",
 				"shortDesc": "Wind Rider and Steelworker.",
 				"rating": 5,
 				"flags": {
@@ -49475,7 +49479,7 @@
 				"name": "Sheltering Breeze",
 				"num": 12190,
 				"gen": 9,
-				"desc": "Allies take 25% less attack damage. Wind moves from other Pokémon raise its Attack by 1 instead of hitting it. Gains +1 Attack when its side starts Tailwind or it enters Tailwind. In Strong Winds, gains +1 Attack and Sp. Atk each turn.",
+				"desc": "Allies take 25% less attack damage. Absorbs wind moves for +1 Attack. Gains +1 Attack when its side starts Tailwind or it enters Tailwind. Strong Winds raise Attack each turn on Mountain, Snowy Mountain and Volcanic Top, both offenses elsewhere except Sky.",
 				"shortDesc": "Friend Guard + Wind Rider.",
 				"rating": 4,
 				"flags": {},
@@ -78322,8 +78326,8 @@
 					"metronome": 1,
 					"wind": 1
 				},
-				"desc": "For 4 turns, the user and its party members have their Speed doubled. Fails if this move is already in effect for the user's side.",
-				"shortDesc": "For 4 turns, allies' Speed is doubled.",
+				"desc": "Doubles the team's Speed for 4 turns. On Mountain, Snowy Mountain and Volcanic Top, both Tailwind and Strong Winds last 6 turns. On Sky Field, both last 8 turns. Cold Eclipse adds 6 turns of Strong Winds. Reusing Tailwind on these fields restores missing Strong Winds without extending Tailwind or repeating its activation effects.",
+				"shortDesc": "Doubles team Speed for 4 turns, 6 on mountain fields or 8 on Sky Field.",
 				"hasSheerForceBoost": false
 			},
 			"takedown": {
@@ -90541,7 +90545,10 @@
 				"selfsufficient",
 				"whiplash"
 			],
-			"islandcurrent": [],
+			"islandcurrent": [
+				"swiftswim",
+				"windrider"
+			],
 			"islandwatch": [],
 			"jetstream": [],
 			"jetstreamballet": [

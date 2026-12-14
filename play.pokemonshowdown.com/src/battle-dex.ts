@@ -138767,7 +138767,7 @@ Object.assign(CUSTOM_ABILITY_UPDATES, {
 		"name": "Island Current",
 		"num": 10220,
 		"gen": 9,
-		"desc": "Doubles Speed in rain or on Water Surface, Murkwater Surface, Underwater and Midnight Zone. Absorbs wind moves for +1 Attack. Gains +1 Attack when Tailwind starts on its side or it enters during Tailwind. Strong Winds gives +1 Attack and Sp. Atk each turn.",
+		"desc": "Doubles Speed in rain or on Water Surface, Murkwater Surface, Underwater and Midnight Zone. Absorbs wind moves for +1 Attack. Gains +1 Attack when allied Tailwind starts or it enters during Tailwind. Strong Winds raise Attack each turn on Mountain, Snowy Mountain and Volcanic Top, both offenses elsewhere except Sky.",
 		"shortDesc": "Double Speed in rain and water fields; Tailwind/Strong Winds raise Attack.",
 		"rating": 4,
 		"flags": {
@@ -138799,7 +138799,7 @@ Object.assign(CUSTOM_ABILITY_UPDATES, {
 		"name": "Jetstream Ballet",
 		"num": 12020,
 		"gen": 9,
-		"desc": "Full Wind Rider: absorbs wind moves for +1 Attack, gains +1 Attack on entering or starting Tailwind, and gains +1 Attack/Sp. Atk each turn in Strong Winds. During its side's Tailwind, physical Water attacks gain 20% power and do not make contact.",
+		"desc": "Absorbs wind moves for +1 Attack. Gains +1 Attack when allied Tailwind starts or it enters during Tailwind. Strong Winds raise Attack each turn on Mountain, Snowy Mountain and Volcanic Top, both offenses elsewhere except Sky. During allied Tailwind, physical Water attacks gain 20% power and do not make contact.",
 		"shortDesc": "Wind Rider; Tailwind boosts physical Water attacks by 20% and removes contact.",
 		"rating": 4,
 		"flags": {},
@@ -143021,7 +143021,7 @@ Object.assign(CUSTOM_ABILITY_UPDATES, {
 		"name": "Scarecrow",
 		"num": 10345,
 		"gen": 9,
-		"desc": "Absorbs wind moves for +1 Attack. Gains +1 Attack when Tailwind starts on its side or it enters during Tailwind. Strong Winds gives +1 Attack and Sp. Atk each turn. Steel moves receive STAB and use 1.5x Attack or Sp. Atk (2x on Factory). On Short-Circuit, Steel moves also gain Electric typing.",
+		"desc": "Absorbs wind moves for +1 Attack. Gains +1 Attack when allied Tailwind starts or it enters during Tailwind. Strong Winds raise Attack each turn on Mountain, Snowy Mountain and Volcanic Top, both offenses elsewhere except Sky. Steel moves get STAB and use 1.5x Attack or Sp. Atk (2x on Factory). On Short-Circuit, they also gain Electric typing.",
 		"shortDesc": "Wind Rider and Steelworker.",
 		"rating": 5,
 		"flags": {
@@ -143500,7 +143500,7 @@ Object.assign(CUSTOM_ABILITY_UPDATES, {
 		"name": "Sheltering Breeze",
 		"num": 12190,
 		"gen": 9,
-		"desc": "Allies take 25% less attack damage. Wind moves from other Pokémon raise its Attack by 1 instead of hitting it. Gains +1 Attack when its side starts Tailwind or it enters Tailwind. In Strong Winds, gains +1 Attack and Sp. Atk each turn.",
+		"desc": "Allies take 25% less attack damage. Absorbs wind moves for +1 Attack. Gains +1 Attack when its side starts Tailwind or it enters Tailwind. Strong Winds raise Attack each turn on Mountain, Snowy Mountain and Volcanic Top, both offenses elsewhere except Sky.",
 		"shortDesc": "Friend Guard + Wind Rider.",
 		"rating": 4,
 		"flags": {},
@@ -174446,8 +174446,8 @@ Object.assign(CUSTOM_MOVE_UPDATES, {
 			"metronome": 1,
 			"wind": 1,
 		},
-		"desc": "For 4 turns, the user and its party members have their Speed doubled. Fails if this move is already in effect for the user's side.",
-		"shortDesc": "For 4 turns, allies' Speed is doubled.",
+		"desc": "Doubles the team's Speed for 4 turns. On Mountain, Snowy Mountain and Volcanic Top, both Tailwind and Strong Winds last 6 turns. On Sky Field, both last 8 turns. Cold Eclipse adds 6 turns of Strong Winds. Reusing Tailwind on these fields restores missing Strong Winds without extending Tailwind or repeating its activation effects.",
+		"shortDesc": "Doubles team Speed for 4 turns, 6 on mountain fields or 8 on Sky Field.",
 		"hasSheerForceBoost": false,
 	},
 	"takedown": {
@@ -179062,7 +179062,10 @@ Object.assign(CUSTOM_ABILITY_COMPONENT_OVERRIDES, {
 		"selfsufficient",
 		"whiplash",
 	],
-	"islandcurrent": [],
+	"islandcurrent": [
+		"swiftswim",
+		"windrider",
+	],
 	"islandwatch": [],
 	"jetstream": [],
 	"jetstreamballet": [
@@ -182273,7 +182276,10 @@ const SERVER_ABILITY_COMPONENTS: {[id: string]: readonly string[]} = {
 		"selfsufficient",
 		"whiplash",
 	],
-	"islandcurrent": [],
+	"islandcurrent": [
+		"swiftswim",
+		"windrider",
+	],
 	"islandwatch": [],
 	"jetstream": [],
 	"jetstreamballet": [
