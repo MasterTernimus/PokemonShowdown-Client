@@ -1,8 +1,8 @@
 {
-	"sourceHead": "f5b9c3511586cb7ba9a8f432c6c1a670429ef556",
+	"sourceHead": "da7310634208562101e028442310abf61eda15bf",
 	"base": "83c56176eb13efdf846dad02b47e8705e0f714c5",
-	"builtSourceFingerprint": "861a41ebe68d5ecbc99fa7eca3d4324da9aa887e097af1fe407c076fe053e192",
-	"sourceDataSHA256": "48323627548f48ca04b4a40e1c9d0f5b4530dc0700a9b63e4626809809376428",
+	"builtSourceFingerprint": "ddbf8b0f92e1a73229f27975f00409ba5ce59a8d829d3192bb241d1073d3f62b",
+	"sourceDataSHA256": "dff41e85d5dc53d7897248e1488595ac96b493d53cc6c991e0588dc5d8e108aa",
 	"files": [
 		"data/abilities.ts",
 		"data/ability-components.ts",
@@ -49,6 +49,7 @@
 		"data/pressure-signatures.ts",
 		"data/pride-if.ts",
 		"data/public-field-guide-remaining.ts",
+		"data/public-field-guide-shared.ts",
 		"data/public-field-guide.ts",
 		"data/raid-abilities.ts",
 		"data/rival-support-descriptions.ts",
@@ -49789,7 +49790,7 @@
 				"name": "Sky Tyrant",
 				"num": 11986,
 				"gen": 9,
-				"desc": "Intimidate lowers adjacent foes’ Attack on entry. Absorbs wind moves for +1 to the higher of Attack and Sp. Atk, including stages (Attack wins ties). During Strong Winds, Dragon and Flying attacks ignore positive defensive stages. Jetstream Pressure: damage opposing HP with Flying and Dragon attacks in either order. The first clears Attack and Sp. Atk drops. After both, the next Dragon or Flying attack ignores screens. On damaging a foe, it lowers all active foes’ Attack by 1 and starts two turns of Tailwind if absent. Starting Tailwind also calls Strong Winds for six turns on Mountain, Snowy Mountain or Volcanic Top, or eight on Sky Field. Aerilate conversions count. Switching banks progress.",
+				"desc": "Intimidate lowers adjacent foes’ Attack on entry. Absorbs wind moves for +1 to the higher of Attack and Sp. Atk, including stages (Attack wins ties). During Strong Winds, Dragon and Flying attacks ignore positive defensive stages. Jetstream Pressure: damage opposing HP with Flying and Dragon attacks in either order. The first clears Attack and Sp. Atk drops. After both, the next Dragon or Flying attack ignores screens. On damaging a foe, it lowers all active foes’ Attack by 1 and starts two turns of Tailwind if absent. Jetstream calls Strong Winds for 6 turns on Mountain, Snowy Mountain or Volcanic Top, or 8 on Sky Field, even if Tailwind is already active. Existing Tailwind keeps its timer. Aerilate conversions count. Switching banks progress.",
 				"shortDesc": "Intimidate. Wind raises higher offense. Jetstream starts Tailwind and lowers foes’ Attack.",
 				"rating": 3,
 				"flags": {},
@@ -72797,8 +72798,8 @@
 					"nosleeptalk": 1,
 					"failinstruct": 1
 				},
-				"desc": "Absol and its Megas use their higher attacking stat and gain STAB. High critical-hit chance. This attack charges on the first turn and executes on the second. On the charge turn, it creates Tailwind for 2 turns, with normal field interactions. If Tailwind is already active on the user's side, the move completes in one turn. If the user is holding a Power Herb, the move completes in one turn.",
-				"shortDesc": "Charges with 2-turn Tailwind; fires immediately in Tailwind.",
+				"desc": "High critical-hit chance. Absol and its Megas use their higher offense and gain STAB. Sets Tailwind when preparing. Strikes immediately in allied Tailwind, Strong Winds, on Mountain, Grassy or Sky Field, or with Power Herb. On Mountain, Snowy Mountain, Volcanic Top and Sky Field, a hit calls Strong Winds only if allied Tailwind was active before this use began. Its own setup never counts.",
+				"shortDesc": "High crit. With prior Tailwind, a hit calls Strong Winds on mountain fields and Sky.",
 				"hasSheerForceBoost": false
 			},
 			"rebelanthem": {

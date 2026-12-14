@@ -15,6 +15,7 @@ describe('Sky Tyrant move preview', () => {
 			}
 			battle.weather = 'deltastream';
 			p.volatiles.jetstreamready = ['jetstreamready'];
+			assert(preview('dragonclaw').includes('calls Strong Winds without extending Tailwind'));
 			for (const id of ['doubleedge', 'dragonclaw', 'dragonpulse', 'hypervoice']) {
 				assert(preview(id).includes('Sky Tyrant ignores defensive boosts'));
 				assert(preview(id).includes('Jetstream ignores screens'));

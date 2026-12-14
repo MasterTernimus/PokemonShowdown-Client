@@ -991,7 +991,7 @@ class BattleTooltips {
 				text += '<p>Sky Tyrant ignores defensive boosts in Strong Winds.</p>';
 			}
 			if (pokemon.volatiles.jetstreamready) {
-				text += '<p>Jetstream ignores screens. Damaging a foe lowers all foes’ Attack and starts Tailwind if absent.</p>';
+				text += '<p>Jetstream ignores screens. Damaging a foe lowers all foes’ Attack and starts Tailwind if absent. On Mountain, Snowy Mountain, Volcanic Top and Sky Field, it also calls Strong Winds without extending Tailwind.</p>';
 			} else if (!pokemon.volatiles.jetstreamcharge && !pokemon.volatiles.jetstreamdragoncharge) {
 				text += '<p>Jetstream clears your Attack and Sp. Atk drops when this move damages a foe.</p>';
 			}

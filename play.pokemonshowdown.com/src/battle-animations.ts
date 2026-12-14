@@ -1957,7 +1957,7 @@ const pressurePayoffs = {
 	highnoonready: 'In sun, a Fire hit or Pride Roar cures status and heals the active team by ⅛ HP. ' +
 		'Pride Roar also lowers each damaged foe’s higher Attack or Sp. Atk by 1.',
 	forgeready: 'The next Fire or Fighting hit restores 1 lost stage each of Atk, Def, Sp. Def and Speed after the move. Tempered Hide then cuts damage from the next opposing attack by 30%.',
-	jetstreamready: 'Your next Flying or Dragon attack ignores screens. On damage, lower all foes’ Attack by 1 and start 2 turns of Tailwind if absent. Starting Tailwind calls Strong Winds for 6 turns on Mountain, Snowy Mountain or Volcanic Top, or 8 on Sky Field. In Strong Winds, these attacks ignore defensive boosts.',
+	jetstreamready: 'Your next Flying or Dragon attack ignores screens. On damage, lower all foes’ Attack by 1 and start 2 turns of Tailwind if absent. Even during Tailwind, call Strong Winds for 6 turns on Mountain, Snowy Mountain or Volcanic Top, or 8 on Sky Field. Existing Tailwind keeps its timer. In Strong Winds, these attacks ignore defensive boosts.',
 	seismicready: 'The next sound hit breaks screens and cuts damage from the next opposing attack by 25%, including all its hits.',
 	ironpressureready: 'A Steel hit or surviving another attack at 1/4 HP or less heals 1/8 HP.',
 	chorusready: 'Takes 20% less special damage. The next damaging sound move gains 25% power and heals the active team by 1/8 HP on hit.',
