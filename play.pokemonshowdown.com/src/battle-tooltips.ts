@@ -3575,10 +3575,12 @@ class BattleTooltips {
 				(isActive || clientPokemon?.isActive()) &&
 				clientPokemon &&
 				!clientPokemon.effectiveAbility(serverPokemon || undefined);
-			text += '<br /><small>' + BattleLog.escapeHTML(forecastSuppressed ? 'Perfect Forecast suppressed: no form bonuses. Passive Forecast still changes form.' : shown.shortDesc) + '</small>';
-			if (parts.length && shown.id !== 'rkssystem') {
-				text += '<br /><small>Includes: ' + parts.map(id => BattleLog.escapeHTML(
-					Dex.abilities.get(id).name)).join(' · ') + '</small>';
+			const summary = forecastSuppressed ? 'Perfect Forecast suppressed: no form bonuses. Passive Forecast still changes form.' :
+				shown.shortDesc;
+			text += '<br /><small>' + BattleLog.escapeHTML(summary) + '</small>';
+			const extra = parts.map(id => Dex.abilities.get(id).name).filter(name => !summary.includes(name));
+			if (extra.length && shown.id !== 'rkssystem' && !forecastSuppressed) {
+				text += '<br /><small>Includes: ' + extra.map(name => BattleLog.escapeHTML(name)).join(' · ') + '</small>';
 			}
 		}
 		const tier = this.battle.tier;

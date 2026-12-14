@@ -635,9 +635,10 @@
 		return buf;
 	};
 
-	function effectInfoButton(name, shortText, text) {
+	function effectInfoButton(name, shortText, text, points) {
 		return '<button type="button" class="ability-picker-info" aria-label="Full details for ' +
-			BattleLog.escapeHTML(name) + '" data-name="' + BattleLog.escapeHTML(name) +
+			BattleLog.escapeHTML(name) + '"' + (points ? ' data-guide="' + BattleLog.escapeHTML(points.join('\n')) + '"' : '') +
+			' data-name="' + BattleLog.escapeHTML(name) +
 			'" data-summary="' + BattleLog.escapeHTML(shortText) + '" data-description="' +
 			BattleLog.escapeHTML(text) + '">ⓘ</button>';
 	}
@@ -688,6 +689,7 @@
 		var passives = species ? this.engine.dex.species.get(species).passives : [];
 		if (!attrs) attrs = '';
 		if (!ability) return '<li class="result">Unrecognized ability</li>';
+		var guide = Dex.getAbilityGuide(ability);
 		ability = Dex.getAbilityDisplayDetails(ability, passives, species);
 		var id = ability.id;
 		if (Search.urlRoot) attrs += ' href="' + Search.urlRoot + 'abilities/' + id + '" data-target="push"';
@@ -719,7 +721,7 @@
 			(summary ? '<span class="ability-extra-effects">' + BattleLog.escapeHTML(summary) + '</span>' : '') + '</span> ';
 
 		buf += '</a>';
-		if (this.renderAll) buf += effectInfoButton(ability.name, ability.shortDesc, fullDescription);
+		if (this.renderAll) buf += effectInfoButton(ability.name, ability.shortDesc, fullDescription, guide && guide.points);
 		buf += '</li>';
 
 		return buf;

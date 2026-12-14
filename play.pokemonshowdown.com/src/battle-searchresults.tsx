@@ -193,10 +193,10 @@ class PSSearchResults extends preact.Component<{
 
 	renderAbilityRow(id: ID, matchStart: number, matchEnd: number, errorMessage?: preact.ComponentChildren) {
 		const search = this.props.search;
-		const ability = search.dex.abilities.get(id);
+		const ability = Dex.getAbilityDisplayDetails(search.dex.abilities.get(id));
 		if (!ability) return <li class="result">Unrecognized ability</li>;
 
-		return <li class="result abilityresult"><a href={`${this.URL_ROOT}abilitys/${id}`} data-target="push" data-entry={`ability|${ability.name}`} title={ability.desc}>
+		return <li class="result abilityresult"><a href={`${this.URL_ROOT}abilitys/${id}`} data-target="push" data-entry={`ability|${ability.name}`} title={ability.shortDesc}>
 			<span class="col namecol">{this.renderName(ability.name, matchStart, matchEnd)}</span>
 
 			{errorMessage}

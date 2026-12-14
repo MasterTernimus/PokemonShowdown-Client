@@ -120,6 +120,9 @@ function block(kind, marker, code) {
 	source = source.replace(marker, begin + '\n' + code + '\n' + end + '\n' + marker);
 }
 const json = data => JSON.stringify(data, null, '\t').replace(/([^\s,{\[])(?=\n\t*[}\]])/g, '$1,');
+snapshot.abilityGuides = require(path.join(server, 'dist/server/ability-guides')).abilityGuides;
+block('ABILITY GUIDES', 'const Dex = new class', 'const ABILITY_GUIDES: Record<string, {summary: string, points?: string[]}> = ' +
+	json(snapshot.abilityGuides) + ';');
 snapshot.gen8SpeciesOverrides = {heatran: {abilities: Dex.forGen(8).species.get('heatran').abilities}};
 block('GEN 8 SPECIES', 'const CUSTOM_SPECIES_UPDATE_IDS =', 'const GEN8_SPECIES_OVERRIDES: Record<string, Partial<Species>> = ' + json(snapshot.gen8SpeciesOverrides) + ';');
 const formerMoves = require(path.join(server, 'dist/data/form-move-aliases')).FormerFormMoves;

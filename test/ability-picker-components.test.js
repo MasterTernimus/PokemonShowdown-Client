@@ -16,6 +16,23 @@ describe('Component-first Team Builder ability rows', () => {
   const html = search.renderAbilityRow(ability, 0, 0);
   return html.replace(/ title="[^"]*"/g, '').replace(/<button[\s\S]*?<\/button>/g, '');
  }
+ it('keeps the quick guide and full mechanics behind the info button', () => {
+  const guides = require('../server-data-sync-manifest.json').snapshot.abilityGuides;
+  for (const [id, guide] of Object.entries(guides)) {
+   const ability = Dex.abilities.get(id);
+   const row = search.renderAbilityRow(ability, 0, 0);
+   assert.equal(Dex.getAbilityDisplayDetails(ability).shortDesc, guide.summary, id);
+   assert(row.includes('data-summary="' + BattleLog.escapeHTML(guide.summary) + '"'), id);
+   assert(!row.split('<button')[0].includes('data-description='), id);
+   if (guide.points) assert(row.includes('data-guide="' + BattleLog.escapeHTML(guide.points.join('\n')) + '"'), id);
+  }
+  const artillery = Dex.abilities.get('heavyartillery');
+  assert(visible(artillery).includes('2× power'));
+  assert(!visible(artillery).includes('designated primary target'));
+  assert(search.renderAbilityRow(artillery, 0, 0).includes('designated primary target'));
+  assert(visible(Dex.abilities.get('thundergod')).includes('1.5× power'));
+  assert.equal(Dex.getAbilityGuide({...artillery, desc: 'Different mechanics'}), undefined);
+ });
  it('shows named components before the extra effect for Void Crossing', () => {
   const html=visible(Dex.abilities.get('voidcrossing'));
   assert(html.includes('class="result abilityresult"'));
