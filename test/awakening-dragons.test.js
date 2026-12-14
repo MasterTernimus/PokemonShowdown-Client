@@ -28,15 +28,15 @@ describe('Approved Awakening dragon client data', () => {
 		assert(!/Wind Power/.test(Dex.abilities.get('freeflight').desc));
 		assert(!/can switch despite/.test(Dex.abilities.get('freeflight').desc));
 	});
-	it('shows Exalted Aether and preserves Hydreigon’s existing ability', () => {
-		assert.equal(Dex.species.get('Salamence-Mega').abilities[0], 'Exalted Aether');
-		assert(Dex.getAbilityEffects('exaltedaether').has('intimidate'));
-		assert.match(Dex.abilities.get('exaltedaether').desc, /Jetstream Pressure/);
+	it('shows Sky Tyrant and preserves Hydreigon’s existing ability', () => {
+		assert.equal(Dex.species.get('Salamence-Mega').abilities[0], 'Sky Tyrant');
+		assert(Dex.getAbilityEffects('skytyrant').has('intimidate'));
+		assert.match(Dex.abilities.get('skytyrant').desc, /Dragon and Flying attacks ignore positive defensive stages/);
 		const forge = Dex.getAbilityEffects('burningego');
 		assert(forge.has('magmaarmor'));
 		assert(!forge.has('flamebody'));
 		assert.match(Dex.abilities.get('burningego').desc, /Forge Pressure/);
-		assert.match(Dex.abilities.get('exaltedaether').desc, /Once per switch-in.*lowers its Speed/);
+		assert.match(Dex.abilities.get('skytyrant').desc, /Dragon and Flying attacks ignore positive defensive stages/);
 		assert.equal(Dex.species.get('Hydreigon').abilities.H, 'Dark Aura');
 		assert.equal(Dex.species.get('Hydreigon-Mega').abilities[0], 'Expiration');
 	});

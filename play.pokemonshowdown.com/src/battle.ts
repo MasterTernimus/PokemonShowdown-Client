@@ -1059,7 +1059,8 @@ export interface ServerPokemon extends PokemonDetails, PokemonHealth {
 	disguise?: {name: string, species: string, mode: 'illusion' | 'perfectillusion'};
 	megaStats?: ServerPokemon['stats'];
 	greedGospelTargets?: string[];
-	bankedPressure?: 1 | 2;
+	bankedPressure?: 1 | 2 | 3;
+	bankedPressureMax?: 3;
 	ident: string;
 	details: string;
 	condition: string;

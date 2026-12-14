@@ -7,6 +7,51 @@ const sprite = new Function('$', 'window', fs.readFileSync('play.pokemonshowdown
 const dex = require('./helpers/isolated-dex.cjs')().Dex;
 
 describe('Partner Pressure previews and badges', () => {
+	it('shows both contract meters, their payoffs and the two Mega components', () => {
+		for (const [id, title] of [
+			['iceaegis', 'Ice Aegis'], ['glaciationone', 'Glaciation 1/3'], ['glaciationtwo', 'Glaciation 2/3'],
+			['beastoftheend', 'Beast of the End'], ['harmonytwo', 'Harmony 2/6'], ['harmonyfour', 'Harmony 4/6'],
+			['rainbowsword', 'Rainbow Sword'],
+		]) {
+			const tag = sprite.getEffectTag(id);
+			assert(tag.includes(title));
+			assert.match(tag, /data-help="[^"]+"/);
+		}
+		for (const ability of ['spiritknight', 'argentdevotion']) {
+			assert.equal(dex.getBankedPressureLabel({ability, bankedPressure: 2}), 'Harmony 4/6');
+			assert.equal(dex.getBankedPressureLabel({ability, bankedPressure: 3}), 'Rainbow Sword ready');
+			assert(dex.getAbilityEffects(ability).has('innerfocus'));
+			assert(dex.abilities.get(ability).desc.includes('Rainbow Sword'));
+		}
+		for (const ability of ['auroradomain', 'frozenpromise']) {
+			assert.equal(dex.getBankedPressureLabel({ability, bankedPressure: 2}), 'Glaciation 2/3');
+			assert(dex.abilities.get(ability).desc.includes('Puck'));
+		}
+		assert(dex.getAbilityEffects('argentdevotion').has('spiritknight'));
+		assert(dex.getAbilityEffects('auroradomain').has('frozenpromise'));
+		for (const id of ['ceruledge', 'leavanny', 'doublade']) assert.equal(dex.species.get(id).abilities.S, 'Spirit Knight');
+		for (const id of ['ninetalesalola', 'aurorus', 'frosmoth']) assert.equal(dex.species.get(id).abilities.S, 'Frozen Promise');
+		assert.equal(dex.species.get('froslass').abilities.H, 'Frozen Promise');
+	});
+	it('explains Counter Battery and shows the two granted effects together', () => {
+		assert.match(dex.abilities.get('heavyartillery').desc, /Counter Battery: Once per entry/);
+		assert.match(sprite.getEffectTag('artilleryreload'), /Counter Battery/);
+		assert.match(sprite.getEffectTag('fulloutput'), /Full Output/);
+	});
+	for (const [ability, weather] of [['Imperial Ascendant', 'Snowscape'], ['Imperial Eternal', 'RainDance']]) {
+		it(ability + ' shows an exact three-turn weather timer', () => {
+			const battle = new Battle({debug: true, log: ['|gen|9', '|switch|p1a: Empoleon|Empoleon|100/100',
+				'|switch|p2a: Mew|Mew|100/100',
+				'|-weather|' + weather + '|[from] ability: ' + ability + '|[of] p1a: Empoleon|[turns] 3']});
+			try {
+				battle.seekTurn(Infinity);
+				assert.equal(battle.weatherTimeLeft, 3);
+				assert.equal(battle.weatherMinTimeLeft, 3);
+			} finally {
+				battle.destroy();
+			}
+		});
+	}
 	for (const [species, ability, base, id, power] of [
 		['Drapion', 'Crushing Venom', 'Crunch', 'visecrunch', 90],
 		['Machamp', 'Perfect Form', 'Chi Strike', 'fourfoldchi', 85],
@@ -31,6 +76,12 @@ describe('Partner Pressure previews and badges', () => {
 		});
 	}
 	for (const [ability, title] of [
+		['Atrocity', 'Cinderheart'],
+		['Sun Sovereign', 'Suncrest'],
+		['Bombardment', 'Breach'],
+		['Virulence', 'Wild Bloom'],
+		['Imperial Ascendant', 'Ice Crown'],
+		['Imperial Eternal', 'Tide Crown'],
 		['deepbore', 'Bedrock'],
 		['corrosiveburn', 'Fever'],
 		['crushingvenom', 'Pincer'],
@@ -41,6 +92,7 @@ describe('Partner Pressure previews and badges', () => {
 		['patriarchswrath', 'Siege'],
 		['matriarchsvigil', 'Regency'],
 		['wingedwraith', 'Bloodwing'],
+		['Slow Clamp', 'Slow Boil'],
 		['gentleembrace', 'Dewdrop'],
 		['shellboundfury', 'Shellguard'],
 		['abysssniper', 'Deadeye'],

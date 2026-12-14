@@ -212,7 +212,7 @@ function PokemonButton(props: {
 		<span class="picon" style={Dex.getPokemonIcon(pokemon)}></span>
 		{pokemon.name}
 		{pressure && 'bankedPressure' in pokemon &&
-			<small class="bench-pressure" data-ready={pokemon.bankedPressure === 2}>{pressure}</small>}
+			<small class="bench-pressure" data-ready={pokemon.bankedPressure === (pokemon.bankedPressureMax || 2)}>{pressure}</small>}
 		{
 			!props.noHPBar && !pokemon.fainted &&
 			<span class={hpColorClass}>

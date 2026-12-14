@@ -9,18 +9,21 @@ describe('Adaptive category client parity', () => {
   p = battle.p1.active[0]; own = {speciesForme: 'Mew', ability: 'No Ability', baseAbility: 'No Ability', item: '', hp: 100, maxhp: 100, level: 100, status: '', stats: {atk: 100, def: 100, spa: 100, spd: 100, spe: 100}}; tips = new BattleTooltips(battle);
  });
  afterEach(() => battle.destroy());
- it('shows Exalted Aether wind stats without stacking the two tiers or changing stages', () => {
-  own.ability = own.baseAbility = 'Exalted Aether';
+ it('shows only normal Tailwind Speed and real Sky Tyrant stat stages', () => {
+  own.ability = own.baseAbility = 'Sky Tyrant';
   const check = (stat, spe) => assert.deepEqual(tips.calculateModifiedStats(p, own),
    {atk: stat, def: stat, spa: stat, spd: stat, spe});
   check(100, 100);
   p.side.sideConditions.tailwind = ['Tailwind', 1, 2, 2];
-  check(120, 200);
+  check(100, 200);
   battle.weather = 'deltastream';
-  check(150, 200);
+  check(100, 200);
   assert.deepEqual(tips.calculateModifiedStats(p, own, true), own.stats);
   delete p.side.sideConditions.tailwind;
-  check(150, 100);
+  check(100, 100);
+  p.boosts.atk = 1;
+  assert.deepEqual(tips.calculateModifiedStats(p, own), {...own.stats, atk: 150});
+  delete p.boosts.atk;
   battle.weather = '';
   check(100, 100);
  });

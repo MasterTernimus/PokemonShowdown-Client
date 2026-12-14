@@ -38,7 +38,7 @@ describe('FFA protection indicators', () => {
 		assert.match(sprite.getEffectTag('jetstreamcharge'), /Land a Dragon hit.*Strong Winds/);
 		assert.match(sprite.getEffectTag('jetstreamdragoncharge'), /Land a Flying hit.*Strong Winds/);
 		assert.match(sprite.getEffectTag('jetstreamready'), /2 turns of Tailwind/);
-		assert.match(sprite.getEffectTag('jetstreamready'), /1.2× in Tailwind or 1.5× in Strong Winds/);
+		assert.match(sprite.getEffectTag('jetstreamready'), /ignores screens.*lower all foes.*ignore defensive boosts/);
 	});
 	it('shows Forge perks, release and Tempered Hide on the holder', () => {
 		const battle = new Battle({debug: true, log: ['|gen|9', '|switch|p1a: Emboar|Emboar-Mega, L100|100/100',
@@ -84,8 +84,12 @@ describe('FFA protection indicators', () => {
 		assert(!Dex.getAbilityEffects('monarchofice').has('competitive'));
 		assert(Dex.getAbilityEffects('emperorsresolve').has('competitive'));
 		assert.equal(Dex.moves.get('crestcannon').basePower, 90);
-		for (const id of ['aegislash', 'aegislashblade', 'gallade', 'ceruledge', 'leavanny']) {
+		for (const id of ['aegislash', 'aegislashblade', 'gallade']) {
 			assert(Object.values(Dex.species.get(id).abilities).includes('Divine Favor'));
+		}
+		for (const id of ['ceruledge', 'leavanny']) {
+			assert.equal(Dex.species.get(id).abilities.S, 'Spirit Knight');
+			assert(!Object.values(Dex.species.get(id).abilities).includes('Divine Favor'));
 		}
 	});
 	it('renders shield tiers and priority with readable text and a tooltip', () => {

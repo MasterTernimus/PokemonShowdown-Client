@@ -79533,9 +79533,9 @@ const CUSTOM_ABILITY_UPDATES: {[id: string]: AnyObject} = {
 	},
 	heavyartillery: {
 		name: 'Heavy Artillery',
-		desc: 'Damaging pulse and bullet moves have 2x power, hit both opposing Pokemon in Doubles and all opponents at full power in Free-for-All, and lower the user\'s Defense and Special Defense by 1 after use. Also has Unaware and Shell Armor.',
+		desc: 'Includes Maximum Output. Pulse and bullet attacks have 2x power, hit all foes in Doubles and Free-for-All, and break screens on damage. Secondary targets in Free-for-All take half damage.',
 		shortDesc:
-			'Damaging pulse/bullet moves 2x; spread in Doubles, full power in FFA; lowers Def/SpD; Unaware + Shell Armor.',
+			'Maximum Output. Double-power pulse and bullet moves break screens.',
 	},
 	minus: {
 		name: 'Minus',
@@ -88756,6 +88756,7 @@ for (const [id, update] of Object.entries({
 			"0": "Refrigerate",
 			"1": "Serene Grace",
 			"H": "Aurora Current",
+			"S": "Frozen Promise",
 		},
 		"baseStats": {
 			"hp": 123,
@@ -91315,7 +91316,7 @@ for (const [id, update] of Object.entries({
 			"0": "Soul Fire",
 			"1": "Twin Blades",
 			"H": "Weak Armor",
-			"S": "Divine Favor",
+			"S": "Spirit Knight",
 		},
 		"baseStats": {
 			"hp": 75,
@@ -94707,6 +94708,7 @@ for (const [id, update] of Object.entries({
 			"0": "No Guard",
 			"1": "Sharpness",
 			"H": "Crossguard",
+			"S": "Spirit Knight",
 		},
 		"baseStats": {
 			"hp": 75,
@@ -97769,7 +97771,7 @@ for (const [id, update] of Object.entries({
 		"abilities": {
 			"0": "Haunting Veil",
 			"1": "Ice Body",
-			"H": "Insomnia",
+			"H": "Frozen Promise",
 			"S": "Bad Seeds",
 		},
 		"baseStats": {
@@ -97859,6 +97861,7 @@ for (const [id, update] of Object.entries({
 			"0": "Moonlit Wings",
 			"1": "Silk Ward",
 			"H": "Ice Scales",
+			"S": "Frozen Promise",
 		},
 		"baseStats": {
 			"hp": 75,
@@ -104047,7 +104050,7 @@ for (const [id, update] of Object.entries({
 			"0": "Triage",
 			"1": "Chlorophyll",
 			"H": "Sharpness",
-			"S": "Divine Favor",
+			"S": "Spirit Knight",
 		},
 		"baseStats": {
 			"hp": 75,
@@ -108470,6 +108473,7 @@ for (const [id, update] of Object.entries({
 			"0": "Magic Bounce",
 			"1": "Serene Grace",
 			"H": "Void Sanctum",
+			"S": "Frozen Promise",
 		},
 		"baseStats": {
 			"hp": 73,
@@ -113644,7 +113648,7 @@ for (const [id, update] of Object.entries({
 	},
 	"salamencemega": {
 		"abilities": {
-			"0": "Exalted Aether",
+			"0": "Sky Tyrant",
 		},
 		"baseStats": {
 			"hp": 95,
@@ -128678,6 +128682,7 @@ const CUSTOM_ABILITY_DISPLAY_COMPONENTS: {[id: string]: string[]} = {
 	"auroradomain": [
 		"auroracurrent",
 		"refrigerate",
+		"frozenpromise",
 	],
 	"royalscales": [
 		"marvelscale",
@@ -128888,7 +128893,7 @@ const CUSTOM_ABILITY_DISPLAY_COMPONENTS: {[id: string]: string[]} = {
 	"ironbarbs": [],
 	"armorize": [],
 	"argentdevotion": [
-		"innerfocus",
+		"spiritknight",
 		"skyfold",
 	],
 	"ironfist": [],
@@ -128929,7 +128934,6 @@ const CUSTOM_ABILITY_DISPLAY_COMPONENTS: {[id: string]: string[]} = {
 	],
 	"megalauncher": [],
 	"heavyartillery": [
-		"unaware",
 		"maximumoutput",
 	],
 	"everlastingbloom": [],
@@ -130650,7 +130654,7 @@ const CUSTOM_ABILITY_DISPLAY_COMPONENTS: {[id: string]: string[]} = {
 	"wraithprocession": [
 		"misalignedstars",
 	],
-	"exaltedaether": [
+	"skytyrant": [
 		"intimidate",
 	],
 	"rightfulexalt": [
@@ -131023,6 +131027,10 @@ const CUSTOM_ABILITY_DISPLAY_COMPONENTS: {[id: string]: string[]} = {
 		"unseenfist",
 	],
 	"divinefavor": [
+		"innerfocus",
+	],
+	"frozenpromise": [],
+	"spiritknight": [
 		"innerfocus",
 	],
 };
@@ -133430,8 +133438,8 @@ Object.assign(CUSTOM_ABILITY_UPDATES, {
 		"name": "Argent Devotion",
 		"num": 10199,
 		"gen": 9,
-		"desc": "Includes Inner Focus. Once per entry, damaging a foe with a slicing move guards through the following turn. The next physical contact hit from a foe deals 30% less damage. Through the following turn, the next Veil Slash against that attacker ignores positive defensive stages. Mega Evolution puts Slash in the fourth move slot. Sky Fold: Includes Wind Power. The first single-target non-contact opposing attack deals 40% less damage. The next attack ignores screens and positive defensive stages. After two turns, a Flying or Psychic hit restores the guard. Psychic becomes Thin Ice Breaker, using the lower defense and breaking screens at 110 power instead of 90 when empowered.",
-		"shortDesc": "Sky Fold and Inner Focus. First slicing hit readies a 30% contact parry and Veil Slash riposte.",
+		"desc": "Includes Inner Focus. Once per entry, damaging a foe with a slicing move guards through the following turn. The next physical contact hit from a foe deals 30% less damage. Through the following turn, the next Veil Slash against that attacker ignores positive defensive stages. Mega Evolution puts Slash in the fourth move slot. Sky Fold: Includes Wind Power. The first single-target non-contact opposing attack deals 40% less damage. The next attack ignores screens and positive defensive stages. After two turns, a Flying or Psychic hit restores the guard. Psychic becomes Thin Ice Breaker, using the lower defense and breaking screens at 110 power instead of 90 when empowered. Spirit Knight: Inner Focus. Slicing attacks gain 20% power. Spirit Harmony adds two spirits for the first damaging attack against a foe and each change of attack type. Repeats and switches keep progress. At two, heal 1/16 HP. At four, clear Attack and Sp. Atk drops. At six, Rainbow Sword empowers the next successful slice. It gains 50% power instead, ignores positive defensive stages and uses the best type among its own and the last two charged types, keeping original STAB. Then the cycle resets.",
+		"shortDesc": "Spirit Knight + Sky Fold. First slicing hit readies a 30% contact parry and Veil Slash riposte.",
 		"rating": 4.5,
 		"flags": {
 			"breakable": 1,
@@ -133624,8 +133632,8 @@ Object.assign(CUSTOM_ABILITY_UPDATES, {
 		"name": "Atrocity",
 		"num": 10126,
 		"gen": 9,
-		"desc": "Eligible Normal moves become Dragon and gain 1.2× power, or 1.5× on Dragon's Den and Fairy Tale. When an attack takes it from above half HP to half or less, gains +1 Attack and Sp. Atk after the move. On Dragon's Den, its higher Attack or Sp. Atk rises by 1 on entry and by 2 when an attack crosses half HP. Ties favor Sp. Atk. Prevents freezing outside Cold Eclipse and cures freeze. Incoming Water and Ice attacks use half the attacker's offensive stat. Dragon's Den and Infernal Eclipse block Fire moves. On Dragon's Den, Volcanic or Infernal Eclipse entry, gains +1 Defense and Sp. Def.",
-		"shortDesc": "Blazing Monarch + Magma Armor.",
+		"desc": "Eligible Normal moves become Dragon and gain 1.2× power, or 1.5× on Dragon's Den and Fairy Tale. When an attack takes it from above half HP to half or less, gains +1 Attack and Sp. Atk after the move. On Dragon's Den, its higher Attack or Sp. Atk rises by 1 on entry and by 2 when an attack crosses half HP. Ties favor Sp. Atk. Prevents freezing outside Cold Eclipse and cures freeze. Incoming Water and Ice attacks use half the attacker's offensive stat. Dragon's Den and Infernal Eclipse block Fire moves. On Dragon's Den, Volcanic or Infernal Eclipse entry, gains +1 Defense and Sp. Def. Cinderheart Pressure: Fire or Dragon attacks build once per foe damaged per move. Switching banks progress. The first heals 1/16 HP. After two charges the next qualifying hit releases the effect. Heal 1/6 HP after recoil and clear negative Speed stages.",
+		"shortDesc": "Blazing Monarch + Magma Armor. Cinderheart heals 1/6 HP and clears Speed drops.",
 		"rating": 5,
 		"flags": {},
 		"isNonstandard": null,
@@ -133718,8 +133726,8 @@ Object.assign(CUSTOM_ABILITY_UPDATES, {
 		"name": "Aurora Domain",
 		"num": 11121,
 		"gen": 9,
-		"desc": "Aurora Current + Refrigerate. Summons hail and grants Electric STAB. In hail or snow, Electric moves never miss and both defenses rise by 50%. Aurora Current's field entry boosts apply once alongside Relic Armor. Fainting grants or refreshes Aurora Veil for five turns in any weather.",
-		"shortDesc": "Aurora Current + Refrigerate. Fainting grants five turns of Aurora Veil.",
+		"desc": "Aurora Current + Refrigerate. Summons hail and grants Electric STAB. In hail or snow, Electric moves never miss and both defenses rise by 50%. Aurora Current's field entry boosts apply once alongside Relic Armor. Fainting grants or refreshes Aurora Veil for five turns in any weather. Frozen Promise: Immune to hail damage. The first damaging enemy hit per entry deals 25% less damage. Later hits from frostbitten foes deal 15% less. Ice and Fairy attacks have at least a 20% frostbite chance. Glaciation gains one charge per foe damaged by these moves, plus one per turn for inflicting frostbite. Switching saves charges. At three, Puck summons five turns of snow once per battle. For three turns or until switching, Ice moves gain 25% power and ignore the Ice type’s resistance, and special attacks deal 20% less damage. Fainting before awakening instead summons snow and lowers all foes’ Speed by 1.",
+		"shortDesc": "Aurora Current + Refrigerate + Frozen Promise. Fainting grants Aurora Veil.",
 		"rating": 5,
 		"flags": {},
 		"isNonstandard": null,
@@ -136442,8 +136450,8 @@ Object.assign(CUSTOM_ABILITY_UPDATES, {
 		"name": "Imperial Eternal",
 		"num": 10041,
 		"gen": 9,
-		"desc": "Includes Competitive. Flying moves receive STAB.",
-		"shortDesc": "Flying STAB + Competitive.",
+		"desc": "Includes Competitive. Flying moves receive STAB. Tide Crown Pressure: Water, Steel or Flying attacks build once per foe damaged per move. Switching banks progress. The first heals 1/16 HP. After two charges the next qualifying hit releases the effect. Recover 1/8 HP and start 3 turns of rain unless it is already raining.",
+		"shortDesc": "Competitive + Flying STAB. Water, Steel or Flying hits charge Tide Crown for rain and 1/8 HP.",
 		"rating": 4,
 		"flags": {
 			"breakable": 1,
@@ -136617,16 +136625,6 @@ Object.assign(CUSTOM_ABILITY_UPDATES, {
 		"desc": "Present hits all adjacent Pokémon and rolls one extra effect per hit. Delibird gets Dark STAB on other Dark moves, but not Present. A failed extra effect is not rerolled.",
 		"shortDesc": "Present hits all adjacent Pokémon and rolls one extra effect per hit.",
 		"rating": 4,
-		"flags": {},
-		"isNonstandard": null,
-	},
-	"exaltedaether": {
-		"name": "Exalted Aether",
-		"num": 11986,
-		"gen": 9,
-		"desc": "Intimidate lowers adjacent foes’ Attack on entry. Its Attack, Sp. Atk, Defense and Sp. Def are 1.2x in allied Tailwind or 1.5x in Strong Winds. Only the larger bonus applies. Once per switch-in, the first single-target Dragon or Flying attack to damage a surviving foe lowers its Speed by one stage. Jetstream Pressure builds once per move that damages opposing HP. Land a Flying hit and a Dragon hit in either order, then either to start Tailwind for two turns. This also calls Strong Winds for six turns on Mountain, Snowy Mountain or Volcanic Top, or eight on Sky Field. Aerilate-converted attacks count. Switching banks progress. While Tailwind is active, the ready charge waits.",
-		"shortDesc": "Intimidate + Jetstream. Offenses and defenses rise 1.2x in Tailwind or 1.5x in Strong Winds.",
-		"rating": 3,
 		"flags": {},
 		"isNonstandard": null,
 	},
@@ -137179,6 +137177,18 @@ Object.assign(CUSTOM_ABILITY_UPDATES, {
 		"shortDesc": "Ice Body. Physical hits scatter Stealth Rock on the attacker’s side.",
 		"rating": 4,
 		"flags": {},
+		"isNonstandard": null,
+	},
+	"frozenpromise": {
+		"name": "Frozen Promise",
+		"num": 33996,
+		"gen": 9,
+		"desc": "Immune to hail damage. The first damaging enemy hit per entry deals 25% less damage. Later hits from frostbitten foes deal 15% less. Ice and Fairy attacks have at least a 20% frostbite chance. Glaciation gains one charge per foe damaged by these moves, plus one per turn for inflicting frostbite. Switching saves charges. At three, Puck summons five turns of snow once per battle. For three turns or until switching, Ice moves gain 25% power and ignore the Ice type’s resistance, and special attacks deal 20% less damage. Fainting before awakening instead summons snow and lowers all foes’ Speed by 1.",
+		"shortDesc": "First hit each entry deals 25% less. Ice and Fairy hits can frostbite and awaken Puck.",
+		"rating": 4,
+		"flags": {
+			"breakable": 1,
+		},
 		"isNonstandard": null,
 	},
 	"fruitfulbough": {
@@ -137974,8 +137984,8 @@ Object.assign(CUSTOM_ABILITY_UPDATES, {
 		"name": "Heavy Artillery",
 		"num": 10383,
 		"gen": 9,
-		"desc": "Ignores target Defense/Sp. Def/evasion stages when attacking, and attacker Attack/Defense/Sp. Atk/accuracy stages when defending. Reveals opposing Illusions on entry. Damaging pulse and bullet moves have double power and hit all foes in Doubles and Free-for-All. In Free-for-All, the designated primary target takes full damage and other foes take half their otherwise-calculated damage; protection or immunity of the primary does not promote another target. If no valid primary is supplied, the first active foe in side order is selected. Positive opposing pulse/bullet HP damage breaks that side's Reflect, Light Screen, Aurora Veil, Atlantis Wall and Arenite Wall. Starts Neutral with no defensive contribution. At the end of a turn without executing a damaging move, becomes Loaded: +1 effective Defense and Sp. Def stage. Any damaging move reaching execution becomes Fired before hit resolution: -1 effective Defense and Sp. Def stage, including misses, protection and immunity. Each state replaces the previous state and never stacks. Ordinary boosts remain separate; effective stages stay within -6 to +6. Status moves, charging, recharge and inability to act count as idle turns. Switching, Haze, Clear Smog, defensive stage replacement and ability replacement clear the state to Neutral. Simple and Contrary do not alter these contributions. Suppression pauses the contribution and prevents loading; an existing state still becomes Fired when attacking. No screen removal on Substitute-only damage or failed hits. Salvo Pressure: Pulse or bullet attacks build once per foe damaged per move. Switching banks progress. The first heals 1/16 HP. After two charges the next qualifying hit releases the effect. Lower the foe’s higher attacking stat by one stage and heal 1/8 HP. Includes Maximum Output and Inner Focus. Artillery uses its stronger 2x multiplier without stacking. Focus Blast becomes Granite Blast.",
-		"shortDesc": "Unaware. 2x pulse and bullet power. Salvo heals 1/8 HP and lowers the foe’s higher offense.",
+		"desc": "Reveals opposing Illusions on entry. Damaging pulse and bullet moves have double power and hit all foes in Doubles and Free-for-All. In Free-for-All, the designated primary target takes full damage and other foes take half their otherwise-calculated damage; protection or immunity of the primary does not promote another target. If no valid primary is supplied, the first active foe in side order is selected. Positive opposing pulse/bullet HP damage breaks that side's Reflect, Light Screen, Aurora Veil, Atlantis Wall and Arenite Wall. Starts Neutral with no defensive contribution. At the end of a turn without executing a damaging move, becomes Loaded: +1 effective Defense and Sp. Def stage. Any damaging move reaching execution becomes Fired before hit resolution: -1 effective Defense and Sp. Def stage, including misses, protection and immunity. Each state replaces the previous state and never stacks. Ordinary boosts remain separate; effective stages stay within -6 to +6. Status moves, charging, recharge and inability to act count as idle turns. Switching, Haze, Clear Smog, defensive stage replacement and ability replacement clear the state to Neutral. Simple and Contrary do not alter these contributions. Suppression pauses the contribution and prevents loading; an existing state still becomes Fired when attacking. No screen removal on Substitute-only damage or failed hits. Salvo Pressure: Pulse or bullet attacks build once per foe damaged per move. Switching banks progress. The first heals 1/16 HP. After two charges the next qualifying hit releases the effect. Lower the foe’s higher attacking stat by one stage and heal 1/8 HP. Counter Battery: Once per entry, surviving a super-effective hit from a foe immediately grants Loaded and readies Full Output, even during cooldown. Neither effect stacks. Includes Maximum Output and Inner Focus. Artillery uses its stronger 2x multiplier without stacking. Focus Blast becomes Granite Blast.",
+		"shortDesc": "Maximum Output. 2x pulse and bullet power. Counter Battery reloads on a weakness hit once per entry.",
 		"rating": 5,
 		"flags": {
 			"breakable": 1,
@@ -139920,8 +139930,8 @@ Object.assign(CUSTOM_ABILITY_UPDATES, {
 		"name": "Imperial Ascendant",
 		"num": 12004,
 		"gen": 9,
-		"desc": "Gains Ice STAB and Ice-type field and weather benefits. Damaging moves have a 30% frostbite chance, subject to normal secondary-effect modifiers. Attacks critically hit frostbitten foes unless critical hits are prevented, then thaw damaged foes after the attack. Wave Crash becomes Crown Crash: Water/Ice effectiveness with a 2x weakness for each Fire or Steel typing and a single 0.5x resistance for Water. Other types still count. Deals 10% recoil and ignores target abilities. Remains Water/Steel.",
-		"shortDesc": "Ice STAB and field benefits. 30% frostbite; crits frostbitten foes, then thaws.",
+		"desc": "Gains Ice STAB and Ice-type field and weather benefits. Damaging moves have a 30% frostbite chance, subject to normal secondary-effect modifiers. Attacks critically hit frostbitten foes unless critical hits are prevented, then thaw damaged foes after the attack. Wave Crash becomes Crown Crash: Water/Ice effectiveness with a 2x weakness for each Fire or Steel typing and a single 0.5x resistance for Water. Other types still count. Deals 10% recoil and ignores target abilities. Remains Water/Steel. Ice Crown Pressure: Water, Steel or Ice attacks build once per foe damaged per move. Switching banks progress. The first heals 1/16 HP. After two charges the next qualifying hit releases the effect. Recover 1/8 HP and start 3 turns of snow unless it is already snowing or hailing.",
+		"shortDesc": "Ice STAB. 30% frostbite. Crit and thaw frostbitten foes. Ice Crown heals 1/8 HP and starts snow.",
 		"rating": 5,
 		"flags": {},
 		"isNonstandard": null,
@@ -143525,8 +143535,8 @@ Object.assign(CUSTOM_ABILITY_UPDATES, {
 		"name": "Bombardment",
 		"num": 10038,
 		"gen": 9,
-		"desc": "Prevents critical hits and takes 20% less attack damage. Gains +1 Defense on Fairy Tale or Dragon's Den entry and +2 Sp. Def when a foe lowers its stats. Heals 1/16 max HP each turn in effective rain. Moves ignore redirection and bypass the target’s Substitute. On entry in New World, Starlight Arena, Fairy Tale or Chessboard, raises Sp. Atk by 1.",
-		"shortDesc": "Tidal Monarch + Stalwart.",
+		"desc": "Prevents critical hits and takes 20% less attack damage. Gains +1 Defense on Fairy Tale or Dragon's Den entry and +2 Sp. Def when a foe lowers its stats. Heals 1/16 max HP each turn in effective rain. Moves ignore redirection and bypass the target’s Substitute. On entry in New World, Starlight Arena, Fairy Tale or Chessboard, raises Sp. Atk by 1. Breach Pressure: Water, pulse or bullet attacks build once per foe damaged per move. Switching banks progress. The first heals 1/16 HP. After two charges the next qualifying hit releases the effect. After damage, break Reflect, Light Screen and Aurora Veil on the target’s side and lower its Sp. Def by 1.",
+		"shortDesc": "Tidal Monarch + Stalwart. Breach breaks screens and lowers Sp. Def by 1.",
 		"rating": 4.5,
 		"flags": {},
 		"isNonstandard": null,
@@ -143752,6 +143762,16 @@ Object.assign(CUSTOM_ABILITY_UPDATES, {
 		},
 		"isNonstandard": null,
 	},
+	"skytyrant": {
+		"name": "Sky Tyrant",
+		"num": 11986,
+		"gen": 9,
+		"desc": "Intimidate lowers adjacent foes’ Attack on entry. Absorbs wind moves for +1 to the higher of Attack and Sp. Atk, including stages (Attack wins ties). During Strong Winds, Dragon and Flying attacks ignore positive defensive stages. Jetstream Pressure: damage opposing HP with Flying and Dragon attacks in either order. The first clears Attack and Sp. Atk drops. After both, the next Dragon or Flying attack ignores screens. On damaging a foe, it lowers all active foes’ Attack by 1 and starts two turns of Tailwind if absent. Starting Tailwind also calls Strong Winds for six turns on Mountain, Snowy Mountain or Volcanic Top, or eight on Sky Field. Aerilate conversions count. Switching banks progress.",
+		"shortDesc": "Intimidate. Wind raises higher offense. Jetstream starts Tailwind and lowers foes’ Attack.",
+		"rating": 3,
+		"flags": {},
+		"isNonstandard": null,
+	},
 	"skywarden": {
 		"name": "Skywarden",
 		"num": 10558,
@@ -143788,8 +143808,8 @@ Object.assign(CUSTOM_ABILITY_UPDATES, {
 		"name": "Slow Clamp",
 		"num": 10407,
 		"gen": 9,
-		"desc": "Full local Own Tempo prevents and cures confusion and blocks Intimidate's Attack drop, subject to normal suppression and ability bypass. Analytic has its 1.3x power when no other active Pokemon has a move left to use that turn.",
-		"shortDesc": "Own Tempo + Analytic.",
+		"desc": "Full local Own Tempo prevents and cures confusion and blocks Intimidate's Attack drop, subject to normal suppression and ability bypass. Analytic has its 1.3x power when no other active Pokemon has a move left to use that turn. Surviving a direct enemy attack also adds one charge. Slow Boil Pressure: Water or Psychic attacks build once per foe damaged per move. Switching banks progress. The first heals 1/16 HP. After two charges the next qualifying hit releases the effect. Cure the user’s major status and lower one surviving foe’s Sp. Atk by 1.",
+		"shortDesc": "Own Tempo + Analytic. Slow Boil cures status and lowers one foe’s Sp. Atk by 1.",
 		"rating": 4,
 		"flags": {
 			"breakable": 1,
@@ -144259,6 +144279,18 @@ Object.assign(CUSTOM_ABILITY_UPDATES, {
 		"shortDesc": "Power Drill + Adaptability; double Twineedle power; protection piercing.",
 		"rating": 5,
 		"flags": {},
+		"isNonstandard": null,
+	},
+	"spiritknight": {
+		"name": "Spirit Knight",
+		"num": 33997,
+		"gen": 9,
+		"desc": "Inner Focus. Slicing attacks gain 20% power. Spirit Harmony adds two spirits for the first damaging attack against a foe and each change of attack type. Repeats and switches keep progress. At two, heal 1/16 HP. At four, clear Attack and Sp. Atk drops. At six, Rainbow Sword empowers the next successful slice. It gains 50% power instead, ignores positive defensive stages and uses the best type among its own and the last two charged types, keeping original STAB. Then the cycle resets.",
+		"shortDesc": "Inner Focus. Slices gain 20% power. Alternate attack types to ready Rainbow Sword.",
+		"rating": 4,
+		"flags": {
+			"breakable": 1,
+		},
 		"isNonstandard": null,
 	},
 	"splintershell": {
@@ -144926,8 +144958,8 @@ Object.assign(CUSTOM_ABILITY_UPDATES, {
 		"name": "Sun Sovereign",
 		"num": 10039,
 		"gen": 9,
-		"desc": "Ignores Stealth Rock damage. A direct Fire attack that damages a foe clears sand and readies Molten Guard once per turn. Until used or the holder leaves, the guard caps the next opposing Rock hit at neutral effectiveness. Later hits of the same move use normal effectiveness. Prevents opposing stat drops. Gains +1 Attack and Sp. Atk on Volcanic or Dragon's Den entry. Its Drought passive sets sun for 8 turns.",
-		"shortDesc": "Infernal Dominion + White Smoke. Drought lasts 8 turns.",
+		"desc": "Ignores Stealth Rock damage. A direct Fire attack that damages a foe clears sand and readies Molten Guard once per turn. Until used or the holder leaves, the guard caps the next opposing Rock hit at neutral effectiveness. Later hits of the same move use normal effectiveness. Prevents opposing stat drops. Gains +1 Attack and Sp. Atk on Volcanic or Dragon's Den entry. Its Drought passive sets sun for 8 turns. Suncrest Pressure: Fire or Flying attacks build once per foe damaged per move. Switching banks progress. The first heals 1/16 HP. After two charges the next qualifying hit releases the effect. Clear Stealth Rock from your side and set Light Screen for 3 turns.",
+		"shortDesc": "Infernal Dominion + White Smoke. Drought lasts 8 turns. Suncrest clears rocks and sets Light Screen.",
 		"rating": 4.5,
 		"flags": {},
 		"isNonstandard": null,
@@ -145635,8 +145667,8 @@ Object.assign(CUSTOM_ABILITY_UPDATES, {
 		"name": "Virulence",
 		"num": 10037,
 		"gen": 9,
-		"desc": "Halves the attacking stat of incoming Fire and Ice moves and protects against hail. Aroma Veil protects the holder and its allies from attraction and move restrictions. Heals 1/16 max HP each turn. Immune to sandstorm and hail damage.",
-		"shortDesc": "Verdant Monarch + Self Sufficient.",
+		"desc": "Halves the attacking stat of incoming Fire and Ice moves and protects against hail. Aroma Veil protects the holder and its allies from attraction and move restrictions. Heals 1/16 max HP each turn. Immune to sandstorm and hail damage. Wild Bloom Pressure: Grass or Poison attacks build once per foe damaged per move. Switching banks progress. The first heals 1/16 HP. After two charges the next qualifying hit releases the effect. Poison one surviving foe. If it already has a status or cannot be poisoned, lower its higher attacking stat by 1.",
+		"shortDesc": "Verdant Monarch + Self Sufficient. Wild Bloom poisons or lowers the foe’s higher offense.",
 		"rating": 4.5,
 		"flags": {
 			"breakable": 1,
@@ -147611,7 +147643,7 @@ const CUSTOM_ABILITY_COMPONENT_OVERRIDES: {[id: string]: readonly ID[]} = {
 	triplethreat: ['hydrabond' as ID, 'tangledfeet' as ID, 'keeneye' as ID, 'bigpecks' as ID, 'limber' as ID],
 	perfectstriker: ['striker' as ID, 'noguard' as ID, 'libero' as ID, 'proficient' as ID],
 	strikersmomentum: ['striker' as ID, 'defiant' as ID, 'libero' as ID, 'noguard' as ID, 'proficient' as ID],
-	heavyartillery: ['unaware' as ID, 'shellarmor' as ID],
+	heavyartillery: ['maximumoutput' as ID],
 	strikerfrenzy: ['striker' as ID, 'vitalspirit' as ID],
 	venomveil: ['liquidooze' as ID, 'corrosion' as ID, 'waterveil' as ID],
 	venomheal: ['hypercutter' as ID, 'poisonheal' as ID, 'poisonpoint' as ID],
@@ -177848,7 +177880,7 @@ Object.assign(CUSTOM_ABILITY_COMPONENT_OVERRIDES, {
 	"arcanechamber": [],
 	"arenatrap": [],
 	"argentdevotion": [
-		"innerfocus",
+		"spiritknight",
 		"skyfold",
 	],
 	"armoredshell": [
@@ -177912,6 +177944,7 @@ Object.assign(CUSTOM_ABILITY_COMPONENT_OVERRIDES, {
 	"auroradomain": [
 		"auroracurrent",
 		"refrigerate",
+		"frozenpromise",
 	],
 	"auroraresonance": [],
 	"autumnstriker": [
@@ -178511,9 +178544,6 @@ Object.assign(CUSTOM_ABILITY_COMPONENT_OVERRIDES, {
 	],
 	"everlastingbloom": [],
 	"evilsanta": [],
-	"exaltedaether": [
-		"intimidate",
-	],
 	"expiration": [
 		"hydrabond",
 		"berserk",
@@ -178632,6 +178662,7 @@ Object.assign(CUSTOM_ABILITY_COMPONENT_OVERRIDES, {
 		"icebody",
 		"crumblingshell",
 	],
+	"frozenpromise": [],
 	"fruitfulbough": [
 		"harvest",
 	],
@@ -178831,7 +178862,6 @@ Object.assign(CUSTOM_ABILITY_COMPONENT_OVERRIDES, {
 		"fluffy",
 	],
 	"heavyartillery": [
-		"unaware",
 		"maximumoutput",
 	],
 	"heavymetal": [],
@@ -180038,6 +180068,9 @@ Object.assign(CUSTOM_ABILITY_COMPONENT_OVERRIDES, {
 	"skyfold": [
 		"windpower",
 	],
+	"skytyrant": [
+		"intimidate",
+	],
 	"skywarden": [
 		"windrider",
 	],
@@ -180144,6 +180177,9 @@ Object.assign(CUSTOM_ABILITY_COMPONENT_OVERRIDES, {
 	"spiralevolution": [
 		"powerdrill",
 		"adaptability",
+	],
+	"spiritknight": [
+		"innerfocus",
 	],
 	"splintershell": [
 		"aftermath",
@@ -181050,7 +181086,7 @@ const SERVER_ABILITY_COMPONENTS: {[id: string]: readonly string[]} = {
 	"arcanechamber": [],
 	"arenatrap": [],
 	"argentdevotion": [
-		"innerfocus",
+		"spiritknight",
 		"skyfold",
 	],
 	"armoredshell": [
@@ -181114,6 +181150,7 @@ const SERVER_ABILITY_COMPONENTS: {[id: string]: readonly string[]} = {
 	"auroradomain": [
 		"auroracurrent",
 		"refrigerate",
+		"frozenpromise",
 	],
 	"auroraresonance": [],
 	"autumnstriker": [
@@ -181713,9 +181750,6 @@ const SERVER_ABILITY_COMPONENTS: {[id: string]: readonly string[]} = {
 	],
 	"everlastingbloom": [],
 	"evilsanta": [],
-	"exaltedaether": [
-		"intimidate",
-	],
 	"expiration": [
 		"hydrabond",
 		"berserk",
@@ -181834,6 +181868,7 @@ const SERVER_ABILITY_COMPONENTS: {[id: string]: readonly string[]} = {
 		"icebody",
 		"crumblingshell",
 	],
+	"frozenpromise": [],
 	"fruitfulbough": [
 		"harvest",
 	],
@@ -182033,7 +182068,6 @@ const SERVER_ABILITY_COMPONENTS: {[id: string]: readonly string[]} = {
 		"fluffy",
 	],
 	"heavyartillery": [
-		"unaware",
 		"maximumoutput",
 	],
 	"heavymetal": [],
@@ -183240,6 +183274,9 @@ const SERVER_ABILITY_COMPONENTS: {[id: string]: readonly string[]} = {
 	"skyfold": [
 		"windpower",
 	],
+	"skytyrant": [
+		"intimidate",
+	],
 	"skywarden": [
 		"windrider",
 	],
@@ -183346,6 +183383,9 @@ const SERVER_ABILITY_COMPONENTS: {[id: string]: readonly string[]} = {
 	"spiralevolution": [
 		"powerdrill",
 		"adaptability",
+	],
+	"spiritknight": [
+		"innerfocus",
 	],
 	"splintershell": [
 		"aftermath",
@@ -206177,17 +206217,24 @@ const Dex = new class implements ModdedDex {
 		active?: boolean, fainted?: boolean, bankedPressure?: number, ability?: string, baseAbility?: string,
 	}) {
 		const stage = pokemon.bankedPressure;
-		if (pokemon.active || pokemon.fainted || (stage !== 1 && stage !== 2)) return '';
+		if (pokemon.active || pokemon.fainted || !stage) return '';
 		const ability = this.abilities.get(pokemon.ability || pokemon.baseAbility || '').id;
+		if (ability === 'spiritknight' || ability === 'argentdevotion') {
+			return stage === 3 ? 'Rainbow Sword ready' : 'Harmony ' + (stage * 2) + '/6';
+		}
+		if (stage !== 1 && stage !== 2) return '';
+		if (ability === 'frozenpromise' || ability === 'auroradomain') return 'Glaciation ' + stage + '/3';
 		const labels: {[id: string]: string} = {
+			atrocity: 'Cinderheart', sunsovereign: 'Suncrest', siegelauncher: 'Breach', toxicbloom: 'Wild Bloom',
+			monarchofice: 'Ice Crown', emperorsresolve: 'Tide Crown',
 			deepbore: 'Bedrock', corrosiveburn: 'Fever', crushingvenom: 'Pincer', perfectform: 'Kiai',
 			titansknuckles: 'Titan Chi', dynamoheart: 'Dynamo', furnaceheart: 'Furnace', abysssniper: 'Deadeye',
 			patriarchswrath: 'Siege', matriarchsvigil: 'Regency', wingedwraith: 'Bloodwing',
-			gentleembrace: 'Dewdrop', shellboundfury: 'Shellguard',
+			gentleembrace: 'Dewdrop', shellboundfury: 'Shellguard', slowclamp: 'Slow Boil',
 			plasmaeruption: 'Plasma', razorcurrent: 'Bloodwake', calderacore: 'Caldera', heavenlychorus: 'Chorus',
 			astralwitchcraft: 'Hex', ironwill: 'Iron Pressure', shadowcurrent: 'Mist', wrathshield: 'Bastion',
 			alchemistsurge: 'Ward', alchemistsight: 'Fracture', tremor: 'Seismic', shogunstance: 'Iai',
-			omenedge: 'Ill Omen', doomwarning: 'Ill Omen', burningego: 'Forge', exaltedaether: 'Jetstream',
+			omenedge: 'Ill Omen', doomwarning: 'Ill Omen', burningego: 'Forge', skytyrant: 'Jetstream',
 			verdantdrake: 'Canopy', blazingtempo: 'Footwork', ragingcurrent: 'Levee', draconicforce: 'Lockjaw',
 			bloomingsun: 'Shelter', solareruption: 'Brand', royalsun: 'Pride',
 			enviousshadow: 'Envy', voidcraft: 'Knell', wraithprocession: 'Lantern',

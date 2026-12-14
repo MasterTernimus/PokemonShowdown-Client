@@ -954,7 +954,8 @@
 		bankedPressureHTML: function (pokemon) {
 			var label = Dex.getBankedPressureLabel(pokemon);
 			if (!label) return '';
-			return '<small class="bench-pressure" data-ready="' + (pokemon.bankedPressure === 2) + '">' + label + '</small>';
+			var ready = pokemon.bankedPressure === (pokemon.bankedPressureMax || 2);
+			return '<small class="bench-pressure" data-ready="' + ready + '">' + label + '</small>';
 		},
 		displayParty: function (switchables, trapped) {
 			var party = '';

@@ -16,7 +16,7 @@ describe('Retired unused abilities in the client', () => {
 	});
 	it('preserves the current Salamence and Hydreigon kits', () => {
 		assert.equal(Dex.species.get('Salamence').abilities.H, 'Rightful Exalt');
-		assert.equal(Dex.species.get('Salamence-Mega').abilities[0], 'Exalted Aether');
+		assert.equal(Dex.species.get('Salamence-Mega').abilities[0], 'Sky Tyrant');
 		assert.deepEqual([...Dex.species.get('Salamence-Mega').passives], ['aerilate']);
 		assert.deepEqual([...Dex.species.get('Hydreigon').passives], ['levitate']);
 		assert.deepEqual([...Dex.species.get('Hydreigon-Mega').passives], ['levitate']);

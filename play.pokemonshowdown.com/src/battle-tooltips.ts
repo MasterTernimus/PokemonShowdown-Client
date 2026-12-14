@@ -985,10 +985,16 @@ class BattleTooltips {
 			text += '<p>Crescent Rend: non-contact; ignores Reflect, Light Screen and Aurora Veil. ' +
 				'Excess damage from breaking a Substitute carries into its owner as part of this hit.</p>';
 		}
-		if (toID(pokemon.effectiveAbility(serverPokemon || undefined)) === 'exaltedaether' &&
-			category !== 'Status' && ['Dragon', 'Flying'].includes(moveType) &&
-			['normal', 'adjacentFoe', 'any', 'randomNormal'].includes(move.target)) {
-			text += '<p>Exalted Aether can lower the target’s Speed by one stage, once per switch-in.</p>';
+		if (toID(pokemon.effectiveAbility(serverPokemon || undefined)) === 'skytyrant' &&
+			category !== 'Status' && ['Dragon', 'Flying'].includes(moveType)) {
+			if (new ModifiableValue(this.battle, pokemon, serverPokemon).effectiveWeather() === 'deltastream') {
+				text += '<p>Sky Tyrant ignores defensive boosts in Strong Winds.</p>';
+			}
+			if (pokemon.volatiles.jetstreamready) {
+				text += '<p>Jetstream ignores screens. Damaging a foe lowers all foes’ Attack and starts Tailwind if absent.</p>';
+			} else if (!pokemon.volatiles.jetstreamcharge && !pokemon.volatiles.jetstreamdragoncharge) {
+				text += '<p>Jetstream clears your Attack and Sp. Atk drops when this move damages a foe.</p>';
+			}
 		}
 		if (toID(pokemon.effectiveAbility(serverPokemon)) === 'auraconvergence' &&
 			category !== 'Status' && ['Fighting', 'Steel'].includes(moveType) && !move.damage) {
@@ -1698,12 +1704,6 @@ class BattleTooltips {
 		}
 
 		const weather = new ModifiableValue(this.battle, clientPokemon!, serverPokemon).effectiveWeather();
-		if (ability === 'exaltedaether' && clientPokemon?.isActive()) {
-			const factor = weather === 'deltastream' ? 6144 : clientPokemon.side.sideConditions.tailwind ? 4915 : 4096;
-			for (const stat of ['atk', 'spa', 'def', 'spd'] as const) {
-				stats[stat] = Math.floor((stats[stat] * factor + 2047) / 4096);
-			}
-		}
 
 		if (item === 'choiceband' && !clientPokemon?.volatiles['dynamax']) {
 			stats.atk = Math.floor(stats.atk * 1.5);
