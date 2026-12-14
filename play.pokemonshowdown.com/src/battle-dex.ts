@@ -87546,6 +87546,7 @@ for (const [id, update] of Object.entries({
 			"0": "Unbound Spirit",
 			"1": "Raging Heart",
 			"H": "Defiant",
+			"S": "Shared Anguish",
 		},
 		"baseStats": {
 			"hp": 110,
@@ -100793,6 +100794,7 @@ for (const [id, update] of Object.entries({
 			"0": "Gluttony",
 			"1": "Strong Jaw",
 			"H": "Endless Gullet",
+			"S": "Memory Feast",
 		},
 		"baseStats": {
 			"hp": 223,
@@ -100988,7 +100990,7 @@ for (const [id, update] of Object.entries({
 		"abilities": {
 			"0": "Invigorate",
 			"1": "Silent Reprisal",
-			"H": "Healer",
+			"H": "Tinted Lens",
 		},
 		"baseStats": {
 			"hp": 57,
@@ -101898,7 +101900,7 @@ for (const [id, update] of Object.entries({
 			"Ghost",
 		],
 		"passives": [
-			"owntempo",
+			"memoryfeast",
 		],
 		"replaceAbilities": true,
 	},
@@ -106868,6 +106870,7 @@ for (const [id, update] of Object.entries({
 			"0": "Prism Scale",
 			"1": "Competitive",
 			"H": "Queenly Majesty",
+			"S": "Mutable Flesh",
 		},
 		"baseStats": {
 			"hp": 95,
@@ -113691,7 +113694,7 @@ for (const [id, update] of Object.entries({
 		"abilities": {
 			"0": "Corrosion",
 			"1": "Venom Ignition",
-			"H": "Aroma Veil",
+			"H": "Mutable Flesh",
 		},
 		"baseStats": {
 			"hp": 68,
@@ -117995,7 +117998,7 @@ for (const [id, update] of Object.entries({
 	"swalot": {
 		"abilities": {
 			"0": "Adhesive Armor",
-			"1": "Neutralization",
+			"1": "Memory Feast",
 			"H": "Caustic Ooze",
 		},
 		"baseStats": {
@@ -122516,6 +122519,7 @@ for (const [id, update] of Object.entries({
 		"abilities": {
 			"0": "Shadow Tag",
 			"H": "Telepathy",
+			"S": "Shared Anguish",
 		},
 		"baseStats": {
 			"hp": 190,
@@ -123367,6 +123371,7 @@ for (const [id, update] of Object.entries({
 			"0": "Perfect Illusion",
 			"1": "Opportunist",
 			"H": "Shadow Feint",
+			"S": "Mutable Flesh",
 		},
 		"baseStats": {
 			"hp": 55,
@@ -128339,6 +128344,7 @@ const CUSTOM_ABILITY_DISPLAY_COMPONENTS: {[id: string]: string[]} = {
 		"corrosion",
 		"oblivious",
 		"venomignition",
+		"mutableflesh",
 	],
 	"noseformation": [
 		"elevate",
@@ -128391,6 +128397,7 @@ const CUSTOM_ABILITY_DISPLAY_COMPONENTS: {[id: string]: string[]} = {
 	],
 	"bewitchingmajesty": [
 		"queenlymajesty",
+		"silentreprisal",
 	],
 	"mythicscale": [
 		"marvelscale",
@@ -128685,7 +128692,7 @@ const CUSTOM_ABILITY_DISPLAY_COMPONENTS: {[id: string]: string[]} = {
 		"frozenpromise",
 	],
 	"royalscales": [
-		"marvelscale",
+		"mutableflesh",
 		"swiftswim",
 		"dragonize",
 	],
@@ -129985,8 +129992,8 @@ const CUSTOM_ABILITY_DISPLAY_COMPONENTS: {[id: string]: string[]} = {
 		"flashfire",
 	],
 	"silentreprisal": [
-		"soundproof",
-		"anticipation",
+		"misalignedstars",
+		"sharedanguish",
 	],
 	"dreamrefuge": [
 		"telepathy",
@@ -131033,6 +131040,9 @@ const CUSTOM_ABILITY_DISPLAY_COMPONENTS: {[id: string]: string[]} = {
 	"spiritknight": [
 		"innerfocus",
 	],
+	"memoryfeast": [],
+	"sharedanguish": [],
+	"mutableflesh": [],
 };
 // END SERVER WORKING SYNC DISPLAY COMPONENTS
 // BEGIN SERVER WORKING SYNC PASSIVE COMPONENT EXCLUSIONS
@@ -132403,8 +132413,8 @@ const CUSTOM_SHARED_PASSIVE_DESCRIPTIONS: {[id: string]: {passive: string; desc:
 	},
 	"goldentalons": {
 		"passive": "stalwart",
-		"shortDesc": "Sharpness and Good as Gold.",
-		"desc": "Sharpness and Good as Gold retain their full local field effects.",
+		"shortDesc": "Good as Gold + Sharpness. Razor Plume sets Spikes and heals 1/8 HP.",
+		"desc": "Sharpness and Good as Gold retain their full local field effects. Razor Plume Pressure: Steel, Flying or slicing attacks build once per foe damaged per move. Switching banks progress. The first heals 1/16 HP. After two charges the next qualifying hit releases the effect. Scatter one layer of Spikes on the target’s side and heal 1/8 HP even if Spikes are full.",
 	},
 	"corrosivetouch": {
 		"passive": "technician",
@@ -133967,8 +133977,8 @@ Object.assign(CUSTOM_ABILITY_UPDATES, {
 		"name": "Bewitching Majesty",
 		"num": 10045,
 		"gen": 9,
-		"desc": "Protects its side from opposing priority moves. Entry creates 5-turn Bewitched Aura: Psychic/Fairy attacks gain 20% power, once even with both types. G-Max Smite damaging a foe already confused before the attack can convert the field into Bewitched Woods for 5 turns if the holder survives. On conversion, cures one major status, preferring an adjacent ally over the user. Respects field locks; consumes the Aura only on success and cannot extend an existing matching field. Later entries can create the Aura again; ability restarts cannot. Suppression stops new triggers and protections; an existing Aura persists.",
-		"shortDesc": "Queenly Majesty; creates Bewitched Aura. Smite can create Bewitched Woods.",
+		"desc": "Protects its side from opposing priority moves. Entry creates 5-turn Bewitched Aura: Psychic/Fairy attacks gain 20% power, once even with both types. G-Max Smite damaging a foe already confused before the attack can convert the field into Bewitched Woods for 5 turns if the holder survives. On conversion, cures one major status, preferring an adjacent ally over the user. Respects field locks; consumes the Aura only on success and cannot extend an existing matching field. Later entries can create the Aura again; ability restarts cannot. Suppression stops new triggers and protections; an existing Aura persists. Silent Reprisal: Misaligned Stars: On entry and opposing switch-ins, reveals foes' Illusions and a super-effective or OHKO move. Takes 25% less damage from the latest warned move until switching out, excluding OHKO moves. On Psychic Terrain, gains +2 Sp. Atk for each foe with no threat. Includes Anticipation. Opposing attacks deal 10% less damage. Remembers each opposing move that hits the holder for the rest of the battle, including across switches. Once per turn, a repeat attack deals half damage and heals 1/4 max HP if the holder survives. The first repeat of a remembered attack after switching back in heals 1/8 instead. A repeat targeted status move is blocked without healing. Each multihit attack counts as one use. Against Ultra Ego and Ultra Instinct, the holder ignores their matchup damage bonuses, protection and positive stat stages they grant. Ultra ability bypass cannot stop the Stars. Shared Anguish: Once per turn after surviving a direct enemy attack, each foe takes 1/3 of the HP lost to that attack, capped at 1/8 of that foe’s max HP. Multi-hit moves count as one attack.",
+		"shortDesc": "Queenly Majesty + Silent Reprisal. Sets Bewitched Aura. G-Max Smite can create Bewitched Woods.",
 		"rating": 5,
 		"flags": {
 			"breakable": 1,
@@ -135080,8 +135090,8 @@ Object.assign(CUSTOM_ABILITY_UPDATES, {
 		"name": "Corrosive Burn",
 		"num": 10406,
 		"gen": 9,
-		"desc": "Corrosion allows poisoning Poison/Steel types and Poison attacks to hit Steel; newly poisoned foes lose 1 Defense and Sp. Def stage, with field effects retained. Oblivious blocks and cures attraction/Taunt, blocks Captivate and prevents Intimidate. Fire damaging attacks deal 1.2x damage if the target is poisoned or badly poisoned when damage is calculated, once per hit. Fever Pressure: Fire or Poison attacks build once per foe damaged per move. Switching banks progress. The first heals 1/16 HP. After two charges the next qualifying hit releases the effect. Badly poison one healthy foe. Against a poisoned foe, block healing for 3 turns and recover 1/6 HP.",
-		"shortDesc": "Corrosion + Oblivious. Fever inflicts toxic poison or blocks healing and restores 1/6 HP.",
+		"desc": "Corrosion allows poisoning Poison/Steel types and Poison attacks to hit Steel; newly poisoned foes lose 1 Defense and Sp. Def stage, with field effects retained. Oblivious blocks and cures attraction/Taunt, blocks Captivate and prevents Intimidate. Fire damaging attacks deal 1.2x damage if the target is poisoned or badly poisoned when damage is calculated, once per hit. Fever Pressure: Fire or Poison attacks build once per foe damaged per move. Switching banks progress. The first heals 1/16 HP. After two charges the next qualifying hit releases the effect. Badly poison one healthy foe. Against a poisoned foe, block healing for 3 turns and recover 1/6 HP. Mutable Flesh: Once per entry, after surviving a super-effective enemy attack, recover 1/4 max HP. Further attacks of that type deal half damage to the user until it switches out. Its typing stays the same.",
+		"shortDesc": "Corrosion + Venom Ignition + Mutable Flesh. Fever badly poisons or blocks healing and heals.",
 		"rating": 5,
 		"flags": {
 			"breakable": 1,
@@ -137505,8 +137515,8 @@ Object.assign(CUSTOM_ABILITY_UPDATES, {
 		"name": "Golden Talons",
 		"num": 10368,
 		"gen": 9,
-		"desc": "Moves cannot be redirected. On New World, Starlight Arena, Fairy Tale and Chessboard entry, gains +1 Sp. Atk. It is immune to Status moves. Slicing moves have 1.5x power, except on Cold Eclipse.",
-		"shortDesc": "Moves cannot be redirected.",
+		"desc": "Moves cannot be redirected. On New World, Starlight Arena, Fairy Tale and Chessboard entry, gains +1 Sp. Atk. It is immune to Status moves. Slicing moves have 1.5x power, except on Cold Eclipse. Razor Plume Pressure: Steel, Flying or slicing attacks build once per foe damaged per move. Switching banks progress. The first heals 1/16 HP. After two charges the next qualifying hit releases the effect. Scatter one layer of Spikes on the target’s side and heal 1/8 HP even if Spikes are full.",
+		"shortDesc": "Good as Gold + Sharpness. Razor Plume sets Spikes and heals 1/8 HP.",
 		"rating": 5,
 		"flags": {
 			"breakable": 1,
@@ -139684,6 +139694,16 @@ Object.assign(CUSTOM_ABILITY_UPDATES, {
 		"flags": {},
 		"isNonstandard": null,
 	},
+	"memoryfeast": {
+		"name": "Memory Feast",
+		"num": 33998,
+		"gen": 9,
+		"desc": "Once per entry, after damaging a foe, disable its last move for two turns and heal 1/8 max HP. Only a successful Disable spends the effect. Spread attacks affect one eligible foe.",
+		"shortDesc": "Once per entry, a hit disables the foe’s last move for two actions and heals 1/8 HP.",
+		"rating": 3.5,
+		"flags": {},
+		"isNonstandard": null,
+	},
 	"memoryleak": {
 		"name": "Memory Leak",
 		"num": 10140,
@@ -140191,6 +140211,18 @@ Object.assign(CUSTOM_ABILITY_UPDATES, {
 		"shortDesc": "Pokemon making contact with it have their Ability changed to Mummy.",
 		"rating": 2,
 		"flags": {},
+		"isNonstandard": null,
+	},
+	"mutableflesh": {
+		"name": "Mutable Flesh",
+		"num": 34000,
+		"gen": 9,
+		"desc": "Once per entry, after surviving a super-effective enemy attack, recover 1/4 max HP. Further attacks of that type deal half damage to the user until it switches out. Its typing stays the same.",
+		"shortDesc": "Survive a super-effective hit to heal 1/4 HP and halve later damage of that type until switching.",
+		"rating": 4,
+		"flags": {
+			"breakable": 1,
+		},
 		"isNonstandard": null,
 	},
 	"mycelialbond": {
@@ -142724,8 +142756,8 @@ Object.assign(CUSTOM_ABILITY_UPDATES, {
 		"name": "Royal Scales",
 		"num": 11122,
 		"gen": 9,
-		"desc": "Marvel Scale boosts Defense while statused or on supported fields. Swift Swim boosts Speed in rain and supported water fields. Normal moves become Dragon-type with 1.2× power.",
-		"shortDesc": "Marvel Scale + Swift Swim + Dragonize.",
+		"desc": "Mutable Flesh: Once per entry, after surviving a super-effective enemy attack, recover 1/4 max HP. Further attacks of that type deal half damage to the user until it switches out. Its typing stays the same. Swift Swim doubles Speed in rain and supported water fields. Normal attacks become Dragon and gain 20% power.",
+		"shortDesc": "Mutable Flesh + Swift Swim + Dragonize.",
 		"rating": 5,
 		"flags": {
 			"breakable": 1,
@@ -143348,6 +143380,18 @@ Object.assign(CUSTOM_ABILITY_UPDATES, {
 		},
 		"isNonstandard": null,
 	},
+	"sharedanguish": {
+		"name": "Shared Anguish",
+		"num": 33999,
+		"gen": 9,
+		"desc": "Once per turn after surviving a direct enemy attack, each foe takes 1/3 of the HP lost to that attack, capped at 1/8 of that foe’s max HP. Multi-hit moves count as one attack.",
+		"shortDesc": "Survive an attack to share 1/3 of the damage with all foes once per turn, up to 1/8 of their HP.",
+		"rating": 3.5,
+		"flags": {
+			"breakable": 1,
+		},
+		"isNonstandard": null,
+	},
 	"sharpness": {
 		"name": "Sharpness",
 		"num": 292,
@@ -143609,8 +143653,8 @@ Object.assign(CUSTOM_ABILITY_UPDATES, {
 		"name": "Silent Reprisal",
 		"num": 11268,
 		"gen": 9,
-		"desc": "Soundproof + full local Anticipation. Immune to other Pokemon's sound moves. On entry, exposes opposing Illusion and checks for super-effective attacks or OHKO moves; if none trigger its warning, gains two Sp. Atk stages on Psychic Terrain, matching local Anticipation. Rechecks incoming foes on every switch-in.",
-		"shortDesc": "Soundproof + Anticipation.",
+		"desc": "Misaligned Stars: On entry and opposing switch-ins, reveals foes' Illusions and a super-effective or OHKO move. Takes 25% less damage from the latest warned move until switching out, excluding OHKO moves. On Psychic Terrain, gains +2 Sp. Atk for each foe with no threat. Includes Anticipation. Opposing attacks deal 10% less damage. Remembers each opposing move that hits the holder for the rest of the battle, including across switches. Once per turn, a repeat attack deals half damage and heals 1/4 max HP if the holder survives. The first repeat of a remembered attack after switching back in heals 1/8 instead. A repeat targeted status move is blocked without healing. Each multihit attack counts as one use. Against Ultra Ego and Ultra Instinct, the holder ignores their matchup damage bonuses, protection and positive stat stages they grant. Ultra ability bypass cannot stop the Stars. Shared Anguish: Once per turn after surviving a direct enemy attack, each foe takes 1/3 of the HP lost to that attack, capped at 1/8 of that foe’s max HP. Multi-hit moves count as one attack.",
+		"shortDesc": "Misaligned Stars + Shared Anguish. Remembers moves and shares damage with foes.",
 		"rating": 4,
 		"flags": {
 			"breakable": 1,
@@ -177991,6 +178035,7 @@ Object.assign(CUSTOM_ABILITY_COMPONENT_OVERRIDES, {
 	"berserk": [],
 	"bewitchingmajesty": [
 		"queenlymajesty",
+		"silentreprisal",
 	],
 	"beyondfear": [],
 	"bigpecks": [],
@@ -178232,6 +178277,7 @@ Object.assign(CUSTOM_ABILITY_COMPONENT_OVERRIDES, {
 		"corrosion",
 		"oblivious",
 		"venomignition",
+		"mutableflesh",
 	],
 	"corrosivetouch": [
 		"technician",
@@ -179203,6 +179249,7 @@ Object.assign(CUSTOM_ABILITY_COMPONENT_OVERRIDES, {
 	"medicinalscales": [],
 	"megalauncher": [],
 	"megasol": [],
+	"memoryfeast": [],
 	"memoryleak": [],
 	"merciless": [],
 	"meridianseal": [],
@@ -179302,6 +179349,7 @@ Object.assign(CUSTOM_ABILITY_COMPONENT_OVERRIDES, {
 	"multiscale": [],
 	"multitype": [],
 	"mummy": [],
+	"mutableflesh": [],
 	"mycelialbond": [
 		"dryskin",
 	],
@@ -179845,7 +179893,7 @@ Object.assign(CUSTOM_ABILITY_COMPONENT_OVERRIDES, {
 		"healer",
 	],
 	"royalscales": [
-		"marvelscale",
+		"mutableflesh",
 		"swiftswim",
 		"dragonize",
 	],
@@ -179984,6 +180032,7 @@ Object.assign(CUSTOM_ABILITY_COMPONENT_OVERRIDES, {
 	"shadowshield": [],
 	"shadowstep": [],
 	"shadowtag": [],
+	"sharedanguish": [],
 	"sharpness": [],
 	"shattercrust": [
 		"crumblingshell",
@@ -180038,8 +180087,8 @@ Object.assign(CUSTOM_ABILITY_COMPONENT_OVERRIDES, {
 		"superluck",
 	],
 	"silentreprisal": [
-		"soundproof",
-		"anticipation",
+		"misalignedstars",
+		"sharedanguish",
 	],
 	"silkendecoy": [
 		"selfsufficient",
@@ -181197,6 +181246,7 @@ const SERVER_ABILITY_COMPONENTS: {[id: string]: readonly string[]} = {
 	"berserk": [],
 	"bewitchingmajesty": [
 		"queenlymajesty",
+		"silentreprisal",
 	],
 	"beyondfear": [],
 	"bigpecks": [],
@@ -181438,6 +181488,7 @@ const SERVER_ABILITY_COMPONENTS: {[id: string]: readonly string[]} = {
 		"corrosion",
 		"oblivious",
 		"venomignition",
+		"mutableflesh",
 	],
 	"corrosivetouch": [
 		"technician",
@@ -182409,6 +182460,7 @@ const SERVER_ABILITY_COMPONENTS: {[id: string]: readonly string[]} = {
 	"medicinalscales": [],
 	"megalauncher": [],
 	"megasol": [],
+	"memoryfeast": [],
 	"memoryleak": [],
 	"merciless": [],
 	"meridianseal": [],
@@ -182508,6 +182560,7 @@ const SERVER_ABILITY_COMPONENTS: {[id: string]: readonly string[]} = {
 	"multiscale": [],
 	"multitype": [],
 	"mummy": [],
+	"mutableflesh": [],
 	"mycelialbond": [
 		"dryskin",
 	],
@@ -183051,7 +183104,7 @@ const SERVER_ABILITY_COMPONENTS: {[id: string]: readonly string[]} = {
 		"healer",
 	],
 	"royalscales": [
-		"marvelscale",
+		"mutableflesh",
 		"swiftswim",
 		"dragonize",
 	],
@@ -183190,6 +183243,7 @@ const SERVER_ABILITY_COMPONENTS: {[id: string]: readonly string[]} = {
 	"shadowshield": [],
 	"shadowstep": [],
 	"shadowtag": [],
+	"sharedanguish": [],
 	"sharpness": [],
 	"shattercrust": [
 		"crumblingshell",
@@ -183244,8 +183298,8 @@ const SERVER_ABILITY_COMPONENTS: {[id: string]: readonly string[]} = {
 		"superluck",
 	],
 	"silentreprisal": [
-		"soundproof",
-		"anticipation",
+		"misalignedstars",
+		"sharedanguish",
 	],
 	"silkendecoy": [
 		"selfsufficient",
@@ -206230,6 +206284,7 @@ const Dex = new class implements ModdedDex {
 			deepbore: 'Bedrock', corrosiveburn: 'Fever', crushingvenom: 'Pincer', perfectform: 'Kiai',
 			titansknuckles: 'Titan Chi', dynamoheart: 'Dynamo', furnaceheart: 'Furnace', abysssniper: 'Deadeye',
 			patriarchswrath: 'Siege', matriarchsvigil: 'Regency', wingedwraith: 'Bloodwing',
+			goldentalons: 'Razor Plume',
 			gentleembrace: 'Dewdrop', shellboundfury: 'Shellguard', slowclamp: 'Slow Boil',
 			plasmaeruption: 'Plasma', razorcurrent: 'Bloodwake', calderacore: 'Caldera', heavenlychorus: 'Chorus',
 			astralwitchcraft: 'Hex', ironwill: 'Iron Pressure', shadowcurrent: 'Mist', wrathshield: 'Bastion',

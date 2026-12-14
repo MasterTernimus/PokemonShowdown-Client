@@ -7,6 +7,34 @@ const sprite = new Function('$', 'window', fs.readFileSync('play.pokemonshowdown
 const dex = require('./helpers/isolated-dex.cjs')().Dex;
 
 describe('Partner Pressure previews and badges', () => {
+	it('keeps the Archbishop abilities in their intended slots and nested composites', () => {
+		assert.deepEqual([...dex.species.get('hypno').passives], ['memoryfeast']);
+		assert.equal(dex.species.get('swalot').abilities[1], 'Memory Feast');
+		assert.equal(dex.species.get('salazzle').abilities.H, 'Mutable Flesh');
+		assert.equal(dex.species.get('hatterene').abilities.H, 'Tinted Lens');
+		for (const name of ['hypno', 'swalot', 'salazzle', 'hatterene']) assert(!dex.species.get(name).abilities.S);
+		for (const name of ['silentreprisal', 'bewitchingmajesty']) {
+			assert(dex.getAbilityEffects(name).has('misalignedstars'));
+			assert(dex.getAbilityEffects(name).has('sharedanguish'));
+			assert(!dex.getAbilityEffects(name).has('soundproof'));
+		}
+		for (const name of ['corrosiveburn', 'royalscales']) {
+			assert(dex.getAbilityEffects(name).has('mutableflesh'));
+			assert.match(dex.abilities.get(name).desc, /Mutable Flesh/);
+		}
+		assert.match(dex.abilities.get('corrosiveburn').desc, /Fever Pressure/);
+	});
+	it('publishes Razor Plume and the new Special Event choices with their full effects', () => {
+		assert.match(dex.abilities.get('goldentalons').desc, /Razor Plume Pressure.*Spikes/);
+		for (const [ability, users, effect] of [
+			['Memory Feast', ['guzzlord'], /disable.*1\/8/i],
+			['Shared Anguish', ['annihilape', 'wobbuffet'], /1\/3.*1\/8/],
+			['Mutable Flesh', ['milotic', 'zoroark'], /1\/4.*half damage/],
+		]) {
+			for (const user of users) assert.equal(dex.species.get(user).abilities.S, ability);
+			assert.match(dex.abilities.get(ability).desc, effect);
+		}
+	});
 	it('shows both contract meters, their payoffs and the two Mega components', () => {
 		for (const [id, title] of [
 			['iceaegis', 'Ice Aegis'], ['glaciationone', 'Glaciation 1/3'], ['glaciationtwo', 'Glaciation 2/3'],
@@ -92,6 +120,7 @@ describe('Partner Pressure previews and badges', () => {
 		['patriarchswrath', 'Siege'],
 		['matriarchsvigil', 'Regency'],
 		['wingedwraith', 'Bloodwing'],
+		['Golden Talons', 'Razor Plume'],
 		['Slow Clamp', 'Slow Boil'],
 		['gentleembrace', 'Dewdrop'],
 		['shellboundfury', 'Shellguard'],
