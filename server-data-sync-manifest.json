@@ -1,8 +1,8 @@
 {
-	"sourceHead": "da7310634208562101e028442310abf61eda15bf",
+	"sourceHead": "ce177c309f431243b4c3f834824afbd5108451df",
 	"base": "83c56176eb13efdf846dad02b47e8705e0f714c5",
-	"builtSourceFingerprint": "ddbf8b0f92e1a73229f27975f00409ba5ce59a8d829d3192bb241d1073d3f62b",
-	"sourceDataSHA256": "dff41e85d5dc53d7897248e1488595ac96b493d53cc6c991e0588dc5d8e108aa",
+	"builtSourceFingerprint": "0fea14f7e258e62aea881428abc98cbbea9f8af01bc9763f50487c7887bdee0c",
+	"sourceDataSHA256": "ea1f10653022394148d7ce122a6d75b8e099bb098a94155dcce1867aaa36b630",
 	"files": [
 		"data/abilities.ts",
 		"data/ability-components.ts",
@@ -39792,7 +39792,7 @@
 				"name": "Baked Bliss",
 				"num": 10062,
 				"gen": 9,
-				"desc": "Absorbs Fire moves for +2 Defense. Gains +1 Defense each turn on Burning, Superheated, Dragon's Den and Volcanic. Incoming Fire and Ice attacks use half the attacker's offensive stat. Immune to hail damage. Prevents sleep and Yawn for itself and allies, including Rest. Does not cure sleep. Berries normally eaten at 1/4 HP activate at 1/2 HP instead. Includes Ripen. Eating a Berry repairs a surviving Raid Barrier by 1/16 max HP, up to its original strength.",
+				"desc": "Absorbs Fire moves for +2 Defense. Gains +1 Defense each turn on Burning, Superheated, Dragon's Den and Volcanic. Incoming Fire and Ice attacks use half the attacker's offensive stat. Immune to hail damage. Prevents sleep and Yawn for itself and allies, including Rest. Does not cure sleep. Berries normally eaten at 1/4 HP activate at 1/2 HP instead. Includes Ripen. Once per turn, eating a Berry repairs up to 1/32 max HP of a surviving Raid Barrier.",
 				"shortDesc": "Fire absorption, Thick Fat, Sweet Veil and Ripen. Berries repair the Raid Barrier.",
 				"rating": 4,
 				"flags": {
@@ -45179,7 +45179,7 @@
 				"name": "Liquid Fortress",
 				"num": 34002,
 				"gen": 9,
-				"desc": "Combines Sheer Force and Heatproof. A Steel hit that damages but does not break the Raid Barrier restores 1/16 max HP to the barrier, up to its original strength.",
+				"desc": "Sheer Force + Heatproof. Once per turn, a Steel hit that damages the Raid Barrier without breaking it repairs up to 1/32 max HP of the barrier.",
 				"shortDesc": "Sheer Force + Heatproof. Steel hits repair a surviving barrier.",
 				"rating": 4,
 				"flags": {},

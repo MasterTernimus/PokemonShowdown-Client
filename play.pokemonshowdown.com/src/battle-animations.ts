@@ -2012,19 +2012,19 @@ function raidBadge(state: Record<string, string>, ffa: boolean) {
 	const final = {ravager: 'Cataclysm', titan: 'Last Bastion', overlord: 'Absolute Dominion'}[role];
 	const trait = {
 		ravager: 'G-Max signature deals 10% more. Attackers are marked through next turn. Ignore their positive defenses.',
-		titan: (meterValue('guard', 1) ? 'First super-effective attack this entry deals 20% less.' : 'Entry guard spent.') +
-			' Heal 1/16 HP at turn end if two or more foes damaged you.',
-		overlord: 'Secondary chances up to 50% are multiplied by 1.3. Inflicting a major status heals 1/16 HP once per turn.',
+		titan: (meterValue('guard', 1) ? 'First super-effective attack this entry deals 10% less.' : 'Entry guard spent.') +
+			' Heal 1/16 HP at turn end only if at least two foes damaged your HP.',
+		overlord: 'Secondary chances up to 50% are multiplied by 1.2. Inflicting a major status heals 1/16 HP once per turn.',
 	}[role];
 	const effect = {
-		ravager: 'Deal 20% more, bypass screens and heal 1/8 HP on a KO once per turn.',
-		titan: 'Gain a 20% HP barrier that prevents opposing stat drops. Heal 1/16 HP per turn.',
-		overlord: 'Clear enemy screens and Tailwind. Statused foes deal 20% less. Your signature lowers one foe’s higher offense once per turn.',
+		ravager: 'Deal 10% more, bypass screens and heal 1/16 HP on a KO once per turn.',
+		titan: 'Gain a barrier worth 10% of max HP. It blocks opposing stat drops until broken.',
+		overlord: 'Clear enemy screens and Tailwind. Statused foes deal 10% less. Your signature lowers one foe’s higher offense once per turn.',
 	}[role];
 	const enrage = {
-		ravager: '30% replaces 20%. The first hit on a marked foe clears its positive stages.',
-		titan: '30% barrier instead. Clear status and harmful effects. No critical hits while shielded.',
-		overlord: 'Clear enemy boosts. Statused foes deal 30% less instead. The first signature hit blocks healing for two turns.',
+		ravager: '20% replaces 10%. The first hit on a marked foe clears its positive stages.',
+		titan: 'Barrier rises to 15% of max HP. Clear status and harmful effects. No critical hits while shielded.',
+		overlord: 'Clear enemy boosts. Statused foes deal 20% less instead. The first signature hit blocks healing for two turns.',
 	}[role];
 	const label = active ? (enraged ? final : phase) : name;
 	const meter = active ? turns + 'T' : rest ? 'Rest ' + rest + 'T' : charge + '/3';

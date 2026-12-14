@@ -133812,7 +133812,7 @@ Object.assign(CUSTOM_ABILITY_UPDATES, {
 		"name": "Baked Bliss",
 		"num": 10062,
 		"gen": 9,
-		"desc": "Absorbs Fire moves for +2 Defense. Gains +1 Defense each turn on Burning, Superheated, Dragon's Den and Volcanic. Incoming Fire and Ice attacks use half the attacker's offensive stat. Immune to hail damage. Prevents sleep and Yawn for itself and allies, including Rest. Does not cure sleep. Berries normally eaten at 1/4 HP activate at 1/2 HP instead. Includes Ripen. Eating a Berry repairs a surviving Raid Barrier by 1/16 max HP, up to its original strength.",
+		"desc": "Absorbs Fire moves for +2 Defense. Gains +1 Defense each turn on Burning, Superheated, Dragon's Den and Volcanic. Incoming Fire and Ice attacks use half the attacker's offensive stat. Immune to hail damage. Prevents sleep and Yawn for itself and allies, including Rest. Does not cure sleep. Berries normally eaten at 1/4 HP activate at 1/2 HP instead. Includes Ripen. Once per turn, eating a Berry repairs up to 1/32 max HP of a surviving Raid Barrier.",
 		"shortDesc": "Fire absorption, Thick Fat, Sweet Veil and Ripen. Berries repair the Raid Barrier.",
 		"rating": 4,
 		"flags": {
@@ -139199,7 +139199,7 @@ Object.assign(CUSTOM_ABILITY_UPDATES, {
 		"name": "Liquid Fortress",
 		"num": 34002,
 		"gen": 9,
-		"desc": "Combines Sheer Force and Heatproof. A Steel hit that damages but does not break the Raid Barrier restores 1/16 max HP to the barrier, up to its original strength.",
+		"desc": "Sheer Force + Heatproof. Once per turn, a Steel hit that damages the Raid Barrier without breaking it repairs up to 1/32 max HP of the barrier.",
 		"shortDesc": "Sheer Force + Heatproof. Steel hits repair a surviving barrier.",
 		"rating": 4,
 		"flags": {},

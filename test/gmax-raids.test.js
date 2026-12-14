@@ -44,6 +44,16 @@ describe('G-Max raid display', () => {
 			}
 		});
 	}
+	it('shows the reduced role bonuses and conditional Titan healing', () => {
+		const titan = raidBadge({role: 'titan', guard: '1'});
+		assert.match(titan, /10% less.*only if at least two foes damaged your HP.*10% of max HP.*15% of max HP/);
+		assert.doesNotMatch(titan, /Heal 1\/16 HP per turn/);
+		assert.match(raidBadge({role: 'ravager'}), /10% more.*1\/16 HP on a KO.*20% replaces 10%/);
+		assert.match(raidBadge({role: 'overlord'}), /multiplied by 1\.2.*10% less.*20% less instead/);
+		for (const ability of ['Liquid Fortress', 'Baked Bliss']) {
+			assert.match(Dex.abilities.get(ability).desc, /Once per turn.*1\/32 max HP/);
+		}
+	});
 	it('describes marks and refuses untrusted role names and out-of-range bar widths', () => {
 		assert.match(PokemonSprite.getEffectTag('raidmark'), /Marked/);
 		assert.equal(raidBadge({role: 'invalid'}), '');
