@@ -1,8 +1,8 @@
 {
-	"sourceHead": "ce177c309f431243b4c3f834824afbd5108451df",
+	"sourceHead": "30e7782a17aa79adfaccd3a75a0fee664c612c8f",
 	"base": "83c56176eb13efdf846dad02b47e8705e0f714c5",
-	"builtSourceFingerprint": "0fea14f7e258e62aea881428abc98cbbea9f8af01bc9763f50487c7887bdee0c",
-	"sourceDataSHA256": "ea1f10653022394148d7ce122a6d75b8e099bb098a94155dcce1867aaa36b630",
+	"builtSourceFingerprint": "d28a2a7ca9890702aecaf18aaa6a0cb31dd1fe43ae37211cef54ac2904b7821c",
+	"sourceDataSHA256": "e6035c0159ffdfdfbe3acdd17fd4e75b0acd7b31a32d183d854932f1e300b120",
 	"files": [
 		"data/abilities.ts",
 		"data/ability-components.ts",
@@ -51,6 +51,7 @@
 		"data/public-field-guide-remaining.ts",
 		"data/public-field-guide-shared.ts",
 		"data/public-field-guide.ts",
+		"data/raging-crowns-approved.ts",
 		"data/raid-abilities.ts",
 		"data/rival-support-descriptions.ts",
 		"data/selected-mega-simplification-data.ts",
@@ -40097,8 +40098,8 @@
 				"name": "Raging Flame",
 				"num": 10035,
 				"gen": 9,
-				"desc": "Early Bird halves sleep duration. Once per entry, when a kicking move damages a foe or its Substitute, Flare Step clears one layer of Spikes from the user’s side. Mega Blaziken banks Footwork with kicks that damage opposing HP. The first heals 1/16 max HP, the second readies Footwork, and the third heals 1/8 max HP and grants a guard that reduces the next opposing physical hit by 35%. Switching banks charges but clears the guard.",
-				"shortDesc": "Early Bird + Flare Step. Every third kick that hits grants Footwork Guard.",
+				"desc": "Early Bird halves sleep duration. Fire and Fighting attacks, physical or special, and kicks of any type qualify. Once per entry, damaging a foe or its Substitute clears one layer of Spikes with Flare Step. Footwork counts each foe whose HP is damaged once per move. The first heals 1/16 max HP, the second readies Footwork, and the next qualifying attack that hits heals 1/8 max HP and reduces the next opposing physical hit by 35%. Switching banks charges but clears the guard.",
+				"shortDesc": "Early Bird. Fire, Fighting and kick hits clear Spikes once per entry and build Footwork.",
 				"rating": 2.5,
 				"flags": {},
 				"isNonstandard": null

@@ -2,6 +2,14 @@
 const assert=require('assert').strict,fs=require('fs');
 const PokemonSprite=new Function('$','window',fs.readFileSync('play.pokemonshowdown.com/js/battle-animations.js','utf8')+'\nreturn PokemonSprite;')({easing:{}},{});
 describe('Active starter ability badges',()=>{
+ it('explains Mega Blaziken’s special attacks and Footwork Guard', () => {
+  const charge = PokemonSprite.getEffectTag('footworkcharge');
+  assert.match(charge, /data-next="[^"]*Fire, Fighting or kick/);
+  for (const id of ['footworkcharge', 'footworkready']) {
+   assert.match(PokemonSprite.getEffectTag(id), /physical or special.*any kick.*1\/8 HP.*physical hit by 35%/);
+  }
+  assert.match(PokemonSprite.getEffectTag('footworkguard'), /physical hit deals 35% less/);
+ });
  for(const[id,label]of [['torrent','Torrent'],['blaze','Blaze'],['overgrow','Overgrow']])it(label+' has a readable label and explicit active-state accessibility text',()=>{
   const tag=PokemonSprite.getEffectTag(id+'active');assert(tag.includes('ability-active-'+id));assert(tag.includes('title="'+label+' active"'));assert(tag.includes('aria-label="'+label+' active"'));assert(tag.includes('>'+label+'</span>'));assert.equal(PokemonSprite.getEffectTag(id+'active'),tag);
  });

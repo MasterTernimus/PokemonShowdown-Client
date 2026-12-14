@@ -48,6 +48,8 @@ describe('Raging Flame and Flare Step', () => {
  it('shows Early Bird on the ability and Speed Boost on Mega Blaziken', () => {
   const ability = Dex.abilities.get('Raging Flame');
   assert.match(ability.desc, /one layer of Spikes/);
+  assert.match(ability.desc, /Fire and Fighting attacks, physical or special, and kicks of any type/);
+  assert.match(ability.desc, /next opposing physical hit by 35%/);
   const parts = Dex.getAbilityEffects(ability.id);
   assert(parts.has('earlybird'));
   for (const old of ['magmaarmor', 'innerfocus', 'speedboost', 'proficient', 'striker']) assert(!parts.has(old), old);
