@@ -44,12 +44,14 @@ describe('Cherrim personal sunlight previews', () => {
 		own.item = 'Utility Umbrella';
 		assert.equal(tips.calculateModifiedStats(p, own).atk, 100);
 	});
-	it('shows stage 1 Flower Gift and stage 4 Chlorophyll without double Speed in sun', () => {
+	it('shows stage 1 Flower Gift and stage 4-5 Chlorophyll without double Speed in sun', () => {
 		p.ability = own.ability = 'Chlorophyll';
 		battle.pseudoWeather = [['Flower Garden 1', 0, 0]];
 		assert.equal(tips.calculateModifiedStats(p, own).atk, 150);
-		battle.pseudoWeather = [['Flower Garden 4', 0, 0]];
-		assert.equal(tips.calculateModifiedStats(p, own).spe, 200);
+		for (const stage of [4, 5]) {
+			battle.pseudoWeather = [['Flower Garden ' + stage, 0, 0]];
+			assert.equal(tips.calculateModifiedStats(p, own).spe, 200);
+		}
 		battle.weather = 'sunnyday';
 		assert.equal(tips.calculateModifiedStats(p, own).spe, 200);
 	});

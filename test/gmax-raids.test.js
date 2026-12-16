@@ -35,8 +35,8 @@ describe('G-Max raid display', () => {
 				const active = update(0, 1, 2, 0, role === 'titan' ? 42 : 0);
 				assert(active.includes(final + ' · 1T'));
 				assert.equal(active.includes('width:42%'), role === 'titan');
-				const rest = update(0, 0, 1, 2);
-				assert.match(rest, /Rest 2T/);
+				const rest = update(0, 0, 1, 3);
+				assert.match(rest, /Rest 3T/);
 				assert(!rest.includes('raid-barrier'));
 				assert.match(rest, /Already used/);
 			} finally {
@@ -46,10 +46,10 @@ describe('G-Max raid display', () => {
 	}
 	it('shows the reduced role bonuses and conditional Titan healing', () => {
 		const titan = raidBadge({role: 'titan', guard: '1'});
-		assert.match(titan, /10% less.*only if at least two foes damaged your HP.*10% of max HP.*15% of max HP/);
+		assert.match(titan, /this battle deals 10% less.*1\/32 HP.*8% of max HP.*12\.5% of max HP/);
 		assert.doesNotMatch(titan, /Heal 1\/16 HP per turn/);
-		assert.match(raidBadge({role: 'ravager'}), /10% more.*1\/16 HP on a KO.*20% replaces 10%/);
-		assert.match(raidBadge({role: 'overlord'}), /multiplied by 1\.2.*10% less.*20% less instead/);
+		assert.match(raidBadge({role: 'ravager'}), /10% more.*1\/16 HP on a KO.*1\.2×.*20% more total and bypass screens/);
+		assert.match(raidBadge({role: 'overlord'}), /multiplied by 1\.2.*1\/32 HP.*10% less.*once per awakening.*15% less instead/);
 		for (const ability of ['Liquid Fortress', 'Baked Bliss']) {
 			assert.match(Dex.abilities.get(ability).desc, /Once per turn.*1\/32 max HP/);
 		}

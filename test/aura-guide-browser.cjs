@@ -101,6 +101,15 @@ async function noOverflow(page, label) {
 			assert.equal(await page.locator('.field-guide-room [name=guideLayer][value="field"]').getAttribute('aria-pressed'), 'true');
 			assert.match(await page.locator('.guide-page').innerText(), /Fairy[^\n.]*0\.5|0\.5[^\n]*Fairy/);
 			await noOverflow(page, 'full-rift-detail/' + label);
+			await page.evaluate(() => openPublicFieldGuide('flowergarden3'));
+			assert.deepEqual((await visibleKeys(page)).filter(key => key.startsWith('flowergarden')), ['flowergarden3']);
+			assert.equal(await page.locator('.guide-garden-stages button').count(), 5);
+			await page.locator('.guide-garden-stages button[value="flowergarden5"]').click();
+			assert.equal(await page.locator('.guide-garden-stages button[aria-pressed=true]').innerText(), '5');
+			const rules = await page.locator('.guide-page .guide-transition-extra').textContent();
+			assert.match(rules, /Ongoing rain and sun do not add stages/);
+			assert.match(rules, /Dousing restores the remaining stage/);
+			await noOverflow(page, 'garden/' + label);
 			for (const entry of guide.entries.filter(e => e.kind === 'field')) {
 				await page.evaluate(id => openPublicFieldGuide(id), entry.id);
 				const transitions = page.locator('.guide-page [data-section="Transitions"]');
@@ -151,6 +160,25 @@ async function noOverflow(page, label) {
 			}
 			checked++;
 		}
+		const metadata = require(path.join(serverRoot, 'dist/sim/custom-calculator')).calculatorMetadata();
+		metadata.version = {engine:'garden-test', builtAt:''};
+		const fields = await page.evaluate(data => {
+			app.focusRoom('');
+			app.addPopup(CustomCalculatorPopup);
+			const popup = app.popups[app.popups.length - 1];
+			clearTimeout(popup.calcTimer);
+			popup.metadata = data;
+			popup.renderCalculator();
+			popup.setCalculatorField('flowergarden3');
+			const loaded = popup.scenario().field;
+			popup.$('[name=calc-garden-stage]').val('5').trigger('change');
+			const edited = popup.scenario().field;
+			const visible = popup.$('.calc-garden-stage').is(':visible');
+			popup.setCalculatorField('grassyterrain');
+			return [popup.$('[name=calc-field] option[value^=flowergarden]').length,
+				loaded, edited, visible, popup.$('.calc-garden-stage').is(':visible')];
+		}, metadata);
+		assert.deepEqual(fields, [1, 'flowergarden3', 'flowergarden5', true, false]);
 		assert.deepEqual(errors, [], 'Browser JavaScript errors');
 		console.log('PASS: ' + checked + ' viewport/theme combinations; visible Auras navigation, all ten entries, name/move search, empty results, deep links, correct Rift multipliers, and no horizontal overflow.');
 		console.log('Screenshots: ' + output);

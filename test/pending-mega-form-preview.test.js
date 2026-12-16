@@ -25,6 +25,32 @@ describe('Selected Mega battle move previews', () => {
 		return Panel.prototype.renderMoveControls.call({props:{room:{battle}}}, {side:{pokemon:[owner]}},
 			{index:()=>0,current,currentMoveRequest:()=>active});
 	}
+	it('previews Aurora Domain Hyper Voice as Ice with Refrigerate and Mountain power', () => {
+		require('../play.pokemonshowdown.com/js/battle-field-rules');
+		require('../play.pokemonshowdown.com/js/battle-field-tooltips');
+		const {user, owner} = setup('Aurorus');
+		owner.moves = ['hypervoice', 'protect'];
+		const moves = ['Hyper Voice', 'Protect'].map(name => ({name, id: toID(name), pp: 16, maxpp: 16}));
+		const active = {moves, megaForms: {mega: 'Aurorus-Mega'}};
+		const types = state => render(owner, active, state).map(button => button.attributes.type);
+		assert.deepEqual(types({}), ['Normal', 'Normal']);
+		assert.deepEqual(types({mega:true}), ['Ice', 'Normal']);
+		assert.deepEqual(types({}), ['Normal', 'Normal']);
+		const mega = BattleTooltips.pendingMegaPokemon(user, owner, 'Aurorus-Mega');
+		const tips = new BattleTooltips(battle);
+		const move = Dex.moves.get('hypervoice');
+		const tooltip = () => tips.showMoveTooltip(move, 'move', mega.pokemon, mega.serverPokemon);
+		assert.match(tooltip(), /Base power: 108/);
+		battle.pseudoWeather = [['Mountain Terrain', 0, 0]];
+		assert.match(tooltip(), /Refrigerate/);
+		assert.match(tooltip(), /alt="Ice"/);
+		assert.match(tooltip(), /Base power: 162/);
+		assert.match(tips.showMoveTooltip(move, 'move', user, owner), /Base power: 135/);
+		mega.pokemon.volatiles.gastroacid = ['gastroacid'];
+		assert.match(tooltip(), /alt="Normal"/);
+		assert.match(tooltip(), /Base power: 135/);
+		assert.equal(move.type, 'Normal');
+	});
 	it('shows the resolved beam type on ordinary attack buttons', () => {
 		const previous = global.BattleTypeChart;
 		try {

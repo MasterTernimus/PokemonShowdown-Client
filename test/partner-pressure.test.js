@@ -7,6 +7,32 @@ const sprite = new Function('$', 'window', fs.readFileSync('play.pokemonshowdown
 const dex = require('./helpers/isolated-dex.cjs')().Dex;
 
 describe('Partner Pressure previews and badges', () => {
+	it('uses a single form-specific meter for Mega Houndoom and Mega Weavile', () => {
+		const tag = (id, species) => sprite.getEffectTag(id, {getSpecies: () => ({id: species})});
+		for (const key of ['hellfire', 'coldsnap']) {
+			assert(!sprite.statusTable[key + 'ready'] && !sprite.statusTable[key + 'charge']);
+		}
+		for (const ability of ['Hellfire Eclipse', 'Frost Stalker']) {
+			assert.equal(dex.getBankedPressureLabel({ability, bankedPressure: 2}),
+				ability === 'Frost Stalker' ? 'Frenzy ready' : 'Obsession 2/3');
+			assert.doesNotMatch(dex.abilities.get(ability).desc, /Cold Snap|Hellfire Pressure/);
+		}
+		assert.match(dex.abilities.get('Frost Stalker').desc, /extra hit blocks healing for 3 turns/);
+		assert.match(dex.abilities.get('Hellfire Eclipse').desc, /extra Obsession/);
+		assert.match(tag('frenzyready', 'weavilemega'), /blocks healing for 3 turns/);
+		assert.doesNotMatch(tag('frenzyready', 'weavile'), /blocks healing/);
+		assert.match(tag('obsessionguard', 'houndoomvoidmega'), /sun or New World/);
+		assert.doesNotMatch(tag('obsessionguard', 'houndoommega'), /New World/);
+		assert.match(tag('thegreatfire', 'houndoommega'), /already burned/);
+		assert.doesNotMatch(tag('thegreatfire', 'chandeluremega'), /already burned/);
+	});
+	it('shows Oil Delivery as one accessible icon without a charge counter', () => {
+		const tag = sprite.getEffectTag('oildelivery');
+		assert.match(tag, /data-label="Oil Delivery"/);
+		assert.match(tag, /data-help="[^"]*25%[^"]*1\/8/);
+		assert.match(tag, /aria-label="Oil Delivery/);
+		assert.equal(tag.replace(/<[^>]+>/g, '').trim(), '◈');
+	});
 	it('keeps the Archbishop abilities in their intended slots and nested composites', () => {
 		assert.deepEqual([...dex.species.get('hypno').passives], ['memoryfeast']);
 		assert.equal(dex.species.get('swalot').abilities[1], 'Memory Feast');
@@ -43,6 +69,7 @@ describe('Partner Pressure previews and badges', () => {
 		]) {
 			const tag = sprite.getEffectTag(id);
 			assert(tag.includes(title));
+			if (id.startsWith('glaciation')) assert.match(tag, /summons hail for 5 turns/);
 			assert.match(tag, /data-help="[^"]+"/);
 		}
 		for (const ability of ['spiritknight', 'argentdevotion']) {
@@ -53,7 +80,8 @@ describe('Partner Pressure previews and badges', () => {
 		}
 		for (const ability of ['auroradomain', 'frozenpromise']) {
 			assert.equal(dex.getBankedPressureLabel({ability, bankedPressure: 2}), 'Glaciation 2/3');
-			assert(dex.abilities.get(ability).desc.includes('Puck'));
+			assert.match(dex.abilities.get(ability).desc, /Puck summons five turns of hail/);
+			assert.match(dex.abilities.get(ability).desc, /Fainting before awakening instead summons hail/);
 		}
 		assert(dex.getAbilityEffects('argentdevotion').has('spiritknight'));
 		assert(dex.getAbilityEffects('auroradomain').has('frozenpromise'));
@@ -66,7 +94,7 @@ describe('Partner Pressure previews and badges', () => {
 		assert.match(sprite.getEffectTag('artilleryreload'), /Counter Battery/);
 		assert.match(sprite.getEffectTag('fulloutput'), /Full Output/);
 	});
-	for (const [ability, weather] of [['Imperial Ascendant', 'Snowscape'], ['Imperial Eternal', 'RainDance']]) {
+	for (const [ability, weather] of [['Imperial Ascendant', 'Hail'], ['Imperial Eternal', 'RainDance']]) {
 		it(ability + ' shows an exact three-turn weather timer', () => {
 			const battle = new Battle({debug: true, log: ['|gen|9', '|switch|p1a: Empoleon|Empoleon|100/100',
 				'|switch|p2a: Mew|Mew|100/100',
@@ -104,7 +132,6 @@ describe('Partner Pressure previews and badges', () => {
 		});
 	}
 	for (const [ability, title] of [
-		['Atrocity', 'Cinderheart'],
 		['Sun Sovereign', 'Suncrest'],
 		['Bombardment', 'Breach'],
 		['Virulence', 'Wild Bloom'],
@@ -121,7 +148,6 @@ describe('Partner Pressure previews and badges', () => {
 		['matriarchsvigil', 'Regency'],
 		['wingedwraith', 'Bloodwing'],
 		['Golden Talons', 'Razor Plume'],
-		['Slow Clamp', 'Slow Boil'],
 		['gentleembrace', 'Dewdrop'],
 		['shellboundfury', 'Shellguard'],
 		['abysssniper', 'Deadeye'],

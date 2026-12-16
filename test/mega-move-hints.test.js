@@ -8,6 +8,8 @@ describe('Teambuilder Mega move hints', () => {
 	it('shows Pride IF conversions only with the matching ability or Mega Stone', () => {
 		for (const [species, ability, base, name, power] of [
 			['Chandelure', 'World in Ashes', 'Will-O-Wisp', 'Capital Ablaze', 100],
+			['Houndoom', 'World in Ashes', 'Will-O-Wisp', 'Capital Ablaze', 100],
+			['Houndoom-Void', 'World in Ashes', 'Will-O-Wisp', 'Capital Ablaze', 100],
 			['Seviper', 'Bloodstained Smile', 'Night Slash', 'Crimson Carve', 85],
 			['Weavile', 'Witchbeast Tamer', 'Beat Up', 'Witchbeast Parade', 30],
 		]) {
@@ -131,7 +133,7 @@ describe('Teambuilder Mega move hints', () => {
 			['Latias', 'Latiasite', ['Mist Glide']],
 			['Latios', 'Latiosite', ['Luster Glide']],
 			['Chesnaught', 'Chesnaughtite', ['Bramble Guard']],
-			['Delphox', 'Delphoxite', ['Hexfire']],
+			['Delphox', 'Delphoxite', ['Hexfire', 'Written Fate']],
 			['Greninja', 'Greninjite', ['Mist Shuriken']],
 		]) {
 			assert.deepEqual(options(species, item), expected, species + ' / ' + item);

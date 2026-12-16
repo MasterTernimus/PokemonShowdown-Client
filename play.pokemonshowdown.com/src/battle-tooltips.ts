@@ -127,7 +127,7 @@ class ModifiableValue {
 				(activeId === 'apexpredator' && abilityName === 'Tough Claws') ||
 				(activeId === 'rupturedheaven' && abilityName === 'Sharpness') ||
 				(activeId === 'shadowcurrent' && abilityName === 'Technician') ||
-				(activeId === 'wintersmalice' && abilityName === 'Refrigerate')) &&
+				(['wintersmalice', 'auroradomain'].includes(activeId) && abilityName === 'Refrigerate')) &&
 			Dex.getAbilityEffects(activeId).has(toID(abilityName)) &&
 			!excluded.includes(toID(abilityName));
 		if (!hasComponent && Dex.abilities.get(abilityName).id !== activeId &&
@@ -807,7 +807,10 @@ class BattleTooltips {
 			const forme = pokemon.getSpeciesForme();
 			const stance = Dex.getStanceMoveRoute(forme, pokemon.effectiveAbility(serverPokemon));
 			const signature = stance?.base === move.id ? stance.move : Dex.megaMoveConversions[move.id]?.[toID(forme)];
-			if (signature) move = this.battle.dex.moves.get(signature);
+			if (signature && (signature !== 'perfectsphere' || pokemon.volatiles.sphereready)) {
+				move = this.battle.dex.moves.get(signature);
+			}
+			if (move.id === 'lightfall' && pokemon.volatiles.sublight) move = {...move, basePower: 105};
 		}
 		if (move.id === 'wavecrash' && (!isZOrMax || isZOrMax === 'move') &&
 			new ModifiableValue(this.battle, pokemon, serverPokemon).tryAbility('Monarch of Ice')) {
@@ -816,12 +819,38 @@ class BattleTooltips {
 		const naturePowerPreview = move.id === 'naturepower' && isZOrMax !== 'zmove' && isZOrMax !== 'maxmove';
 		if (naturePowerPreview) move = BattleTooltips.getNaturePowerMove(this.battle);
 		const gardenStage = [1, 2, 3, 4, 5].find(stage => this.battle.hasPseudoWeather(`Flower Garden ${stage}`)) || 0;
-		const gardenSecretPower =
-			move.id === 'secretpower' &&
-			isZOrMax !== 'zmove' &&
-			isZOrMax !== 'maxmove' &&
-			[1, 5].includes(gardenStage);
-		if (gardenSecretPower) move = this.battle.dex.moves.get(gardenStage === 5 ? 'Petal Dance' : 'Sweet Scent');
+		let gardenEffect = '';
+		if (gardenStage && isZOrMax !== 'zmove' && isZOrMax !== 'maxmove') {
+			const boost = gardenStage >= 3 ? 3 : 2;
+			switch (move.id) {
+			case 'secretpower':
+				gardenEffect = gardenStage < 3 ? '30% chance to lower evasion by 1.' :
+					`30% chance to lower Defense, Sp. Def and evasion by ${gardenStage === 5 ? 2 : 1} together.`;
+				break;
+			case 'growth':
+				gardenEffect = `+${boost} Attack and +${boost} Sp. Atk.`;
+				break;
+			case 'rototiller':
+				gardenEffect = 'The user and all grounded Grass types gain +2 Attack and +2 Sp. Atk.';
+				break;
+			case 'flowershield':
+				gardenEffect = gardenStage === 1 ? 'All Grass types gain +1 Defense.' :
+					`The user and all Grass types gain +${gardenStage >= 3 ? 2 : 1} Defense and Sp. Def.`;
+				break;
+			case 'sweetscent':
+				if (gardenStage >= 3) gardenEffect = `Lowers evasion by 2 and both defenses by ${gardenStage - 2}.`;
+				break;
+			case 'floralhealing':
+				if (gardenStage >= 3) gardenEffect = 'Fully restores the target’s HP.';
+				break;
+			case 'ingrain':
+				gardenEffect = 'Roots the user. Restores 1/8 max HP at stages 2-3 and 1/4 at stages 4-5.';
+				break;
+			}
+			if (gardenStage < 5 && ['growth', 'rototiller', 'flowershield', 'ingrain'].includes(move.id)) {
+				gardenEffect += ' Grows the garden on success.';
+			}
+		}
 		let text = '';
 
 		let zEffect = '';
@@ -1013,12 +1042,6 @@ class BattleTooltips {
 			foeActive[0]
 		);
 		if (fieldNotes) text += '<p class="tooltip-section">' + BattleLog.escapeHTML(fieldNotes) + '</p>';
-		if (gardenSecretPower) text += `<p>Secret Power becomes ${move.name} in Flower Garden Stage ${gardenStage}.</p>`;
-		if (this.battle.hasPseudoWeather('Flower Garden 1') && ['growth', 'rototiller'].includes(move.id)) {
-			text += '<p>Flower Garden: +2 Attack and +2 Sp. Atk.' +
-				(move.id === 'rototiller' ? ' Also affects the grounded user regardless of type.' : '') + '</p>';
-		}
-
 		// Check if there are more than one active Pokémon to check for multiple possible BPs.
 		let showingMultipleBasePowers = move.id === 'tripledive';
 		if (move.id === 'tripledive') {
@@ -1153,7 +1176,7 @@ class BattleTooltips {
 		}
 
 		if (this.battle.hardcoreMode) {
-			text += '<p class="tooltip-section">' + move.shortDesc + '</p>';
+			text += '<p class="tooltip-section">' + (gardenEffect || move.shortDesc) + '</p>';
 		} else {
 			text += '<p class="tooltip-section">';
 			if (move.priority > 1) {
@@ -1168,7 +1191,7 @@ class BattleTooltips {
 				}
 			}
 
-			text += '' + (move.desc || move.shortDesc || '') + '</p>';
+			text += '' + (gardenEffect || move.desc || move.shortDesc || '') + '</p>';
 
 			if (this.battle.gameType === 'doubles' || this.battle.gameType === 'multi') {
 				if (move.target === 'allAdjacent') {
@@ -1222,7 +1245,7 @@ class BattleTooltips {
 			if (move.flags.pulse && ability === 'megalauncher') {
 				text += `<p class="movetag">&#x2713; Pulse <small>(boosted by Mega Launcher)</small></p>`;
 			}
-			if (move.flags.bite && ability === 'strongjaw') {
+			if (move.flags.bite && value.tryAbility('Strong Jaw')) {
 				text += `<p class="movetag">&#x2713; Bite <small>(boosted by Strong Jaw)</small></p>`;
 			}
 			if ((move.recoil || move.hasCrashDamage) && ability === 'reckless') {
@@ -1743,11 +1766,12 @@ class BattleTooltips {
 			}
 		}
 		if (this.swiftSwimSpeedBoost(ability, weather, item)) speedModifiers.push(2);
-		if (ability === 'chlorophyll' && this.battle.hasPseudoWeather('Flower Garden 4') &&
+		if (ability === 'chlorophyll' && (this.battle.hasPseudoWeather('Flower Garden 4') ||
+			this.battle.hasPseudoWeather('Flower Garden 5')) &&
 			!(item !== 'utilityumbrella' && ['sunnyday', 'desolateland'].includes(weather))) speedModifiers.push(2);
 		// Evaluate the recipient's weather: a partner's personal sunlight does not spread.
 		if ((item !== 'utilityumbrella' && ['sunnyday', 'desolateland'].includes(weather)) ||
-			this.battle.hasPseudoWeather('Flower Garden 1')) {
+			[1, 2, 3, 4, 5].some(stage => this.battle.hasPseudoWeather(`Flower Garden ${stage}`))) {
 			for (const ally of clientPokemon?.side.active || []) {
 				if (!ally || ally.fainted) continue;
 				const allySpecies = ally.getSpecies();
@@ -2227,6 +2251,7 @@ class BattleTooltips {
 		if (!pokemon) return [moveType, category];
 
 		let pokemonTypes = pokemon.getTypeList(serverPokemon);
+		if (move.id === 'lightfall') moveType = pokemonTypes[0];
 		value.reset();
 		let foe = chosenFoe;
 		if (!foe && BattleTooltips.matchupBeamMoves.has(move.id) && this.battle.gameType !== 'freeforall') {
@@ -3101,7 +3126,9 @@ class BattleTooltips {
 					this.battle.hasPseudoWeather('Snowy Mountain Terrain') || this.battle.hasPseudoWeather('Sky Terrain') ? 1.5 : this.battle.gen > 6 ? 1.2 : 1.3, "Aerilate");
 				value.abilityModify(this.battle.gen > 6 ? 1.2 : 1.3, "Galvanize");
 				value.abilityModify(this.battle.gen > 6 ? 1.2 : 1.3, "Pixilate");
-				value.abilityModify(this.battle.hasPseudoWeather("Snowy Mountain Terrain") ? 1.5 : this.battle.gen > 6 ? 1.2 : 1.3, "Refrigerate");
+				const icyField = ['Icy Terrain', 'Snowy Mountain Terrain', 'Cold Eclipse Terrain', 'Snowy Terrain']
+					.some(field => this.battle.hasPseudoWeather(field));
+				value.abilityModify(icyField ? 1.5 : this.battle.gen > 6 ? 1.2 : 1.3, "Refrigerate");
 				value.abilityModify(this.battle.hasPseudoWeather("Icy Terrain") ||
 					this.battle.hasPseudoWeather("Snowy Mountain Terrain") ? 1.5 : 1.2, "Rimebreaker");
 			}
@@ -3281,6 +3308,9 @@ class BattleTooltips {
 		if (pokemon.volatiles['sirensveil'] && move.category !== 'Status') value.modify(1.3, 'Siren’s Veil ready');
 		if (pokemon.volatiles.worldaxis && move.category !== 'Status' && value.tryAbility('World Axis')) {
 			value.modify(1.5, 'World Axis charge');
+		}
+		if (pokemon.volatiles.sublight && move.category !== 'Status' && !move.isZ && !move.isMax) {
+			value.modify(1.3, 'Sublight');
 		}
 		if (pokemon.volatiles.iaiready && Dex.getStanceMoveRoute(pokemon.getSpeciesForme(),
 			pokemon.effectiveAbility(serverPokemon))?.move === move.id) {

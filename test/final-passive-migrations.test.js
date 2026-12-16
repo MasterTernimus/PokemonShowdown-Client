@@ -2,15 +2,15 @@
 const assert=require('assert').strict,fs=require('fs');require('./battle.test');
 const {BattleTooltips}=new Function(fs.readFileSync('play.pokemonshowdown.com/js/battle-tooltips.js','utf8')+'\nreturn {BattleTooltips};')();
 describe('Final passive migration display',()=>{
- it('shows Medicham’s Apophyll branch and Mantra',()=>{
+ it('shows Medicham’s Apophyll branch without Mantra',()=>{
   assert.deepEqual(Dex.species.get('medicham').abilities,{0:'Limber',1:'Telepathy',H:'Apophyll Mind'});
   const effects=Dex.getAbilityEffects('enlightenment');
   for (const id of ['limber','apophyllmind','innerfocus']) assert(effects.has(id),id);
-  assert.match(Dex.abilities.get('enlightenment').desc,/Mantra/);
+  assert.doesNotMatch(Dex.abilities.get('enlightenment').desc,/Mantra/);
   const set={species:'Medicham',item:'Medichamite',ability:'Telepathy'};
   assert(Dex.getMegaMovePreviews('chistrike',set).some(m=>m.label.includes('Ashen Palm')));
   assert.equal(Dex.getMegaMovePreviews('forcepalm',set).length,0);
-  assert.equal(Dex.getBankedPressureLabel({ability:'Enlightenment',bankedPressure:2}),'Mantra ready');
+  assert.equal(Dex.getBankedPressureLabel({ability:'Enlightenment',bankedPressure:2}),'');
  });
  it('previews Absol and both Mega forms correctly',()=>{
   for (const [item,category] of [['','Physical'],['Absolite','Special'],['Absolite Z','Physical']]) {

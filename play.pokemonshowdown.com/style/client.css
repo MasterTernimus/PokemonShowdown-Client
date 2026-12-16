@@ -4200,6 +4200,10 @@ a.ilink.yours {
 
 .field-guide-room .guide-list button {color:#243442;background:#f1f4f7;}
 .field-guide-room .guide-list button[aria-pressed=true] {color:#173e5e;background:#dceaf6;}
+.field-guide-room .guide-garden-stages {display:flex;align-items:center;flex-wrap:wrap;gap:5px;margin:12px 0;}
+.field-guide-room .guide-garden-stages button {min-width:32px;min-height:32px;}
+.field-guide-room .guide-garden-stages button[aria-pressed=true] {background:#286544;color:#fff;border-color:#205236;font-weight:bold;}
+.calc-garden-stage[hidden] {display:none !important;}
 .field-guide-room .guide-layer-tabs {display:flex;flex-wrap:wrap;gap:8px;margin:10px 0;}
 .field-guide-room .guide-layer-tabs button {display:flex;align-items:center;justify-content:center;gap:7px;min-height:40px;padding:8px 12px;color:#243442;background:#eef3f8;text-shadow:none;box-shadow:none;}
 .field-guide-room .guide-layer-tabs button[aria-pressed=true] {background:#dceaf6;border-color:#5487ad;color:#173e5e;}

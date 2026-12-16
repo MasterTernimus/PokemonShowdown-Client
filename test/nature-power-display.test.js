@@ -20,7 +20,7 @@ describe('Nature Power live client display', () => {
 		assert.equal(BattleTooltips.getNaturePowerMove(battle).id, 'flamethrower');
 	});
 	it('updates after public field transitions and removal without cached results', () => {
-		for (const [field, expected] of [['Misty Terrain', 'mistball'], ['Flower Garden 1', 'growth'], ['Flower Garden 3', 'triattack'], ['Flower Garden 5', 'petalblizzard'], ['Midnight Zone Terrain', 'anchorshot']]) {
+		for (const [field, expected] of [['Misty Terrain', 'mistball'], ['Flower Garden 1', 'growth'], ['Flower Garden 3', 'growth'], ['Flower Garden 5', 'petalblizzard'], ['Midnight Zone Terrain', 'anchorshot']]) {
 			battle.pseudoWeather = [[field, 0, 0]]; assert.equal(BattleTooltips.getNaturePowerMove(battle).id, expected);
 		}
 		battle.pseudoWeather = []; assert.equal(BattleTooltips.getNaturePowerMove(battle).id, 'triattack');
@@ -34,6 +34,20 @@ describe('Nature Power live client display', () => {
 		battle.pseudoWeather = [['Flower Garden 1', 0, 0]];
 		const growth = new BattleTooltips(battle).showMoveTooltip(Dex.moves.get('naturepower'), 'move', battle.p1.active[0], own);
 		assert(growth.includes('Nature Power &rarr; Growth')); assert(!growth.includes('Base power:'));
+		for (const stage of [1, 2, 3, 4]) {
+			battle.pseudoWeather = [['Flower Garden ' + stage, 0, 0]];
+			const tip = new BattleTooltips(battle).showMoveTooltip(Dex.moves.get('naturepower'), 'move', battle.p1.active[0], own);
+			assert(tip.includes('Nature Power &rarr; Growth'));
+			assert(tip.includes(stage < 3 ? '+2 Attack and +2 Sp. Atk' : '+3 Attack and +3 Sp. Atk'));
+		}
+		for (const stage of [1, 2, 3, 4, 5]) {
+			battle.pseudoWeather = [['Flower Garden ' + stage, 0, 0]];
+			const tip = new BattleTooltips(battle).showMoveTooltip(Dex.moves.get('secretpower'), 'move', battle.p1.active[0], own);
+			assert(tip.includes('30% chance to lower'));
+			assert(tip.includes('Base power:'));
+			assert(!tip.includes('Secret Power becomes'));
+			assert(tip.includes('evasion by ' + (stage === 5 ? 2 : 1)));
+		}
 		assert.equal(Dex.moves.get('naturepower').category, 'Status');
 	});
 	it('keeps Max Guard and Z-Nature Power separate from the ordinary called-move preview', () => {

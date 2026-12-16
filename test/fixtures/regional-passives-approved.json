@@ -58,6 +58,7 @@
       "donphan"
     ],
     "hydration": [
+      "swanna",
       "dewgong",
       "lapras",
       "dragonite",
@@ -219,10 +220,12 @@
       "farigiraf",
       "braviary"
     ],
-    "overcoat": [
+    "cloakweave": [
       "wormadam",
       "wormadamsandy",
-      "wormadamtrash",
+      "wormadamtrash"
+    ],
+    "overcoat": [
       "drifblim",
       "hippowdon",
       "abomasnow",
@@ -334,7 +337,6 @@
       "basculegionf"
     ],
     "bigpecks": [
-      "swanna",
       "hawlucha",
       "unfezant"
     ],

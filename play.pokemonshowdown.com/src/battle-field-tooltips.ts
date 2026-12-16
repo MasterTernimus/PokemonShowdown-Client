@@ -167,6 +167,7 @@ const BattleFieldTooltips = {
 						p.hasAbilityOrPassive?.(['neutralization', 'pulseblockade'])
 					),
 				isTerrain: (ids: any) => (Array.isArray(ids) ? ids : [ids]).includes(field.id),
+				flowerGardenStage: () => /^flowergarden[1-5]$/.test(field.id) ? Number(field.id.slice(-1)) : 0,
 				canSetTerrain: (id: string) =>
 					id !== field.id &&
 					!field.id.startsWith('flowergarden') &&
@@ -226,6 +227,7 @@ const BattleFieldTooltips = {
 				isTerrainOrAura: () => false,
 				getTerrain: () => ({id: ''}),
 				isTerrain: () => false,
+				flowerGardenStage: () => 0,
 				canSetTerrain: () => true,
 				terrainState: {terrainChanges: {get: () => 0}},
 			},

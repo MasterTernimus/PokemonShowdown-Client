@@ -27,6 +27,43 @@ describe('Server data synchronization', () => {
 			let dex;
 			before(() => { dex = loadDex(bundled); });
 
+			it('selects Twin Stars by ability and preserves Delcatty’s other signature', () => {
+				for (const [species, ability, base, signature] of [
+					['Delcatty', 'Perfect Idol', 'Alluring Voice', 'starlitlie'],
+					['Swanna', 'Perfect Idol', 'Alluring Voice', 'starlitlie'],
+					['Persian', 'Final Cut', 'Dark Pulse', 'curtainfall'],
+					['Delcatty', 'False Memories', 'Heal Pulse', 'mercysdebt'],
+				]) {
+					assert.equal(dex.getMegaMovePreview(base, {species, ability})?.move.id, signature);
+				}
+				assert(dex.getAbilityEffects('gildedgrace').has('technician'));
+				assert(!dex.getMegaMovePreview('Alluring Voice', {species: 'Delcatty', ability: 'False Memories'}));
+			});
+			it('previews primary-type Lightfall and preserves both Scizor signatures', () => {
+				for (const [species, type] of [['Heliolisk', 'Electric'], ['Jolteon', 'Electric'],
+					['Zeraora', 'Electric'], ['Accelgor', 'Bug']]) {
+					const set = {species, ability: 'Radiant Malice'};
+					const result = dex.getMegaMovePreview('Swift', set);
+					assert.equal(result.move.id, 'lightfall');
+					assert.equal(result.move.type, type);
+				}
+				const scizor = {species: 'Scizor', ability: 'Perfect Construction', item: 'Scizorite'};
+				assert.equal(dex.getMegaMovePreview('Flash Cannon', scizor).move.id, 'perfectsphere');
+				assert.equal(dex.getMegaMovePreview('Bullet Punch', scizor).move.id, 'pincerjab');
+				assert.equal(dex.getPendingMegaMove('Scizor-Mega', 'flashcannon', 'Flash Cannon').id, 'flashcannon');
+				assert.equal(dex.getPendingMegaMove('Scizor-Mega', 'flashcannon', 'Perfect Sphere').id, 'perfectsphere');
+			});
+			it('offers both existing and Fallen Smile Mega signatures', () => {
+				for (const [species, item, base, signature] of [
+					['Audino', 'Audinite', 'Heal Pulse', 'mercysdebt'],
+					['Audino', 'Audinite', 'Heal Bell', 'pulsechime'],
+					['Delphox', 'Delphoxite', 'Future Sight', 'writtenfate'],
+					['Delphox', 'Delphoxite', 'Mystical Fire', 'hexfire'],
+				]) {
+					assert.equal(dex.getMegaMovePreview(base, {species, item})?.move.id, signature, species + ' ' + base);
+				}
+			});
+
 			it('matches the reviewed server snapshot, including newly added abilities', () => {
 				const snapshot = require('../server-data-sync-manifest.json').snapshot;
 				for (const kind of ['species', 'abilities', 'moves', 'items']) {
@@ -263,11 +300,12 @@ describe('Server data synchronization', () => {
 });
 
 describe('Iron Vise approved components', () => {
- for (const bundled of [false, true]) it((bundled ? 'bundle' : 'individual scripts') + ' keeps only Tough Claws and Decoy Pincers active', () => {
+ for (const bundled of [false, true]) it((bundled ? 'bundle' : 'individual scripts') + ' adds Perfect Construction to Iron Vise', () => {
   const dex = loadDex(bundled);
-  assert.deepEqual(Array.from(dex.getAbilityEffects('ironvise')).sort(), ['decoypincers', 'ironvise', 'toughclaws']);
+  assert.deepEqual(Array.from(dex.getAbilityEffects('ironvise')).sort(), ['battlearmor', 'decoypincers', 'ironvise', 'perfectconstruction', 'toughclaws']);
   assert.deepEqual(Array.from(dex.species.get('Scizor-Mega').passives), ['intimidate']);
   assert(dex.abilities.get('ironvise').desc.includes('25%'));
-  assert(!/Light Metal|Battle Armor|Factory|Technician/.test(dex.abilities.get('ironvise').desc));
+  assert(!/Light Metal|Reforge|Factory|Technician/.test(dex.abilities.get('ironvise').desc));
+  assert(/Perfect Sphere/.test(dex.abilities.get('ironvise').desc));
  });
 });

@@ -163,7 +163,7 @@ const BattleFieldRules = [
 		name: 'Flower Garden 1',
 		notes: [
 			'Flower Garden stage 1/5. Growth and Rototiller raise Attack and Special Attack by 2; Flower Gift and Swarm activate.',
-			'Growth effects advance the garden. Cut and X-Scissor cannot lower it further. This stage cannot ignite. Auras are rejected.',
+			'Growth raises Attack and Sp. Atk by 2 stages and advances the garden. Cut, X-Scissor and Breaking Swipe cannot lower it further. This stage cannot ignite. Auras are rejected.',
 		],
 		onBasePower(basePower, source, target, move) {
 			let modifier = 1;
@@ -238,7 +238,7 @@ const BattleFieldRules = [
 		name: 'Flower Garden 2',
 		notes: [
 			'Flower Garden stage 2/5. Grass attacks gain 1.1x power. Cut gains 1.5x power, or 2x against Grass. Harvest and Leaf Guard activate; Ingrain healing doubles.',
-			'Growth effects advance the garden. Cut and X-Scissor lower it one stage. This stage cannot ignite. Auras are rejected.',
+			'Growth raises Attack and Sp. Atk by 2 stages and advances the garden. Cut, X-Scissor and Breaking Swipe lower it one stage. This stage cannot ignite. Auras are rejected.',
 		],
 		onBasePower(basePower, source, target, move) {
 			let modifier = 1;
@@ -312,8 +312,8 @@ const BattleFieldRules = [
 		id: 'flowergarden3',
 		name: 'Flower Garden 3',
 		notes: [
-			'Flower Garden stage 3/5. Grass attacks gain 1.3x, Bug and Fire attacks 1.5x, and flower moves 1.2x power. Flower Veil protects allies; the garden can ignite.',
-			'Growth effects advance the garden. Cut and X-Scissor lower it one stage. Fire ignition moves can start Burning Field. Auras are rejected.',
+			'Flower Garden stage 3/5. Grass attacks gain 1.3x, Bug and Fire attacks 1.5x, and flower moves 1.2x power. Flower Veil protects its holder and Grass allies; the garden can ignite.',
+			'Growth raises Attack and Sp. Atk by 3 stages and advances the garden. Cut, X-Scissor and Breaking Swipe lower it one stage. Ignition starts Burning Terrain. Each turn burning costs one stage until the garden returns at stage 1 or is doused. Auras are rejected.',
 		],
 		onBasePower(basePower, source, target, move) {
 			let modifier = 1;
@@ -388,7 +388,7 @@ const BattleFieldRules = [
 		name: 'Flower Garden 4',
 		notes: [
 			'Flower Garden stage 4/5. Grass attacks gain 1.5x, Bug attacks 2x, Fire attacks 1.5x, and flower moves 1.5x power. Grass weaknesses are annulled; Ingrain healing is quadrupled.',
-			'Growth effects advance the garden. Cut and X-Scissor lower it one stage. Fire ignition moves can start Burning Field. Auras are rejected.',
+			'Growth raises Attack and Sp. Atk by 3 stages and advances the garden. Cut, X-Scissor and Breaking Swipe lower it one stage. Ignition starts Burning Terrain. Each turn burning costs one stage until the garden returns at stage 1 or is doused. Auras are rejected.',
 		],
 		onBasePower(basePower, source, target, move) {
 			let modifier = 1;
@@ -463,7 +463,7 @@ const BattleFieldRules = [
 		name: 'Flower Garden 5',
 		notes: [
 			'Flower Garden stage 5/5. Grass and Bug attacks gain 2x power; Fire attacks 1.5x and flower moves 1.5x. Grass weaknesses are annulled; eligible petal and powder moves hit both foes.',
-			'Growth effects advance the garden. Cut and X-Scissor lower it one stage. Fire ignition moves can start Burning Field. Auras are rejected.',
+			'Growth raises Attack and Sp. Atk by 3 stages and advances the garden. Cut, X-Scissor and Breaking Swipe lower it one stage. Ignition starts Burning Terrain. Each turn burning costs one stage until the garden returns at stage 1 or is doused. Auras are rejected.',
 		],
 		onBasePower(basePower, source, target, move) {
 			let modifier = 1;
@@ -4689,9 +4689,13 @@ const BattleFieldMoveRules = {
 	},
 	growth: {
 		onModifyMove(move, pokemon) {
-			if (
+			const stage = this.field.flowerGardenStage();
+			if (stage >= 3) {
+				move.boosts = {atk: 3, spa: 3};
+			} else if (
+				stage ||
 				['sunnyday', 'desolateland'].includes(pokemon.effectiveWeather()) ||
-				this.field.isTerrain(['grassyterrain', 'forestterrain', 'flowergarden1'])
+				this.field.isTerrain(['grassyterrain', 'forestterrain'])
 			) {
 				move.boosts = {
 					atk: 2,
@@ -5349,17 +5353,11 @@ const BattleFieldMoveRules = {
 	},
 	secretpower: {
 		onModifyMove(move, pokemon) {
-			if (this.field.isTerrain('flowergarden5')) {
-				Object.assign(move, this.dex.getActiveMove('petaldance'));
-				move.target = 'allAdjacentFoes';
-				move.secondary = null;
-				move.secondaries = null;
-				return;
-			}
-			if (this.field.isTerrain('flowergarden1')) {
-				Object.assign(move, this.dex.getActiveMove('sweetscent'));
-				move.secondary = null;
-				move.secondaries = null;
+			const stage = this.field.flowerGardenStage();
+			if (stage) {
+				const drop = stage === 5 ? -2 : -1;
+				const boosts = stage >= 3 ? {def: drop, spd: drop, evasion: drop} : {evasion: drop};
+				move.secondaries = [{chance: 30, boosts}];
 				return;
 			}
 			const currentTerrain = this.field.terrain;
@@ -5793,8 +5791,9 @@ const BattleFieldMoveRules = {
 	},
 	sweetscent: {
 		onModifyMove(move) {
-			if (this.field.isTerrain('flowergarden3')) {
-				move.boosts = {def: -1, spd: -1, evasion: -1};
+			const stage = this.field.flowerGardenStage();
+			if (stage >= 3) {
+				move.boosts = {def: 2 - stage, spd: 2 - stage, evasion: -2};
 				return;
 			}
 			if (this.field.isTerrain('mistyterrain')) {
@@ -9108,9 +9107,9 @@ if (typeof require === 'function') {
 const BattleNaturePowerMoves = {
 	'': 'triattack',
 	flowergarden1: 'growth',
-	flowergarden2: 'triattack',
-	flowergarden3: 'triattack',
-	flowergarden4: 'triattack',
+	flowergarden2: 'growth',
+	flowergarden3: 'growth',
+	flowergarden4: 'growth',
 	flowergarden5: 'petalblizzard',
 	ashenbeachterrain: 'meditate',
 	bewitchedwoodsterrain: 'alluringvoice',

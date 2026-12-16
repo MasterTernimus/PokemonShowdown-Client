@@ -90,8 +90,8 @@ function characterAliases(credit) {
  return [...new Set(names.map(name => name.toLowerCase().replace(/[^a-z0-9]/g, '')).filter(Boolean))];
 }
 const stoneSignatures = require(path.join(server, 'dist/data/stone-signatures')).MegaSignatureDisplayRoutes;
-const pride = require(path.join(server, 'dist/data/pride-signatures')).PrideSignatures;
-const signatureMoveIDs = new Set([...Object.values(stoneSignatures), ...Object.values(pride)].map(signature => Dex.moves.get(signature.name).id));
+const {SkillSignatures: pride, StarSignatures: stars} = require(path.join(server, 'dist/data/pride-signatures'));
+const signatureMoveIDs = new Set([...Object.values(stoneSignatures), ...Object.values(pride), ...Object.values(stars)].map(signature => Dex.moves.get(signature.name).id));
 for (const id of [...groups.moves].sort()) {
 	const data = Dex.moves.get(id);
 	snapshot.moves[id] = select(data, ['name', 'num', 'type', 'category', 'basePower', 'accuracy', 'critRatio', 'overrideOffensiveStat', 'overrideOffensivePokemon', 'ignorePositiveEvasion', 'pp', 'priority', 'target', 'flags', 'desc', 'shortDesc', 'secondaries', 'hasSheerForceBoost']);
@@ -141,10 +141,12 @@ snapshot.stoneMoveRoutes = [
 });
 block('STONE MOVE ROUTES', 'const Dex = new class', 'const STONE_MOVE_ROUTES = ' + json(snapshot.stoneMoveRoutes) + ';');
 snapshot.stanceMoveRoutes = Object.fromEntries(Object.entries({...require(path.join(server, 'dist/data/form-signatures')).FormSignatures, ...pride})
-	.filter(([, route]) => ['shogunstance', 'wraithprocession', 'encorearia', 'ringmaster', 'canopyarcher', 'maximumoutput', 'skyfold', 'thundergod', 'worldinashes', 'bloodstainedsmile', 'witchbeasttamer'].includes(route.ability))
+	.filter(([form, route]) => (pride[form] && !Dex.species.get(form).isMega) ||
+		['shogunstance', 'wraithprocession', 'encorearia', 'ringmaster', 'canopyarcher', 'maximumoutput', 'skyfold', 'thundergod'].includes(route.ability))
 	.map(([species, route]) => [species, {ability: route.ability, base: route.base, move: Dex.moves.get(route.name).id, component: route.component}]));
 // One species may have multiple conversions of the same move, e.g. Electivire's Thunder Punch.
-for (const [species, {ability, base, name}] of Object.entries(require(path.join(server, 'dist/data/pressure-signatures')).PressureSignatures)) {
+const pressure = require(path.join(server, 'dist/data/pressure-signatures')).PressureSignatures;
+for (const [species, {ability, base, name}] of [...Object.entries(pressure), ...Object.entries(stars)]) {
 	snapshot.stanceMoveRoutes[species + ':' + ability] = {ability, base, move: Dex.moves.get(name).id};
 }
 block('STANCE MOVE ROUTES', 'const Dex = new class', 'const STANCE_MOVE_ROUTES: Record<string, {ability: string, base: string, move: string, component?: string}> = ' + json(snapshot.stanceMoveRoutes) + ';');

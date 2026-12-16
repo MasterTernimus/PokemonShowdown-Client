@@ -1892,11 +1892,10 @@ export class Sprite {
 
 // Charging and ready badges use the same payoff text.
 const pressurePayoffs = {
-	cinderheartready: 'Next Fire or Dragon hit — Heal 1/6 HP after recoil and clear Speed drops.',
 	suncrestready: 'Next Fire or Flying hit — Clear your side’s Stealth Rock and set Light Screen for 3 turns.',
 	breachready: 'Next Water, pulse or bullet hit — Break Reflect, Light Screen and Aurora Veil after damage. Lower one foe’s Sp. Def by 1.',
 	wildbloomready: 'Next Grass or Poison hit — Poison one surviving foe. If already statused or immune, lower its higher attacking stat by 1.',
-	icecrownready: 'Next Water, Steel or Ice hit — Heal 1/8 HP and start 3 turns of snow unless it’s snowing or hailing.',
+	icecrownready: 'Next Water, Steel or Ice hit — Heal 1/8 HP and start 3 turns of hail unless it’s already hailing.',
 	tidecrownready: 'Next Water, Steel or Flying hit — Heal 1/8 HP and start 3 turns of rain unless it’s already raining.',
 	bedrockready: 'Next Ground or Steel hit — Set Reflect for 3 turns and lower one foe’s Speed by 1.',
 	feverready: 'Next Fire or Poison hit — Badly poison a healthy foe. Against a poisoned foe, block healing for 3 turns and heal 1/6 HP.',
@@ -1908,35 +1907,27 @@ const pressurePayoffs = {
 	siegeready: 'Next Poison or Ground hit — Break opposing screens after damage and lower one foe’s Defense and Sp. Def by 1.',
 	regencyready: 'Next Poison or Ground hit — Heal the active team by 1/6 HP and set Mist for 3 turns.',
 	bloodwingready: 'Next Flying, Poison or draining hit — Poison one foe and heal 1/8 HP. Heal 1/4 instead if they are already poisoned.',
-	glaciation: 'At 3, Puck summons snow for 5 turns. For 3 turns, Ice attacks gain 25% power and ignore Ice’s resistance. Special hits deal 20% less.',
+	glaciation: 'At 3, Puck summons hail for 5 turns. For 3 turns, Ice attacks gain 25% power and ignore Ice’s resistance. Special hits deal 20% less.',
 	rainbowsword: 'Next successful slice gains 50% instead of 20% and ignores defensive boosts. Uses the best of its own and the last two charged types, keeping original STAB.',
 	razorplumeready: 'Next Steel, Flying or slicing hit — Set a layer of Spikes and recover 1/8 HP even at full layers.',
-	slowboilready: 'Next Water or Psychic hit — Cure your major status and lower one surviving foe’s Sp. Atk by 1.',
 	dewdropready: 'Next Dragon or Water hit — Heal the active team by 1/8 HP and set Safeguard for 3 turns.',
 	shellguardready: 'Next Dragon or Steel hit — Clear your stat drops and set Reflect for 3 turns.',
 	deadeyeready: 'Next Water or Dragon hit — Gain Laser Focus for your next attack.',
 	tempestready: 'Heal another 1/16 HP and call 5 turns of rain and Electric Aura where allowed. The field stays in place.',
-	hellfireready: 'Next Fire or Dark hit — Sun or hitting a burned foe fills both charges. The payoff burns the foe or heals 1/4 HP if already burned. Void Mega also accelerates in New World.',
 	stormfangready: 'Next Electric hit — Rain or hitting a paralyzed foe fills both charges. The payoff paralyzes the foe or heals 1/4 HP if already paralyzed.',
 	pealready: 'Next sound or Steel hit — Heal Bell cures party status, sets Safeguard and heals you by 1/8 max HP (1/4 if cured).',
 	requiemready: 'Next sound or Ghost hit — Set Light Screen and Mist for 3 turns to reduce special damage and block opposing stat drops.',
 	devotionready: 'Next Fairy or Psychic hit — Heal yourself and active allies by 1/8 max HP and set Safeguard for 3 turns.',
 	threefoldruinready: 'Next Dark or Dragon hit — Threefold Ruin removes Reflect, Light Screen and Aurora Veil after damage and Taunts one surviving foe for 2 turns.',
 	cosmicspinready: 'Next Water or Psychic hit — Cosmic Spin clears entry hazards on your side and raises Speed by 1 stage.',
-	shakedownready: 'Next Dark or Fighting hit — Lower one surviving foe’s Attack and Defense by 1 stage each.',
 	forbiddenknowledgeready: 'Next Dark or Ghost hit — Forbidden Knowledge drains 2 PP from each recorded move the foe knows. Stays ready until it drains PP.',
 	limitlessready: 'Convergence boosts the next attack by 50% and ignores screens, resistances and positive defensive stages.',
 	shrineready: 'The next attack deals 50% more damage and bypasses accuracy, Substitute and positive defensive stages.',
-	mantraready: 'Next Fighting or Psychic hit clears your stat drops and restores 1/6 max HP. Switching keeps Mantra.',
-	reforgeready: 'Next Bug or Steel hit — Heal 1/4 HP and clear burn.',
-	capacitorready: 'Next Electric or Water hit — Paralyze the foe and heal 1/8 HP.',
 	orbitshiftready: 'Next Ground or Psychic hit — Set Light Screen for 3 turns and remove hazards from your side.',
 	salvoready: 'Next Pulse or bullet hit — Lower the foe’s higher attacking stat by one stage and heal 1/8 HP.',
-	icebreakerready: 'Next Punching hit — Lower the foe’s Defense and Speed by one stage each.',
 	formationready: 'Next Fighting or Steel hit — Set Reflect for 3 turns and clear the user’s Defense and Sp. Def drops.',
 	kinshipready: 'Next Normal or Fighting hit — Heal the user and its active allies by 1/6 HP and clear their major status.',
-	coldsnapready: 'Next Ice or Dark hit — Lower Speed by one stage and block healing for 3 turns.',
-	whiteoutready: 'Next Ice or Electric hit — Snow or hail fills both charges. Set a 3-turn Aurora Veil in snow or hail, otherwise start snow.',
+	whiteoutready: 'Next Ice or Electric hit — Hail fills both charges. Set a 3-turn Aurora Veil in hail, otherwise start hail.',
 	monsoonready: 'Next Water or Grass hit — Rain fills both charges. Heal the user and active allies by 1/5 HP in rain, otherwise start rain.',
 	sandwallready: 'Next Ground or Bug hit — Sandstorm fills both charges. Set a 3-turn Reflect and heal 1/8 HP in sand, otherwise start sandstorm.',
 	sunflareready: 'Next Fire or Dragon hit — Sun fills both charges. Burn the foe and heal 1/8 HP in sun, otherwise start sun.',
@@ -1994,7 +1985,7 @@ function pressureBadge(
 function raidBadge(state: Record<string, string>, ffa: boolean) {
 	const meterValue = (key: string, max: number) => Math.max(0, Math.min(max, Math.floor(Number(state[key]) || 0)));
 	const turns = meterValue('turns', 3);
-	const rest = meterValue('rest', 2);
+	const rest = meterValue('rest', 3);
 	const charge = meterValue('charge', 3);
 	const rage = meterValue('rage', 2);
 	const shield = meterValue('shield', 100);
@@ -2012,23 +2003,23 @@ function raidBadge(state: Record<string, string>, ffa: boolean) {
 	const final = {ravager: 'Cataclysm', titan: 'Last Bastion', overlord: 'Absolute Dominion'}[role];
 	const trait = {
 		ravager: 'G-Max signature deals 10% more. Attackers are marked through next turn. Ignore their positive defenses.',
-		titan: (meterValue('guard', 1) ? 'First super-effective attack this entry deals 10% less.' : 'Entry guard spent.') +
-			' Heal 1/16 HP at turn end only if at least two foes damaged your HP.',
-		overlord: 'Secondary chances up to 50% are multiplied by 1.2. Inflicting a major status heals 1/16 HP once per turn.',
+		titan: (meterValue('guard', 1) ? 'First super-effective attack this battle deals 10% less.' : 'Guard spent for this battle.') +
+			' During Fortress or Last Bastion, heal 1/32 HP at turn end if two or more foes damaged your HP.',
+		overlord: 'Secondary chances up to 50% are multiplied by 1.2. Inflicting a major status heals 1/32 HP once per turn.',
 	}[role];
 	const effect = {
-		ravager: 'Deal 10% more, bypass screens and heal 1/16 HP on a KO once per turn.',
-		titan: 'Gain a barrier worth 10% of max HP. It blocks opposing stat drops until broken.',
-		overlord: 'Clear enemy screens and Tailwind. Statused foes deal 10% less. Your signature lowers one foe’s higher offense once per turn.',
+		ravager: 'Deal 10% more and heal 1/16 HP on a KO once per turn. Combined raid power caps at 1.2×.',
+		titan: 'Gain a barrier worth 8% of max HP. It blocks opposing stat drops until broken.',
+		overlord: 'Clear enemy screens. Statused foes deal 10% less. Your signature lowers one foe’s higher offense once per awakening.',
 	}[role];
 	const enrage = {
-		ravager: '20% replaces 10%. The first hit on a marked foe clears its positive stages.',
-		titan: 'Barrier rises to 15% of max HP. Clear status and harmful effects. No critical hits while shielded.',
-		overlord: 'Clear enemy boosts. Statused foes deal 20% less instead. The first signature hit blocks healing for two turns.',
+		ravager: 'Deal 20% more total and bypass screens. The first hit on a marked foe clears its positive stages.',
+		titan: 'Barrier rises to 12.5% of max HP. Clear status and harmful effects.',
+		overlord: 'Clear enemy boosts. Statused foes deal 15% less instead. The first signature hit blocks healing for two turns.',
 	}[role];
 	const label = active ? (enraged ? final : phase) : name;
 	const meter = active ? turns + 'T' : rest ? 'Rest ' + rest + 'T' : charge + '/3';
-	const status = active ? turns + (turns === 1 ? ' turn' : ' turns') + ' left including this turn. Then rest for 2 turns.' :
+	const status = active ? turns + (turns === 1 ? ' turn' : ' turns') + ' left including this turn. Then rest for 3 turns.' :
 		rest ? 'Charging resumes after ' + rest + (rest === 1 ? ' turn.' : ' turns.') :
 		'Gain 1 per enemy attack that damages HP or foe hit by your signature. At 3, awaken for 3 turns. Charges survive switches.';
 	const lines = [
@@ -2217,15 +2208,9 @@ export class PokemonSprite extends Sprite {
 		rivalmalice: '<span class="good" title="Speed is multiplied by 1.5 while a poisoned opponent is active.">Rival Malice · 1.5× Spe</span> ',
 		tempestcharge: pressureBadge('plasma', 'ϟ', 'Tempest 1/2',
 			pressurePayoffs.tempestready, false, 'Land another Electric or Dragon hit to trigger the storm.'),
-		hellfirecharge: pressureBadge('forge', '♨', 'Hellfire 1/2',
-			pressurePayoffs.hellfireready, false, 'Land another Fire or Dark attack to get ready.'),
-		hellfireready: pressureBadge('forge', '♨', 'Hellfire ready', pressurePayoffs.hellfireready, true),
 		stormfangcharge: pressureBadge('plasma', 'ϟ', 'Stormfang 1/2',
 			pressurePayoffs.stormfangready, false, 'Land another Electric attack to get ready.'),
 		stormfangready: pressureBadge('plasma', 'ϟ', 'Stormfang ready', pressurePayoffs.stormfangready, true),
-		cinderheartcharge: pressureBadge('forge', '♥', 'Cinderheart 1/2',
-			pressurePayoffs.cinderheartready, false, 'Land another Fire or Dragon hit. Switching saves charges.'),
-		cinderheartready: pressureBadge('forge', '♥', 'Cinderheart ready', pressurePayoffs.cinderheartready, true),
 		suncrestcharge: pressureBadge('forge', '☀', 'Suncrest 1/2',
 			pressurePayoffs.suncrestready, false, 'Land another Fire or Flying hit. Switching saves charges.'),
 		suncrestready: pressureBadge('forge', '☀', 'Suncrest ready', pressurePayoffs.suncrestready, true),
@@ -2287,9 +2272,6 @@ export class PokemonSprite extends Sprite {
 		razorplumecharge: pressureBadge('steel', '➶', 'Razor Plume 1/2',
 			pressurePayoffs.razorplumeready, false, 'Hit a foe with a Steel, Flying or slicing move. Switching saves charges.'),
 		razorplumeready: pressureBadge('steel', '➶', 'Razor Plume ready', pressurePayoffs.razorplumeready, true),
-		slowboilcharge: pressureBadge('tide', '♨', 'Slow Boil 1/2',
-			pressurePayoffs.slowboilready, false, 'Land a Water or Psychic hit or survive an opposing attack. Switching saves charges.'),
-		slowboilready: pressureBadge('tide', '♨', 'Slow Boil ready', pressurePayoffs.slowboilready, true),
 		dewdropcharge: pressureBadge('tide', '◇', 'Dewdrop 1/2',
 			pressurePayoffs.dewdropready, false, 'Land another Dragon or Water hit or survive an opposing attack. Switching saves charges.'),
 		dewdropready: pressureBadge('tide', '◇', 'Dewdrop ready', pressurePayoffs.dewdropready, true),
@@ -2314,9 +2296,6 @@ export class PokemonSprite extends Sprite {
 		cosmicspincharge: pressureBadge('plasma', '✧', 'Spin 1/2',
 			pressurePayoffs.cosmicspinready, false, 'Land another Water or Psychic hit to finish charging.'),
 		cosmicspinready: pressureBadge('plasma', '✧', 'Spin ready', pressurePayoffs.cosmicspinready, true),
-		shakedowncharge: pressureBadge('forge', '↓', 'Shakedown 1/2',
-			pressurePayoffs.shakedownready, false, 'Land another Dark or Fighting hit to finish charging.'),
-		shakedownready: pressureBadge('forge', '↓', 'Shakedown ready', pressurePayoffs.shakedownready, true),
 		forbiddenknowledgecharge: pressureBadge('shadow', '◈', 'Knowledge 1/2',
 			pressurePayoffs.forbiddenknowledgeready, false, 'Take damage from a new opposing move to finish charging.'),
 		forbiddenknowledgeready: pressureBadge('shadow', '◈', 'Knowledge ready',
@@ -2331,33 +2310,28 @@ export class PokemonSprite extends Sprite {
 		shrineslice: pressureBadge('forge', '✦', 'Shrine 1/2', pressurePayoffs.shrineready, false, 'Land a non-slicing attack.'),
 		shrineother: pressureBadge('forge', '✦', 'Shrine 1/2', pressurePayoffs.shrineready, false, 'Land a slicing attack.'),
 		shrineready: pressureBadge('forge', '✦', 'Shrine ready', pressurePayoffs.shrineready, true),
-		mantracharge: pressureBadge('mind', '◉', 'Mantra 1/2',
-			pressurePayoffs.mantraready, false, 'Damage another foe with a Fighting or Psychic move to get ready.'),
-		mantraready: pressureBadge('mind', '◉', 'Mantra ready', pressurePayoffs.mantraready, true),
-		reforgecharge: pressureBadge('steel', '⚒', 'Reforge 1/2',
-			pressurePayoffs.reforgeready, false, 'Land another Bug or Steel attack to get ready.'),
-		reforgeready: pressureBadge('steel', '⚒', 'Reforge ready', pressurePayoffs.reforgeready, true),
-		capacitorcharge: pressureBadge('plasma', 'ϟ', 'Capacitor 1/2',
-			pressurePayoffs.capacitorready, false, 'Land another Electric or Water attack to get ready.'),
-		capacitorready: pressureBadge('plasma', 'ϟ', 'Capacitor ready', pressurePayoffs.capacitorready, true),
+		constructioncharge: pressureBadge('steel', '⬡', 'Forge 1/2',
+			'Armor blocks critical hits and cuts damage by 20%.', false,
+			'Hit one more foe to shed armor and turn Flash Cannon into Perfect Sphere.'),
+		sphereready: pressureBadge('steel', '●', 'Sphere',
+			'Armor shed. Flash Cannon is now a 110 BP adaptive attack that ignores screens and defensive boosts. Armor returns after one full turn following use.', true),
+		killingintent: pressureBadge('plasma', '✧', 'Intent 1/2',
+			'Switching keeps the mark. Sublight gives the next attack +1 priority and 30% more power.', false,
+			'Hit the marked foe again to ready Sublight.'),
+		sublight: pressureBadge('plasma', '✦', 'Sublight',
+			'Next attack gains +1 priority and 30% power. Lightfall starts at 105 BP. A hit costs 1/8 HP once. Two turns to recharge.', true),
 		orbitshiftcharge: pressureBadge('mind', '◉', 'Orbit Shift 1/2',
 			pressurePayoffs.orbitshiftready, false, 'Land another Ground or Psychic attack to get ready.'),
 		orbitshiftready: pressureBadge('mind', '◉', 'Orbit Shift ready', pressurePayoffs.orbitshiftready, true),
 		salvocharge: pressureBadge('tide', '◎', 'Salvo 1/2',
 			pressurePayoffs.salvoready, false, 'Land another Pulse or bullet attack to get ready.'),
 		salvoready: pressureBadge('tide', '◎', 'Salvo ready', pressurePayoffs.salvoready, true),
-		icebreakercharge: pressureBadge('tide', '❄', 'Icebreaker 1/2',
-			pressurePayoffs.icebreakerready, false, 'Land another Punching attack to get ready.'),
-		icebreakerready: pressureBadge('tide', '❄', 'Icebreaker ready', pressurePayoffs.icebreakerready, true),
 		formationcharge: pressureBadge('steel', '◆', 'Formation 1/2',
 			pressurePayoffs.formationready, false, 'Land another Fighting or Steel attack to get ready.'),
 		formationready: pressureBadge('steel', '◆', 'Formation ready', pressurePayoffs.formationready, true),
 		kinshipcharge: pressureBadge('leaf', '♥', 'Kinship 1/2',
 			pressurePayoffs.kinshipready, false, 'Land another Normal or Fighting attack to get ready.'),
 		kinshipready: pressureBadge('leaf', '♥', 'Kinship ready', pressurePayoffs.kinshipready, true),
-		coldsnapcharge: pressureBadge('shadow', '❄', 'Cold Snap 1/2',
-			pressurePayoffs.coldsnapready, false, 'Land another Ice or Dark attack to get ready.'),
-		coldsnapready: pressureBadge('shadow', '❄', 'Cold Snap ready', pressurePayoffs.coldsnapready, true),
 		whiteoutcharge: pressureBadge('tide', '❄', 'Whiteout 1/2',
 			pressurePayoffs.whiteoutready, false, 'Land another Ice or Electric attack to get ready.'),
 		whiteoutready: pressureBadge('tide', '❄', 'Whiteout ready', pressurePayoffs.whiteoutready, true),
@@ -2463,16 +2437,24 @@ export class PokemonSprite extends Sprite {
 			false, 'Next charge reduces incoming attack damage by 25%.'),
 		obsessionguard: pressureBadge('forge', '♦', 'Obsession 2/3',
 			'Takes 25% less attack damage. One more charge ignites The Great Fire.',
-			false, 'Fire gains STAB and 30% power. Lose 1/8 HP per turn and cannot heal.'),
+			false, 'Fire gains STAB and 30% power. Lose 1/16 HP per turn and cannot heal.'),
 		thegreatfire: pressureBadge('forge', '♦', 'Great Fire',
 			'Fire gains STAB and 30% power. Ignores defensive boosts. Foes lose 1/16 HP or 1/8 if burned. ' +
-			'No healing. Lose 1/8 HP per turn. Three turns or until switching.', true),
+			'No healing. Lose 1/16 HP per turn. Three turns or until switching. Ignites Flower Garden at stage 3+ ' +
+			'unless rain or Water Sport prevents it. An attacker that KOs the user risks a burn.', true),
+		whitestar: pressureBadge('tide', '☆', 'White Star',
+			'For 3 turns, the next attack against the Idol’s side deals 30% less to the first target and heals them by 1/8 HP. Delcatty also cures status.'),
+		blackstar: pressureBadge('mind', '★', 'Black Star',
+			'For 3 turns, Final Cut’s next hit ignores defensive boosts, gains 30% power and heals 1/8 HP. Curtain Fall clears the highest boosted stat.'),
+		oildelivery: pressureBadge('forge', '◈', 'Oil Delivery',
+			'The merchant’s teammate deals 25% more damage on the next hit and heals 1/8 max HP. ' +
+			'Ends when the marked foe switches.', false, '', true),
 		dollrevenge: pressureBadge('forge', '✦', 'Cursed Doll', 'Next slicing hit will be critical.', true),
-		hunted: pressureBadge('forge', '◎', 'Hunted', 'The Tamer deals 20% more and takes 20% less against this foe.'),
+		hunted: pressureBadge('forge', '◎', 'Hunted', 'The Tamer deals 20% more and takes 20% less. Its first Hunted KO per entry clears drops and heals 1/4 HP.'),
 		packfear: pressureBadge('forge', '▼', 'Pack Fear', 'Next attack deals 40% less damage.'),
 		frenzycharge: pressureBadge('forge', '◆', 'Frenzy 1/2', 'Each foe damaged adds one charge.',
 			false, 'Next charge weakens the Hunted foe’s next attack by 40%.'),
-		frenzyready: pressureBadge('forge', '◆', 'Frenzy', 'Next hit adds one 40-power adaptive Dark strike.', true),
+		frenzyready: pressureBadge('forge', '◆', 'Frenzy', 'Next hit adds one 50-power adaptive Dark strike.', true),
 		positivecharge: pressureBadge('plasma', '⚡', 'Charge 1/2',
 			'Switching preserves marks. Once polarized, the next Electric hit from that user ' +
 			'discharges for 50% more power.', false, 'Another contact hit from the same Thunder God polarizes this foe.'),
@@ -3591,6 +3573,28 @@ export class PokemonSprite extends Sprite {
 	private static getEffectTag(id: string, pokemon?: Pokemon) {
 		if ((id === 'limitlessphysical' || id === 'limitlessspecial') && pokemon?.getSpecies().id === 'metagrossmega') {
 			return pressureBadge('mind', '∞', 'Limitless', 'Charging. Infinity is not active yet.', false, '', true);
+		}
+		if (pokemon && (id === 'frenzycharge' || id === 'frenzyready') && pokemon.getSpecies().id === 'weavilemega') {
+			const ready = id === 'frenzyready';
+			return pressureBadge('forge', '◆', ready ? 'Frenzy' : 'Frenzy 1/2',
+				'Feeding Frenzy adds a 50-power adaptive Dark hit that blocks healing for 3 turns.', ready,
+				ready ? 'Damage a foe to release it.' : 'One more charge weakens the Hunted foe’s next attack by 40%.');
+		}
+		if (pokemon && ['obsessioncharge', 'obsessionguard', 'thegreatfire'].includes(id)) {
+			const species = pokemon.getSpecies().id;
+			if (species === 'houndoommega' || species === 'houndoomvoidmega') {
+				if (id === 'thegreatfire') {
+					return pressureBadge('forge', '♦', 'Great Fire',
+						'Fire gains STAB and 30% power. Attacks ignore positive defenses. Foes lose 1/16 HP or 1/8 if burned. ' +
+						'No healing. Hit an already burned foe to skip your 1/16 HP loss. A KO against you burns the attacker. Lasts 3 turns or until switching.', true);
+				}
+				const guard = id === 'obsessionguard';
+				const field = species === 'houndoomvoidmega' ? 'sun or New World' : 'sun';
+				return pressureBadge('forge', '♦', guard ? 'Obsession 2/3' : 'Obsession 1/3',
+					'Each foe hit or burned adds a charge. One extra per turn on a hit in ' + field + '.', false,
+					guard ? 'Take 25% less damage. Next charge starts The Great Fire for 3 turns.' :
+						'Next charge reduces incoming attack damage by 25%.');
+			}
 		}
 		let effect = PokemonSprite.statusTable[id];
 		if (typeof effect === 'string') return effect;

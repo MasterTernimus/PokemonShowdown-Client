@@ -1938,7 +1938,12 @@
 			buf += '<label hidden><span hidden>Engine rules<select name="calc-format">';
 			this.metadata.formats.forEach(function (f) { buf += '<option value="' + self.escape(f.id) + '"' + (f.id === 'gen9nofieldsinglesgame' ? ' selected' : '') + '>' + self.escape(f.name) + '</option>'; });
 			buf += '</select></span></label><label>Battle mode<select name="calc-mode"><option value="singles">Singles</option><option value="doubles">Doubles</option><option value="freeforall">FFA · 4 trainers</option></select></label><label>Find a field or effect<input class="textbox" name="calc-field-search" placeholder="Search all fields" autocomplete="off" /></label><label>Starting field<select name="calc-field">';
-			(this.metadata.fields || []).forEach(function (f) { buf += '<option value="' + self.escape(f.id) + '">' + self.escape(f.name) + '</option>'; });
+			(this.metadata.fields || []).forEach(function (f) {
+				if (/^flowergarden[2-5]$/.test(f.id)) return;
+				buf += '<option value="' + self.escape(f.id) + '">' + self.escape(f.id === 'flowergarden1' ? 'Flower Garden' : f.name) + '</option>';
+			});
+			buf += '</select></label><label class="calc-garden-stage" hidden>Garden stage <select name="calc-garden-stage">';
+			for (var stage = 1; stage <= 5; stage++) buf += '<option value="' + stage + '">' + stage + ' / 5</option>';
 			buf += '</select></label><label>Temporary aura <select name="calc-aura"><option value="">Entry state / none</option>';
 			this.metadata.auras.forEach(function (a) { buf += '<option value="' + self.escape(a.id) + '">' + self.escape(a.name) + '</option>'; });
 			buf += '</select></label> <label>Weather <select name="calc-weather"><option value="">Entry state / format default</option><option value="raindance">Rain</option><option value="sunnyday">Sun</option><option value="sandstorm">Sandstorm</option><option value="hail">Hail</option></select></label></div>';
@@ -2035,7 +2040,7 @@
 		},
 		scenario: function () {
 			var self = this;
-			return {format: this.$('[name=calc-format]').val(), field: this.$('[name=calc-field]').val(), move: this.$('[name=calc-move]').val(), aura: this.$('[name=calc-aura]').val(), weather: this.$('[name=calc-weather]').val(), attackMode: this.$('[name=calc-powered]').val(), samples: Number(this.$('[name=calc-samples]').val()), seed: Number(this.$('[name=calc-seed]').val()), actors: [0, 1, 2, 3].map(function (i) { return self.readActor(i); }), screens: ['reflect', 'lightscreen', 'auroraveil'].filter(function (s) { return self.$('[name=' + s + ']').is(':checked'); })};
+			return {format: this.$('[name=calc-format]').val(), field: this.selectedCalculatorField(), move: this.$('[name=calc-move]').val(), aura: this.$('[name=calc-aura]').val(), weather: this.$('[name=calc-weather]').val(), attackMode: this.$('[name=calc-powered]').val(), samples: Number(this.$('[name=calc-samples]').val()), seed: Number(this.$('[name=calc-seed]').val()), actors: [0, 1, 2, 3].map(function (i) { return self.readActor(i); }), screens: ['reflect', 'lightscreen', 'auroraveil'].filter(function (s) { return self.$('[name=' + s + ']').is(':checked'); })};
 		},
 		calculate: function () {
 			try { this.validateCalcInputs(); } catch (err) { this.$('.calc-status').addClass('calc-error').text(err.message); return; }
@@ -2082,7 +2087,8 @@
 				if (!Array.isArray(data.screens) || data.screens.some(function (key) { return ['reflect', 'lightscreen', 'auroraveil'].indexOf(key) < 0; })) throw new Error('Unsupported screens.');
 				// Commit only after every slot and control can be represented without loss.
 				for (var i = 0; i < 4; i++) this.writeActor(i, data.actors[i]);
-				['format', 'field', 'move', 'aura', 'weather', 'samples', 'seed'].forEach(function (key) { self.$('[name=calc-' + key + ']').val(data[key]); });
+				this.setCalculatorField(data.field);
+				['format', 'move', 'aura', 'weather', 'samples', 'seed'].forEach(function (key) { self.$('[name=calc-' + key + ']').val(data[key]); });
 				this.$('[name=calc-powered]').val(data.attackMode);
 				this.$('[name=calc-mode]').val(this.metadata.formats.find(function (f) { return f.id === data.format; }).mode);
 				['reflect', 'lightscreen', 'auroraveil'].forEach(function (key) { self.$('[name=' + key + ']').prop('checked', data.screens.indexOf(key) >= 0); });
@@ -2243,7 +2249,18 @@
 			this.$('.calc-actor[data-slot=' + index + '] .calc-move-entry').each(function (i) {this.value = (actor.moves || [])[i] || ''; delete this.dataset.zCrystal;});
 			this.refreshActors(); return result;
 		};
+		p.selectedCalculatorField = function () {
+			var field = this.$('[name=calc-field]').val();
+			return field === 'flowergarden1' ? 'flowergarden' + (this.$('[name=calc-garden-stage]').val() || 1) : field;
+		};
+		p.setCalculatorField = function (id) {
+			var garden = /^flowergarden([1-5])$/.exec(id);
+			this.$('[name=calc-field]').val(garden ? 'flowergarden1' : id);
+			if (garden) this.$('[name=calc-garden-stage]').val(garden[1]);
+			this.refreshFieldState();
+		};
 		p.refreshFieldState = function () {
+			this.$('.calc-garden-stage').prop('hidden', this.$('[name=calc-field]').val() !== 'flowergarden1');
 			var info = (this.metadata.fieldStates || {})[this.$('[name=calc-field]').val()];
 			this.$('.calc-field-state').each(function () {$(this).prop('hidden', !info || $(this).attr('data-state') !== info.key);});
 		};
@@ -2515,7 +2532,7 @@
 			(this.metadata.rooms || []).forEach(function (id) {sideHTML += '<label><input type="checkbox" data-condition="' + id + '" />' + self.escape({gravity:'Gravity', magicroom:'Magic Room', wonderroom:'Wonder Room', trickroom:'Trick Room'}[id]) + '</label>';}); conditions.append(sideHTML + '</div>');
 			this.$('[name=calc-weather]').append('<option value="desolateland">Harsh sun</option><option value="primordialsea">Heavy rain</option><option value="deltastream">Strong winds</option>');
 			Object.keys(this.metadata.fieldStates || {}).forEach(function (field) {var def = self.metadata.fieldStates[field]; conditions.find('.calc-condition-grid').append('<label class="calc-field-state" data-state="' + def.key + '" hidden>' + self.escape(def.label) + '<select data-state="' + def.key + '">' + def.options.map(function (label, i) {return '<option value="' + i + '">' + self.escape(label) + '</option>';}).join('') + '</select></label>');});
-			conditions.append('<small>Base fields / terrains and temporary auras are distinct. Flower Garden stages are listed individually. Entry abilities may change the requested field; check resolved setup.</small>');
+			conditions.append('<small>Base fields / terrains and temporary auras are distinct. Select Flower Garden to choose its stage. Entry abilities may change the requested field; check resolved setup.</small>');
 			this.$('.calc-action').prepend('<button type="button" class="button calc-compare-all" name="compareMoves">Compare both movesets</button>');
 			if (this.type !== 'interactiontest') this.$('.calc-action').after('<section class="calc-pinned" aria-label="Pinned move comparison" hidden><h3></h3><div class="calc-pin-results" aria-live="polite"></div><button type="button" class="button" name="compareMoves" value="pinned">Recalculate pair</button></section>');
 			this.$('.calc-move-shortcuts').remove(); this.$('.calc-action-fields').wrap('<details class="calc-single-attack"><summary>Single attack / powered move / sampling</summary></details>');
@@ -2554,7 +2571,7 @@
 			this.data = data;
 			if (this.guideKind === undefined) this.guideKind = this.guideKeyKind(this.selected || 'hauntedterrain');
 			var tabs = [['', 'All'], ['field', 'Fields'], ['aura', 'Auras'], ['effect', 'Rooms & Gravity']].map(function (tab) {
-				var count = data.entries.filter(function (entry) {return !tab[0] || entry.kind === tab[0];}).length;
+				var count = data.entries.filter(function (entry) {return !/^flowergarden[2-5]$/.test(entry.id) && (!tab[0] || entry.kind === tab[0]);}).length;
 				return '<button type="button" class="button" name="guideLayer" value="' + tab[0] + '" aria-pressed="false">' + tab[1] + ' <span class="guide-layer-count">' + count + '</span></button>';
 			}).join('');
 			this.$el.html('<header><h2>Field Guide</h2><button class="button" name="close">Close</button></header><nav class="guide-layer-tabs" aria-label="Field Guide sections">' + tabs + '</nav><p class="guide-layer-note"></p><div class="guide-layout"><nav aria-label="Fields, auras, rooms and Gravity"><label>Find a field or effect<input class="textbox" name="guide-search" type="search" placeholder="Search names, moves or abilities" /></label><input type="hidden" name="guide-kind" /><p class="guide-match-count" role="status" aria-live="polite"></p><div class="guide-list"></div></nav><article class="guide-page"></article></div>');
@@ -2624,6 +2641,10 @@
 					html += routeList('Where this field can go', e.transitions.outgoing, 'outgoing');
 					html += '<details class="guide-incoming"><summary>How to create this field</summary>' + routeList('Starting fields', e.transitions.incoming, 'incoming') + '</details>';
 					var transitionNotes = e.transitions.notes || sections.Transitions || [];
+					// Garden stage routes alone omit weather, regrowth and dousing rules.
+					if (/^flowergarden[1-5]$/.test(e.id) && e.transitions.notes) {
+						transitionNotes = transitionNotes.concat(sections.Transitions || []);
+					}
 					if (transitionNotes.length) html += '<details class="guide-transition-extra"><summary>Other conditions</summary>' + bullets(transitionNotes) + '</details>';
 					html += '</details>';
 					return;
@@ -2643,10 +2664,10 @@
 			});
 			this.$('.guide-page').html(html);
 		},
-		calculateGuideField:function (id) {app.pendingCalculatorField = id; app.rooms[''].customCalculator(); var r = app.rooms.calculator; if (r.metadata) {r.$('[name=calc-field]').val(id); r.scenarioEdited(); app.pendingCalculatorField = null;}},
+		calculateGuideField:function (id) {app.pendingCalculatorField = id; app.rooms[''].customCalculator(); var r = app.rooms.calculator; if (r.metadata) {r.setCalculatorField(id); r.scenarioEdited(); app.pendingCalculatorField = null;}},
 		close:function () {var origin = this.returnRoom; app.leaveRoom(this.id); if (origin && app.rooms[origin])app.focusRoom(origin);}
 	});
-	[window.CustomCalculatorPopup.prototype, window.CustomCalculatorRoom.prototype].forEach(function (p) {var render = p.renderCalculator; p.renderCalculator = function () {var out = render.apply(this, arguments); this.$('[name=calc-field]').closest('label').append('<button class="button" name="openCalcFieldGuide">Field Guide</button>'); if (app.pendingCalculatorField) {this.$('[name=calc-field]').val(app.pendingCalculatorField); this.scenarioEdited(); app.pendingCalculatorField = null;} return out;}; p.openCalcFieldGuide = function () {window.openPublicFieldGuide(this.$('[name=calc-field]').val());};});
+	[window.CustomCalculatorPopup.prototype, window.CustomCalculatorRoom.prototype].forEach(function (p) {var render = p.renderCalculator; p.renderCalculator = function () {var out = render.apply(this, arguments); this.$('[name=calc-field]').closest('label').append('<button class="button" name="openCalcFieldGuide">Field Guide</button>'); if (app.pendingCalculatorField) {this.setCalculatorField(app.pendingCalculatorField); this.scenarioEdited(); app.pendingCalculatorField = null;} return out;}; p.openCalcFieldGuide = function () {window.openPublicFieldGuide(this.selectedCalculatorField());};});
 })();
 
 // Keep the common comparison path visible; rare state remains available on demand.
@@ -2716,6 +2737,13 @@
 			effect: 'Rooms and Gravity can coexist with fields and auras. Choose an effect to see its rules and interactions.',
 		};
 		this.$('.guide-layer-note').text(notes[kind || '']);
+		// Keep search and deep links stage-specific, but show one garden in the list.
+		var garden = list.filter(function (entry) {return /^flowergarden[1-5]$/.test(entry.id);});
+		if (garden.length) {
+			var current = garden.find(function (entry) {return entry.id === self.selected;}) || garden[0];
+			list = list.filter(function (entry) {return !garden.includes(entry);});
+			list.push(Object.assign({}, current, {name: 'Flower Garden'}));
+		}
 		var noun = kind === 'aura' ? (list.length === 1 ? 'aura' : 'auras') : kind === 'field' ? (list.length === 1 ? 'field' : 'fields') : (list.length === 1 ? 'entry' : 'entries');
 		this.$('.guide-match-count').text(list.length + ' ' + noun + (q ? ' matching your search' : ' available'));
 		var html = ''; ['Auras', 'Rooms & Gravity', 'Elemental', 'Magical', 'Synthetic', 'Telluric'].forEach(function (group) {
@@ -2730,6 +2758,14 @@
 		var key = this.selected || 'hauntedterrain', e = this.data.entries.find(function (e) {return ((e.kind === 'aura' ? 'aura/' : e.kind === 'effect' ? 'effect/' : '') + e.id) === key;}); if (!e) return out;
 		this.$el.addClass('guide-organized'); this.$('.guide-page').attr('data-group', e.group);
 		this.$('.guide-page > header small').text(e.group + ' · ' + (e.kind === 'aura' ? 'Temporary aura' : e.kind === 'effect' ? 'Battle effect' : 'Full field'));
+		if (/^flowergarden[1-5]$/.test(e.id)) {
+			var levels = '<nav class="guide-garden-stages" aria-label="Flower Garden stage">Stage ';
+			for (var stage = 1; stage <= 5; stage++) {
+				levels += '<button type="button" class="button" name="chooseGuide" value="flowergarden' + stage +
+					'" aria-pressed="' + (e.id === 'flowergarden' + stage) + '">' + stage + '</button> ';
+			}
+			this.$('.guide-page > header').after(levels + '</nav>');
+		}
 		if (e.kind === 'field' && e.groupingNote) this.$('.guide-page > header').after('<p class="guide-group-note">' + escape(e.groupingNote) + '</p>');
 		var titles = {'Transitions':e.kind === 'aura' ? 'Developing the aura' : 'When the field changes', 'Boosts and general effects':e.kind === 'aura' ? 'What the aura does' : 'What the field does', 'Shared rules and limitations':'Timing and restrictions', 'Implementation reference index':'Related moves, abilities and items'};
 		this.$('.guide-page > details > summary').each(function () {var text = $(this).text(); Object.keys(titles).forEach(function (from) {if (text.startsWith(from))text = text.replace(from, titles[from]);}); $(this).text(text);});
@@ -2794,7 +2830,7 @@
 	});
 })();
 
-(function () {[window.CustomCalculatorPopup.prototype, window.CustomCalculatorRoom.prototype].forEach(function (p) {var accept = p.acceptTeamBuilderSet; p.acceptTeamBuilderSet = function () {var out = accept.apply(this, arguments), c = app.pendingClinicConditions; if (c && !app.pendingCalculatorSet) {this.$('[name=calc-field]').val(c.field); this.$('[name=calc-aura]').val(c.aura); this.scenarioEdited(); app.pendingClinicConditions = null; this.$('.calc-status').text('Copied from the clinic. Source team unchanged; passives follow the selected species/form.'); if (!this.$('[name=returnClinic]').length) this.$('.calc-status').after('<button class="button" name="returnClinic">Back to team clinic</button>');} return out;}; p.returnClinic = function () {app.focusRoom('customrules');};});})();
+(function () {[window.CustomCalculatorPopup.prototype, window.CustomCalculatorRoom.prototype].forEach(function (p) {var accept = p.acceptTeamBuilderSet; p.acceptTeamBuilderSet = function () {var out = accept.apply(this, arguments), c = app.pendingClinicConditions; if (c && !app.pendingCalculatorSet) {this.setCalculatorField(c.field); this.$('[name=calc-aura]').val(c.aura); this.scenarioEdited(); app.pendingClinicConditions = null; this.$('.calc-status').text('Copied from the clinic. Source team unchanged; passives follow the selected species/form.'); if (!this.$('[name=returnClinic]').length) this.$('.calc-status').after('<button class="button" name="returnClinic">Back to team clinic</button>');} return out;}; p.returnClinic = function () {app.focusRoom('customrules');};});})();
 
 // Command-only single-action sandbox; all execution stays in the validated calculator worker.
 (function () {
@@ -2827,7 +2863,7 @@
 		return String(id || '').replace(/terrain$/, '').replace(/^./, function (c) { return c.toUpperCase(); }) || 'None';
 	}
 	function effectName(id) {
-		return ({obsessioncharge: 'Obsession 1/3', obsessionguard: 'Obsession 2/3', thegreatfire: 'The Great Fire',
+		return ({oildelivery: 'Oil Delivery', obsessioncharge: 'Obsession 1/3', obsessionguard: 'Obsession 2/3', thegreatfire: 'The Great Fire',
 			frenzycharge: 'Frenzy 1/2', frenzyready: 'Frenzy ready', dollrevenge: 'Cursed Doll', packfear: 'Pack Fear'})[id] ||
 			pretty(id).replace(/charge$/, ' 1/2').replace(/ready$/, ' ready');
 	}

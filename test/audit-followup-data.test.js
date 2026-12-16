@@ -18,10 +18,26 @@ describe('Requested audit follow-up client data', () => {
    assert(move.desc.includes('1/4')); assert(!move.desc.includes('1/8'));
   });
  }
- it('Rival Malice exposes Shed Skin in effective component and prose metadata', () => {
+ it('Seviper gets Strong Jaw from Rival Malice and Smile in a regular slot', () => {
+  assert.deepEqual(Dex.species.get('Seviper').abilities, {0:'Bloodstained Smile', 1:'Whiplash', H:"Venam's Strike"});
+  assert(Dex.getPassiveAbilityEffects('rivalmalice').has('strongjaw'));
+  assert(!Dex.getAbilityEffects('sirius').has('strongjaw'));
+  assert(Dex.abilities.get('rivalmalice').desc.includes('Strong Jaw'));
   assert(Dex.getAbilityEffects('rivalmalice').has('shedskin'));
   assert(Dex.getAbilityDisplayComponents('rivalmalice').includes('shedskin'));
   assert(Dex.abilities.get('rivalmalice').desc.includes('Shed Skin'));
+ });
+ it('shows Fallen Smile on the Megas and their partners, including the three merchants', () => {
+  assert(Dex.getAbilityEffects('merchantofdeath').has('frisk'));
+  for (const species of ['persian','greedent','delibird']) {
+   assert.equal(Dex.species.get(species).abilities.S, 'Merchant of Death');
+  }
+  assert(Dex.getAbilityEffects('hellfireeclipse').has('worldinashes'));
+  for (const id of ['hellfireeclipse','sirius','worldinashes','witchbeasttamer','bloodstainedsmile','omenedge','soulcremation','froststalker']) {
+   const text = Dex.abilities.get(id).desc;
+   assert(text.includes('Fallen Smile'), id);
+   assert(!/\bElsa\b/i.test(text), id);
+  }
  });
  it('Rousing Feast keeps Gluttony and exposes Cud Chew', () => {
   const effects = Dex.getAbilityEffects('rousingfeast');

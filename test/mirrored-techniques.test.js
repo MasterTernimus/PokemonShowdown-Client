@@ -14,7 +14,6 @@ describe('New Mega meters and mirrored techniques', () => {
 		['Tome of Avarice', 'Forbidden Knowledge', '2 PP'],
 		['Expiration', 'Threefold Ruin', 'Taunt'],
 		['Astral Core', 'Cosmic Spin', 'hazards'],
-		['Street Tyrant', 'Shakedown', 'Defense'],
 	]) {
 		it('shows ' + title + ' in the dex, on the bench and over the active holder', () => {
 			const id = title.toLowerCase().replace(/ /g, '');
@@ -25,6 +24,18 @@ describe('New Mega meters and mirrored techniques', () => {
 				assert(html.includes('data-tooltip="pressure"') && html.includes(effect));
 				assert.equal(html.includes('pressure-ready'), bankedPressure === 2);
 			}
+		});
+	}
+	for (const [ability, title] of [
+		['Enlightenment', 'Mantra'], ['Atrocity', 'Cinderheart'], ['Street Tyrant', 'Shakedown'],
+		['Rime Knuckle', 'Icebreaker'], ['Bog Body', 'Capacitor'], ['Slow Clamp', 'Slow Boil'],
+	]) {
+		it('removes ' + title + ' from live badges, the bench and help text', () => {
+			const id = title.toLowerCase().replace(/ /g, '');
+			assert(!badges[id + 'charge'] && !badges[id + 'ready']);
+			for (const bankedPressure of [1, 2]) assert.equal(Dex.getBankedPressureLabel({ability, bankedPressure}), '');
+			const entry = Dex.abilities.get(ability);
+			assert(entry.exists && ![entry.shortDesc, entry.desc].some(text => text.includes(title)));
 		});
 	}
 	it('shows Limitless on both Megas and in Wyrdeer’s event slot only', () => {
