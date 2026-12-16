@@ -39,6 +39,14 @@ describe('Server data synchronization', () => {
 					assert(!dex.getMegaMovePreview(base, {species, ability: 'No Ability'}));
 				}
 				assert(dex.getAbilityEffects('alchemistsight').has('emptylibrary'));
+				assert.equal(dex.species.get('Espeon').abilities[1], 'Empty Library');
+				assert.equal(dex.species.get('Kecleon').abilities[1], 'Pickpocket');
+				for (const species of ['Bisharp', 'Kecleon']) {
+					assert(!Object.values(dex.species.get(species).abilities).includes('Unconditional Love'));
+					assert(!dex.getMegaMovePreview('Mimic', {species, ability: 'Unconditional Love'}));
+				}
+				assert.match(dex.abilities.get('Unconditional Love').desc, /Full Bond/);
+				assert.match(dex.moves.get('Pure Love').shortDesc, /Full Bond/);
 			});
 			it('selects Twin Stars by ability and preserves Delcatty’s other signature', () => {
 				for (const [species, ability, base, signature] of [

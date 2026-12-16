@@ -89693,7 +89693,6 @@ for (const [id, update] of Object.entries({
 			"0": "Defiant",
 			"1": "Sharpness",
 			"H": "Pressure",
-			"S": "Unconditional Love",
 		},
 		"baseStats": {
 			"hp": 65,
@@ -96539,7 +96538,7 @@ for (const [id, update] of Object.entries({
 	"espeon": {
 		"abilities": {
 			"0": "Trace",
-			"1": "Competitive",
+			"1": "Empty Library",
 			"H": "Psychic Surge",
 			"S": "Mind Freeze",
 			"E": "Eclipse",
@@ -102918,8 +102917,8 @@ for (const [id, update] of Object.entries({
 	"kecleon": {
 		"abilities": {
 			"0": "Shed Skin",
-			"1": "Perfect Imitation",
-			"H": "Unconditional Love",
+			"1": "Pickpocket",
+			"H": "Mimicry",
 			"S": "Adaptive Cycle",
 		},
 		"baseStats": {
@@ -131150,9 +131149,6 @@ const CUSTOM_ABILITY_DISPLAY_COMPONENTS: {[id: string]: string[]} = {
 	"kingscurse": [
 		"mummy",
 	],
-	"perfectimitation": [
-		"trace",
-	],
 };
 // END SERVER WORKING SYNC DISPLAY COMPONENTS
 // BEGIN SERVER WORKING SYNC PASSIVE COMPONENT EXCLUSIONS
@@ -136591,7 +136587,7 @@ Object.assign(CUSTOM_ABILITY_UPDATES, {
 		"num": 34217,
 		"gen": 9,
 		"desc": "Eating a Berry restores 1/3 max HP and heals each adjacent ally by 1/8. Once per entry, if below half HP with no held item, recover the last Berry you consumed.",
-		"shortDesc": "Cheek Pouch. Eating a Berry heals adjacent allies by 1/8. Recover Berry once below half HP per entry.",
+		"shortDesc": "Cheek Pouch. Berries heal adjacent allies by 1/8. Below half HP, recover a Berry once per entry.",
 		"rating": 3,
 		"flags": {},
 		"isNonstandard": null,
@@ -139242,7 +139238,7 @@ Object.assign(CUSTOM_ABILITY_UPDATES, {
 		"num": 34218,
 		"gen": 9,
 		"desc": "Natural Cure clears status on switching out. Damaging a foe with a Grass move restores 1/8 max HP once per move. Fainting sets Grassy Terrain for five turns and heals the replacement by 1/4 max HP.",
-		"shortDesc": "Natural Cure. Grass attacks heal 1/8. On faint, set Grassy Terrain for 5 turns and heal replacement by 1/4.",
+		"shortDesc": "Natural Cure. Grass hits heal 1/8. Fainting sets Grassy Terrain and heals replacement by 1/4.",
 		"rating": 3,
 		"flags": {},
 		"isNonstandard": null,
@@ -141240,21 +141236,6 @@ Object.assign(CUSTOM_ABILITY_UPDATES, {
 			"noentrain": 1,
 			"notrace": 1,
 			"failskillswap": 1,
-		},
-		"isNonstandard": null,
-	},
-	"perfectimitation": {
-		"name": "Perfect Imitation",
-		"num": 34220,
-		"gen": 9,
-		"desc": "Trace copies a foe’s ability and passives. If their highest non-HP base stat exceeds yours in that stat, borrow it using your own EVs, IVs and nature until switching out.",
-		"shortDesc": "Trace. Also borrow the target’s highest non-HP base stat until switching if it improves yours.",
-		"rating": 4,
-		"flags": {
-			"failroleplay": 1,
-			"noreceiver": 1,
-			"noentrain": 1,
-			"notrace": 1,
 		},
 		"isNonstandard": null,
 	},
@@ -146559,8 +146540,8 @@ Object.assign(CUSTOM_ABILITY_UPDATES, {
 		"name": "Unconditional Love",
 		"num": 34214,
 		"gen": 9,
-		"desc": "Infiltrator. Mimic uses Pure Love until struck by a copyable attack, then uses the latest one with STAB and the higher offense. Memory survives switching. No Z, Max, OHKO, transformed signature or uncopyable moves. Hit three foes (one credit per foe per move) to heal 1/4 HP and summon Rika once per battle for three turns. Take 20% less damage and power up copies by 20%.",
-		"shortDesc": "Infiltrator. Mimic repeats the last attack received with STAB. Three hits summon Rika.",
+		"desc": "Infiltrator. Mimic uses Pure Love until struck by a copyable attack, then uses the latest one with STAB and the higher offense. For that attack only, borrow the original user’s copyable ability and passives alongside your own. Entry effects do not trigger. Memory survives switching. No Z, Max, OHKO, transformed signature or uncopyable moves. Land three hits (once per foe per move) to heal 1/4 HP and activate Full Bond once per battle for three turns. Take 20% less damage and power up copies by 20%.",
+		"shortDesc": "Infiltrator. Mimic copies the last hit with STAB and borrows its user’s ability and passives.",
 		"rating": 4,
 		"flags": {},
 		"isNonstandard": null,
@@ -168742,7 +168723,7 @@ Object.assign(CUSTOM_MOVE_UPDATES, {
 			"adaptivecategory": 1,
 		},
 		"desc": "",
-		"shortDesc": "Adaptive. Copies the last eligible hit. Drains 25% during Rika.",
+		"shortDesc": "Adaptive. Copies the last eligible hit. Drains 25% during Full Bond.",
 		"hasSheerForceBoost": false,
 	},
 	"purify": {
@@ -180143,9 +180124,6 @@ Object.assign(CUSTOM_ABILITY_COMPONENT_OVERRIDES, {
 		"dazzling",
 	],
 	"perfectillusion": [],
-	"perfectimitation": [
-		"trace",
-	],
 	"perfectstriker": [
 		"striker",
 		"libero",
@@ -183424,9 +183402,6 @@ const SERVER_ABILITY_COMPONENTS: {[id: string]: readonly string[]} = {
 		"dazzling",
 	],
 	"perfectillusion": [],
-	"perfectimitation": [
-		"trace",
-	],
 	"perfectstriker": [
 		"striker",
 		"libero",
@@ -206892,16 +206867,6 @@ const STANCE_MOVE_ROUTES: Record<string, {ability: string, base: string, move: s
 		"move": "purelove",
 	},
 	"mimikyu:unconditionallove": {
-		"ability": "unconditionallove",
-		"base": "mimic",
-		"move": "purelove",
-	},
-	"bisharp:unconditionallove": {
-		"ability": "unconditionallove",
-		"base": "mimic",
-		"move": "purelove",
-	},
-	"kecleon:unconditionallove": {
 		"ability": "unconditionallove",
 		"base": "mimic",
 		"move": "purelove",

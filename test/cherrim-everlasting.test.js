@@ -20,7 +20,7 @@ describe('Cherrim personal sunlight previews', () => {
 	afterEach(() => battle.destroy());
 	it('publishes both assignments and the personal sunlight description', () => {
 		for (const id of ['cherrim', 'cherrimsunshine']) {
-			assert.deepEqual(Dex.species.get(id).abilities, {0: 'Chlorophyll', 1: 'Everlasting Bloom', H: 'Flower Veil'});
+			assert.deepEqual(Dex.species.get(id).abilities, {0: 'Chlorophyll', 1: 'Everlasting Bloom', H: 'Flower Veil', S: 'Last Spring'});
 			assert.deepEqual(Dex.species.get(id).passives, ['flowergift']);
 		}
 		assert.match(Dex.abilities.get('everlastingbloom').desc, /Actual weather is unchanged/);

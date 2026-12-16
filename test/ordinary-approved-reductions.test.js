@@ -35,7 +35,7 @@ describe('Mega Meowstic support and offense', () => {
  it('shows Psychic Surge as the shared Mega passive and independent ability components', () => {
   for (const [id, name, parts] of [
    ['meowsticmmega', 'Alchemist Surge', ['alchemistsurge', 'friendguard', 'prankster']],
-   ['meowsticfmega', 'Alchemist Sight', ['alchemistsight', 'competitive', 'superluck']],
+   ['meowsticfmega', 'Alchemist Sight', ['alchemistsight', 'competitive', 'emptylibrary', 'superluck', 'telepathy']],
   ]) {
    assert.deepEqual(Dex.species.get(id).passives, ['psychicsurge']);
    assert.equal(Dex.species.get(id).abilities[0], name);
@@ -94,7 +94,7 @@ describe('Krookodile Controlled Fury',()=>{it('exports new passive without redes
 describe('Latest approved utility replacements',()=>{it('exports selected components and slots without new designs',()=>{assert(Dex.getAbilityEffects('frightfulwings').has('owntempo'));assert(!Dex.getAbilityEffects('venomarmor').has('battlearmor'));assert(Dex.getAbilityEffects('venomarmor').has('dualwield'));assert.equal(Dex.species.get('grafaiai').abilities.H,'Sticky Hold');assert.equal(Dex.species.get('crustle').abilities.H,'Weak Armor');});});
 describe('Base Grimmsnarl passive Tangling Hair',()=>{it('exports base and cosmetic changes while preserving Gmax',()=>{const s=Dex.species.get('grimmsnarl');assert.deepEqual(s.passives,['tanglinghair']);assert.deepEqual(s.abilities,{0:'Guts',1:'Prankster',H:'Frisk'});assert.equal(Dex.species.get('grimmsnarlazzy').abilities[0],'Guts');assert.equal(Dex.species.get('grimmsnarlgmax').abilities[0],'Wicked Snare');});});
 describe('Alolan Raichu standard slots and passive',()=>{it('exports grounded lineup with Surge Surfer passive',()=>{const s=Dex.species.get('raichualola');assert.deepEqual(s.passives,['surgesurfer']);assert.deepEqual(s.abilities,{0:'Static',1:'Telepathy',H:'Mind Current'});assert.equal(Dex.species.get('raichu').abilities.H,'Lightning Rod');});});
-describe('Vanilluxe Levitate and Ice Body',()=>{it('exports exact slots and passive',()=>{const s=Dex.species.get('vanilluxe');assert.deepEqual(s.passives,['icebody']);assert.deepEqual(s.abilities,{0:'Levitate',1:'Snow Warning',H:'Slush Rush'});});});
+describe('Vanilluxe Levitate and Ice Body',()=>{it('exports exact slots and passive',()=>{const s=Dex.species.get('vanilluxe');assert.deepEqual(s.passives,['icebody']);assert.deepEqual(s.abilities,{0:'Levitate',1:'Snow Warning',H:'Slush Rush',S:'Frozen Devotion'});});});
 describe('Scale Shelter utility rework',()=>{it('shows Overcoat and accuracy protection without damage reduction',()=>{const a=Dex.abilities.get('scaleshelter');assert(a.desc.includes('cannot lower its accuracy'));assert(!/full.HP.*(?:less damage|reduction)/i.test(a.desc));assert(Dex.getAbilityEffects('scaleshelter').has('overcoat'));});});
 
 describe('Thorn-Tempered and short binding metadata',()=>{it('syncs exact passive and descriptions',()=>{assert.deepEqual(Dex.species.get('skarmory').passives,['thorntempered']);assert(Dex.abilities.get('thorntempered').desc.includes('Brave Bird recoil still applies'));for(const id of ['desertsmark','barbedweb'])assert(Dex.moves.get(id).shortDesc.includes('next turn'));});});
