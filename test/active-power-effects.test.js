@@ -33,6 +33,22 @@ describe('Active aura and team power displays', () => {
 		assert.equal(Dex.moves.get('lanternwake').basePower, 70);
 	});
 	afterEach(() => battle.destroy());
+	it('shows the Cloak Weave power bonus on every cloak and only on Bug attacks', () => {
+		const power = id => {
+			const move = Dex.moves.get(id);
+			return tips.getMoveBasePower(move, move.type, new ModifiableValue(battle, p, own), q).value;
+		};
+		assert.equal(power('bugbuzz'), 90);
+		for (const [form, move, bp] of [
+			['Wormadam', 'pollenpuff', 108], ['Wormadam-Sandy', 'lunge', 96], ['Wormadam-Trash', 'skittersmack', 84],
+		]) {
+			own.speciesForme = p.speciesForme = form;
+			own.passives = Dex.species.get(form).passives;
+			assert.equal(power(move), bp);
+			assert.equal(power('bugbuzz'), 108);
+			assert.equal(power('earthpower'), 90);
+		}
+	});
 	it('shows Seasonal Stride at 1.2x without restoring the removed kick bonus', () => {
 		own.passives = ['seasonalstride'];
 		p.volatiles.gastroacid = ['gastroacid'];

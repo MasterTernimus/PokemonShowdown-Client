@@ -134798,8 +134798,8 @@ Object.assign(CUSTOM_ABILITY_UPDATES, {
 		"name": "Cloak Weave",
 		"num": 34201,
 		"gen": 9,
-		"desc": "Blocks powder and weather chip. At turn end, sun or rain makes Plant Cloak, sand makes Sandy Cloak, and hail or snow makes Trash Cloak. Keeps the selected ability slot and last cloak when switching.",
-		"shortDesc": "Overcoat. Sun or rain makes Plant, sand makes Sandy, hail makes Trash.",
+		"desc": "Blocks powder and weather chip. Bug attacks gain 20% power. At turn end, sun or rain makes Plant Cloak, sand makes Sandy Cloak, and hail or snow makes Trash Cloak. Keeps the selected ability slot and last cloak when switching.",
+		"shortDesc": "Overcoat. Bug attacks gain 20% power. Weather changes the cloak at turn end.",
 		"rating": 2,
 		"flags": {
 			"breakable": 1,
@@ -204736,7 +204736,7 @@ const ABILITY_GUIDES: Record<string, {summary: string, points?: string[]}> = {
 		],
 	},
 	"cloakweave": {
-		"summary": "Overcoat. Sun or rain makes Plant, sand makes Sandy and hail makes Trash. Keeps the ability slot.",
+		"summary": "Overcoat. Bug attacks gain 20% power. Weather changes the cloak at turn end.",
 	},
 	"radiantmalice": {
 		"summary": "Illuminate. Hit the same foe twice to give the next attack +1 priority and 30% power.",

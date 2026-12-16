@@ -3015,6 +3015,7 @@ class BattleTooltips {
 		if (attackTypes.includes('Steel') && pokemon.boosts.def > 0) value.abilityModify(1.2, 'Steam Forge');
 		if ((move.flags as any).kick) value.abilityModify(1.3, 'Blaze Mastery');
 		if (moveType === 'Psychic') value.abilityModify(1.2, 'Linked Minds');
+		if (move.category !== 'Status' && attackTypes.includes('Bug')) value.abilityModify(1.2, 'Cloak Weave');
 		if (moveType === 'Electric' && pokemon.volatiles.stormcharge) value.abilityModify(1.5, 'Storm Memory');
 		if (['Water', 'Ice'].includes(moveType) && pokemon.side.sideConditions.auroraveil) value.abilityModify(1.3, 'Aurora Resonance');
 		if (move.id === 'weatherball') value.abilityModify(1.3, 'Weather Weave');

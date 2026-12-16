@@ -1,8 +1,8 @@
 {
-	"sourceHead": "998596523a628e4fb3d9f452bba8daec0d976c6c",
+	"sourceHead": "e54cbd735288f8856a8e1f46658a301d2186af3d",
 	"base": "83c56176eb13efdf846dad02b47e8705e0f714c5",
-	"builtSourceFingerprint": "c200be6906671da24b0863d8b18809bbffd456e54d07c0c98670fea6feb8e958",
-	"sourceDataSHA256": "01751b4dfed5436899e5d65463b73b251510ecbbf63f9f31de68ffd3c303cccc",
+	"builtSourceFingerprint": "be183723740e8904946d96afdab1aa50be6e6b15ca1c2a33b097b09c60c20cbb",
+	"sourceDataSHA256": "768d8193e06c04b4aeb0985a02290e588c785707cb771c84c13ef3c735be1b6d",
 	"files": [
 		"data/abilities.ts",
 		"data/ability-components.ts",
@@ -40761,8 +40761,8 @@
 				"name": "Cloak Weave",
 				"num": 34201,
 				"gen": 9,
-				"desc": "Blocks powder and weather chip. At turn end, sun or rain makes Plant Cloak, sand makes Sandy Cloak, and hail or snow makes Trash Cloak. Keeps the selected ability slot and last cloak when switching.",
-				"shortDesc": "Overcoat. Sun or rain makes Plant, sand makes Sandy, hail makes Trash.",
+				"desc": "Blocks powder and weather chip. Bug attacks gain 20% power. At turn end, sun or rain makes Plant Cloak, sand makes Sandy Cloak, and hail or snow makes Trash Cloak. Keeps the selected ability slot and last cloak when switching.",
+				"shortDesc": "Overcoat. Bug attacks gain 20% power. Weather changes the cloak at turn end.",
 				"rating": 2,
 				"flags": {
 					"breakable": 1
@@ -95987,7 +95987,7 @@
 				]
 			},
 			"cloakweave": {
-				"summary": "Overcoat. Sun or rain makes Plant, sand makes Sandy and hail makes Trash. Keeps the ability slot."
+				"summary": "Overcoat. Bug attacks gain 20% power. Weather changes the cloak at turn end."
 			},
 			"radiantmalice": {
 				"summary": "Illuminate. Hit the same foe twice to give the next attack +1 priority and 30% power.",
