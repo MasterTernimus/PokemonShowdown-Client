@@ -89693,6 +89693,7 @@ for (const [id, update] of Object.entries({
 			"0": "Defiant",
 			"1": "Sharpness",
 			"H": "Pressure",
+			"S": "Unconditional Love",
 		},
 		"baseStats": {
 			"hp": 65,
@@ -91703,6 +91704,7 @@ for (const [id, update] of Object.entries({
 			"0": "Chlorophyll",
 			"1": "Everlasting Bloom",
 			"H": "Flower Veil",
+			"S": "Last Spring",
 		},
 		"baseStats": {
 			"hp": 70,
@@ -91726,6 +91728,7 @@ for (const [id, update] of Object.entries({
 			"0": "Chlorophyll",
 			"1": "Everlasting Bloom",
 			"H": "Flower Veil",
+			"S": "Last Spring",
 		},
 		"baseStats": {
 			"hp": 70,
@@ -92351,6 +92354,7 @@ for (const [id, update] of Object.entries({
 			"0": "Void Promise",
 			"1": "Magic Guard",
 			"H": "Unaware",
+			"S": "Endless Pursuit",
 		},
 		"baseStats": {
 			"hp": 100,
@@ -92563,7 +92567,7 @@ for (const [id, update] of Object.entries({
 	},
 	"cofagrigus": {
 		"abilities": {
-			"0": "Mummy",
+			"0": "King's Curse",
 			"1": "Neutralization",
 			"H": "Shadow Shield",
 		},
@@ -93403,7 +93407,7 @@ for (const [id, update] of Object.entries({
 	},
 	"cryogonal": {
 		"abilities": {
-			"0": "Ice Body",
+			"0": "Frozen Devotion",
 			"1": "Mirror Armor",
 			"H": "Immutable",
 		},
@@ -93910,7 +93914,7 @@ for (const [id, update] of Object.entries({
 	},
 	"dedenne": {
 		"abilities": {
-			"0": "Cheek Pouch",
+			"0": "Volt Absorb",
 			"1": "Pickup",
 			"H": "Symbiosis",
 		},
@@ -93927,7 +93931,7 @@ for (const [id, update] of Object.entries({
 			"Fairy",
 		],
 		"passives": [
-			"plus",
+			"emergencybattery",
 		],
 		"replaceAbilities": true,
 	},
@@ -96339,6 +96343,7 @@ for (const [id, update] of Object.entries({
 			"0": "Competitive",
 			"1": "Imperial Legacy",
 			"H": "Royal Decree",
+			"S": "Hollow Hero",
 		},
 		"baseStats": {
 			"hp": 84,
@@ -99960,6 +99965,7 @@ for (const [id, update] of Object.entries({
 			"0": "Frisk",
 			"1": "Competitive",
 			"H": "Shadow Tag",
+			"S": "Empty Library",
 		},
 		"baseStats": {
 			"hp": 60,
@@ -100698,6 +100704,7 @@ for (const [id, update] of Object.entries({
 			"0": "Thick Fat",
 			"1": "Magic Bounce",
 			"H": "Own Tempo",
+			"S": "Empty Library",
 		},
 		"baseStats": {
 			"hp": 97,
@@ -101476,6 +101483,7 @@ for (const [id, update] of Object.entries({
 			"0": "Contrary",
 			"1": "Intimidate",
 			"H": "Cyclone Rhythm",
+			"S": "Hollow Hero",
 		},
 		"baseStats": {
 			"hp": 68,
@@ -102910,8 +102918,8 @@ for (const [id, update] of Object.entries({
 	"kecleon": {
 		"abilities": {
 			"0": "Shed Skin",
-			"1": "Pickpocket",
-			"H": "Mimicry",
+			"1": "Perfect Imitation",
+			"H": "Unconditional Love",
 			"S": "Adaptive Cycle",
 		},
 		"baseStats": {
@@ -103801,6 +103809,7 @@ for (const [id, update] of Object.entries({
 			"0": "Safe Harbor",
 			"1": "Ocean Lullaby",
 			"H": "Storm Memory",
+			"S": "Frozen Devotion",
 		},
 		"baseStats": {
 			"hp": 130,
@@ -103868,6 +103877,7 @@ for (const [id, update] of Object.entries({
 			"0": "Safe Harbor",
 			"1": "Ocean Lullaby",
 			"H": "Storm Memory",
+			"S": "Frozen Devotion",
 		},
 		"baseStats": {
 			"hp": 130,
@@ -104108,6 +104118,7 @@ for (const [id, update] of Object.entries({
 			"0": "Dazzling",
 			"1": "Unaware",
 			"H": "Defiant",
+			"S": "Star Platinum",
 		},
 		"baseStats": {
 			"hp": 85,
@@ -105789,6 +105800,7 @@ for (const [id, update] of Object.entries({
 			"0": "Mold Breaker",
 			"1": "Lightning Rod",
 			"H": "Misaligned Stars",
+			"S": "Unconditional Love",
 		},
 		"baseStats": {
 			"hp": 75,
@@ -105812,6 +105824,7 @@ for (const [id, update] of Object.entries({
 			"0": "Lightning Rod",
 			"1": "Misaligned Stars",
 			"H": "Soul Fire",
+			"S": "Unconditional Love",
 		},
 		"baseStats": {
 			"hp": 75,
@@ -106327,6 +106340,7 @@ for (const [id, update] of Object.entries({
 			"0": "Symbiosis",
 			"1": "Infiltrator",
 			"H": "Competitive",
+			"S": "Empty Library",
 		},
 		"baseStats": {
 			"hp": 74,
@@ -106906,6 +106920,7 @@ for (const [id, update] of Object.entries({
 			"0": "Prism Scale",
 			"1": "Defiant",
 			"H": "Queenly Majesty",
+			"S": "Frozen Devotion",
 		},
 		"baseStats": {
 			"hp": 95,
@@ -107016,7 +107031,7 @@ for (const [id, update] of Object.entries({
 		"abilities": {
 			"0": "Cursed Body",
 			"1": "Misaligned Stars",
-			"H": "Infiltrator",
+			"H": "Unconditional Love",
 		},
 		"baseStats": {
 			"hp": 55,
@@ -107039,7 +107054,7 @@ for (const [id, update] of Object.entries({
 		"abilities": {
 			"0": "Cursed Body",
 			"1": "Misaligned Stars",
-			"H": "Infiltrator",
+			"H": "Unconditional Love",
 		},
 		"baseStats": {
 			"hp": 55,
@@ -109638,6 +109653,7 @@ for (const [id, update] of Object.entries({
 			"0": "Hot Streak",
 			"1": "Raging Beast",
 			"H": "Scrappy",
+			"S": "Broken Sanctuary",
 		},
 		"baseStats": {
 			"hp": 105,
@@ -113537,6 +113553,7 @@ for (const [id, update] of Object.entries({
 			"0": "Wandering Spirit",
 			"1": "Neutralization",
 			"H": "Shadow Shield",
+			"S": "Endless Pursuit",
 		},
 		"baseStats": {
 			"hp": 75,
@@ -113969,6 +113986,7 @@ for (const [id, update] of Object.entries({
 			"0": "Dune Claws",
 			"1": "Sand Rush",
 			"H": "Own Tempo",
+			"S": "Broken Sanctuary",
 		},
 		"baseStats": {
 			"hp": 85,
@@ -114015,6 +114033,7 @@ for (const [id, update] of Object.entries({
 			"0": "Dune Claws",
 			"1": "Sand Rush",
 			"H": "Own Tempo",
+			"S": "Broken Sanctuary",
 		},
 		"baseStats": {
 			"hp": 85,
@@ -114038,6 +114057,7 @@ for (const [id, update] of Object.entries({
 			"0": "Dune Claws",
 			"1": "Sand Rush",
 			"H": "Own Tempo",
+			"S": "Broken Sanctuary",
 		},
 		"baseStats": {
 			"hp": 85,
@@ -116469,6 +116489,7 @@ for (const [id, update] of Object.entries({
 			"0": "Neutralization",
 			"1": "Sticky Hold",
 			"H": "Regenerator",
+			"S": "Witch's Counsel",
 		},
 		"baseStats": {
 			"hp": 95,
@@ -117216,7 +117237,7 @@ for (const [id, update] of Object.entries({
 	},
 	"spinda": {
 		"abilities": {
-			"0": "Own Tempo",
+			"0": "Drunken Master",
 			"1": "Tangled Feet",
 			"H": "Contrary",
 		},
@@ -117241,6 +117262,7 @@ for (const [id, update] of Object.entries({
 			"0": "Keystone Seal",
 			"1": "Bound Spirits",
 			"H": "Misaligned Stars",
+			"S": "Endless Pursuit",
 		},
 		"baseStats": {
 			"hp": 75,
@@ -118354,6 +118376,7 @@ for (const [id, update] of Object.entries({
 			"0": "Gale Wings",
 			"1": "Wind Rider",
 			"H": "Scorch Sweep",
+			"S": "Hollow Hero",
 		},
 		"baseStats": {
 			"hp": 78,
@@ -120591,6 +120614,7 @@ for (const [id, update] of Object.entries({
 			"0": "Savage Resolve",
 			"1": "Tough Claws",
 			"H": "Intimidate",
+			"S": "Broken Sanctuary",
 		},
 		"baseStats": {
 			"hp": 100,
@@ -120759,6 +120783,7 @@ for (const [id, update] of Object.entries({
 			"0": "Levitate",
 			"1": "Snow Warning",
 			"H": "Slush Rush",
+			"S": "Frozen Devotion",
 		},
 		"baseStats": {
 			"hp": 71,
@@ -122531,6 +122556,7 @@ for (const [id, update] of Object.entries({
 	"wobbuffet": {
 		"abilities": {
 			"0": "Shadow Tag",
+			"1": "Endless Pursuit",
 			"H": "Telepathy",
 			"S": "Shared Anguish",
 		},
@@ -128124,6 +128150,7 @@ const CUSTOM_ABILITY_DISPLAY_COMPONENTS: {[id: string]: string[]} = {
 	"alchemistsight": [
 		"competitive",
 		"superluck",
+		"emptylibrary",
 	],
 	"voidomen": [
 		"friendguard",
@@ -131089,6 +131116,43 @@ const CUSTOM_ABILITY_DISPLAY_COMPONENTS: {[id: string]: string[]} = {
 	"finalcut": [
 		"infiltrator",
 	],
+	"endlesspursuit": [
+		"sturdy",
+	],
+	"hollowhero": [
+		"innerfocus",
+	],
+	"frozendevotion": [
+		"icebody",
+	],
+	"emptylibrary": [
+		"telepathy",
+	],
+	"brokensanctuary": [
+		"battlearmor",
+	],
+	"witchscounsel": [
+		"forewarn",
+	],
+	"unconditionallove": [
+		"infiltrator",
+	],
+	"starplatinum": [],
+	"drunkenmaster": [
+		"owntempo",
+	],
+	"emergencybattery": [
+		"cheekpouch",
+	],
+	"lastspring": [
+		"naturalcure",
+	],
+	"kingscurse": [
+		"mummy",
+	],
+	"perfectimitation": [
+		"trace",
+	],
 };
 // END SERVER WORKING SYNC DISPLAY COMPONENTS
 // BEGIN SERVER WORKING SYNC PASSIVE COMPONENT EXCLUSIONS
@@ -132173,6 +132237,9 @@ const CUSTOM_SHARED_PASSIVE_COMPONENTS: {[id: string]: readonly string[]} = {
 	"worldinashes": [
 		"infiltrator",
 	],
+	"frozendevotion": [
+		"icebody",
+	],
 };
 const CUSTOM_SHARED_PASSIVE_ADDITIONS: {[id: string]: {passive: string; component: string}} = {
 	"orchardbond": {
@@ -133192,8 +133259,8 @@ Object.assign(CUSTOM_ABILITY_UPDATES, {
 		"name": "Alchemist Sight",
 		"num": 34171,
 		"gen": 9,
-		"desc": "An opposing stat drop raises Sp. Atk by 2. On Chessboard, Competitive instead increases move power as HP falls. Attacks have +1 critical-hit stage. Fracture Pressure counts Psychic attacks that damage opposing HP, once per foe per move. The first heals 1/16 max HP. While charged, special Psychic moves ignore positive defensive stages. The second readies the fracture. The third breaks Light Screen and Aurora Veil on the first foe hit’s side after damage and lowers that foe’s Defense and Sp. Def by one stage if it survives. Charges survive switching.",
-		"shortDesc": "Competitive + Super Luck. Psychic hits charge a screen break and defensive drops.",
+		"desc": "An opposing stat drop raises Sp. Atk by 2. On Chessboard, Competitive instead increases move power as HP falls. Attacks have +1 critical-hit stage. Fracture Pressure counts Psychic attacks that damage opposing HP, once per foe per move. The first heals 1/16 max HP. While charged, special Psychic moves ignore positive defensive stages. The second readies the fracture. The third breaks Light Screen and Aurora Veil on the first foe hit’s side after damage and lowers that foe’s Defense and Sp. Def by one stage if it survives. Charges survive switching. Includes Empty Library. Telepathy. Once per entry, absorb an opposing Psychic or Ghost attack for 1/4 HP and a Revision. Perfect Outcome also heals each living family member by 1/8 HP. Shared Revisions persist through switches. Once per holder per turn, earn one for a miss, immunity, protection, surviving a super-effective hit or an opposing stat drop. At 1 attacks cannot miss, at 2 they also ignore positive defenses. At 3 the next damaging hit spends all, pierces screens, gains 30% power and heals 1/4 HP. With three different paths the first family KO leaves two Revisions.",
+		"shortDesc": "Competitive, Super Luck and Empty Library. Psychic hits charge Fracture.",
 		"rating": 4,
 		"flags": {},
 		"isNonstandard": null,
@@ -134320,6 +134387,18 @@ Object.assign(CUSTOM_ABILITY_UPDATES, {
 		"shortDesc": "Water-field Speed boost; first qualifying physical Water hit clears own hazards.",
 		"rating": 3,
 		"flags": {},
+		"isNonstandard": null,
+	},
+	"brokensanctuary": {
+		"name": "Broken Sanctuary",
+		"num": 34212,
+		"gen": 9,
+		"desc": "Battle Armor. Surviving a prevented critical hit earns a Revision. Below half HP take another 20% less physical damage. Perfect Outcome clears your side’s entry hazards. Shared Revisions persist through switches. Once per holder per turn, earn one for a miss, immunity, protection, surviving a super-effective hit or an opposing stat drop. At 1 attacks cannot miss, at 2 they also ignore positive defenses. At 3 the next damaging hit spends all, pierces screens, gains 30% power and heals 1/4 HP. With three different paths the first family KO leaves two Revisions.",
+		"shortDesc": "Battle Armor. Below half HP, take 20% less physical damage. Perfect Outcome clears hazards.",
+		"rating": 4,
+		"flags": {
+			"breakable": 1,
+		},
 		"isNonstandard": null,
 	},
 	"broodguard": {
@@ -136152,6 +136231,18 @@ Object.assign(CUSTOM_ABILITY_UPDATES, {
 		},
 		"isNonstandard": null,
 	},
+	"drunkenmaster": {
+		"name": "Drunken Master",
+		"num": 34216,
+		"gen": 9,
+		"desc": "Own Tempo. Contact attacks use the higher offense. After an opposing stat drop, the next damaging hit confuses. Confused foes deal 20% less damage. Dizzy Punch becomes Stumbling Fist.",
+		"shortDesc": "Own Tempo. Adaptive contact. Foe stat drops arm confusion. Confused foes deal 20% less.",
+		"rating": 3,
+		"flags": {
+			"breakable": 1,
+		},
+		"isNonstandard": null,
+	},
 	"dryskin": {
 		"name": "Dry Skin",
 		"num": 87,
@@ -136495,6 +136586,16 @@ Object.assign(CUSTOM_ABILITY_UPDATES, {
 		},
 		"isNonstandard": null,
 	},
+	"emergencybattery": {
+		"name": "Emergency Battery",
+		"num": 34217,
+		"gen": 9,
+		"desc": "Eating a Berry restores 1/3 max HP and heals each adjacent ally by 1/8. Once per entry, if below half HP with no held item, recover the last Berry you consumed.",
+		"shortDesc": "Cheek Pouch. Eating a Berry heals adjacent allies by 1/8. Recover Berry once below half HP per entry.",
+		"rating": 3,
+		"flags": {},
+		"isNonstandard": null,
+	},
 	"emergencyexit": {
 		"name": "Emergency Exit",
 		"num": 194,
@@ -136537,6 +136638,18 @@ Object.assign(CUSTOM_ABILITY_UPDATES, {
 		"flags": {},
 		"isNonstandard": null,
 	},
+	"emptylibrary": {
+		"name": "Empty Library",
+		"num": 34211,
+		"gen": 9,
+		"desc": "Telepathy. Once per entry, absorb an opposing Psychic or Ghost attack for 1/4 HP and a Revision. Perfect Outcome also heals each living family member by 1/8 HP. Shared Revisions persist through switches. Once per holder per turn, earn one for a miss, immunity, protection, surviving a super-effective hit or an opposing stat drop. At 1 attacks cannot miss, at 2 they also ignore positive defenses. At 3 the next damaging hit spends all, pierces screens, gains 30% power and heals 1/4 HP. With three different paths the first family KO leaves two Revisions.",
+		"shortDesc": "Telepathy. Absorb one Psychic or Ghost attack per entry for 1/4 HP and a Revision.",
+		"rating": 4,
+		"flags": {
+			"breakable": 1,
+		},
+		"isNonstandard": null,
+	},
 	"encorearia": {
 		"name": "Encore Aria",
 		"num": 10471,
@@ -136555,6 +136668,18 @@ Object.assign(CUSTOM_ABILITY_UPDATES, {
 		"shortDesc": "Knocking out a foe with a move heals 1/8 HP once per turn.",
 		"rating": 3,
 		"flags": {},
+		"isNonstandard": null,
+	},
+	"endlesspursuit": {
+		"name": "Endless Pursuit",
+		"num": 34208,
+		"gen": 9,
+		"desc": "Sturdy saves grant two Revisions. Counter becomes Return to Zero, returning 1.5× the last foe’s total damage this turn. Mirror Coat returns twice the last hit. Shared Revisions persist through switches. Once per holder per turn, earn one for a miss, immunity, protection, surviving a super-effective hit or an opposing stat drop. At 1 attacks cannot miss, at 2 they also ignore positive defenses. At 3 the next damaging hit spends all, pierces screens, gains 30% power and heals 1/4 HP. With three different paths the first family KO leaves two Revisions.",
+		"shortDesc": "Sturdy earns 2 Revisions. Counter and Mirror Coat return either category.",
+		"rating": 4,
+		"flags": {
+			"breakable": 1,
+		},
 		"isNonstandard": null,
 	},
 	"endlesstorrent": {
@@ -137245,6 +137370,16 @@ Object.assign(CUSTOM_ABILITY_UPDATES, {
 		"desc": "Attacks use double the offensive stat against targets that entered this turn. Slicing moves have 1.5x power, except on Cold Eclipse. Eligible Normal moves become Ice and have 1.2x power, or 1.5x on Icy and Snowy Mountain. Excludes moves whose type is set by their own effect, damaging Z-Moves and Terastallized Tera Blast. Witchbeast Tamer: Unnerve. Beat Up becomes Witchbeast Parade. Hunts the first foe damaged until it faints, even across switches. Deal 20% more and take 20% less against it. Feeding Frenzy counts each foe damaged per attack. First heals 1/8 HP. Second weakens the hunted foe’s next attack by 40%. Next damaging move adds one 50-power adaptive Dark strike. Guiltylowe clears stat drops and heals 1/4 HP on the first KO of a Hunted foe per entry. Switching banks progress. Fallen Smile boosts Dark attacks by 10% with a different role, plus 5% per lost role (max 20%). Burning, Volcanic and Superheated add 10 percentage points, even solo. With at least three different roles, the last survivor heals 1/4 HP once. Feeding Frenzy’s extra hit blocks healing for 3 turns.",
 		"shortDesc": "Stakeout + Sharpness + Refrigerate + Witchbeast Tamer. Feeding Frenzy blocks healing.",
 		"rating": 5,
+		"flags": {},
+		"isNonstandard": null,
+	},
+	"frozendevotion": {
+		"name": "Frozen Devotion",
+		"num": 34210,
+		"gen": 9,
+		"desc": "Ice Body. Once per entry an Ice hit lowers the foe’s higher offense and cuts the next incoming attack by 25%. First Ice Body healing in hail earns a Revision. Perfect Outcome sets Aurora Veil for three turns. Shared Revisions persist through switches. Once per holder per turn, earn one for a miss, immunity, protection, surviving a super-effective hit or an opposing stat drop. At 1 attacks cannot miss, at 2 they also ignore positive defenses. At 3 the next damaging hit spends all, pierces screens, gains 30% power and heals 1/4 HP. With three different paths the first family KO leaves two Revisions.",
+		"shortDesc": "Ice Body. First Ice hit lowers higher offense and shields you. Perfect Outcome sets Veil.",
+		"rating": 4,
 		"flags": {},
 		"isNonstandard": null,
 	},
@@ -138241,6 +138376,18 @@ Object.assign(CUSTOM_ABILITY_UPDATES, {
 		},
 		"isNonstandard": null,
 	},
+	"hollowhero": {
+		"name": "Hollow Hero",
+		"num": 34209,
+		"gen": 9,
+		"desc": "Inner Focus. Each fallen ally banks +1 priority for one attack. On hit, clear negative Attack and Sp. Atk stages and recover 1/8 HP. Perfect Outcome also ignores abilities. Shared Revisions persist through switches. Once per holder per turn, earn one for a miss, immunity, protection, surviving a super-effective hit or an opposing stat drop. At 1 attacks cannot miss, at 2 they also ignore positive defenses. At 3 the next damaging hit spends all, pierces screens, gains 30% power and heals 1/4 HP. With three different paths the first family KO leaves two Revisions.",
+		"shortDesc": "Inner Focus. Each fallen ally gives one priority attack that clears your offensive drops.",
+		"rating": 4,
+		"flags": {
+			"breakable": 1,
+		},
+		"isNonstandard": null,
+	},
 	"holycow": {
 		"name": "Holy Cow",
 		"num": 11226,
@@ -138970,6 +139117,16 @@ Object.assign(CUSTOM_ABILITY_UPDATES, {
 		"flags": {},
 		"isNonstandard": null,
 	},
+	"kingscurse": {
+		"name": "King's Curse",
+		"num": 34219,
+		"gen": 9,
+		"desc": "Mummy. Contact attackers lose 1/16 HP each turn for three turns. Recover the HP lost, up to 1/8 per turn. Hex uses the higher offense and doubles once against cursed or statused targets.",
+		"shortDesc": "Mummy. Contact drains 1/16 HP for three turns. Hex becomes adaptive and doubles against cursed foes.",
+		"rating": 4,
+		"flags": {},
+		"isNonstandard": null,
+	},
 	"klutz": {
 		"name": "Klutz",
 		"num": 103,
@@ -139077,6 +139234,16 @@ Object.assign(CUSTOM_ABILITY_UPDATES, {
 		"desc": "Moves last within its priority bracket. On Chessboard entry, raises Defense by one stage. Its attacks deal 1.3x damage to a foe that has completed its move action this turn. If no other active Pokemon has a queued move remaining, its damaging move bypasses Substitute; damaging a foe with that move heals 1/8 max HP, once per turn.",
 		"shortDesc": "1.3x after the target acts; last-action attacks bypass Substitute and heal 1/8 once/turn.",
 		"rating": 4,
+		"flags": {},
+		"isNonstandard": null,
+	},
+	"lastspring": {
+		"name": "Last Spring",
+		"num": 34218,
+		"gen": 9,
+		"desc": "Natural Cure clears status on switching out. Damaging a foe with a Grass move restores 1/8 max HP once per move. Fainting sets Grassy Terrain for five turns and heals the replacement by 1/4 max HP.",
+		"shortDesc": "Natural Cure. Grass attacks heal 1/8. On faint, set Grassy Terrain for 5 turns and heal replacement by 1/4.",
+		"rating": 3,
 		"flags": {},
 		"isNonstandard": null,
 	},
@@ -141073,6 +141240,21 @@ Object.assign(CUSTOM_ABILITY_UPDATES, {
 			"noentrain": 1,
 			"notrace": 1,
 			"failskillswap": 1,
+		},
+		"isNonstandard": null,
+	},
+	"perfectimitation": {
+		"name": "Perfect Imitation",
+		"num": 34220,
+		"gen": 9,
+		"desc": "Trace copies a foe’s ability and passives. If their highest non-HP base stat exceeds yours in that stat, borrow it using your own EVs, IVs and nature until switching out.",
+		"shortDesc": "Trace. Also borrow the target’s highest non-HP base stat until switching if it improves yours.",
+		"rating": 4,
+		"flags": {
+			"failroleplay": 1,
+			"noreceiver": 1,
+			"noentrain": 1,
+			"notrace": 1,
 		},
 		"isNonstandard": null,
 	},
@@ -144641,6 +144823,16 @@ Object.assign(CUSTOM_ABILITY_UPDATES, {
 		"flags": {},
 		"isNonstandard": null,
 	},
+	"starplatinum": {
+		"name": "Star Platinum",
+		"num": 34215,
+		"gen": 9,
+		"desc": "Base Ledian uses Sp. Def instead of Attack for physical punches if higher. After three successful punching moves, the next punch gets +1 priority. Comet Punch becomes Star Barrage.",
+		"shortDesc": "Punches use higher Sp. Def on base Ledian. Every fourth landed punch gets +1 priority.",
+		"rating": 4,
+		"flags": {},
+		"isNonstandard": null,
+	},
 	"static": {
 		"name": "Static",
 		"num": 9,
@@ -145800,7 +145992,7 @@ Object.assign(CUSTOM_ABILITY_UPDATES, {
 		"name": "Tome of Avarice",
 		"num": 12194,
 		"gen": 9,
-		"desc": "Attacks that previously damaged the user’s HP deal 30% less damage to it for the rest of the battle, including after it switches back in. Forbidden Knowledge: each new attack recorded gives one charge, kept through switches. At two, the next Dark or Ghost hit drains up to 2 PP from each recorded move the surviving foe knows. No drain saves the charges. Immutable blocks opposing stat drops and ignores positive defensive stages. At neutral stages, attacks deal 20% less unless the attacker has Divine Favor. In FFAs, the second and third attackers deal 50% and 70% less that turn. Includes Anticipation. Opposing attacks deal 10% less damage. Remembers each opposing move that hits the holder for the rest of the battle, including across switches. Once per turn, a repeat attack deals half damage and heals 1/4 max HP if the holder survives. The first repeat of a remembered attack after switching back in heals 1/8 instead. A repeat targeted status move is blocked without healing. Each multihit attack counts as one use. Against Ultra Ego and Ultra Instinct, the holder ignores their matchup damage bonuses, protection and positive stat stages they grant. Ultra ability bypass cannot stop the Stars.",
+		"desc": "Attacks that previously damaged the user’s HP deal 30% less damage to it for the rest of the battle, including after it switches back in. Forbidden Knowledge: each new attack recorded gives one charge, kept through switches. At two, the next Dark or Ghost hit drains up to 2 PP from each recorded move the surviving foe knows. No drain saves the charges. New records and Forbidden Knowledge earn shared Revisions. Perfect Greed Gospel clears positive stages. Immutable blocks opposing stat drops and ignores positive defensive stages. At neutral stages, attacks deal 20% less unless the attacker has Divine Favor. In FFAs, the second and third attackers deal 50% and 70% less that turn. Includes Anticipation. Opposing attacks deal 10% less damage. Remembers each opposing move that hits the holder for the rest of the battle, including across switches. Once per turn, a repeat attack deals half damage and heals 1/4 max HP if the holder survives. The first repeat of a remembered attack after switching back in heals 1/8 instead. A repeat targeted status move is blocked without healing. Each multihit attack counts as one use. Against Ultra Ego and Ultra Instinct, the holder ignores their matchup damage bonuses, protection and positive stat stages they grant. Ultra ability bypass cannot stop the Stars.",
 		"shortDesc": "Immutable + Misaligned Stars. Records attacks for 30% resistance and a PP drain.",
 		"rating": 4,
 		"flags": {
@@ -146361,6 +146553,16 @@ Object.assign(CUSTOM_ABILITY_UPDATES, {
 		"flags": {
 			"breakable": 1,
 		},
+		"isNonstandard": null,
+	},
+	"unconditionallove": {
+		"name": "Unconditional Love",
+		"num": 34214,
+		"gen": 9,
+		"desc": "Infiltrator. Mimic uses Pure Love until struck by a copyable attack, then uses the latest one with STAB and the higher offense. Memory survives switching. No Z, Max, OHKO, transformed signature or uncopyable moves. Hit three foes (one credit per foe per move) to heal 1/4 HP and summon Rika once per battle for three turns. Take 20% less damage and power up copies by 20%.",
+		"shortDesc": "Infiltrator. Mimic repeats the last attack received with STAB. Three hits summon Rika.",
+		"rating": 4,
+		"flags": {},
 		"isNonstandard": null,
 	},
 	"undertow": {
@@ -147323,6 +147525,16 @@ Object.assign(CUSTOM_ABILITY_UPDATES, {
 		"gen": 9,
 		"desc": "Unnerve. Beat Up becomes Witchbeast Parade. Hunts the first foe damaged until it faints, even across switches. Deal 20% more and take 20% less against it. Feeding Frenzy counts each foe damaged per attack. First heals 1/8 HP. Second weakens the hunted foe’s next attack by 40%. Next damaging move adds one 50-power adaptive Dark strike. Guiltylowe clears stat drops and heals 1/4 HP on the first KO of a Hunted foe per entry. Switching banks progress. Fallen Smile boosts Dark attacks by 10% with a different role, plus 5% per lost role (max 20%). Burning, Volcanic and Superheated add 10 percentage points, even solo. With at least three different roles, the last survivor heals 1/4 HP once.",
 		"shortDesc": "Unnerve. Hunts the first foe hit for +20% damage dealt and −20% received. Beat Up changes.",
+		"rating": 4,
+		"flags": {},
+		"isNonstandard": null,
+	},
+	"witchscounsel": {
+		"name": "Witch's Counsel",
+		"num": 34213,
+		"gen": 9,
+		"desc": "Forewarn. Once per entry, survive a warned attack to earn a Revision and heal living family members by 1/8 HP. Perfect Outcome clears their status conditions. Shared Revisions persist through switches. Once per holder per turn, earn one for a miss, immunity, protection, surviving a super-effective hit or an opposing stat drop. At 1 attacks cannot miss, at 2 they also ignore positive defenses. At 3 the next damaging hit spends all, pierces screens, gains 30% power and heals 1/4 HP. With three different paths the first family KO leaves two Revisions.",
+		"shortDesc": "Forewarn. Survive the predicted move to earn a Revision and heal the family by 1/8.",
 		"rating": 4,
 		"flags": {},
 		"isNonstandard": null,
@@ -168513,6 +168725,26 @@ Object.assign(CUSTOM_MOVE_UPDATES, {
 		"shortDesc": "Adaptive. Usually goes first. A damaged foe cannot switch out using its own moves for the rest of the turn.",
 		"hasSheerForceBoost": false,
 	},
+	"purelove": {
+		"name": "Pure Love",
+		"num": 34209,
+		"type": "Fairy",
+		"category": "Special",
+		"basePower": 85,
+		"accuracy": 100,
+		"critRatio": 1,
+		"pp": 10,
+		"priority": 0,
+		"target": "normal",
+		"flags": {
+			"protect": 1,
+			"mirror": 1,
+			"adaptivecategory": 1,
+		},
+		"desc": "",
+		"shortDesc": "Adaptive. Copies the last eligible hit. Drains 25% during Rika.",
+		"hasSheerForceBoost": false,
+	},
 	"purify": {
 		"name": "Purify",
 		"num": 685,
@@ -169384,6 +169616,28 @@ Object.assign(CUSTOM_MOVE_UPDATES, {
 		},
 		"desc": "Power is equal to the greater of (user's Happiness * 2/5), rounded down, or 1.",
 		"shortDesc": "Max 102 power at maximum Happiness.",
+		"hasSheerForceBoost": false,
+	},
+	"returntozero": {
+		"name": "Return to Zero",
+		"num": 34208,
+		"type": "Fighting",
+		"category": "Physical",
+		"basePower": 0,
+		"accuracy": 100,
+		"critRatio": 1,
+		"pp": 20,
+		"priority": -5,
+		"target": "scripted",
+		"flags": {
+			"contact": 1,
+			"protect": 1,
+			"failmefirst": 1,
+			"noassist": 1,
+			"failcopycat": 1,
+		},
+		"desc": "",
+		"shortDesc": "Returns 1.5× damage from the last foe this turn, either category.",
 		"hasSheerForceBoost": false,
 	},
 	"revelationdance": {
@@ -173249,6 +173503,28 @@ Object.assign(CUSTOM_MOVE_UPDATES, {
 			"rejuvenation",
 		],
 	},
+	"starbarrage": {
+		"name": "Star Barrage",
+		"num": 34210,
+		"type": "Normal",
+		"category": "Physical",
+		"basePower": 30,
+		"accuracy": 100,
+		"critRatio": 1,
+		"pp": 15,
+		"priority": 0,
+		"target": "normal",
+		"flags": {
+			"contact": 1,
+			"protect": 1,
+			"mirror": 1,
+			"punch": 1,
+		},
+		"desc": "",
+		"shortDesc": "Three punches. Uses Sp. Def if higher than Attack.",
+		"hasSheerForceBoost": false,
+		"multihit": 3,
+	},
 	"starlitlie": {
 		"name": "Starlit Lie",
 		"num": 34206,
@@ -173893,6 +174169,34 @@ Object.assign(CUSTOM_MOVE_UPDATES, {
 		},
 		"desc": "This move cannot be selected unless the user is holding a Berry. The user eats its Berry and raises its Defense by 2 stages. This effect is not prevented by the Klutz or Unnerve Abilities, or the effects of Embargo or Magic Room. Fails if the user is not holding a Berry.",
 		"shortDesc": "Must hold Berry to use. User eats Berry, Def +2.",
+		"hasSheerForceBoost": false,
+	},
+	"stumblingfist": {
+		"name": "Stumbling Fist",
+		"num": 34211,
+		"type": "Normal",
+		"category": "Physical",
+		"basePower": 90,
+		"accuracy": 100,
+		"critRatio": 1,
+		"pp": 10,
+		"priority": 0,
+		"target": "normal",
+		"flags": {
+			"contact": 1,
+			"protect": 1,
+			"mirror": 1,
+			"punch": 1,
+			"adaptivecategory": 1,
+		},
+		"desc": "",
+		"shortDesc": "Adaptive punch. 50% chance to confuse.",
+		"secondaries": [
+			{
+				"chance": 50,
+				"volatileStatus": "confusion",
+			},
+		],
 		"hasSheerForceBoost": false,
 	},
 	"stunspore": {
@@ -178124,6 +178428,7 @@ Object.assign(CUSTOM_ABILITY_COMPONENT_OVERRIDES, {
 	"alchemistsight": [
 		"competitive",
 		"superluck",
+		"emptylibrary",
 	],
 	"alchemistsurge": [
 		"prankster",
@@ -178379,6 +178684,9 @@ Object.assign(CUSTOM_ABILITY_COMPONENT_OVERRIDES, {
 	],
 	"breakwater": [
 		"propellertail",
+	],
+	"brokensanctuary": [
+		"battlearmor",
 	],
 	"broodguard": [
 		"thickfat",
@@ -178767,6 +179075,9 @@ Object.assign(CUSTOM_ABILITY_COMPONENT_OVERRIDES, {
 	"drumguard": [
 		"soundproof",
 	],
+	"drunkenmaster": [
+		"owntempo",
+	],
 	"dryskin": [],
 	"dualwield": [],
 	"dunecaller": [
@@ -178823,6 +179134,9 @@ Object.assign(CUSTOM_ABILITY_COMPONENT_OVERRIDES, {
 	"embodyaspecthearthflame": [],
 	"embodyaspectteal": [],
 	"embodyaspectwellspring": [],
+	"emergencybattery": [
+		"cheekpouch",
+	],
 	"emergencyexit": [],
 	"emergencyshell": [],
 	"emperorsresolve": [
@@ -178832,10 +179146,16 @@ Object.assign(CUSTOM_ABILITY_COMPONENT_OVERRIDES, {
 		"royaldecree",
 		"longreach",
 	],
+	"emptylibrary": [
+		"telepathy",
+	],
 	"encorearia": [
 		"serenegrace",
 	],
 	"endlessgullet": [],
+	"endlesspursuit": [
+		"sturdy",
+	],
 	"endlesstorrent": [
 		"quickfeet",
 		"unseenfist",
@@ -178983,6 +179303,9 @@ Object.assign(CUSTOM_ABILITY_COMPONENT_OVERRIDES, {
 		"sharpness",
 		"refrigerate",
 		"witchbeasttamer",
+	],
+	"frozendevotion": [
+		"icebody",
 	],
 	"frozenfeast": [
 		"strongjaw",
@@ -179242,6 +179565,9 @@ Object.assign(CUSTOM_ABILITY_COMPONENT_OVERRIDES, {
 		"friendguard",
 	],
 	"holdtheline": [],
+	"hollowhero": [
+		"innerfocus",
+	],
 	"holycow": [],
 	"honeygather": [],
 	"hospitality": [],
@@ -179383,6 +179709,9 @@ Object.assign(CUSTOM_ABILITY_COMPONENT_OVERRIDES, {
 		"friendguard",
 		"berserk",
 	],
+	"kingscurse": [
+		"mummy",
+	],
 	"klutz": [],
 	"knightsguard": [
 		"swornduty",
@@ -179406,6 +179735,9 @@ Object.assign(CUSTOM_ABILITY_COMPONENT_OVERRIDES, {
 	],
 	"lastlaugh": [
 		"stall",
+	],
+	"lastspring": [
+		"naturalcure",
 	],
 	"launchchamber": [],
 	"layeredcoat": [],
@@ -179811,6 +180143,9 @@ Object.assign(CUSTOM_ABILITY_COMPONENT_OVERRIDES, {
 		"dazzling",
 	],
 	"perfectillusion": [],
+	"perfectimitation": [
+		"trace",
+	],
 	"perfectstriker": [
 		"striker",
 		"libero",
@@ -180575,6 +180910,7 @@ Object.assign(CUSTOM_ABILITY_COMPONENT_OVERRIDES, {
 	"starlens": [
 		"illuminate",
 	],
+	"starplatinum": [],
 	"static": [],
 	"staticreserve": [
 		"static",
@@ -180955,6 +181291,9 @@ Object.assign(CUSTOM_ABILITY_COMPONENT_OVERRIDES, {
 		"limber",
 		"vitalspirit",
 	],
+	"unconditionallove": [
+		"infiltrator",
+	],
 	"undertow": [
 		"waterabsorb",
 	],
@@ -181177,6 +181516,9 @@ Object.assign(CUSTOM_ABILITY_COMPONENT_OVERRIDES, {
 	],
 	"witchbeasttamer": [
 		"unnerve",
+	],
+	"witchscounsel": [
+		"forewarn",
 	],
 	"witheringshell": [
 		"crumblingshell",
@@ -181367,6 +181709,7 @@ const SERVER_ABILITY_COMPONENTS: {[id: string]: readonly string[]} = {
 	"alchemistsight": [
 		"competitive",
 		"superluck",
+		"emptylibrary",
 	],
 	"alchemistsurge": [
 		"prankster",
@@ -181622,6 +181965,9 @@ const SERVER_ABILITY_COMPONENTS: {[id: string]: readonly string[]} = {
 	],
 	"breakwater": [
 		"propellertail",
+	],
+	"brokensanctuary": [
+		"battlearmor",
 	],
 	"broodguard": [
 		"thickfat",
@@ -182010,6 +182356,9 @@ const SERVER_ABILITY_COMPONENTS: {[id: string]: readonly string[]} = {
 	"drumguard": [
 		"soundproof",
 	],
+	"drunkenmaster": [
+		"owntempo",
+	],
 	"dryskin": [],
 	"dualwield": [],
 	"dunecaller": [
@@ -182066,6 +182415,9 @@ const SERVER_ABILITY_COMPONENTS: {[id: string]: readonly string[]} = {
 	"embodyaspecthearthflame": [],
 	"embodyaspectteal": [],
 	"embodyaspectwellspring": [],
+	"emergencybattery": [
+		"cheekpouch",
+	],
 	"emergencyexit": [],
 	"emergencyshell": [],
 	"emperorsresolve": [
@@ -182075,10 +182427,16 @@ const SERVER_ABILITY_COMPONENTS: {[id: string]: readonly string[]} = {
 		"royaldecree",
 		"longreach",
 	],
+	"emptylibrary": [
+		"telepathy",
+	],
 	"encorearia": [
 		"serenegrace",
 	],
 	"endlessgullet": [],
+	"endlesspursuit": [
+		"sturdy",
+	],
 	"endlesstorrent": [
 		"quickfeet",
 		"unseenfist",
@@ -182226,6 +182584,9 @@ const SERVER_ABILITY_COMPONENTS: {[id: string]: readonly string[]} = {
 		"sharpness",
 		"refrigerate",
 		"witchbeasttamer",
+	],
+	"frozendevotion": [
+		"icebody",
 	],
 	"frozenfeast": [
 		"strongjaw",
@@ -182485,6 +182846,9 @@ const SERVER_ABILITY_COMPONENTS: {[id: string]: readonly string[]} = {
 		"friendguard",
 	],
 	"holdtheline": [],
+	"hollowhero": [
+		"innerfocus",
+	],
 	"holycow": [],
 	"honeygather": [],
 	"hospitality": [],
@@ -182626,6 +182990,9 @@ const SERVER_ABILITY_COMPONENTS: {[id: string]: readonly string[]} = {
 		"friendguard",
 		"berserk",
 	],
+	"kingscurse": [
+		"mummy",
+	],
 	"klutz": [],
 	"knightsguard": [
 		"swornduty",
@@ -182649,6 +183016,9 @@ const SERVER_ABILITY_COMPONENTS: {[id: string]: readonly string[]} = {
 	],
 	"lastlaugh": [
 		"stall",
+	],
+	"lastspring": [
+		"naturalcure",
 	],
 	"launchchamber": [],
 	"layeredcoat": [],
@@ -183054,6 +183424,9 @@ const SERVER_ABILITY_COMPONENTS: {[id: string]: readonly string[]} = {
 		"dazzling",
 	],
 	"perfectillusion": [],
+	"perfectimitation": [
+		"trace",
+	],
 	"perfectstriker": [
 		"striker",
 		"libero",
@@ -183818,6 +184191,7 @@ const SERVER_ABILITY_COMPONENTS: {[id: string]: readonly string[]} = {
 	"starlens": [
 		"illuminate",
 	],
+	"starplatinum": [],
 	"static": [],
 	"staticreserve": [
 		"static",
@@ -184198,6 +184572,9 @@ const SERVER_ABILITY_COMPONENTS: {[id: string]: readonly string[]} = {
 		"limber",
 		"vitalspirit",
 	],
+	"unconditionallove": [
+		"infiltrator",
+	],
 	"undertow": [
 		"waterabsorb",
 	],
@@ -184420,6 +184797,9 @@ const SERVER_ABILITY_COMPONENTS: {[id: string]: readonly string[]} = {
 	],
 	"witchbeasttamer": [
 		"unnerve",
+	],
+	"witchscounsel": [
+		"forewarn",
 	],
 	"witheringshell": [
 		"crumblingshell",
@@ -206480,6 +206860,61 @@ const STANCE_MOVE_ROUTES: Record<string, {ability: string, base: string, move: s
 		"ability": "finalcut",
 		"base": "darkpulse",
 		"move": "curtainfall",
+	},
+	"wobbuffet:endlesspursuit": {
+		"ability": "endlesspursuit",
+		"base": "counter",
+		"move": "returntozero",
+	},
+	"runerigus:endlesspursuit": {
+		"ability": "endlesspursuit",
+		"base": "counter",
+		"move": "returntozero",
+	},
+	"spiritomb:endlesspursuit": {
+		"ability": "endlesspursuit",
+		"base": "counter",
+		"move": "returntozero",
+	},
+	"clefable:endlesspursuit": {
+		"ability": "endlesspursuit",
+		"base": "counter",
+		"move": "returntozero",
+	},
+	"marowak:unconditionallove": {
+		"ability": "unconditionallove",
+		"base": "mimic",
+		"move": "purelove",
+	},
+	"marowakalola:unconditionallove": {
+		"ability": "unconditionallove",
+		"base": "mimic",
+		"move": "purelove",
+	},
+	"mimikyu:unconditionallove": {
+		"ability": "unconditionallove",
+		"base": "mimic",
+		"move": "purelove",
+	},
+	"bisharp:unconditionallove": {
+		"ability": "unconditionallove",
+		"base": "mimic",
+		"move": "purelove",
+	},
+	"kecleon:unconditionallove": {
+		"ability": "unconditionallove",
+		"base": "mimic",
+		"move": "purelove",
+	},
+	"ledian:starplatinum": {
+		"ability": "starplatinum",
+		"base": "cometpunch",
+		"move": "starbarrage",
+	},
+	"spinda:drunkenmaster": {
+		"ability": "drunkenmaster",
+		"base": "dizzypunch",
+		"move": "stumblingfist",
 	},
 };
 // END SERVER WORKING SYNC STANCE MOVE ROUTES

@@ -4764,6 +4764,7 @@ const BattleFieldMoveRules = {
 			}
 			if (
 				cursedHex ||
+				target.volatiles.kingsmark ||
 				target.status ||
 				target.hasAbility('comatose') ||
 				this.field.isTerrain('infernaleclipseterrain') ||

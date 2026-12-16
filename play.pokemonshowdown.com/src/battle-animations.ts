@@ -2442,6 +2442,14 @@ export class PokemonSprite extends Sprite {
 			'Fire gains STAB and 30% power. Ignores defensive boosts. Foes lose 1/16 HP or 1/8 if burned. ' +
 			'No healing. Lose 1/16 HP per turn. Three turns or until switching. Ignites Flower Garden at stage 3+ ' +
 			'unless rain or Water Sport prevents it. An attacker that KOs the user risks a burn.', true),
+		revisionone: pressureBadge('mind', '✎', '1/3', 'Shared Revisions survive switches. Attacks cannot miss. At 2, also ignore positive defensive stages.', false, 'Revisions'),
+		revisiontwo: pressureBadge('mind', '✎', '2/3', 'Attacks cannot miss and ignore defensive boosts. One more Revision unlocks Perfect Outcome.', false, 'Revisions'),
+		perfectoutcome: pressureBadge('mind', '✎', '3/3', 'Next damaging hit spends all Revisions. Never misses, bypasses screens and defensive boosts, gains 30% power, heals 1/4 HP and triggers your family perk.', true, 'Perfect Outcome'),
+		frostguard: pressureBadge('tide', '❄', 'Guard', 'Frozen Devotion cuts damage from the next opposing attack by 25%.'),
+		boundone: pressureBadge('mind', '◇', '1/3', 'Damage two more opponents to call Rika. Each target counts once per move.', false, 'Bound'),
+		boundtwo: pressureBadge('mind', '◇', '2/3', 'One more damaging hit calls Rika and restores 1/4 HP.', false, 'Bound'),
+		rika: pressureBadge('mind', '◆', 'Rika', 'For three turns, take 20% less attack damage. Copied moves gain 20% power. Pure Love drains 25% of damage dealt.', true),
+		kingsmark: pressureBadge('mind', '♚', 'Curse', 'Lose 1/16 HP per turn for three turns. Hex doubles against you. Switching clears the curse.'),
 		whitestar: pressureBadge('tide', '☆', 'White Star',
 			'For 3 turns, the next attack against the Idol’s side deals 30% less to the first target and heals them by 1/8 HP. Delcatty also cures status.'),
 		blackstar: pressureBadge('mind', '★', 'Black Star',

@@ -27,6 +27,19 @@ describe('Server data synchronization', () => {
 			let dex;
 			before(() => { dex = loadDex(bundled); });
 
+			it('previews Greed IF and copy signatures only with the matching ability', () => {
+				for (const [species, ability, base, signature] of [
+					['Marowak', 'Unconditional Love', 'Mimic', 'purelove'],
+					['Marowak-Alola', 'Unconditional Love', 'Mimic', 'purelove'],
+					['Clefable', 'Endless Pursuit', 'Counter', 'returntozero'],
+					['Ledian', 'Star Platinum', 'Comet Punch', 'starbarrage'],
+					['Spinda', 'Drunken Master', 'Dizzy Punch', 'stumblingfist'],
+				]) {
+					assert.equal(dex.getMegaMovePreview(base, {species, ability})?.move.id, signature);
+					assert(!dex.getMegaMovePreview(base, {species, ability: 'No Ability'}));
+				}
+				assert(dex.getAbilityEffects('alchemistsight').has('emptylibrary'));
+			});
 			it('selects Twin Stars by ability and preserves Delcatty’s other signature', () => {
 				for (const [species, ability, base, signature] of [
 					['Delcatty', 'Perfect Idol', 'Alluring Voice', 'starlitlie'],
