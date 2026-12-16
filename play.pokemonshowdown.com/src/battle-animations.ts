@@ -2442,9 +2442,9 @@ export class PokemonSprite extends Sprite {
 			'Fire gains STAB and 30% power. Ignores defensive boosts. Foes lose 1/16 HP or 1/8 if burned. ' +
 			'No healing. Lose 1/16 HP per turn. Three turns or until switching. Ignites Flower Garden at stage 3+ ' +
 			'unless rain or Water Sport prevents it. An attacker that KOs the user risks a burn.', true),
-		revisionone: pressureBadge('mind', '✎', '1/3', 'Shared Revisions survive switches. Attacks cannot miss. At 2, also ignore positive defensive stages.', false, 'Revisions'),
-		revisiontwo: pressureBadge('mind', '✎', '2/3', 'Attacks cannot miss and ignore defensive boosts. One more Revision unlocks Perfect Outcome.', false, 'Revisions'),
-		perfectoutcome: pressureBadge('mind', '✎', '3/3', 'Next damaging hit spends all Revisions. Never misses, bypasses screens and defensive boosts, gains 30% power, heals 1/4 HP and triggers your family perk.', true, 'Perfect Outcome'),
+		revisionone: pressureBadge('mind', '✎', '1/3', 'Hollow Paradise members share Revisions across switches. Attacks cannot miss. At 2, they also ignore defensive boosts.', false, 'Revisions'),
+		revisiontwo: pressureBadge('mind', '✎', '2/3', 'Hollow Paradise attacks cannot miss and ignore defensive boosts. One more Revision unlocks Perfect Outcome.', false, 'Revisions'),
+		perfectoutcome: pressureBadge('mind', '✎', '3/3', 'The next damaging hit spends all Revisions and triggers your Hollow Paradise perk. It never misses, ignores screens and defensive boosts, gains 30% power and heals 1/4 HP.', true, 'Perfect Outcome'),
 		frostguard: pressureBadge('tide', '❄', 'Guard', 'Frozen Devotion cuts damage from the next opposing attack by 25%.'),
 		boundone: pressureBadge('mind', '◇', '1/3', 'Two more hits trigger Full Bond. Each foe counts once per move.', false, 'Bond'),
 		boundtwo: pressureBadge('mind', '◇', '2/3', 'One more damaging hit triggers Full Bond and restores 1/4 HP.', false, 'Bond'),

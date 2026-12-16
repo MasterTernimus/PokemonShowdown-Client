@@ -1,8 +1,8 @@
 {
-	"sourceHead": "aabc6639fc9061491466c33fef85847ba1b6f1cc",
+	"sourceHead": "d7734659862f69b1939d3a7917ce98d69d50006a",
 	"base": "83c56176eb13efdf846dad02b47e8705e0f714c5",
-	"builtSourceFingerprint": "e8f9b0a75dbaba1a73a7be5cd11642993f6644f0bb53ebcd374a0d4a6439aaba",
-	"sourceDataSHA256": "ad075da783d236890d78ce4c14051e8e9a0a616e8d3018c1518d26cf576977df",
+	"builtSourceFingerprint": "5fbe1eb8f7506ba4ab5f3209697a535ed67da44a1533cbc16e45c60180de9753",
+	"sourceDataSHA256": "0e1c9e9ccc3d9a26ef696e12b162df0af4d7b2870b528925a29544a1b85c2dcb",
 	"files": [
 		"data/abilities.ts",
 		"data/ability-components.ts",
@@ -39185,7 +39185,7 @@
 				"name": "Alchemist Sight",
 				"num": 34171,
 				"gen": 9,
-				"desc": "An opposing stat drop raises Sp. Atk by 2. On Chessboard, Competitive instead increases move power as HP falls. Attacks have +1 critical-hit stage. Fracture Pressure counts Psychic attacks that damage opposing HP, once per foe per move. The first heals 1/16 max HP. While charged, special Psychic moves ignore positive defensive stages. The second readies the fracture. The third breaks Light Screen and Aurora Veil on the first foe hit’s side after damage and lowers that foe’s Defense and Sp. Def by one stage if it survives. Charges survive switching. Includes Empty Library. Telepathy. Once per entry, absorb an opposing Psychic or Ghost attack for 1/4 HP and a Revision. Perfect Outcome also heals each living family member by 1/8 HP. Shared Revisions persist through switches. Once per holder per turn, earn one for a miss, immunity, protection, surviving a super-effective hit or an opposing stat drop. At 1 attacks cannot miss, at 2 they also ignore positive defenses. At 3 the next damaging hit spends all, pierces screens, gains 30% power and heals 1/4 HP. With three different paths the first family KO leaves two Revisions.",
+				"desc": "An opposing stat drop raises Sp. Atk by 2. On Chessboard, Competitive instead increases move power as HP falls. Attacks have +1 critical-hit stage. Fracture Pressure counts Psychic attacks that damage opposing HP, once per foe per move. The first heals 1/16 max HP. While charged, special Psychic moves ignore positive defensive stages. The second readies the fracture. The third breaks Light Screen and Aurora Veil on the first foe hit’s side after damage and lowers that foe’s Defense and Sp. Def by one stage if it survives. Charges survive switching. Includes Empty Library. Telepathy. Once per entry, absorb an opposing Psychic or Ghost attack for 1/4 HP and a Revision. Perfect Outcome also heals each living family member by 1/8 HP. Hollow Paradise members share Revisions and keep them when switching. Once per holder per turn, earn one for a miss, immunity, protection, surviving a super-effective hit or an opposing stat drop. At 1 attacks cannot miss, at 2 they also ignore positive defenses. At 3 the next damaging hit spends all, pierces screens, gains 30% power and heals 1/4 HP. With three different paths the first family KO leaves two Revisions.",
 				"shortDesc": "Competitive, Super Luck and Empty Library. Psychic hits charge Fracture.",
 				"rating": 4,
 				"flags": {},
@@ -40319,7 +40319,7 @@
 				"name": "Broken Sanctuary",
 				"num": 34212,
 				"gen": 9,
-				"desc": "Battle Armor. Surviving a prevented critical hit earns a Revision. Below half HP take another 20% less physical damage. Perfect Outcome clears your side’s entry hazards. Shared Revisions persist through switches. Once per holder per turn, earn one for a miss, immunity, protection, surviving a super-effective hit or an opposing stat drop. At 1 attacks cannot miss, at 2 they also ignore positive defenses. At 3 the next damaging hit spends all, pierces screens, gains 30% power and heals 1/4 HP. With three different paths the first family KO leaves two Revisions.",
+				"desc": "Battle Armor. Surviving a prevented critical hit earns a Revision. Below half HP take another 20% less physical damage. Perfect Outcome clears your side’s entry hazards. Hollow Paradise members share Revisions and keep them when switching. Once per holder per turn, earn one for a miss, immunity, protection, surviving a super-effective hit or an opposing stat drop. At 1 attacks cannot miss, at 2 they also ignore positive defenses. At 3 the next damaging hit spends all, pierces screens, gains 30% power and heals 1/4 HP. With three different paths the first family KO leaves two Revisions.",
 				"shortDesc": "Battle Armor. Below half HP, take 20% less physical damage. Perfect Outcome clears hazards.",
 				"rating": 4,
 				"flags": {
@@ -42568,7 +42568,7 @@
 				"name": "Empty Library",
 				"num": 34211,
 				"gen": 9,
-				"desc": "Telepathy. Once per entry, absorb an opposing Psychic or Ghost attack for 1/4 HP and a Revision. Perfect Outcome also heals each living family member by 1/8 HP. Shared Revisions persist through switches. Once per holder per turn, earn one for a miss, immunity, protection, surviving a super-effective hit or an opposing stat drop. At 1 attacks cannot miss, at 2 they also ignore positive defenses. At 3 the next damaging hit spends all, pierces screens, gains 30% power and heals 1/4 HP. With three different paths the first family KO leaves two Revisions.",
+				"desc": "Telepathy. Once per entry, absorb an opposing Psychic or Ghost attack for 1/4 HP and a Revision. Perfect Outcome also heals each living family member by 1/8 HP. Hollow Paradise members share Revisions and keep them when switching. Once per holder per turn, earn one for a miss, immunity, protection, surviving a super-effective hit or an opposing stat drop. At 1 attacks cannot miss, at 2 they also ignore positive defenses. At 3 the next damaging hit spends all, pierces screens, gains 30% power and heals 1/4 HP. With three different paths the first family KO leaves two Revisions.",
 				"shortDesc": "Telepathy. Absorb one Psychic or Ghost attack per entry for 1/4 HP and a Revision.",
 				"rating": 4,
 				"flags": {
@@ -42600,7 +42600,7 @@
 				"name": "Endless Pursuit",
 				"num": 34208,
 				"gen": 9,
-				"desc": "Sturdy saves grant two Revisions. Counter becomes Return to Zero, returning 1.5× the last foe’s total damage this turn. Mirror Coat returns twice the last hit. Shared Revisions persist through switches. Once per holder per turn, earn one for a miss, immunity, protection, surviving a super-effective hit or an opposing stat drop. At 1 attacks cannot miss, at 2 they also ignore positive defenses. At 3 the next damaging hit spends all, pierces screens, gains 30% power and heals 1/4 HP. With three different paths the first family KO leaves two Revisions.",
+				"desc": "Sturdy saves grant two Revisions. Counter becomes Return to Zero, returning 1.5× the last foe’s total damage this turn. Mirror Coat returns twice the last hit. Hollow Paradise members share Revisions and keep them when switching. Once per holder per turn, earn one for a miss, immunity, protection, surviving a super-effective hit or an opposing stat drop. At 1 attacks cannot miss, at 2 they also ignore positive defenses. At 3 the next damaging hit spends all, pierces screens, gains 30% power and heals 1/4 HP. With three different paths the first family KO leaves two Revisions.",
 				"shortDesc": "Sturdy earns 2 Revisions. Counter and Mirror Coat return either category.",
 				"rating": 4,
 				"flags": {
@@ -43303,7 +43303,7 @@
 				"name": "Frozen Devotion",
 				"num": 34210,
 				"gen": 9,
-				"desc": "Ice Body. Once per entry an Ice hit lowers the foe’s higher offense and cuts the next incoming attack by 25%. First Ice Body healing in hail earns a Revision. Perfect Outcome sets Aurora Veil for three turns. Shared Revisions persist through switches. Once per holder per turn, earn one for a miss, immunity, protection, surviving a super-effective hit or an opposing stat drop. At 1 attacks cannot miss, at 2 they also ignore positive defenses. At 3 the next damaging hit spends all, pierces screens, gains 30% power and heals 1/4 HP. With three different paths the first family KO leaves two Revisions.",
+				"desc": "Ice Body. Once per entry an Ice hit lowers the foe’s higher offense and cuts the next incoming attack by 25%. First Ice Body healing in hail earns a Revision. Perfect Outcome sets Aurora Veil for three turns. Hollow Paradise members share Revisions and keep them when switching. Once per holder per turn, earn one for a miss, immunity, protection, surviving a super-effective hit or an opposing stat drop. At 1 attacks cannot miss, at 2 they also ignore positive defenses. At 3 the next damaging hit spends all, pierces screens, gains 30% power and heals 1/4 HP. With three different paths the first family KO leaves two Revisions.",
 				"shortDesc": "Ice Body. First Ice hit lowers higher offense and shields you. Perfect Outcome sets Veil.",
 				"rating": 4,
 				"flags": {},
@@ -44306,7 +44306,7 @@
 				"name": "Hollow Hero",
 				"num": 34209,
 				"gen": 9,
-				"desc": "Inner Focus. Each fallen ally banks +1 priority for one attack. On hit, clear negative Attack and Sp. Atk stages and recover 1/8 HP. Perfect Outcome also ignores abilities. Shared Revisions persist through switches. Once per holder per turn, earn one for a miss, immunity, protection, surviving a super-effective hit or an opposing stat drop. At 1 attacks cannot miss, at 2 they also ignore positive defenses. At 3 the next damaging hit spends all, pierces screens, gains 30% power and heals 1/4 HP. With three different paths the first family KO leaves two Revisions.",
+				"desc": "Inner Focus. Each fallen ally banks +1 priority for one attack. On hit, clear negative Attack and Sp. Atk stages and recover 1/8 HP. Perfect Outcome also ignores abilities. Hollow Paradise members share Revisions and keep them when switching. Once per holder per turn, earn one for a miss, immunity, protection, surviving a super-effective hit or an opposing stat drop. At 1 attacks cannot miss, at 2 they also ignore positive defenses. At 3 the next damaging hit spends all, pierces screens, gains 30% power and heals 1/4 HP. With three different paths the first family KO leaves two Revisions.",
 				"shortDesc": "Inner Focus. Each fallen ally gives one priority attack that clears your offensive drops.",
 				"rating": 4,
 				"flags": {
@@ -51903,7 +51903,7 @@
 				"name": "Tome of Avarice",
 				"num": 12194,
 				"gen": 9,
-				"desc": "Attacks that previously damaged the user’s HP deal 30% less damage to it for the rest of the battle, including after it switches back in. Forbidden Knowledge: each new attack recorded gives one charge, kept through switches. At two, the next Dark or Ghost hit drains up to 2 PP from each recorded move the surviving foe knows. No drain saves the charges. New records and Forbidden Knowledge earn shared Revisions. Perfect Greed Gospel clears positive stages. Immutable blocks opposing stat drops and ignores positive defensive stages. At neutral stages, attacks deal 20% less unless the attacker has Divine Favor. In FFAs, the second and third attackers deal 50% and 70% less that turn. Includes Anticipation. Opposing attacks deal 10% less damage. Remembers each opposing move that hits the holder for the rest of the battle, including across switches. Once per turn, a repeat attack deals half damage and heals 1/4 max HP if the holder survives. The first repeat of a remembered attack after switching back in heals 1/8 instead. A repeat targeted status move is blocked without healing. Each multihit attack counts as one use. Against Ultra Ego and Ultra Instinct, the holder ignores their matchup damage bonuses, protection and positive stat stages they grant. Ultra ability bypass cannot stop the Stars.",
+				"desc": "Attacks that previously damaged the user’s HP deal 30% less damage to it for the rest of the battle, including after it switches back in. Forbidden Knowledge: each new attack recorded gives one charge, kept through switches. At two, the next Dark or Ghost hit drains up to 2 PP from each recorded move the surviving foe knows. No drain saves the charges. New records and Forbidden Knowledge earn Revisions for Hollow Paradise. During Perfect Outcome, Greed Gospel clears positive stages. Immutable blocks opposing stat drops and ignores positive defensive stages. At neutral stages, attacks deal 20% less unless the attacker has Divine Favor. In FFAs, the second and third attackers deal 50% and 70% less that turn. Includes Anticipation. Opposing attacks deal 10% less damage. Remembers each opposing move that hits the holder for the rest of the battle, including across switches. Once per turn, a repeat attack deals half damage and heals 1/4 max HP if the holder survives. The first repeat of a remembered attack after switching back in heals 1/8 instead. A repeat targeted status move is blocked without healing. Each multihit attack counts as one use. Against Ultra Ego and Ultra Instinct, the holder ignores their matchup damage bonuses, protection and positive stat stages they grant. Ultra ability bypass cannot stop the Stars.",
 				"shortDesc": "Immutable + Misaligned Stars. Records attacks for 30% resistance and a PP drain.",
 				"rating": 4,
 				"flags": {
@@ -53444,7 +53444,7 @@
 				"name": "Witch's Counsel",
 				"num": 34213,
 				"gen": 9,
-				"desc": "Forewarn. Once per entry, survive a warned attack to earn a Revision and heal living family members by 1/8 HP. Perfect Outcome clears their status conditions. Shared Revisions persist through switches. Once per holder per turn, earn one for a miss, immunity, protection, surviving a super-effective hit or an opposing stat drop. At 1 attacks cannot miss, at 2 they also ignore positive defenses. At 3 the next damaging hit spends all, pierces screens, gains 30% power and heals 1/4 HP. With three different paths the first family KO leaves two Revisions.",
+				"desc": "Forewarn. Once per entry, survive a warned attack to earn a Revision and heal living family members by 1/8 HP. Perfect Outcome clears their status conditions. Hollow Paradise members share Revisions and keep them when switching. Once per holder per turn, earn one for a miss, immunity, protection, surviving a super-effective hit or an opposing stat drop. At 1 attacks cannot miss, at 2 they also ignore positive defenses. At 3 the next damaging hit spends all, pierces screens, gains 30% power and heals 1/4 HP. With three different paths the first family KO leaves two Revisions.",
 				"shortDesc": "Forewarn. Survive the predicted move to earn a Revision and heal the family by 1/8.",
 				"rating": 4,
 				"flags": {},
