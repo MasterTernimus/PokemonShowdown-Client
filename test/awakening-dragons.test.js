@@ -32,10 +32,10 @@ describe('Approved Awakening dragon client data', () => {
 		assert.equal(Dex.species.get('Salamence-Mega').abilities[0], 'Sky Tyrant');
 		assert(Dex.getAbilityEffects('skytyrant').has('intimidate'));
 		assert.match(Dex.abilities.get('skytyrant').desc, /Dragon and Flying attacks ignore positive defensive stages/);
-		const forge = Dex.getAbilityEffects('burningego');
-		assert(forge.has('magmaarmor'));
-		assert(!forge.has('flamebody'));
-		assert.match(Dex.abilities.get('burningego').desc, /Forge Pressure/);
+		const forge = Dex.getAbilityEffects('heartofthefurnace');
+		assert(!forge.has('magmaarmor'));
+		assert(forge.has('flamebody'));
+		assert.match(Dex.abilities.get('heartofthefurnace').desc, /Meltdown/);
 		assert.match(Dex.abilities.get('skytyrant').desc, /Dragon and Flying attacks ignore positive defensive stages/);
 		assert.equal(Dex.species.get('Hydreigon').abilities.H, 'Dark Aura');
 		assert.equal(Dex.species.get('Hydreigon-Mega').abilities[0], 'Expiration');

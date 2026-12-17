@@ -48,7 +48,8 @@ describe('Ultra Ego combat-turn descriptions', () => {
     assert.match(text, /skip the next turn/i);
     assert.match(text, /survive a direct hit from a foe/i);
     assert.match(text, /gain \+1 Attack and Sp\. Atk/i);
-    assert.match(text, /once per turn, heal 1\/16 max HP/i);
+    assert.match(text, /once per turn, heal 1\/16 max HP after dealing direct damage to a foe/i);
+    assert.match(text, /first hit survived per entry/i);
     assert.match(text, /up to \+2 each/i);
     assert.doesNotMatch(text, /first and every other opposing attack/i);
    }

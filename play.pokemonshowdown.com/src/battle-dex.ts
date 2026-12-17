@@ -66785,7 +66785,7 @@ const CUSTOM_SPECIES: {[id: string]: {base: string, data: AnyObject}} = {
 			name: 'Emboar-Mega-Reborn',
 			baseSpecies: 'Emboar',
 			forme: 'Mega-Reborn',
-			abilities: {0: 'Burning Ego'},
+			abilities: {0: 'Heart of the Furnace'},
 			battleOnly: 'Emboar-Reborn',
 			changesFrom: 'Emboar-Reborn',
 			requiredItem: 'Emboarite',
@@ -77616,7 +77616,7 @@ Object.assign(CUSTOM_SPECIES_UPDATES, {
 	},
 	emboarmega: {
 		baseStats: {hp: 110, atk: 150, def: 93, spa: 85, spd: 115, spe: 75},
-		abilities: {0: 'Burning Ego'},
+		abilities: {0: 'Heart of the Furnace'},
 	},
 	emboaralt: {
 		baseStats: {hp: 110, atk: 123, def: 65, spa: 100, spd: 65, spe: 65},
@@ -77624,7 +77624,7 @@ Object.assign(CUSTOM_SPECIES_UPDATES, {
 	},
 	emboarmegaalt: {
 		baseStats: {hp: 110, atk: 150, def: 93, spa: 85, spd: 115, spe: 75},
-		abilities: {0: 'Burning Ego'},
+		abilities: {0: 'Heart of the Furnace'},
 	},
 });
 
@@ -78512,11 +78512,6 @@ const CUSTOM_ABILITY_UPDATES: {[id: string]: AnyObject} = {
 		name: "Burning Crown",
 		desc: "This Pokemon has Intimidate, White Smoke, Mold Breaker, and Wildfire Core. It takes 20% less damage from attacks. It gains no boosts when a Pokemon faints. Its field bonuses remain active.",
 		shortDesc: "Intimidate + White Smoke + Mold Breaker + Wildfire Core; no KO boost.",
-	},
-	burningego: {
-		name: "Burning Ego",
-		desc: "Contact attackers have a 30% burn chance, or 60% on Volcanic. On Cold Eclipse, gains +1 Defense and Sp. Def on entry instead and cannot burn through contact. Prevents freezing outside Cold Eclipse and cures existing freeze. Incoming Water and Ice attacks use half the attacker's offensive stat. Dragon's Den blocks Fire moves. On Dragon's Den, Volcanic or Cold Eclipse entry, gains +1 Defense and Sp. Def. Moves ignore bypassable abilities. After dealing HP damage, heals 1/16 max HP once per turn. The first opposing HP hit gives +1 Attack and Sp. Atk and heals 1/16 max HP; later hits heal 1/20 until it completes a damaging move and resets this trigger. On Ashen Beach, New World, Starlight Arena, Cold Eclipse and Fairy Tale, the first qualifying physical and special hits also give +1 Defense and Sp. Def respectively. In those fields, a qualifying hit at half HP or less instead heals 1/4 max HP once per activation; blocked healing does not spend it. These effects stop on Bewitched Woods, Haunted and Holy Field. On Cold Eclipse, the two entry effects together give +2 Defense and Sp. Def. Against an opposing effective Ultra Instinct (including composites), its attacks ignore its own negative Attack and Sp. Atk stages. Ultra Instinct instead reduces its first HP-damaging move each turn by 40% and ignores positive Attack or Sp. Atk stages for that protected move. Stored stages are unchanged; normal +1 retaliation is unchanged. The rivalry is disabled on Bewitched Woods, Haunted and Holy.",
-		shortDesc: "Combines the listed abilities.",
 	},
 	burningspirit: {
 		name: "Burning Spirit",
@@ -96209,7 +96204,7 @@ for (const [id, update] of Object.entries({
 	},
 	"emboarmega": {
 		"abilities": {
-			"0": "Burning Ego",
+			"0": "Heart of the Furnace",
 		},
 		"baseStats": {
 			"hp": 110,
@@ -96230,7 +96225,7 @@ for (const [id, update] of Object.entries({
 	},
 	"emboarmegaalt": {
 		"abilities": {
-			"0": "Burning Ego",
+			"0": "Heart of the Furnace",
 		},
 		"baseStats": {
 			"hp": 110,
@@ -96251,7 +96246,7 @@ for (const [id, update] of Object.entries({
 	},
 	"emboarmegaego": {
 		"abilities": {
-			"0": "Burning Ego",
+			"0": "Heart of the Furnace",
 		},
 		"baseStats": {
 			"hp": 110,
@@ -96272,7 +96267,7 @@ for (const [id, update] of Object.entries({
 	},
 	"emboarmegareborn": {
 		"abilities": {
-			"0": "Burning Ego",
+			"0": "Heart of the Furnace",
 		},
 		"baseStats": {
 			"hp": 110,
@@ -126158,16 +126153,6 @@ Object.assign(CUSTOM_ABILITY_UPDATES, {
 		"desc": "Mold Breaker + Inner Focus. Attacks have 1.3x power against an opposing target still queued to move or that switched in this turn, except a target with Battle Bond. Screens give no extra power. The first opposing damaging move to reach its HP each turn deals 30% less damage for the entire move, including all hits. Later moves, allied attacks and indirect damage receive no reduction; Substitute-only damage does not spend the allowance. After a complete damaging move deals opposing HP damage, heals 1/16 max HP once per turn while alive, subject to normal healing restrictions. Multi-hit and spread moves heal only once; a failed heal cannot retry within the same move. On Ashen Beach, New World, Starlight Arena and Cold Eclipse, reduction is 35% and healing is 1/8 instead, without extra power or accuracy/evasion or entry stat boosts. These limits belong to the Pokemon and persist through switching, Mega Evolution, Transform and ability changes within the turn. Bewitched Woods, Haunted and Holy disable Ultra Instinct's effects. Against an opposing effective Ultra Ego (including composites), this protected move instead deals 40% less damage and ignores the attacker's positive Attack or Sp. Atk stages; later attacks retain their boosts. Ultra Ego ignores its own negative Attack or Sp. Atk stages when attacking Ultra Instinct. Stored stages are not changed. Retains the existing Predator interaction.",
 		"shortDesc": "Mold Breaker + Inner Focus; 1.3x timing power; first attack each turn deals 30% less; attack healing.",
 	},
-	"burningego": {
-		"name": "Burning Ego",
-		"num": 10256,
-		"gen": 9,
-		"desc": "Contact attackers have a 30% burn chance, or 60% on Volcanic. On Cold Eclipse, gains +1 Defense and Sp. Def on entry instead and cannot burn through contact. Prevents freezing outside Cold Eclipse and cures existing freeze. Incoming Water and Ice attacks use half the attacker's offensive stat. Dragon's Den blocks Fire moves. On Dragon's Den, Volcanic or Cold Eclipse entry, gains +1 Defense and Sp. Def. Moves ignore bypassable abilities. After dealing HP damage, heals 1/16 max HP once per turn. The first opposing HP hit gives +1 Attack and Sp. Atk and heals 1/16 max HP; later hits heal 1/20 until it completes a damaging move and resets this trigger. On Ashen Beach, New World, Starlight Arena, Cold Eclipse and Fairy Tale, the first qualifying physical and special hits also give +1 Defense and Sp. Def respectively. In those fields, a qualifying hit at half HP or less instead heals 1/4 max HP once per activation; blocked healing does not spend it. These effects stop on Bewitched Woods, Haunted and Holy Field. On Cold Eclipse, the two entry effects together give +2 Defense and Sp. Def. Against an opposing effective Ultra Instinct (including composites), its attacks ignore its own negative Attack and Sp. Atk stages. Ultra Instinct instead reduces its first HP-damaging move each turn by 40% and ignores positive Attack or Sp. Atk stages for that protected move. Stored stages are unchanged; normal +1 retaliation is unchanged. The rivalry is disabled on Bewitched Woods, Haunted and Holy.",
-		"shortDesc": "Combines the listed abilities.",
-		"rating": 4,
-		"flags": {},
-		"isNonstandard": null,
-	},
 	"coldlogic": {
 		"name": "Cold Logic",
 		"num": 10128,
@@ -129473,8 +129458,8 @@ const CUSTOM_ABILITY_DISPLAY_COMPONENTS: {[id: string]: string[]} = {
 		"keeneye",
 		"ultraego",
 	],
-	"burningego": [
-		"magmaarmor",
+	"heartofthefurnace": [
+		"flamebody",
 	],
 	"vesselofruin": [],
 	"victorystar": [],
@@ -131562,7 +131547,7 @@ const CUSTOM_ABILITY_COMPONENT_EXCLUSIONS: {[id: string]: readonly string[]} = {
 		"proficient",
 		"selfsufficient",
 	],
-	"burningego": [
+	"heartofthefurnace": [
 		"proficient",
 	],
 	"astralwitchcraft": [
@@ -132634,7 +132619,7 @@ const CUSTOM_SHARED_PASSIVE_DESCRIPTIONS: {[id: string]: {passive: string; desc:
 	"perfectego": {
 		"passive": "noguard",
 		"shortDesc": "Never misses; ignores abilities; heals and gains stats in combat.",
-		"desc": "Moves ignore bypassable abilities. Survive a direct hit from a foe to gain +1 Attack and Sp. Atk (up to +2 each). Skip the next turn, then the next hit you survive can give the second boost. Switching out resets the two-boost limit. Once per turn, heal 1/16 max HP after surviving a move that deals direct damage to or from a foe. On Ashen Beach and Fairy Tale, the first qualifying physical and special hits also give +1 Defense and Sp. Def respectively. These effects stop on Bewitched Woods, Haunted and Holy Field. Moves cannot miss, including on the suppressing fields. Ultra Ego cannot bypass active Ultra Instinct, including as part of another ability. Against an Ultra Instinct foe, the attacker ignores its own negative Attack or Sp. Atk stages. If Ultra Ego deals the first opposing attack damage to that foe each turn, the entire move deals 40% less damage and ignores the attacker's positive Attack or Sp. Atk stages. Bewitched Woods, Haunted and Holy Field disable this rivalry.",
+		"desc": "Moves ignore bypassable abilities. Survive a direct hit from a foe to gain +1 Attack and Sp. Atk (up to +2 each). Skip the next turn, then the next hit you survive can give the second boost. Switching out resets the two-boost limit. Once per turn, heal 1/16 max HP after dealing direct damage to a foe and surviving. On Ashen Beach and Fairy Tale, the first hit survived per entry also gives +1 Defense if physical or +1 Sp. Def if special. These effects stop on Bewitched Woods, Haunted and Holy Field. Moves cannot miss, including on the suppressing fields. Ultra Ego cannot bypass active Ultra Instinct, including as part of another ability. Against an Ultra Instinct foe, the attacker ignores its own negative Attack or Sp. Atk stages. If Ultra Ego deals the first opposing attack damage to that foe each turn, the entire move deals 40% less damage and ignores the attacker's positive Attack or Sp. Atk stages. Bewitched Woods, Haunted and Holy Field disable this rivalry.",
 	},
 	"echosense": {
 		"passive": "frisk",
@@ -134493,16 +134478,6 @@ Object.assign(CUSTOM_ABILITY_UPDATES, {
 		},
 		"isNonstandard": null,
 	},
-	"burningego": {
-		"name": "Burning Ego",
-		"num": 10256,
-		"gen": 9,
-		"desc": "Prevents freezing outside Cold Eclipse and cures freeze. Incoming Water and Ice attacks use half the attacker's offensive stat. Dragon's Den and Infernal Eclipse block Fire moves. On Dragon's Den, Volcanic or Infernal Eclipse entry, gains +1 Defense and Sp. Def. Forge Pressure gains one charge per foe damaged by each Fire or Fighting move. Switching saves charges. One charge prevents forced switching and halves recoil. At two, recoil is blocked and Furnace Crash has at least 100 BP. The next Fire or Fighting hit spends both charges after the move, restoring one lost stage each of Atk, Def, Sp. Def and Speed, up to neutral. Tempered Hide then reduces all hits of the next opposing attack by 30% and pauses charging until used or the end of the following turn.",
-		"shortDesc": "Magma Armor. Fire/Fighting hits reduce recoil, repair drops and guard the next attack.",
-		"rating": 4,
-		"flags": {},
-		"isNonstandard": null,
-	},
 	"burningquake": {
 		"name": "Burning Quake",
 		"num": 11456,
@@ -134527,7 +134502,7 @@ Object.assign(CUSTOM_ABILITY_UPDATES, {
 		"name": "Inferno Ascendant",
 		"num": 10040,
 		"gen": 9,
-		"desc": "Prevents freezing outside Cold Eclipse and cures freeze. Incoming Water and Ice attacks use half the attacker's offensive stat. Dragon's Den and Infernal Eclipse block Fire moves. On Dragon's Den, Volcanic or Infernal Eclipse entry, gains +1 Defense and Sp. Def. Contact attackers have a 30% burn chance, or 60% on Volcanic. On Cold Eclipse, gains +1 Defense and Sp. Def on entry instead and cannot burn through contact.",
+		"desc": "Prevents freezing outside Cold Eclipse and cures freeze. Incoming Water and Ice attacks use half the attacker's offensive stat. Dragon's Den and Infernal Eclipse block Fire moves. On Dragon's Den, Volcanic or Infernal Eclipse entry, gains +1 Defense and Sp. Def. Contact attackers have a 30% burn chance, or 60% on Volcanic. Infernal Eclipse grants +1 Defense and Sp. Def on entry. Cold Eclipse prevents contact burns.",
 		"shortDesc": "Magma Armor + Flame Body.",
 		"rating": 4,
 		"flags": {},
@@ -137023,7 +136998,7 @@ Object.assign(CUSTOM_ABILITY_UPDATES, {
 		"name": "Flame Body",
 		"num": 49,
 		"gen": 3,
-		"desc": "Contact attackers have a 30% burn chance, or 60% on Volcanic. On Cold Eclipse, gains +1 Defense and Sp. Def on entry instead and cannot burn through contact.",
+		"desc": "Contact attackers have a 30% burn chance, or 60% on Volcanic. Infernal Eclipse grants +1 Defense and Sp. Def on entry. Cold Eclipse prevents contact burns.",
 		"shortDesc": "30% contact burn (60% Volcanic); Cold Eclipse disables Fire absorption and contact burns.",
 		"rating": 2,
 		"flags": {},
@@ -138151,6 +138126,16 @@ Object.assign(CUSTOM_ABILITY_UPDATES, {
 		"desc": "Once per entry, Heart Swap heals 1/4 max HP if it exchanges different stat stages.",
 		"shortDesc": "Once per entry, Heart Swap heals 1/4 max HP if it exchanges different stat stages.",
 		"rating": 3,
+		"flags": {},
+		"isNonstandard": null,
+	},
+	"heartofthefurnace": {
+		"name": "Heart of the Furnace",
+		"num": 10256,
+		"gen": 9,
+		"desc": "Contact has a 30% burn chance (60% on Volcanic, none on Cold Eclipse). Infernal Eclipse grants +1 Defense and Sp. Def on entry. Fighting moves deal 10% more to burned foes. Fire or Fighting attacks earn 1 Heat per foe damaged, kept on switch. At 1, recoil is halved. At 2, recoil stops and Furnace Crash has at least 100 BP. Meltdown spends both on the next Fire or Fighting hit. It burns one surviving foe, or removes its screens and lowers its Defense by 1 if already burned. Until the end of the following turn, Heat pauses and Flame Body chances double (max 100%).",
+		"shortDesc": "Flame Body. Fire/Fighting hits build Heat. Fighting deals 10% more to burned foes.",
+		"rating": 4,
 		"flags": {},
 		"isNonstandard": null,
 	},
@@ -141168,7 +141153,7 @@ Object.assign(CUSTOM_ABILITY_UPDATES, {
 		"name": "Perfect Ego",
 		"num": 10116,
 		"gen": 9,
-		"desc": "Moves ignore bypassable abilities. Survive a direct hit from a foe to gain +1 Attack and Sp. Atk (up to +2 each). Skip the next turn, then the next hit you survive can give the second boost. Switching out resets the two-boost limit. Once per turn, heal 1/16 max HP after surviving a move that deals direct damage to or from a foe. On Ashen Beach and Fairy Tale, the first qualifying physical and special hits also give +1 Defense and Sp. Def respectively. These effects stop on Bewitched Woods, Haunted and Holy Field. Moves cannot miss, including on the suppressing fields. Ultra Ego cannot bypass active Ultra Instinct, including as part of another ability. Against an Ultra Instinct foe, the attacker ignores its own negative Attack or Sp. Atk stages. If Ultra Ego deals the first opposing attack damage to that foe each turn, the entire move deals 40% less damage and ignores the attacker's positive Attack or Sp. Atk stages. Bewitched Woods, Haunted and Holy Field disable this rivalry.",
+		"desc": "Moves ignore bypassable abilities. Survive a direct hit from a foe to gain +1 Attack and Sp. Atk (up to +2 each). Skip the next turn, then the next hit you survive can give the second boost. Switching out resets the two-boost limit. Once per turn, heal 1/16 max HP after dealing direct damage to a foe and surviving. On Ashen Beach and Fairy Tale, the first hit survived per entry also gives +1 Defense if physical or +1 Sp. Def if special. These effects stop on Bewitched Woods, Haunted and Holy Field. Moves cannot miss, including on the suppressing fields. Ultra Ego cannot bypass active Ultra Instinct, including as part of another ability. Against an Ultra Instinct foe, the attacker ignores its own negative Attack or Sp. Atk stages. If Ultra Ego deals the first opposing attack damage to that foe each turn, the entire move deals 40% less damage and ignores the attacker's positive Attack or Sp. Atk stages. Bewitched Woods, Haunted and Holy Field disable this rivalry.",
 		"shortDesc": "Never misses; ignores abilities; heals and gains stats in combat.",
 		"rating": 5,
 		"flags": {},
@@ -146418,8 +146403,8 @@ Object.assign(CUSTOM_ABILITY_UPDATES, {
 		"name": "Ultra Ego",
 		"num": 10012,
 		"gen": 9,
-		"desc": "Moves ignore bypassable abilities. Survive a direct hit from a foe to gain +1 Attack and Sp. Atk (up to +2 each). Skip the next turn, then the next hit you survive can give the second boost. Switching out resets the two-boost limit. Once per turn, heal 1/16 max HP after surviving a move that deals direct damage to or from a foe. On Ashen Beach and Fairy Tale, the first qualifying physical and special hits also give +1 Defense and Sp. Def respectively. These effects stop on Bewitched Woods, Haunted and Holy Field. Ultra Ego cannot bypass active Ultra Instinct, including as part of another ability. Against an Ultra Instinct foe, the attacker ignores its own negative Attack or Sp. Atk stages. If Ultra Ego deals the first opposing attack damage to that foe each turn, the entire move deals 40% less damage and ignores the attacker's positive Attack or Sp. Atk stages. Bewitched Woods, Haunted and Holy Field disable this rivalry.",
-		"shortDesc": "Bypasses abilities. Foe hits can raise Atk/SpA twice per entry. Combat heals 1/16 HP once per turn.",
+		"desc": "Moves ignore bypassable abilities. Survive a direct hit from a foe to gain +1 Attack and Sp. Atk (up to +2 each). Skip the next turn, then the next hit you survive can give the second boost. Switching out resets the two-boost limit. Once per turn, heal 1/16 max HP after dealing direct damage to a foe and surviving. On Ashen Beach and Fairy Tale, the first hit survived per entry also gives +1 Defense if physical or +1 Sp. Def if special. These effects stop on Bewitched Woods, Haunted and Holy Field. Ultra Ego cannot bypass active Ultra Instinct, including as part of another ability. Against an Ultra Instinct foe, the attacker ignores its own negative Attack or Sp. Atk stages. If Ultra Ego deals the first opposing attack damage to that foe each turn, the entire move deals 40% less damage and ignores the attacker's positive Attack or Sp. Atk stages. Bewitched Woods, Haunted and Holy Field disable this rivalry.",
+		"shortDesc": "Bypasses abilities. Foe hits raise Atk/SpA twice per entry. Deal damage to heal 1/16 once a turn.",
 		"rating": 3,
 		"flags": {},
 		"isNonstandard": null,
@@ -146562,7 +146547,7 @@ Object.assign(CUSTOM_ABILITY_UPDATES, {
 		"name": "Unleashed Ego",
 		"num": 10287,
 		"gen": 9,
-		"desc": "Ultra Ego + Levitate + Raging Storm. Airborne unless grounded. Survive a direct hit from a foe to gain +1 Attack and Sp. Atk (up to +2 each). Skip the next turn, then the next hit you survive can give the second boost. Switching out resets the two-boost limit. Once per turn, heal 1/16 max HP after surviving a move that deals direct damage to or from a foe. On Ashen Beach and Fairy Tale, the first qualifying physical and special hits also give +1 Defense and Sp. Def respectively. Royal Decree or Empress enables 1.3x power (except against Battle Bond) and 0.7x incoming damage unless Neutralization is active. Bewitched Woods, Haunted and Holy fields disable Ultra Ego effects. Raging Storm bypasses abilities, screens, Substitute and defensive stat stages; +1 critical-hit ratio. Attack KOs splash 60% of the recorded hit damage onto remaining foes. Incoming priority damage is halved. Immune to hail; cannot be suppressed. Ultra Ego cannot bypass active Ultra Instinct, including as part of another ability. Against an Ultra Instinct foe, the attacker ignores its own negative Attack or Sp. Atk stages. If Ultra Ego deals the first opposing attack damage to that foe each turn, the entire move deals 40% less damage and ignores the attacker's positive Attack or Sp. Atk stages. Bewitched Woods, Haunted and Holy Field disable this rivalry.",
+		"desc": "Ultra Ego + Levitate + Raging Storm. Airborne unless grounded. Survive a direct hit from a foe to gain +1 Attack and Sp. Atk (up to +2 each). Skip the next turn, then the next hit you survive can give the second boost. Switching out resets the two-boost limit. Once per turn, heal 1/16 max HP after dealing direct damage to a foe and surviving. On Ashen Beach and Fairy Tale, the first hit survived per entry also gives +1 Defense if physical or +1 Sp. Def if special. Royal Decree or Empress enables 1.3x power (except against Battle Bond) and 0.7x incoming damage unless Neutralization is active. Bewitched Woods, Haunted and Holy fields disable Ultra Ego effects. Raging Storm bypasses abilities, screens, Substitute and defensive stat stages; +1 critical-hit ratio. Attack KOs splash 60% of the recorded hit damage onto remaining foes. Incoming priority damage is halved. Immune to hail; cannot be suppressed. Ultra Ego cannot bypass active Ultra Instinct, including as part of another ability. Against an Ultra Instinct foe, the attacker ignores its own negative Attack or Sp. Atk stages. If Ultra Ego deals the first opposing attack damage to that foe each turn, the entire move deals 40% less damage and ignores the attacker's positive Attack or Sp. Atk stages. Bewitched Woods, Haunted and Holy Field disable this rivalry.",
 		"shortDesc": "Ultra Ego boosts/healing; airborne; bypasses defenses; KO splash.",
 		"rating": 5,
 		"flags": {
@@ -147773,7 +147758,7 @@ const CUSTOM_ABILITY_COMPONENT_OVERRIDES: {[id: string]: readonly ID[]} = {
 	forestsurge: ['proficient' as ID],
 
 	fallenstar: ['moldbreaker' as ID, 'dualwield' as ID, 'selfsufficient' as ID, 'proficient' as ID],
-	burningego: ['proficient' as ID],
+	heartofthefurnace: ['proficient' as ID],
 	queensguard: ['contrary' as ID, 'shedskin' as ID, 'intimidate' as ID, 'infiltrator' as ID, 'proficient' as ID],
 	exalt: ['defiant' as ID, 'sharpness' as ID],
 	emperorsresolve: ['swiftswim' as ID, 'competitive' as ID],
@@ -148758,12 +148743,6 @@ Object.assign(CUSTOM_ABILITY_COMPONENT_OVERRIDES, {
 		"whitesmoke",
 		"moldbreaker",
 		"proficient",
-	],
-	"burningego": [
-		"proficient",
-		"ultraego",
-		"flamebody",
-		"magmaarmor",
 	],
 	"burningspirit": [
 		"selfsufficient",
@@ -158790,8 +158769,8 @@ Object.assign(CUSTOM_MOVE_UPDATES, {
 			"adaptivecategory": 1,
 			"megasignature": 1,
 		},
-		"desc": "Uses the higher of the user's Attack and Sp. Atk. Power scales with relative weight. Minimum 70 BP, or 100 BP when Forge is ready.",
-		"shortDesc": "Adaptive. Power scales with relative weight. Minimum 70 BP, or 100 BP when Forge is ready.",
+		"desc": "Uses the higher of the user's Attack and Sp. Atk. Power scales with relative weight. Minimum 70 BP, or 100 BP when Meltdown is ready.",
+		"shortDesc": "Adaptive. Power scales with relative weight. Minimum 70 BP, or 100 BP when Meltdown is ready.",
 		"hasSheerForceBoost": false,
 	},
 	"furnacejet": {
@@ -178690,9 +178669,6 @@ Object.assign(CUSTOM_ABILITY_COMPONENT_OVERRIDES, {
 		"unboundblaze",
 		"levitate",
 	],
-	"burningego": [
-		"magmaarmor",
-	],
 	"burningquake": [
 		"superluck",
 	],
@@ -179485,6 +179461,9 @@ Object.assign(CUSTOM_ABILITY_COMPONENT_OVERRIDES, {
 		"healer",
 	],
 	"heartcurrent": [],
+	"heartofthefurnace": [
+		"flamebody",
+	],
 	"heatcoil": [
 		"speedboost",
 		"flamebody",
@@ -181968,9 +181947,6 @@ const SERVER_ABILITY_COMPONENTS: {[id: string]: readonly string[]} = {
 		"unboundblaze",
 		"levitate",
 	],
-	"burningego": [
-		"magmaarmor",
-	],
 	"burningquake": [
 		"superluck",
 	],
@@ -182763,6 +182739,9 @@ const SERVER_ABILITY_COMPONENTS: {[id: string]: readonly string[]} = {
 		"healer",
 	],
 	"heartcurrent": [],
+	"heartofthefurnace": [
+		"flamebody",
+	],
 	"heatcoil": [
 		"speedboost",
 		"flamebody",
@@ -205316,7 +205295,17 @@ const ABILITY_GUIDES: Record<string, {summary: string, points?: string[]}> = {
 		"summary": "Ignores abilities. Surviving hits can raise both offenses twice per entry.",
 		"points": [
 			"Survive a direct hit to gain +1 Attack and Sp. Atk. Skip the next turn before another hit can boost you.",
-			"Once per turn, deal or take direct attack damage and survive to recover 1/16 HP.",
+			"Once per turn, deal direct damage to a foe and survive to recover 1/16 HP.",
+			"On Ashen Beach or Fairy Tale, the first hit survived per entry raises Defense if physical or Sp. Def if special.",
+		],
+	},
+	"heartofthefurnace": {
+		"summary": "Flame Body. Fire and Fighting hits build Heat. Fighting hits burned foes 10% harder.",
+		"points": [
+			"◆ Heat 1/2 → ◆ Meltdown → ◇ Cooling. Gain 1 Heat per foe damaged per move. Switching saves Heat.",
+			"At 1 Heat, recoil is halved. At 2, recoil stops and Furnace Crash has at least 100 BP.",
+			"Meltdown burns one foe on the next Fire or Fighting hit. If already burned, it loses its screens and 1 Defense stage instead.",
+			"Cooling pauses Heat and doubles Flame Body chances until the end of the next turn.",
 		],
 	},
 	"ultrainstinct": {
@@ -207490,7 +207479,7 @@ const Dex = new class implements ModdedDex {
 			plasmaeruption: 'Plasma', razorcurrent: 'Bloodwake', calderacore: 'Caldera', heavenlychorus: 'Chorus',
 			astralwitchcraft: 'Hex', ironwill: 'Iron Pressure', shadowcurrent: 'Mist', wrathshield: 'Bastion',
 			alchemistsurge: 'Ward', alchemistsight: 'Fracture', tremor: 'Seismic', shogunstance: 'Iai',
-			omenedge: 'Ill Omen', doomwarning: 'Ill Omen', burningego: 'Forge', skytyrant: 'Jetstream',
+			omenedge: 'Ill Omen', doomwarning: 'Ill Omen', heartofthefurnace: 'Heat', skytyrant: 'Jetstream',
 			verdantdrake: 'Canopy', blazingtempo: 'Footwork', ragingcurrent: 'Levee', draconicforce: 'Lockjaw',
 			bloomingsun: 'Shelter', solareruption: 'Brand', royalsun: 'Pride',
 			enviousshadow: 'Envy', voidcraft: 'Knell', wraithprocession: 'Lantern',
@@ -207503,6 +207492,7 @@ const Dex = new class implements ModdedDex {
 			stormcalling: 'Monsoon', desertshell: 'Sandwall', helios: 'Sunflare',
 			adaptivecore: 'Reboot', cursedmarionette: 'Grudge', dunecarver: 'Fault Line',
 		};
+		if (ability === 'heartofthefurnace' && stage === 2) return 'Meltdown';
 		if (ability === 'royalsun' && stage === 2) return 'High Noon';
 		return (labels[ability] || 'Pressure') + (stage === 2 ? ' ready' : ' 1/2');
 	}
@@ -211596,12 +211586,6 @@ const AUDITED_DESCRIPTION_COMPONENTS: {[id: string]: string[]} = {
 		"moldbreaker",
 	],
 	"duskdrive": ["keeneye", "ultraego"],
-	"burningego": [
-		"flamebody",
-		"magmaarmor",
-		"proficient",
-		"ultraego",
-	],
 	"vesselofruin": [],
 	"victorystar": [],
 	"vitalspirit": [],

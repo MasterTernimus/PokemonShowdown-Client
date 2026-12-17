@@ -3008,6 +3008,7 @@ class BattleTooltips {
 		if ((move.flags as any).kick && !value.abilityModify(1.4, 'Striker')) value.abilityModify(1.4, 'Long Stride');
 		if (moveType === 'Grass' || move.flags.slicing) value.abilityModify(1.3, 'Canopy Mastery');
 		const attackTypes: readonly string[] = fieldPower?.result.move.types ?? [moveType];
+		if (attackTypes.includes('Fighting') && target?.status === 'brn') value.abilityModify(1.1, 'Heart of the Furnace');
 		if (attackTypes.includes('Fire') && target?.status === 'brn' &&
 			target.side !== pokemon.side && target.side !== pokemon.side.ally) {
 			value.abilityModify(1.2, 'Furnace Hide');

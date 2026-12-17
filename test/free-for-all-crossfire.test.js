@@ -40,13 +40,13 @@ describe('FFA protection indicators', () => {
 		assert.match(sprite.getEffectTag('jetstreamready'), /2 turns of Tailwind/);
 		assert.match(sprite.getEffectTag('jetstreamready'), /ignores screens.*lower all foes.*ignore defensive boosts/);
 	});
-	it('shows Forge perks, release and Tempered Hide on the holder', () => {
+	it('shows Heat, Meltdown and Cooling on the holder', () => {
 		const battle = new Battle({debug: true, log: ['|gen|9', '|switch|p1a: Emboar|Emboar-Mega, L100|100/100',
 			'|switch|p2a: Mew|Mew, L100|100/100', '|-start|p1a: Emboar|Forge Charge']});
 		try {
 			battle.seekTurn(Infinity);
 			const holder = battle.getPokemon('p1a: Emboar');
-			for (const [id, label] of [['forgecharge', 'Forge Charge'], ['forgeready', 'Forge Ready'], ['temperedhide', 'Tempered Hide']]) {
+			for (const [id, label] of [['forgecharge', 'Forge Charge'], ['forgeready', 'Forge Ready'], ['furnacecooling', 'Furnace Cooling']]) {
 				if (id !== 'forgecharge') battle.runMinor(['-start', 'p1a: Emboar', label], {});
 				assert(holder.volatiles[id]);
 				assert(!battle.getPokemon('p2a: Mew').volatiles[id]);
@@ -57,19 +57,19 @@ describe('FFA protection indicators', () => {
 			battle.destroy();
 		}
 		const partial = sprite.getEffectTag('forgecharge');
-		assert.match(partial, /Half recoil and no forced switching/);
-		assert.match(partial, /Switching saves charges/);
+		assert.match(partial, /Half recoil/);
+		assert.match(partial, /Switching saves Heat/);
 		const ready = sprite.getEffectTag('forgeready');
-		assert.match(ready, /No recoil or forced switching/);
+		assert.match(ready, /No recoil/);
 		for (const html of [partial, ready]) {
 			assert.match(html, /Furnace Crash has at least 100 BP/);
-			assert.match(html, /Atk, Def, Sp. Def and Speed/);
-			assert.match(html, /Tempered Hide.*30%/);
+			assert.match(html, /burns one foe/);
+			assert.match(html, /screens and 1 Defense stage/);
 		}
-		const hide = sprite.getEffectTag('temperedhide');
+		const hide = sprite.getEffectTag('furnacecooling');
 		assert.match(hide, /data-tooltip="pressure"/);
-		assert.match(hide, /30% less damage across all hits/);
-		assert.match(hide, /Forge pauses.*end of the following turn/);
+		assert.match(hide, /60% on contact, 100% on Volcanic/);
+		assert.match(hide, /Heat pauses.*end of the following turn/);
 	});
 	it('shows the Blessing meter and explains Verdict on the holder alone', () => {
 		for (const [id, label] of [['blessing1', 'Blessing 1/3'], ['blessing2', 'Blessing 2/3'], ['verdictready', 'Verdict Ready']]) {
