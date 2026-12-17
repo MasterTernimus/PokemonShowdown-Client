@@ -92903,7 +92903,7 @@ for (const [id, update] of Object.entries({
 			"Steel",
 		],
 		"passives": [
-			"swornduty",
+			"frisk",
 		],
 		"replaceAbilities": true,
 	},
@@ -94490,7 +94490,7 @@ for (const [id, update] of Object.entries({
 			"Dragon",
 		],
 		"passives": [
-			"selfsufficient",
+			"stickyhold",
 		],
 		"replaceAbilities": true,
 	},
@@ -98187,10 +98187,10 @@ for (const [id, update] of Object.entries({
 		"baseStats": {
 			"hp": 75,
 			"atk": 125,
-			"def": 65,
+			"def": 75,
 			"spa": 60,
 			"spd": 115,
-			"spe": 100,
+			"spe": 90,
 		},
 		"types": [
 			"Psychic",
@@ -98211,10 +98211,10 @@ for (const [id, update] of Object.entries({
 		"baseStats": {
 			"hp": 75,
 			"atk": 125,
-			"def": 65,
+			"def": 75,
 			"spa": 60,
 			"spd": 115,
-			"spe": 100,
+			"spe": 90,
 		},
 		"types": [
 			"Psychic",
@@ -98452,10 +98452,10 @@ for (const [id, update] of Object.entries({
 		"baseStats": {
 			"hp": 75,
 			"atk": 60,
-			"def": 65,
+			"def": 75,
 			"spa": 125,
 			"spd": 115,
-			"spe": 100,
+			"spe": 90,
 		},
 		"types": [
 			"Psychic",
@@ -98535,10 +98535,10 @@ for (const [id, update] of Object.entries({
 		},
 		"baseStats": {
 			"hp": 75,
-			"atk": 110,
+			"atk": 80,
 			"def": 80,
-			"spa": 175,
-			"spd": 160,
+			"spa": 155,
+			"spd": 130,
 			"spe": 120,
 		},
 		"types": [
@@ -112934,7 +112934,7 @@ for (const [id, update] of Object.entries({
 			"Fighting",
 		],
 		"passives": [
-			"regenerator",
+			"telepathy",
 		],
 		"replaceAbilities": true,
 	},
@@ -128147,7 +128147,6 @@ const CUSTOM_ABILITY_DISPLAY_COMPONENTS: {[id: string]: string[]} = {
 	"phalanxform": [
 		"hydrabond",
 		"friendguard",
-		"battlearmor",
 	],
 	"windchime": [
 		"armorize",
@@ -128165,7 +128164,6 @@ const CUSTOM_ABILITY_DISPLAY_COMPONENTS: {[id: string]: string[]} = {
 	"patternshift": [
 		"protean",
 		"shedskin",
-		"unaware",
 	],
 	"bonewarrior": [
 		"battlearmor",
@@ -128265,7 +128263,6 @@ const CUSTOM_ABILITY_DISPLAY_COMPONENTS: {[id: string]: string[]} = {
 		"bulletproof",
 		"roughskin",
 		"stalwart",
-		"selfsufficient",
 	],
 	"hardyskin": [
 		"dryskin",
@@ -128440,7 +128437,6 @@ const CUSTOM_ABILITY_DISPLAY_COMPONENTS: {[id: string]: string[]} = {
 	],
 	"alloycore": [
 		"magicguard",
-		"selfsufficient",
 		"stalwart",
 	],
 	"hellfireeclipse": [
@@ -128451,7 +128447,6 @@ const CUSTOM_ABILITY_DISPLAY_COMPONENTS: {[id: string]: string[]} = {
 	"sacrededge": [
 		"sharpness",
 		"dualwield",
-		"swornduty",
 		"divinefavor",
 	],
 	"omenedge": [
@@ -128573,7 +128568,6 @@ const CUSTOM_ABILITY_DISPLAY_COMPONENTS: {[id: string]: string[]} = {
 	],
 	"rimeknuckle": [
 		"ironfist",
-		"filter",
 		"icebody",
 	],
 	"streettyrant": [
@@ -128592,21 +128586,17 @@ const CUSTOM_ABILITY_DISPLAY_COMPONENTS: {[id: string]: string[]} = {
 	"mountainhunger": [
 		"sapsipper",
 		"thickfat",
-		"earlybird",
 	],
 	"irondominion": [
 		"pressure",
-		"swornduty",
 		"mirrorarmor",
 	],
 	"astralwatcher": [
 		"frisk",
 	],
 	"treasuretitan": [
-		"filter",
 		"eartheater",
 		"heavymetal",
-		"intimidate",
 	],
 	"ragingfists": [
 		"hydrabond",
@@ -128614,13 +128604,11 @@ const CUSTOM_ABILITY_DISPLAY_COMPONENTS: {[id: string]: string[]} = {
 	],
 	"warship": [
 		"swiftswim",
-		"solidrock",
 		"strongjaw",
 	],
 	"furnaceengine": [
 		"steamengine",
 		"flamebody",
-		"selfsufficient",
 		"solidrock",
 	],
 	"duneterror": [
@@ -128642,7 +128630,6 @@ const CUSTOM_ABILITY_DISPLAY_COMPONENTS: {[id: string]: string[]} = {
 	],
 	"bakedbliss": [
 		"wellbakedbody",
-		"thickfat",
 		"sweetveil",
 		"gluttony",
 		"ripen",
@@ -128659,7 +128646,6 @@ const CUSTOM_ABILITY_DISPLAY_COMPONENTS: {[id: string]: string[]} = {
 	"tidaljaw": [
 		"strongjaw",
 		"swiftswim",
-		"filter",
 	],
 	"dryskin": [],
 	"sacredpower": [
@@ -128733,7 +128719,6 @@ const CUSTOM_ABILITY_DISPLAY_COMPONENTS: {[id: string]: string[]} = {
 	],
 	"truedevotion": [
 		"prankster",
-		"serenegrace",
 		"technician",
 	],
 	"ancientbloom": [
@@ -128754,7 +128739,7 @@ const CUSTOM_ABILITY_DISPLAY_COMPONENTS: {[id: string]: string[]} = {
 	"fortressshell": [
 		"waterbarrage",
 		"stalwart",
-		"guardianpresence",
+		"friendguard",
 	],
 	"waterbarrage": [
 		"shellarmor",
@@ -128848,12 +128833,10 @@ const CUSTOM_ABILITY_DISPLAY_COMPONENTS: {[id: string]: string[]} = {
 	],
 	"sweetresonance": [
 		"hydrabond",
-		"selfsufficient",
 	],
 	"imperialmandate": [],
 	"phantombarrage": [
 		"clearbody",
-		"infiltrator",
 		"levitate",
 		"hydrabond",
 	],
@@ -128899,9 +128882,8 @@ const CUSTOM_ABILITY_DISPLAY_COMPONENTS: {[id: string]: string[]} = {
 	"imposter": [],
 	"infiltrator": [],
 	"burningcrown": [
-		"intimidate",
 		"unboundblaze",
-		"selfsufficient",
+		"levitate",
 	],
 	"unboundblaze": [
 		"dragonize",
@@ -129049,7 +129031,6 @@ const CUSTOM_ABILITY_DISPLAY_COMPONENTS: {[id: string]: string[]} = {
 	"prismarmor": [],
 	"ironwill": [
 		"prismarmor",
-		"selfsufficient",
 		"whiplash",
 	],
 	"proficient": [],
@@ -130842,7 +130823,6 @@ const CUSTOM_ABILITY_DISPLAY_COMPONENTS: {[id: string]: string[]} = {
 	"risingmarksman": [],
 	"grandstriker": [
 		"striker",
-		"defiant",
 		"risingstriker",
 	],
 	"grandrhythm": [
@@ -132115,9 +132095,6 @@ const CUSTOM_SHARED_PASSIVE_COMPONENTS: {[id: string]: readonly string[]} = {
 	"streettyrant": [
 		"shedskin",
 	],
-	"adaptivepower": [
-		"regenerator",
-	],
 	"stormcircuit": [
 		"elevate",
 	],
@@ -132172,9 +132149,6 @@ const CUSTOM_SHARED_PASSIVE_COMPONENTS: {[id: string]: readonly string[]} = {
 	"fluffyevo": [
 		"overcoat",
 	],
-	"irondominion": [
-		"swornduty",
-	],
 	"astralwatcher": [
 		"frisk",
 	],
@@ -132213,9 +132187,6 @@ const CUSTOM_SHARED_PASSIVE_COMPONENTS: {[id: string]: readonly string[]} = {
 	],
 	"phantombarrage": [
 		"levitate",
-	],
-	"sweetresonance": [
-		"selfsufficient",
 	],
 	"worldinashes": [
 		"infiltrator",
@@ -132579,7 +132550,7 @@ const CUSTOM_SHARED_PASSIVE_DESCRIPTIONS: {[id: string]: {passive: string; desc:
 		"desc": "On entry, lowers adjacent foes' Attack by 1 with normal Substitute and Intimidate protections. Moves ignore bypassable opposing abilities.",
 	},
 	"adaptivepower": {
-		"passive": "regenerator",
+		"passive": "telepathy",
 		"shortDesc": "Magic Guard + Huge Power.",
 		"desc": "Doubles Attack. Prevents indirect damage; HP costs, Pain Split, confusion and Struggle recoil still apply. Fairy Tale entry grants +1 Sp. Def.",
 	},
@@ -133192,8 +133163,8 @@ Object.assign(CUSTOM_ABILITY_UPDATES, {
 		"name": "Afterlife Gate",
 		"num": 11428,
 		"gen": 9,
-		"desc": "Once per turn after a whole special Ghost or Poison attack damages an opposing Pokemon's HP, curses one surviving active foe if it is not already cursed. This ability-sourced Curse deals 1/8 base max HP each turn and costs its user no HP. Once per turn, a foe knocked out by its own attack or its own Afterlife Gate Curse heals it for 1/8 max HP, only while it is alive and active. Other curses and unrelated knockouts do not qualify. Shadow Shield halves attack damage at full HP and prevents hail damage on Cold Eclipse.",
-		"shortDesc": "Special Ghost/Poison HP hits curse once per turn; own KOs heal; Shadow Shield.",
+		"desc": "At most once every two turns, after a whole special Ghost or Poison attack damages an opposing Pokemon's HP, curses one surviving active foe if it is not already cursed. This ability-sourced Curse deals 1/8 base max HP each turn and costs its user no HP. Once per turn, a foe knocked out by its own attack or its own Afterlife Gate Curse heals it for 1/8 max HP, only while it is alive and active. Other curses and unrelated knockouts do not qualify. Shadow Shield halves attack damage at full HP and prevents hail damage on Cold Eclipse.",
+		"shortDesc": "Shadow Shield. Special Ghost/Poison hits can curse every other turn. Own KOs heal.",
 		"rating": 4.5,
 		"flags": {},
 		"isNonstandard": null,
@@ -133288,8 +133259,8 @@ Object.assign(CUSTOM_ABILITY_UPDATES, {
 		"name": "Alloy Core",
 		"num": 10066,
 		"gen": 9,
-		"desc": "Prevents indirect damage; HP costs, Pain Split, confusion and Struggle recoil still apply. Heals 1/16 max HP each turn. Immune to sandstorm and hail damage. Moves cannot be redirected. On New World, Starlight Arena, Fairy Tale and Chessboard entry, gains +1 Sp. Atk.",
-		"shortDesc": "No indirect/weather damage; heals 1/16 HP per turn; moves ignore redirection.",
+		"desc": "Prevents indirect damage; HP costs, Pain Split, confusion and Struggle recoil still apply. Moves cannot be redirected. On New World, Starlight Arena, Fairy Tale and Chessboard entry, gains +1 Sp. Atk.",
+		"shortDesc": "Magic Guard + Stalwart.",
 		"rating": 4,
 		"flags": {
 			"breakable": 1,
@@ -133418,8 +133389,8 @@ Object.assign(CUSTOM_ABILITY_UPDATES, {
 		"name": "Apex Armor",
 		"num": 11090,
 		"gen": 9,
-		"desc": "It is immune to bullet, pulse, and all Mega Launcher-boosted moves and takes 20% less damage from attacks. Contact attackers lose 1/8 of their max HP. Moves cannot be redirected. On New World, Starlight Arena, Fairy Tale and Chessboard entry, gains +1 Sp. Atk. Heals 1/16 max HP each turn. Immune to sandstorm and hail damage. Blocks bullet/pulse moves, reduces attack damage by 20%, damages contact attackers by 1/8 max HP, and ignores redirection. Restores 1/16 max HP each turn and prevents hail and sandstorm damage.",
-		"shortDesc": "Blocks bullets, pulses and Mega Launcher-boosted moves; 20% less attack damage.",
+		"desc": "It is immune to bullet, pulse, and all Mega Launcher-boosted moves and takes 20% less damage from attacks. Contact attackers lose 1/8 of their max HP. Moves cannot be redirected. On New World, Starlight Arena, Fairy Tale and Chessboard entry, gains +1 Sp. Atk.",
+		"shortDesc": "Bulletproof + Stalwart. Contact attackers take Rough Skin damage.",
 		"rating": 4.5,
 		"flags": {
 			"breakable": 1,
@@ -133843,8 +133814,8 @@ Object.assign(CUSTOM_ABILITY_UPDATES, {
 		"name": "Aurora Resonance",
 		"num": 10049,
 		"gen": 9,
-		"desc": "Water and Ice attacks have 1.3x power while its side has Aurora Veil. Once per turn, damaging a foe with either type cures major status on itself and active allies. Includes G-Max Resonance; its newly created Veil strengthens subsequent attacks.",
-		"shortDesc": "Water/Ice hits cure its active side’s status. During Aurora Veil, those attacks gain 30% power.",
+		"desc": "Water and Ice attacks have 1.2x power while its side has Aurora Veil. Once per turn, damaging a foe with either type cures major status on itself and active allies. Includes G-Max Resonance; its newly created Veil strengthens subsequent attacks.",
+		"shortDesc": "Water/Ice hits cure the active team. Aurora Veil boosts those attacks by 20%.",
 		"rating": 4,
 		"flags": {},
 		"isNonstandard": null,
@@ -133909,8 +133880,8 @@ Object.assign(CUSTOM_ABILITY_UPDATES, {
 		"name": "Baked Bliss",
 		"num": 10062,
 		"gen": 9,
-		"desc": "Absorbs Fire moves for +2 Defense. Gains +1 Defense each turn on Burning, Superheated, Dragon's Den and Volcanic. Incoming Fire and Ice attacks use half the attacker's offensive stat. Immune to hail damage. Prevents sleep and Yawn for itself and allies, including Rest. Does not cure sleep. Berries normally eaten at 1/4 HP activate at 1/2 HP instead. Includes Ripen. Once per turn, eating a Berry repairs up to 1/32 max HP of a surviving Raid Barrier.",
-		"shortDesc": "Fire absorption, Thick Fat, Sweet Veil and Ripen. Berries repair the Raid Barrier.",
+		"desc": "Absorbs Fire moves for +2 Defense. Gains +1 Defense each turn on Burning, Superheated, Dragon's Den and Volcanic. Prevents sleep and Yawn for itself and allies, including Rest. Does not cure sleep. Berries normally eaten at 1/4 HP activate at 1/2 HP instead. Includes Ripen. Once per turn, eating a Berry repairs up to 1/32 max HP of a surviving Raid Barrier.",
+		"shortDesc": "Well-Baked Body, Sweet Veil, Gluttony and Ripen. Berries repair the Raid Barrier.",
 		"rating": 4,
 		"flags": {
 			"breakable": 1,
@@ -134472,8 +134443,8 @@ Object.assign(CUSTOM_ABILITY_UPDATES, {
 		"name": "Blazing Crown",
 		"num": 10023,
 		"gen": 9,
-		"desc": "On entry, lowers adjacent foes Attack by 1 under normal Intimidate rules. Blazing Monarch converts eligible Normal moves to Dragon with 1.2x power, or 1.5x on Dragon's Den and Fairy Tale. Crossing half HP from an attack raises Attack and Sp. Atk by one stage. On Dragon’s Den, its higher Attack or Sp. Atk rises by 1 on entry and by 2 on crossing half HP. Levitate grants normal airborne Ground and grounded-hazard protection. Has one 20% attack-damage reduction. New World, Cold Eclipse and Starlight Arena retain 1.5x move power. All moves have 1.1x accuracy.",
-		"shortDesc": "Intimidate + Blazing Monarch + Levitate; all moves have 1.1x accuracy.",
+		"desc": "Blazing Monarch converts eligible Normal moves to Dragon with 1.2x power, or 1.5x on Dragon's Den and Fairy Tale. Crossing half HP from an attack raises Attack and Sp. Atk by one stage. On Dragon’s Den, its higher Attack or Sp. Atk rises by 1 on entry and by 2 on crossing half HP. Levitate grants normal airborne Ground and grounded-hazard protection. Has one 20% attack-damage reduction. New World, Cold Eclipse and Starlight Arena retain 1.5x move power. All moves have 1.1x accuracy.",
+		"shortDesc": "Blazing Monarch + Levitate. Moves gain 10% accuracy.",
 		"rating": 4.5,
 		"flags": {
 			"breakable": 1,
@@ -136799,7 +136770,7 @@ Object.assign(CUSTOM_ABILITY_UPDATES, {
 		"name": "Expiration",
 		"num": 11980,
 		"gen": 9,
-		"desc": "Hydra Bond and Berserk. When Berserk activates, the next successful attack with standard Hydra Bond follow-ups hits at 100%, 50%, and 50% power. Switching clears the charge. Fairy attacks are neutral against the user’s Dark typing and still super effective against Dragon. Threefold Ruin Pressure: Dark or Dragon attacks build once per foe damaged per move. Switching banks progress. The first heals 1/16 HP. After two charges the next qualifying hit releases the effect. Break Reflect, Light Screen and Aurora Veil after damage and Taunt one surviving foe for 2 turns.",
+		"desc": "Hydra Bond and Berserk. When Berserk activates, the next successful attack with standard Hydra Bond follow-ups hits at 100%, 50%, and 50% power. Switching clears the charge. Threefold Ruin Pressure: Dark or Dragon attacks build once per foe damaged per move. Switching banks progress. The first heals 1/16 HP. After two charges the next qualifying hit releases the effect. Break Reflect, Light Screen and Aurora Veil after damage and Taunt one surviving foe for 2 turns.",
 		"shortDesc": "Hydra Bond + Berserk. Dark and Dragon hits build to break screens and Taunt.",
 		"rating": 5,
 		"flags": {},
@@ -137176,8 +137147,8 @@ Object.assign(CUSTOM_ABILITY_UPDATES, {
 		"name": "Tidal Crown",
 		"num": 10025,
 		"gen": 9,
-		"desc": "Rain Dish restores 1/16 max HP each turn in rain. Shell Armor prevents critical hits and reduces incoming attack damage by 20% outside its restricted fields, and all moves gain 10% accuracy. Shell Armor grants +1 Defense on Fairy Tale and Dragon’s Den entry and +2 Sp. Def after an opposing stat drop. Stalwart bypasses redirection and Substitute, and gives +1 Sp. Atk on New World, Starlight Arena, Fairy Tale or Chessboard entry. Guardian Presence boosts allies move power by 1.3x, or 1.5x on Haunted, Bewitched Woods, Holy and Psychic fields, and reduces their attack damage by 25%. During Electric Aura or Electric Terrain, Murkwater Surface, Water Surface, Underwater, Midnight Zone, Factory and Short-Circuit, redirects and absorbs Electric moves for +1 Attack and Sp. Atk. Fairy Tale, New World, Cold Eclipse and Starlight Arena grant +1 Defense and Sp. Def; the latter three grant 1.5x move power.",
-		"shortDesc": "Tidal Monarch + Stalwart + Guardian Presence; field bonuses and Electric absorption.",
+		"desc": "Rain Dish restores 1/16 max HP each turn in rain. Shell Armor prevents critical hits and reduces incoming attack damage by 20% outside its restricted fields, and all moves gain 10% accuracy. Shell Armor grants +1 Defense on Fairy Tale and Dragon’s Den entry and +2 Sp. Def after an opposing stat drop. Stalwart bypasses redirection and Substitute, and gives +1 Sp. Atk on New World, Starlight Arena, Fairy Tale or Chessboard entry. Friend Guard reduces damage to allies by 25%. During Electric Aura or Electric Terrain, Murkwater Surface, Water Surface, Underwater, Midnight Zone, Factory and Short-Circuit, redirects and absorbs Electric moves for +1 Attack and Sp. Atk. Fairy Tale, New World, Cold Eclipse and Starlight Arena grant +1 Defense and Sp. Def; the latter three grant 1.5x move power.",
+		"shortDesc": "Tidal Monarch + Stalwart + Friend Guard. Absorbs Electric on certain fields.",
 		"rating": 4.5,
 		"flags": {
 			"breakable": 1,
@@ -137434,8 +137405,8 @@ Object.assign(CUSTOM_ABILITY_UPDATES, {
 		"name": "Furnace Engine",
 		"num": 10056,
 		"gen": 9,
-		"desc": "Fire or Water HP hits give +6 Speed. Entry on Burning, Superheated or Volcanic gives +6 Speed; Dragon's Den, Volcanic and Infernal Eclipse give +1 Defense and Sp. Def. Midnight Zone entry makes it Water-type. Water Surface, Underwater and Volcanic give +1 Speed each turn. Contact attackers have a 30% burn chance, or 60% on Volcanic; this cannot burn on Cold Eclipse. Heals 1/16 max HP each turn. Takes 10% less attack damage, or 32.5% less from super-effective attacks. If it dealt Fire- or Rock-type move damage to opposing HP that turn, at the end of the turn opposing Pokemon take Fire-type damage equal to 1/16 max HP, blocked by Fire immunities. Only in Free-for-All does Fire type effectiveness scale this chip.",
-		"shortDesc": "Fire/Water hits: +6 Speed. Contact burns, recovery, damage reduction and Fire chip.",
+		"desc": "Fire or Water HP hits give +6 Speed. Entry on Burning, Superheated or Volcanic gives +6 Speed; Dragon's Den, Volcanic and Infernal Eclipse give +1 Defense and Sp. Def. Midnight Zone entry makes it Water-type. Water Surface, Underwater and Volcanic give +1 Speed each turn. Contact attackers have a 30% burn chance, or 60% on Volcanic; this cannot burn on Cold Eclipse. Takes 10% less attack damage, or 32.5% less from super-effective attacks. If it dealt Fire- or Rock-type move damage to opposing HP that turn, at the end of the turn opposing Pokemon take Fire-type damage equal to 1/16 max HP, blocked by Fire immunities. Only in Free-for-All does Fire type effectiveness scale this chip.",
+		"shortDesc": "Steam Engine (+6 Speed on Fire or Water hits), Flame Body, Solid Rock and Fire chip.",
 		"rating": 4,
 		"flags": {
 			"breakable": 1,
@@ -137756,8 +137727,8 @@ Object.assign(CUSTOM_ABILITY_UPDATES, {
 		"name": "Grand Marksman",
 		"num": 32508,
 		"gen": 9,
-		"desc": "Mega Launcher boosts pulse and bullet moves by 1.5x. Dual Wield grants its usual independent hits and power scaling. Water attacks gain 1.2x power. Once per switch-in, damaging a foe with Water grants +1 critical-hit stage until switching; shared with Rising Marksman.",
-		"shortDesc": "Mega Launcher + Dual Wield + Rising Marksman; Water power 1.2x.",
+		"desc": "Mega Launcher boosts pulse and bullet moves by 1.5x. Dual Wield grants its usual independent hits and power scaling. Once per switch-in, damaging a foe with Water grants +1 critical-hit stage until switching; shared with Rising Marksman.",
+		"shortDesc": "Mega Launcher + Dual Wield. First Water hit per entry raises critical-hit rate.",
 		"rating": 4,
 		"flags": {},
 		"isNonstandard": null,
@@ -137798,8 +137769,8 @@ Object.assign(CUSTOM_ABILITY_UPDATES, {
 		"name": "Grand Striker",
 		"num": 32506,
 		"gen": 9,
-		"desc": "Striker boosts kicks and G-Max Fireball by 1.4x. Defiant grants +2 Attack when an opponent lowers its stats. Once per switch-in, damaging a foe with Fire grants +1 Speed; shared with Rising Striker. The first G-Max Fireball each entry to damage a foe clears the user’s negative Attack stages after damage.",
-		"shortDesc": "Striker + Defiant + Rising Striker; G-Max Fireball also gains 1.4x power.",
+		"desc": "Striker boosts kicks and G-Max Fireball by 1.4x. Once per switch-in, damaging a foe with Fire grants +1 Speed; shared with Rising Striker. The first G-Max Fireball each entry to damage a foe clears the user’s negative Attack stages after damage.",
+		"shortDesc": "Striker + Rising Striker. G-Max Fireball gains 40% power.",
 		"rating": 4,
 		"flags": {},
 		"isNonstandard": null,
@@ -138191,8 +138162,8 @@ Object.assign(CUSTOM_ABILITY_UPDATES, {
 		"name": "Heavy Artillery",
 		"num": 10383,
 		"gen": 9,
-		"desc": "Reveals opposing Illusions on entry. Damaging pulse and bullet moves have double power and hit all foes in Doubles and Free-for-All. In Free-for-All, the designated primary target takes full damage and other foes take half their otherwise-calculated damage; protection or immunity of the primary does not promote another target. If no valid primary is supplied, the first active foe in side order is selected. Positive opposing pulse/bullet HP damage breaks that side's Reflect, Light Screen, Aurora Veil, Atlantis Wall and Arenite Wall. Starts Neutral with no defensive contribution. At the end of a turn without executing a damaging move, becomes Loaded: +1 effective Defense and Sp. Def stage. Any damaging move reaching execution becomes Fired before hit resolution: -1 effective Defense and Sp. Def stage, including misses, protection and immunity. Each state replaces the previous state and never stacks. Ordinary boosts remain separate; effective stages stay within -6 to +6. Status moves, charging, recharge and inability to act count as idle turns. Switching, Haze, Clear Smog, defensive stage replacement and ability replacement clear the state to Neutral. Simple and Contrary do not alter these contributions. Suppression pauses the contribution and prevents loading; an existing state still becomes Fired when attacking. No screen removal on Substitute-only damage or failed hits. Salvo Pressure: Pulse or bullet attacks build once per foe damaged per move. Switching banks progress. The first heals 1/16 HP. After two charges the next qualifying hit releases the effect. Lower the foe’s higher attacking stat by one stage and heal 1/8 HP. Counter Battery: Once per entry, surviving a super-effective hit from a foe immediately grants Loaded and readies Full Output, even during cooldown. Neither effect stacks. Includes Maximum Output and Inner Focus. Artillery uses its stronger 2x multiplier without stacking. Focus Blast becomes Granite Blast.",
-		"shortDesc": "Maximum Output. 2x pulse and bullet power. Counter Battery reloads on a weakness hit once per entry.",
+		"desc": "Reveals opposing Illusions on entry. Damaging pulse and bullet moves have 1.75x power (2x with Full Output) and hit all foes in Doubles and Free-for-All. In Free-for-All, the designated primary target takes full damage and other foes take half their otherwise-calculated damage; protection or immunity of the primary does not promote another target. If no valid primary is supplied, the first active foe in side order is selected. Positive opposing pulse/bullet HP damage breaks that side's Reflect, Light Screen, Aurora Veil, Atlantis Wall and Arenite Wall. Starts Neutral with no defensive contribution. At the end of a turn without executing a damaging move, becomes Loaded: +1 effective Defense and Sp. Def stage. Any damaging move reaching execution becomes Fired before hit resolution: -1 effective Defense and Sp. Def stage, including misses, protection and immunity. Each state replaces the previous state and never stacks. Ordinary boosts remain separate; effective stages stay within -6 to +6. Status moves, charging, recharge and inability to act count as idle turns. Switching, Haze, Clear Smog, defensive stage replacement and ability replacement clear the state to Neutral. Simple and Contrary do not alter these contributions. Suppression pauses the contribution and prevents loading; an existing state still becomes Fired when attacking. No screen removal on Substitute-only damage or failed hits. Salvo Pressure: Pulse or bullet attacks build once per foe damaged per move. Switching banks progress. The first heals 1/16 HP. After two charges the next qualifying hit releases the effect. Lower the foe’s higher attacking stat by one stage and heal 1/8 HP. Counter Battery: Once per entry, surviving a super-effective hit from a foe immediately grants Loaded and readies Full Output, even during cooldown. Neither effect stacks. Includes Maximum Output and Inner Focus. The two power bonuses do not stack. Focus Blast becomes Granite Blast.",
+		"shortDesc": "Pulse and bullet moves gain 1.75x power, or 2x with Full Output. Includes Counter Battery.",
 		"rating": 5,
 		"flags": {
 			"breakable": 1,
@@ -138890,8 +138861,8 @@ Object.assign(CUSTOM_ABILITY_UPDATES, {
 		"name": "Iron Dominion",
 		"num": 10051,
 		"gen": 9,
-		"desc": "On entry or G-Max activation, it activates Pressure and Mirror Armor's effects and heals its ally like Sworn Duty. Outside Cold Eclipse, its Defense and Sp. Def drop is attempted only once per opposing Pokemon per battle for each Pressure user. Switching, Transform and ability loss or regain do not reset that allowance; a blocked or reflected attempt spends it. Cold Eclipse retains repeatable -2 drops on entry and neither spends nor resets the ordinary allowance.",
-		"shortDesc": "Pressure + Mirror Armor. On entry or Gigantamax, heals its ally with Sworn Duty.",
+		"desc": "On entry or G-Max activation, it activates Pressure and Mirror Armor's effects. Outside Cold Eclipse, its Defense and Sp. Def drop is attempted only once per opposing Pokemon per battle for each Pressure user. Switching, Transform and ability loss or regain do not reset that allowance; a blocked or reflected attempt spends it. Cold Eclipse retains repeatable -2 drops on entry and neither spends nor resets the ordinary allowance.",
+		"shortDesc": "Pressure + Mirror Armor.",
 		"rating": 4,
 		"flags": {
 			"breakable": 1,
@@ -138966,8 +138937,8 @@ Object.assign(CUSTOM_ABILITY_UPDATES, {
 		"name": "Iron Will",
 		"num": 10204,
 		"gen": 9,
-		"desc": "Takes 20% less attack damage, plus a further 25% reduction against super-effective attacks or on Crystal Cavern and Dark Crystal Cavern (40% total). Defense and Sp. Def are 4/3x on Cold Eclipse, Dark Crystal Cavern and Rainbow. Heals 1/16 max HP each turn. Immune to sandstorm and hail damage. Raises the critical-hit rate by one stage; tail moves have 1.5x power. Surviving an opposing attack that damages its HP adds one Iron Pressure charge per move. A super-effective attack fills both charges. Gaining the first charge heals 1/16 max HP and anchors the holder against forced switching. Once full, damaging a foe with a Steel move or surviving another opposing attack at 1/4 max HP or less spends both charges to heal 1/8 max HP. Switching banks the charges.",
-		"shortDesc": "One hit anchors Steelix. At full pressure, a Steel hit or surviving at 1/4 HP heals 1/8 HP.",
+		"desc": "Takes 20% less attack damage, plus a further 25% reduction against super-effective attacks or on Crystal Cavern and Dark Crystal Cavern (40% total). Defense and Sp. Def are 4/3x on Cold Eclipse, Dark Crystal Cavern and Rainbow. Raises the critical-hit rate by one stage; tail moves have 1.5x power. Surviving an opposing attack that damages its HP adds one Iron Pressure charge per move. A super-effective attack fills both charges. Gaining the first charge heals 1/16 max HP and anchors the holder against forced switching. Once full, damaging a foe with a Steel move or surviving another opposing attack at 1/4 max HP or less spends both charges to heal 1/8 max HP. Switching banks the charges.",
+		"shortDesc": "Prism Armor + Whiplash. Iron Pressure anchors Steelix and heals on release.",
 		"rating": 4.5,
 		"flags": {},
 		"isNonstandard": null,
@@ -140325,8 +140296,8 @@ Object.assign(CUSTOM_ABILITY_UPDATES, {
 		"name": "Mountain Hunger",
 		"num": 10050,
 		"gen": 9,
-		"desc": "Absorbs Grass moves for +1 Attack and Sp. Atk; allied Grass moves also grant both boosts. Heals 1/8 max HP each turn on Forest and 1/16 on Grassy Field. Incoming Fire and Ice attacks use half the attacker's offensive stat. Immune to hail damage. Sleep lasts half as long, rounded down. Entering Fortress or Last Bastion restores the last eaten Berry if empty-handed.",
-		"shortDesc": "Sap Sipper + Thick Fat + Early Bird. Fortress restores a consumed Berry.",
+		"desc": "Absorbs Grass moves for +1 Attack and Sp. Atk; allied Grass moves also grant both boosts. Heals 1/8 max HP each turn on Forest and 1/16 on Grassy Field. Incoming Fire and Ice attacks use half the attacker's offensive stat. Immune to hail damage. Entering Fortress or Last Bastion restores the last eaten Berry if empty-handed.",
+		"shortDesc": "Sap Sipper + Thick Fat. Fortress restores a consumed Berry.",
 		"rating": 4,
 		"flags": {
 			"breakable": 1,
@@ -141067,8 +141038,8 @@ Object.assign(CUSTOM_ABILITY_UPDATES, {
 		"name": "Pattern Shift",
 		"num": 10281,
 		"gen": 9,
-		"desc": "Before using a move, changes to that move's type. Excludes reflected, delayed, Snatched and move-calling attacks; type-change restrictions still apply. At turn end, if statused, affected by a listed ailment, negatively boosted or at half HP or less, has a 50% chance to heal 1/4 max HP, cure status, clear negative stages and remove Attract, confusion, Curse, Disable, Encore, Heal Block, Leech Seed, Nightmare, Perish Song, Taunt, Torment and Yawn. On Dragon's Den, activation is guaranteed but only cures status and heals, then raises Speed and its higher attacking stat by 1 each and lowers both defenses by 1. Ignores target Defense/Sp. Def/evasion stages when attacking, and attacker Attack/Defense/Sp. Atk/accuracy stages when defending. Reveals opposing Illusions on entry.",
-		"shortDesc": "Changes type to match each eligible move; Dragon's Den changes the effect; reveals Illusions.",
+		"desc": "Before using a move, changes to that move's type. Excludes reflected, delayed, Snatched and move-calling attacks; type-change restrictions still apply. At turn end, if statused, affected by a listed ailment, negatively boosted or at half HP or less, has a 50% chance to heal 1/4 max HP, cure status, clear negative stages and remove Attract, confusion, Curse, Disable, Encore, Heal Block, Leech Seed, Nightmare, Perish Song, Taunt, Torment and Yawn. On Dragon's Den, activation is guaranteed but only cures status and heals, then raises Speed and its higher attacking stat by 1 each and lowers both defenses by 1.",
+		"shortDesc": "Protean + Shed Skin.",
 		"rating": 4.5,
 		"flags": {
 			"breakable": 1,
@@ -141302,8 +141273,8 @@ Object.assign(CUSTOM_ABILITY_UPDATES, {
 		"name": "Phalanx Form",
 		"num": 10284,
 		"gen": 9,
-		"desc": "Eligible single-target attacks hit three times. In singles and doubles, native variable multi-hit moves use their maximum hit count, keeping native per-hit accuracy and damage. Remaining native hits can continue into another living opposing active Pokemon after a KO at 70% damage. Excludes non-FFA spread, charge, delayed, Z/Max and extra-hit-barred moves. Follow-ups deal 30% damage, retargeting another living opposing active Pokemon after a KO. In FFA, single-target moves hit all foes at 1.3x power; spread moves hit all foes three times with 30% follow-ups. Full-power spread stays full power. Moves have 1.2x power on Dragon's Den. Allies take 25% less attack damage; this does not protect the holder. Prevents critical hits and takes 20% less attack damage. Gains +1 Defense on Fairy Tale entry and +2 Defense when a foe lowers its stats.Cannot be trapped. Formation Pressure: Fighting or Steel attacks build once per foe damaged per move. Switching banks progress. The first heals 1/16 HP. After two charges the next qualifying hit releases the effect. Set Reflect for 3 turns and clear the user’s Defense and Sp. Def drops.",
-		"shortDesc": "Hydra Bond + Friend Guard + Battle Armor. Fighting or Steel hits charge a 3-turn Reflect.",
+		"desc": "Eligible single-target attacks hit three times. In singles and doubles, native variable multi-hit moves use their maximum hit count, keeping native per-hit accuracy and damage. Remaining native hits can continue into another living opposing active Pokemon after a KO at 70% damage. Excludes non-FFA spread, charge, delayed, Z/Max and extra-hit-barred moves. Follow-ups deal 30% damage, retargeting another living opposing active Pokemon after a KO. In FFA, single-target moves hit all foes at 1.3x power; spread moves hit all foes three times with 30% follow-ups. Full-power spread stays full power. Moves have 1.2x power on Dragon's Den. Allies take 25% less attack damage; this does not protect the holder. Cannot be trapped. Formation Pressure: Fighting or Steel attacks build once per foe damaged per move. Switching banks progress. The first heals 1/16 HP. After two charges the next qualifying hit releases the effect. Set Reflect for 3 turns and clear the user’s Defense and Sp. Def drops.",
+		"shortDesc": "Hydra Bond + Friend Guard. Fighting or Steel hits charge a 3-turn Reflect.",
 		"rating": 4.5,
 		"flags": {},
 		"isNonstandard": null,
@@ -141312,8 +141283,8 @@ Object.assign(CUSTOM_ABILITY_UPDATES, {
 		"name": "Phantom Barrage",
 		"num": 10259,
 		"gen": 9,
-		"desc": "Prevents opposing stat drops. Moves bypass Substitute, Reflect, Light Screen, Aurora Veil, Safeguard and Mist. Airborne: immune to Ground attacks, Spikes, Toxic Spikes, Sticky Web and Arena Trap unless grounded. Thousand Arrows can still hit. Eligible single-target attacks hit three times. In singles and doubles, native variable multi-hit moves use their maximum hit count, keeping native per-hit accuracy and damage. Remaining native hits can continue into another living opposing active Pokemon after a KO at 70% damage. Excludes non-FFA spread, charge, delayed, Z/Max and extra-hit-barred moves. Follow-ups deal 30% damage, retargeting another living opposing active Pokemon after a KO. In FFA, single-target moves hit all foes at 1.3x power; spread moves hit all foes three times with 30% follow-ups. Full-power spread stays full power. Moves have 1.2x power on Dragon's Den. Dragon Darts and G-Max Spirit Volley use its higher offensive stat and gain 20% power from Hydra Bond instead of extra hits. Dragon Darts keeps its two-hit pattern; Spirit Volley keeps its full-power hit and weaker follow-up against another foe. In Free-for-All battles, Dragon Darts hits all opposing Pokemon twice.",
-		"shortDesc": "Blocks foe stat drops; bypasses screens/Substitute; extra hits, or 1.2x power for signature moves.",
+		"desc": "Prevents opposing stat drops. Airborne: immune to Ground attacks, Spikes, Toxic Spikes, Sticky Web and Arena Trap unless grounded. Thousand Arrows can still hit. Eligible single-target attacks hit three times. In singles and doubles, native variable multi-hit moves use their maximum hit count, keeping native per-hit accuracy and damage. Remaining native hits can continue into another living opposing active Pokemon after a KO at 70% damage. Excludes non-FFA spread, charge, delayed, Z/Max and extra-hit-barred moves. Follow-ups deal 30% damage, retargeting another living opposing active Pokemon after a KO. In FFA, single-target moves hit all foes at 1.3x power; spread moves hit all foes three times with 30% follow-ups. Full-power spread stays full power. Moves have 1.2x power on Dragon's Den. Dragon Darts and G-Max Spirit Volley use its higher offensive stat and gain 20% power from Hydra Bond instead of extra hits. Dragon Darts keeps its two-hit pattern; Spirit Volley keeps its full-power hit and weaker follow-up against another foe. In Free-for-All battles, Dragon Darts hits all opposing Pokemon twice.",
+		"shortDesc": "Clear Body + Levitate + Hydra Bond. Dragon Darts and Spirit Volley gain 20% power.",
 		"rating": 5,
 		"flags": {},
 		"isNonstandard": null,
@@ -142462,8 +142433,8 @@ Object.assign(CUSTOM_ABILITY_UPDATES, {
 		"name": "Relentless Hunt",
 		"num": 10003,
 		"gen": 9,
-		"desc": "Rough Skin. Damaging moves up to 60 base power gain +1 priority, or up to 80 on Cold Eclipse. Priority-boosted attacks gain 1.3x power in Cave, Fairy Tale, Volcanic, Crystal Cavern, Big Top, Rocky, Mountain, Snowy Mountain, New World and Dragon’s Den.",
-		"shortDesc": "Rough Skin. Low-power attacks gain +1 priority and field power boosts.",
+		"desc": "Rough Skin. Damaging moves up to 60 base power gain +1 priority, or up to 70 on Cold Eclipse. Priority-boosted attacks gain 1.3x power in Cave, Fairy Tale, Volcanic, Crystal Cavern, Big Top, Rocky, Mountain, Snowy Mountain, New World and Dragon’s Den.",
+		"shortDesc": "Rough Skin. +1 priority up to 60 BP, or 70 BP on Cold Eclipse.",
 		"rating": 4,
 		"flags": {},
 		"isNonstandard": null,
@@ -142720,8 +142691,8 @@ Object.assign(CUSTOM_ABILITY_UPDATES, {
 		"name": "Rime Knuckle",
 		"num": 10118,
 		"gen": 9,
-		"desc": "Takes 10% less attack damage, or 32.5% less from super-effective attacks. Punching moves have 1.4x power. Contact attackers have a 30% chance of frostbite. Heals 1/16 max HP each turn in hail or snow, or on Icy, Snowy Mountain and Cold Eclipse without those weathers; hail on Cold Eclipse heals 1/8 instead. Immune to hail damage. Damaging moves have a 20% chance to cause frostbite (40% on Icy or Snowy Field). KOs restore 1/8 max HP, or 1/4 against Mega, G-Max, Terastallized, Stellar or Z-Move item targets. Ice Body adds a 30% chance to frostbite contact attackers, hail immunity, and healing in hail/snow or on Icy, Snowy Mountain and Cold Eclipse fields. Healing is 1/16 max HP, or 1/8 in hail on Cold Eclipse.",
-		"shortDesc": "Frostbite chance; KO healing.",
+		"desc": "Punching moves have 1.4x power. Contact attackers have a 30% chance of frostbite. Heals 1/16 max HP each turn in hail or snow, or on Icy, Snowy Mountain and Cold Eclipse without those weathers; hail on Cold Eclipse heals 1/8 instead. Immune to hail damage. Damaging moves have a 20% chance to cause frostbite (40% on Icy or Snowy Field). KOs restore 1/8 max HP, or 1/4 against Mega, G-Max, Terastallized, Stellar or Z-Move item targets. Ice Body adds a 30% chance to frostbite contact attackers, hail immunity, and healing in hail/snow or on Icy, Snowy Mountain and Cold Eclipse fields. Healing is 1/16 max HP, or 1/8 in hail on Cold Eclipse.",
+		"shortDesc": "Iron Fist + Ice Body. Attacks can cause frostbite. KOs restore HP.",
 		"rating": 4,
 		"flags": {
 			"breakable": 1,
@@ -143160,8 +143131,8 @@ Object.assign(CUSTOM_ABILITY_UPDATES, {
 		"name": "Sacred Edge",
 		"num": 10101,
 		"gen": 9,
-		"desc": "Dual Wield. Entry heals adjacent allies by 1/4 HP (1/3 on Fairy Tale). Sharpness replaces the slicing multiplier while active. Inner Focus. Slices gain 20% power and ignore defensive boosts. Once each per entry, reduce the first super-effective attack by 25%, heal 1/4 HP when damage drops you below half HP, and cut a foe’s highest boost by one with a slice. Each earns a blessing, banked through switches. At three, the next slice that damages a foe gets 50% instead, bypasses screens, clears positive stages and heals 1/4 HP once per battle. Immutable and Divine Favor bypass each other’s personal damage guards. In FFAs, the second and third opposing players deal 50% and 70% less damage that turn.",
-		"shortDesc": "Divine Favor + Dual Wield. Heals adjacent allies on entry. Sharpness replaces the slice boost.",
+		"desc": "Dual Wield. Sharpness replaces the slicing multiplier while active. Inner Focus. Slices gain 20% power and ignore defensive boosts. Once each per entry, reduce the first super-effective attack by 25%, heal 1/4 HP when damage drops you below half HP, and cut a foe’s highest boost by one with a slice. Each earns a blessing, banked through switches. At three, the next slice that damages a foe gets 50% instead, bypasses screens, clears positive stages and heals 1/4 HP once per battle. Immutable and Divine Favor bypass each other’s personal damage guards. In FFAs, the second and third opposing players deal 50% and 70% less damage that turn.",
+		"shortDesc": "Dual Wield + Divine Favor. Sharpness replaces the slicing multiplier.",
 		"rating": 4,
 		"flags": {
 			"breakable": 1,
@@ -145868,8 +145839,8 @@ Object.assign(CUSTOM_ABILITY_UPDATES, {
 		"name": "Tidal Jaw",
 		"num": 10382,
 		"gen": 9,
-		"desc": "Biting moves have 1.5x power. Doubles Speed in rain or on Water Surface, Murkwater Surface, Underwater and Midnight Zone. Takes 10% less attack damage, or 32.5% less from super-effective attacks.",
-		"shortDesc": "Strong Jaw + Swift Swim + Filter.",
+		"desc": "Biting moves have 1.5x power. Doubles Speed in rain or on Water Surface, Murkwater Surface, Underwater and Midnight Zone.",
+		"shortDesc": "Strong Jaw + Swift Swim.",
 		"rating": 4.5,
 		"flags": {
 			"breakable": 1,
@@ -146185,8 +146156,8 @@ Object.assign(CUSTOM_ABILITY_UPDATES, {
 		"name": "Treasure Titan",
 		"num": 10053,
 		"gen": 9,
-		"desc": "Doubles weight and halves physical attack damage. Factory entry gives +1 Defense and -1 Speed. On entry, lowers adjacent foes' Attack by 1. Substitute and Intimidate protections still apply. Takes 25% less super-effective attack damage. Absorbs Ground moves from other Pokemon and heals 1/4 max HP. Copperajah-Gmax's weight-based moves have at least 120 power.",
-		"shortDesc": "Lowers foes' Attack; absorbs Ground; 25% less super-effective damage.",
+		"desc": "Doubles weight and halves physical attack damage. Factory entry gives +1 Defense and -1 Speed. Absorbs Ground moves from other Pokemon and heals 1/4 max HP. Copperajah-Gmax's weight-based moves have at least 120 power.",
+		"shortDesc": "Absorbs Ground for 1/4 HP. Weight-based moves have at least 120 power.",
 		"rating": 4,
 		"flags": {
 			"breakable": 1,
@@ -146267,8 +146238,8 @@ Object.assign(CUSTOM_ABILITY_UPDATES, {
 		"name": "True Devotion",
 		"num": 10379,
 		"gen": 9,
-		"desc": "Full local Prankster, Serene Grace and Technician. Status moves gain +1 priority with Prankster targeting rules and its Bewitched Woods exception. Doubles move secondary-effect chances up to 100%. Repeated Serene Grace applications do not multiply the same effect again. Moves with 60 or less effective base power (80 on Factory) gain Technician's 1.5x power boost, retaining its multi-hit interactions.",
-		"shortDesc": "Prankster + Serene Grace + Technician.",
+		"desc": "Full local Prankster and Technician. Status moves gain +1 priority with Prankster targeting rules and its Bewitched Woods exception. Moves with 60 or less effective base power (80 on Factory) gain Technician's 1.5x power boost, retaining its multi-hit interactions.",
+		"shortDesc": "Prankster + Technician.",
 		"rating": 5,
 		"flags": {},
 		"isNonstandard": null,
@@ -147185,8 +147156,8 @@ Object.assign(CUSTOM_ABILITY_UPDATES, {
 		"name": "War Ship",
 		"num": 10055,
 		"gen": 9,
-		"desc": "Doubles Speed in rain or on Water Surface, Murkwater Surface, Underwater and Midnight Zone. Takes 10% less attack damage, or 32.5% less from super-effective attacks. Biting moves have 1.5x power.",
-		"shortDesc": "Swift Swim + Solid Rock + Strong Jaw.",
+		"desc": "Doubles Speed in rain or on Water Surface, Murkwater Surface, Underwater and Midnight Zone. Biting moves have 1.5x power.",
+		"shortDesc": "Swift Swim + Strong Jaw.",
 		"rating": 4,
 		"flags": {
 			"breakable": 1,
@@ -178421,7 +178392,6 @@ Object.assign(CUSTOM_ABILITY_COMPONENT_OVERRIDES, {
 	"alleyambush": [],
 	"alloycore": [
 		"magicguard",
-		"selfsufficient",
 		"stalwart",
 	],
 	"amethystglow": [],
@@ -178451,7 +178421,6 @@ Object.assign(CUSTOM_ABILITY_COMPONENT_OVERRIDES, {
 		"bulletproof",
 		"roughskin",
 		"stalwart",
-		"selfsufficient",
 	],
 	"apexbond": [
 		"battlebond",
@@ -178566,7 +178535,6 @@ Object.assign(CUSTOM_ABILITY_COMPONENT_OVERRIDES, {
 	],
 	"bakedbliss": [
 		"wellbakedbody",
-		"thickfat",
 		"sweetveil",
 		"gluttony",
 		"ripen",
@@ -178687,7 +178655,6 @@ Object.assign(CUSTOM_ABILITY_COMPONENT_OVERRIDES, {
 	"buriedtrio": [],
 	"burnedtoweroath": [],
 	"burningcrown": [
-		"intimidate",
 		"unboundblaze",
 		"levitate",
 	],
@@ -179235,7 +179202,7 @@ Object.assign(CUSTOM_ABILITY_COMPONENT_OVERRIDES, {
 	"fortressshell": [
 		"waterbarrage",
 		"stalwart",
-		"guardianpresence",
+		"friendguard",
 	],
 	"fortunatewing": [
 		"superluck",
@@ -179300,7 +179267,6 @@ Object.assign(CUSTOM_ABILITY_COMPONENT_OVERRIDES, {
 	"furnaceengine": [
 		"steamengine",
 		"flamebody",
-		"selfsufficient",
 		"solidrock",
 	],
 	"furnaceheart": [
@@ -179402,7 +179368,6 @@ Object.assign(CUSTOM_ABILITY_COMPONENT_OVERRIDES, {
 	],
 	"grandstriker": [
 		"striker",
-		"defiant",
 		"risingstriker",
 	],
 	"graspingcurrent": [
@@ -179629,7 +179594,6 @@ Object.assign(CUSTOM_ABILITY_COMPONENT_OVERRIDES, {
 	],
 	"irondominion": [
 		"pressure",
-		"swornduty",
 		"mirrorarmor",
 	],
 	"ironfist": [],
@@ -179651,7 +179615,6 @@ Object.assign(CUSTOM_ABILITY_COMPONENT_OVERRIDES, {
 	],
 	"ironwill": [
 		"prismarmor",
-		"selfsufficient",
 		"whiplash",
 	],
 	"islandcurrent": [
@@ -179930,7 +179893,6 @@ Object.assign(CUSTOM_ABILITY_COMPONENT_OVERRIDES, {
 	"mountainhunger": [
 		"sapsipper",
 		"thickfat",
-		"earlybird",
 	],
 	"mountainrift": [
 		"shellarmor",
@@ -180080,7 +180042,6 @@ Object.assign(CUSTOM_ABILITY_COMPONENT_OVERRIDES, {
 	"patternshift": [
 		"protean",
 		"shedskin",
-		"unaware",
 	],
 	"pearlcurrent": [
 		"waterabsorb",
@@ -180140,11 +180101,9 @@ Object.assign(CUSTOM_ABILITY_COMPONENT_OVERRIDES, {
 	"phalanxform": [
 		"hydrabond",
 		"friendguard",
-		"battlearmor",
 	],
 	"phantombarrage": [
 		"clearbody",
-		"infiltrator",
 		"levitate",
 		"hydrabond",
 	],
@@ -180442,7 +180401,6 @@ Object.assign(CUSTOM_ABILITY_COMPONENT_OVERRIDES, {
 	],
 	"rimeknuckle": [
 		"ironfist",
-		"filter",
 		"icebody",
 	],
 	"rimemantle": [],
@@ -180543,7 +180501,6 @@ Object.assign(CUSTOM_ABILITY_COMPONENT_OVERRIDES, {
 	"sacrededge": [
 		"sharpness",
 		"dualwield",
-		"swornduty",
 		"divinefavor",
 	],
 	"sacredpower": [
@@ -181025,7 +180982,6 @@ Object.assign(CUSTOM_ABILITY_COMPONENT_OVERRIDES, {
 	],
 	"sweetresonance": [
 		"hydrabond",
-		"selfsufficient",
 	],
 	"sweetsanctuary": [
 		"stamina",
@@ -181106,7 +181062,6 @@ Object.assign(CUSTOM_ABILITY_COMPONENT_OVERRIDES, {
 	"tidaljaw": [
 		"strongjaw",
 		"swiftswim",
-		"filter",
 	],
 	"tidalmastery": [
 		"damp",
@@ -181177,10 +181132,8 @@ Object.assign(CUSTOM_ABILITY_COMPONENT_OVERRIDES, {
 	],
 	"transistor": [],
 	"treasuretitan": [
-		"filter",
 		"eartheater",
 		"heavymetal",
-		"intimidate",
 	],
 	"tremor": [
 		"resonanceforce",
@@ -181203,7 +181156,6 @@ Object.assign(CUSTOM_ABILITY_COMPONENT_OVERRIDES, {
 	"truant": [],
 	"truedevotion": [
 		"prankster",
-		"serenegrace",
 		"technician",
 	],
 	"truehydra": [
@@ -181424,7 +181376,6 @@ Object.assign(CUSTOM_ABILITY_COMPONENT_OVERRIDES, {
 	"wanderingspirit": [],
 	"warship": [
 		"swiftswim",
-		"solidrock",
 		"strongjaw",
 	],
 	"wastingsurge": [],
@@ -181695,7 +181646,6 @@ const SERVER_ABILITY_COMPONENTS: {[id: string]: readonly string[]} = {
 	"alleyambush": [],
 	"alloycore": [
 		"magicguard",
-		"selfsufficient",
 		"stalwart",
 	],
 	"amethystglow": [],
@@ -181725,7 +181675,6 @@ const SERVER_ABILITY_COMPONENTS: {[id: string]: readonly string[]} = {
 		"bulletproof",
 		"roughskin",
 		"stalwart",
-		"selfsufficient",
 	],
 	"apexbond": [
 		"battlebond",
@@ -181840,7 +181789,6 @@ const SERVER_ABILITY_COMPONENTS: {[id: string]: readonly string[]} = {
 	],
 	"bakedbliss": [
 		"wellbakedbody",
-		"thickfat",
 		"sweetveil",
 		"gluttony",
 		"ripen",
@@ -181961,7 +181909,6 @@ const SERVER_ABILITY_COMPONENTS: {[id: string]: readonly string[]} = {
 	"buriedtrio": [],
 	"burnedtoweroath": [],
 	"burningcrown": [
-		"intimidate",
 		"unboundblaze",
 		"levitate",
 	],
@@ -182509,7 +182456,7 @@ const SERVER_ABILITY_COMPONENTS: {[id: string]: readonly string[]} = {
 	"fortressshell": [
 		"waterbarrage",
 		"stalwart",
-		"guardianpresence",
+		"friendguard",
 	],
 	"fortunatewing": [
 		"superluck",
@@ -182574,7 +182521,6 @@ const SERVER_ABILITY_COMPONENTS: {[id: string]: readonly string[]} = {
 	"furnaceengine": [
 		"steamengine",
 		"flamebody",
-		"selfsufficient",
 		"solidrock",
 	],
 	"furnaceheart": [
@@ -182676,7 +182622,6 @@ const SERVER_ABILITY_COMPONENTS: {[id: string]: readonly string[]} = {
 	],
 	"grandstriker": [
 		"striker",
-		"defiant",
 		"risingstriker",
 	],
 	"graspingcurrent": [
@@ -182903,7 +182848,6 @@ const SERVER_ABILITY_COMPONENTS: {[id: string]: readonly string[]} = {
 	],
 	"irondominion": [
 		"pressure",
-		"swornduty",
 		"mirrorarmor",
 	],
 	"ironfist": [],
@@ -182925,7 +182869,6 @@ const SERVER_ABILITY_COMPONENTS: {[id: string]: readonly string[]} = {
 	],
 	"ironwill": [
 		"prismarmor",
-		"selfsufficient",
 		"whiplash",
 	],
 	"islandcurrent": [
@@ -183204,7 +183147,6 @@ const SERVER_ABILITY_COMPONENTS: {[id: string]: readonly string[]} = {
 	"mountainhunger": [
 		"sapsipper",
 		"thickfat",
-		"earlybird",
 	],
 	"mountainrift": [
 		"shellarmor",
@@ -183354,7 +183296,6 @@ const SERVER_ABILITY_COMPONENTS: {[id: string]: readonly string[]} = {
 	"patternshift": [
 		"protean",
 		"shedskin",
-		"unaware",
 	],
 	"pearlcurrent": [
 		"waterabsorb",
@@ -183414,11 +183355,9 @@ const SERVER_ABILITY_COMPONENTS: {[id: string]: readonly string[]} = {
 	"phalanxform": [
 		"hydrabond",
 		"friendguard",
-		"battlearmor",
 	],
 	"phantombarrage": [
 		"clearbody",
-		"infiltrator",
 		"levitate",
 		"hydrabond",
 	],
@@ -183716,7 +183655,6 @@ const SERVER_ABILITY_COMPONENTS: {[id: string]: readonly string[]} = {
 	],
 	"rimeknuckle": [
 		"ironfist",
-		"filter",
 		"icebody",
 	],
 	"rimemantle": [],
@@ -183817,7 +183755,6 @@ const SERVER_ABILITY_COMPONENTS: {[id: string]: readonly string[]} = {
 	"sacrededge": [
 		"sharpness",
 		"dualwield",
-		"swornduty",
 		"divinefavor",
 	],
 	"sacredpower": [
@@ -184299,7 +184236,6 @@ const SERVER_ABILITY_COMPONENTS: {[id: string]: readonly string[]} = {
 	],
 	"sweetresonance": [
 		"hydrabond",
-		"selfsufficient",
 	],
 	"sweetsanctuary": [
 		"stamina",
@@ -184380,7 +184316,6 @@ const SERVER_ABILITY_COMPONENTS: {[id: string]: readonly string[]} = {
 	"tidaljaw": [
 		"strongjaw",
 		"swiftswim",
-		"filter",
 	],
 	"tidalmastery": [
 		"damp",
@@ -184451,10 +184386,8 @@ const SERVER_ABILITY_COMPONENTS: {[id: string]: readonly string[]} = {
 	],
 	"transistor": [],
 	"treasuretitan": [
-		"filter",
 		"eartheater",
 		"heavymetal",
-		"intimidate",
 	],
 	"tremor": [
 		"resonanceforce",
@@ -184477,7 +184410,6 @@ const SERVER_ABILITY_COMPONENTS: {[id: string]: readonly string[]} = {
 	"truant": [],
 	"truedevotion": [
 		"prankster",
-		"serenegrace",
 		"technician",
 	],
 	"truehydra": [
@@ -184698,7 +184630,6 @@ const SERVER_ABILITY_COMPONENTS: {[id: string]: readonly string[]} = {
 	"wanderingspirit": [],
 	"warship": [
 		"swiftswim",
-		"solidrock",
 		"strongjaw",
 	],
 	"wastingsurge": [],
@@ -205141,7 +205072,7 @@ const ABILITY_GUIDES: Record<string, {summary: string, points?: string[]}> = {
 		"summary": "Technician. Blocks the first Sp. Atk drop from your own damaging move per entry.",
 	},
 	"heavyartillery": {
-		"summary": "Pulse and bullet attacks hit all foes at 2× power and break screens.",
+		"summary": "Pulse and bullet attacks hit all foes and break screens. Power is 1.75×, or 2× with Full Output.",
 		"points": [
 			"In FFA, the chosen foe takes full damage and the others take half.",
 			"Both defenses gain +1 after an idle turn or switch to −1 when attacking, even on a miss.",
@@ -205366,7 +205297,7 @@ const ABILITY_GUIDES: Record<string, {summary: string, points?: string[]}> = {
 		"summary": "Cuts a ranged hit by 40%. Your next attack bypasses screens and defensive boosts.",
 	},
 	"relentlesshunt": {
-		"summary": "Attacks up to 60 BP gain +1 priority. The limit is 80 BP on Cold Eclipse.",
+		"summary": "Attacks up to 60 BP gain +1 priority. The limit is 70 BP on Cold Eclipse.",
 		"points": [
 			"Only attacks boosted by this priority effect get 30% more power on eligible fields.",
 			"Rough Skin damages foes that make contact.",

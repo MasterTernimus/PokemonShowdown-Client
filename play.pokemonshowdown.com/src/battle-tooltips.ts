@@ -3018,7 +3018,7 @@ class BattleTooltips {
 		if (moveType === 'Psychic') value.abilityModify(1.2, 'Linked Minds');
 		if (move.category !== 'Status' && attackTypes.includes('Bug')) value.abilityModify(1.2, 'Cloak Weave');
 		if (moveType === 'Electric' && pokemon.volatiles.stormcharge) value.abilityModify(1.5, 'Storm Memory');
-		if (['Water', 'Ice'].includes(moveType) && pokemon.side.sideConditions.auroraveil) value.abilityModify(1.3, 'Aurora Resonance');
+		if (['Water', 'Ice'].includes(moveType) && pokemon.side.sideConditions.auroraveil) value.abilityModify(1.2, 'Aurora Resonance');
 		if (move.id === 'weatherball') value.abilityModify(1.3, 'Weather Weave');
 		if (['rapidspin', 'mortalspin', 'icespinner', 'gyroball', 'tripleaxel'].includes(move.id)) {
 			value.abilityModify(1.2, 'Cyclone Rhythm');
@@ -3028,7 +3028,7 @@ class BattleTooltips {
 			'Leviathan Wake');
 		}
 		if (move.type === 'Normal' && moveType !== 'Normal') value.abilityModify(1.2, 'Seasonal Stride');
-		if (move.category !== 'Status' && move.basePower <= (drillField === 'coldeclipseterrain' ? 80 : 60) &&
+		if (move.category !== 'Status' && move.basePower <= (drillField === 'coldeclipseterrain' ? 70 : 60) &&
 			value.tryAbility('Relentless Hunt')) {
 			const huntFields = [
 				'caveterrain', 'fairytaleterrain', 'volcanicterrain', 'crystalcavernterrain', 'bigtopterrain',

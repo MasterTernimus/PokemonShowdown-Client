@@ -12,7 +12,7 @@ describe('November 16 local roster and ability parity',()=>{
  it('shows exact components and preserves old-name lookup',()=>{
   assert.equal(Dex.abilities.get('Moon Veil').id,'voidpromise');
   assert.equal(Dex.abilities.get('Bloom Shelter').id,'verdanthospitality');
-  const expected={primalego:['hospitality','aromaveil'],verdanthospitality:['friendguard','naturalcure'],waterbarrage:['shellarmor','raindish'],siegelauncher:['waterbarrage','stalwart'],fortressshell:['waterbarrage','stalwart','guardianpresence'],prismscale:['friendguard','swiftswim'],pyrousdominion:['eartheater','limber']};
+  const expected={primalego:['hospitality','aromaveil'],verdanthospitality:['friendguard','naturalcure'],waterbarrage:['shellarmor','raindish'],siegelauncher:['waterbarrage','stalwart'],fortressshell:['waterbarrage','stalwart','friendguard'],prismscale:['friendguard','swiftswim'],pyrousdominion:['eartheater','limber']};
   for(const [id,parts] of Object.entries(expected))assert.deepEqual([...Dex.getAbilityDisplayComponents(id)],parts,id);
   assert(!Dex.getAbilityEffects('primalego').has('unaware'));
   assert(!Dex.getAbilityEffects('infernaldominion').has('fireward'));

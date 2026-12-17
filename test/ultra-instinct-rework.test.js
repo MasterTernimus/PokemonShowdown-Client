@@ -28,7 +28,7 @@ describe('Approved Ultra Instinct and Inferno Ascendant presentation',()=>{
   }
  });
  it('Relentless Hunt explains the single Cold Eclipse bonus and raised priority threshold',()=>{
-  const text=Dex.abilities.get('relentlesshunt').desc;assert(/up to 80 on Cold Eclipse/.test(text));assert(text.includes('Priority-boosted attacks'));
+  const text=Dex.abilities.get('relentlesshunt').desc;assert(/up to 70 on Cold Eclipse/.test(text));assert(text.includes('Priority-boosted attacks'));
  });
 });
 

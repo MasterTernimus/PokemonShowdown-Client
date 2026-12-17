@@ -2003,20 +2003,20 @@ function raidBadge(state: Record<string, string>, ffa: boolean) {
 	const phase = {ravager: 'Rampage', titan: 'Fortress', overlord: 'Dominion'}[role];
 	const final = {ravager: 'Cataclysm', titan: 'Last Bastion', overlord: 'Absolute Dominion'}[role];
 	const trait = {
-		ravager: 'G-Max signature deals 10% more. Attackers are marked through next turn. Ignore their positive defenses.',
+		ravager: 'First damaging attack each turn ignores marked foes’ positive defenses and gains 10% power if it is your signature. Attackers stay marked through next turn.',
 		titan: (meterValue('guard', 1) ? 'First super-effective attack this battle deals 10% less.' : 'Guard spent for this battle.') +
 			' During Fortress or Last Bastion, heal 1/32 HP at turn end if two or more foes damaged your HP.',
 		overlord: 'Secondary chances up to 50% are multiplied by 1.2. Inflicting a major status heals 1/32 HP once per turn.',
 	}[role];
 	const effect = {
-		ravager: 'Deal 10% more and heal 1/16 HP on a KO once per turn. Combined raid power caps at 1.2×.',
-		titan: 'Gain a barrier worth 8% of max HP. It blocks opposing stat drops until broken.',
+		ravager: 'First damaging attack each turn deals 10% more (20% for your signature) and heals 1/16 HP on a KO.',
+		titan: 'Gain a barrier worth 6.25% of max HP. It blocks opposing stat drops until broken.',
 		overlord: 'Clear enemy screens. Statused foes deal 10% less. Your signature lowers one foe’s higher offense once per awakening.',
 	}[role];
 	const enrage = {
-		ravager: 'Deal 20% more total and bypass screens. The first hit on a marked foe clears its positive stages.',
-		titan: 'Barrier rises to 12.5% of max HP. Clear status and harmful effects.',
-		overlord: 'Clear enemy boosts. Statused foes deal 15% less instead. The first signature hit blocks healing for two turns.',
+		ravager: 'First damaging attack each turn deals 20% more and bypasses screens. Clears a marked foe’s boosts once per enrage.',
+		titan: 'Barrier rises to 10% of max HP. Clear status and harmful effects.',
+		overlord: 'Clear enemy Attack and Sp. Atk boosts. Statused foes deal 15% less instead. The first signature hit blocks healing for two turns.',
 	}[role];
 	const label = active ? (enraged ? final : phase) : name;
 	const meter = active ? turns + 'T' : rest ? 'Rest ' + rest + 'T' : charge + '/3';
@@ -2059,7 +2059,7 @@ function projectionBadge(frames: number) {
 export class PokemonSprite extends Sprite {
 	// HTML strings are constructed from this table and stored back in it to cache them
 	protected static statusTable: {[id: string]: [string, 'good' | 'bad' | 'neutral'] | null | string} = {
-		raidmark: pressureBadge('ravager', '◆', 'Marked', 'The Ravager you hit ignores your positive defensive stages through the following turn.'),
+		raidmark: pressureBadge('ravager', '◆', 'Marked', 'Through next turn, the Ravager’s first damaging attack each turn ignores your positive defensive stages.'),
 		solarpledge: ['Solar ready', 'good'],
 		lunarpledge: ['Lunar shield', 'good'],
 		sirensveil:
@@ -2422,7 +2422,7 @@ export class PokemonSprite extends Sprite {
 			'Heat pauses until the end of the following turn. Flame Body doubles to 60% on contact, 100% on Volcanic. Cold Eclipse still prevents contact burns.', false),
 		fulloutput: pressureBadge('forge', '◆', 'Full Output',
 			'Next beam, pulse or blast gains 50% power. Granite Blast targets the lower defense. ' +
-			'The stronger artillery bonus takes precedence.', true),
+			'Heavy Artillery boosts pulse and bullet moves from 1.75× to 2×.', true),
 		skyfoldguard: pressureBadge('tide', '◈', 'Sky Fold',
 			'The first single-target non-contact hit deals 40% less damage.'),
 		distortedspace: pressureBadge('tide', '◇', 'Distorted Space',

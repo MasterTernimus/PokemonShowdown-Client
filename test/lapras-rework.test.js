@@ -42,9 +42,9 @@ describe('Lapras client rework',()=>{
  it('Aurora Resonance boosts Water/Ice during Veil and combines once with passive Liquid Voice',()=>{
   own.ability=own.baseAbility='Aurora Resonance';own.speciesForme='Lapras-Gmax';
   const water=Dex.moves.get('watergun').basePower;assert.equal(power('watergun'),water);
-  p.side.sideConditions.auroraveil=['Aurora Veil',1,5,5];assert.equal(power('watergun'),water*1.3);
+  p.side.sideConditions.auroraveil=['Aurora Veil',1,5,5];assert.equal(power('watergun'),water*1.2);
   const sound=Dex.moves.get('hypervoice'),value=new ModifiableValue(b,p,own),type=tips.getMoveType(sound,value)[0];assert.equal(type,'Water');
-  assert.equal(tips.getMoveBasePower(sound,type,new ModifiableValue(b,p,own),t).value,sound.basePower*1.2*1.3);
+  assert.equal(tips.getMoveBasePower(sound,type,new ModifiableValue(b,p,own),t).value,sound.basePower*1.2*1.2);
   p.volatiles.gastroacid=['gastroacid'];assert.equal(power('watergun'),water);
  });
  it('Storm Charge badge no longer promises draining or expenditure on a miss',()=>{

@@ -910,7 +910,7 @@ describe('Team Builder sprites', () => {
 		assert(!Dex.getAbilityEffects('atrocity').has('moldbreaker'));
 		assert(Dex.getAbilityEffects('ancientbloom').has('pollenbloom'));
 		assert.match(Dex.abilities.get('Fortress Shell').desc, /all moves gain 10% accuracy/i);
-		assert.match(Dex.abilities.get('Fortress Shell').desc, /reduces their attack damage by 25%/);
+		assert.match(Dex.abilities.get('Fortress Shell').desc, /reduces damage to allies by 25%/);
 		assert.match(Dex.abilities.get('Fortress Shell').shortDesc, /Stalwart/);
 		assert.match(Dex.abilities.get('Burning Crown').desc, /Normal moves to Dragon/);
 		assert.match(Dex.abilities.get('Burning Crown').desc, /one 20% attack-damage reduction/);

@@ -27,7 +27,7 @@ describe('Component-first Team Builder ability rows', () => {
    if (guide.points) assert(row.includes('data-guide="' + BattleLog.escapeHTML(guide.points.join('\n')) + '"'), id);
   }
   const artillery = Dex.abilities.get('heavyartillery');
-  assert(visible(artillery).includes('2× power'));
+  assert(visible(artillery).includes('1.75×, or 2× with Full Output'));
   assert(!visible(artillery).includes('designated primary target'));
   assert(search.renderAbilityRow(artillery, 0, 0).includes('designated primary target'));
   assert(visible(Dex.abilities.get('thundergod')).includes('1.5× power'));
