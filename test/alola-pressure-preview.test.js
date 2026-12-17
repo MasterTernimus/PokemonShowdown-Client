@@ -37,6 +37,9 @@ describe('Pressure and performer previews', () => {
 		assert.equal(Dex.getMegaMovePreviews(base, {species, ability:'No Ability'}).length, 0);
 	});
 	it('shows the specific meter when benched', () => {
+		assert.equal(Dex.getBankedPressureLabel({ability:'Unleashed Ego', bankedPressure:1}), 'Riptide 1/2');
+		assert.equal(Dex.getBankedPressureLabel({ability:'Unleashed Ego', bankedPressure:2}), 'Riptide ready');
+		assert.equal(Dex.getBankedPressureLabel({ability:'Envious Shadow', bankedPressure:2}), 'Envy ready');
 		assert.equal(Dex.getBankedPressureLabel({ability:'Adaptive Core', bankedPressure:2}), 'Reboot ready');
 		assert.equal(Dex.getBankedPressureLabel({ability:'Wooly Conductor', bankedPressure:1}), 'Tempest 1/2');
 	});

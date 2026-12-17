@@ -68,11 +68,11 @@ describe('Scoped Gen9 movepool removal export and ancestor search',()=>{
    assert.equal(search.getBaseResults().some(row => row[0] === 'move' && row[1] === move), allowed, species + '/' + move);
   }
  });
- it('keeps the unlisted regional branch and legitimate new cleric access',()=>{
+ it('keeps the unlisted regional branch and cleric restrictions',()=>{
   assert(!Dex.getGen9MoveRemovals('breloomrejuv').includes('barbbarrage'));
   assert(!raw.roserade.learnset.revivalblessing);
-  assert(raw.meowstic.learnset.revivalblessing);
-  assert(raw.meowsticf.learnset.revivalblessing);
+  assert(!raw.meowstic.learnset.revivalblessing);
+  assert(!raw.meowsticf.learnset.revivalblessing);
  });
  it('keeps Quiver Dance on Roselia while excluding it from both ordinary Roserade forms', () => {
   for (const [species, allowed] of [['roselia', true], ['roserade', false], ['roserademega', false]]) {

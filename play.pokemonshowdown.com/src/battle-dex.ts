@@ -88928,11 +88928,11 @@ for (const [id, update] of Object.entries({
 		},
 		"baseStats": {
 			"hp": 100,
-			"atk": 60,
-			"def": 105,
+			"atk": 55,
+			"def": 95,
 			"spa": 90,
-			"spd": 105,
-			"spe": 60,
+			"spd": 95,
+			"spe": 55,
 		},
 		"types": [
 			"Water",
@@ -89386,12 +89386,12 @@ for (const [id, update] of Object.entries({
 			"H": "Gale Bloom",
 		},
 		"baseStats": {
-			"hp": 80,
+			"hp": 75,
 			"atk": 50,
-			"def": 85,
-			"spa": 125,
+			"def": 75,
+			"spa": 115,
 			"spd": 75,
-			"spe": 115,
+			"spe": 105,
 		},
 		"types": [
 			"Psychic",
@@ -89410,11 +89410,11 @@ for (const [id, update] of Object.entries({
 		},
 		"baseStats": {
 			"hp": 65,
-			"atk": 110,
-			"def": 55,
+			"atk": 105,
+			"def": 50,
 			"spa": 45,
 			"spd": 80,
-			"spe": 120,
+			"spe": 110,
 		},
 		"types": [
 			"Bug",
@@ -89432,10 +89432,10 @@ for (const [id, update] of Object.entries({
 		"baseStats": {
 			"hp": 65,
 			"atk": 150,
-			"def": 75,
+			"def": 60,
 			"spa": 45,
 			"spd": 80,
-			"spe": 160,
+			"spe": 155,
 		},
 		"types": [
 			"Bug",
@@ -91677,12 +91677,12 @@ for (const [id, update] of Object.entries({
 			"H": "Opportunist",
 		},
 		"baseStats": {
-			"hp": 86,
-			"atk": 72,
-			"def": 65,
-			"spa": 107,
+			"hp": 80,
+			"atk": 70,
+			"def": 60,
+			"spa": 105,
 			"spd": 65,
-			"spe": 116,
+			"spe": 110,
 		},
 		"types": [
 			"Normal",
@@ -92778,11 +92778,11 @@ for (const [id, update] of Object.entries({
 			"H": "Lightning Rod",
 		},
 		"baseStats": {
-			"hp": 95,
+			"hp": 85,
 			"atk": 55,
 			"def": 100,
-			"spa": 120,
-			"spd": 130,
+			"spa": 105,
+			"spd": 120,
 			"spe": 30,
 		},
 		"types": [
@@ -92801,11 +92801,11 @@ for (const [id, update] of Object.entries({
 			"H": "Lightning Rod",
 		},
 		"baseStats": {
-			"hp": 95,
+			"hp": 85,
 			"atk": 55,
 			"def": 100,
-			"spa": 120,
-			"spd": 130,
+			"spa": 105,
+			"spd": 120,
 			"spe": 30,
 		},
 		"types": [
@@ -92846,11 +92846,11 @@ for (const [id, update] of Object.entries({
 			"H": "Lightning Rod",
 		},
 		"baseStats": {
-			"hp": 95,
+			"hp": 85,
 			"atk": 55,
 			"def": 100,
-			"spa": 120,
-			"spd": 130,
+			"spa": 105,
+			"spd": 120,
 			"spe": 30,
 		},
 		"types": [
@@ -93653,7 +93653,7 @@ for (const [id, update] of Object.entries({
 	},
 	"darkraimega": {
 		"abilities": {
-			"0": "Dark Aura",
+			"0": "Nightmare Realm",
 		},
 		"baseStats": {
 			"hp": 70,
@@ -93667,7 +93667,7 @@ for (const [id, update] of Object.entries({
 			"Dark",
 		],
 		"passives": [
-			"earlybird",
+			"baddreams",
 		],
 		"replaceAbilities": true,
 	},
@@ -94395,12 +94395,12 @@ for (const [id, update] of Object.entries({
 			"H": "Fur Coat",
 		},
 		"baseStats": {
-			"hp": 95,
+			"hp": 90,
 			"atk": 56,
-			"def": 98,
+			"def": 90,
 			"spa": 50,
-			"spd": 98,
-			"spe": 83,
+			"spd": 90,
+			"spe": 79,
 		},
 		"types": [
 			"Normal",
@@ -95657,15 +95657,15 @@ for (const [id, update] of Object.entries({
 		"abilities": {
 			"0": "Night Forager",
 			"1": "Unaware",
-			"H": "Toxic Cocoon",
+			"H": "Shield Dust",
 		},
 		"baseStats": {
-			"hp": 90,
+			"hp": 85,
 			"atk": 50,
-			"def": 90,
-			"spa": 80,
-			"spd": 130,
-			"spe": 90,
+			"def": 85,
+			"spa": 75,
+			"spd": 115,
+			"spe": 80,
 		},
 		"types": [
 			"Bug",
@@ -98137,15 +98137,15 @@ for (const [id, update] of Object.entries({
 		"abilities": {
 			"0": "Spring Fur",
 			"1": "Simple",
-			"H": "Variety Rush",
+			"H": "Frisk",
 		},
 		"baseStats": {
-			"hp": 95,
-			"atk": 115,
-			"def": 80,
+			"hp": 90,
+			"atk": 105,
+			"def": 70,
 			"spa": 45,
-			"spd": 80,
-			"spe": 115,
+			"spd": 75,
+			"spe": 105,
 		},
 		"types": [
 			"Normal",
@@ -101035,7 +101035,7 @@ for (const [id, update] of Object.entries({
 			"Fairy",
 		],
 		"passives": [
-			"healingmirror",
+			"magicbounce",
 		],
 		"replaceAbilities": true,
 	},
@@ -102917,11 +102917,11 @@ for (const [id, update] of Object.entries({
 			"S": "Adaptive Cycle",
 		},
 		"baseStats": {
-			"hp": 90,
-			"atk": 115,
-			"def": 90,
+			"hp": 85,
+			"atk": 105,
+			"def": 85,
 			"spa": 50,
-			"spd": 135,
+			"spd": 125,
 			"spe": 50,
 		},
 		"types": [
@@ -105193,11 +105193,11 @@ for (const [id, update] of Object.entries({
 			"H": "Evaporate",
 		},
 		"baseStats": {
-			"hp": 95,
+			"hp": 90,
 			"atk": 50,
-			"def": 145,
-			"spa": 115,
-			"spd": 105,
+			"def": 135,
+			"spa": 110,
+			"spd": 95,
 			"spe": 30,
 		},
 		"types": [
@@ -106036,8 +106036,8 @@ for (const [id, update] of Object.entries({
 			"H": "Apophyll Mind",
 		},
 		"baseStats": {
-			"hp": 80,
-			"atk": 100,
+			"hp": 75,
+			"atk": 85,
 			"def": 75,
 			"spa": 60,
 			"spd": 75,
@@ -106057,10 +106057,10 @@ for (const [id, update] of Object.entries({
 			"0": "Enlightenment",
 		},
 		"baseStats": {
-			"hp": 80,
+			"hp": 75,
 			"atk": 100,
-			"def": 100,
-			"spa": 95,
+			"def": 95,
+			"spa": 85,
 			"spd": 85,
 			"spe": 110,
 		},
@@ -106642,7 +106642,7 @@ for (const [id, update] of Object.entries({
 			"Fighting",
 		],
 		"passives": [
-			"absolutepressure",
+			"psychicpressure",
 		],
 		"replaceAbilities": true,
 	},
@@ -106662,7 +106662,7 @@ for (const [id, update] of Object.entries({
 			"Psychic",
 		],
 		"passives": [
-			"absolutepressure",
+			"psychicpressure",
 		],
 		"replaceAbilities": true,
 	},
@@ -106758,12 +106758,12 @@ for (const [id, update] of Object.entries({
 			"S": "Cornered Instinct",
 		},
 		"baseStats": {
-			"hp": 90,
-			"atk": 115,
-			"def": 80,
+			"hp": 85,
+			"atk": 105,
+			"def": 75,
 			"spa": 75,
-			"spd": 80,
-			"spe": 110,
+			"spd": 75,
+			"spe": 100,
 		},
 		"types": [
 			"Dark",
@@ -106782,12 +106782,12 @@ for (const [id, update] of Object.entries({
 			"S": "Cornered Instinct",
 		},
 		"baseStats": {
-			"hp": 90,
-			"atk": 115,
-			"def": 80,
+			"hp": 85,
+			"atk": 105,
+			"def": 75,
 			"spa": 75,
-			"spd": 80,
-			"spe": 110,
+			"spd": 75,
+			"spe": 100,
 		},
 		"types": [
 			"Dark",
@@ -106806,12 +106806,12 @@ for (const [id, update] of Object.entries({
 			"S": "Cornered Instinct",
 		},
 		"baseStats": {
-			"hp": 90,
-			"atk": 115,
-			"def": 80,
+			"hp": 85,
+			"atk": 105,
+			"def": 75,
 			"spa": 75,
-			"spd": 80,
-			"spe": 110,
+			"spd": 75,
+			"spe": 100,
 		},
 		"types": [
 			"Dark",
@@ -106827,12 +106827,12 @@ for (const [id, update] of Object.entries({
 			"0": "Dread Dominion",
 		},
 		"baseStats": {
-			"hp": 90,
-			"atk": 140,
-			"def": 105,
+			"hp": 85,
+			"atk": 130,
+			"def": 100,
 			"spa": 85,
-			"spd": 100,
-			"spe": 130,
+			"spd": 95,
+			"spe": 120,
 		},
 		"types": [
 			"Dark",
@@ -106848,12 +106848,12 @@ for (const [id, update] of Object.entries({
 			"0": "Dread Dominion",
 		},
 		"baseStats": {
-			"hp": 90,
-			"atk": 140,
-			"def": 105,
+			"hp": 85,
+			"atk": 130,
+			"def": 100,
 			"spa": 85,
-			"spd": 100,
-			"spe": 130,
+			"spd": 95,
+			"spe": 120,
 		},
 		"types": [
 			"Dark",
@@ -107671,9 +107671,9 @@ for (const [id, update] of Object.entries({
 			"hp": 80,
 			"atk": 60,
 			"def": 60,
-			"spa": 134,
+			"spa": 120,
 			"spd": 60,
-			"spe": 126,
+			"spe": 110,
 		},
 		"types": [
 			"Bug",
@@ -117903,15 +117903,15 @@ for (const [id, update] of Object.entries({
 		"abilities": {
 			"0": "Sun Reserve",
 			"1": "Solar Power",
-			"H": "Grassy Surge",
+			"H": "Chlorophyll",
 		},
 		"baseStats": {
-			"hp": 95,
-			"atk": 55,
-			"def": 75,
-			"spa": 125,
-			"spd": 90,
-			"spe": 30,
+			"hp": 90,
+			"atk": 60,
+			"def": 70,
+			"spa": 120,
+			"spd": 85,
+			"spe": 45,
 		},
 		"types": [
 			"Grass",
@@ -117927,12 +117927,12 @@ for (const [id, update] of Object.entries({
 			"0": "Solar Hydra",
 		},
 		"baseStats": {
-			"hp": 95,
+			"hp": 90,
 			"atk": 70,
-			"def": 105,
-			"spa": 155,
-			"spd": 115,
-			"spe": 30,
+			"def": 95,
+			"spa": 150,
+			"spd": 105,
+			"spe": 60,
 		},
 		"types": [
 			"Grass",
@@ -128198,7 +128198,6 @@ const CUSTOM_ABILITY_DISPLAY_COMPONENTS: {[id: string]: string[]} = {
 	"unleashedego": [
 		"ultraego",
 		"levitate",
-		"ragingstorm",
 	],
 	"joyride": [
 		"aerilate",
@@ -128233,6 +128232,7 @@ const CUSTOM_ABILITY_DISPLAY_COMPONENTS: {[id: string]: string[]} = {
 		"frisk",
 	],
 	"aurabreak": [],
+	"nightmarerealm": [],
 	"baddreams": [],
 	"ballfetch": [],
 	"battery": [],
@@ -128278,7 +128278,6 @@ const CUSTOM_ABILITY_DISPLAY_COMPONENTS: {[id: string]: string[]} = {
 	"chillingneigh": [],
 	"chlorophyll": [],
 	"solarhydra": [
-		"hydrabond",
 		"grassysurge",
 	],
 	"astralengine": [
@@ -128310,8 +128309,6 @@ const CUSTOM_ABILITY_DISPLAY_COMPONENTS: {[id: string]: string[]} = {
 	"crumblingshell": [],
 	"witheringshell": [
 		"crumblingshell",
-		"raindish",
-		"stickyhold",
 	],
 	"cudchew": [],
 	"curiousmedicine": [],
@@ -128485,7 +128482,6 @@ const CUSTOM_ABILITY_DISPLAY_COMPONENTS: {[id: string]: string[]} = {
 	"frostsovereign": [
 		"snowwarning",
 		"rimebark",
-		"filter",
 	],
 	"freezerburn": [
 		"slushrush",
@@ -128570,7 +128566,6 @@ const CUSTOM_ABILITY_DISPLAY_COMPONENTS: {[id: string]: string[]} = {
 	],
 	"mourningsnow": [
 		"snowwarning",
-		"icebody",
 		"misalignedstars",
 	],
 	"venombastion": [
@@ -128676,7 +128671,6 @@ const CUSTOM_ABILITY_DISPLAY_COMPONENTS: {[id: string]: string[]} = {
 	"enviousshadow": [
 		"voidveil",
 		"misalignedstars",
-		"skyfold",
 	],
 	"earlybird": [],
 	"eartheater": [],
@@ -128845,7 +128839,6 @@ const CUSTOM_ABILITY_DISPLAY_COMPONENTS: {[id: string]: string[]} = {
 	"hustle": [],
 	"dreaddominion": [
 		"hydrabond",
-		"moxie",
 		"intimidate",
 	],
 	"hydrabond": [],
@@ -128867,7 +128860,6 @@ const CUSTOM_ABILITY_DISPLAY_COMPONENTS: {[id: string]: string[]} = {
 	"astralcore": [
 		"starlens",
 		"misalignedstars",
-		"victorystar",
 	],
 	"divinemockery": [
 		"hydrabond",
@@ -130530,6 +130522,11 @@ const CUSTOM_ABILITY_DISPLAY_COMPONENTS: {[id: string]: string[]} = {
 		"insomnia",
 		"moldbreaker",
 	],
+	"psychicpressure": [
+		"pressure",
+		"innerfocus",
+		"insomnia",
+	],
 	"perfectedgenome": [
 		"adaptability",
 		"unnerve",
@@ -131335,6 +131332,11 @@ const CUSTOM_SIGNATURE_PASSIVE_COMPONENTS: {[id: string]: readonly string[]} = {
 	],
 	"giftofwill": [
 		"levitate",
+	],
+	"psychicpressure": [
+		"pressure",
+		"innerfocus",
+		"insomnia",
 	],
 	"absolutepressure": [
 		"pressure",
@@ -132278,8 +132280,8 @@ const CUSTOM_SHARED_PASSIVE_DESCRIPTIONS: {[id: string]: {passive: string; desc:
 	},
 	"witheringshell": {
 		"passive": "naturalrecovery",
-		"desc": "Physical HP hits set opposing Stealth Rock except on water fields. Heals 1/16 max HP in effective rain. Sticky Hold prevents other Pokemon from removing its item under the normal local rules.",
-		"shortDesc": "Crumbling Shell + Rain Dish + Sticky Hold.",
+		"desc": "Physical HP hits set opposing Stealth Rock except on water fields.",
+		"shortDesc": "Physical hits set Stealth Rock outside water fields.",
 	},
 	"razorreach": {
 		"passive": "keeneye",
@@ -132303,8 +132305,8 @@ const CUSTOM_SHARED_PASSIVE_DESCRIPTIONS: {[id: string]: {passive: string; desc:
 	},
 	"mourningsnow": {
 		"passive": "cursedbody",
-		"desc": "On entry, it summons Hail for 8 turns, and Aurora Veil used by it lasts 8 turns. During Hail or Snow, it heals 1/16 max HP each turn. Its damaging moves of any type gain an additional 30% chance to inflict frostbite, preserving their effects; this does not require weather. It is immune to Hail damage. In Free-for-All only, when another Pokemon faints, it restores 1/8 max HP, or 1/4 if the faint was caused by an Ice move, Hail, Snow, or Curse. Damaging hits disable the attacker's move when possible.",
-		"shortDesc": "Extended Hail/Veil; frostbite attacks; weather healing; FFA faint healing; guaranteed eligible Disable.",
+		"desc": "On entry, it summons Hail for 8 turns, and Aurora Veil used by it lasts 8 turns. Its damaging moves of any type gain an additional 30% chance to inflict frostbite, preserving their effects; this does not require weather. In Free-for-All only, when another Pokemon faints, it restores 1/8 max HP, or 1/4 if the faint was caused by an Ice move, Hail, Snow, or Curse. Damaging hits disable the attacker's move when possible.",
+		"shortDesc": "Extended Hail/Veil; frostbite attacks; FFA faint healing; guaranteed eligible Disable.",
 	},
 	"hydroelectric": {
 		"passive": "dryskin",
@@ -132353,7 +132355,7 @@ const CUSTOM_SHARED_PASSIVE_DESCRIPTIONS: {[id: string]: {passive: string; desc:
 	},
 	"ragingstorm": {
 		"passive": "battlearmor",
-		"desc": "Moves ignore bypassable opposing abilities. Attacks bypass Substitute, screens and defensive stat stages and gain +1 critical-hit stage. Takes half damage from priority attacks. Immune to hail damage. Move KOs damage remaining foes by 60% of the last damage dealt. Magic Guard prevents this splash damage. Cannot be suppressed.",
+		"desc": "Moves ignore bypassable opposing abilities. Attacks bypass screens and defensive stat stages and gain +1 critical-hit stage. Takes half damage from priority attacks. Immune to hail damage. Move KOs damage remaining foes by 60% of the last damage dealt. Magic Guard prevents this splash damage. Cannot be suppressed.",
 		"shortDesc": "Bypasses screens and defensive stages; halves priority damage; KOs damage other foes.",
 	},
 	"mirechorus": {
@@ -132463,8 +132465,8 @@ const CUSTOM_SHARED_PASSIVE_DESCRIPTIONS: {[id: string]: {passive: string; desc:
 	},
 	"frostsovereign": {
 		"passive": "snowwarning",
-		"desc": "Sets hail for 8 turns. Includes Rimebark (Thick Fat and Ice Body) and Filter. Each entry, the first Grass or Ice attack that damages opposing HP lowers each foe it hits by one Speed stage. Aurora Veil lasts 8 turns.",
-		"shortDesc": "Eight turns of hail. Rimebark + Filter. First Grass/Ice hit lowers Speed.",
+		"desc": "Sets hail for 8 turns. Includes Rimebark (Thick Fat and Ice Body). Each entry, the first Grass or Ice attack that damages opposing HP lowers each foe it hits by one Speed stage. Aurora Veil lasts 8 turns.",
+		"shortDesc": "Eight turns of hail. Rimebark. First Grass/Ice hit lowers Speed.",
 	},
 	"sacrededge": {
 		"passive": "sharpness",
@@ -132503,8 +132505,8 @@ const CUSTOM_SHARED_PASSIVE_DESCRIPTIONS: {[id: string]: {passive: string; desc:
 	},
 	"solarhydra": {
 		"passive": "solarbud",
-		"shortDesc": "Hydra Bond + Grassy Surge.",
-		"desc": "Full local Hydra Bond and Grassy Surge.",
+		"shortDesc": "Grassy Surge. Once per entry, a single-target Grass or Fire hit echoes twice at 20%.",
+		"desc": "Sets Grassy Terrain. Each entry, the first single-target Grass or Fire hit deals two extra 20% damage ticks. Excludes Sunwheel, multi-hit, fixed, delayed, Z and Max moves. Echoes carry no added effects.",
 	},
 	"goldentalons": {
 		"passive": "stalwart",
@@ -133679,8 +133681,8 @@ Object.assign(CUSTOM_ABILITY_UPDATES, {
 		"name": "Astral Core",
 		"num": 10261,
 		"gen": 9,
-		"desc": "Prevents other Pokemon's accuracy drops and ignores evasion boosts. Reveals opposing Illusions on activation. Mirror Arena entry lowers foes' accuracy by 1. Starlight Arena entry gives +2 Sp. Atk and puts Spotlight on its first adjacent ally. Lumina Crash, special Photon Geyser and special moves in the /relicbeam list use the target’s lower Defense or Sp. Def. They still use the holder’s Sp. Atk and retain their type, category and other effects. This effect adds no power multiplier. On entry and opposing switch-ins, reveals foes' Illusions and a super-effective or OHKO move. Takes 25% less damage from the latest warned move until switching out, excluding OHKO moves. On Psychic Terrain, gains +2 Sp. Atk for each foe with no threat. Includes Anticipation. Opposing attacks deal 10% less damage. Remembers each opposing move that hits the holder for the rest of the battle, including across switches. Once per turn, a repeat attack deals half damage and heals 1/4 max HP if the holder survives. The first repeat of a remembered attack after switching back in heals 1/8 instead. A repeat targeted status move is blocked without healing. Each multihit attack counts as one use. Against Ultra Ego and Ultra Instinct, the holder ignores their matchup damage bonuses, protection and positive stat stages they grant. Ultra ability bypass cannot stop the Stars. Victory Star gives the user and its allies 1.1× accuracy. Foes take 1.5× damage on New World and Starlight Arena. Cosmic Spin Pressure: Water or Psychic attacks build once per foe damaged per move. Switching banks progress. The first heals 1/16 HP. After two charges the next qualifying hit releases the effect. Clear entry hazards from the user’s side and raise Speed by one stage.",
-		"shortDesc": "Star Lens, Misaligned Stars and Victory Star. Cosmic Spin clears hazards and raises Speed.",
+		"desc": "Prevents other Pokemon's accuracy drops and ignores evasion boosts. Reveals opposing Illusions on activation. Mirror Arena entry lowers foes' accuracy by 1. Starlight Arena entry gives +2 Sp. Atk and puts Spotlight on its first adjacent ally. Lumina Crash, special Photon Geyser and special moves in the /relicbeam list use the target’s lower Defense or Sp. Def. They still use the holder’s Sp. Atk and retain their type, category and other effects. This effect adds no power multiplier. On entry and opposing switch-ins, reveals foes' Illusions and a super-effective or OHKO move. Takes 25% less damage from the latest warned move until switching out, excluding OHKO moves. On Psychic Terrain, gains +2 Sp. Atk for each foe with no threat. Includes Anticipation. Opposing attacks deal 10% less damage. Remembers each opposing move that hits the holder for the rest of the battle, including across switches. Once per turn, a repeat attack deals half damage and heals 1/4 max HP if the holder survives. The first repeat of a remembered attack after switching back in heals 1/8 instead. A repeat targeted status move is blocked without healing. Each multihit attack counts as one use. Against Ultra Ego and Ultra Instinct, the holder ignores their matchup damage bonuses, protection and positive stat stages they grant. Ultra ability bypass cannot stop the Stars. Cosmic Spin Pressure: Water or Psychic attacks build once per foe damaged per move. Switching banks progress. The first heals 1/16 HP. After two charges the next qualifying hit releases the effect. Clear entry hazards from the user’s side and raise Speed by one stage.",
+		"shortDesc": "Star Lens + Misaligned Stars. Cosmic Spin clears hazards and raises Speed.",
 		"rating": 5,
 		"flags": {},
 		"isNonstandard": null,
@@ -134072,7 +134074,7 @@ Object.assign(CUSTOM_ABILITY_UPDATES, {
 		"name": "Bewitching Majesty",
 		"num": 10045,
 		"gen": 9,
-		"desc": "Protects its side from opposing priority moves. Entry creates 5-turn Bewitched Aura: Psychic/Fairy attacks gain 20% power, once even with both types. G-Max Smite damaging a foe already confused before the attack can convert the field into Bewitched Woods for 5 turns if the holder survives. On conversion, cures one major status, preferring an adjacent ally over the user. Respects field locks; consumes the Aura only on success and cannot extend an existing matching field. Later entries can create the Aura again; ability restarts cannot. Suppression stops new triggers and protections; an existing Aura persists. Silent Reprisal: Misaligned Stars: On entry and opposing switch-ins, reveals foes' Illusions and a super-effective or OHKO move. Takes 25% less damage from the latest warned move until switching out, excluding OHKO moves. On Psychic Terrain, gains +2 Sp. Atk for each foe with no threat. Includes Anticipation. Opposing attacks deal 10% less damage. Remembers each opposing move that hits the holder for the rest of the battle, including across switches. Once per turn, a repeat attack deals half damage and heals 1/4 max HP if the holder survives. The first repeat of a remembered attack after switching back in heals 1/8 instead. A repeat targeted status move is blocked without healing. Each multihit attack counts as one use. Against Ultra Ego and Ultra Instinct, the holder ignores their matchup damage bonuses, protection and positive stat stages they grant. Ultra ability bypass cannot stop the Stars. Shared Anguish: Once per turn after surviving a direct enemy attack, each foe takes 1/3 of the HP lost to that attack, capped at 1/8 of that foe’s max HP. Multi-hit moves count as one attack.",
+		"desc": "Protects its side from opposing priority moves. Entry creates 5-turn Bewitched Aura: Psychic/Fairy attacks gain 20% power, once even with both types. G-Max Smite damaging a foe already confused before the attack can convert the field into Bewitched Woods for 5 turns if the holder survives. On conversion, cures one major status, preferring an adjacent ally over the user. Respects field locks; consumes the Aura only on success and cannot extend an existing matching field. Later entries can create the Aura again; ability restarts cannot. Suppression stops new triggers and protections; an existing Aura persists. Silent Reprisal: Misaligned Stars: On entry and opposing switch-ins, reveals foes' Illusions and a super-effective or OHKO move. Takes 25% less damage from the latest warned move until switching out, excluding OHKO moves. On Psychic Terrain, gains +2 Sp. Atk for each foe with no threat. Includes Anticipation. Opposing attacks deal 10% less damage. Remembers each opposing move that hits the holder for the rest of the battle, including across switches. Once per turn, a repeat attack deals half damage and heals 1/4 max HP if the holder survives. The first repeat of a remembered attack after switching back in heals 1/8 instead. A repeat targeted status move is blocked without healing. Each multihit attack counts as one use. Against Ultra Ego and Ultra Instinct, the holder ignores their matchup damage bonuses, protection and positive stat stages they grant. Ultra ability bypass cannot stop the Stars. Shared Anguish: Once per turn after surviving a direct enemy attack, each foe takes 1/3 of the HP lost to that attack, capped at 1/8 of that foe’s max HP. In FFA, share half the loss, capped at 1/6 per foe. Multi-hit moves count once.",
 		"shortDesc": "Queenly Majesty + Silent Reprisal. Sets Bewitched Aura. G-Max Smite can create Bewitched Woods.",
 		"rating": 5,
 		"flags": {
@@ -136044,8 +136046,8 @@ Object.assign(CUSTOM_ABILITY_UPDATES, {
 		"name": "Dread Dominion",
 		"num": 11452,
 		"gen": 9,
-		"desc": "Hydra Bond and Moxie. Intimidate lowers adjacent foes' Attack by 1 on entry, respecting Substitute and normal Intimidate protections.",
-		"shortDesc": "Hydra Bond, Moxie and Intimidate.",
+		"desc": "Hydra Bond. Intimidate lowers adjacent foes' Attack by 1 on entry, respecting Substitute and normal Intimidate protections.",
+		"shortDesc": "Hydra Bond + Intimidate.",
 		"rating": 5,
 		"flags": {},
 		"isNonstandard": null,
@@ -136691,8 +136693,8 @@ Object.assign(CUSTOM_ABILITY_UPDATES, {
 		"name": "Envious Shadow",
 		"num": 10198,
 		"gen": 9,
-		"desc": "Void Veil grants Ground and allied attack immunity, protection from Gravity and access to beneficial terrain. Misaligned Stars scouts threats and remembers opposing moves across switches. Includes Anticipation. Opposing attacks deal 10% less damage. Remembers each opposing move that hits the holder for the rest of the battle, including across switches. Once per turn, a repeat attack deals half damage and heals 1/4 max HP if the holder survives. The first repeat of a remembered attack after switching back in heals 1/8 instead. A repeat targeted status move is blocked without healing. Each multihit attack counts as one use. Against Ultra Ego and Ultra Instinct, the holder ignores their matchup damage bonuses, protection and positive stat stages they grant. Ultra ability bypass cannot stop the Stars. Dark or Fairy attacks that damage opposing HP build Envy once per foe per move. The first charge heals 1/16 max HP. At two charges, the next Void Volley hit steals one stage from the foe’s more boosted offense (Attack on ties), or lowers Sp. Atk by one if neither is boosted. Switching banks charges. Sky Fold includes Wind Power. The first single-target non-contact hit deals 40% less damage. The next attack ignores screens and defensive boosts. Psychic becomes Thin Ice Breaker, targeting the lower defense. When empowered it breaks screens and rises from 90 to 110 BP. After two turns a Flying or Psychic hit restores the guard.",
-		"shortDesc": "Sky Fold, Void Veil and Misaligned Stars. Dark/Fairy hits charge Void Volley.",
+		"desc": "Void Veil grants Ground and allied attack immunity, protection from Gravity and access to beneficial terrain. Misaligned Stars scouts threats and remembers opposing moves across switches. Includes Anticipation. Opposing attacks deal 10% less damage. Remembers each opposing move that hits the holder for the rest of the battle, including across switches. Once per turn, a repeat attack deals half damage and heals 1/4 max HP if the holder survives. The first repeat of a remembered attack after switching back in heals 1/8 instead. A repeat targeted status move is blocked without healing. Each multihit attack counts as one use. Against Ultra Ego and Ultra Instinct, the holder ignores their matchup damage bonuses, protection and positive stat stages they grant. Ultra ability bypass cannot stop the Stars. Dark or Fairy attacks that damage opposing HP build Envy once per foe per move. The first charge heals 1/16 max HP. At two charges, the next Void Volley hit steals one stage from the foe’s more boosted offense (Attack on ties), or lowers its higher offense by one if neither is boosted. The user also heals 1/8 max HP. Switching banks charges.",
+		"shortDesc": "Void Veil + Misaligned Stars. Dark/Fairy hits charge Void Volley.",
 		"rating": 4.5,
 		"flags": {
 			"breakable": 1,
@@ -137326,8 +137328,8 @@ Object.assign(CUSTOM_ABILITY_UPDATES, {
 		"name": "Frost Sovereign",
 		"num": 10106,
 		"gen": 9,
-		"desc": "Sets hail for 8 turns. Includes Rimebark (Thick Fat and Ice Body) and Filter. Each entry, the first Grass or Ice attack that damages opposing HP lowers each foe it hits by one Speed stage. Aurora Veil lasts 8 turns.",
-		"shortDesc": "Eight turns of hail. Rimebark + Filter. First Grass/Ice hit lowers Speed.",
+		"desc": "Sets hail for 8 turns. Includes Rimebark (Thick Fat and Ice Body). Each entry, the first Grass or Ice attack that damages opposing HP lowers each foe it hits by one Speed stage. Aurora Veil lasts 8 turns.",
+		"shortDesc": "Eight turns of hail. Rimebark. First Grass/Ice hit lowers Speed.",
 		"rating": 5,
 		"flags": {
 			"breakable": 1,
@@ -140359,8 +140361,8 @@ Object.assign(CUSTOM_ABILITY_UPDATES, {
 		"name": "Mourning Snow",
 		"num": 10116,
 		"gen": 9,
-		"desc": "On entry, it summons Hail for 8 turns, and Aurora Veil used by it lasts 8 turns. During Hail or Snow, it heals 1/16 max HP each turn. Its damaging moves of any type gain an additional 30% chance to inflict frostbite, preserving their effects; this does not require weather. It is immune to Hail damage. In Free-for-All only, when another Pokemon faints, it restores 1/8 max HP, or 1/4 if the faint was caused by an Ice move, Hail, Snow, or Curse. When it faints, active foes are cursed for two end-of-turn ticks of 1/8 max HP each, then the curse ends. Damaging hits disable the attacker's move when possible. Rechecks incoming foes on every switch-in. On entry and opposing switch-ins, reveals foes' Illusions and a super-effective or OHKO move. Takes 25% less damage from the latest warned move until switching out, excluding OHKO moves. On Psychic Terrain, gains +2 Sp. Atk for each foe with no threat. Includes Anticipation. Opposing attacks deal 10% less damage. Remembers each opposing move that hits the holder for the rest of the battle, including across switches. Once per turn, a repeat attack deals half damage and heals 1/4 max HP if the holder survives. The first repeat of a remembered attack after switching back in heals 1/8 instead. A repeat targeted status move is blocked without healing. Each multihit attack counts as one use. Against Ultra Ego and Ultra Instinct, the holder ignores their matchup damage bonuses, protection and positive stat stages they grant. Ultra ability bypass cannot stop the Stars.",
-		"shortDesc": "Misaligned Stars. Hail and Veil; frostbite, Disable, snow healing, FFA KO healing and faint Curse.",
+		"desc": "On entry, it summons Hail for 8 turns, and Aurora Veil used by it lasts 8 turns. Its damaging moves of any type gain an additional 30% chance to inflict frostbite, preserving their effects; this does not require weather. In Free-for-All only, when another Pokemon faints, it restores 1/8 max HP, or 1/4 if the faint was caused by an Ice move, Hail, Snow, or Curse. When it faints, active foes are cursed for two end-of-turn ticks of 1/8 max HP each, then the curse ends. Damaging hits disable the attacker's move when possible. Rechecks incoming foes on every switch-in. On entry and opposing switch-ins, reveals foes' Illusions and a super-effective or OHKO move. Takes 25% less damage from the latest warned move until switching out, excluding OHKO moves. On Psychic Terrain, gains +2 Sp. Atk for each foe with no threat. Includes Anticipation. Opposing attacks deal 10% less damage. Remembers each opposing move that hits the holder for the rest of the battle, including across switches. Once per turn, a repeat attack deals half damage and heals 1/4 max HP if the holder survives. The first repeat of a remembered attack after switching back in heals 1/8 instead. A repeat targeted status move is blocked without healing. Each multihit attack counts as one use. Against Ultra Ego and Ultra Instinct, the holder ignores their matchup damage bonuses, protection and positive stat stages they grant. Ultra ability bypass cannot stop the Stars.",
+		"shortDesc": "Misaligned Stars. Hail and Veil; frostbite, Disable, FFA KO healing and faint Curse.",
 		"rating": 4.5,
 		"flags": {
 			"breakable": 1,
@@ -140624,6 +140626,16 @@ Object.assign(CUSTOM_ABILITY_UPDATES, {
 		"desc": "Prevents and cures sleep, blocks Yawn, and gives Dark and Ghost attacks 1.3x power. Takes 10% less attack damage, or 32.5% less from super-effective attacks. Its moves cannot miss. Damaging attacks have a 30% chance to be disabled, guaranteed on Haunted and disabled on Holy Field. Excludes Max moves, delayed attacks and Struggle. On fainting, active foes are cursed for two end-of-turn ticks of 1/8 max HP each, then the curse ends. Sleeping foes, including Comatose users, lose 1/8 max HP each turn. Disabled on Rainbow Field. On entry, sets Haunted Field for 3 turns if field rules allow. Has sleep immunity, accurate moves, damage reduction, disabling attackers, and damage to sleeping foes. Does not bypass screens or Substitute. Field creation or refresh is attempted only once per battle per holder, even if blocked; switching, suppression, revival, or ability changes never reset this use. Its field creation, refresh and conversion last exactly 3 turns; Amplifield Rock does not extend them.",
 		"shortDesc": "Moves cannot miss; curses foes on faint; Sleeping foes lose 1/8 HP per turn, except on Rainbow.",
 		"rating": 4.5,
+		"flags": {},
+		"isNonstandard": null,
+	},
+	"nightmarerealm": {
+		"name": "Nightmare Realm",
+		"num": 36181,
+		"gen": 9,
+		"desc": "Once per entry, a Dark hit marks one surviving foe for two turns. Bad Dreams affects that foe even while awake, and Night Terror has 110 power against it. The mark ends if the foe switches. It does not cause sleep or change the terrain.",
+		"shortDesc": "First Dark hit per entry marks a foe for two turns of Bad Dreams and stronger Night Terror.",
+		"rating": 4,
 		"flags": {},
 		"isNonstandard": null,
 	},
@@ -141821,6 +141833,16 @@ Object.assign(CUSTOM_ABILITY_UPDATES, {
 		"flags": {},
 		"isNonstandard": null,
 	},
+	"psychicpressure": {
+		"name": "Psychic Pressure",
+		"num": 36182,
+		"gen": 9,
+		"desc": "Pressure, Inner Focus and Insomnia. Entry and Mega Evolution refill a shield worth 1/3 HP against attacks. Once per battle, a knockout restores base Mewtwo at half HP with a fresh shield.",
+		"shortDesc": "Pressure + Inner Focus + Insomnia. A 1/3 HP shield and one return to base form.",
+		"rating": 5,
+		"flags": {},
+		"isNonstandard": null,
+	},
 	"psychicsurge": {
 		"name": "Psychic Surge",
 		"num": 227,
@@ -142153,7 +142175,7 @@ Object.assign(CUSTOM_ABILITY_UPDATES, {
 		"name": "Raging Overlord",
 		"num": 10385,
 		"gen": 9,
-		"desc": "Moves ignore bypassable opposing abilities. Attacks bypass Substitute, screens and defensive stat stages and gain +1 critical-hit stage. Takes half damage from priority attacks. Immune to hail damage. Move KOs damage remaining foes by 60% of the last damage dealt. Magic Guard prevents this splash damage. Cannot be suppressed. Each fainted ally adds 10% move damage; in Free-for-All, allies count twice. At 2+ fallen allies it gains Infiltrator; 4+, flinch immunity from Inner Focus; 5+, indirect-damage immunity and a one-time +1 Attack and Sp. Atk. Effective fallen count is capped at 5 after Free-for-All doubling, for a maximum 1.5x Supreme Overlord power multiplier.",
+		"desc": "Moves ignore bypassable opposing abilities. Attacks bypass screens and defensive stat stages and gain +1 critical-hit stage. Takes half damage from priority attacks. Immune to hail damage. Move KOs damage remaining foes by 60% of the last damage dealt. Magic Guard prevents this splash damage. Cannot be suppressed. Each fainted ally adds 10% move damage; in Free-for-All, allies count twice. At 2+ fallen allies it gains Infiltrator; 4+, flinch immunity from Inner Focus; 5+, indirect-damage immunity and a one-time +1 Attack and Sp. Atk. Effective fallen count is capped at 5 after Free-for-All doubling, for a maximum 1.5x Supreme Overlord power multiplier.",
 		"shortDesc": "Moves ignore bypassable opposing abilities.",
 		"rating": 5,
 		"flags": {
@@ -142165,7 +142187,7 @@ Object.assign(CUSTOM_ABILITY_UPDATES, {
 		"name": "Raging Storm",
 		"num": 10121,
 		"gen": 9,
-		"desc": "Moves ignore bypassable abilities, Substitute, screens and defensive stages and gain one critical-hit stage. Incoming priority attack damage is halved. Immune to hail damage. Move KOs deal 60% of the last hit's damage to other foes. Neutralizing Gas suppresses this ability.",
+		"desc": "Moves ignore bypassable abilities, screens and defensive stages and gain one critical-hit stage. Incoming priority attack damage is halved. Immune to hail damage. Move KOs deal 60% of the last hit's damage to other foes. Neutralizing Gas suppresses this ability.",
 		"shortDesc": "bypasses screens/defensive stages; priority resistance and KO splash.",
 		"rating": 4.5,
 		"flags": {
@@ -143665,8 +143687,8 @@ Object.assign(CUSTOM_ABILITY_UPDATES, {
 		"name": "Shared Anguish",
 		"num": 33999,
 		"gen": 9,
-		"desc": "Once per turn after surviving a direct enemy attack, each foe takes 1/3 of the HP lost to that attack, capped at 1/8 of that foe’s max HP. Multi-hit moves count as one attack.",
-		"shortDesc": "Survive an attack to share 1/3 of the damage with all foes once per turn, up to 1/8 of their HP.",
+		"desc": "Once per turn after surviving a direct enemy attack, each foe takes 1/3 of the HP lost to that attack, capped at 1/8 of that foe’s max HP. In FFA, share half the loss, capped at 1/6 per foe. Multi-hit moves count once.",
+		"shortDesc": "Once a turn, share 1/3 of damage survived with foes (1/2 in FFA).",
 		"rating": 3.5,
 		"flags": {
 			"breakable": 1,
@@ -143934,7 +143956,7 @@ Object.assign(CUSTOM_ABILITY_UPDATES, {
 		"name": "Silent Reprisal",
 		"num": 11268,
 		"gen": 9,
-		"desc": "Misaligned Stars: On entry and opposing switch-ins, reveals foes' Illusions and a super-effective or OHKO move. Takes 25% less damage from the latest warned move until switching out, excluding OHKO moves. On Psychic Terrain, gains +2 Sp. Atk for each foe with no threat. Includes Anticipation. Opposing attacks deal 10% less damage. Remembers each opposing move that hits the holder for the rest of the battle, including across switches. Once per turn, a repeat attack deals half damage and heals 1/4 max HP if the holder survives. The first repeat of a remembered attack after switching back in heals 1/8 instead. A repeat targeted status move is blocked without healing. Each multihit attack counts as one use. Against Ultra Ego and Ultra Instinct, the holder ignores their matchup damage bonuses, protection and positive stat stages they grant. Ultra ability bypass cannot stop the Stars. Shared Anguish: Once per turn after surviving a direct enemy attack, each foe takes 1/3 of the HP lost to that attack, capped at 1/8 of that foe’s max HP. Multi-hit moves count as one attack.",
+		"desc": "Misaligned Stars: On entry and opposing switch-ins, reveals foes' Illusions and a super-effective or OHKO move. Takes 25% less damage from the latest warned move until switching out, excluding OHKO moves. On Psychic Terrain, gains +2 Sp. Atk for each foe with no threat. Includes Anticipation. Opposing attacks deal 10% less damage. Remembers each opposing move that hits the holder for the rest of the battle, including across switches. Once per turn, a repeat attack deals half damage and heals 1/4 max HP if the holder survives. The first repeat of a remembered attack after switching back in heals 1/8 instead. A repeat targeted status move is blocked without healing. Each multihit attack counts as one use. Against Ultra Ego and Ultra Instinct, the holder ignores their matchup damage bonuses, protection and positive stat stages they grant. Ultra ability bypass cannot stop the Stars. Shared Anguish: Once per turn after surviving a direct enemy attack, each foe takes 1/3 of the HP lost to that attack, capped at 1/8 of that foe’s max HP. In FFA, share half the loss, capped at 1/6 per foe. Multi-hit moves count once.",
 		"shortDesc": "Misaligned Stars + Shared Anguish. Remembers moves and shares damage with foes.",
 		"rating": 4,
 		"flags": {
@@ -144256,8 +144278,8 @@ Object.assign(CUSTOM_ABILITY_UPDATES, {
 		"name": "Solar Bud",
 		"num": 11203,
 		"gen": 9,
-		"desc": "Once each switch-in, ending a turn in active sun prepares a bud. The next Grass attack that damages a foe directly consumes it, curing the holder's status and restoring 1/8 base max HP. Misses, protection, immunity and Substitute-only damage preserve the bud.",
-		"shortDesc": "End a turn in sun, then damage a foe with Grass to cure status and heal 1/8 HP. Once per switch-in.",
+		"desc": "Once each switch-in, ending a turn in active sun or on Grassy Terrain prepares a bud. The next Grass attack that damages a foe directly consumes it, curing the holder's status and restoring 1/8 base max HP. Misses, protection, immunity and Substitute-only damage preserve the bud.",
+		"shortDesc": "End a turn in sun or Grassy Terrain, then land a Grass hit to cure status and heal 1/8 HP.",
 		"rating": 2,
 		"flags": {},
 		"isNonstandard": null,
@@ -144276,8 +144298,8 @@ Object.assign(CUSTOM_ABILITY_UPDATES, {
 		"name": "Solar Hydra",
 		"num": 10387,
 		"gen": 9,
-		"desc": "Full local Hydra Bond and Grassy Surge.",
-		"shortDesc": "Hydra Bond + Grassy Surge.",
+		"desc": "Sets Grassy Terrain. Each entry, the first single-target Grass or Fire hit deals two extra 20% damage ticks. Excludes Sunwheel, multi-hit, fixed, delayed, Z and Max moves. Echoes carry no added effects.",
+		"shortDesc": "Grassy Surge. Once per entry, a single-target Grass or Fire hit echoes twice at 20%.",
 		"rating": 5,
 		"flags": {},
 		"isNonstandard": null,
@@ -146547,8 +146569,8 @@ Object.assign(CUSTOM_ABILITY_UPDATES, {
 		"name": "Unleashed Ego",
 		"num": 10287,
 		"gen": 9,
-		"desc": "Ultra Ego + Levitate + Raging Storm. Airborne unless grounded. Survive a direct hit from a foe to gain +1 Attack and Sp. Atk (up to +2 each). Skip the next turn, then the next hit you survive can give the second boost. Switching out resets the two-boost limit. Once per turn, heal 1/16 max HP after dealing direct damage to a foe and surviving. On Ashen Beach and Fairy Tale, the first hit survived per entry also gives +1 Defense if physical or +1 Sp. Def if special. Royal Decree or Empress enables 1.3x power (except against Battle Bond) and 0.7x incoming damage unless Neutralization is active. Bewitched Woods, Haunted and Holy fields disable Ultra Ego effects. Raging Storm bypasses abilities, screens, Substitute and defensive stat stages; +1 critical-hit ratio. Attack KOs splash 60% of the recorded hit damage onto remaining foes. Incoming priority damage is halved. Immune to hail; cannot be suppressed. Ultra Ego cannot bypass active Ultra Instinct, including as part of another ability. Against an Ultra Instinct foe, the attacker ignores its own negative Attack or Sp. Atk stages. If Ultra Ego deals the first opposing attack damage to that foe each turn, the entire move deals 40% less damage and ignores the attacker's positive Attack or Sp. Atk stages. Bewitched Woods, Haunted and Holy Field disable this rivalry.",
-		"shortDesc": "Ultra Ego boosts/healing; airborne; bypasses defenses; KO splash.",
+		"desc": "Ultra Ego + Levitate. Airborne unless grounded. Survive a direct hit from a foe to gain +1 Attack and Sp. Atk (up to +2 each). Skip the next turn, then the next hit you survive can give the second boost. Switching out resets the two-boost limit. Once per turn, heal 1/16 max HP after dealing direct damage to a foe and surviving. On Ashen Beach and Fairy Tale, the first hit survived per entry also gives +1 Defense if physical or +1 Sp. Def if special. Royal Decree or Empress enables 1.3x power (except against Battle Bond) and 0.7x incoming damage unless Neutralization is active. Bewitched Woods, Haunted and Holy fields disable Ultra Ego effects. Cannot be suppressed. Ultra Ego cannot bypass active Ultra Instinct, including as part of another ability. Against an Ultra Instinct foe, the attacker ignores its own negative Attack or Sp. Atk stages. If Ultra Ego deals the first opposing attack damage to that foe each turn, the entire move deals 40% less damage and ignores the attacker's positive Attack or Sp. Atk stages. Bewitched Woods, Haunted and Holy Field disable this rivalry. Riptide Pressure: Water or Dark attacks build once per foe damaged per move. Switching banks progress. After two charges the next qualifying hit releases the effect. Lower one surviving foe’s Attack and Sp. Atk by one stage.",
+		"shortDesc": "Ultra Ego + Levitate. Riptide lowers both offenses after two Water or Dark hits.",
 		"rating": 5,
 		"flags": {
 			"cantsuppress": 1,
@@ -147109,8 +147131,8 @@ Object.assign(CUSTOM_ABILITY_UPDATES, {
 		"name": "Void Voice",
 		"num": 10113,
 		"gen": 9,
-		"desc": "Blocks opposing priority moves aimed at the holder or its allies. Damaging moves deal 1.5× damage on Fairy Tale or on Chessboard unless the holder is the Queen. Void Veil grants Levitate and Telepathy, doubles Speed in Psychic Terrain or Psychic Aura, and allows beneficial field effects while airborne. Gravity does not ground the holder or disable its airborne moves. Devotion Pressure: Fairy or Psychic attacks build once per foe damaged per move. Switching banks progress. The first heals 1/16 HP. After two charges the next qualifying hit releases the effect. Heal the user and active allies by 1/8 max HP and set Safeguard for 3 turns. Sky Fold: Includes Wind Power. The first single-target non-contact opposing attack deals 40% less damage. The next attack ignores screens and positive defensive stages. After two turns, a Flying or Psychic hit restores the guard. Psychic becomes Thin Ice Breaker, using the lower defense and breaking screens at 110 power instead of 90 when empowered.",
-		"shortDesc": "Sky Fold, Queenly Majesty and Void Veil. Devotion heals allies and sets Safeguard.",
+		"desc": "Blocks opposing priority moves aimed at the holder or its allies. Damaging moves deal 1.5× damage on Fairy Tale or on Chessboard unless the holder is the Queen. Void Veil grants Levitate and Telepathy, doubles Speed in Psychic Terrain or Psychic Aura, and allows beneficial field effects while airborne. Gravity does not ground the holder or disable its airborne moves. Devotion Pressure: Fairy or Psychic attacks build once per foe damaged per move. Switching banks progress. The first heals 1/16 HP. After two charges the next qualifying hit releases the effect. Heal the user and active allies by 1/8 max HP and set Safeguard for 3 turns.",
+		"shortDesc": "Queenly Majesty + Void Veil. Devotion heals allies and sets Safeguard.",
 		"rating": 5,
 		"flags": {
 			"breakable": 1,
@@ -147509,8 +147531,8 @@ Object.assign(CUSTOM_ABILITY_UPDATES, {
 		"name": "Withering Shell",
 		"num": 10369,
 		"gen": 9,
-		"desc": "Physical HP hits set opposing Stealth Rock except on water fields. Heals 1/16 max HP in effective rain. Sticky Hold prevents other Pokemon from removing its item under the normal local rules.",
-		"shortDesc": "Crumbling Shell + Rain Dish + Sticky Hold.",
+		"desc": "Physical HP hits set opposing Stealth Rock except on water fields.",
+		"shortDesc": "Physical hits set Stealth Rock outside water fields.",
 		"rating": 4.5,
 		"flags": {},
 		"isNonstandard": null,
@@ -154982,6 +155004,7 @@ Object.assign(CUSTOM_MOVE_UPDATES, {
 		"priority": 0,
 		"target": "allAdjacentFoes",
 		"flags": {
+			"nosketch": 1,
 			"protect": 1,
 			"reflectable": 1,
 			"mirror": 1,
@@ -166215,8 +166238,8 @@ Object.assign(CUSTOM_MOVE_UPDATES, {
 			"adaptivecategory": 1,
 			"megasignature": 1,
 		},
-		"desc": "Uses the higher of the user's Attack and Sp. Atk. 90 power, or 110 against a sleeping or drowsy foe. Retains Dark Pulse’s flinch chance.",
-		"shortDesc": "Adaptive. 90 power, or 110 against a sleeping or drowsy foe. Retains Dark Pulse’s flinch chance.",
+		"desc": "Uses the higher of the user's Attack and Sp. Atk. 90 power, or 110 against a sleeping, drowsy or Nightmare Realm foe. Retains Dark Pulse’s flinch chance.",
+		"shortDesc": "Adaptive. 90 power, or 110 against a sleeping, drowsy or Nightmare Realm foe. Retains Dark Pulse’s flinch chance.",
 		"secondaries": [
 			{
 				"chance": 20,
@@ -169763,8 +169786,8 @@ Object.assign(CUSTOM_MOVE_UPDATES, {
 			"adaptivecategory": 1,
 			"megasignature": 1,
 		},
-		"desc": "Uses the higher of the user's Attack and Sp. Atk. A 145-power Water Thrash with its Defense-drop chance. Unleashed Ego’s Raging Storm lets Mega Gyarados switch moves freely.",
-		"shortDesc": "Adaptive. A 145-power Water Thrash with its Defense-drop chance. Unleashed Ego’s Raging Storm lets Mega Gyarados switch moves freely.",
+		"desc": "Uses the higher of the user's Attack and Sp. Atk. 145-power Water Thrash. Retains the Defense-drop chance, rampage lock and ending confusion.",
+		"shortDesc": "Adaptive. 145-power Water Thrash. Retains the Defense-drop chance, rampage lock and ending confusion.",
 		"secondaries": [
 			{
 				"chance": 30,
@@ -174318,8 +174341,8 @@ Object.assign(CUSTOM_MOVE_UPDATES, {
 			"adaptivecategory": 1,
 			"megasignature": 1,
 		},
-		"desc": "Uses the higher of the user's Attack and Sp. Atk. 130 power. Once per entry on Grassy Terrain, skips a charging turn that Solar Beam would otherwise need. Naturally instant shots preserve this use.",
-		"shortDesc": "Adaptive. 130 power. Once per entry on Grassy Terrain, skips a charging turn that Solar Beam would otherwise need. Naturally instant shots preserve this use.",
+		"desc": "Uses the higher of the user's Attack and Sp. Atk. 130 power. Fires immediately in sun or on Grassy Terrain.",
+		"shortDesc": "Adaptive. 130 power. Fires immediately in sun or on Grassy Terrain.",
 		"hasSheerForceBoost": false,
 	},
 	"supercellslam": {
@@ -178483,7 +178506,6 @@ Object.assign(CUSTOM_ABILITY_COMPONENT_OVERRIDES, {
 	"astralcore": [
 		"starlens",
 		"misalignedstars",
-		"victorystar",
 	],
 	"astralengine": [
 		"powerspot",
@@ -178995,7 +179017,6 @@ Object.assign(CUSTOM_ABILITY_COMPONENT_OVERRIDES, {
 	"dragonsmaw": [],
 	"dreaddominion": [
 		"hydrabond",
-		"moxie",
 		"intimidate",
 	],
 	"dreadjaw": [
@@ -179126,7 +179147,6 @@ Object.assign(CUSTOM_ABILITY_COMPONENT_OVERRIDES, {
 		"voidveil",
 		"misalignedstars",
 		"telepathy",
-		"skyfold",
 	],
 	"eononslaught": [],
 	"eonsanctuary": [],
@@ -179253,7 +179273,6 @@ Object.assign(CUSTOM_ABILITY_COMPONENT_OVERRIDES, {
 	"frostsovereign": [
 		"snowwarning",
 		"rimebark",
-		"filter",
 	],
 	"froststalker": [
 		"stakeout",
@@ -179922,7 +179941,6 @@ Object.assign(CUSTOM_ABILITY_COMPONENT_OVERRIDES, {
 	],
 	"mourningsnow": [
 		"snowwarning",
-		"icebody",
 		"misalignedstars",
 	],
 	"mourningvessel": [],
@@ -179971,6 +179989,7 @@ Object.assign(CUSTOM_ABILITY_COMPONENT_OVERRIDES, {
 		"cursedbody",
 		"baddreams",
 	],
+	"nightmarerealm": [],
 	"nightrealm": [],
 	"nightwatch": [
 		"insomnia",
@@ -180220,6 +180239,11 @@ Object.assign(CUSTOM_ABILITY_COMPONENT_OVERRIDES, {
 	"psycheforce": [
 		"toughclaws",
 		"ironfist",
+	],
+	"psychicpressure": [
+		"pressure",
+		"innerfocus",
+		"insomnia",
 	],
 	"psychicsurge": [],
 	"pulseblockade": [],
@@ -180752,7 +180776,6 @@ Object.assign(CUSTOM_ABILITY_COMPONENT_OVERRIDES, {
 		"flamebody",
 	],
 	"solarhydra": [
-		"hydrabond",
 		"grassysurge",
 	],
 	"solaridol": [],
@@ -181257,7 +181280,6 @@ Object.assign(CUSTOM_ABILITY_COMPONENT_OVERRIDES, {
 	"unleashedego": [
 		"ultraego",
 		"levitate",
-		"ragingstorm",
 	],
 	"unnerve": [],
 	"unovavanguard": [
@@ -181392,7 +181414,6 @@ Object.assign(CUSTOM_ABILITY_COMPONENT_OVERRIDES, {
 		"queenlymajesty",
 		"voidveil",
 		"telepathy",
-		"skyfold",
 	],
 	"voidwrath": [
 		"moldbreaker",
@@ -181479,8 +181500,6 @@ Object.assign(CUSTOM_ABILITY_COMPONENT_OVERRIDES, {
 	],
 	"witheringshell": [
 		"crumblingshell",
-		"raindish",
-		"stickyhold",
 	],
 	"witheringtouch": [
 		"poisontouch",
@@ -181761,7 +181780,6 @@ const SERVER_ABILITY_COMPONENTS: {[id: string]: readonly string[]} = {
 	"astralcore": [
 		"starlens",
 		"misalignedstars",
-		"victorystar",
 	],
 	"astralengine": [
 		"powerspot",
@@ -182273,7 +182291,6 @@ const SERVER_ABILITY_COMPONENTS: {[id: string]: readonly string[]} = {
 	"dragonsmaw": [],
 	"dreaddominion": [
 		"hydrabond",
-		"moxie",
 		"intimidate",
 	],
 	"dreadjaw": [
@@ -182404,7 +182421,6 @@ const SERVER_ABILITY_COMPONENTS: {[id: string]: readonly string[]} = {
 		"voidveil",
 		"misalignedstars",
 		"telepathy",
-		"skyfold",
 	],
 	"eononslaught": [],
 	"eonsanctuary": [],
@@ -182531,7 +182547,6 @@ const SERVER_ABILITY_COMPONENTS: {[id: string]: readonly string[]} = {
 	"frostsovereign": [
 		"snowwarning",
 		"rimebark",
-		"filter",
 	],
 	"froststalker": [
 		"stakeout",
@@ -183200,7 +183215,6 @@ const SERVER_ABILITY_COMPONENTS: {[id: string]: readonly string[]} = {
 	],
 	"mourningsnow": [
 		"snowwarning",
-		"icebody",
 		"misalignedstars",
 	],
 	"mourningvessel": [],
@@ -183249,6 +183263,7 @@ const SERVER_ABILITY_COMPONENTS: {[id: string]: readonly string[]} = {
 		"cursedbody",
 		"baddreams",
 	],
+	"nightmarerealm": [],
 	"nightrealm": [],
 	"nightwatch": [
 		"insomnia",
@@ -183498,6 +183513,11 @@ const SERVER_ABILITY_COMPONENTS: {[id: string]: readonly string[]} = {
 	"psycheforce": [
 		"toughclaws",
 		"ironfist",
+	],
+	"psychicpressure": [
+		"pressure",
+		"innerfocus",
+		"insomnia",
 	],
 	"psychicsurge": [],
 	"pulseblockade": [],
@@ -184030,7 +184050,6 @@ const SERVER_ABILITY_COMPONENTS: {[id: string]: readonly string[]} = {
 		"flamebody",
 	],
 	"solarhydra": [
-		"hydrabond",
 		"grassysurge",
 	],
 	"solaridol": [],
@@ -184535,7 +184554,6 @@ const SERVER_ABILITY_COMPONENTS: {[id: string]: readonly string[]} = {
 	"unleashedego": [
 		"ultraego",
 		"levitate",
-		"ragingstorm",
 	],
 	"unnerve": [],
 	"unovavanguard": [
@@ -184670,7 +184688,6 @@ const SERVER_ABILITY_COMPONENTS: {[id: string]: readonly string[]} = {
 		"queenlymajesty",
 		"voidveil",
 		"telepathy",
-		"skyfold",
 	],
 	"voidwrath": [
 		"moldbreaker",
@@ -184757,8 +184774,6 @@ const SERVER_ABILITY_COMPONENTS: {[id: string]: readonly string[]} = {
 	],
 	"witheringshell": [
 		"crumblingshell",
-		"raindish",
-		"stickyhold",
 	],
 	"witheringtouch": [
 		"poisontouch",
@@ -187157,6 +187172,7 @@ const SERVER_GEN9_LEARNSET_EXCLUSIONS: {[id: string]: readonly string[]} = {
 		"sacredsword",
 		"naturalgift",
 		"seedflare",
+		"darkvoid",
 		"bittermalice",
 		"crushclaw",
 		"eeriespell",
@@ -187175,6 +187191,7 @@ const SERVER_GEN9_LEARNSET_EXCLUSIONS: {[id: string]: readonly string[]} = {
 		"sacredsword",
 		"naturalgift",
 		"seedflare",
+		"darkvoid",
 		"bittermalice",
 		"crushclaw",
 		"eeriespell",
@@ -187193,6 +187210,7 @@ const SERVER_GEN9_LEARNSET_EXCLUSIONS: {[id: string]: readonly string[]} = {
 		"sacredsword",
 		"naturalgift",
 		"seedflare",
+		"darkvoid",
 		"bittermalice",
 		"crushclaw",
 		"eeriespell",
@@ -187572,11 +187590,15 @@ const SERVER_GEN9_LEARNSET_EXCLUSIONS: {[id: string]: readonly string[]} = {
 		"springtidestorm",
 		"naturalgift",
 		"seedflare",
+		"aeroblast",
+		"revivalblessing",
 	],
 	"togekissalde": [
 		"springtidestorm",
 		"naturalgift",
 		"seedflare",
+		"aeroblast",
+		"revivalblessing",
 	],
 	"eeveestarter": [
 		"tidyup",
@@ -189333,6 +189355,7 @@ const SERVER_GEN9_LEARNSET_EXCLUSIONS: {[id: string]: readonly string[]} = {
 	"furret": [
 		"naturalgift",
 		"seedflare",
+		"extremespeed",
 	],
 	"hoothoot": [
 		"naturalgift",
@@ -190250,6 +190273,7 @@ const SERVER_GEN9_LEARNSET_EXCLUSIONS: {[id: string]: readonly string[]} = {
 	"dusclops": [
 		"naturalgift",
 		"seedflare",
+		"darkvoid",
 	],
 	"tropius": [
 		"naturalgift",
@@ -192141,18 +192165,26 @@ const SERVER_GEN9_LEARNSET_EXCLUSIONS: {[id: string]: readonly string[]} = {
 	"meowstic": [
 		"naturalgift",
 		"seedflare",
+		"aeroblast",
+		"revivalblessing",
 	],
 	"meowsticf": [
 		"naturalgift",
 		"seedflare",
+		"aeroblast",
+		"revivalblessing",
 	],
 	"meowsticmmega": [
 		"naturalgift",
 		"seedflare",
+		"aeroblast",
+		"revivalblessing",
 	],
 	"meowsticfmega": [
 		"naturalgift",
 		"seedflare",
+		"aeroblast",
+		"revivalblessing",
 	],
 	"honedge": [
 		"naturalgift",
@@ -205167,7 +205199,7 @@ const ABILITY_GUIDES: Record<string, {summary: string, points?: string[]}> = {
 		],
 	},
 	"sharedanguish": {
-		"summary": "Once per turn, survive a hit to share ⅓ of its damage with foes. Caps at ⅛ of their HP.",
+		"summary": "Once per turn share ⅓ of damage survived, capped at ⅛ per foe. In FFA, share ½ capped at ⅙.",
 	},
 	"memoryfeast": {
 		"summary": "Once per entry, hit a foe to disable its last move for two turns and heal ⅛ HP.",
@@ -205216,6 +205248,12 @@ const ABILITY_GUIDES: Record<string, {summary: string, points?: string[]}> = {
 	"cursedarmament": {
 		"summary": "Ghost and Steel attacks gain 20% power, or 40% after stealing PP.",
 	},
+	"nightmarerealm": {
+		"summary": "First Dark hit marks a foe. Bad Dreams and 110 BP Night Terror work even while it’s awake.",
+	},
+	"solarhydra": {
+		"summary": "Grassy Surge. The first eligible Grass or Fire hit echoes twice at 20% each.",
+	},
 	"astralcore": {
 		"summary": "Water and Psychic hits charge Cosmic Spin to clear hazards and raise Speed.",
 	},
@@ -205226,13 +205264,13 @@ const ABILITY_GUIDES: Record<string, {summary: string, points?: string[]}> = {
 		],
 	},
 	"mourningsnow": {
-		"summary": "Summons hail, heals in snow or hail and adds a 30% frostbite chance to attacks.",
+		"summary": "Eight turns of hail and Aurora Veil. Attacks have a 30% extra chance of frostbite.",
 	},
 	"enviousshadow": {
-		"summary": "Immune to Ground and allied attacks. Dark and Fairy hits charge Void Volley.",
+		"summary": "Void Veil + Misaligned Stars. Charge Void Volley to heal and steal an offensive boost.",
 	},
 	"unleashedego": {
-		"summary": "Floats, ignores opposing abilities and gains both offenses from surviving hits.",
+		"summary": "Ultra Ego + Levitate. Two Water or Dark hits prime the next to lower both offenses.",
 	},
 	"cursedmarionette": {
 		"summary": "Curses foes and deals 30% more to them. Grudge can disable their last move.",
@@ -207485,7 +207523,7 @@ const Dex = new class implements ModdedDex {
 			enviousshadow: 'Envy', voidcraft: 'Knell', wraithprocession: 'Lantern',
 			woolyconductor: 'Tempest', stormfright: 'Stormfang',
 			voidvoice: 'Devotion', tomeofavarice: 'Forbidden Knowledge', expiration: 'Threefold Ruin',
-			astralcore: 'Cosmic Spin',
+			astralcore: 'Cosmic Spin', unleashedego: 'Riptide',
 			ironvise: 'Forge', perfectconstruction: 'Forge', radiantmalice: 'Intent', worldaxis: 'Orbit Shift',
 			heavyartillery: 'Salvo', phalanxform: 'Formation',
 			familyguardian: 'Kinship', absolutezero: 'Whiteout',

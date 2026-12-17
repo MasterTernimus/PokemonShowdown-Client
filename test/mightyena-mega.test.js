@@ -7,8 +7,8 @@ describe('Mega Mightyena client data and supplied art', () => {
  it('has the approved stats, ability, passive and stone', () => {
   const mon = Dex.species.get('Mightyena-Mega');
   assert(mon.exists && mon.isMega);
-  assert.equal(JSON.stringify(mon.baseStats),JSON.stringify({hp:90,atk:140,def:105,spa:85,spd:100,spe:130}));
-  assert.equal(Object.values(mon.baseStats).reduce((a,b)=>a+b,0),650);
+  assert.equal(JSON.stringify(mon.baseStats),JSON.stringify({hp:85,atk:130,def:100,spa:85,spd:95,spe:120}));
+  assert.equal(Object.values(mon.baseStats).reduce((a,b)=>a+b,0),615);
   assert.equal(JSON.stringify(mon.types),JSON.stringify(['Dark','Ghost']));
   assert.equal(JSON.stringify(mon.abilities),JSON.stringify({0:'Dread Dominion'}));
   assert.equal(JSON.stringify(mon.passives),JSON.stringify(['darkaura']));
@@ -22,12 +22,12 @@ describe('Mega Mightyena client data and supplied art', () => {
   }
   assert(Dex.getItemIcon('Grimyinite').includes('sprites/itemicons/grimyinite.png'));
  });
- it('exposes all three components to ability search and display', () => {
+ it('exposes both components to ability search and display', () => {
   const ability = Dex.abilities.get('Dread Dominion');
   assert(ability.exists);
   const effects = Dex.getAbilityEffects('dreaddominion');
-  assert(effects.has('hydrabond') && effects.has('moxie'));
-  assert.equal(JSON.stringify(Dex.getAbilityDisplayComponents('dreaddominion')),JSON.stringify(['hydrabond','moxie','intimidate']));
+  assert(effects.has('hydrabond') && !effects.has('moxie'));
+  assert.equal(JSON.stringify(Dex.getAbilityDisplayComponents('dreaddominion')),JSON.stringify(['hydrabond','intimidate']));
   assert(ability.desc.includes('Intimidate')); assert(!ability.desc.includes('Dark attacks are neutral against Fairy'));
  });
  it('resolves normal and shiny front/back sprites and teambuilder art', () => {

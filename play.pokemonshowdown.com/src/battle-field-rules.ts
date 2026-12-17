@@ -4391,9 +4391,6 @@ const BattleFieldMoveRules = {
 	},
 	darkvoid: {
 		onModifyMove(move, source, target) {
-			if (source.species.id === 'banettemega' && source.hasAbility('cursedmarionette')) {
-				move.accuracy = 90;
-			}
 			if (
 				target &&
 				(this.field.isTerrain('darkcrystalcavernterrain') ||

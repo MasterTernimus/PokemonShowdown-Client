@@ -134,11 +134,11 @@ describe('Battle', () => {
 	it('registers Mega Sunflora stats, stone, ability, and all four BW sprites', () => {
 		global.BattleItems = require('../play.pokemonshowdown.com/data/items.js').BattleItems;
 		const base = Dex.species.get('Sunflora');
-		assert.equal(base.baseStats.def, 75);
-		assert.equal(base.baseStats.spd, 90);
+		assert.equal(base.baseStats.def, 70);
+		assert.equal(base.baseStats.spd, 85);
 		assert(base.otherFormes.includes('Sunflora-Mega'));
 		const mega = Dex.species.get('Sunflora-Mega');
-		assert.deepEqual(mega.baseStats, {hp: 95, atk: 70, def: 105, spa: 155, spd: 115, spe: 30});
+		assert.deepEqual(mega.baseStats, {hp: 90, atk: 70, def: 95, spa: 150, spd: 105, spe: 60});
 		assert.deepEqual(mega.types, ['Grass', 'Fire']);
 		assert.equal(mega.abilities[0], 'Solar Hydra');
 		assert.equal(Dex.items.get('Sunflorite').megaStone.Sunflora, 'Sunflora-Mega');

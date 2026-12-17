@@ -10,7 +10,7 @@ describe('Approved signature client parity', () => {
 	it('exposes approved base slots, stats, components and the punch flag', () => {
 		assert.deepEqual(Dex.species.get('grafaiai').abilities, {0: 'Unburden', 1: 'Toxic Signature', H: 'Sticky Hold'});
 		assert.deepEqual(Dex.species.get('klefki').abilities, {0: 'Adhesive Armor', 1: 'Immutable', H: 'Magician'});
-		assert.equal(Dex.species.get('magcargo').bst, 540);
+		assert.equal(Dex.species.get('magcargo').bst, 510);
 		for (const id of ['charizardmegax', 'charizardmegaxalt']) {
 			assert.equal(Dex.species.get(id).baseStats.atk, 130);
 			assert.equal(Dex.species.get(id).baseStats.spa, 131);

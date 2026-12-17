@@ -3,9 +3,9 @@ const assert = require('assert').strict;
 require('./battle.test');
 
 describe('Approved Dustox ability metadata', () => {
- it('replaces only the selected Compound Eyes slot and retains Unaware, Toxic Cocoon and Rivalry', () => {
+ it('shows Unaware, Shield Dust and Rivalry', () => {
   const species = Dex.species.get('dustox');
-  assert.deepEqual(species.abilities, {0:'Night Forager',1:'Unaware',H:'Toxic Cocoon'});
+  assert.deepEqual(species.abilities, {0:'Night Forager',1:'Unaware',H:'Shield Dust'});
   assert.deepEqual(species.passives, ['rivalry']);
  });
  it('describes Night Forager current-max-HP healing and one activation per turn', () => {
@@ -17,7 +17,7 @@ describe('Approved Dustox ability metadata', () => {
   assert.match(ability.desc, /blocked heal or being at full HP still spends that activation/);
   assert.match(ability.shortDesc, /Bug\/Poison/);
  });
- it('exposes full Shield Dust and whole-move, actual-entry Toxic Cocoon protection', () => {
+ it('exposes full Shield Dust and whole-move, actual-entry Shield Dust protection', () => {
   assert(Dex.getAbilityEffects('toxiccocoon').has('shielddust'));
   assert(Dex.getAbilityDisplayComponents('toxiccocoon').includes('shielddust'));
   const ability = Dex.abilities.get('toxiccocoon');

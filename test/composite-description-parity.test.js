@@ -38,7 +38,7 @@ describe('Composite description client parity', () => {
     assert.deepEqual(snapshot[id][property], value, id + ' manifest ' + property);
    }
   }
-  assert.equal(Dex.species.get('beautifly').bst, 530);
+  assert.equal(Dex.species.get('beautifly').bst, 495);
   assert(!Dex.getAbilityEffects('carrionwatch').has('unnerve'));
   assert.equal(Dex.species.get('delcatty').bst, 550);
  });

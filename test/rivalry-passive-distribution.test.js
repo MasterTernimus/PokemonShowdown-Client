@@ -6,7 +6,7 @@ require('./battle.test');
 const selected = {
  luxray: {0: 'Strong Jaw', 1: 'Galvanize', H: 'Intimidate', S: 'Thunder God'},
  beautifly: {0: 'Windy Surge', 1: 'Pastel Sanctuary', H: 'Gale Bloom'},
- dustox: {0: 'Night Forager', 1: 'Unaware', H: 'Toxic Cocoon'},
+ dustox: {0: 'Night Forager', 1: 'Unaware', H: 'Shield Dust'},
  pyroar: {0: 'Fire Mane', 1: 'Royal Decree', H: 'Pridecall'},
  unfezant: {0: 'Unova Wing', 1: 'Aevian Wing'},
  unfezantrejuv: {0: 'Unova Wing', 1: 'Aevian Wing'},
@@ -14,10 +14,10 @@ const selected = {
 };
 
 describe('Newly approved Rivalry passive distributions', () => {
- it('Beautifly redistributes 25 Special Attack into 10 Attack and 15 Defense, preserving BST', () => {
+ it('Beautifly is a 495 BST special attacker', () => {
   const species = Dex.species.get('beautifly');
-  assert.deepEqual(species.baseStats, {hp:80, atk:50, def:85, spa:125, spd:75, spe:115});
-  assert.equal(species.bst, 530);
+  assert.deepEqual(species.baseStats, {hp:75, atk:50, def:75, spa:115, spd:75, spe:105});
+  assert.equal(species.bst, 495);
  });
  for (const [id, abilities] of Object.entries(selected)) it(id + ' shows Rivalry with unchanged selected abilities', () => {
   const species = Dex.species.get(id);
