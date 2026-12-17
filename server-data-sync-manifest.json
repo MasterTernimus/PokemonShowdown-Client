@@ -1,8 +1,8 @@
 {
-	"sourceHead": "70626345c0d94abfa0185967ed478a5aa8b54eff",
+	"sourceHead": "b7d814325eac01c845a6f8b2041db0c64bfbf764",
 	"base": "83c56176eb13efdf846dad02b47e8705e0f714c5",
-	"builtSourceFingerprint": "b096d55ecd68dc2e8d258798f6ed48049d21c18ec938a1100665f89a093fac51",
-	"sourceDataSHA256": "725fc5e6459581ac61cf3641ebd5de7873d2f2afd7da1d189b057a7965cf183b",
+	"builtSourceFingerprint": "85f93e2a53032f44e1184e30741e15385a67e2fd65dd81d640b345d5a2022448",
+	"sourceDataSHA256": "56c6765be3e2782e40931828ec18946a9578492fcc9697389c3b1f9393155013",
 	"files": [
 		"data/abilities.ts",
 		"data/ability-components.ts",
@@ -1108,9 +1108,6 @@
 			"perfectego": [
 				"noguard"
 			],
-			"echosense": [
-				"frisk"
-			],
 			"corrosiveburn": [
 				"oblivious"
 			],
@@ -1570,8 +1567,8 @@
 			},
 			"echosense": {
 				"passive": "frisk",
-				"shortDesc": "Echo Fiend, Telepathy and Infiltrator.",
-				"desc": "Has full Echo Fiend, Telepathy and Infiltrator with their suppression rules and field effects."
+				"shortDesc": "Echo Fiend. Ignore defensive boosts on foes damaged by your sound moves last turn.",
+				"desc": "Immune to sound. Sound moves spare allies and become Flying (Fire on Volcanic, Crystal in Crystal Cavern). They gain 1.2x power, or 1.5x on either Mountain, Cave, Volcanic or Crystal Cavern. Attacks ignore positive Defense and Sp. Def stages on foes you damaged with sound last turn."
 			},
 			"corrosiveburn": {
 				"passive": "oblivious",
@@ -14694,7 +14691,7 @@
 			},
 			"golem": {
 				"abilities": {
-					"0": "Wrecking Ball",
+					"0": "Shatterguard",
 					"1": "Bulletproof",
 					"H": "Brute Force"
 				},
@@ -35698,7 +35695,7 @@
 				"abilities": {
 					"0": "Bloodmoon Gaze",
 					"1": "Lunar Dread",
-					"H": "Moonlit Hide"
+					"H": "Shadow Shield"
 				},
 				"baseStats": {
 					"hp": 115,
@@ -42341,8 +42338,8 @@
 				"name": "Echo Sense",
 				"num": 11094,
 				"gen": 9,
-				"desc": "It is immune to sound moves, and this immunity cannot be suppressed. Its sound moves become Flying type and have 1.2x power (1.5x on Mountain, Snowy Mountain, Cave, Volcanic and Crystal Cavern). Its side is immune to its own damaging sound-based moves. On entry, reveals all opposing active Illusions and held items. Each item holder independently has a 30% chance to be Embargoed for 5 turns. Avoids allied damaging moves. Speed doubles on Psychic Terrain or Psychic Aura. Moves bypass Substitute, Reflect, Light Screen, Aurora Veil, Safeguard and Mist.",
-				"shortDesc": "Allies avoid own sound damage; 30% chance of 5-turn Embargo; double Speed on Psychic field/aura.",
+				"desc": "Immune to sound. Sound moves spare allies and become Flying (Fire on Volcanic, Crystal in Crystal Cavern). They gain 1.2x power, or 1.5x on either Mountain, Cave, Volcanic or Crystal Cavern. Attacks ignore positive Defense and Sp. Def stages on foes you damaged with sound last turn.",
+				"shortDesc": "Echo Fiend. Ignore defensive boosts on foes damaged by your sound moves last turn.",
 				"rating": 5,
 				"flags": {
 					"cantsuppress": 1
@@ -49672,6 +49669,16 @@
 				"flags": {},
 				"isNonstandard": null
 			},
+			"shatterguard": {
+				"name": "Shatterguard",
+				"num": 11140,
+				"gen": 9,
+				"desc": "Blocks OHKO moves and survives a lethal hit at full HP with 1 HP. Physical hits set Stealth Rock on the attacker's side unless a water field is active.",
+				"shortDesc": "Sturdy + Crumbling Shell. Physical hits set Stealth Rock outside water fields.",
+				"rating": 4,
+				"flags": {},
+				"isNonstandard": null
+			},
 			"sheddecoy": {
 				"name": "Shed Decoy",
 				"num": 11465,
@@ -53604,16 +53611,6 @@
 				"flags": {
 					"breakable": 1
 				},
-				"isNonstandard": null
-			},
-			"wreckingball": {
-				"name": "Wrecking Ball",
-				"num": 11140,
-				"gen": 9,
-				"desc": "Prevents OHKO moves. At full HP, survives an otherwise fatal attack hit with 1 HP. Heals 1/16 max HP each turn. Immune to sandstorm and hail damage. When it is hit by a Physical attack, Stealth Rock is set on the attacker's side unless a water field is active or that side already has Stealth Rock.",
-				"shortDesc": "Prevents OHKO moves.",
-				"rating": 4,
-				"flags": {},
 				"isNonstandard": null
 			},
 			"wreckingcrew": {
@@ -90552,10 +90549,7 @@
 			"eartheater": [],
 			"echofiend": [],
 			"echosense": [
-				"echofiend",
-				"frisk",
-				"telepathy",
-				"infiltrator"
+				"echofiend"
 			],
 			"eclipse": [],
 			"eclipsevision": [],
@@ -92112,6 +92106,10 @@
 			"shattercrust": [
 				"crumblingshell"
 			],
+			"shatterguard": [
+				"sturdy",
+				"crumblingshell"
+			],
 			"sheddecoy": [],
 			"shedscales": [],
 			"shedskin": [],
@@ -92973,11 +92971,6 @@
 				"dauntlessshield",
 				"selfrepair"
 			],
-			"wreckingball": [
-				"sturdy",
-				"selfsufficient",
-				"crumblingshell"
-			],
 			"wreckingcrew": [
 				"ironfist"
 			],
@@ -93135,9 +93128,8 @@
 				"striker",
 				"limber"
 			],
-			"wreckingball": [
+			"shatterguard": [
 				"sturdy",
-				"selfsufficient",
 				"crumblingshell"
 			],
 			"swiftdrill": [
@@ -93951,10 +93943,7 @@
 				"friendguard"
 			],
 			"echosense": [
-				"echofiend",
-				"frisk",
-				"telepathy",
-				"infiltrator"
+				"echofiend"
 			],
 			"frisk": [],
 			"fullmetalbody": [],

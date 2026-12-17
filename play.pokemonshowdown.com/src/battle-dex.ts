@@ -77826,9 +77826,9 @@ const CUSTOM_ABILITY_UPDATES: {[id: string]: AnyObject} = {
 		shortDesc: 'Stakeout + Sharpness + Refrigerate.',
 	},
 	echosense: {
-		name: 'Echo Sense',
-		desc: "This Pokemon has Echo Fiend, Frisk, Telepathy, and Infiltrator's effects.",
-		shortDesc: 'Echo Fiend + Frisk + Telepathy + Infiltrator.',
+		name: "Echo Sense",
+		desc: "Immune to sound. Sound moves spare allies and become Flying (Fire on Volcanic, Crystal in Crystal Cavern). They gain 1.2x power, or 1.5x on either Mountain, Cave, Volcanic or Crystal Cavern. Attacks ignore positive Defense and Sp. Def stages on foes you damaged with sound last turn.",
+		shortDesc: "Echo Fiend. Ignore defensive boosts on foes damaged by your sound moves last turn.",
 	},
 	stormbell: {
 		name: 'Storm Bell',
@@ -79588,10 +79588,10 @@ const CUSTOM_ABILITY_UPDATES: {[id: string]: AnyObject} = {
 		desc: "This Pokemon has Infiltrator, Levitate, and Hydra Bond's effects. Dragon Darts and G-Max Spirit Volley use its higher offensive stat and gain 20% power from Hydra Bond instead of extra hits. Dragon Darts keeps its two-hit pattern; Spirit Volley keeps its full-power hit and weaker follow-up against another foe. In Free-for-All battles, Dragon Darts hits all opposing Pokemon twice.",
 		shortDesc: "Infiltrator + Levitate + Hydra Bond; signature moves gain 20% power.",
 	},
-	wreckingball: {
-		name: "Wrecking Ball",
-		desc: "Sturdy + Self Sufficient + Crumbling Shell. At full HP, survives one otherwise lethal move and blocks OHKO moves. Heals each turn and can set Stealth Rock after a physical hit.",
-		shortDesc: "Sturdy + Self Sufficient + Crumbling Shell.",
+	shatterguard: {
+		name: "Shatterguard",
+		desc: "Blocks OHKO moves and survives a lethal hit at full HP with 1 HP. Physical hits set Stealth Rock on the attacker's side unless a water field is active.",
+		shortDesc: "Sturdy + Crumbling Shell. Physical hits set Stealth Rock outside water fields.",
 	},
 	arenatrap: {
 		name: "Arena Trap",
@@ -84397,7 +84397,7 @@ const CUSTOM_SPECIES_IDS = Object.keys(CUSTOM_SPECIES);
 CUSTOM_SPECIES_UPDATES.clefable = {...CUSTOM_SPECIES_UPDATES.clefable, abilities: {0: 'Moon Veil', 1: 'Magic Guard', H: 'Unaware'}};
 CUSTOM_SPECIES_UPDATES.butterfreegmax = {...CUSTOM_SPECIES_UPDATES.butterfreegmax, abilities: { 0: "Mythic Scale" }};
 CUSTOM_SPECIES_UPDATES.blastoise = {...CUSTOM_SPECIES_UPDATES.blastoise, abilities: { 0: "Water Barrage", 1: "Bulletproof", H: "Stamina" }};
-CUSTOM_SPECIES_UPDATES.golem = {...CUSTOM_SPECIES_UPDATES.golem, abilities: { 0: "Wrecking Ball", 1: "Bulletproof", H: "Brute Force" }};
+CUSTOM_SPECIES_UPDATES.golem = {...CUSTOM_SPECIES_UPDATES.golem, abilities: { 0: "Shatterguard", 1: "Bulletproof", H: "Brute Force" }};
 CUSTOM_SPECIES_UPDATES.weezing = {...CUSTOM_SPECIES_UPDATES.weezing, abilities: { 0: "Elevate", 1:
 	"Neutralizing Gas",                                                              H: "Flare Boost" }};
 CUSTOM_SPECIES_UPDATES.seaking = {...CUSTOM_SPECIES_UPDATES.seaking, abilities: { 0: "Lightning Rod", 1:
@@ -84653,7 +84653,7 @@ for (const [id, update] of Object.entries({
 		"abilities": {
 			"0": "Mind's Eye",
 			"1": "Lunar Dread",
-			"H": "Moonlit Hide",
+			"H": "Shadow Shield",
 		},
 		"replaceAbilities": true,
 	},
@@ -99580,7 +99580,7 @@ for (const [id, update] of Object.entries({
 	},
 	"golem": {
 		"abilities": {
-			"0": "Wrecking Ball",
+			"0": "Shatterguard",
 			"1": "Bulletproof",
 			"H": "Brute Force",
 		},
@@ -120584,7 +120584,7 @@ for (const [id, update] of Object.entries({
 		"abilities": {
 			"0": "Bloodmoon Gaze",
 			"1": "Lunar Dread",
-			"H": "Moonlit Hide",
+			"H": "Shadow Shield",
 		},
 		"baseStats": {
 			"hp": 115,
@@ -124603,10 +124603,10 @@ Object.assign(CUSTOM_ABILITY_UPDATES, {
 		desc: "A KO can trigger a Bond form; no lethal-hit survival. Eligible Arcanine, Garchomp, and Greninja forms transform after a KO. It no longer leaves the holder at 1 HP from a lethal hit.",
 		shortDesc: "A KO can trigger a Bond form; no lethal-hit survival.",
 	},
-	wreckingball: {
-		name: "Wrecking Ball",
-		desc: "Sturdy + Self Sufficient + Crumbling Shell. At full HP, survives one otherwise lethal move and blocks OHKO moves. Heals each turn and can set Stealth Rock after a physical hit.",
-		shortDesc: "Sturdy + Self Sufficient + Crumbling Shell.",
+	shatterguard: {
+		name: "Shatterguard",
+		desc: "Blocks OHKO moves and survives a lethal hit at full HP with 1 HP. Physical hits set Stealth Rock on the attacker's side unless a water field is active.",
+		shortDesc: "Sturdy + Crumbling Shell. Physical hits set Stealth Rock outside water fields.",
 	},
 	nightmarepulse: {
 		name: "Nightmare Pulse",
@@ -127966,9 +127966,8 @@ const CUSTOM_ABILITY_DISPLAY_COMPONENTS: {[id: string]: string[]} = {
 		"striker",
 		"limber",
 	],
-	"wreckingball": [
+	"shatterguard": [
 		"sturdy",
-		"selfsufficient",
 		"crumblingshell",
 	],
 	"swiftdrill": [
@@ -128783,9 +128782,6 @@ const CUSTOM_ABILITY_DISPLAY_COMPONENTS: {[id: string]: string[]} = {
 	],
 	"echosense": [
 		"echofiend",
-		"frisk",
-		"telepathy",
-		"infiltrator",
 	],
 	"frisk": [],
 	"fullmetalbody": [],
@@ -132116,9 +132112,6 @@ const CUSTOM_SHARED_PASSIVE_COMPONENTS: {[id: string]: readonly string[]} = {
 	"perfectego": [
 		"noguard",
 	],
-	"echosense": [
-		"frisk",
-	],
 	"corrosiveburn": [
 		"oblivious",
 	],
@@ -132596,8 +132589,8 @@ const CUSTOM_SHARED_PASSIVE_DESCRIPTIONS: {[id: string]: {passive: string; desc:
 	},
 	"echosense": {
 		"passive": "frisk",
-		"shortDesc": "Echo Fiend, Telepathy and Infiltrator.",
-		"desc": "Has full Echo Fiend, Telepathy and Infiltrator with their suppression rules and field effects.",
+		"shortDesc": "Echo Fiend. Ignore defensive boosts on foes damaged by your sound moves last turn.",
+		"desc": "Immune to sound. Sound moves spare allies and become Flying (Fire on Volcanic, Crystal in Crystal Cavern). They gain 1.2x power, or 1.5x on either Mountain, Cave, Volcanic or Crystal Cavern. Attacks ignore positive Defense and Sp. Def stages on foes you damaged with sound last turn.",
 	},
 	"corrosiveburn": {
 		"passive": "oblivious",
@@ -136355,8 +136348,8 @@ Object.assign(CUSTOM_ABILITY_UPDATES, {
 		"name": "Echo Sense",
 		"num": 11094,
 		"gen": 9,
-		"desc": "It is immune to sound moves, and this immunity cannot be suppressed. Its sound moves become Flying type and have 1.2x power (1.5x on Mountain, Snowy Mountain, Cave, Volcanic and Crystal Cavern). Its side is immune to its own damaging sound-based moves. On entry, reveals all opposing active Illusions and held items. Each item holder independently has a 30% chance to be Embargoed for 5 turns. Avoids allied damaging moves. Speed doubles on Psychic Terrain or Psychic Aura. Moves bypass Substitute, Reflect, Light Screen, Aurora Veil, Safeguard and Mist.",
-		"shortDesc": "Allies avoid own sound damage; 30% chance of 5-turn Embargo; double Speed on Psychic field/aura.",
+		"desc": "Immune to sound. Sound moves spare allies and become Flying (Fire on Volcanic, Crystal in Crystal Cavern). They gain 1.2x power, or 1.5x on either Mountain, Cave, Volcanic or Crystal Cavern. Attacks ignore positive Defense and Sp. Def stages on foes you damaged with sound last turn.",
+		"shortDesc": "Echo Fiend. Ignore defensive boosts on foes damaged by your sound moves last turn.",
 		"rating": 5,
 		"flags": {
 			"cantsuppress": 1,
@@ -143686,6 +143679,16 @@ Object.assign(CUSTOM_ABILITY_UPDATES, {
 		"flags": {},
 		"isNonstandard": null,
 	},
+	"shatterguard": {
+		"name": "Shatterguard",
+		"num": 11140,
+		"gen": 9,
+		"desc": "Blocks OHKO moves and survives a lethal hit at full HP with 1 HP. Physical hits set Stealth Rock on the attacker's side unless a water field is active.",
+		"shortDesc": "Sturdy + Crumbling Shell. Physical hits set Stealth Rock outside water fields.",
+		"rating": 4,
+		"flags": {},
+		"isNonstandard": null,
+	},
 	"sheddecoy": {
 		"name": "Shed Decoy",
 		"num": 11465,
@@ -147620,16 +147623,6 @@ Object.assign(CUSTOM_ABILITY_UPDATES, {
 		},
 		"isNonstandard": null,
 	},
-	"wreckingball": {
-		"name": "Wrecking Ball",
-		"num": 11140,
-		"gen": 9,
-		"desc": "Prevents OHKO moves. At full HP, survives an otherwise fatal attack hit with 1 HP. Heals 1/16 max HP each turn. Immune to sandstorm and hail damage. When it is hit by a Physical attack, Stealth Rock is set on the attacker's side unless a water field is active or that side already has Stealth Rock.",
-		"shortDesc": "Prevents OHKO moves.",
-		"rating": 4,
-		"flags": {},
-		"isNonstandard": null,
-	},
 	"wreckingcrew": {
 		"name": "Wrecking Crew",
 		"num": 11284,
@@ -147787,7 +147780,7 @@ const CUSTOM_ABILITY_COMPONENT_OVERRIDES: {[id: string]: readonly ID[]} = {
 
 	sacredpower: ['duskilate' as ID, 'insomnia' as ID, 'magicguard' as ID],
 	froststalker: ['stakeout' as ID, 'sharpness' as ID, 'refrigerate' as ID],
-	echosense: ['echofiend' as ID, 'frisk' as ID, 'telepathy' as ID, 'infiltrator' as ID],
+	echosense: ['echofiend' as ID],
 	stormbell: ['mirrorarmor' as ID, 'drizzle' as ID, 'elevate' as ID],
 	apexarmor: ['bulletproof' as ID, 'roughskin' as ID, 'stalwart' as ID, 'selfsufficient' as ID],
 	bogbody: ['thickfat' as ID, 'levitate' as ID, 'dryskin' as ID],
@@ -147998,7 +147991,7 @@ const CUSTOM_ABILITY_COMPONENT_OVERRIDES: {[id: string]: readonly ID[]} = {
 	silkendecoy: ['insomnia' as ID, 'selfsufficient' as ID, 'swarm' as ID],
 	mythicscale: ['marvelscale' as ID, 'levitate' as ID],
 	railguncircuit: ['lightningrod' as ID],
-	wreckingball: ['sturdy' as ID, 'selfsufficient' as ID, 'crumblingshell' as ID],
+	shatterguard: ['sturdy' as ID, 'crumblingshell' as ID],
 	swiftdrill: ['swiftswim' as ID, 'powerdrill' as ID, 'raindish' as ID],
 	bullrush: ['violentrush' as ID, 'intimidate' as ID],
 	safeharbor: ['icebody' as ID, 'waterabsorb' as ID, 'hydration' as ID],
@@ -148557,7 +148550,7 @@ Object.assign(CUSTOM_ABILITY_COMPONENT_OVERRIDES, {
 	"railguncircuit": [
 		"lightningrod",
 	],
-	"wreckingball": [
+	"shatterguard": [
 		"sturdy",
 		"selfsufficient",
 		"crumblingshell",
@@ -179057,9 +179050,6 @@ Object.assign(CUSTOM_ABILITY_COMPONENT_OVERRIDES, {
 	"echofiend": [],
 	"echosense": [
 		"echofiend",
-		"frisk",
-		"telepathy",
-		"infiltrator",
 	],
 	"eclipse": [],
 	"eclipsevision": [],
@@ -180616,6 +180606,10 @@ Object.assign(CUSTOM_ABILITY_COMPONENT_OVERRIDES, {
 	"shattercrust": [
 		"crumblingshell",
 	],
+	"shatterguard": [
+		"sturdy",
+		"crumblingshell",
+	],
 	"sheddecoy": [],
 	"shedscales": [],
 	"shedskin": [],
@@ -181476,11 +181470,6 @@ Object.assign(CUSTOM_ABILITY_COMPONENT_OVERRIDES, {
 	"wrathshield": [
 		"dauntlessshield",
 		"selfrepair",
-	],
-	"wreckingball": [
-		"sturdy",
-		"selfsufficient",
-		"crumblingshell",
 	],
 	"wreckingcrew": [
 		"ironfist",
@@ -182311,9 +182300,6 @@ const SERVER_ABILITY_COMPONENTS: {[id: string]: readonly string[]} = {
 	"echofiend": [],
 	"echosense": [
 		"echofiend",
-		"frisk",
-		"telepathy",
-		"infiltrator",
 	],
 	"eclipse": [],
 	"eclipsevision": [],
@@ -183870,6 +183856,10 @@ const SERVER_ABILITY_COMPONENTS: {[id: string]: readonly string[]} = {
 	"shattercrust": [
 		"crumblingshell",
 	],
+	"shatterguard": [
+		"sturdy",
+		"crumblingshell",
+	],
 	"sheddecoy": [],
 	"shedscales": [],
 	"shedskin": [],
@@ -184730,11 +184720,6 @@ const SERVER_ABILITY_COMPONENTS: {[id: string]: readonly string[]} = {
 	"wrathshield": [
 		"dauntlessshield",
 		"selfrepair",
-	],
-	"wreckingball": [
-		"sturdy",
-		"selfsufficient",
-		"crumblingshell",
 	],
 	"wreckingcrew": [
 		"ironfist",
@@ -209947,7 +209932,7 @@ const AUDITED_DESCRIPTION_COMPONENTS: {[id: string]: string[]} = {
 		"limber",
 		"striker",
 	],
-	"wreckingball": [
+	"shatterguard": [
 		"selfsufficient",
 		"crumblingshell",
 		"sturdy",
