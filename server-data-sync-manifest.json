@@ -1,8 +1,8 @@
 {
-	"sourceHead": "b7d814325eac01c845a6f8b2041db0c64bfbf764",
+	"sourceHead": "58b74baa8dee0fe568e95a4e48264bff64d983f7",
 	"base": "83c56176eb13efdf846dad02b47e8705e0f714c5",
-	"builtSourceFingerprint": "85f93e2a53032f44e1184e30741e15385a67e2fd65dd81d640b345d5a2022448",
-	"sourceDataSHA256": "56c6765be3e2782e40931828ec18946a9578492fcc9697389c3b1f9393155013",
+	"builtSourceFingerprint": "d0ea8431abf243094bda91ad9ca7583f2e11dc3a795a94e5ead439fbf87fdf79",
+	"sourceDataSHA256": "6efb81289fde264a8664f657df08c6d959721b5a1069d7782ef9b55d2452a6fc",
 	"files": [
 		"data/abilities.ts",
 		"data/ability-components.ts",
@@ -62,6 +62,7 @@
 		"data/mountain-wind.ts",
 		"data/moves.ts",
 		"data/nature-power.ts",
+		"data/nido-approved.ts",
 		"data/nov16-balance-descriptions.ts",
 		"data/nov16-movepool-removals.ts",
 		"data/nov18-roster.ts",
@@ -69,6 +70,7 @@
 		"data/ordinary-approved-reductions.ts",
 		"data/passive-ability-cleanup.ts",
 		"data/pokedex.ts",
+		"data/power-drill-batch.ts",
 		"data/pressure-signatures.ts",
 		"data/pride-if.ts",
 		"data/pride-signatures.ts",
@@ -83,6 +85,7 @@
 		"data/rulesets.ts",
 		"data/selected-mega-simplification-data.ts",
 		"data/selected-mega-simplifications.ts",
+		"data/short-description-audit.ts",
 		"data/signature-move-summaries.ts",
 		"data/signature-passive-data.ts",
 		"data/signature-pressure.ts",
@@ -34838,7 +34841,7 @@
 			},
 			"toxicroak": {
 				"abilities": {
-					"0": "Battle Fervor",
+					"0": "Adaptability",
 					"1": "Corrosion",
 					"H": "Great Marsh"
 				},
@@ -34861,7 +34864,7 @@
 			},
 			"toxicroakdeso": {
 				"abilities": {
-					"0": "Battle Fervor",
+					"0": "Adaptability",
 					"1": "Corrosion",
 					"H": "Great Marsh"
 				},
@@ -43836,8 +43839,8 @@
 				"name": "Great Marsh",
 				"num": 10335,
 				"gen": 9,
-				"desc": "Absorbs Water attacks and heals in rain and supported wet fields; sun and Fire attacks are harmful. Same-type attacks gain Adaptability’s stronger bonus. Attacks have Toxic Chain’s 30% chance to badly poison.",
-				"shortDesc": "Dry Skin + Adaptability + Toxic Chain.",
+				"desc": "Absorbs Water attacks and heals in rain and on wet fields. Sun costs HP and Fire hits harder. Damaging hits have a 30% chance to badly poison, doubled on Corrosive Mist and Wasteland. Poison attacks gain 1.3x power on Wasteland.",
+				"shortDesc": "Dry Skin + Toxic Chain.",
 				"rating": 4,
 				"flags": {},
 				"isNonstandard": null
@@ -45815,9 +45818,9 @@
 				"name": "Royal Aegis",
 				"num": 11445,
 				"gen": 9,
-				"desc": "Full local Thick Fat, Power Drill and Friend Guard. Drill and horn moves have 1.5x power, or 2x on Rocky, Mountain, Snowy Mountain, Cave and Volcanic fields, where they bypass protection. Once per genuine entry, after it or an adjacent ally survives an opposing whole damaging move that takes it from above half HP to half HP or less, the injured Pokemon gains +1 Defense and +1 Sp. Def after all hits. One shared activation per entry. Residual damage, friendly fire and Substitute-only damage do not qualify. Ability restarts do not reset the budget. Friend Guard reduces damage to other allies by 25%, independently stacking with the separate Rivalry passive. Neither ally reduction protects its own holder. Regency Pressure: Poison or Ground attacks build once per foe damaged per move. Switching banks progress. The first heals 1/16 HP. After two charges the next qualifying hit releases the effect. Set Mist for 3 turns and heal the user and active allies by 1/6 HP. Signature move: Crown Quake.",
-				"shortDesc": "Thick Fat, Power Drill and Friend Guard. Regency heals active allies and sets Mist.",
-				"rating": 0,
+				"desc": "Thick Fat + Power Drill + Sweet Veil. Prevents sleep and Yawn for its side, including Rest. Drill and horn moves gain 1.5x power, or 2x and bypass protection on Rocky, Mountain, Snowy Mountain, Cave and Volcanic. Once per entry, if the user or an adjacent ally survives an opposing attack that takes it from above half HP to half or less, it gains +1 Defense and Sp. Def after the final hit. Regency Pressure: Poison or Ground attacks build once per foe damaged per move. Switching banks progress. The first heals 1/16 HP. After two charges the next qualifying hit releases the effect. Set Mist for 3 turns and heal the user and active allies by 1/6 HP. Signature move: Crown Quake.",
+				"shortDesc": "Thick Fat + Power Drill + Sweet Veil. Regency heals active allies and sets Mist.",
+				"rating": 2,
 				"flags": {
 					"breakable": 1
 				},
@@ -90875,7 +90878,6 @@
 			"gravitywell": [],
 			"greatmarsh": [
 				"dryskin",
-				"adaptability",
 				"toxicchain"
 			],
 			"grimneigh": [],
@@ -91292,7 +91294,7 @@
 			"matriarchsvigil": [
 				"thickfat",
 				"powerdrill",
-				"friendguard"
+				"sweetveil"
 			],
 			"maximumoutput": [
 				"innerfocus"
@@ -93302,7 +93304,6 @@
 			],
 			"greatmarsh": [
 				"dryskin",
-				"adaptability",
 				"toxicchain"
 			],
 			"phalanxform": [
@@ -95350,7 +95351,7 @@
 			"matriarchsvigil": [
 				"thickfat",
 				"powerdrill",
-				"friendguard"
+				"sweetveil"
 			],
 			"bloodmoongaze": [
 				"infiltrator",

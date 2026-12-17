@@ -76514,14 +76514,14 @@ const CUSTOM_SPECIES_UPDATES: {[id: string]: AnyObject} = {
 	},
 	toxicroak: {
 		baseStats: {hp: 83, atk: 131, def: 70, spa: 121, spd: 70, spe: 95},
-		abilities: {0: 'Battle Fervor', 1: 'Corrosion', H: 'Great Marsh'},
+		abilities: {0: 'Adaptability', 1: 'Corrosion', H: 'Great Marsh'},
 		otherFormes: ['Toxicroak-Deso'],
 		cosmeticFormes: ['Toxicroak-Deso'],
 		formeOrder: ['Toxicroak', 'Toxicroak-Deso'],
 	},
 	toxicroakdeso: {
 		baseStats: {hp: 83, atk: 126, def: 70, spa: 116, spd: 70, spe: 95},
-		abilities: {0: 'Battle Fervor', 1: 'Corrosion', H: 'Great Marsh'},
+		abilities: {0: 'Adaptability', 1: 'Corrosion', H: 'Great Marsh'},
 	},
 	cinccino: {
 		baseStats: {hp: 75, atk: 110, def: 85, spa: 70, spd: 85, spe: 125},
@@ -77482,13 +77482,13 @@ Object.assign(CUSTOM_SPECIES_UPDATES, {
 	samurotthisuialt: {baseStats: {hp: 90, atk: 115, def: 80, spa: 105, spd: 65, spe: 95}},
 	toxicroak: {
 		baseStats: {hp: 83, atk: 131, def: 70, spa: 121, spd: 70, spe: 95},
-		abilities: {0: 'Battle Fervor', 1: 'Corrosion', H: 'Great Marsh'},
+		abilities: {0: 'Adaptability', 1: 'Corrosion', H: 'Great Marsh'},
 		otherFormes: ['Toxicroak-Deso'], cosmeticFormes: ['Toxicroak-Deso'],
 		formeOrder: ['Toxicroak', 'Toxicroak-Deso'],
 	},
 	toxicroakdeso: {
 		baseStats: {hp: 83, atk: 126, def: 70, spa: 116, spd: 70, spe: 95},
-		abilities: {0: 'Battle Fervor', 1: 'Corrosion', H: 'Great Marsh'},
+		abilities: {0: 'Adaptability', 1: 'Corrosion', H: 'Great Marsh'},
 	},
 	alakazam: {baseStats: {hp: 80, atk: 50, def: 50, spa: 135, spd: 95, spe: 120}},
 	alakazammega: {types: ['Psychic', 'Dark'], baseStats: {hp: 80, atk: 55, def: 60, spa: 175, spd: 105, spe: 155}},
@@ -78001,8 +78001,8 @@ const CUSTOM_ABILITY_UPDATES: {[id: string]: AnyObject} = {
 	},
 	greatmarsh: {
 		name: "Great Marsh",
-		desc: "Anticipation + Dry Skin + Adaptability. Poison Touch is removed.",
-		shortDesc: "Anticipation + Dry Skin + Adaptability.",
+		desc: "Absorbs Water attacks and heals in rain and on wet fields. Sun costs HP and Fire hits harder. Damaging hits have a 30% chance to badly poison, doubled on Corrosive Mist and Wasteland. Poison attacks gain 1.3x power on Wasteland.",
+		shortDesc: "Dry Skin + Toxic Chain.",
 	},
 	blackfang: {
 		name: "Black Fang",
@@ -119727,7 +119727,7 @@ for (const [id, update] of Object.entries({
 	},
 	"toxicroak": {
 		"abilities": {
-			"0": "Battle Fervor",
+			"0": "Adaptability",
 			"1": "Corrosion",
 			"H": "Great Marsh",
 		},
@@ -119750,7 +119750,7 @@ for (const [id, update] of Object.entries({
 	},
 	"toxicroakdeso": {
 		"abilities": {
-			"0": "Battle Fervor",
+			"0": "Adaptability",
 			"1": "Corrosion",
 			"H": "Great Marsh",
 		},
@@ -124776,8 +124776,8 @@ Object.assign(CUSTOM_ABILITY_UPDATES, {
 	},
 	greatmarsh: {
 		name: "Great Marsh",
-		desc: "Anticipation + Dry Skin + Adaptability. Poison Touch is removed.",
-		shortDesc: "Anticipation + Dry Skin + Adaptability.",
+		desc: "Absorbs Water attacks and heals in rain and on wet fields. Sun costs HP and Fire hits harder. Damaging hits have a 30% chance to badly poison, doubled on Corrosive Mist and Wasteland. Poison attacks gain 1.3x power on Wasteland.",
+		shortDesc: "Dry Skin + Toxic Chain.",
 	},
 	venombastion: {
 		name: "Venom Bastion",
@@ -127448,8 +127448,8 @@ Object.assign(CUSTOM_ABILITY_UPDATES, {
 		"name": "Great Marsh",
 		"num": 10335,
 		"gen": 9,
-		"desc": "Full Anticipation + Dry Skin + Adaptability + Toxic Chain. Anticipation reveals dangerous moves and removes opposing Illusions. Dry Skin absorbs Water to heal 1/4 HP, increases incoming Fire power by 25%, retains rain/sun recovery/damage and all local field effects. Adaptability strengthens STAB. Toxic Chain has a 30% chance per damaging hit to badly poison (60% on Corrosive Mist or Wasteland); Shield Dust, Covert Cloak, Substitute and normal poison immunities still apply. Poison moves gain 1.3x power on Wasteland. No Corrosion.",
-		"shortDesc": "Anticipation + Dry Skin + Adaptability + Toxic Chain.",
+		"desc": "Absorbs Water attacks and heals in rain and on wet fields. Sun costs HP and Fire hits harder. Damaging hits have a 30% chance to badly poison, doubled on Corrosive Mist and Wasteland. Poison attacks gain 1.3x power on Wasteland.",
+		"shortDesc": "Dry Skin + Toxic Chain.",
 		"rating": 4,
 		"flags": {},
 		"isNonstandard": null,
@@ -128140,7 +128140,6 @@ const CUSTOM_ABILITY_DISPLAY_COMPONENTS: {[id: string]: string[]} = {
 	],
 	"greatmarsh": [
 		"dryskin",
-		"adaptability",
 		"toxicchain",
 	],
 	"phalanxform": [
@@ -130188,7 +130187,7 @@ const CUSTOM_ABILITY_DISPLAY_COMPONENTS: {[id: string]: string[]} = {
 	"matriarchsvigil": [
 		"thickfat",
 		"powerdrill",
-		"friendguard",
+		"sweetveil",
 	],
 	"bloodmoongaze": [
 		"infiltrator",
@@ -137846,8 +137845,8 @@ Object.assign(CUSTOM_ABILITY_UPDATES, {
 		"name": "Great Marsh",
 		"num": 10335,
 		"gen": 9,
-		"desc": "Absorbs Water attacks and heals in rain and supported wet fields; sun and Fire attacks are harmful. Same-type attacks gain Adaptability’s stronger bonus. Attacks have Toxic Chain’s 30% chance to badly poison.",
-		"shortDesc": "Dry Skin + Adaptability + Toxic Chain.",
+		"desc": "Absorbs Water attacks and heals in rain and on wet fields. Sun costs HP and Fire hits harder. Damaging hits have a 30% chance to badly poison, doubled on Corrosive Mist and Wasteland. Poison attacks gain 1.3x power on Wasteland.",
+		"shortDesc": "Dry Skin + Toxic Chain.",
 		"rating": 4,
 		"flags": {},
 		"isNonstandard": null,
@@ -139825,9 +139824,9 @@ Object.assign(CUSTOM_ABILITY_UPDATES, {
 		"name": "Royal Aegis",
 		"num": 11445,
 		"gen": 9,
-		"desc": "Full local Thick Fat, Power Drill and Friend Guard. Drill and horn moves have 1.5x power, or 2x on Rocky, Mountain, Snowy Mountain, Cave and Volcanic fields, where they bypass protection. Once per genuine entry, after it or an adjacent ally survives an opposing whole damaging move that takes it from above half HP to half HP or less, the injured Pokemon gains +1 Defense and +1 Sp. Def after all hits. One shared activation per entry. Residual damage, friendly fire and Substitute-only damage do not qualify. Ability restarts do not reset the budget. Friend Guard reduces damage to other allies by 25%, independently stacking with the separate Rivalry passive. Neither ally reduction protects its own holder. Regency Pressure: Poison or Ground attacks build once per foe damaged per move. Switching banks progress. The first heals 1/16 HP. After two charges the next qualifying hit releases the effect. Set Mist for 3 turns and heal the user and active allies by 1/6 HP. Signature move: Crown Quake.",
-		"shortDesc": "Thick Fat, Power Drill and Friend Guard. Regency heals active allies and sets Mist.",
-		"rating": 0,
+		"desc": "Thick Fat + Power Drill + Sweet Veil. Prevents sleep and Yawn for its side, including Rest. Drill and horn moves gain 1.5x power, or 2x and bypass protection on Rocky, Mountain, Snowy Mountain, Cave and Volcanic. Once per entry, if the user or an adjacent ally survives an opposing attack that takes it from above half HP to half or less, it gains +1 Defense and Sp. Def after the final hit. Regency Pressure: Poison or Ground attacks build once per foe damaged per move. Switching banks progress. The first heals 1/16 HP. After two charges the next qualifying hit releases the effect. Set Mist for 3 turns and heal the user and active allies by 1/6 HP. Signature move: Crown Quake.",
+		"shortDesc": "Thick Fat + Power Drill + Sweet Veil. Regency heals active allies and sets Mist.",
+		"rating": 2,
 		"flags": {
 			"breakable": 1,
 		},
@@ -147855,7 +147854,7 @@ const CUSTOM_ABILITY_COMPONENT_OVERRIDES: {[id: string]: readonly ID[]} = {
 		'illuminate' as ID,
 	],
 
-	greatmarsh: ['anticipation' as ID, 'dryskin' as ID, 'adaptability' as ID],
+	greatmarsh: ['dryskin' as ID, 'toxicchain' as ID],
 	blackfang: ['strongjaw' as ID, 'insomnia' as ID, 'moxie' as ID],
 
 	unovawing: ['superluck' as ID, 'competitive' as ID],
@@ -148581,9 +148580,7 @@ Object.assign(CUSTOM_ABILITY_COMPONENT_OVERRIDES, {
 	],
 	"paradoxengine": [],
 	"greatmarsh": [
-		"anticipation",
 		"dryskin",
-		"adaptability",
 		"toxicchain",
 	],
 	"lifeguard": [
@@ -179375,7 +179372,6 @@ Object.assign(CUSTOM_ABILITY_COMPONENT_OVERRIDES, {
 	"gravitywell": [],
 	"greatmarsh": [
 		"dryskin",
-		"adaptability",
 		"toxicchain",
 	],
 	"grimneigh": [],
@@ -179792,7 +179788,7 @@ Object.assign(CUSTOM_ABILITY_COMPONENT_OVERRIDES, {
 	"matriarchsvigil": [
 		"thickfat",
 		"powerdrill",
-		"friendguard",
+		"sweetveil",
 	],
 	"maximumoutput": [
 		"innerfocus",
@@ -182625,7 +182621,6 @@ const SERVER_ABILITY_COMPONENTS: {[id: string]: readonly string[]} = {
 	"gravitywell": [],
 	"greatmarsh": [
 		"dryskin",
-		"adaptability",
 		"toxicchain",
 	],
 	"grimneigh": [],
@@ -183042,7 +183037,7 @@ const SERVER_ABILITY_COMPONENTS: {[id: string]: readonly string[]} = {
 	"matriarchsvigil": [
 		"thickfat",
 		"powerdrill",
-		"friendguard",
+		"sweetveil",
 	],
 	"maximumoutput": [
 		"innerfocus",
@@ -210122,8 +210117,6 @@ const AUDITED_DESCRIPTION_COMPONENTS: {[id: string]: string[]} = {
 		"serenegrace",
 	],
 	"greatmarsh": [
-		"adaptability",
-		"anticipation",
 		"dryskin",
 		"toxicchain",
 	],
@@ -212096,8 +212089,8 @@ Object.assign(AUDITED_DESCRIPTION_COMPONENTS, {
 // WARNING OPPONENT ENTRY DESCRIPTIONS
 for (const [id, text] of Object.entries({
 	"greatmarsh": {
-		"desc": "On entry, reveals opposing Illusions and alerts to an opposing super-effective or OHKO move. If no threat is found, Psychic Terrain grants +2 Sp. Atk. Absorbs Water moves for 1/4 max HP; incoming Fire moves have 1.25x power. Effective rain heals 1/8 HP per turn; sun costs 1/8. Field healing per turn: 1/16 on Underwater, Swamp, Misty or grounded Water Surface; 1/8 when grounded and Poison-type on Murkwater. Corrosive Mist heals Poison types by 1/8 but damages non-Steel others by 1/8. Desert costs 1/8 HP per turn. Same-type attack bonus becomes 2x instead of 1.5x, or 2.25x instead of an existing 2x bonus. Its attacks have a 30% chance of badly poisoning. This effect comes before a move's inherent secondary effect chance. Its Anticipation component: Checks each active opponent separately when the holder enters, and rechecks each incoming opponent on every switch-in, including repeat entries. Allies are not checked, and initial checks do not trigger twice. Each check retains its usual Psychic Terrain bonus condition and latest-warned-move protection.",
-		"shortDesc": "Reveals threats; rain/field healing; stronger STAB; hits may badly poison.",
+		"desc": "Absorbs Water attacks and heals in rain and on wet fields. Sun costs HP and Fire hits harder. Damaging hits have a 30% chance to badly poison, doubled on Corrosive Mist and Wasteland. Poison attacks gain 1.3x power on Wasteland.",
+		"shortDesc": "Dry Skin + Toxic Chain.",
 	},
 	"anticipation": {
 		"desc": "Checks each active opponent separately when the holder enters, and rechecks each incoming opponent on every switch-in, including repeat entries. Allies are not checked, and initial checks do not trigger twice. For each check, removes that opponent's Illusion and reveals one super-effective damaging move or OHKO threat. If that opponent has no threat, Psychic Terrain grants +2 Sp. Atk. Until switching out, takes 25% less damage from opposing uses of the most recently revealed damaging non-OHKO move. This replaces weaker Forewarn protection rather than stacking with it.",

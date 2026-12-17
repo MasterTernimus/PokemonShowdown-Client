@@ -14,6 +14,11 @@ describe('November roster client data',()=>{
  it('does not advertise removed components',()=>{
   for(const id of ['ancientbloom','fortressshell','burningcrown','royalscales','fallenstar','atrocity','ragingstorm'])assert(!Dex.getAbilityEffects(id).has('selfsufficient'),id);
   assert(!Dex.getAbilityEffects('greatmarsh').has('anticipation'));
+  assert(!Dex.getAbilityEffects('greatmarsh').has('adaptability'));
+  for (const id of ['toxicroak', 'toxicroakdeso']) {
+    assert.equal(Dex.species.get(id).abilities[0], 'Adaptability');
+    assert.equal(Dex.species.get(id).abilities.H, 'Great Marsh');
+  }
   assert.match(Dex.abilities.get('freshplumage').shortDesc,/accuracy/);
   assert.match(Dex.abilities.get('burningquake').shortDesc,/critical-hit.*burns a foe/);
   assert.match(Dex.abilities.get('burningquake').desc,/Only a successful burn/);
