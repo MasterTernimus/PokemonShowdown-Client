@@ -98535,10 +98535,10 @@ for (const [id, update] of Object.entries({
 		},
 		"baseStats": {
 			"hp": 75,
-			"atk": 80,
-			"def": 80,
+			"atk": 60,
+			"def": 90,
 			"spa": 155,
-			"spd": 130,
+			"spd": 140,
 			"spe": 120,
 		},
 		"types": [
