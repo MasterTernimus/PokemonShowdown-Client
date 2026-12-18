@@ -346,6 +346,7 @@ const MEGA_ITEM_PICKER_PREFERENCES: {[id: string]: {canonical: ID, species: ID}}
 
 // Filter the current Dex so event slots, form-specific abilities and custom formats stay in sync.
 const teamFamilies = new Map([
+	['borrowedvoices', {name: 'Borrowed Voices', abilities: new Set(['patchworkheart', 'crimsonscorpion'])}],
 	['fallensmile', {
 		name: 'Fallen Smile',
 		abilities: new Set(['falsememories', 'divineintervention', 'predestinedend', 'astralwitchcraft',

@@ -90,9 +90,9 @@ function characterAliases(credit) {
  return [...new Set(names.map(name => name.toLowerCase().replace(/[^a-z0-9]/g, '')).filter(Boolean))];
 }
 const stoneSignatures = require(path.join(server, 'dist/data/stone-signatures')).MegaSignatureDisplayRoutes;
-const {SkillSignatures: pride, StarSignatures, EchoSignatures} = require(path.join(server, 'dist/data/pride-signatures'));
+const {SkillSignatures: pride, StarSignatures, EchoSignatures, VoiceSignatures} = require(path.join(server, 'dist/data/pride-signatures'));
 const stars = {...StarSignatures, ...EchoSignatures};
-const signatureMoveIDs = new Set([...Object.values(stoneSignatures), ...Object.values(pride), ...Object.values(stars)].map(signature => Dex.moves.get(signature.name).id));
+const signatureMoveIDs = new Set([...Object.values(stoneSignatures), ...Object.values(pride), ...Object.values(stars), ...Object.values(VoiceSignatures)].map(signature => Dex.moves.get(signature.name).id));
 for (const id of [...groups.moves].sort()) {
 	const data = Dex.moves.get(id);
 	snapshot.moves[id] = select(data, ['name', 'num', 'type', 'category', 'basePower', 'accuracy', 'critRatio', 'overrideOffensiveStat', 'overrideOffensivePokemon', 'ignorePositiveEvasion', 'pp', 'priority', 'target', 'flags', 'desc', 'shortDesc', 'secondaries', 'hasSheerForceBoost']);
@@ -147,7 +147,7 @@ snapshot.stanceMoveRoutes = Object.fromEntries(Object.entries({...require(path.j
 	.map(([species, route]) => [species, {ability: route.ability, base: route.base, move: Dex.moves.get(route.name).id, component: route.component}]));
 // One species may have multiple conversions of the same move, e.g. Electivire's Thunder Punch.
 const pressure = require(path.join(server, 'dist/data/pressure-signatures')).PressureSignatures;
-for (const [species, {ability, base, name}] of [...Object.entries(pressure), ...Object.entries(stars)]) {
+for (const [species, {ability, base, name}] of [...Object.entries(pressure), ...Object.entries(stars), ...Object.entries(VoiceSignatures)]) {
 	snapshot.stanceMoveRoutes[species + ':' + ability] = {ability, base, move: Dex.moves.get(name).id};
 }
 block('STANCE MOVE ROUTES', 'const Dex = new class', 'const STANCE_MOVE_ROUTES: Record<string, {ability: string, base: string, move: string, component?: string}> = ' + json(snapshot.stanceMoveRoutes) + ';');

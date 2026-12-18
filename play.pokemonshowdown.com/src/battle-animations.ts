@@ -1982,6 +1982,44 @@ function pressureBadge(
 		'"><b aria-hidden="true">' + icon + '</b>' + (iconOnly ? '' : ' ' + escape(label)) + '</button> ';
 }
 
+const voiceMemories: Record<string, string> = {
+	hp: 'Heal 1/16 each turn', atk: '+15% physical damage', spa: '+15% special damage',
+	def: 'Take 15% less physical damage', spd: 'Take 15% less special damage', spe: '+20% Speed',
+};
+function voiceBadge(state: Record<string, string>) {
+	const heart = state.role === 'patchworkheart';
+	const alone = state.alone === state.role;
+	const pages = Number(state.pages);
+	const ready = pages === 3;
+	const quick = state.quick === '1';
+	const label = (quick ? '+1 ' : '') + (pages < 0 ? 'Priority' : ready ? 'Ready' : pages + '/3');
+	const lines: string[] = [];
+	if (quick) lines.push('Next attack has +1 priority.');
+	if (alone) {
+		lines.push(heart ? 'Last companion. Inherited Sniper and Long Reach.' :
+			'Last companion. Repeated attacks deal 20% less. Hell’s Snipe hits at 35 BP.');
+	}
+	if (pages === 0) lines.push('Each faint on either side adds a page. Both partners share the book.');
+	if (pages >= 1) lines.push('Drain 1/8 of damage.');
+	if (pages >= 2) lines.push('Take 15% less attack damage.');
+	if (ready) {
+		lines.push('Next hit heals 1/4 HP and spends all pages.');
+		lines.push(heart ? '+25% power, steal boosts and borrow the foe’s ability for 3 turns.' :
+			'Hell’s Snipe hits five times. Other attacks get +25% power and a 30 BP follow-up. Heal your Heart partner by 1/4.');
+	}
+	if (heart && state.stored && state.stored !== 'none') {
+		lines.push('Stolen Identity copies ' + Dex.moves.get(toID(state.stored)).name + '.');
+	}
+	if (state.talent && state.talent !== 'none') {
+		lines.push('Borrowing ' + Dex.abilities.get(toID(state.talent)).name + '.');
+	}
+	const echoes = (state.echoes || '').split(',').map(key => voiceMemories[key]).filter(Boolean);
+	if (echoes.length) lines.push('Memories — ' + echoes.join(' · '));
+	const next = ['Next — drain 1/8 of damage.', 'Next — take 15% less.', 'Next — Reconstruction.', 'Reconstruction'];
+	return pressureBadge('mind', alone ? '✦' : '✧', label, lines.join(' '), ready, pages < 0 ? 'Crimson Scorpion' :
+		'Borrowed Voices · ' + next[pages]);
+}
+
 const revisionStages = ['revisionone', 'revisiontwo', 'revisionthree', 'revisionfour', 'perfectoutcome'];
 const revisionPerks: Record<string, string> = {
 	tomeofavarice: 'Steal the target’s positive stages.',
@@ -3616,6 +3654,7 @@ export class PokemonSprite extends Sprite {
 	}
 
 	private static getEffectTag(id: string, pokemon?: Pokemon) {
+		if (id === 'borrowedvoices') return voiceBadge(pokemon?.volatiles?.borrowedvoices?.[1] || {});
 		const stage = revisionStages.indexOf(id) + 1;
 		if (stage) return revisionBadge(stage, pokemon);
 		if (pokemon?.volatiles && ['paradiseguard', 'forbiddenknowledgecharge', 'forbiddenknowledgeready'].includes(id) &&

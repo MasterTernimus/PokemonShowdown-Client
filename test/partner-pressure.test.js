@@ -7,6 +7,46 @@ const sprite = new Function('$', 'window', fs.readFileSync('play.pokemonshowdown
 const dex = require('./helpers/isolated-dex.cjs')().Dex;
 
 describe('Partner Pressure previews and badges', () => {
+	it('shows one shared book with the stored attack and only the active inherited perks', () => {
+		const battle = new Battle({debug: true, log: ['|init|battle', '|gen|9', '|switch|p1a: Mimikyu|Mimikyu, L100|100/100',
+			'|switch|p2a: Mew|Mew, L100|100/100',
+			'|-start|p1a: Mimikyu|Borrowed Voices|[silent]|[role] patchworkheart|[pages] 1|[echoes] hp',
+			'|-start|p1a: Mimikyu|Borrowed Voices|[silent]|[role] patchworkheart|[pages] 3|[echoes] hp,spe|[stored] watergun|[alone] patchworkheart',
+		]});
+		try {
+			const p = battle.p1.active[0];
+			const tag = sprite.getEffectTag('borrowedvoices', p);
+			assert.equal(tag.match(/<button/g).length, 1);
+			assert.match(tag, /pressure-ready.*Last companion.*Water Gun.*Heal 1\/16.*Speed/);
+			assert.doesNotMatch(tag, /physical damage/);
+			const scorpion = {volatiles: {borrowedvoices: ['borrowedvoices', {role: 'crimsonscorpion', quick: '1', pages: '3'}]}};
+			assert.match(sprite.getEffectTag('borrowedvoices', scorpion), /\+1 Ready.*five times/);
+		} finally {
+			battle.destroy();
+		}
+	});
+	it('explains empty and partial books and clears priority when spent', () => {
+		const state = {role: 'crimsonscorpion', pages: '0', quick: '0'};
+		const tag = () => sprite.getEffectTag('borrowedvoices', {volatiles: {borrowedvoices: ['borrowedvoices', state]}});
+		assert.match(tag(), /0\/3.*Each faint on either side/);
+		state.pages = '2';
+		state.quick = '1';
+		assert.match(tag(), /\+1 2\/3.*Drain 1\/8.*15% less/);
+		state.quick = '0';
+		assert.doesNotMatch(tag(), /\+1|priority|five times/);
+	});
+	it('keeps both Mimic conversions and shows the three-hit alternative for Pin Missile', () => {
+		for (const species of ['Mimikyu', 'Silvally', 'Zoroark-Hisui']) {
+			assert.equal(dex.getMegaMovePreview('Mimic', {species, ability: 'Patchwork Heart'})?.move.id, 'stolenidentity');
+		}
+		assert.equal(dex.getMegaMovePreview('Mimic', {species: 'Mimikyu', ability: 'Unconditional Love'})?.move.id, 'purelove');
+		for (const species of ['Gliscor', 'Drapion']) {
+			const shot = dex.getMegaMovePreview('Pin Missile', {species, ability: 'Crimson Scorpion'})?.move;
+			assert.equal(shot.id, 'hellssnipe');
+			assert.equal(shot.multihit, 3);
+			assert.equal(shot.basePower, 30);
+		}
+	});
 	it('combines guard, knowledge and progression into one accessible family meter', () => {
 		const mon = {ability: 'Tome of Avarice', getSpecies: () => ({id: 'sableyemega'}),
 			volatiles: {paradiseguard: [], forbiddenknowledgeready: []}};

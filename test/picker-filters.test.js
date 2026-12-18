@@ -8,6 +8,13 @@ const {DexSearch}=new Function(fs.readFileSync(path.join(__dirname,'../play.poke
 function search(options={},query='',filters=null,sort=null){const s=new DexSearch();s.setType('pokemon','gen9nofieldsinglesgame');s.pickerOptions=options;s.filters=filters;s.sortCol=sort;s.find(query);return s;}
 function ids(s){return s.results.filter(r=>r[0]==='pokemon').map(r=>r[1]);}
 describe('Pokemon picker view filters',()=>{
+ it('shows the two Borrowed Voices roles and species, keeping the event slot distinct',()=>{
+  const users=ids(search({},'Borrowed Voices'));
+  for(const id of ['mimikyu','silvally','zoroarkhisui','drapion','gliscor'])assert(users.includes(id),id);
+  assert(!users.includes('ariados')&&!users.includes('zoroark'));
+  const s=new DexSearch();s.setType('ability','gen9nofieldsinglesgame','mimikyu');s.find('borrowed voices');
+  assert.deepEqual(s.results.filter(row=>row[0]==='ability').map(row=>row[1]).sort(),['crimsonscorpion','patchworkheart']);
+ });
  it('finds family members through ordinary, event and Mega slots with the current filters',()=>{
   const fallen=ids(search({},'Fallen Smile'));
   const hollow=ids(search({},'HOLLOW paradise'));

@@ -95023,7 +95023,7 @@ for (const [id, update] of Object.entries({
 	"drapion": {
 		"abilities": {
 			"0": "Battle Armor",
-			"1": "Sniper",
+			"1": "Crimson Scorpion",
 			"H": "Crushing Venom",
 			"S": "Aevian Toxin",
 		},
@@ -99428,8 +99428,8 @@ for (const [id, update] of Object.entries({
 	},
 	"gliscor": {
 		"abilities": {
-			"0": "Venom Pincer",
-			"1": "Silent Hunter",
+			"0": "Sand Rush",
+			"1": "Crimson Scorpion",
 			"H": "Wind Rider",
 		},
 		"baseStats": {
@@ -99451,8 +99451,8 @@ for (const [id, update] of Object.entries({
 	},
 	"gliscoralt": {
 		"abilities": {
-			"0": "Venom Pincer",
-			"1": "Silent Hunter",
+			"0": "Sand Rush",
+			"1": "Crimson Scorpion",
 			"H": "Wind Rider",
 		},
 		"baseStats": {
@@ -107026,6 +107026,7 @@ for (const [id, update] of Object.entries({
 			"0": "Cursed Body",
 			"1": "Misaligned Stars",
 			"H": "Unconditional Love",
+			"S": "Patchwork Heart",
 		},
 		"baseStats": {
 			"hp": 55,
@@ -107049,6 +107050,7 @@ for (const [id, update] of Object.entries({
 			"0": "Cursed Body",
 			"1": "Misaligned Stars",
 			"H": "Unconditional Love",
+			"S": "Patchwork Heart",
 		},
 		"baseStats": {
 			"hp": 55,
@@ -115471,6 +115473,7 @@ for (const [id, update] of Object.entries({
 			"0": "RKS System",
 			"1": "Adaptive Arsenal",
 			"H": "Memory Leak",
+			"S": "Patchwork Heart",
 		},
 		"baseStats": {
 			"hp": 95,
@@ -115491,6 +115494,7 @@ for (const [id, update] of Object.entries({
 			"0": "RKS System",
 			"1": "Adaptive Arsenal",
 			"H": "Memory Leak",
+			"S": "Patchwork Heart",
 		},
 		"baseStats": {
 			"hp": 95,
@@ -115511,6 +115515,7 @@ for (const [id, update] of Object.entries({
 			"0": "RKS System",
 			"1": "Adaptive Arsenal",
 			"H": "Memory Leak",
+			"S": "Patchwork Heart",
 		},
 		"baseStats": {
 			"hp": 95,
@@ -115531,6 +115536,7 @@ for (const [id, update] of Object.entries({
 			"0": "RKS System",
 			"1": "Adaptive Arsenal",
 			"H": "Memory Leak",
+			"S": "Patchwork Heart",
 		},
 		"baseStats": {
 			"hp": 95,
@@ -115551,6 +115557,7 @@ for (const [id, update] of Object.entries({
 			"0": "RKS System",
 			"1": "Adaptive Arsenal",
 			"H": "Memory Leak",
+			"S": "Patchwork Heart",
 		},
 		"baseStats": {
 			"hp": 95,
@@ -115571,6 +115578,7 @@ for (const [id, update] of Object.entries({
 			"0": "RKS System",
 			"1": "Adaptive Arsenal",
 			"H": "Memory Leak",
+			"S": "Patchwork Heart",
 		},
 		"baseStats": {
 			"hp": 95,
@@ -115591,6 +115599,7 @@ for (const [id, update] of Object.entries({
 			"0": "RKS System",
 			"1": "Adaptive Arsenal",
 			"H": "Memory Leak",
+			"S": "Patchwork Heart",
 		},
 		"baseStats": {
 			"hp": 95,
@@ -115611,6 +115620,7 @@ for (const [id, update] of Object.entries({
 			"0": "RKS System",
 			"1": "Adaptive Arsenal",
 			"H": "Memory Leak",
+			"S": "Patchwork Heart",
 		},
 		"baseStats": {
 			"hp": 95,
@@ -115631,6 +115641,7 @@ for (const [id, update] of Object.entries({
 			"0": "RKS System",
 			"1": "Adaptive Arsenal",
 			"H": "Memory Leak",
+			"S": "Patchwork Heart",
 		},
 		"baseStats": {
 			"hp": 95,
@@ -115651,6 +115662,7 @@ for (const [id, update] of Object.entries({
 			"0": "RKS System",
 			"1": "Adaptive Arsenal",
 			"H": "Memory Leak",
+			"S": "Patchwork Heart",
 		},
 		"baseStats": {
 			"hp": 95,
@@ -115671,6 +115683,7 @@ for (const [id, update] of Object.entries({
 			"0": "RKS System",
 			"1": "Adaptive Arsenal",
 			"H": "Memory Leak",
+			"S": "Patchwork Heart",
 		},
 		"baseStats": {
 			"hp": 95,
@@ -115691,6 +115704,7 @@ for (const [id, update] of Object.entries({
 			"0": "RKS System",
 			"1": "Adaptive Arsenal",
 			"H": "Memory Leak",
+			"S": "Patchwork Heart",
 		},
 		"baseStats": {
 			"hp": 95,
@@ -115711,6 +115725,7 @@ for (const [id, update] of Object.entries({
 			"0": "RKS System",
 			"1": "Adaptive Arsenal",
 			"H": "Memory Leak",
+			"S": "Patchwork Heart",
 		},
 		"baseStats": {
 			"hp": 95,
@@ -115731,6 +115746,7 @@ for (const [id, update] of Object.entries({
 			"0": "RKS System",
 			"1": "Adaptive Arsenal",
 			"H": "Memory Leak",
+			"S": "Patchwork Heart",
 		},
 		"baseStats": {
 			"hp": 95,
@@ -115751,6 +115767,7 @@ for (const [id, update] of Object.entries({
 			"0": "RKS System",
 			"1": "Adaptive Arsenal",
 			"H": "Memory Leak",
+			"S": "Patchwork Heart",
 		},
 		"baseStats": {
 			"hp": 95,
@@ -115771,6 +115788,7 @@ for (const [id, update] of Object.entries({
 			"0": "RKS System",
 			"1": "Adaptive Arsenal",
 			"H": "Memory Leak",
+			"S": "Patchwork Heart",
 		},
 		"baseStats": {
 			"hp": 95,
@@ -115791,6 +115809,7 @@ for (const [id, update] of Object.entries({
 			"0": "RKS System",
 			"1": "Adaptive Arsenal",
 			"H": "Memory Leak",
+			"S": "Patchwork Heart",
 		},
 		"baseStats": {
 			"hp": 95,
@@ -115811,6 +115830,7 @@ for (const [id, update] of Object.entries({
 			"0": "RKS System",
 			"1": "Adaptive Arsenal",
 			"H": "Memory Leak",
+			"S": "Patchwork Heart",
 		},
 		"baseStats": {
 			"hp": 95,
@@ -123432,6 +123452,7 @@ for (const [id, update] of Object.entries({
 			"0": "Perfect Illusion",
 			"1": "Opportunist",
 			"H": "Shadow Tag",
+			"S": "Patchwork Heart",
 		},
 		"baseStats": {
 			"hp": 55,
@@ -131106,6 +131127,13 @@ const CUSTOM_ABILITY_DISPLAY_COMPONENTS: {[id: string]: string[]} = {
 	"kingscurse": [
 		"mummy",
 	],
+	"patchworkheart": [
+		"opportunist",
+	],
+	"crimsonscorpion": [
+		"sniper",
+		"longreach",
+	],
 };
 // END SERVER WORKING SYNC DISPLAY COMPONENTS
 // BEGIN SERVER WORKING SYNC PASSIVE COMPONENT EXCLUSIONS
@@ -135250,6 +135278,16 @@ Object.assign(CUSTOM_ABILITY_UPDATES, {
 		"gen": 9,
 		"desc": "Damaging Flying attacks, including Aerilate conversions, ignore Reflect, Light Screen and Aurora Veil damage reduction and make no contact. When a hit breaks a Substitute, damage exceeding its remaining HP carries into the target as part of the same hit. Damage is calculated once; secondary effects and hit reactions occur once. Subsequent multihits continue normally. Protect, immunities, survival effects, recoil and drain still apply.",
 		"shortDesc": "Flying attacks: no contact, ignore screens; excess Substitute damage reaches its owner.",
+		"rating": 4,
+		"flags": {},
+		"isNonstandard": null,
+	},
+	"crimsonscorpion": {
+		"name": "Crimson Scorpion",
+		"num": 34302,
+		"gen": 9,
+		"desc": "Sniper and Long Reach. Bug and Poison STAB. +1 crit stage against foes that hurt an ally, plus one if they hit your active Patchwork Heart partner this turn. Once per entry, an ally dropping below half HP primes +1 priority on your next attack. Halve one lethal hit on your Heart partner per entry. Pin Missile becomes Hell’s Snipe. Reconstruction heals a Heart partner by 1/4 and other attacks add a 30 BP hit. After the last Heart falls, inherit its protection and Hell’s Snipe rises to 35 BP per hit. Borrowed Voices requires both abilities on the chosen team. Each faint on either side adds a page. 1: drain 1/8 of damage. 2: also take 15% less attack damage. 3: the next successful attack spends all three, gains 25% power and heals 1/4 HP. Hell’s Snipe gets five hits instead of the power bonus. Keep the last three distinct memories of the fallen across switches and spends. Highest base stat gives HP: heal 1/16 per turn, Atk/SpA: deal 15% more with that category, Def/SpD: take 15% less from it, Spe: +20% Speed. In doubles, focus the same foe with both roles to heal each by 1/8 once per turn. When one role falls, fill the book and heal the remaining role by 1/3 once.",
+		"shortDesc": "Sniper + Long Reach. Bug and Poison STAB. Pin Missile becomes Hell’s Snipe.",
 		"rating": 4,
 		"flags": {},
 		"isNonstandard": null,
@@ -141004,6 +141042,16 @@ Object.assign(CUSTOM_ABILITY_UPDATES, {
 		"flags": {
 			"breakable": 1,
 		},
+		"isNonstandard": null,
+	},
+	"patchworkheart": {
+		"name": "Patchwork Heart",
+		"num": 34301,
+		"gen": 9,
+		"desc": "Opportunist. Remember opposing attacks that hit you. Repeats deal 20% less. Beside Crimson Scorpion, record its hits taken too and protect it by 10% against repeats. Mimic becomes Stolen Identity. Reconstruction steals boosts and borrows the target’s ability for three turns. After the last Scorpion falls, inherit Sniper and Long Reach. Borrowed Voices requires both abilities on the chosen team. Each faint on either side adds a page. 1: drain 1/8 of damage. 2: also take 15% less attack damage. 3: the next successful attack spends all three, gains 25% power and heals 1/4 HP. Hell’s Snipe gets five hits instead of the power bonus. Keep the last three distinct memories of the fallen across switches and spends. Highest base stat gives HP: heal 1/16 per turn, Atk/SpA: deal 15% more with that category, Def/SpD: take 15% less from it, Spe: +20% Speed. In doubles, focus the same foe with both roles to heal each by 1/8 once per turn. When one role falls, fill the book and heal the remaining role by 1/3 once.",
+		"shortDesc": "Opportunist. Takes 20% less from familiar attacks. Mimic becomes Stolen Identity.",
+		"rating": 4,
+		"flags": {},
 		"isNonstandard": null,
 	},
 	"patientmarksman": {
@@ -161006,6 +161054,29 @@ Object.assign(CUSTOM_MOVE_UPDATES, {
 		"shortDesc": "More power the heavier the user than the target.",
 		"hasSheerForceBoost": false,
 	},
+	"hellssnipe": {
+		"name": "Hell’s Snipe",
+		"num": 34302,
+		"type": "Bug",
+		"category": "Physical",
+		"basePower": 30,
+		"accuracy": 100,
+		"critRatio": 2,
+		"pp": 20,
+		"priority": 0,
+		"target": "normal",
+		"flags": {
+			"protect": 1,
+			"mirror": 1,
+			"adaptivecategory": 1,
+			"bullet": 1,
+			"failmimic": 1,
+		},
+		"desc": "",
+		"shortDesc": "Adaptive Bug or Poison. High crit rate. Three hits, five with Reconstruction.",
+		"hasSheerForceBoost": false,
+		"multihit": 3,
+	},
 	"helpinghand": {
 		"name": "Helping Hand",
 		"num": 270,
@@ -173761,6 +173832,27 @@ Object.assign(CUSTOM_MOVE_UPDATES, {
 		],
 		"hasSheerForceBoost": false,
 	},
+	"stolenidentity": {
+		"name": "Stolen Identity",
+		"num": 34301,
+		"type": "Ghost",
+		"category": "Special",
+		"basePower": 85,
+		"accuracy": 100,
+		"critRatio": 1,
+		"pp": 10,
+		"priority": 0,
+		"target": "normal",
+		"flags": {
+			"protect": 1,
+			"mirror": 1,
+			"adaptivecategory": 1,
+			"failmimic": 1,
+		},
+		"desc": "",
+		"shortDesc": "Adaptive STAB. Copies the last fallen attack, capped at 110 BP or 150 when ready.",
+		"hasSheerForceBoost": false,
+	},
 	"stomp": {
 		"name": "Stomp",
 		"num": 23,
@@ -178817,6 +178909,10 @@ Object.assign(CUSTOM_ABILITY_COMPONENT_OVERRIDES, {
 		"infiltrator",
 	],
 	"crescentrend": [],
+	"crimsonscorpion": [
+		"sniper",
+		"longreach",
+	],
 	"crosscurrent": [
 		"swiftswim",
 	],
@@ -180018,6 +180114,9 @@ Object.assign(CUSTOM_ABILITY_COMPONENT_OVERRIDES, {
 		"pastelveil",
 	],
 	"pastelveil": [],
+	"patchworkheart": [
+		"opportunist",
+	],
 	"patientmarksman": [
 		"sniper",
 	],
@@ -182066,6 +182165,10 @@ const SERVER_ABILITY_COMPONENTS: {[id: string]: readonly string[]} = {
 		"infiltrator",
 	],
 	"crescentrend": [],
+	"crimsonscorpion": [
+		"sniper",
+		"longreach",
+	],
 	"crosscurrent": [
 		"swiftswim",
 	],
@@ -183267,6 +183370,9 @@ const SERVER_ABILITY_COMPONENTS: {[id: string]: readonly string[]} = {
 		"pastelveil",
 	],
 	"pastelveil": [],
+	"patchworkheart": [
+		"opportunist",
+	],
 	"patientmarksman": [
 		"sniper",
 	],
@@ -206821,6 +206927,36 @@ const STANCE_MOVE_ROUTES: Record<string, {ability: string, base: string, move: s
 		"ability": "drunkenmaster",
 		"base": "dizzypunch",
 		"move": "stumblingfist",
+	},
+	"mimikyu:patchworkheart": {
+		"ability": "patchworkheart",
+		"base": "mimic",
+		"move": "stolenidentity",
+	},
+	"zoroarkhisui:patchworkheart": {
+		"ability": "patchworkheart",
+		"base": "mimic",
+		"move": "stolenidentity",
+	},
+	"silvally:patchworkheart": {
+		"ability": "patchworkheart",
+		"base": "mimic",
+		"move": "stolenidentity",
+	},
+	"drapion:crimsonscorpion": {
+		"ability": "crimsonscorpion",
+		"base": "pinmissile",
+		"move": "hellssnipe",
+	},
+	"gliscor:crimsonscorpion": {
+		"ability": "crimsonscorpion",
+		"base": "pinmissile",
+		"move": "hellssnipe",
+	},
+	"gliscoralt:crimsonscorpion": {
+		"ability": "crimsonscorpion",
+		"base": "pinmissile",
+		"move": "hellssnipe",
 	},
 };
 // END SERVER WORKING SYNC STANCE MOVE ROUTES
