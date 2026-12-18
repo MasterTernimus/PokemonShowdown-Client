@@ -1,9 +1,9 @@
 {
-  "sourceHead": "f774bebd99d5d26199da6c660351e78623000943",
-  "sourceDataSHA256": "24480a9b6b1ebaf9953a94a13c4128dad22f2569a92d259beee842d4f7d86932",
-  "builtSourceFingerprint": "abca90066988b6a91d007682644a47ca1fa974cae5b1f780c54a69a5db7a6b24",
+  "sourceHead": "8708f36f50e26fc62744d5385e5547b81da7e8fe",
+  "sourceDataSHA256": "3d5ddbd5bfdbccaba89ec495656d431ebce628d0d026157221db0af105bda436",
+  "builtSourceFingerprint": "72fc86d27bba24ab2f9f6e6a2dc5b25b54d7b26c1e23c8a24828308c80dd4425",
   "outputs": {
-    "data/abilities.js": "fd1867258b0c477c1c22a375d9b9bcbf7521ad6a583879ecb4aeb4fad8f8b27e",
+    "data/abilities.js": "081f6167e7469708c0fbb6ac85f4cc9805204dd0a1bfdd68bbd96562055c73ea",
     "data/aliases.js": "3105c44b5f4bf7c034984014e3bb51543440aa6d0b21f6d9b1eb145ce96abe7b",
     "data/formats-data.js": "088eb0fb8b3fd74e6595d2571cb11b998ec312b841ed3f2ef05191736e208e63",
     "data/formats.js": "0bfe7862cc99edfc986fcae58cff37db8ef2fe9ec7e5a73daf2c3711566351f6",

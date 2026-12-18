@@ -40,6 +40,8 @@ describe('Combat sequence ability data', () => {
 			const desc = Dex.abilities.get(id).desc;
 			assert.match(desc, /half damage and heals 1\/4/);
 			assert.match(desc, /heals 1\/8 instead/);
+			assert.match(desc, /New World reduces repeat damage to 1\/3/);
+			assert.match(desc, /Starlight Arena increases healing to 1\/3, or 1\/6 on re-entry/);
 			assert.match(desc, /status move is blocked without healing/);
 		}
 	});

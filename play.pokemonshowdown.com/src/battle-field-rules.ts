@@ -2639,6 +2639,7 @@ const BattleFieldRules = [
 		name: 'New World Terrain',
 		notes: [
 			'Rejects weather and Auras. Grounded Pokémon lose 25% Speed unless protected by Duskilate, Limber, Web Assassin or Spiral Evolution. Airborne Pokémon normally lose 10% Defense and Sp. Def. Gravity-exempt Pokémon and Void Crossing avoid this penalty. Fortress Shell grants +1 Defense and Sp. Def once per qualifying field. Terrain Pulse chooses a random type.',
+			'Misaligned Stars reduces a repeat attack to 1/3 damage instead of half, once per turn.',
 		],
 		onBasePower(basePower, source, target, move) {
 			let modifier = 1;
@@ -3170,6 +3171,7 @@ const BattleFieldRules = [
 		name: 'Starlight Arena Terrain',
 		notes: [
 			'Weather can suppress starlight attack bonuses. Fortress Shell grants +1 Defense and Special Defense once per qualifying field. Cosmic and beam move modifiers are listed below.',
+			'Misaligned Stars heals 1/3 max HP after surviving a repeat attack, or 1/6 on the first repeat of that move after switching back in. Once per turn.',
 		],
 		onBasePower(basePower, source, target, move) {
 			let modifier = 1;
