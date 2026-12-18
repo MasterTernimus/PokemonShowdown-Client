@@ -811,6 +811,15 @@ class BattleTooltips {
 			if (signature && (signature !== 'perfectsphere' || pokemon.volatiles.sphereready)) {
 				move = this.battle.dex.moves.get(signature);
 			}
+			if (move.id === 'purgeorder' && pokemon.volatiles.colourlesscourt?.[1]?.last === '1') {
+				move = this.battle.dex.moves.get('colourlessend');
+			}
+			if (move.id === 'purgeorder') {
+				const roles = String(pokemon.volatiles.colourlesscourt?.[1]?.live || '').split(',');
+				const n = Number(roles.includes('ice')) + Number(roles.includes('attendant')) +
+					Number(roles.includes('azure') || roles.includes('shadow'));
+				move = {...move, basePower: 55 + n * 15};
+			}
 			if (move.id === 'lightfall' && pokemon.volatiles.sublight) move = {...move, basePower: 105};
 		}
 		if (move.id === 'wavecrash' && (!isZOrMax || isZOrMax === 'move') &&
@@ -2253,7 +2262,7 @@ class BattleTooltips {
 		if (!pokemon) return [moveType, category];
 
 		let pokemonTypes = pokemon.getTypeList(serverPokemon);
-		if (move.id === 'lightfall') moveType = pokemonTypes[0];
+		if (move.id === 'lightfall' || move.id === 'azuresever') moveType = pokemonTypes[0];
 		value.reset();
 		let foe = chosenFoe;
 		if (!foe && BattleTooltips.matchupBeamMoves.has(move.id) && this.battle.gameType !== 'freeforall') {

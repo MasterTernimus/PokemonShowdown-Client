@@ -1907,7 +1907,7 @@ const pressurePayoffs = {
 	siegeready: 'Next Poison or Ground hit — Break opposing screens after damage and lower one foe’s Defense and Sp. Def by 1.',
 	regencyready: 'Next Poison or Ground hit — Heal the active team by 1/6 HP and set Mist for 3 turns.',
 	bloodwingready: 'Next Flying, Poison or draining hit — Poison one foe and heal 1/8 HP. Heal 1/4 instead if they are already poisoned.',
-	glaciation: 'At 3, Puck summons hail for 5 turns. For 3 turns, Ice attacks gain 25% power and ignore Ice’s resistance. Special hits deal 20% less.',
+	glaciation: 'At 1 heal 1/8. At 2 protect the Court from 25% of the next hit. At 3, Puck summons hail for 5 turns. For 3 turns, Ice attacks gain 25% power and ignore Ice’s resistance. Special hits deal 20% less.',
 	rainbowsword: 'Next successful slice gains 50% instead of 20% and ignores defensive boosts. Uses the best of its own and the last two charged types, keeping original STAB.',
 	razorplumeready: 'Next Steel, Flying or slicing hit — Set a layer of Spikes and recover 1/8 HP even at full layers.',
 	dewdropready: 'Next Dragon or Water hit — Heal the active team by 1/8 HP and set Safeguard for 3 turns.',
@@ -2062,6 +2062,49 @@ const smileInheritance: Record<string, string> = {
 	pride: '30% burn chance', smile: '+1 crit stage', tamer: 'All foes Hunted',
 	merchant: 'First hit on each oiled foe +25%', healer: 'Recover 1/8 each turn', oracle: 'Repeats deal 30% less',
 };
+const courtPurge: Record<string, string> = {
+	king: 'An ally must hit a marked foe to spend Purge.',
+	azure: 'Your next slice against a marked foe uses both swords and always crits.',
+	shadow: 'Hit a marked foe to clear its boosts and disable its last attack.',
+	ice: 'Hit a marked foe to inflict frostbite and fill Glaciation.',
+	attendant: 'Hit a marked foe to heal every surviving Court member by 1/4.',
+};
+function courtBadge(state: Record<string, string>) {
+	const live = String(state.live || '').split(',');
+	const n = Math.max(0, Math.min(4, Math.floor(Number(state.points) || 0)));
+	const sword = state.sword === 'Masayume' ? 'Masayume' : 'Murasame';
+	const loyalty = live.includes('king') && live.some(r => r !== 'king');
+	const shield = state.shield === '1';
+	if (state.last === '1') {
+		return pressureBadge('shadow', '♛', 'Last King',
+			'Colourless End has 105 power and ignores screens and defensive boosts.', true);
+	}
+	const label = loyalty ? (n === 4 ? 'Purge ready' : 'Loyalty ' + n + '/4') :
+		state.role === 'azure' ? sword : 'Ice guard';
+	const help = [];
+	if (shield) help.push('The next hit against the Court deals 25% less damage.');
+	if (state.role === 'azure') {
+		help.push(sword === 'Masayume' ? 'Masayume — your next slice always hits and ignores defensive boosts.' :
+			'Murasame — your next slice bypasses screens and Substitute.');
+	}
+	if (state.role === 'king') {
+		if (live.includes('azure')) help.push('Azure Flash grants 20% power.');
+		if (live.includes('shadow')) help.push('Shadow Retainer reduces damage by 20%.');
+		if (live.includes('ice')) help.push('Immune to status and hail.');
+		if (live.includes('attendant')) help.push('Heal 1/16 each turn.');
+		if (live.includes('ice') && live.includes('attendant') && (live.includes('azure') || live.includes('shadow'))) {
+			help.push('Full Court grants Prankster.');
+		}
+	}
+	if (n >= 2) help.push('Marked foes deal 10% less to the Court.');
+	if (n >= 3) help.push('Ignore their defensive boosts.');
+	if (loyalty && n < 4) help.push('Build with marks, guard hits on marks, frostbite, care or a joint attack.');
+	const next = ['Heal the King by 1/8.', 'Marked foes deal 10% less.', 'Ignore marked foes’ defensive boosts.',
+		'Ready Purge.', courtPurge[state.role]];
+	return pressureBadge('shadow', n === 4 ? '♛' : state.role === 'azure' ? '⚔' : '♟', label, help.join(' '),
+		n === 4 || shield, loyalty ? next[n] : '');
+}
+
 const smileNext = [
 	'Heal every member by 1/8.', 'Take 10% less from marked foes.', 'Ignore positive defenses on marked foes.',
 	'Drain 1/8 of damage.', 'Survive one lethal attack at 1 HP.', 'Ignite The Great Fire for 4 turns.',
@@ -2383,12 +2426,15 @@ export class PokemonSprite extends Sprite {
 		bloodwingready: pressureBadge('shadow', '☾', 'Bloodwing ready', pressurePayoffs.bloodwingready, true),
 		iceaegis: pressureBadge('tide', '◇', 'Ice Aegis',
 			'The first enemy hit this entry deals 25% less damage. Later hits from frostbitten foes deal 15% less.', true),
+		courtmark: pressureBadge('shadow', '◆', 'Marked', 'The opposing Court can build Loyalty and spend Purge against this Pokémon. Switching keeps the mark.'),
+		shadowclone: pressureBadge('shadow', '◇', 'Shadow Clone', 'Take 25% less damage from the next attack. Switching clears this shield.'),
+		colourlessend: pressureBadge('shadow', '♛', 'Mold Breaker', 'The last King ignores abilities for three turns or until switching.', true),
 		glaciationone: pressureBadge('tide', '❄', 'Glaciation 1/3', pressurePayoffs.glaciation, false,
-			'Ice or Fairy hits count per foe. Inflicting frostbite adds one charge per turn. Switching saves progress.'),
+			'Ice or Fairy hits count per foe. Court allies reaching half HP also charge once. Inflicting frostbite adds one charge per turn. Switching saves progress.'),
 		glaciationtwo: pressureBadge('tide', '❄', 'Glaciation 2/3', pressurePayoffs.glaciation, false,
 			'One more Ice or Fairy hit or inflicting frostbite awakens Puck. Switching saves progress.'),
 		beastoftheend: pressureBadge('tide', '❄', 'Beast of the End',
-			'For 3 turns or until switching, Ice gains 25% power and ignores Ice’s resistance. Special hits deal 20% less.', true),
+			'For 3 turns or until switching, Ice gains 25% power and ignores Ice’s resistance. Special hits deal 20% less. Court allies avoid hail damage.', true),
 		harmonytwo: pressureBadge('shadow', '✦', 'Harmony 2/6', pressurePayoffs.rainbowsword, false,
 			'Damage a foe with a different type to clear Attack and Sp. Atk drops. Switching saves progress.'),
 		harmonyfour: pressureBadge('shadow', '✦', 'Harmony 4/6', pressurePayoffs.rainbowsword, false,
@@ -3707,6 +3753,7 @@ export class PokemonSprite extends Sprite {
 	}
 
 	private static getEffectTag(id: string, pokemon?: Pokemon) {
+		if (id === 'colourlesscourt') return courtBadge(pokemon?.volatiles?.colourlesscourt?.[1] || {});
 		if (id === 'fallensmile') return smileBadge(pokemon?.volatiles?.fallensmile?.[1] || {});
 		if (id === 'borrowedvoices') return voiceBadge(pokemon?.volatiles?.borrowedvoices?.[1] || {});
 		const stage = revisionStages.indexOf(id) + 1;

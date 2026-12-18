@@ -346,6 +346,11 @@ const MEGA_ITEM_PICKER_PREFERENCES: {[id: string]: {canonical: ID, species: ID}}
 
 // Filter the current Dex so event slots, form-specific abilities and custom formats stay in sync.
 const teamFamilies = new Map([
+	['colourlesscourt', {
+		name: 'Colourless Court',
+		abilities: new Set(['colourlessking', 'azureflash', 'shadowretainer', 'loyalattendant',
+			'uncheckedassault', 'mourningsnow', 'frozenpromise', 'auroradomain']),
+	}],
 	['borrowedvoices', {name: 'Borrowed Voices', abilities: new Set(['patchworkheart', 'crimsonscorpion'])}],
 	['fallensmile', {
 		name: 'Fallen Smile',
@@ -734,7 +739,7 @@ class DexSearch {
 		this.exactMatch = false;
 		let searchType: SearchType | '' = this.typedSearch?.searchType || '';
 
-		const family = teamFamilies.get(query);
+		const family = teamFamilies.get(query === 'colorlesscourt' ? 'colourlesscourt' : query);
 		if (family && (!searchType || searchType === 'pokemon' || searchType === 'ability')) {
 			window.ensureCustomSpecies?.();
 			if (this.typedSearch?.species && !this.typedSearch.illegalReasons) this.typedSearch.getResults();

@@ -245,8 +245,13 @@ describe('Teambuilder Mega move hints', () => {
 			const format = 'gen9nofieldsinglesgame';
 			const abilities = new AbilitySearch('ability', format, set).getBaseResults();
 			const event = abilities.findIndex(row => row[1] === 'Special Event Abilities');
-			assert.equal(event, -1, species);
-			assert(abilities.some(row => row[1] === 'shogunstance'), species);
+			if (species.includes('Hisui')) {
+				assert(event > 0 && abilities.slice(event).some(row => row[1] === 'azureflash'), species);
+				assert(abilities.slice(0, event).some(row => row[1] === 'shogunstance'), species);
+			} else {
+				assert.equal(event, -1, species);
+				assert(abilities.some(row => row[1] === 'shogunstance'), species);
+			}
 			assert.equal(Dex.getMegaMoveHint('Razor Shell', set), 'Shogun Stance → ' + name);
 			const search = () => new MoveSearch('move', format, set).getBaseResults();
 			const rows = search();

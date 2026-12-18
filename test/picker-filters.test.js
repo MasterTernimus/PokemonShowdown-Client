@@ -16,6 +16,10 @@ describe('Pokemon picker view filters',()=>{
   assert.deepEqual(s.results.filter(row=>row[0]==='ability').map(row=>row[1]).sort(),['crimsonscorpion','patchworkheart']);
  });
  it('finds family members through ordinary, event and Mega slots with the current filters',()=>{
+  const court=ids(search({},'Colourless Court'));
+  for (const id of ['thievul','froslassmega','ninjask','lopunnymega','sneasler','doublade','purugly']) assert(court.includes(id),id);
+  assert.deepEqual(court, ids(search({},'Colorless Court')));
+  assert(!court.includes('sneasleraevian'));
   const fallen=ids(search({},'Fallen Smile'));
   const hollow=ids(search({},'HOLLOW paradise'));
   for(const id of ['weavile','persian','delphoxmega','houndoomvoidmega','absolmegaz','audinomega']){

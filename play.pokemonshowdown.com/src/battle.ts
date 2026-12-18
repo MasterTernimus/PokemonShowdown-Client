@@ -2734,6 +2734,11 @@ export class Battle {
 		}
 		case '-start': {
 			let poke = this.getPokemon(args[1])!;
+			if (args[2] === 'Colourless Court') {
+				poke.addVolatile('colourlesscourt' as ID, kwArgs);
+				this.scene.updateStatbar(poke);
+				break;
+			}
 			if (args[2] === 'Fallen Smile') {
 				poke.addVolatile('fallensmile' as ID, kwArgs);
 				this.scene.updateStatbar(poke);

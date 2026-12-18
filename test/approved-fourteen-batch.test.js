@@ -9,7 +9,7 @@ describe('Approved October batch metadata',()=>{
  ['gengar','1','hauntingpresence',['levitate']],
  ['snorlax','1','slumberinggiant',['thickfat','comatose']],
  ['lapras','1','oceanlullaby',['shellarmor']],
- ['greninja','H','infiltrator',[]],
+ ['greninja','H','shadowretainer',[]],
  ['clefable','0','endlesspursuit',['sturdy','misalignedstars']],
  ['flygon','0','miragedrift',['overcoat']],
  ['delphox','H','voidguile',['magician']],

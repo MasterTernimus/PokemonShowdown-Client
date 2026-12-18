@@ -86798,7 +86798,7 @@ for (const [id, update] of Object.entries({
 		"abilities": {
 			"0": "Silk Shuriken",
 			"1": "Radiant Malice",
-			"H": "Unburden",
+			"H": "Shadow Retainer",
 		},
 		"baseStats": {
 			"hp": 90,
@@ -94691,6 +94691,7 @@ for (const [id, update] of Object.entries({
 			"0": "No Guard",
 			"1": "Spirit Knight",
 			"H": "Crossguard",
+			"S": "Azure Flash",
 		},
 		"baseStats": {
 			"hp": 75,
@@ -99392,7 +99393,7 @@ for (const [id, update] of Object.entries({
 	},
 	"gliscor": {
 		"abilities": {
-			"0": "Sand Rush",
+			"0": "Hyper Cutter",
 			"1": "Crimson Scorpion",
 			"H": "Wind Rider",
 		},
@@ -99415,7 +99416,7 @@ for (const [id, update] of Object.entries({
 	},
 	"gliscoralt": {
 		"abilities": {
-			"0": "Sand Rush",
+			"0": "Hyper Cutter",
 			"1": "Crimson Scorpion",
 			"H": "Wind Rider",
 		},
@@ -100277,7 +100278,7 @@ for (const [id, update] of Object.entries({
 		"abilities": {
 			"0": "Guardian Tide",
 			"1": "Protean",
-			"H": "Infiltrator",
+			"H": "Shadow Retainer",
 			"S": "Battle Bond",
 		},
 		"baseStats": {
@@ -101455,7 +101456,7 @@ for (const [id, update] of Object.entries({
 		"abilities": {
 			"0": "Witchbeast Tamer",
 			"1": "Void Command",
-			"H": "Supreme Overlord",
+			"H": "Colourless King",
 		},
 		"baseStats": {
 			"hp": 100,
@@ -102976,7 +102977,7 @@ for (const [id, update] of Object.entries({
 		"abilities": {
 			"0": "Defiant",
 			"1": "Conqueror's Will",
-			"H": "Pressure",
+			"H": "Colourless King",
 		},
 		"baseStats": {
 			"hp": 105,
@@ -104164,7 +104165,7 @@ for (const [id, update] of Object.entries({
 	"liepard": {
 		"abilities": {
 			"0": "Prankster",
-			"1": "Unburden",
+			"1": "Final Cut",
 			"H": "Alley Ambush",
 		},
 		"baseStats": {
@@ -104414,7 +104415,7 @@ for (const [id, update] of Object.entries({
 	"lokix": {
 		"abilities": {
 			"0": "Swarm Drive",
-			"1": "Stakeout",
+			"1": "Shadow Retainer",
 			"H": "Tinted Lens",
 		},
 		"baseStats": {
@@ -104458,8 +104459,8 @@ for (const [id, update] of Object.entries({
 	"lopunny": {
 		"abilities": {
 			"0": "Fur Coat",
-			"1": "Friend Guard",
-			"H": "Striker",
+			"1": "Striker",
+			"H": "Loyal Attendant",
 		},
 		"baseStats": {
 			"hp": 65,
@@ -106696,7 +106697,7 @@ for (const [id, update] of Object.entries({
 		"abilities": {
 			"0": "Intimidate",
 			"1": "Black Fang",
-			"H": "Cornered Instinct",
+			"H": "Colourless King",
 		},
 		"baseStats": {
 			"hp": 85,
@@ -106719,7 +106720,7 @@ for (const [id, update] of Object.entries({
 		"abilities": {
 			"0": "Intimidate",
 			"1": "Black Fang",
-			"H": "Cornered Instinct",
+			"H": "Colourless King",
 		},
 		"baseStats": {
 			"hp": 85,
@@ -106742,7 +106743,7 @@ for (const [id, update] of Object.entries({
 		"abilities": {
 			"0": "Intimidate",
 			"1": "Black Fang",
-			"H": "Cornered Instinct",
+			"H": "Colourless King",
 		},
 		"baseStats": {
 			"hp": 85,
@@ -108503,14 +108504,14 @@ for (const [id, update] of Object.entries({
 		"abilities": {
 			"0": "Speed Boost",
 			"1": "Frame Perfect",
-			"H": "Infiltrator",
+			"H": "Azure Flash",
 		},
 		"baseStats": {
-			"hp": 61,
-			"atk": 90,
-			"def": 45,
+			"hp": 70,
+			"atk": 105,
+			"def": 60,
 			"spa": 50,
-			"spd": 50,
+			"spd": 55,
 			"spe": 160,
 		},
 		"types": [
@@ -108518,7 +108519,7 @@ for (const [id, update] of Object.entries({
 			"Flying",
 		],
 		"passives": [
-			"compoundeyes",
+			"mountaineer",
 		],
 		"replaceAbilities": true,
 	},
@@ -111824,23 +111825,23 @@ for (const [id, update] of Object.entries({
 	},
 	"purugly": {
 		"abilities": {
-			"0": "Thick Fat",
-			"1": "Own Tempo",
-			"H": "Defiant",
+			"0": "Own Tempo",
+			"1": "Defiant",
+			"H": "Loyal Attendant",
 		},
 		"baseStats": {
-			"hp": 71,
-			"atk": 82,
-			"def": 64,
+			"hp": 81,
+			"atk": 105,
+			"def": 73,
 			"spa": 64,
-			"spd": 59,
+			"spd": 65,
 			"spe": 112,
 		},
 		"types": [
 			"Normal",
 		],
 		"passives": [
-			"rattled",
+			"thickfat",
 		],
 		"replaceAbilities": true,
 	},
@@ -113755,6 +113756,7 @@ for (const [id, update] of Object.entries({
 			"0": "Lightning Rod",
 			"1": "Blade Mastery",
 			"H": "Shogun Stance",
+			"S": "Azure Flash",
 		},
 		"baseStats": {
 			"hp": 90,
@@ -113778,6 +113780,7 @@ for (const [id, update] of Object.entries({
 			"0": "Lightning Rod",
 			"1": "Blade Mastery",
 			"H": "Shogun Stance",
+			"S": "Azure Flash",
 		},
 		"baseStats": {
 			"hp": 90,
@@ -114561,7 +114564,7 @@ for (const [id, update] of Object.entries({
 	"scyther": {
 		"abilities": {
 			"0": "Technician",
-			"1": "Sharpness",
+			"1": "Azure Flash",
 			"H": "Swarm",
 		},
 		"baseStats": {
@@ -116157,16 +116160,16 @@ for (const [id, update] of Object.entries({
 	},
 	"skuntank": {
 		"abilities": {
-			"0": "Liquid Ooze",
-			"1": "Aftermath",
-			"H": "Corrosion",
+			"0": "Aftermath",
+			"1": "Corrosion",
+			"H": "Loyal Attendant",
 		},
 		"baseStats": {
-			"hp": 103,
-			"atk": 93,
-			"def": 67,
+			"hp": 105,
+			"atk": 103,
+			"def": 80,
 			"spa": 71,
-			"spd": 61,
+			"spd": 77,
 			"spe": 84,
 		},
 		"types": [
@@ -116174,7 +116177,7 @@ for (const [id, update] of Object.entries({
 			"Dark",
 		],
 		"passives": [
-			"stickyhold",
+			"liquidooze",
 		],
 		"replaceAbilities": true,
 	},
@@ -116692,7 +116695,7 @@ for (const [id, update] of Object.entries({
 	},
 	"sneasler": {
 		"abilities": {
-			"0": "Unburden",
+			"0": "Shadow Retainer",
 			"1": "Bloodstained Smile",
 			"H": "Hisuian Oath",
 		},
@@ -116709,7 +116712,7 @@ for (const [id, update] of Object.entries({
 			"Poison",
 		],
 		"passives": [
-			"poisonpoint",
+			"owntempo",
 		],
 		"replaceAbilities": true,
 	},
@@ -116732,7 +116735,7 @@ for (const [id, update] of Object.entries({
 			"Fairy",
 		],
 		"passives": [
-			"keeneye",
+			"owntempo",
 		],
 		"replaceAbilities": true,
 	},
@@ -118906,7 +118909,7 @@ for (const [id, update] of Object.entries({
 	"thievul": {
 		"abilities": {
 			"0": "Witchbeast Tamer",
-			"1": "Unburden",
+			"1": "Colourless King",
 			"H": "Stakeout",
 		},
 		"baseStats": {
@@ -123034,7 +123037,7 @@ for (const [id, update] of Object.entries({
 	},
 	"zangoose": {
 		"abilities": {
-			"0": "Quick Feet",
+			"0": "Azure Flash",
 			"1": "Toxic Boost",
 			"H": "Scrappy",
 			"S": "Cornered Instinct",
@@ -123300,7 +123303,7 @@ for (const [id, update] of Object.entries({
 		"abilities": {
 			"0": "Perfect Illusion",
 			"1": "Mutable Flesh",
-			"H": "Shadow Feint",
+			"H": "Shadow Retainer",
 		},
 		"baseStats": {
 			"hp": 55,
@@ -128393,7 +128396,7 @@ const CUSTOM_ABILITY_DISPLAY_COMPONENTS: {[id: string]: string[]} = {
 	],
 	"uncheckedassault": [
 		"scrappy",
-		"opportunist",
+		"loyalattendant",
 		"limber",
 		"vitalspirit",
 	],
@@ -128453,6 +128456,7 @@ const CUSTOM_ABILITY_DISPLAY_COMPONENTS: {[id: string]: string[]} = {
 	"mourningsnow": [
 		"snowwarning",
 		"misalignedstars",
+		"frozenpromise",
 	],
 	"venombastion": [
 		"stamina",
@@ -130831,7 +130835,9 @@ const CUSTOM_ABILITY_DISPLAY_COMPONENTS: {[id: string]: string[]} = {
 	"verityseal": [],
 	"valorseal": [],
 	"aliengenome": [],
-	"alleyambush": [],
+	"alleyambush": [
+		"unburden",
+	],
 	"baskingscales": [],
 	"slipstreamdive": [],
 	"kindredfury": [
@@ -131016,6 +131022,18 @@ const CUSTOM_ABILITY_DISPLAY_COMPONENTS: {[id: string]: string[]} = {
 	"crimsonscorpion": [
 		"sniper",
 		"longreach",
+	],
+	"colourlessking": [
+		"frisk",
+	],
+	"azureflash": [
+		"sharpness",
+	],
+	"shadowretainer": [
+		"infiltrator",
+	],
+	"loyalattendant": [
+		"naturalcure",
 	],
 };
 // END SERVER WORKING SYNC DISPLAY COMPONENTS
@@ -132339,8 +132357,8 @@ const CUSTOM_SHARED_PASSIVE_DESCRIPTIONS: {[id: string]: {passive: string; desc:
 	},
 	"uncheckedassault": {
 		"passive": "scrappy",
-		"desc": "Vital Spirit prevents and cures sleep, blocks Yawn, and gives Fighting attacks 1.3x Attack or Sp. Atk. Opportunist copies opposing positive stat changes after moves, entries, transformations and at turn end. Limber prevents and cures paralysis and has its Speed-drop protection. Existing confusion prevention and cure remain.",
-		"shortDesc": "Vital Spirit + Opportunist + Limber.",
+		"desc": "Vital Spirit, Limber and Loyal Attendant. No contact bonus.",
+		"shortDesc": "Vital Spirit + Limber + Loyal Attendant.",
 	},
 	"aurainstinct": {
 		"passive": "adaptability",
@@ -133162,8 +133180,8 @@ Object.assign(CUSTOM_ABILITY_UPDATES, {
 		"name": "Alley Ambush",
 		"num": 32626,
 		"gen": 9,
-		"desc": "Dark attacks have 1.3× power against foes with a major status condition.",
-		"shortDesc": "Dark attacks have 1.3× power against foes with a major status condition.",
+		"desc": "Unburden doubles Speed after item loss. Dark attacks hit statused foes 30% harder.",
+		"shortDesc": "Unburden doubles Speed after item loss. Dark attacks hit statused foes 30% harder.",
 		"rating": 3,
 		"flags": {},
 		"isNonstandard": null,
@@ -133717,7 +133735,7 @@ Object.assign(CUSTOM_ABILITY_UPDATES, {
 		"name": "Aurora Domain",
 		"num": 11121,
 		"gen": 9,
-		"desc": "Ice Body restores HP in hail and can frostbite on contact. Aurora Current + Refrigerate. Summons hail and grants Electric STAB. In hail or snow, Electric moves never miss and both defenses rise by 50%. Aurora Current's field entry boosts apply once alongside Relic Armor. Fainting grants or refreshes Aurora Veil for five turns in any weather. Frozen Promise: Immune to hail damage. The first damaging enemy hit per entry deals 25% less damage. Later hits from frostbitten foes deal 15% less. Ice and Fairy attacks have at least a 20% frostbite chance. Glaciation gains one charge per foe damaged by these moves, plus one per turn for inflicting frostbite. Switching saves charges. At three, Puck summons five turns of hail once per battle. For three turns or until switching, Ice moves gain 25% power and ignore the Ice type’s resistance, and special attacks deal 20% less damage. Fainting before awakening instead summons hail and lowers all foes’ Speed by 1.",
+		"desc": "Ice Body restores HP in hail and can frostbite on contact. Aurora Current + Refrigerate. Summons hail and grants Electric STAB. In hail or snow, Electric moves never miss and both defenses rise by 50%. Aurora Current's field entry boosts apply once alongside Relic Armor. Fainting grants or refreshes Aurora Veil for five turns in any weather. Frozen Promise: Immune to hail damage. The first damaging enemy hit per entry deals 25% less damage. Later hits from frostbitten foes deal 15% less. Ice and Fairy attacks have at least a 20% frostbite chance. Glaciation gains one charge per foe damaged by these moves, plus one per turn for inflicting frostbite. Switching saves charges. At three, Puck summons five turns of hail once per battle. For three turns or until switching, Ice moves gain 25% power and ignore the Ice type’s resistance, and special attacks deal 20% less damage. Fainting before awakening instead summons hail and lowers all foes’ Speed by 1. Glaciation heals 1/8 at one and guards the next Court hit at two. Court allies crossing half HP grant a charge. The King falling awakens the Beast or extends it by two turns. The awakened Beast protects the Court from hail. Purge inflicts frostbite and fills Glaciation.",
 		"shortDesc": "Aurora Current + Refrigerate + Frozen Promise. Fainting grants Aurora Veil.",
 		"rating": 5,
 		"flags": {},
@@ -133739,6 +133757,16 @@ Object.assign(CUSTOM_ABILITY_UPDATES, {
 		"gen": 9,
 		"desc": "Kicks gain 40% power. Grants Earth Eater, including its field effects.",
 		"shortDesc": "Striker + Earth Eater.",
+		"rating": 4,
+		"flags": {},
+		"isNonstandard": null,
+	},
+	"azureflash": {
+		"name": "Azure Flash",
+		"num": 34402,
+		"gen": 9,
+		"desc": "Murasame bypasses Substitute and screens. Masayume always hits and ignores defensive boosts. Switch swords after a successful slice. The next slice against the King’s attacker gains priority. Gain one crit stage against foes disabled by Shadow Retainer. Purge combines both swords and guarantees a crit.",
+		"shortDesc": "Sharpness. Alternate slicing perks. Night Slash becomes Azure Sever.",
 		"rating": 4,
 		"flags": {},
 		"isNonstandard": null,
@@ -134844,6 +134872,16 @@ Object.assign(CUSTOM_ABILITY_UPDATES, {
 		"flags": {
 			"breakable": 1,
 		},
+		"isNonstandard": null,
+	},
+	"colourlessking": {
+		"name": "Colourless King",
+		"num": 34401,
+		"gen": 9,
+		"desc": "Mark the first foe damaged until it faints. Take 10% less from marked foes. Living allies grant 20% power (Azure), 20% protection (Shadow), status and hail immunity (Frozen), and 1/16 healing each turn (Attendant). All three roles grant Prankster and two marks in doubles. Gain Loyalty for marks, guard hits, frostbite, healing and joint attacks. At four, an ally can spend Purge on a mark. If the whole Court falls after assembling, heal 1/3, cure status and gain Mold Breaker for three turns.",
+		"shortDesc": "Frisk. Mark foes and inherit perks from living Court allies. Snarl becomes Purge Order.",
+		"rating": 4,
+		"flags": {},
 		"isNonstandard": null,
 	},
 	"comatose": {
@@ -137272,7 +137310,7 @@ Object.assign(CUSTOM_ABILITY_UPDATES, {
 		"name": "Frozen Promise",
 		"num": 33996,
 		"gen": 9,
-		"desc": "Ice Body restores HP in hail and can frostbite on contact. Immune to hail damage. The first damaging enemy hit per entry deals 25% less damage. Later hits from frostbitten foes deal 15% less. Ice and Fairy attacks have at least a 20% frostbite chance. Glaciation gains one charge per foe damaged by these moves, plus one per turn for inflicting frostbite. Switching saves charges. At three, Puck summons five turns of hail once per battle. For three turns or until switching, Ice moves gain 25% power and ignore the Ice type’s resistance, and special attacks deal 20% less damage. Fainting before awakening instead summons hail and lowers all foes’ Speed by 1.",
+		"desc": "Ice Body restores HP in hail and can frostbite on contact. Immune to hail damage. The first damaging enemy hit per entry deals 25% less damage. Later hits from frostbitten foes deal 15% less. Ice and Fairy attacks have at least a 20% frostbite chance. Glaciation gains one charge per foe damaged by these moves, plus one per turn for inflicting frostbite. Switching saves charges. At three, Puck summons five turns of hail once per battle. For three turns or until switching, Ice moves gain 25% power and ignore the Ice type’s resistance, and special attacks deal 20% less damage. Fainting before awakening instead summons hail and lowers all foes’ Speed by 1. Glaciation heals 1/8 at one and guards the next Court hit at two. Court allies crossing half HP grant a charge. The King falling awakens the Beast or extends it by two turns. The awakened Beast protects the Court from hail. Purge inflicts frostbite and fills Glaciation.",
 		"shortDesc": "Ice Body. First hit deals 25% less. Ice and Fairy hits build toward hail.",
 		"rating": 4,
 		"flags": {
@@ -139479,6 +139517,16 @@ Object.assign(CUSTOM_ABILITY_UPDATES, {
 		},
 		"isNonstandard": null,
 	},
+	"loyalattendant": {
+		"name": "Loyal Attendant",
+		"num": 34404,
+		"gen": 9,
+		"desc": "Below half HP, gain one Speed stage and 20% contact power once per entry. Once per battle, pay 1/4 HP to leave the King at 1 HP against a lethal attack, even from the bench. Heal a Court member to gain Loyalty. Purge heals all surviving members by 1/4.",
+		"shortDesc": "Natural Cure. Heal replacements by 1/8. Can save the King once. Fake Out becomes Fierce Devotion.",
+		"rating": 4,
+		"flags": {},
+		"isNonstandard": null,
+	},
 	"loyalguard": {
 		"name": "Loyal Guard",
 		"num": 10313,
@@ -140253,8 +140301,8 @@ Object.assign(CUSTOM_ABILITY_UPDATES, {
 		"name": "Mourning Snow",
 		"num": 10116,
 		"gen": 9,
-		"desc": "On entry, it summons Hail for 8 turns, and Aurora Veil used by it lasts 8 turns. Its damaging moves of any type gain an additional 30% chance to inflict frostbite, preserving their effects; this does not require weather. In Free-for-All only, when another Pokemon faints, it restores 1/8 max HP, or 1/4 if the faint was caused by an Ice move, Hail, Snow, or Curse. When it faints, active foes are cursed for two end-of-turn ticks of 1/8 max HP each, then the curse ends. Damaging hits disable the attacker's move when possible. Rechecks incoming foes on every switch-in. On entry and opposing switch-ins, reveals foes' Illusions and a super-effective or OHKO move. Takes 25% less damage from the latest warned move until switching out, excluding OHKO moves. On Psychic Terrain, gains +2 Sp. Atk for each foe with no threat. Includes Anticipation. Opposing attacks deal 10% less damage. Remembers each opposing move that hits the holder for the rest of the battle, including across switches. Once per turn, a repeat attack deals half damage and heals 1/4 max HP if the holder survives. The first repeat of a remembered attack after switching back in heals 1/8 instead. A repeat targeted status move is blocked without healing. Each multihit attack counts as one use. Against Ultra Ego and Ultra Instinct, the holder ignores their matchup damage bonuses, protection and positive stat stages they grant. Ultra ability bypass cannot stop the Stars.",
-		"shortDesc": "Misaligned Stars. Hail and Veil; frostbite, Disable, FFA KO healing and faint Curse.",
+		"desc": "Sets eight turns of hail. Aurora Veil lasts eight turns. Attacks have a 30% frostbite chance before hail modifiers. Disables eligible attacks. On faint, curses foes for two end-of-turn ticks of 1/8 max HP each. In Free-for-All only, when another Pokemon faints, heal 1/8 or 1/4 for Ice, hail or Curse. Ice Body restores HP in hail and can frostbite on contact. Immune to hail damage. The first damaging enemy hit per entry deals 25% less damage. Later hits from frostbitten foes deal 15% less. Ice and Fairy attacks have at least a 20% frostbite chance. Glaciation gains one charge per foe damaged by these moves, plus one per turn for inflicting frostbite. Switching saves charges. At three, Puck summons five turns of hail once per battle. For three turns or until switching, Ice moves gain 25% power and ignore the Ice type’s resistance, and special attacks deal 20% less damage. Fainting before awakening instead summons hail and lowers all foes’ Speed by 1. Glaciation heals 1/8 at one and guards the next Court hit at two. Court allies crossing half HP grant a charge. The King falling awakens the Beast or extends it by two turns. The awakened Beast protects the Court from hail. Purge inflicts frostbite and fills Glaciation.",
+		"shortDesc": "Frozen Promise + Misaligned Stars. Hail, frostbite, Disable and FFA KO healing.",
 		"rating": 4.5,
 		"flags": {
 			"breakable": 1,
@@ -143543,6 +143591,16 @@ Object.assign(CUSTOM_ABILITY_UPDATES, {
 		"flags": {},
 		"isNonstandard": null,
 	},
+	"shadowretainer": {
+		"name": "Shadow Retainer",
+		"num": 34403,
+		"gen": 9,
+		"desc": "Once per entry, disable the last attack of a foe that hurt an ally for two turns on hit. A damaging pivot shields the replacement from 25% of its next hit. Enter after Azure Flash hit to heal 1/8. Purge clears a marked foe’s positive stages and disables its last attack.",
+		"shortDesc": "Infiltrator. First hit deals 25% less. U-turn becomes Shadow Passage.",
+		"rating": 4,
+		"flags": {},
+		"isNonstandard": null,
+	},
 	"shadowscreen": {
 		"name": "Shadow Screen",
 		"num": 11253,
@@ -146447,8 +146505,8 @@ Object.assign(CUSTOM_ABILITY_UPDATES, {
 		"name": "Unchecked Assault",
 		"num": 10112,
 		"gen": 9,
-		"desc": "Vital Spirit prevents and cures sleep, blocks Yawn, and gives Fighting attacks 1.3x Attack or Sp. Atk. Opportunist copies opposing positive stat changes after moves, entries, transformations and at turn end. Limber prevents and cures paralysis and has its Speed-drop protection. Existing confusion prevention and cure remain.",
-		"shortDesc": "Vital Spirit + Opportunist + Limber.",
+		"desc": "Vital Spirit + Limber + Natural Cure. Heal replacements by 1/8. Below half HP gain one Speed stage per entry. Can sacrifice 1/4 HP to save the King once. Purge heals the Court by 1/4.",
+		"shortDesc": "Vital Spirit + Limber + Loyal Attendant. Fake Out becomes Fierce Devotion.",
 		"rating": 4.5,
 		"flags": {
 			"breakable": 1,
@@ -151064,6 +151122,29 @@ Object.assign(CUSTOM_MOVE_UPDATES, {
 		],
 		"hasSheerForceBoost": false,
 	},
+	"azuresever": {
+		"name": "Azure Sever",
+		"num": 34403,
+		"type": "Dark",
+		"category": "Physical",
+		"basePower": 85,
+		"accuracy": 100,
+		"critRatio": 2,
+		"pp": 15,
+		"priority": 0,
+		"target": "normal",
+		"flags": {
+			"contact": 1,
+			"protect": 1,
+			"mirror": 1,
+			"metronome": 1,
+			"slicing": 1,
+			"adaptivecategory": 1,
+		},
+		"desc": "",
+		"shortDesc": "Adaptive slice. Uses the primary type. High critical-hit ratio.",
+		"hasSheerForceBoost": false,
+	},
 	"babydolleyes": {
 		"name": "Baby-Doll Eyes",
 		"num": 608,
@@ -153671,6 +153752,28 @@ Object.assign(CUSTOM_MOVE_UPDATES, {
 		},
 		"desc": "Damage is multiplied by 1.3333 if this move is super effective against the target.",
 		"shortDesc": "Deals 1.3333x damage with supereffective hits.",
+		"hasSheerForceBoost": false,
+	},
+	"colourlessend": {
+		"name": "Colourless End",
+		"num": 34402,
+		"type": "Dark",
+		"category": "Special",
+		"basePower": 105,
+		"accuracy": 100,
+		"critRatio": 1,
+		"pp": 15,
+		"priority": 0,
+		"target": "normal",
+		"flags": {
+			"sound": 1,
+			"protect": 1,
+			"mirror": 1,
+			"bypasssub": 1,
+			"adaptivecategory": 1,
+		},
+		"desc": "",
+		"shortDesc": "Adaptive. Bypasses screens and defensive boosts.",
 		"hasSheerForceBoost": false,
 	},
 	"combattorque": {
@@ -157323,6 +157426,34 @@ Object.assign(CUSTOM_MOVE_UPDATES, {
 		},
 		"desc": "30% chance to double power; 50% on Dragon’s Den.",
 		"shortDesc": "30% chance to double power; 50% on Dragon’s Den.",
+		"hasSheerForceBoost": false,
+	},
+	"fiercedevotion": {
+		"name": "Fierce Devotion",
+		"num": 34405,
+		"type": "Normal",
+		"category": "Physical",
+		"basePower": 55,
+		"accuracy": 100,
+		"critRatio": 1,
+		"pp": 10,
+		"priority": 3,
+		"target": "normal",
+		"flags": {
+			"contact": 1,
+			"protect": 1,
+			"mirror": 1,
+			"metronome": 1,
+			"adaptivecategory": 1,
+		},
+		"desc": "",
+		"shortDesc": "Adaptive Fake Out. Heal the most injured member by 1/8.",
+		"secondaries": [
+			{
+				"chance": 100,
+				"volatileStatus": "flinch",
+			},
+		],
 		"hasSheerForceBoost": false,
 	},
 	"fierydance": {
@@ -168651,6 +168782,28 @@ Object.assign(CUSTOM_MOVE_UPDATES, {
 		"shortDesc": "Adaptive. Copies the last eligible hit. Drains 25% during Full Bond.",
 		"hasSheerForceBoost": false,
 	},
+	"purgeorder": {
+		"name": "Purge Order",
+		"num": 34401,
+		"type": "Dark",
+		"category": "Special",
+		"basePower": 55,
+		"accuracy": 100,
+		"critRatio": 1,
+		"pp": 15,
+		"priority": 0,
+		"target": "normal",
+		"flags": {
+			"sound": 1,
+			"protect": 1,
+			"mirror": 1,
+			"bypasssub": 1,
+			"adaptivecategory": 1,
+		},
+		"desc": "",
+		"shortDesc": "Adaptive. +15 BP per role. Lowers the higher offense.",
+		"hasSheerForceBoost": false,
+	},
 	"purify": {
 		"name": "Purify",
 		"num": 685,
@@ -171033,6 +171186,28 @@ Object.assign(CUSTOM_MOVE_UPDATES, {
 		},
 		"desc": "Has a higher chance for a critical hit and uses the user's higher offensive stat. The user vanishes on the first turn and attacks on the second, breaking protection. When used by Giratina, a successful hit also makes it take 0.7x damage from all sources next turn. Power Herb makes it attack immediately. After this attack deals positive HP or Substitute damage, creates Midnight Zone for 5 turns, or 8 with Amplifield Rock, respecting field locks. The charge turn does not create a field.",
 		"shortDesc": "High crit; uses higher offense; vanishes, then breaks Protect. Giratina gains 0.7x damage guard.",
+		"hasSheerForceBoost": false,
+	},
+	"shadowpassage": {
+		"name": "Shadow Passage",
+		"num": 34404,
+		"type": "Bug",
+		"category": "Physical",
+		"basePower": 80,
+		"accuracy": 100,
+		"critRatio": 1,
+		"pp": 20,
+		"priority": 0,
+		"target": "normal",
+		"flags": {
+			"contact": 1,
+			"protect": 1,
+			"mirror": 1,
+			"metronome": 1,
+			"adaptivecategory": 1,
+		},
+		"desc": "",
+		"shortDesc": "Adaptive pivot. Clears own hazards on hitting a marked foe.",
 		"hasSheerForceBoost": false,
 	},
 	"shadowpunch": {
@@ -178364,7 +178539,9 @@ Object.assign(CUSTOM_ABILITY_COMPONENT_OVERRIDES, {
 		"friendguard",
 	],
 	"aliengenome": [],
-	"alleyambush": [],
+	"alleyambush": [
+		"unburden",
+	],
 	"alloycore": [
 		"magicguard",
 		"stalwart",
@@ -178498,6 +178675,9 @@ Object.assign(CUSTOM_ABILITY_COMPONENT_OVERRIDES, {
 	"autumnstriker": [
 		"striker",
 		"eartheater",
+	],
+	"azureflash": [
+		"sharpness",
 	],
 	"baddreams": [],
 	"badseeds": [],
@@ -178739,6 +178919,9 @@ Object.assign(CUSTOM_ABILITY_COMPONENT_OVERRIDES, {
 	"coldreserve": [],
 	"colorchange": [],
 	"colossalframe": [],
+	"colourlessking": [
+		"frisk",
+	],
 	"comatose": [],
 	"cometheart": [
 		"levitate",
@@ -179729,6 +179912,9 @@ Object.assign(CUSTOM_ABILITY_COMPONENT_OVERRIDES, {
 		"striker",
 	],
 	"lostepoch": [],
+	"loyalattendant": [
+		"naturalcure",
+	],
 	"loyalguard": [],
 	"lunardread": [
 		"dishearten",
@@ -179887,6 +180073,7 @@ Object.assign(CUSTOM_ABILITY_COMPONENT_OVERRIDES, {
 	"mourningsnow": [
 		"snowwarning",
 		"misalignedstars",
+		"frozenpromise",
 	],
 	"mourningvessel": [],
 	"moxie": [],
@@ -180591,6 +180778,9 @@ Object.assign(CUSTOM_ABILITY_COMPONENT_OVERRIDES, {
 		"misalignedstars",
 	],
 	"shadowfeint": [],
+	"shadowretainer": [
+		"infiltrator",
+	],
 	"shadowscreen": [
 		"infiltrator",
 	],
@@ -181209,7 +181399,7 @@ Object.assign(CUSTOM_ABILITY_COMPONENT_OVERRIDES, {
 	"unburden": [],
 	"uncheckedassault": [
 		"scrappy",
-		"opportunist",
+		"loyalattendant",
 		"limber",
 		"vitalspirit",
 	],
@@ -181631,7 +181821,9 @@ const SERVER_ABILITY_COMPONENTS: {[id: string]: readonly string[]} = {
 		"friendguard",
 	],
 	"aliengenome": [],
-	"alleyambush": [],
+	"alleyambush": [
+		"unburden",
+	],
 	"alloycore": [
 		"magicguard",
 		"stalwart",
@@ -181765,6 +181957,9 @@ const SERVER_ABILITY_COMPONENTS: {[id: string]: readonly string[]} = {
 	"autumnstriker": [
 		"striker",
 		"eartheater",
+	],
+	"azureflash": [
+		"sharpness",
 	],
 	"baddreams": [],
 	"badseeds": [],
@@ -182006,6 +182201,9 @@ const SERVER_ABILITY_COMPONENTS: {[id: string]: readonly string[]} = {
 	"coldreserve": [],
 	"colorchange": [],
 	"colossalframe": [],
+	"colourlessking": [
+		"frisk",
+	],
 	"comatose": [],
 	"cometheart": [
 		"levitate",
@@ -182996,6 +183194,9 @@ const SERVER_ABILITY_COMPONENTS: {[id: string]: readonly string[]} = {
 		"striker",
 	],
 	"lostepoch": [],
+	"loyalattendant": [
+		"naturalcure",
+	],
 	"loyalguard": [],
 	"lunardread": [
 		"dishearten",
@@ -183154,6 +183355,7 @@ const SERVER_ABILITY_COMPONENTS: {[id: string]: readonly string[]} = {
 	"mourningsnow": [
 		"snowwarning",
 		"misalignedstars",
+		"frozenpromise",
 	],
 	"mourningvessel": [],
 	"moxie": [],
@@ -183858,6 +184060,9 @@ const SERVER_ABILITY_COMPONENTS: {[id: string]: readonly string[]} = {
 		"misalignedstars",
 	],
 	"shadowfeint": [],
+	"shadowretainer": [
+		"infiltrator",
+	],
 	"shadowscreen": [
 		"infiltrator",
 	],
@@ -184476,7 +184681,7 @@ const SERVER_ABILITY_COMPONENTS: {[id: string]: readonly string[]} = {
 	"unburden": [],
 	"uncheckedassault": [
 		"scrappy",
-		"opportunist",
+		"loyalattendant",
 		"limber",
 		"vitalspirit",
 	],
@@ -206840,6 +207045,11 @@ const STANCE_MOVE_ROUTES: Record<string, {ability: string, base: string, move: s
 		"base": "darkpulse",
 		"move": "curtainfall",
 	},
+	"liepard:finalcut": {
+		"ability": "finalcut",
+		"base": "darkpulse",
+		"move": "curtainfall",
+	},
 	"wobbuffet:endlesspursuit": {
 		"ability": "endlesspursuit",
 		"base": "counter",
@@ -206914,6 +207124,111 @@ const STANCE_MOVE_ROUTES: Record<string, {ability: string, base: string, move: s
 		"ability": "crimsonscorpion",
 		"base": "pinmissile",
 		"move": "hellssnipe",
+	},
+	"thievul:colourlessking": {
+		"ability": "colourlessking",
+		"base": "snarl",
+		"move": "purgeorder",
+	},
+	"mightyena:colourlessking": {
+		"ability": "colourlessking",
+		"base": "snarl",
+		"move": "purgeorder",
+	},
+	"mightyenadeso:colourlessking": {
+		"ability": "colourlessking",
+		"base": "snarl",
+		"move": "purgeorder",
+	},
+	"mightyenagrim:colourlessking": {
+		"ability": "colourlessking",
+		"base": "snarl",
+		"move": "purgeorder",
+	},
+	"kingambit:colourlessking": {
+		"ability": "colourlessking",
+		"base": "snarl",
+		"move": "purgeorder",
+	},
+	"honchkrow:colourlessking": {
+		"ability": "colourlessking",
+		"base": "snarl",
+		"move": "purgeorder",
+	},
+	"scyther:azureflash": {
+		"ability": "azureflash",
+		"base": "nightslash",
+		"move": "azuresever",
+	},
+	"ninjask:azureflash": {
+		"ability": "azureflash",
+		"base": "nightslash",
+		"move": "azuresever",
+	},
+	"samurotthisui:azureflash": {
+		"ability": "azureflash",
+		"base": "nightslash",
+		"move": "azuresever",
+	},
+	"samurotthisuialt:azureflash": {
+		"ability": "azureflash",
+		"base": "nightslash",
+		"move": "azuresever",
+	},
+	"doublade:azureflash": {
+		"ability": "azureflash",
+		"base": "nightslash",
+		"move": "azuresever",
+	},
+	"zangoose:azureflash": {
+		"ability": "azureflash",
+		"base": "nightslash",
+		"move": "azuresever",
+	},
+	"greninja:shadowretainer": {
+		"ability": "shadowretainer",
+		"base": "uturn",
+		"move": "shadowpassage",
+	},
+	"accelgor:shadowretainer": {
+		"ability": "shadowretainer",
+		"base": "uturn",
+		"move": "shadowpassage",
+	},
+	"zoroark:shadowretainer": {
+		"ability": "shadowretainer",
+		"base": "uturn",
+		"move": "shadowpassage",
+	},
+	"lokix:shadowretainer": {
+		"ability": "shadowretainer",
+		"base": "uturn",
+		"move": "shadowpassage",
+	},
+	"sneasler:shadowretainer": {
+		"ability": "shadowretainer",
+		"base": "uturn",
+		"move": "shadowpassage",
+	},
+	"lopunny:loyalattendant": {
+		"ability": "loyalattendant",
+		"base": "fakeout",
+		"move": "fiercedevotion",
+	},
+	"purugly:loyalattendant": {
+		"ability": "loyalattendant",
+		"base": "fakeout",
+		"move": "fiercedevotion",
+	},
+	"skuntank:loyalattendant": {
+		"ability": "loyalattendant",
+		"base": "fakeout",
+		"move": "fiercedevotion",
+	},
+	"lopunnymega:uncheckedassault": {
+		"ability": "uncheckedassault",
+		"base": "fakeout",
+		"move": "fiercedevotion",
 	},
 };
 // END SERVER WORKING SYNC STANCE MOVE ROUTES
@@ -208587,7 +208902,8 @@ const Dex = new class implements ModdedDex {
 			const category = signature.flags.adaptivecategory ?
 				this.adaptiveSetCategory(signature, set, dex.species.get(set.species)) : signature.category;
 			const label = dex.abilities.get(stance.ability).name + ' → ' + signature.name;
-			const type = signature.id === 'lightfall' ? dex.species.get(set.species).types[0] : signature.type;
+			const type = ['lightfall', 'azuresever'].includes(signature.id) ?
+				dex.species.get(set.species).types[0] : signature.type;
 			return [{label, move: {...signature, category, type}}];
 		}
 		// Monarch of Ice grants Crown Crash to Mega Empoleon X.

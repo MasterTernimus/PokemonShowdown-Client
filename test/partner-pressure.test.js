@@ -7,6 +7,30 @@ const sprite = new Function('$', 'window', fs.readFileSync('play.pokemonshowdown
 const dex = require('./helpers/isolated-dex.cjs')().Dex;
 
 describe('Partner Pressure previews and badges', () => {
+	it('updates one Court badge with live bonuses, sword stance and role-specific Purge', () => {
+		const b = new Battle({debug: true, log: ['|init|battle', '|gen|9', '|switch|p1a: Thievul|Thievul, L100|100/100',
+			'|switch|p2a: Mew|Mew, L100|100/100',
+			'|-start|p1a: Thievul|Colourless Court|[silent]|[points] 1|[role] king|[live] king,ice',
+			'|-start|p1a: Thievul|Colourless Court|[silent]|[points] 2|[role] king|[live] king,ice,shadow,attendant',
+		]});
+		try {
+			const p = b.p1.active[0];
+			const tag = () => sprite.getEffectTag('colourlesscourt', p);
+			assert.equal(tag().match(/<button/g).length, 1);
+			assert.match(tag(), /Loyalty 2\/4.*reduces damage by 20%.*status and hail.*1\/16.*Prankster/);
+			const state = p.volatiles.colourlesscourt[1];
+			for (const [role, description] of Object.entries({
+				king: /ally must hit/, ice: /inflict frostbite/, azure: /both swords/, shadow: /disable/, attendant: /1\/4/,
+			})) {
+				Object.assign(state, {points: '4', role, sword: 'Masayume'});
+				assert.match(tag(), /Purge ready/);
+				assert.match(tag(), description);
+			}
+			Object.assign(state, {live: 'azure', points: '0', role: 'azure'});
+			assert.match(tag(), /Masayume.*always hits/);
+			for (const id of ['shadowclone', 'courtmark', 'colourlessend']) assert.match(sprite.getEffectTag(id, p), /data-help/);
+		} finally { b.destroy(); }
+	});
 	it('updates one Fallen Smile badge through buildup, both fires and Last Smile', () => {
 		const battle = new Battle({debug: true, log: ['|init|battle', '|gen|9', '|switch|p1a: Houndoom|Houndoom, L100|100/100',
 			'|switch|p2a: Mew|Mew, L100|100/100',
