@@ -2,7 +2,7 @@
 const assert=require('assert').strict,fs=require('fs');require('./battle.test');
 const {BattleMoveSearch,DexSearch}=new Function(fs.readFileSync('play.pokemonshowdown.com/js/battle-dex-search.js','utf8')+'\nreturn {BattleMoveSearch,DexSearch};')();
 const raw=require('../play.pokemonshowdown.com/data/learnsets').BattleLearnsets;
-const pairs=[['feraligatr','aquastep'],['gardevoirmega','darkvoid'],['froslassmega','bleakwindstorm'],['florgeswhite','magicpowder'],['typhlosionhisui','bitterblade'],['aegislashblade','tachyoncutter'],['gengargmax','spectralthief']];
+const pairs=[['luxray','extremespeed'],['luxraymega','extremespeed'],['scrafty','swordsdance'],['scraftymega','swordsdance'],['feraligatr','aquastep'],['gardevoirmega','darkvoid'],['froslassmega','bleakwindstorm'],['florgeswhite','magicpowder'],['typhlosionhisui','bitterblade'],['aegislashblade','tachyoncutter'],['gengargmax','spectralthief']];
 describe('Scoped Gen9 movepool removal export and ancestor search',()=>{
  it('offers the restored Bronzong and Haxorus moves in the field teambuilder', () => {
   const bronzongMoves = [

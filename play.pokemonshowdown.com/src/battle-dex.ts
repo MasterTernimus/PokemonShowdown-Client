@@ -97744,7 +97744,7 @@ for (const [id, update] of Object.entries({
 	"froslass": {
 		"abilities": {
 			"0": "Haunting Veil",
-			"1": "Cursed Body",
+			"1": "Insomnia",
 			"H": "Frozen Promise",
 			"S": "Bad Seeds",
 		},
@@ -190479,10 +190479,12 @@ const SERVER_GEN9_LEARNSET_EXCLUSIONS: {[id: string]: readonly string[]} = {
 	"luxraymega": [
 		"naturalgift",
 		"seedflare",
+		"extremespeed",
 	],
 	"luxray": [
 		"naturalgift",
 		"seedflare",
+		"extremespeed",
 	],
 	"budew": [
 		"naturalgift",
@@ -191319,10 +191321,12 @@ const SERVER_GEN9_LEARNSET_EXCLUSIONS: {[id: string]: readonly string[]} = {
 	"scrafty": [
 		"naturalgift",
 		"seedflare",
+		"swordsdance",
 	],
 	"scraftymega": [
 		"naturalgift",
 		"seedflare",
+		"swordsdance",
 	],
 	"yamask": [
 		"naturalgift",
