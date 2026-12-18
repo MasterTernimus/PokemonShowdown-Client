@@ -163,6 +163,7 @@ const BattleFieldRules = [
 		name: 'Flower Garden 1',
 		notes: [
 			'Flower Garden stage 1/5. Growth and Rototiller raise Attack and Special Attack by 2; Flower Gift and Swarm activate.',
+			'Wisteria Maelstrom and Swarm Snare gain an extra 1.1x power, including G-Max attacks based on them.',
 			'Growth raises Attack and Sp. Atk by 2 stages and advances the garden. Cut, X-Scissor and Breaking Swipe cannot lower it further. This stage cannot ignite. Auras are rejected.',
 		],
 		onBasePower(basePower, source, target, move) {
@@ -185,6 +186,17 @@ const BattleFieldRules = [
 			}
 			if (move.type === 'Fire' && 1 >= 3) {
 				modifier *= adaptiveCycle.adaptiveFieldMultiplier(this, source, target, 1.5);
+			}
+			const gmax =
+				move.isMax && (move.id.startsWith('gmax') || source.species.id.includes('gmax'));
+			const signature = gmax ? move.baseMove : move.id;
+			if (signature === 'wisteriamaelstrom' || signature === 'swarmsnare') {
+				modifier *= adaptiveCycle.adaptiveFieldMultiplier(
+					this,
+					source,
+					target,
+					1 < 3 ? 1.1 : 1 === 3 ? 1.2 : 1.5
+				);
 			}
 			if (1 >= 2 && move.id === 'cut') {
 				modifier *= adaptiveCycle.adaptiveFieldMultiplier(
@@ -238,6 +250,7 @@ const BattleFieldRules = [
 		name: 'Flower Garden 2',
 		notes: [
 			'Flower Garden stage 2/5. Grass attacks gain 1.1x power. Cut gains 1.5x power, or 2x against Grass. Harvest and Leaf Guard activate; Ingrain healing doubles.',
+			'Wisteria Maelstrom and Swarm Snare gain an extra 1.1x power, including G-Max attacks based on them.',
 			'Growth raises Attack and Sp. Atk by 2 stages and advances the garden. Cut, X-Scissor and Breaking Swipe lower it one stage. This stage cannot ignite. Auras are rejected.',
 		],
 		onBasePower(basePower, source, target, move) {
@@ -260,6 +273,17 @@ const BattleFieldRules = [
 			}
 			if (move.type === 'Fire' && 2 >= 3) {
 				modifier *= adaptiveCycle.adaptiveFieldMultiplier(this, source, target, 1.5);
+			}
+			const gmax =
+				move.isMax && (move.id.startsWith('gmax') || source.species.id.includes('gmax'));
+			const signature = gmax ? move.baseMove : move.id;
+			if (signature === 'wisteriamaelstrom' || signature === 'swarmsnare') {
+				modifier *= adaptiveCycle.adaptiveFieldMultiplier(
+					this,
+					source,
+					target,
+					2 < 3 ? 1.1 : 2 === 3 ? 1.2 : 1.5
+				);
 			}
 			if (2 >= 2 && move.id === 'cut') {
 				modifier *= adaptiveCycle.adaptiveFieldMultiplier(
@@ -313,6 +337,7 @@ const BattleFieldRules = [
 		name: 'Flower Garden 3',
 		notes: [
 			'Flower Garden stage 3/5. Grass attacks gain 1.3x, Bug and Fire attacks 1.5x, and flower moves 1.2x power. Flower Veil protects its holder and Grass allies; the garden can ignite.',
+			'Wisteria Maelstrom and Swarm Snare gain an extra 1.2x power, including G-Max attacks based on them.',
 			'Growth raises Attack and Sp. Atk by 3 stages and advances the garden. Cut, X-Scissor and Breaking Swipe lower it one stage. Ignition starts Burning Terrain. Each turn burning costs one stage until the garden returns at stage 1 or is doused. Auras are rejected.',
 		],
 		onBasePower(basePower, source, target, move) {
@@ -335,6 +360,17 @@ const BattleFieldRules = [
 			}
 			if (move.type === 'Fire' && 3 >= 3) {
 				modifier *= adaptiveCycle.adaptiveFieldMultiplier(this, source, target, 1.5);
+			}
+			const gmax =
+				move.isMax && (move.id.startsWith('gmax') || source.species.id.includes('gmax'));
+			const signature = gmax ? move.baseMove : move.id;
+			if (signature === 'wisteriamaelstrom' || signature === 'swarmsnare') {
+				modifier *= adaptiveCycle.adaptiveFieldMultiplier(
+					this,
+					source,
+					target,
+					3 < 3 ? 1.1 : 3 === 3 ? 1.2 : 1.5
+				);
 			}
 			if (3 >= 2 && move.id === 'cut') {
 				modifier *= adaptiveCycle.adaptiveFieldMultiplier(
@@ -388,6 +424,7 @@ const BattleFieldRules = [
 		name: 'Flower Garden 4',
 		notes: [
 			'Flower Garden stage 4/5. Grass attacks gain 1.5x, Bug attacks 2x, Fire attacks 1.5x, and flower moves 1.5x power. Grass weaknesses are annulled; Ingrain healing is quadrupled.',
+			'Wisteria Maelstrom and Swarm Snare gain an extra 1.5x power, including G-Max attacks based on them.',
 			'Growth raises Attack and Sp. Atk by 3 stages and advances the garden. Cut, X-Scissor and Breaking Swipe lower it one stage. Ignition starts Burning Terrain. Each turn burning costs one stage until the garden returns at stage 1 or is doused. Auras are rejected.',
 		],
 		onBasePower(basePower, source, target, move) {
@@ -410,6 +447,17 @@ const BattleFieldRules = [
 			}
 			if (move.type === 'Fire' && 4 >= 3) {
 				modifier *= adaptiveCycle.adaptiveFieldMultiplier(this, source, target, 1.5);
+			}
+			const gmax =
+				move.isMax && (move.id.startsWith('gmax') || source.species.id.includes('gmax'));
+			const signature = gmax ? move.baseMove : move.id;
+			if (signature === 'wisteriamaelstrom' || signature === 'swarmsnare') {
+				modifier *= adaptiveCycle.adaptiveFieldMultiplier(
+					this,
+					source,
+					target,
+					4 < 3 ? 1.1 : 4 === 3 ? 1.2 : 1.5
+				);
 			}
 			if (4 >= 2 && move.id === 'cut') {
 				modifier *= adaptiveCycle.adaptiveFieldMultiplier(
@@ -463,6 +511,7 @@ const BattleFieldRules = [
 		name: 'Flower Garden 5',
 		notes: [
 			'Flower Garden stage 5/5. Grass and Bug attacks gain 2x power; Fire attacks 1.5x and flower moves 1.5x. Grass weaknesses are annulled; eligible petal and powder moves hit both foes.',
+			'Wisteria Maelstrom and Swarm Snare gain an extra 1.5x power, including G-Max attacks based on them.',
 			'Growth raises Attack and Sp. Atk by 3 stages and advances the garden. Cut, X-Scissor and Breaking Swipe lower it one stage. Ignition starts Burning Terrain. Each turn burning costs one stage until the garden returns at stage 1 or is doused. Auras are rejected.',
 		],
 		onBasePower(basePower, source, target, move) {
@@ -485,6 +534,17 @@ const BattleFieldRules = [
 			}
 			if (move.type === 'Fire' && 5 >= 3) {
 				modifier *= adaptiveCycle.adaptiveFieldMultiplier(this, source, target, 1.5);
+			}
+			const gmax =
+				move.isMax && (move.id.startsWith('gmax') || source.species.id.includes('gmax'));
+			const signature = gmax ? move.baseMove : move.id;
+			if (signature === 'wisteriamaelstrom' || signature === 'swarmsnare') {
+				modifier *= adaptiveCycle.adaptiveFieldMultiplier(
+					this,
+					source,
+					target,
+					5 < 3 ? 1.1 : 5 === 3 ? 1.2 : 1.5
+				);
 			}
 			if (5 >= 2 && move.id === 'cut') {
 				modifier *= adaptiveCycle.adaptiveFieldMultiplier(

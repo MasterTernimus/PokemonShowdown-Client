@@ -1257,6 +1257,7 @@ class Move implements Effect {
 		boost?: {[stat in StatName]?: number},
 	};
 	readonly isMax: boolean | string;
+	readonly baseMove?: ID;
 	readonly maxMove: {basePower: number};
 	readonly ohko: true | 'Ice' | null;
 	readonly recoil: number[] | null;
@@ -1319,6 +1320,7 @@ class Move implements Effect {
 		this.noSketch = !!data.noSketch || !!data.flags?.nosketch;
 
 		this.isMax = data.isMax || false;
+		if (data.baseMove) this.baseMove = data.baseMove;
 		this.maxMove = data.maxMove || {basePower: 0};
 		if (this.category !== 'Status' && !this.maxMove?.basePower) {
 			if (this.isZ || this.isMax) {

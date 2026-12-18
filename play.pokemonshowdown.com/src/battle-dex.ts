@@ -174600,7 +174600,7 @@ Object.assign(CUSTOM_MOVE_UPDATES, {
 			"protect": 1,
 			"mirror": 1,
 		},
-		"desc": "Bennett's move. Uses higher staged Attack or Sp. Atk with matching defense (Special on ties). After damage, binds the target through the following turn by default, using ordinary binding rules. Additional field effects: Forest or Flower Garden: new binds last 3 turns without refreshing. While the source remains active and alive, it heals half the actual residual HP damage this bind inflicts on these fields.",
+		"desc": "Bennett's move. Uses higher staged Attack or Sp. Atk with matching defense (Special on ties). After damage, binds the target through the following turn by default, using ordinary binding rules. Additional field effects: Forest or Flower Garden: new binds last 3 turns without refreshing. While the source remains active and alive, it heals half the actual residual HP damage this bind inflicts on these fields. Flower Garden grants extra power at stages 1-2 (1.1x), 3 (1.2x) and 4-5 (1.5x), even as a G-Max source.",
 		"shortDesc": "Adaptive; binds for 2 turns (3 on Forest/Garden); field-based recovery.",
 		"hasSheerForceBoost": false,
 		"signatureCharacters": [
@@ -177814,7 +177814,7 @@ Object.assign(CUSTOM_MOVE_UPDATES, {
 			"protect": 1,
 			"mirror": 1,
 		},
-		"desc": "Laura's move. Uses higher staged Attack or Sp. Atk with matching defense (Special on ties). After a hit, each active allied Grass or Bug Pokemon raises its higher staged offense by 1, once per use (Sp. Atk on ties). Grows Flower Garden by one stage per damaging use, up to stage 5. Additional field effects: Flower Garden: opposing HP damage also heals active allied Grass/Bug Pokémon by 1/16 maximum HP, or 1/8 if the attack began at stage 5, once per use.",
+		"desc": "Laura's move. Uses higher staged Attack or Sp. Atk with matching defense (Special on ties). After a hit, each active allied Grass or Bug Pokemon raises its higher staged offense by 1, once per use (Sp. Atk on ties). Grows Flower Garden by one stage per damaging use, up to stage 5. Additional field effects: Flower Garden: opposing HP damage also heals active allied Grass/Bug Pokémon by 1/16 maximum HP, or 1/8 if the attack began at stage 5, once per use. Flower Garden grants extra power at stages 1-2 (1.1x), 3 (1.2x) and 4-5 (1.5x), even as a G-Max source.",
 		"shortDesc": "Laura's move. Adaptive; hit boosts active Grass/Bug allies' stronger offense.",
 		"hasSheerForceBoost": false,
 		"signatureCharacters": [

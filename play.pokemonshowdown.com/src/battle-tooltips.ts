@@ -934,6 +934,7 @@ class BattleTooltips {
 					maxMove.basePower : move.maxMove.basePower;
 				move = new Move(maxMove.id, maxMove.name, {
 					...maxMove,
+					baseMove: baseMove.id,
 					category: move.category,
 					basePower,
 				});
