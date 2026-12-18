@@ -3,7 +3,74 @@ const fs = require('fs'), path = require('path'), http = require('http'), os = r
 const assert = require('assert').strict;
 const {chromium} = require(process.env.PLAYWRIGHT_MODULE || path.join(os.homedir(), '.cache/codex-runtimes/codex-primary-runtime/dependencies/node/node_modules/playwright'));
 const root = path.resolve(__dirname, '../play.pokemonshowdown.com');
-const output = path.resolve(__dirname, '../caches/profile-editor');
+const output = fs.mkdtempSync(path.join(os.tmpdir(), 'showdown-profile-check-'));
+// With a local compiled simulator, exercise the actual calculator protocol without a live account.
+async function verifyMatchup(page, width) {
+	const engine = require(path.resolve(process.env.PS_SERVER_SOURCE, 'dist/sim/custom-calculator'));
+	if (width < 640) {
+		await page.click('[name=tablist]');
+		await page.click('[name=quickCalc]');
+	} else {
+		await page.evaluate(() => app.rooms[''].customCalculator());
+	}
+	await page.evaluate(meta => {
+		const room = app.rooms.calculator;
+		room.receiveCalculator({...meta, requestId:room.requestId, version:{engine:'local',builtAt:''}});
+		window.calcRequests = [];
+		app.send = msg => {if (msg.startsWith('/cmd customcalc ')) window.calcRequests.push(msg);};
+	}, engine.calculatorMetadata());
+	async function reply() {
+		await page.waitForFunction(() => window.calcRequests.length);
+		const [, , requestId, ...args] = (await page.evaluate(() => window.calcRequests.shift())).split(' ');
+		const result = engine.calculateScenario(JSON.parse(args.join(' ')));
+		await page.evaluate(response => app.trigger('response:customcalc', response), {
+			...result, requestId, version:{engine:'local',builtAt:''},
+		});
+	}
+	await page.locator('[name=openCalcPicker][value="1"]:visible').first().click();
+	await page.fill('.calc-pick-query:visible', 'Ember');
+	const choices = page.locator('.calc-pick-results:visible button');
+	assert.equal(await choices.count(), 2);
+	assert.match(await choices.last().innerText(), /Species only/);
+	await choices.first().click();
+	if (await page.locator('.calc-side-tabs').isVisible()) await page.click('.calc-side-tabs [value="0"]');
+	await page.click('[name=compareMoves][value="0:0"]');
+	await reply();
+	const card = page.locator('.calc-result-card');
+	assert.match(await card.innerText(), /Mew → Charizard/);
+	assert.match(await card.innerText(), /HKO/);
+	await page.click('[name=toggleRowZ][value="0:0"]');
+	await reply();
+	assert.match(await card.innerText(), /Genesis Supernova/);
+	assert.match(await card.innerText(), /% OHKO/);
+	assert.doesNotMatch(await card.innerText(), /\/32/);
+	await page.click('[name=compareMoves][value="side:0"]');
+	for (let i = 0; i < 4; i++) await reply();
+	const outputs = await page.locator('.calc-actor[data-slot="0"] output[data-result]').allTextContents();
+	assert.equal(outputs.length, 4);
+	assert(outputs.every(text => /HKO/.test(text)), outputs.join(', '));
+	await page.click('[name=pinCalcMove][value="0:0"]');
+	await page.click('[name=pinCalcMove][value="0:1"]');
+	await reply();
+	await reply();
+	assert.equal(await page.locator('.calc-pin-card').filter({hasText:'KO estimate'}).count(), 2);
+	await page.evaluate(() => {
+		const room = app.rooms.calculator;
+		room.writeActor(1, {...room.readActor(1), item:'Charizardite X', gimmick:'mega', moves:['Flare Blitz']});
+		room.selectCalcSide('1');
+	});
+	assert.match(await page.locator('.calc-actor[data-slot="1"] .calc-conversion').first().innerText(), /Cinder Rush.*BP/);
+	await page.click('[name=compareMoves][value="1:0"]');
+	await reply();
+	assert.match(await card.innerText(), /Cinder Rush/);
+	assert(await page.locator('.calc-primary-matchup').evaluate(el => el.scrollWidth <= el.clientWidth + 1), 'Matchup fits at ' + width);
+	if (width < 640) {
+		await page.click('[name=tablist]');
+		await page.click('[name=quickRoster]');
+		await page.waitForSelector('.roster-filters');
+	}
+	console.log('PASS nickname picker, calculator, KO estimates, Compare 4, pins, Z and Mega at ' + width);
+}
 const server = http.createServer((req, res) => {
 	const pathname = decodeURIComponent(req.url.split('?')[0]);
 	let file = path.resolve(root, '.' + pathname);
@@ -22,8 +89,8 @@ const server = http.createServer((req, res) => {
 	const browser = await chromium.launch({channel:'msedge', headless:true});
 	fs.mkdirSync(output, {recursive:true});
 	try {
-		for (const width of [1100, 390]) {
-			const page = await browser.newPage({viewport:{width, height:950}}), errors = [];
+		for (const width of [1366, 768, 430, 390, 320]) {
+			const page = await browser.newPage({viewport:{width, height:width > 600 ? 768 : 844}, hasTouch:width < 640, isMobile:width < 640}), errors = [];
 			page.on('pageerror', error => errors.push(error.message));
 			await page.route('**/*', route => route.request().url().startsWith(base) ? route.continue() : route.abort());
 			await page.goto(base + '/testclient.html');
@@ -42,6 +109,24 @@ const server = http.createServer((req, res) => {
 				document.documentElement.classList.add('dark');
 			});
 			const ui = page.locator('.simple-profiles');
+			assert(await ui.locator('.nickname-shiny').isHidden());
+			assert((await ui.locator('.nickname-value').first().boundingBox()).y < 400);
+			assert.equal(await ui.locator('.roster-icon').count(), 3);
+			await ui.locator('.nickname-search').fill('Ember');
+			assert.equal(await ui.locator('.nickname-value:visible').count(), 1);
+			await ui.locator('.nickname-search').fill('');
+			await ui.locator('[name=rosterFilter][value=unnamed]').click();
+			assert(await ui.locator('.roster-no-results').isVisible());
+			await ui.locator('[name=rosterFilter][value=team]').click();
+			assert.equal(await ui.locator('.nickname-value:visible').count(), 3);
+			await ui.locator('[name=rosterFilter][value=all]').click();
+			await ui.locator('[name=openGroupBatch]').click();
+			assert.equal(await ui.locator('.group-batch-mode').inputValue(), 'check');
+			await ui.locator('.group-batch-member[value=mew]').uncheck();
+			await ui.locator('[name=previewGroupBatch]').click();
+			assert.match(await ui.locator('.group-batch-preview').innerText(), /Remove: Mew/);
+			await ui.locator('[name=cancelGroupBatch]').click();
+			await ui.locator('.roster-settings summary').click();
 			assert(await ui.locator('.nickname-shiny').isVisible());
 			assert(await ui.locator('.nickname-gendered').isVisible());
 			assert(await ui.locator('[name=renameToolEntry][value="nickname:p"]').isVisible());
@@ -51,6 +136,7 @@ const server = http.createServer((req, res) => {
 			await ui.locator('.nickname-profile-choice').selectOption('q');
 			await ui.locator('.nickname-profile-choice').selectOption('p');
 			assert.equal(await row.locator('.nickname-value').inputValue(), 'Starlight', 'Switching profiles keeps drafts');
+			await ui.locator('.roster-settings summary').click();
 			await ui.locator('.nickname-shiny').selectOption('yes');
 			if (await page.locator('.ps-overlay').count()) throw new Error(await page.locator('.ps-overlay').innerText());
 			await ui.locator('.nickname-gendered').check();
@@ -60,6 +146,7 @@ const server = http.createServer((req, res) => {
 			assert.deepEqual(await page.evaluate(() => app.rooms.teambuilder.pendingProfileApply.after.map(s => [s.name, !!s.shiny])), [['My name',true],['Nova',true]], 'Manual names kept; gender and shiny rules applied');
 			await preview.locator('[name=cancelProfileApply]').click();
 			assert.equal(await page.evaluate(() => app.rooms.teambuilder.curSetList[1].name), 'Charizard', 'Cancel does not change team');
+			if (!await ui.locator('.nickname-replace').isVisible()) await ui.locator('.roster-settings summary').click();
 			await ui.locator('.nickname-replace').check();
 			await ui.locator('[name=applyNicknameToTeam]').click();
 			await preview.waitFor();
@@ -73,6 +160,7 @@ const server = http.createServer((req, res) => {
 			await page.evaluate(() => app.rooms.teambuilder.$el.scrollTop(0));
 			assert(await ui.evaluate(el => el.scrollWidth <= el.clientWidth + 1), 'No horizontal overflow');
 			await page.screenshot({path:path.join(output, 'profiles-' + width + '.png')});
+			if (process.env.PS_SERVER_SOURCE) await verifyMatchup(page, width);
 			assert.deepEqual(errors, [], 'No browser errors');
 			console.log('PASS profile edit, draft switching, save, shiny/gender rules, preview, cancel, whole-team apply, undo and layout at ' + width);
 			await page.close();

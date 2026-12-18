@@ -39,7 +39,8 @@
 					var message = reason === 'timeout' ? 'Sign-in check timed out.' :
 						reason === 'invalidresponse' ? 'Invalid sign-in response.' :
 							reason === 'disconnected' ? 'Reconnect to check sign-in.' : 'Sign-in check failed.';
-					buf = '<span role="status"' + (app.user.challstr ? ' class="upkeep-error"' : '') + '>' + message + '</span> ';
+					buf = '<span role="status" class="upkeep-error">' + message + '</span> ';
+					if (!app.user.challstr) buf += '<button class="button offline-status" name="showConnectionStatus" title="' + message + '" aria-label="' + message + '"><i class="fa fa-plug"></i></button>';
 					if (app.user.challstr) buf += '<button name="retryUpkeep" class="button" title="' + message + '">Retry sign-in</button>';
 				} else {
 					buf = '<button disabled class="button">Loading...</button>';
@@ -54,6 +55,9 @@
 		},
 		login: function () {
 			app.addPopup(LoginPopup);
+		},
+		showConnectionStatus: function () {
+			app.addPopupMessage(this.$userbar.find('.upkeep-error').text());
 		},
 		retryUpkeep: function () {
 			app.user.retryUpkeep();
@@ -842,6 +846,10 @@
 			var buf = '<ul>' + this.renderRooms([app.rooms['']]);
 			buf += app.rooms.teambuilder ? this.renderRooms([app.rooms.teambuilder]) :
 				'<li><a class="button" href="' + app.root + 'teambuilder"><i class="fa fa-pencil-square-o"></i> Teambuilder</a></li>';
+			if ($(window).width() < 640) {
+				buf += '<li><button class="button" name="quickRoster"><i class="fa fa-address-book"></i> Roster</button></li>';
+				if (!app.rooms.calculator) buf += '<li><button class="button" name="quickCalc"><i class="fa fa-calculator"></i> Calculator</button></li>';
+			}
 			buf += this.renderRooms([app.rooms.ladder]) + '</ul>';
 			if (app.roomList.length) buf += '<ul>' + this.renderRooms(app.roomList) + '</ul>';
 			var sideBuf = this.renderRooms(app.sideRoomList);
@@ -850,6 +858,19 @@
 				buf += '<ul>' + sideBuf + '</ul>';
 			}
 			this.$el.addClass('tablist').html(buf);
+		},
+		quickCalc: function () {
+			this.close();
+			app.rooms[''].customCalculator();
+		},
+		quickRoster: function () {
+			this.close();
+			if (!app.rooms.teambuilder) app.joinRoom('teambuilder');
+			app.focusRoom('teambuilder');
+			var builder = app.rooms.teambuilder;
+			if (builder.toolsView) builder.saveNicknameDraft();
+			builder.librarySection = 'names';
+			builder.showToolsManager();
 		},
 		events: {
 			'click a': 'click'

@@ -67,9 +67,9 @@ describe('Calculator comparison request ownership', () => {
   const {room}=comparison();
   const target={hitOutcomes:{hit:8,miss:4,blocked:4,accuracyChecks:{passed:8,total:12}},moveRange:{min:50,max:60,minPercent:25,maxPercent:30},kos:4};
   const numbers=room.pinnedMetrics({samples:16,results:[{},target]}).map(row=>row[1]);
-  assert.deepEqual(numbers,['25.0–30.0% · 50–60 HP','66.7% (8/12)','50% (8/16)','25% (4/16)']);
+  assert.deepEqual(numbers,['25.0–30.0% · 50–60 HP','66.7%','50%','25% OHKO (sampled)']);
   const empty=room.pinnedMetrics({samples:16,results:[{}, {moveRange:null,hitOutcomes:null,kos:0}]}).map(row=>row[1]);
-  assert.deepEqual(empty,['No direct HP damage observed','No checks reported','Unavailable','0% (0/16)']);
+  assert.deepEqual(empty,['No direct HP damage observed','No checks reported','Unavailable','0% OHKO (sampled)']);
  });
  it('uses a crystal only on the selected rows, even with the other side attacking',()=>{
   const h=comparison();h.base.attackMode='z';h.base.actors[0].item='Life Orb';h.base.actors[1].item='Leftovers';

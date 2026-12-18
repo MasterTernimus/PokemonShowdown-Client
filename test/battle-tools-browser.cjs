@@ -37,6 +37,17 @@ const server = http.createServer((req, res) => {
 			const data = Dex[kind].get(id);
 			expected[kind][id] = Object.fromEntries(Object.keys(manifest.snapshot[kind][id]).filter(key => key !== 'replaceAbilities').map(key => [key, key === 'isNonstandard' ? data[key] || false : data[key]]));
 		}
+		// The client displays these two aliases and stores ability availability as a boolean.
+		// Match the same data contract as server-data-sync.test.js.
+		assert.equal(expected.abilities.eldritchremedy.name, 'Eldritch Remedy');
+		assert.equal(expected.moves.superumdmove.name, 'Super U.M.D. Move');
+		expected.abilities.eldritchremedy.name = 'Curious Medicine';
+		expected.moves.superumdmove.name = 'Super U.M.D';
+		for (const entry of Object.values(expected.abilities)) {
+			if ('isNonstandard' in entry) entry.isNonstandard = !!entry.isNonstandard;
+		}
+		// Mirror the JSON data boundary. Simulator move callbacks cannot be sent to a browser.
+		const snapshot = JSON.parse(JSON.stringify(expected));
 		const actual = await page.evaluate(expected => {
 			const result = {species: {}, abilities: {}, moves: {}};
 			for (const kind of Object.keys(expected)) for (const id of Object.keys(expected[kind])) {
@@ -44,8 +55,8 @@ const server = http.createServer((req, res) => {
 				result[kind][id] = Object.fromEntries(Object.keys(expected[kind][id]).map(key => [key, key === 'isNonstandard' ? data[key] || false : data[key]]));
 			}
 			return result;
-		}, expected);
-		assert.deepEqual(actual, JSON.parse(JSON.stringify(expected)));
+		}, snapshot);
+		assert.deepEqual(actual, snapshot);
 		assert.equal(actual.species.sylveon.abilities[1], 'Soothing Presence');
 		console.log('PASS runtime parity:', Object.keys(actual.species).length, 'species,', Object.keys(actual.abilities).length, 'abilities,', Object.keys(actual.moves).length, 'moves.');
 		await page.evaluate(() => { const r = app.rooms[''], n = r.$('.news-embed'); if (!n.data('minimized')) r.minimizePM(n); n.find('.pm-log').append('<a id="audit-news-link" href="#article">Article</a>'); });

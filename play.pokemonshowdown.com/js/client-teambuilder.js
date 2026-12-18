@@ -4618,6 +4618,9 @@
 		var shiny = after.filter(function (set, i) { return !!set.shiny !== !!before[i].shiny; }).length;
 		this.$('.profile-apply-preview').remove();
 		this.$el.append('<div class="pad profile-apply-preview" role="dialog" aria-label="Preview profile changes" tabindex="-1"><b>' + escape(profile.name) + '</b>: ' + names + ' nickname changes, ' + shiny + ' shiny changes.' + T.profileChanges(before, after, profile, dex) + '<div class="profile-confirm-actions">' + button('confirmProfileApply', 'Apply to whole team') + button('cancelProfileApply', 'Cancel') + '</div></div>');
+		this.$('.profile-apply-preview td').each(function () {
+			$(this).attr('data-heading', $(this).closest('table').find('th').eq(this.cellIndex).text());
+		});
 		this.$('.profile-apply-preview').focus();
 	};
 	proto.confirmProfileApply = function () {
@@ -5225,13 +5228,17 @@
 	};
 	proto.events['change .nickname-group-choice'] = 'nicknameGroupChange';
 	proto.filterNicknameRows = function () {
-		var query = String(this.$('.nickname-search').val() || '').toLowerCase(), teamOnly = this.$('.nickname-team-only').prop('checked');
+		var query = String(this.$('.nickname-search').val() || '').trim().toLowerCase(), teamOnly = this.$('.nickname-team-only').prop('checked');
+		var unnamed = this.$('.nickname-unnamed').prop('checked'), others = this.$('.profile-other-names').prop('checked');
 		var ids = new Set((this.curSetList || []).map(function (s) { return T.id(s.species); }));
 		var group = this.nicknameGroupProfile ? this.nicknameGroupProfile() : null, members = new Set(group ? group.species.map(T.id) : []);
 		this.$('.nickname-row').not('.nickname-head').each(function () {
 			var row = $(this), species = String(row.find('.nickname-species').val()), name = String(row.find('.nickname-value').val());
-			var newMember = !species.trim() || row.attr('data-new-member');
-			row.toggle(!Dex.isSpeciesHidden(species) && (newMember || ((species + ' ' + name).toLowerCase().includes(query) && (!teamOnly || ids.has(T.id(species))) && (!group || members.has(T.id(species))))));
+			var newMember = row.attr('data-new-member') || (!species.trim() && !query && !teamOnly && !unnamed);
+			var match = species.trim() && (species + ' ' + name).toLowerCase().includes(query) &&
+				(!teamOnly || ids.has(T.id(species))) && (!unnamed || !name.trim()) &&
+				(others || !group || members.has(T.id(species)));
+			row.toggle(!Dex.isSpeciesHidden(species) && !!(newMember || match));
 		});
 	};
 	proto.addTeamNicknameRows = function () {
@@ -5964,9 +5971,11 @@ function renderStarterPassives(species) {
 	};
 	p.filterNicknameRows = function () {
 		filter.apply(this, arguments);
-		if (!this.$('.profile-other-names').prop('checked')) return;
-		var query = String(this.$('.nickname-search').val() || '').toLowerCase(), teamOnly = this.$('.nickname-team-only').prop('checked'), ids = new Set((this.curSetList || []).map(function (s) {return T.id(s.species);}));
-		this.$('.nickname-row').not('.nickname-head').each(function () {var row = $(this), species = String(row.find('.nickname-species').val()), name = String(row.find('.nickname-value').val()); row.toggle(!Dex.isSpeciesHidden(species) && (species + ' ' + name).toLowerCase().includes(query) && (!teamOnly || ids.has(T.id(species))));});
+		if (!this.$el || !this.$('.roster-filters').length) return;
+		var mode = this.$('.nickname-team-only').prop('checked') ? 'team' : this.$('.nickname-unnamed').prop('checked') ? 'unnamed' : 'all';
+		this.$('[name=rosterFilter]').each(function () {this.setAttribute('aria-pressed', String(this.value === mode));});
+		var matches = this.$('.nickname-row:not(.nickname-head)').filter(function () {return this.style.display !== 'none';});
+		this.$('.roster-no-results').prop('hidden', !!matches.length);
 	};
 	T.namesFromTeam = function (sets) {
 		var members = new Set(), bySpecies = Object.create(null), rows = [];
@@ -6214,18 +6223,26 @@ function renderStarterPassives(species) {
 	p.showToolsManager = function () {
 		show.apply(this, arguments); this.groupBatchPreview = null;
 		if (this.librarySection === 'sets' || !this.nicknameGroupProfile()) return;
-		this.$('.profile-membership-note').after('<div class="group-batch-tools"><button type="button" class="button" name="openGroupBatch">Edit whole list / bulk changes</button><div class="group-batch-editor" hidden><label>Action <select class="group-batch-mode"><option value="all">Replace whole group</option><option value="selected">Replace selected members</option><option value="add">Add members</option><option value="remove">Remove members</option></select></label><fieldset class="group-batch-members" hidden><legend>Members to replace</legend></fieldset><label>Pokémon<textarea class="textbox group-batch-text" rows="12" placeholder="One Pokémon per line"></textarea></label><small>Base species include matching Megas and Gmax forms. Saved names are kept by species.</small><p><button type="button" class="button" name="previewGroupBatch">Preview changes</button> <button type="button" class="button" name="cancelGroupBatch">Cancel</button></p><div class="group-batch-preview" aria-live="polite"></div></div></div>');
+		this.$('.profile-membership-note').after('<div class="group-batch-tools"><button type="button" class="button" name="openGroupBatch">Edit roster</button><div class="group-batch-editor" hidden><label>Action <select class="group-batch-mode"><option value="check">Choose members</option><option value="all">Replace whole group</option><option value="selected">Replace selected members</option><option value="add">Add members</option><option value="remove">Remove members</option></select></label><fieldset class="group-batch-members" hidden><legend>Keep checked members</legend></fieldset><label><span class="batch-prompt">Pokémon</span><textarea class="textbox group-batch-text" rows="4" placeholder="One Pokémon per line"></textarea></label><small>Base species include matching Megas and Gmax forms. Saved names are kept by species.</small><p><button type="button" class="button" name="previewGroupBatch">Preview changes</button> <button type="button" class="button" name="cancelGroupBatch">Cancel</button></p><div class="group-batch-preview" aria-live="polite"></div></div></div>');
 	};
 	p.openGroupBatch = function () {
 		this.saveNicknameDraft(); var group = this.nicknameGroupProfile(); if (!group) return;
 		var members = group.species.filter(function (id) {return !Dex.isSpeciesHidden(id);});
 		this.$('.group-batch-editor').prop('hidden', false); this.$('.group-batch-text').val(members.map(function (id) {return Dex.species.get(id).name;}).join('\n'));
 		this.$('.group-batch-members').html('<legend>Members to replace</legend>' + Array.from(new Set(members)).map(function (id) {return '<label class="group-batch-choice"><input type="checkbox" class="group-batch-member" value="' + esc(id) + '" /> ' + esc(Dex.species.get(id).name) + '</label>';}).join(''));
-		this.groupBatchModeChange(); this.$('.group-batch-text').focus();
+		this.$('.group-batch-mode').val('check');
+		this.groupBatchModeChange();
+		this.$('.group-batch-mode').focus();
 	};
 	p.groupBatchModeChange = function () {
-		var mode = this.$('.group-batch-mode').val(); this.$('.group-batch-members').prop('hidden', mode !== 'selected');
-		if (mode !== 'all') this.$('.group-batch-text').val(''); this.groupBatchEdited();
+		var mode = this.$('.group-batch-mode').val(), check = mode === 'check';
+		this.$('.group-batch-members').prop('hidden', !check && mode !== 'selected');
+		this.$('.group-batch-members legend').text(check ? 'Keep checked Pokémon' : 'Members to replace');
+		this.$('.group-batch-member').prop('checked', check);
+		this.$('.batch-prompt').text(check ? 'Add Pokémon (optional)' : 'Pokémon');
+		var members = this.nicknameGroupProfile().species.filter(function (id) {return !Dex.isSpeciesHidden(id);});
+		this.$('.group-batch-text').val(mode === 'all' ? members.map(function (id) {return Dex.species.get(id).name;}).join('\n') : '');
+		this.groupBatchEdited();
 	};
 	p.groupBatchEdited = function () {this.groupBatchPreview = null; this.$('.group-batch-preview').empty();};
 	p.cancelGroupBatch = function () {
@@ -6236,7 +6253,9 @@ function renderStarterPassives(species) {
 		try {
 			var data = this.toolsData(), group = this.nicknameGroupProfile(), text = this.$('.group-batch-text').val() || '', parsed = this.parseRosterImport(text), mode = this.$('.group-batch-mode').val();
 			if (parsed.unknown.length) throw new Error('Unknown Pokémon: ' + parsed.unknown.join(', '));
-			var selected = this.$('.group-batch-member:checked').map(function () {return this.value;}).get(), plan = T.planGroupBatch(group, mode, parsed.species, selected);
+			var selected = this.$('.group-batch-member:checked').map(function () {return this.value;}).get(), plan = mode === 'check' ?
+				T.planGroupBatch(group, 'all', selected.concat(parsed.species), []) :
+				T.planGroupBatch(group, mode, parsed.species, selected);
 			if (!plan.added.length && !plan.removed.length) throw new Error('No membership changes.');
 			this.groupBatchPreview = {profileId:data.selectedNickname, groupId:group.id, before:JSON.stringify(group.species), plan:plan};
 			var names = function (ids) {return ids.map(function (id) {return esc(Dex.species.get(id).name);}).join(', ') || 'None';};
@@ -6350,28 +6369,72 @@ function renderStarterPassives(species) {
 		save.find('.nickname-save-status').appendTo(save);
 		apply.hide();
 		panel.find('.profile-rename-existing').hide();
-		save.insertBefore(editor.find('.library-row-tools'));
+		save.appendTo(editor);
 		var build = panel.find('.simple-profile-build');
 		if (!build.length) build = $('<details class="library-secondary simple-profile-build"><summary>Build a team from this profile</summary></details>').appendTo(panel);
 		panel.find('.profile-selection-actions, .profile-team-preview').appendTo(build);
 		picker.find('[name=newUnifiedProfile]').text('New profile');
-		// Common settings belong beside the names, not inside nested menus.
+		// Keep profile rules separate from everyday naming.
 		var settings = panel.find('.simple-profile-settings');
-		if (!settings.length) settings = $('<div class="simple-profile-settings"></div>').insertAfter(picker);
+		if (!settings.length) {
+			var rules = $('<details class="roster-settings"><summary>Settings</summary></details>').insertAfter(picker);
+			settings = $('<div class="simple-profile-settings"></div>').appendTo(rules);
+			settings.prepend(picker.find('button'));
+			var filters = $('<div class="roster-filters" role="group" aria-label="Show roster entries">' +
+				'<button name="rosterFilter" value="all">Everyone</button><button name="rosterFilter" value="team">Team only</button>' +
+				'<button name="rosterFilter" value="unnamed">Unnamed</button><input class="nickname-unnamed" type="checkbox" hidden /></div>');
+			filters.insertAfter(tools);
+			$('<p class="roster-no-results" hidden>No matches. Try a different filter or name.</p>').insertAfter(filters);
+			tools.find('[name=addNicknameRow]').text('+ Add');
+			picker.closest('.library-step').addClass('roster-toolbar');
+			editor.addClass('roster-editor');
+		}
+		settings.prepend(panel.find('[name=renameToolEntry]').filter(function () {return this.value.indexOf('nickname:') === 0;}));
+		settings.append(tools.find('[name=addTeamProfileMembers]'));
+		panel.find('.group-batch-tools').insertAfter(picker);
+		picker.find('.nickname-profile-choice').attr('title', 'Switch profile');
 		panel.find('.nickname-shiny, .nickname-gendered, .auto-nickname, .nickname-replace').closest('label').appendTo(settings);
+		panel.find('.nickname-team-only').closest('label').hide();
 		panel.find('.nickname-shiny option[value=""]').text('Keep current');
 		panel.find('.nickname-shiny option[value="yes"]').text('All shiny');
 		panel.find('.nickname-shiny option[value="no"]').text('All non-shiny');
 		panel.find('.nickname-gender option[value=""]').text('Any gender');
-		var rename = panel.find('[name=renameToolEntry]').filter(function () {return this.value.indexOf('nickname:') === 0;});
-		rename.appendTo(picker);
+
 		var context = panel.find('.simple-profile-context');
 		if (!context.length) context = $('<p class="simple-profile-context tools-note"></p>').insertBefore(save);
-		context.text(this.curTeam ? 'Editing saved names · Apply to “' + this.curTeam.name + '” after preview.' : 'Editing saved names · Open a team to apply them.');
+		context.text(this.curTeam ? 'Team · ' + this.curTeam.name : 'Open a team to apply saved names.').prependTo(save);
+		tools.find('.nickname-search').attr('placeholder', 'Find Pokémon or nickname');
+		panel.find('details').filter(function () {return $(this).children('.nickname-paste').length;}).appendTo(options);
+		save.find('[name=saveNicknameMappings]').text('Save');
+		save.find('[name=applyNicknameToTeam]').text('Save & preview');
+		this.$('.simple-profiles .library-tabs [value=names]').text('Roster');
+		this.$('.simple-profiles .library-topbar [name=back]').first().text('← Builder');
+		this.$('.simple-profiles .library-heading [name=showLibraryBackup]').appendTo(settings);
+		var team = new Set((this.curSetList || []).map(function (set) {return T.id(set.species);}));
+		panel.find('.nickname-row:not(.nickname-head)').each(function () {
+			var row = $(this), species = Dex.species.get(row.find('.nickname-species').val());
+			if (!species.exists) return;
+			var icon = row.find('.roster-icon');
+			if (!icon.length) icon = $('<span class="roster-icon" aria-hidden="true"></span>').prependTo(row);
+			icon.attr('style', Dex.getPokemonIcon(species.name).replace(Dex.resourcePrefix + 'sprites/', '/sprites/'));
+			row.toggleClass('roster-on-team', team.has(species.id));
+			row.find('.roster-species-name').remove();
+			if (row.is('[data-group-entry]')) {
+				$('<span class="roster-species-name"></span>').text(species.name).insertAfter(row.find('.nickname-species'));
+			}
+			row.find('.nickname-value').attr('aria-label', 'Nickname for ' + species.name);
+			row.find('.profile-member-remove').text('−').attr('title', 'Remove ' + species.name + ' from roster, retaining its name');
+		});
+		this.filterNicknameRows();
 		panel.find('.roster-species-search').attr('placeholder', 'Search to add a Pokémon');
 		panel.find('[name=removeNicknameRow], .profile-member-remove').attr('title', function () {return $(this).hasClass('profile-member-remove') ? 'Remove Pokémon from this profile; keep its saved nickname' : 'Clear nickname';});
 	};
 	p.refreshNicknameGroup = function () {var result = refresh.apply(this, arguments); p.refreshProfileSelection.call(this); return result;};
+	p.rosterFilter = function (mode) {
+		this.$('.nickname-team-only').prop('checked', mode === 'team');
+		this.$('.nickname-unnamed').prop('checked', mode === 'unnamed');
+		this.filterNicknameRows();
+	};
 	p.toggleProfileTeamMember = function (event) {
 		var profile = this.toolsData().selectedNickname, ids = this.profileSelections[profile] || [], id = event.currentTarget.value;
 		this.profileSelections[profile] = event.currentTarget.checked ? Array.from(new Set(ids.concat(id))) : ids.filter(function (value) {return value !== id;});
@@ -6437,4 +6500,16 @@ function renderStarterPassives(species) {
 	var saveDraft = p.saveNicknameDraft;
 	p.saveNicknameDraft = function () {var result = saveDraft.apply(this, arguments); if (this.pendingSelectedProfileTeam) {this.pendingSelectedProfileTeam = null; this.$('.profile-team-preview').empty();} return result;};
 	p.events['change .profile-select-member'] = 'toggleProfileTeamMember';
+})();
+
+// Keep the roster action bar above keyboards that shrink only the visual viewport.
+(function () {
+	if (typeof window === 'undefined' || !window.visualViewport || typeof document === 'undefined') return;
+	var viewport = window.visualViewport;
+	function reposition() {
+		var offset = viewport.scale === 1 ? Math.max(0, window.innerHeight - viewport.height - viewport.offsetTop) : 0;
+		document.documentElement.style.setProperty('--roster-keyboard', offset + 'px');
+	}
+	viewport.addEventListener('resize', reposition);
+	viewport.addEventListener('scroll', reposition);
 })();

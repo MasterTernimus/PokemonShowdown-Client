@@ -1780,9 +1780,16 @@
 			var result = data && data.results && data.results[index], total = data && data.samples;
 			if (!result || (data.kind && data.kind !== 'sampled') || !Number.isInteger(total) || total < 1 ||
 				!Number.isInteger(result.kos) || result.kos < 0 || result.kos > total) return 'KO verdict unavailable';
-			if (!result.kos) return 'No KO observed (0/' + total + ' samples)';
-			if (result.kos === total) return 'KO in all ' + total + ' samples (not guaranteed)';
-			return 'KO in ' + result.kos + '/' + total + ' samples (' + (100 * result.kos / total).toFixed(1) + '% observed)';
+			var target = data.resolved && data.resolved.actors && data.resolved.actors[index];
+			var chance = Number((100 * result.kos / total).toFixed(1)) + '%';
+			var verdict = chance + (target && target.hp < target.maxhp ? ' KO this use' : ' OHKO') + ' (sampled)';
+			if (result.kos || !target || !Number.isFinite(target.hp) || target.hp <= 0 || data.poweredMove) return verdict;
+			// Each roll covers the entire move, including all strikes. Model repeated damage only.
+			var range = result.normalRange || result.criticalRange;
+			if (!range || !Number.isFinite(range.min) || !Number.isFinite(range.max) ||
+				range.min <= 0 || range.max < range.min || range.max >= target.hp) return verdict;
+			var low = Math.ceil(target.hp / range.max), high = Math.ceil(target.hp / range.min);
+			return 'Est. ' + (low === high ? low : low + '–' + high) + 'HKO';
 		},
 		updateCalcStatSummary: function ($actor) {
 			var spec = this.readActor(Number($actor.attr('data-slot')));
@@ -2143,29 +2150,33 @@
 			if (data.formats) { this.metadata = data; this.renderCalculator(); return; }
 			if (!this.pendingScenario) return;
 			var self = this;
-			this.$('.calc-status').text(data.samples + ' samples · Seed ' + data.seed + '. Results may vary.');
+			this.$('.calc-status').text('');
 			this.$('.calc-version').text('Engine build ' + data.version.engine + ' — ' + data.version.builtAt);
 			var main = data.results[1];
+			var targetHP = data.resolved && data.resolved.actors && data.resolved.actors[1] && data.resolved.actors[1].hp;
 			var summary = this.damageSummary(main, main.normalRange || main.criticalRange);
 			var rangeLabel = main.normalRange ? 'Non-critical damage' : main.criticalRange ? 'Damage with a critical hit' : summary.label;
 			var moveType = this.resultMoveType(data);
-			var html = '<div class="calc-result-card"><span class="calc-eyebrow">DEFENDER · SAMPLED</span><div class="calc-result-head"><h3>' + this.escape(data.poweredMove || data.move) + (moveType ? ' ' + Dex.getTypeIcon(moveType) : '') + '</h3></div>' + (data.poweredMove ? '<p>From ' + this.escape(data.move) + '</p>' : '') +
+			var converted = data.poweredMove || data.signatureMove;
+			var shown = !data.poweredMove && data.signatureMove ? Dex.moves.get(data.signatureMove) : null;
+			var conversion = converted && toID(converted) !== toID(data.move) ? '<p>From ' + this.escape(data.move) +
+				(shown && shown.exists && Dex.getMovePowerLabel(shown) ? ' · ' + this.escape(Dex.getMovePowerLabel(shown)) : '') + '</p>' : '';
+			var html = '<div class="calc-result-card"><span class="calc-eyebrow">DEFENDER · SAMPLED</span><div class="calc-result-head"><h3>' + this.escape(converted || data.move) + (moveType ? ' ' + Dex.getTypeIcon(moveType) : '') + '</h3></div>' + conversion +
 				'<p class="calc-range-label">' + rangeLabel + '</p><div class="calc-roll-range"><strong>' + summary.percent + '</strong> ' + summary.hp + '</div>';
 			if (main.normalRange && main.criticalRange) {
 				var critical = this.damageSummary(main, main.criticalRange);
-				html += '<p>With a critical hit: <b>' + critical.percent + '</b> (' + critical.hp + ')</p>';
+				html += '<p class="calc-critical-range">With a critical hit: <b>' + critical.percent + '</b> (' + critical.hp + ')</p>';
 			}
 			html += '<p class="calc-ko-verdict">' + this.escape(this.koVerdict(data, 1)) + '</p>';
 			if (typeof main.damagingSamples === 'number') {
-				if (main.damagingSamples > 0 && main.damagingSamples < data.samples) html += '<p>Dealt direct damage in ' + main.damagingSamples + ' of ' + data.samples + ' uses.</p>';
+				if (main.damagingSamples > 0 && main.damagingSamples < data.samples) html += '<p class="calc-landed">Direct damage on ' + Number((100 * main.damagingSamples / data.samples).toFixed(1)) + '% of uses.</p>';
 				if (main.moveRange) {
-					var targetHP = data.resolved && data.resolved.actors && data.resolved.actors[1] && data.resolved.actors[1].hp;
 					html += '<small>Percent of the defender’s maximum HP.' + (targetHP !== undefined && main.moveRange.max > targetHP ? ' Some rolls exceed its remaining HP.' : '') + '</small>';
 				}
 			}
-			html += '</div><h3>HP changes across all samples</h3><div style="overflow:auto"><table class="calc-result-table"><tr><th>Slot</th><th>HP removed</th><th>% max HP</th><th>Net HP loss</th><th>Sample KOs</th></tr>';
-			data.results.forEach(function (r) { html += '<tr><th>' + self.escape(r.label) + '</th><td>' + r.min + '–' + r.max + '</td><td>' + r.minPercent.toFixed(1) + '–' + r.maxPercent.toFixed(1) + '%</td><td>' + r.minNetLoss + '–' + r.maxNetLoss + '</td><td>' + r.kos + '/' + data.samples + ' (' + (100 * r.kos / data.samples).toFixed(1) + '%)</td></tr>'; });
-			html += '</table></div><p>Samples do not guarantee a KO.</p><details><summary>Battle details</summary><pre style="white-space:pre-wrap">' + this.escape(JSON.stringify(data.resolved, null, 2)) + '\n' + this.escape(data.exampleLog.join('\n')) + '</pre></details>';
+			html += '</div><h3>HP changes across all samples</h3><div style="overflow:auto"><table class="calc-result-table"><tr><th>Slot</th><th>HP removed</th><th>% max HP</th><th>Net HP loss</th><th>KO rate</th></tr>';
+			data.results.forEach(function (r) { html += '<tr><th>' + self.escape(r.label) + '</th><td>' + r.min + '–' + r.max + '</td><td>' + r.minPercent.toFixed(1) + '–' + r.maxPercent.toFixed(1) + '%</td><td>' + r.minNetLoss + '–' + r.maxNetLoss + '</td><td>' + Number((100 * r.kos / data.samples).toFixed(1)) + '%</td></tr>'; });
+			html += '</table></div><p>KO rates include misses and critical hits across ' + data.samples + ' samples (seed ' + this.escape(String(data.seed)) + '). Estimates use current HP and repeat the displayed damage range per successful move. They exclude healing, residual damage and changes between turns.</p><details><summary>Battle details</summary><pre style="white-space:pre-wrap">' + this.escape(JSON.stringify(data.resolved, null, 2)) + '\n' + this.escape(data.exampleLog.join('\n')) + '</pre></details>';
 			this.$('.calc-results').html(html);
 			var otherTargets = data.results.slice(2).filter(function (row) {return row.max > 0;});
 			if (otherTargets.length) this.$('.calc-result-card').append($('<p class="calc-other-targets"></p>').text('Other affected targets: ' + otherTargets.map(function (row) {return row.label + ' ' + row.min + '–' + row.max + ' HP';}).join('; ') + '. The headline shows only the selected defender; remaining hits may chain after a KO. See the per-target table.'));
@@ -2175,7 +2186,8 @@
 			var card = this.$('.calc-result-card').detach();
 			if (data.resolved && data.resolved.actors && data.resolved.actors.length >= 2) card.find('.calc-eyebrow').text(data.resolved.actors[0].species + ' → ' + data.resolved.actors[1].species + ' · SAMPLED');
 			var detail = $('<details class="calc-result-details"><summary>Damage table &amp; battle details</summary></details>');
-			detail.append(this.renderResolvedSummary(data.resolved), this.$('.calc-results').contents().detach());
+			if (!main.kos || !targetHP || !main.normalRange || main.normalRange.max >= targetHP) detail.append(card.children('.calc-critical-range'));
+			detail.append(card.children('.calc-landed,small,.calc-power-branches'), this.renderResolvedSummary(data.resolved), this.$('.calc-results').contents().detach());
 			this.$('.calc-results').append(card, detail);
 			// Results occupy the center panel; retain the user's scroll position.
 		}
@@ -2263,7 +2275,7 @@
 			}
 			this.cancelComparison(); this.comparisonResults = {};
 			var result = edited.apply(this, arguments);
-			this.$('.calc-move-result').text('Not calculated').removeAttr('title');
+			this.$('.calc-move-result').text('Not calculated').removeAttr('title').removeClass('calc-error');
 			if (this.pinnedMoves && this.pinnedMoves.length) {
 				this.pinnedResults = {};
 				this.renderPinnedMoves();
@@ -2392,6 +2404,7 @@
 			else input.dataset.zCrystal = button.getAttribute('data-crystal');
 			var actor = $(button).closest('.calc-actor');
 			this.refreshRowZ(input, Dex.species.get(actor.find('[name=species]').val()), actor.find('[name=item]').val());
+			if (this.updateMatchup) this.updateMatchup();
 			$(button).siblings('.calc-move-result').text('Not calculated').removeClass('calc-error').removeAttr('title');
 			var paired = this.pinnedMoves && this.pinnedMoves.length === 2 && this.pinnedMoves.includes(position);
 			this.compareMoves(paired ? 'pinned' : position);
@@ -2453,7 +2466,7 @@
 			var target = data.results[1], outcomes = target.hitOutcomes;
 			function frequency(count, total) {
 				if (!Number.isInteger(count) || !total) return 'Unavailable';
-				return Number((100 * count / total).toFixed(1)) + '% (' + count + '/' + total + ')';
+				return Number((100 * count / total).toFixed(1)) + '%';
 			}
 			var damage = target.moveRange ? this.damageSummary(target, target.moveRange) : null;
 			var range = damage ? damage.percent + ' · ' + damage.hp : 'No direct HP damage observed';
@@ -2462,7 +2475,7 @@
 				['Damage on damaging hits', range],
 				['Accuracy checks passed', checks && checks.total ? frequency(checks.passed, checks.total) : 'No checks reported'],
 				['Hits per use', outcomes ? frequency(outcomes.hit, data.samples) : 'Unavailable'],
-				['KO per use, including misses', frequency(target.kos, data.samples)],
+				['KO estimate', this.koVerdict(data, 1)],
 			];
 		};
 		p.compareMoves = function (value) {
@@ -2475,7 +2488,7 @@
 					var move = this.value.trim();
 					if (!move) return;
 					var key = side + ':' + index;
-					if (pinned ? !self.pinnedMoves.includes(key) : value && value !== key) return;
+					if (pinned ? !self.pinnedMoves.includes(key) : value && value !== key && value !== 'side:' + side) return;
 					var task = JSON.parse(JSON.stringify(base)); task.move = move;
 					if (side) {
 						task.actors = [task.actors[1], task.actors[0], task.actors[3], task.actors[2]];
@@ -2498,6 +2511,7 @@
 				this.renderPinnedMoves();
 			}
 			if (!tasks.length || (pinned && tasks.length !== 2)) {this.$('.calc-status').text('Enter a move in each selected slot.'); return;}
+			if (!this.pinnedRun) this.$('.calc-results').empty();
 			this.comparisonQueue = tasks; this.comparisonSnapshot = JSON.stringify(base); this.comparisonResults = {}; this.nextComparison();
 		};
 		p.nextComparison = function () {
@@ -2509,7 +2523,7 @@
 					this.pinnedRun = false;
 					this.renderPinnedMoves();
 				}
-				this.$('.calc-status').text('Comparison complete. Percentages are sampled estimates.');
+				this.$('.calc-status').text('');
 				this.$el.attr('aria-busy', 'false');
 				return;
 			}
@@ -2530,13 +2544,17 @@
 					this.pinnedResults[key] = data;
 					this.renderPinnedMoves();
 				}
-				if (data.error) {cell.text(data.error).addClass('calc-error');} else {
+				if (data.error) {
+					cell.text(data.error).addClass('calc-error');
+					if (!this.pinnedRun) this.$('.calc-results').empty();
+				} else {
 					var r = data.results[1], summary = this.damageSummary(r, r.normalRange || r.criticalRange);
-					var qualifier = r.normalRange ? ' non-critical' : r.criticalRange ? ' with critical hit' : '';
+					var qualifier = !r.normalRange && r.criticalRange ? ' crit' : '';
 					var moveType = this.resultMoveType(data);
 					var crystal = task.scenario.attackMode === 'z' ? task.scenario.actors[0].item : '';
-					cell.removeClass('calc-error').text((data.poweredMove ? data.poweredMove + (crystal ? ' (' + crystal + ')' : '') + ' · ' : '') + (moveType ? moveType + ' · ' : '') + summary.percent + qualifier + ' · ' + this.koVerdict(data, 1));
-					cell.attr('title', 'One sampled move execution at configured current HP, including misses, critical hits, multi-hit and survival effects. Not exact KO odds or a second-turn prediction.' + (data.powerDistribution ? ' ' + data.powerDistribution.map(function (branch) {return branch.power + ' BP: ' + Math.round(branch.probability * 100) + '%';}).join('; ') + '; sampled range may omit a branch.' : ''));
+					var converted = data.poweredMove || data.signatureMove;
+					cell.removeClass('calc-error').text((converted ? converted + (crystal ? ' (' + crystal + ')' : '') + ' · ' : '') + (moveType ? moveType + ' · ' : '') + summary.percent + qualifier + ' · ' + this.koVerdict(data, 1));
+					cell.attr('title', 'KO rates include misses and critical hits. Estimated hit counts repeat the shown damage per successful move at current HP, ignoring recovery and other changes.' + (data.powerDistribution ? ' ' + data.powerDistribution.map(function (branch) {return branch.power + ' BP: ' + Math.round(branch.probability * 100) + '%';}).join('; ') + '; sampled range may omit a branch.' : ''));
 					this.comparisonResults[key] = data;
 					if (!this.pinnedRun) {
 						this.pendingScenario = {json:JSON.stringify(this.scenario()), revision:this.scenarioRevision}; receive.call(this, data);
@@ -2814,19 +2832,117 @@
 	[window.CustomCalculatorPopup.prototype, window.CustomCalculatorRoom.prototype].forEach(function (p) {
 		p.events = Object.assign({}, p.events, {'input .calc-pick-query':'filterCalcPicker', 'change .calc-pick-source':'filterCalcPicker', 'keydown .calc-pick-query':'keyCalcPicker', 'change .calc-valid-ability':'selectValidCalcAbility'});
 		var edited = p.scenarioEdited; p.scenarioEdited = function (e) {if (e && $(e.target).is('.calc-pick-query,.calc-pick-source,.calc-valid-ability')) return; return edited.apply(this, arguments);};
-		p.openCalcPicker = function (slot) {this.populateCalcSets(); var a = this.$('.calc-actor[data-slot=' + slot + ']'); var filter = a.find('.calc-pick-source'), selected = filter.val(); filter.find('option[data-profile]').remove(); (Storage.prefs('rosterprofiles') || {profiles:[]}).profiles.forEach(function (profile) {filter.append($('<option>').attr('data-profile', 'true').val('profile:' + profile.id).text('Pokémon list: ' + profile.name));}); filter.val(selected || 'all'); a.find('.calc-picker').prop('hidden', false); a.find('.calc-pick-query').val('').focus(); this.filterCalcPicker({target:a.find('.calc-pick-query')[0]});};
+		p.openCalcPicker = function (slot) {
+			if (Number(slot) < 2 && this.$('.calc-quick').length) this.selectCalcSide(slot);
+			this.populateCalcSets(); var a = this.$('.calc-actor[data-slot=' + slot + ']'); var filter = a.find('.calc-pick-source'), selected = filter.val(); filter.find('option[data-profile]').remove(); (Storage.prefs('rosterprofiles') || {profiles:[]}).profiles.forEach(function (profile) {filter.append($('<option>').attr('data-profile', 'true').val('profile:' + profile.id).text('Pokémon list: ' + profile.name));}); filter.val(selected || 'all'); if (!filter.val()) filter.val('all'); a.find('.calc-picker').prop('hidden', false); a.find('.calc-pick-query').val('').focus(); this.filterCalcPicker({target:a.find('.calc-pick-query')[0]});
+		};
 		p.closeCalcPicker = function (slot) {var a = this.$('.calc-actor[data-slot=' + slot + ']'); a.find('.calc-picker').prop('hidden', true); a.find('[name=openCalcPicker]').focus();};
 		p.keyCalcPicker = function (e) {if (e.key === 'Escape') {e.preventDefault(); this.closeCalcPicker($(e.target).closest('.calc-actor').attr('data-slot'));} if (e.key === 'ArrowDown') {e.preventDefault(); $(e.target).closest('.calc-picker').find('.calc-pick-results button').first().focus();}};
 		p.filterCalcPicker = function (e) {
 			var self = this, a = $(e.target).closest('.calc-actor'), slot = a.attr('data-slot'), q = toID(a.find('.calc-pick-query').val()), source = a.find('.calc-pick-source').val(), rows = [], profile = (Storage.prefs('rosterprofiles') || {profiles:[]}).profiles.find(function (r) {return source === 'profile:' + r.id;});
-			if (source !== 'species' && !profile)(this.savedCalcSets || []).forEach(function (r, i) {if (!q || toID(r.name + ' ' + r.set.species).includes(q))rows.push({name:r.name, species:r.set.species, value:slot + ':set:' + i, kind:'Replace entire set'});});
-			if (source !== 'sets')(this.metadata.species || []).forEach(function (r) {if ((!profile || profile.species.includes(toID(r.name))) && (!q || toID(r.name).includes(q)))rows.push({name:r.name, species:r.name, value:slot + ':species:' + r.name, kind:'Species only; keep moves, item and spread'});});
+			// Search profile aliases locally. Never substitute a nickname for a species in engine input.
+			var aliases = Object.create(null);
+			if (q) ((Storage.prefs('pokemontools') || {}).nicknames || []).forEach(function (entry) {
+				if (profile && entry.rosterProfile !== profile.id) return;
+				function index(id, value) {
+					if (value && toID(value).includes(q) && !aliases[id]) aliases[id] = value;
+				}
+				Object.keys(entry.entries || {}).forEach(function (id) {index(id, entry.entries[id]);});
+				Object.keys(entry.genderEntries || {}).forEach(function (id) {
+					Object.values(entry.genderEntries[id] || {}).forEach(function (value) {index(id, value);});
+				});
+			});
+			if (source !== 'species' && !profile) (this.savedCalcSets || []).forEach(function (r, i) {
+				var alias = aliases[toID(r.set.species)];
+				if (!q || alias || toID(r.name + ' ' + r.set.species + ' ' + (r.set.name || '')).includes(q)) {
+					rows.push({name:r.name, species:r.set.species, value:slot + ':set:' + i, kind:'Replace entire set'});
+				}
+			});
+			if (source !== 'sets') (this.metadata.species || []).forEach(function (r) {
+				var id = toID(r.name), alias = aliases[id];
+				if ((!profile || profile.species.includes(id)) && (!q || id.includes(q) || alias)) {
+					rows.push({name:r.name + (alias ? ' · ' + alias : ''), species:r.name, value:slot + ':species:' + r.name, kind:'Species only · keep moves, item and spread'});
+				}
+			});
 			a.find('.calc-pick-count').text(rows.length + ' matches' + (rows.length > 40 ? ' — showing first 40; narrow your search' : '')); a.find('.calc-pick-results').html(rows.slice(0, 40).map(function (r) {var s = Dex.species.get(r.species), icon = Dex.getPokemonIcon(s.name).replace(Dex.resourcePrefix + 'sprites/', '/sprites/'); return '<button type="button" name="applyCalcPick" value="' + self.escape(r.value) + '"><span class="calc-picon" aria-hidden="true" style="' + self.escape(icon) + '"></span><span><strong>' + self.escape(r.name) + '</strong><small>' + self.escape(s.name + ' · ' + s.types.join(' / ')) + '</small><small>' + self.escape(r.kind) + '</small></span></button>';}).join('') || '<p>No matching Pokémon or saved sets.</p>');
 		};
 		p.applyCalcPick = function (value) {var parts = value.split(':'), slot = Number(parts.shift()), kind = parts.shift(), key = parts.join(':'), actor; try {if (kind === 'set') {var r = this.savedCalcSets[Number(key)]; if (!r) return; actor = JSON.parse(JSON.stringify(r.set));} else {var info = this.metadata.species.find(function (s) {return s.name === key;}); if (!info) return; actor = this.readActor(slot); actor.species = info.name; actor.ability = info.abilities[0]; actor.boosts = {}; actor.status = ''; actor.gimmick = ''; actor.hpPercent = 100; ['rageFistBonus', 'threadShelterGuard', 'silentFlightSpent', 'buriedTrioSpent', 'elasticBellySpent', 'feedbackMarked', 'voidCrossingCurse'].forEach(function (k) {actor[k] = k === 'rageFistBonus' ? 0 : false;});} this.writeActor(slot, actor); this.closeCalcPicker(slot); this.$('.calc-status').text(kind === 'set' ? 'Saved set loaded. Battle conditions retained.' : 'Species changed. Moves, item and spread retained; ability and battle state reset. Check move eligibility.');} catch (err) {this.$('.calc-status').addClass('calc-error').text(err.message);}};
 		p.selectValidCalcAbility = function (e) {$(e.target).closest('.calc-actor').find('[name=ability]').val(e.target.value); this.scenarioEdited();};
-		var refresh = p.refreshActors; p.refreshActors = function () {var result = refresh.apply(this, arguments), self = this; this.$('.calc-actor').each(function () {var a = $(this), id = toID(a.find('[name=species]').val()), info = (self.metadata.species || []).find(function (s) {return toID(s.name) === id;}), current = a.find('[name=ability]').val(), choices = Object.values(info && info.abilities || {}); a.find('.calc-valid-ability').html(choices.map(function (name) {var slot = Object.keys(info.abilities).find(function (k) {return info.abilities[k] === name;}); return '<option value="' + self.escape(name) + '">' + self.escape(name + (slot === 'S' ? ' · Event' : slot === 'H' ? ' · Hidden' : '')) + '</option>';}).join('') + (!choices.includes(current) ? '<option value="' + self.escape(current) + '">' + self.escape(current || 'No Ability') + ' · Override</option>' : '')).val(current); var ability = Dex.getAbilityDisplayDetails(Dex.abilities.get(current)); a.find('.calc-ability-summary').text(ability.shortDesc || ability.desc || 'No description available.').attr('title', ability.shortDesc || ability.desc || ''); a.find('.calc-ability-slots,.calc-component-details,.calc-form-label').hide();}); return result;};
-		var render = p.renderCalculator; p.renderCalculator = function () {var result = render.apply(this, arguments); this.$el.addClass('calc-picker-workspace calc-reference'); this.$('.calc-actor').each(function () {var a = $(this), slot = a.attr('data-slot'); a.find('.calc-identity').before('<button type="button" class="button calc-pick-open" name="openCalcPicker" value="' + slot + '">Choose Pokémon / saved set</button><section class="calc-picker" aria-label="Choose Pokémon or saved set" hidden><div class="calc-picker-heading"><strong>Choose Pokémon / saved set</strong><button class="button" name="closeCalcPicker" value="' + slot + '">Cancel</button></div><label>Search<input class="textbox calc-pick-query" placeholder="Species, form, team or set name" autocomplete="off" /></label><label>Show<select class="calc-pick-source"><option value="all">Pokémon + my saved sets</option><option value="sets">My teams and saved sets</option><option value="species">Pokémon / forms only</option></select></label><small>Uses teams loaded on this device and your local saved builds.</small><p class="calc-pick-count" role="status"></p><div class="calc-pick-results"></div></section>'); a.find('.calc-load-details').hide(); a.find('[name=species]').closest('label').hide(); var label = a.find('[name=ability]').closest('label'), box = $('<div class="calc-ability-picker"><label>Ability<select class="calc-valid-ability" aria-label="Species ability"></select></label><p class="calc-ability-summary"></p><details class="calc-ability-override"><summary>Override ability for a hypothetical matchup</summary></details></div>'); label.before(box); box.find('details').append(label); a.find('.calc-advanced').prop('open', true).insertBefore(a.children('.calc-fields')); a.find('.calc-actor-options > summary').text('Gender and transformation'); ['level', 'hpPercent', 'status'].forEach(function (name) {a.find('[name=' + name + ']').closest('label').appendTo(a.children('.calc-fields'));}); a.find('[name=nature]').closest('label').prependTo(a.children('.calc-fields')); a.find('[name=teraType]').closest('label').appendTo(a.find('.calc-actor-options > .calc-fields')); a.find('.calc-accuracy-extra').appendTo(a.find('.calc-actor-options')); a.find('.calc-comparison-moves').insertAfter(a.children('.calc-fields'));}); this.$('.calc-intro').text('Pin two moves from one Pokémon to compare them. Tap Z beside a move to try its matching crystal.'); this.$('.calc-conditions h3').text('Field'); this.$('.calc-extra-conditions').prop('open', true); this.refreshActors(); return result;};
+		var refresh = p.refreshActors; p.refreshActors = function () {var result = refresh.apply(this, arguments), self = this; this.$('.calc-actor').each(function () {var a = $(this), id = toID(a.find('[name=species]').val()), info = (self.metadata.species || []).find(function (s) {return toID(s.name) === id;}), current = a.find('[name=ability]').val(), choices = Object.values(info && info.abilities || {}); a.find('.calc-valid-ability').html(choices.map(function (name) {var slot = Object.keys(info.abilities).find(function (k) {return info.abilities[k] === name;}); return '<option value="' + self.escape(name) + '">' + self.escape(name + (slot === 'S' ? ' · Event' : slot === 'H' ? ' · Hidden' : '')) + '</option>';}).join('') + (!choices.includes(current) ? '<option value="' + self.escape(current) + '">' + self.escape(current || 'No Ability') + ' · Override</option>' : '')).val(current); var ability = Dex.getAbilityDisplayDetails(Dex.abilities.get(current)); a.find('.calc-ability-summary').text(ability.shortDesc || ability.desc || 'No description available.').attr('title', ability.shortDesc || ability.desc || ''); a.find('.calc-ability-slots,.calc-component-details,.calc-form-label').hide();}); this.updateMatchup(); return result;};
+		var render = p.renderCalculator; p.renderCalculator = function () {
+			var result = render.apply(this, arguments); this.$el.addClass('calc-picker-workspace calc-reference'); this.$('.calc-actor').each(function () {var a = $(this), slot = a.attr('data-slot'); a.find('.calc-identity').before('<button type="button" class="button calc-pick-open" name="openCalcPicker" value="' + slot + '">Choose Pokémon / saved set</button><section class="calc-picker" aria-label="Choose Pokémon or saved set" hidden><div class="calc-picker-heading"><strong>Choose Pokémon / saved set</strong><button class="button" name="closeCalcPicker" value="' + slot + '">Cancel</button></div><label>Search<input class="textbox calc-pick-query" placeholder="Species, nickname, team or set" autocomplete="off" /></label><label>Show<select class="calc-pick-source"><option value="all">Pokémon + my saved sets</option><option value="sets">My teams and saved sets</option><option value="species">Pokémon / forms only</option></select></label><small>Uses teams loaded on this device and your local saved builds.</small><p class="calc-pick-count" role="status"></p><div class="calc-pick-results"></div></section>'); a.find('.calc-load-details').hide(); a.find('[name=species]').closest('label').hide(); var label = a.find('[name=ability]').closest('label'), box = $('<div class="calc-ability-picker"><label>Ability<select class="calc-valid-ability" aria-label="Species ability"></select></label><p class="calc-ability-summary"></p><details class="calc-ability-override"><summary>Override ability for a hypothetical matchup</summary></details></div>'); label.before(box); box.find('details').append(label); a.find('.calc-advanced').prop('open', true).insertBefore(a.children('.calc-fields')); a.find('.calc-actor-options > summary').text('Gender and transformation'); ['level', 'hpPercent', 'status'].forEach(function (name) {a.find('[name=' + name + ']').closest('label').appendTo(a.children('.calc-fields'));}); a.find('[name=nature]').closest('label').prependTo(a.children('.calc-fields')); a.find('[name=teraType]').closest('label').appendTo(a.find('.calc-actor-options > .calc-fields')); a.find('.calc-accuracy-extra').appendTo(a.find('.calc-actor-options')); a.find('.calc-comparison-moves').insertAfter(a.children('.calc-fields'));}); this.$('.calc-intro').text('Tap Calc for one move, Z for its crystal, or pin two moves to compare.');
+			this.$('.calc-conditions h3').text('Field');
+			if (this.type !== 'interactiontest') this.layoutMatchup();
+			this.refreshActors();
+			return result;
+		};
+		p.layoutMatchup = function () {
+			var match = this.$('.calc-primary-matchup'), center = match.children('.calc-center');
+			this.$el.addClass('calc-focus');
+			this.$('.calc-intro').text('Choose a Pokémon or saved set. Tap Z for a crystal or pin two moves to compare.');
+			center.children('.calc-status,.calc-results').prependTo(center);
+			center.find('.calc-single-attack').prop('open', false);
+			center.find('.calc-conditions').wrap('<details class="calc-field-panel"></details>').before('<summary>Field &amp; weather</summary>');
+			var quick = $('<div class="calc-quick"></div>').insertBefore(match);
+			var sides = $('<div class="calc-side-tabs" role="group" aria-label="Show moves for"></div>').insertAfter(center);
+			var tools = $('<details class="calc-more"><summary>More tools</summary></details>').appendTo(center);
+			tools.append(center.children('p').has('[name=swapCalcActors]'), center.children('.calc-action'));
+			center.find('.calc-results').attr('aria-live', 'polite');
+			tools.find('summary').first().text('Swap & compare');
+			match.children('.calc-actor').each(function () {
+				var actor = $(this), slot = actor.attr('data-slot');
+				$('<button type="button" name="openCalcPicker" class="calc-choose"></button>').val(slot).appendTo(quick);
+				$('<button type="button" name="selectCalcSide"></button>').val(slot).appendTo(sides);
+				actor.find('.calc-advanced').prop('open', false);
+				actor.children('.calc-fields').wrap('<details class="calc-set-panel"></details>').before('<summary>Ability, item &amp; HP</summary>');
+				var moves = actor.children('.calc-comparison-moves');
+				moves.insertAfter(actor.children('.calc-identity'));
+				moves.find('h3').append($('<button type="button" name="compareMoves" class="button">Compare 4</button>').val('side:' + slot));
+				moves.find('.calc-comparison-row').append('<small class="calc-conversion" hidden></small>');
+			});
+			this.selectCalcSide('0');
+			this.updateMatchup();
+		};
+		p.selectCalcSide = function (side) {
+			this.$('.calc-primary-matchup > .calc-actor').each(function () {
+				var active = this.dataset.slot === String(side);
+				$(this).toggleClass('calc-active-side', active);
+				if (!active) $(this).find('.calc-picker').prop('hidden', true);
+			});
+			this.$('.calc-side-tabs button').each(function () {this.setAttribute('aria-pressed', String(this.value === String(side)));});
+		};
+		p.updateMatchup = function () {
+			var self = this, match = this.$('.calc-primary-matchup');
+			if (!this.$('.calc-quick').length) return;
+			match.children('.calc-actor').each(function () {
+				var actor = $(this), slot = actor.attr('data-slot'), name = actor.find('[name=species]').val();
+				var species = Dex.species.get(name), item = actor.find('[name=item]').val(), ability = actor.find('[name=ability]').val();
+				var hp = actor.find('[name=hpPercent]').val(), gimmick = actor.find('[name=gimmick]').val();
+				var card = self.$('.calc-choose[value="' + slot + '"]');
+				card.empty().append(actor.find('.calc-identity .calc-picon').first().clone());
+				card.append($('<strong>').text(name || 'Choose Pokémon'), $('<small>').text((ability || 'Default') + ' · ' + hp + '%'));
+				card.attr('aria-label', 'Choose Pokémon ' + (Number(slot) + 1) + ', currently ' + name);
+				self.$('.calc-side-tabs button').eq(Number(slot)).text((Number(slot) + 1) + ' · ' + name);
+				actor.children('.calc-passives').insertAfter(actor.children('.calc-comparison-moves'));
+				var description = ['Edit set', item || 'No item', hp + '% HP', gimmick].filter(Boolean).join(' · ');
+				actor.find('.calc-set-panel > summary').text(description);
+				actor.find('.calc-move-entry').each(function () {
+					var hint = $(this).siblings('.calc-conversion'), previews = [];
+					if (this.value && !this.dataset.zCrystal && (!gimmick || gimmick === 'mega') && species.exists && (species.isMega || gimmick === 'mega' || Dex.items.get(item).megaStone)) {
+						previews = Dex.getMegaMovePreviews(this.value, {species:name, item:item, ability:ability});
+					}
+					hint.prop('hidden', !previews.length).text(previews.map(function (preview) {
+						return preview.label + ' · ' + (Dex.getMovePowerLabel(preview.move) || 'Variable BP');
+					}).join(' / '));
+				});
+			});
+			var fields = this.$('.calc-conditions select').filter(function () {
+				return $(this).closest('label').prop('hidden') !== true && this.selectedIndex > 0 && !!this.value && this.value !== '0';
+			}).map(function () {return this.options[this.selectedIndex].text;}).get();
+			var effects = this.$('.calc-extra-conditions input:checked').length;
+			if (effects) fields.push(effects + ' active effects');
+			this.$('.calc-field-panel > summary').text(fields.join(' · ') || 'Field & weather');
+		};
 	});
 })();
 
