@@ -1,12 +1,14 @@
 {
-	"sourceHead": "8708f36f50e26fc62744d5385e5547b81da7e8fe",
-	"base": "ec2e57afc896eea081731781416d7c012e6d837d",
-	"builtSourceFingerprint": "72fc86d27bba24ab2f9f6e6a2dc5b25b54d7b26c1e23c8a24828308c80dd4425",
-	"sourceDataSHA256": "3d5ddbd5bfdbccaba89ec495656d431ebce628d0d026157221db0af105bda436",
+	"sourceHead": "daad9c5d36fd37ce139d9cd008254a4abfe5a28c",
+	"base": "558bed72721d650689d2fc37618b79ace270e94f",
+	"builtSourceFingerprint": "598dba6f76467eda6ec258240adf33cd2c8badef9cd5b86f1d3fe4364c3bc228",
+	"sourceDataSHA256": "ab646d07fe3f82ac66f2ce537c6fc617b7105df77f25352709bc16f667da1f05",
 	"files": [
-		"data/combat-sequences.ts",
+		"data/banked-pressure.ts",
+		"data/caldera-pressure.ts",
+		"data/field-guide-presentation.ts",
 		"data/field-guide.ts",
-		"data/nov16-balance-descriptions.ts",
+		"data/mega-meters.ts",
 		"data/public-field-guide.ts",
 		"sim/dex-species.ts"
 	],
