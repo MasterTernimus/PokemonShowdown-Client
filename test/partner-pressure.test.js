@@ -113,7 +113,7 @@ describe('Partner Pressure previews and badges', () => {
 			['Shared Anguish', ['annihilape', 'wobbuffet'], /1\/3.*1\/8/],
 			['Mutable Flesh', ['milotic', 'zoroark'], /1\/4.*half damage/],
 		]) {
-			for (const user of users) assert.equal(dex.species.get(user).abilities.S, ability);
+			for (const user of users) assert.equal(dex.species.get(user).abilities[user === 'guzzlord' ? '0' : 'S'], ability);
 			assert.match(dex.abilities.get(ability).desc, effect);
 		}
 	});
@@ -141,7 +141,7 @@ describe('Partner Pressure previews and badges', () => {
 		}
 		assert(dex.getAbilityEffects('argentdevotion').has('spiritknight'));
 		assert(dex.getAbilityEffects('auroradomain').has('frozenpromise'));
-		for (const id of ['ceruledge', 'leavanny', 'doublade']) assert.equal(dex.species.get(id).abilities.S, 'Spirit Knight');
+		for (const id of ['ceruledge', 'leavanny', 'doublade']) assert.equal(dex.species.get(id).abilities[id === 'doublade' ? '1' : 'S'], 'Spirit Knight');
 		for (const id of ['ninetalesalola', 'aurorus', 'frosmoth']) assert.equal(dex.species.get(id).abilities.S, 'Frozen Promise');
 		assert.equal(dex.species.get('froslass').abilities.H, 'Frozen Promise');
 	});

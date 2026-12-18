@@ -37,7 +37,7 @@ describe('November roster client data',()=>{
   assert.equal(Dex.abilities.get('worldbreaker').id,'stringsofruin');
   assert.equal(Dex.abilities.get('worldbreaker').name,'Strings of Ruin');
   assert.equal(Dex.species.get('hydreigon').abilities[1],'Puppet Strings');
-  assert(Object.values(Dex.species.get('slowkinggalar').abilities).includes('Sticky Hold'));
+  assert(Object.values(Dex.species.get('slowkinggalar').abilities).includes("Witch's Counsel"));
   assert(!Object.values(Dex.species.get('slowkinggalar').abilities).includes('Telepathy'));
   assert.deepEqual(Array.from(Dex.species.get('delphoxmega').passives),['levitate']);
   const effects=Dex.getAbilityEffects('astralwitchcraft');

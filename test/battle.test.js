@@ -626,7 +626,7 @@ describe('Team Builder sprites', () => {
 			0: 'Guardian Tide', 1: 'Protean', H: 'Infiltrator', S: 'Battle Bond',
 		});
 		assert.deepEqual(Dex.species.get('Delphox').abilities, {
-			0: 'Guardian Flame', 1: 'Magic Guard', H: 'Void Guile', S: 'Predestined End',
+			0: 'Guardian Flame', 1: 'Magic Guard', H: 'Predestined End',
 		});
 	});
 

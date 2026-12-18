@@ -16,8 +16,15 @@ function checkEvent(species, ability) {
  assert(selected[0].index > heading, species + ' event placement');
 }
 describe('Eclipse Special Event ability presentation', () => {
- for (const [species, ability] of events) it('lists ' + ability + ' in the event slot for ' + species, () => {
-  assert.equal(toID(Dex.species.get(species).abilities.S), ability);
+ for (const [species, ability] of events) it('lists ' + ability + ' in the approved slot for ' + species, () => {
+  const slot = {ninetales: '1', hoopa: 'H'}[species] || 'S';
+  assert.equal(toID(Dex.species.get(species).abilities[slot]), ability);
+  if (slot !== 'S') {
+   const list = rows(species);
+   assert(!list.some(r => r[1] === 'Special Event Abilities'));
+   assert.equal(list.filter(r => r[0] === 'ability' && r[1] === ability).length, 1);
+   return;
+  }
   checkEvent(species, ability);
  });
  for (const [species, ability] of [['froslassmega','badseeds'],['glaliemega','badseeds'],['cameruptmega','ashenseeds']]) it('preserves inherited event selection for ' + species, () => checkEvent(species, ability));

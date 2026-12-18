@@ -24,9 +24,9 @@ describe('Adaptive Cycle client', () => {
   assert(!text.includes('Tackle')); assert(text.includes('1/2')); assert(text.includes('2/3'));
   assert(!text.includes('<script>')); assert(text.includes('&lt;script&gt;'));
  });
- it('offers Adaptive Cycle as an event ability and Recover for both Stunfisks', () => {
+ it('offers Adaptive Cycle in its selected slots and Recover for both Stunfisks', () => {
   for (const id of ['kecleon', 'stunfisk', 'stunfiskgalar']) {
-   assert.equal(Dex.species.get(id).abilities.S, 'Adaptive Cycle');
+   assert.equal(Dex.species.get(id).abilities[id === 'kecleon' ? '1' : id === 'stunfisk' ? 'S' : 'H'], 'Adaptive Cycle');
    assert(Dex.abilities.get('adaptivecycle').desc.includes('Cannot be suppressed'));
   }
   for (const id of ['stunfisk', 'stunfiskgalar']) assert(require('../play.pokemonshowdown.com/data/teambuilder-tables').BattleTeambuilderTable.learnsets[id].recover);

@@ -40,7 +40,7 @@ describe('Server data synchronization', () => {
 				}
 				assert(dex.getAbilityEffects('alchemistsight').has('emptylibrary'));
 				assert.equal(dex.species.get('Espeon').abilities[1], 'Empty Library');
-				assert.equal(dex.species.get('Kecleon').abilities[1], 'Pickpocket');
+				assert.equal(dex.species.get('Kecleon').abilities[1], 'Adaptive Cycle');
 				for (const species of ['Bisharp', 'Kecleon']) {
 					assert(!Object.values(dex.species.get(species).abilities).includes('Unconditional Love'));
 					assert(!dex.getMegaMovePreview('Mimic', {species, ability: 'Unconditional Love'}));

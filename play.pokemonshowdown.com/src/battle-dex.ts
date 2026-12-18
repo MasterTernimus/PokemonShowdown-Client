@@ -89009,9 +89009,8 @@ for (const [id, update] of Object.entries({
 	"banette": {
 		"abilities": {
 			"0": "Cursed Keepsake",
-			"1": "Intimidate",
+			"1": "Bloodstained Smile",
 			"H": "Cursed Doll",
-			"S": "Bloodstained Smile",
 		},
 		"baseStats": {
 			"hp": 75,
@@ -92258,8 +92257,7 @@ for (const [id, update] of Object.entries({
 		"abilities": {
 			"0": "Mega Launcher",
 			"1": "Swift Swim",
-			"H": "Quick Draw",
-			"S": "Maximum Output",
+			"H": "Maximum Output",
 		},
 		"baseStats": {
 			"hp": 71,
@@ -92991,10 +92989,9 @@ for (const [id, update] of Object.entries({
 	},
 	"crabominable": {
 		"abilities": {
-			"0": "Icebreaker",
+			"0": "Hot Streak",
 			"1": "Iron Fist",
 			"H": "Controlled Fury",
-			"S": "Hot Streak",
 		},
 		"baseStats": {
 			"hp": 97,
@@ -94039,8 +94036,7 @@ for (const [id, update] of Object.entries({
 		"abilities": {
 			"0": "Prankster",
 			"1": "False Memories",
-			"H": "Wonder Skin",
-			"S": "Perfect Idol",
+			"H": "Perfect Idol",
 		},
 		"baseStats": {
 			"hp": 90,
@@ -94087,8 +94083,7 @@ for (const [id, update] of Object.entries({
 		"abilities": {
 			"0": "Guardian Flame",
 			"1": "Magic Guard",
-			"H": "Void Guile",
-			"S": "Predestined End",
+			"H": "Predestined End",
 		},
 		"baseStats": {
 			"hp": 75,
@@ -94710,9 +94705,8 @@ for (const [id, update] of Object.entries({
 	"doublade": {
 		"abilities": {
 			"0": "No Guard",
-			"1": "Sharpness",
+			"1": "Spirit Knight",
 			"H": "Crossguard",
-			"S": "Spirit Knight",
 		},
 		"baseStats": {
 			"hp": 75,
@@ -95090,10 +95084,9 @@ for (const [id, update] of Object.entries({
 	},
 	"drednaw": {
 		"abilities": {
-			"0": "Hyper Cutter",
+			"0": "Emergency Shell",
 			"1": "Brute Force",
 			"H": "River Shell",
-			"S": "Emergency Shell",
 		},
 		"baseStats": {
 			"hp": 90,
@@ -95160,8 +95153,7 @@ for (const [id, update] of Object.entries({
 		"abilities": {
 			"0": "Windy Surge",
 			"1": "Unburden",
-			"H": "Aftermath",
-			"S": "Sky Fold",
+			"H": "Sky Fold",
 		},
 		"baseStats": {
 			"hp": 150,
@@ -96488,8 +96480,7 @@ for (const [id, update] of Object.entries({
 		"abilities": {
 			"0": "Dual Wield",
 			"1": "Royal Decree",
-			"H": "Lanceguard",
-			"S": "Ruined Sky",
+			"H": "Ruined Sky",
 		},
 		"baseStats": {
 			"hp": 80,
@@ -96726,10 +96717,9 @@ for (const [id, update] of Object.entries({
 	},
 	"exploud": {
 		"abilities": {
-			"0": "Conductivity",
+			"0": "Maximum Output",
 			"1": "Scrappy",
 			"H": "Resonance Force",
-			"S": "Maximum Output",
 		},
 		"baseStats": {
 			"hp": 104,
@@ -99956,10 +99946,9 @@ for (const [id, update] of Object.entries({
 	},
 	"gothorita": {
 		"abilities": {
-			"0": "Frisk",
+			"0": "Empty Library",
 			"1": "Competitive",
 			"H": "Shadow Tag",
-			"S": "Empty Library",
 		},
 		"baseStats": {
 			"hp": 60,
@@ -100697,8 +100686,7 @@ for (const [id, update] of Object.entries({
 		"abilities": {
 			"0": "Thick Fat",
 			"1": "Magic Bounce",
-			"H": "Own Tempo",
-			"S": "Empty Library",
+			"H": "Empty Library",
 		},
 		"baseStats": {
 			"hp": 97,
@@ -100800,10 +100788,9 @@ for (const [id, update] of Object.entries({
 	},
 	"guzzlord": {
 		"abilities": {
-			"0": "Gluttony",
+			"0": "Memory Feast",
 			"1": "Strong Jaw",
 			"H": "Endless Gullet",
-			"S": "Memory Feast",
 		},
 		"baseStats": {
 			"hp": 223,
@@ -101238,9 +101225,8 @@ for (const [id, update] of Object.entries({
 	"heliolisk": {
 		"abilities": {
 			"0": "Hydroelectric",
-			"1": "Solar Stride",
+			"1": "Radiant Malice",
 			"H": "Frill Flash",
-			"S": "Radiant Malice",
 		},
 		"baseStats": {
 			"hp": 62,
@@ -101566,7 +101552,7 @@ for (const [id, update] of Object.entries({
 		"abilities": {
 			"0": "Infiltrator",
 			"1": "Ring Trick",
-			"S": "Rift Herald",
+			"H": "Rift Herald",
 		},
 		"baseStats": {
 			"hp": 80,
@@ -101673,8 +101659,7 @@ for (const [id, update] of Object.entries({
 		"abilities": {
 			"0": "Agony Flame",
 			"1": "Insomnia",
-			"H": "Unnerve",
-			"S": "World in Ashes",
+			"H": "World in Ashes",
 		},
 		"baseStats": {
 			"hp": 75,
@@ -101718,8 +101703,7 @@ for (const [id, update] of Object.entries({
 		"abilities": {
 			"0": "Agony Flame",
 			"1": "Insomnia",
-			"H": "Unnerve",
-			"S": "World in Ashes",
+			"H": "World in Ashes",
 		},
 		"baseStats": {
 			"hp": 75,
@@ -102912,9 +102896,8 @@ for (const [id, update] of Object.entries({
 	"kecleon": {
 		"abilities": {
 			"0": "Shed Skin",
-			"1": "Pickpocket",
+			"1": "Adaptive Cycle",
 			"H": "Mimicry",
-			"S": "Adaptive Cycle",
 		},
 		"baseStats": {
 			"hp": 85,
@@ -106331,10 +106314,9 @@ for (const [id, update] of Object.entries({
 	},
 	"meowsticf": {
 		"abilities": {
-			"0": "Symbiosis",
+			"0": "Empty Library",
 			"1": "Infiltrator",
 			"H": "Competitive",
-			"S": "Empty Library",
 		},
 		"baseStats": {
 			"hp": 74,
@@ -106754,8 +106736,7 @@ for (const [id, update] of Object.entries({
 		"abilities": {
 			"0": "Intimidate",
 			"1": "Black Fang",
-			"H": "Stakeout",
-			"S": "Cornered Instinct",
+			"H": "Cornered Instinct",
 		},
 		"baseStats": {
 			"hp": 85,
@@ -106778,8 +106759,7 @@ for (const [id, update] of Object.entries({
 		"abilities": {
 			"0": "Intimidate",
 			"1": "Black Fang",
-			"H": "Stakeout",
-			"S": "Cornered Instinct",
+			"H": "Cornered Instinct",
 		},
 		"baseStats": {
 			"hp": 85,
@@ -106802,8 +106782,7 @@ for (const [id, update] of Object.entries({
 		"abilities": {
 			"0": "Intimidate",
 			"1": "Black Fang",
-			"H": "Stakeout",
-			"S": "Cornered Instinct",
+			"H": "Cornered Instinct",
 		},
 		"baseStats": {
 			"hp": 85,
@@ -107023,10 +107002,9 @@ for (const [id, update] of Object.entries({
 	},
 	"mimikyu": {
 		"abilities": {
-			"0": "Cursed Body",
+			"0": "Patchwork Heart",
 			"1": "Misaligned Stars",
 			"H": "Unconditional Love",
-			"S": "Patchwork Heart",
 		},
 		"baseStats": {
 			"hp": 55,
@@ -107047,10 +107025,9 @@ for (const [id, update] of Object.entries({
 	},
 	"mimikyubusted": {
 		"abilities": {
-			"0": "Cursed Body",
+			"0": "Patchwork Heart",
 			"1": "Misaligned Stars",
 			"H": "Unconditional Love",
-			"S": "Patchwork Heart",
 		},
 		"baseStats": {
 			"hp": 55,
@@ -108473,9 +108450,8 @@ for (const [id, update] of Object.entries({
 	"ninetales": {
 		"abilities": {
 			"0": "Solar Enchanter",
-			"1": "Cursed Body",
+			"1": "Ashen Seeds",
 			"H": "Soul Fire",
-			"S": "Ashen Seeds",
 		},
 		"baseStats": {
 			"hp": 73,
@@ -108521,9 +108497,8 @@ for (const [id, update] of Object.entries({
 	"ninetalesalt": {
 		"abilities": {
 			"0": "Solar Enchanter",
-			"1": "Cursed Body",
+			"1": "Ashen Seeds",
 			"H": "Soul Fire",
-			"S": "Ashen Seeds",
 		},
 		"baseStats": {
 			"hp": 73,
@@ -108545,9 +108520,8 @@ for (const [id, update] of Object.entries({
 	"ninetalesreborn": {
 		"abilities": {
 			"0": "Solar Enchanter",
-			"1": "Cursed Body",
+			"1": "Ashen Seeds",
 			"H": "Soul Fire",
-			"S": "Ashen Seeds",
 		},
 		"baseStats": {
 			"hp": 73,
@@ -109191,8 +109165,7 @@ for (const [id, update] of Object.entries({
 		"abilities": {
 			"0": "Magic Bounce",
 			"1": "Psychic Surge",
-			"H": "Telepathy",
-			"S": "Sky Fold",
+			"H": "Sky Fold",
 		},
 		"baseStats": {
 			"hp": 60,
@@ -112239,10 +112212,9 @@ for (const [id, update] of Object.entries({
 	},
 	"raichu": {
 		"abilities": {
-			"0": "Quick Feet",
+			"0": "Thunder God",
 			"1": "Grounding Tail",
 			"H": "Lightning Rod",
-			"S": "Thunder God",
 		},
 		"baseStats": {
 			"hp": 60,
@@ -113981,8 +113953,7 @@ for (const [id, update] of Object.entries({
 		"abilities": {
 			"0": "Dune Claws",
 			"1": "Sand Rush",
-			"H": "Own Tempo",
-			"S": "Broken Sanctuary",
+			"H": "Broken Sanctuary",
 		},
 		"baseStats": {
 			"hp": 85,
@@ -114028,8 +113999,7 @@ for (const [id, update] of Object.entries({
 		"abilities": {
 			"0": "Dune Claws",
 			"1": "Sand Rush",
-			"H": "Own Tempo",
-			"S": "Broken Sanctuary",
+			"H": "Broken Sanctuary",
 		},
 		"baseStats": {
 			"hp": 85,
@@ -114052,8 +114022,7 @@ for (const [id, update] of Object.entries({
 		"abilities": {
 			"0": "Dune Claws",
 			"1": "Sand Rush",
-			"H": "Own Tempo",
-			"S": "Broken Sanctuary",
+			"H": "Broken Sanctuary",
 		},
 		"baseStats": {
 			"hp": 85,
@@ -114340,8 +114309,7 @@ for (const [id, update] of Object.entries({
 		"abilities": {
 			"0": "Perfect Construction",
 			"1": "Technician",
-			"H": "Decoy Pincers",
-			"S": "Pincer Crush",
+			"H": "Pincer Crush",
 		},
 		"baseStats": {
 			"hp": 70,
@@ -116002,9 +115970,8 @@ for (const [id, update] of Object.entries({
 	"sirfetchd": {
 		"abilities": {
 			"0": "Royal Decree",
-			"1": "Sharpness",
+			"1": "Ruined Sky",
 			"H": "Scrappy",
-			"S": "Ruined Sky",
 		},
 		"baseStats": {
 			"hp": 62,
@@ -116501,9 +116468,8 @@ for (const [id, update] of Object.entries({
 	"slowkinggalar": {
 		"abilities": {
 			"0": "Neutralization",
-			"1": "Sticky Hold",
+			"1": "Witch's Counsel",
 			"H": "Regenerator",
-			"S": "Witch's Counsel",
 		},
 		"baseStats": {
 			"hp": 95,
@@ -116797,9 +116763,8 @@ for (const [id, update] of Object.entries({
 	"sneasler": {
 		"abilities": {
 			"0": "Unburden",
-			"1": "Sharpness",
+			"1": "Bloodstained Smile",
 			"H": "Hisuian Oath",
-			"S": "Bloodstained Smile",
 		},
 		"baseStats": {
 			"hp": 80,
@@ -117596,8 +117561,7 @@ for (const [id, update] of Object.entries({
 		"abilities": {
 			"0": "Cosmic Analysis",
 			"1": "Misaligned Stars",
-			"H": "Victory Star",
-			"S": "Sky Fold",
+			"H": "Sky Fold",
 		},
 		"baseStats": {
 			"hp": 60,
@@ -117834,7 +117798,7 @@ for (const [id, update] of Object.entries({
 		"abilities": {
 			"0": "Iron Clamp",
 			"1": "Baited Counter",
-			"S": "Adaptive Cycle",
+			"H": "Adaptive Cycle",
 		},
 		"baseStats": {
 			"hp": 109,
@@ -118713,9 +118677,8 @@ for (const [id, update] of Object.entries({
 	"tauros": {
 		"abilities": {
 			"0": "Intimidate",
-			"1": "Rousing Feast",
+			"1": "Hot Streak",
 			"H": "Brute Force",
-			"S": "Hot Streak",
 		},
 		"baseStats": {
 			"hp": 80,
@@ -118736,9 +118699,8 @@ for (const [id, update] of Object.entries({
 	"taurospaldeaaqua": {
 		"abilities": {
 			"0": "Intimidate",
-			"1": "Rousing Feast",
+			"1": "Hot Streak",
 			"H": "Thick Fat",
-			"S": "Hot Streak",
 		},
 		"baseStats": {
 			"hp": 80,
@@ -118760,9 +118722,8 @@ for (const [id, update] of Object.entries({
 	"taurospaldeablaze": {
 		"abilities": {
 			"0": "Intimidate",
-			"1": "Rousing Feast",
+			"1": "Hot Streak",
 			"H": "Fire Mane",
-			"S": "Hot Streak",
 		},
 		"baseStats": {
 			"hp": 80,
@@ -118784,9 +118745,8 @@ for (const [id, update] of Object.entries({
 	"taurospaldeacombat": {
 		"abilities": {
 			"0": "Intimidate",
-			"1": "Rousing Feast",
+			"1": "Hot Streak",
 			"H": "Ultra Ego",
-			"S": "Hot Streak",
 		},
 		"baseStats": {
 			"hp": 80,
@@ -119045,9 +119005,8 @@ for (const [id, update] of Object.entries({
 	"throh": {
 		"abilities": {
 			"0": "Ultra Ego",
-			"1": "Inner Focus",
+			"1": "Turnabout",
 			"H": "Mold Breaker",
-			"S": "Turnabout",
 		},
 		"baseStats": {
 			"hp": 125,
@@ -119794,9 +119753,8 @@ for (const [id, update] of Object.entries({
 	"toxtricity": {
 		"abilities": {
 			"0": "Punk Rock",
-			"1": "Plus",
+			"1": "Thunder God",
 			"H": "Technician",
-			"S": "Thunder God",
 		},
 		"baseStats": {
 			"hp": 75,
@@ -123118,7 +123076,7 @@ for (const [id, update] of Object.entries({
 	"zamazenta": {
 		"abilities": {
 			"0": "Dauntless Shield",
-			"S": "Hold the Line",
+			"1": "Hold the Line",
 		},
 		"baseStats": {
 			"hp": 92,
@@ -123296,10 +123254,9 @@ for (const [id, update] of Object.entries({
 	},
 	"zebstrika": {
 		"abilities": {
-			"0": "Solar Power",
+			"0": "Thunder God",
 			"1": "Lightning Rod",
 			"H": "Speed Boost",
-			"S": "Thunder God",
 		},
 		"baseStats": {
 			"hp": 85,
@@ -123342,9 +123299,8 @@ for (const [id, update] of Object.entries({
 	"zeraora": {
 		"abilities": {
 			"0": "Volt Absorb",
-			"1": "Hyper Cutter",
+			"1": "Radiant Malice",
 			"H": "Scrappy",
-			"S": "Radiant Malice",
 		},
 		"baseStats": {
 			"hp": 88,
@@ -123450,9 +123406,8 @@ for (const [id, update] of Object.entries({
 	"zoroarkhisui": {
 		"abilities": {
 			"0": "Perfect Illusion",
-			"1": "Opportunist",
+			"1": "Patchwork Heart",
 			"H": "Shadow Tag",
-			"S": "Patchwork Heart",
 		},
 		"baseStats": {
 			"hp": 55,
@@ -123556,7 +123511,7 @@ for (const [id, update] of Object.entries({
 	"zygarde": {
 		"abilities": {
 			"0": "Aura Break",
-			"S": "Power Construct",
+			"1": "Power Construct",
 		},
 		"baseStats": {
 			"hp": 108,
@@ -123578,7 +123533,7 @@ for (const [id, update] of Object.entries({
 	"zygarde10": {
 		"abilities": {
 			"0": "Aura Break",
-			"S": "Power Construct",
+			"1": "Power Construct",
 		},
 		"baseStats": {
 			"hp": 54,
@@ -129863,7 +129818,9 @@ const CUSTOM_ABILITY_DISPLAY_COMPONENTS: {[id: string]: string[]} = {
 		"waterabsorb",
 		"liquidooze",
 	],
-	"agonyflame": [],
+	"agonyflame": [
+		"unnerve",
+	],
 	"pulseeruption": [
 		"sturdy",
 	],
@@ -131089,6 +131046,7 @@ const CUSTOM_ABILITY_DISPLAY_COMPONENTS: {[id: string]: string[]} = {
 	],
 	"perfectidol": [
 		"dazzling",
+		"wonderskin",
 	],
 	"finalcut": [
 		"infiltrator",
@@ -133203,8 +133161,8 @@ Object.assign(CUSTOM_ABILITY_UPDATES, {
 		"name": "Agony Flame",
 		"num": 11221,
 		"gen": 9,
-		"desc": "After a Fire or Dark move damages a foe directly, blocks healing for 2 turns and has a 30% chance to burn. Rolls once per damaged foe per move.",
-		"shortDesc": "Fire and Dark hits block healing for 2 turns and have a 30% chance to burn.",
+		"desc": "Unnerve blocks opposing Berries and field Seeds. On Cold Eclipse, lowers opposing Speed on entry. Direct Fire and Dark hits block healing for 2 turns and have a 30% burn chance once per foe per move.",
+		"shortDesc": "Unnerve. Fire and Dark hits block healing for 2 turns and have a 30% burn chance.",
 		"rating": 4.5,
 		"flags": {},
 		"isNonstandard": null,
@@ -138226,7 +138184,7 @@ Object.assign(CUSTOM_ABILITY_UPDATES, {
 		"name": "Hellfire Eclipse",
 		"num": 10100,
 		"gen": 9,
-		"desc": "Dark Aura boosts all damaging Dark moves by 4/3, or multiplies them by 0.75 with Aura Break; multiple users do not stack. Immune to hail damage on Cold Eclipse. After a Fire or Dark move damages a foe directly, blocks healing for 2 turns and has a 30% chance to burn. Rolls once per damaged foe per move. World in Ashes: Infiltrator. Will-O-Wisp becomes Capital Ablaze. Gain one Obsession per foe damaged per move and one per foe burned. Switching banks charges. First heals 1/8 HP, second reduces attack damage by 25%. Third starts The Great Fire once for three turns. It and Capital Ablaze ignite Flower Garden at stage 3+ unless rain or Water Sport prevents it. Fire moves gain STAB and 30% power, attacks ignore positive defenses. Each turn foes lose 1/16 HP (1/8 if burned). Cannot heal except through Last Smile and loses 1/16 HP. The fire persists through switches and KOs. Ignition removes one opposing Revision. Perfect Outcome shortens the fire by one turn. Members hit 20% harder, burned foes cannot heal and Hunted foes cannot boost. Hits have a 20% chance to burn a Hunted foe. Family burns, Oil use, Hunted KOs and family losses grant Obsession. With three roles, members hit burned foes 15% harder. Last Wish burns the attacker and boosts the next family hit by 30%. Fallen Smile boosts Fire attacks by 10% with a different role, plus 5% per lost role (max 20%). Burning, Volcanic and Superheated add 10 percentage points, even solo. In doubles, two different active roles hitting the same foe boost the second hit by 15% and heal both by 1/16 once per turn. Three roles unlock shared perks and one Last Wish per lost role. Last Smile cures the last survivor, heals half and raises its higher offense. The first damaging hit each turn in sun grants one extra Obsession. Void Mega also gets this bonus on New World. Hitting an already burned foe during The Great Fire prevents its self-damage that turn.",
+		"desc": "Dark Aura boosts all damaging Dark moves by 4/3, or multiplies them by 0.75 with Aura Break; multiple users do not stack. Immune to hail damage on Cold Eclipse. Unnerve blocks opposing Berries and field Seeds. On Cold Eclipse, lowers opposing Speed on entry. Direct Fire and Dark hits block healing for 2 turns and have a 30% burn chance once per foe per move. World in Ashes: Infiltrator. Will-O-Wisp becomes Capital Ablaze. Gain one Obsession per foe damaged per move and one per foe burned. Switching banks charges. First heals 1/8 HP, second reduces attack damage by 25%. Third starts The Great Fire once for three turns. It and Capital Ablaze ignite Flower Garden at stage 3+ unless rain or Water Sport prevents it. Fire moves gain STAB and 30% power, attacks ignore positive defenses. Each turn foes lose 1/16 HP (1/8 if burned). Cannot heal except through Last Smile and loses 1/16 HP. The fire persists through switches and KOs. Ignition removes one opposing Revision. Perfect Outcome shortens the fire by one turn. Members hit 20% harder, burned foes cannot heal and Hunted foes cannot boost. Hits have a 20% chance to burn a Hunted foe. Family burns, Oil use, Hunted KOs and family losses grant Obsession. With three roles, members hit burned foes 15% harder. Last Wish burns the attacker and boosts the next family hit by 30%. Fallen Smile boosts Fire attacks by 10% with a different role, plus 5% per lost role (max 20%). Burning, Volcanic and Superheated add 10 percentage points, even solo. In doubles, two different active roles hitting the same foe boost the second hit by 15% and heal both by 1/16 once per turn. Three roles unlock shared perks and one Last Wish per lost role. Last Smile cures the last survivor, heals half and raises its higher offense. The first damaging hit each turn in sun grants one extra Obsession. Void Mega also gets this bonus on New World. Hitting an already burned foe during The Great Fire prevents its self-damage that turn.",
 		"shortDesc": "Dark Aura + Agony Flame + World in Ashes. Sun speeds up Obsession.",
 		"rating": 4.5,
 		"flags": {},
@@ -141223,8 +141181,8 @@ Object.assign(CUSTOM_ABILITY_UPDATES, {
 		"name": "Perfect Idol",
 		"num": 34206,
 		"gen": 9,
-		"desc": "Dazzling. Damaging sound moves gain STAB. The first sound hit per entry puts a White Star on one foe for 3 turns. Its next attack against your side deals 30% less to the first target and heals them by 1/8 HP. Delcatty also cures their status. Alluring Voice becomes Starlit Lie. With Final Cut, spent White Stars turn black. If that partner falls, the next star protects the whole side against one attack.",
-		"shortDesc": "Dazzling and sound STAB. First sound hit marks a foe to weaken its next attack and heal the ally.",
+		"desc": "Dazzling + Wonder Skin. Status moves that check accuracy have 50% accuracy and fail on Rainbow. Damaging sound moves gain STAB. The first sound hit per entry puts a White Star on one foe for 3 turns. Its next attack against your side deals 30% less to the first target and heals them by 1/8 HP. Delcatty also cures their status. Alluring Voice becomes Starlit Lie. With Final Cut, spent White Stars turn black. If that partner falls, the next star protects the whole side against one attack.",
+		"shortDesc": "Dazzling + Wonder Skin. Sound STAB. First sound hit marks a foe to weaken its next attack.",
 		"rating": 4,
 		"flags": {
 			"breakable": 1,
@@ -178458,7 +178416,9 @@ Object.assign(CUSTOM_ABILITY_COMPONENT_OVERRIDES, {
 		"shadowshield",
 	],
 	"aftermath": [],
-	"agonyflame": [],
+	"agonyflame": [
+		"unnerve",
+	],
 	"aimassist": [],
 	"airlock": [],
 	"alchemistsight": [
@@ -180166,6 +180126,7 @@ Object.assign(CUSTOM_ABILITY_COMPONENT_OVERRIDES, {
 	],
 	"perfectidol": [
 		"dazzling",
+		"wonderskin",
 	],
 	"perfectillusion": [],
 	"perfectstriker": [
@@ -181714,7 +181675,9 @@ const SERVER_ABILITY_COMPONENTS: {[id: string]: readonly string[]} = {
 		"shadowshield",
 	],
 	"aftermath": [],
-	"agonyflame": [],
+	"agonyflame": [
+		"unnerve",
+	],
 	"aimassist": [],
 	"airlock": [],
 	"alchemistsight": [
@@ -183422,6 +183385,7 @@ const SERVER_ABILITY_COMPONENTS: {[id: string]: readonly string[]} = {
 	],
 	"perfectidol": [
 		"dazzling",
+		"wonderskin",
 	],
 	"perfectillusion": [],
 	"perfectstriker": [
