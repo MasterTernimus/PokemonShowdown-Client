@@ -172,6 +172,15 @@ select {
 	border-radius: 0;
 }
 
+.format-filters {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 6px;
+	padding: 4px 5px 8px;
+}
+.format-filters input.textbox { flex: 1 1 170px; min-width: 0; }
+.format-filters select.textbox { width: auto; }
+.team-result-count { font-weight: normal; }
 .popupmenu .option {
 	width: 204px;
 }
@@ -4882,6 +4891,7 @@ a.ilink.yours {
 .teambuilder-workspace .team-list-format { display: inline; color: inherit; font-size: 10px; margin-right: 3px; }
 .teambuilder-workspace .teamlist .team .team-list-icons { display: flex; justify-content: center; align-items: center; flex-wrap: wrap; padding: 0; min-height: 30px; }
 .teambuilder-workspace .teamlist .team .picon { flex: 0 0 40px; margin: 0 -2px; }
+.teamlist > li[hidden], .teambuilder-workspace .teamlist > li[hidden] { display: none; }
 .teambuilder-workspace .teamlist > li > button { flex: none; margin: 0; padding: 4px 3px; border-radius: 3px; color: var(--ps-ink); }
 .teambuilder-workspace .teamlist > li > button:hover { background: var(--ps-selected); }
 .teambuilder-workspace .folderpane { background: var(--ps-inset); border-color: var(--ps-line); }

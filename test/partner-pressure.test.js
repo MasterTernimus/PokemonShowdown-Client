@@ -109,8 +109,8 @@ describe('Partner Pressure previews and badges', () => {
 	it('publishes Razor Plume and the new Special Event choices with their full effects', () => {
 		assert.match(dex.abilities.get('goldentalons').desc, /Razor Plume Pressure.*Spikes/);
 		for (const [ability, users, effect] of [
-			['Memory Feast', ['guzzlord'], /disable.*1\/8/i],
-			['Shared Anguish', ['annihilape', 'wobbuffet'], /1\/3.*1\/8/],
+			['Memory Feast', ['guzzlord'], /disable.*1\/5/i],
+			['Shared Anguish', ['annihilape', 'wobbuffet'], /40%.*1\/8/],
 			['Mutable Flesh', ['zoroark'], /1\/4.*half damage/],
 		]) {
 			for (const user of users) assert.equal(dex.species.get(user).abilities[{guzzlord: '0', annihilape: '0', wobbuffet: 'H', zoroark: '1'}[user]], ability);

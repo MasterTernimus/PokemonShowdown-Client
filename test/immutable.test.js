@@ -27,7 +27,7 @@ describe('Immutable status', () => {
 			const holder = battle.p1.active[0], foe = battle.p2.active[0];
 			battle.myPokemon = [{ability: 'immutable'}];
 			assert.equal(badge(foe), '');
-			assert.match(badge(holder), /20% less attack damage/);
+			assert.match(badge(holder), /25% less attack damage/);
 			battle.myPokemon[0].ability = 'tomeofavarice';
 			assert.match(badge(holder), /Immutable/);
 			holder.boosts.spa = -1;

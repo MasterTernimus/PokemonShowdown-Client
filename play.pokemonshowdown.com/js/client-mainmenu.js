@@ -1288,8 +1288,9 @@
 
 	var FormatPopup = this.FormatPopup = this.Popup.extend({
 		events: {
-			'keyup input[name=search]': 'updateSearch',
-			'click details': 'updateOpen',
+			'input input[name=search]': 'updateSearch',
+			'change select[name=formatMode]': 'updateMode',
+			'click summary': 'updateOpen',
 			'click i.fa': 'updateStar',
 		},
 		initialize: function (data) {
@@ -1309,8 +1310,15 @@
 			this.selectType = data.selectType;
 			if (!this.selectType) this.selectType = (this.sourceEl.closest('form').data('search') ? 'search' : 'challenge');
 
-			var html = '<p><ul class="popupmenu"><li><input name="search" placeholder="Search formats" value="' + this.search + '" class="textbox autofocus" autocomplete="off" />';
-			html += '</li></ul></p><span name="formats">';
+			this.modeFilter = '';
+			var html = '<div class="format-filters">' +
+				'<input type="search" name="search" aria-label="Search formats" placeholder="Search formats or fields" value="' +
+				BattleLog.escapeHTML(this.search) + '" class="textbox autofocus" autocomplete="off" />' +
+				'<select name="formatMode" class="textbox" aria-label="Filter formats">' +
+				'<option value="">All formats</option><option value="starred">Starred</option>' +
+				'<option value="singles">Singles</option><option value="doubles">Doubles</option>' +
+				'<option value="ffa">Free-for-all</option><option value="multi">Multi</option>' +
+				'</select></div><span name="formats">';
 			html += this.renderFormats();
 			html += '</span><div style="clear:left"></div><p></p>';
 			this.$el.html(html);
@@ -1318,9 +1326,21 @@
 		renderFormats: function () {
 			var data = this.data;
 			var curFormat = data.format;
+			var terms = this.search.split(/\s+/).map(function (word) { return toID(word); }).filter(Boolean);
+			var mode = this.modeFilter;
+			var filtering = terms.length || mode;
+			function matches(format) {
+				var group = toID(format.section || '');
+				var id = format.id;
+				var kind = group + ' ' + id;
+				if (kind.includes('freeforall')) kind += ' ffa';
+				if (mode && mode !== 'starred' && !kind.includes(mode)) return false;
+				var name = kind + ' ' + toID(format.subsection || '');
+				return terms.every(function (term) { return name.includes(term); });
+			}
 			var bufs = [];
 			var curBuf = 0;
-			if (this.selectType === 'watch' && !this.search) {
+			if (this.selectType === 'watch' && !filtering) {
 				bufs[1] = '<li><button name="selectFormat" value="" class="option' + (curFormat === '' ? ' cur' : '') + '">(All formats)</button></li>';
 			}
 
@@ -1332,9 +1352,7 @@
 					continue;
 				}
 				if (!this.shouldDisplayFormat(format)) continue;
-				if (this.search && !i.includes(toID(this.search))) {
-					continue;
-				}
+				if (!matches(format)) continue;
 				// <i class="fa fa-star"></i>
 				var formatName = BattleLog.escapeFormat(BattleFormats[i].id);
 				bufs[1] += (
@@ -1349,12 +1367,12 @@
 			for (var i in BattleFormats) {
 				var format = BattleFormats[i];
 				if (!this.shouldDisplayFormat(format)) continue;
-				if (this.search && !format.id.includes(toID(this.search))) continue;
+				if (mode === 'starred' || !matches(format)) continue;
 				if (this.starred[i]) continue; // only show it in the starred section
 				if (format.section && format.section !== curSection) {
 					if (curSubSection) bufs[curBuf] += '</details>';
 					curSubSection = '';
-					if (curSection) bufs[curBuf] += '</details></p>';
+					if (curSection) bufs[curBuf] += '</details>';
 					curSection = format.section;
 					if (!app.supports['formatColumns']) {
 						curBuf = (curSection === 'Doubles' || curSection === 'Past Generations') ? 2 : 1;
@@ -1364,17 +1382,19 @@
 					if (!bufs[curBuf]) {
 						bufs[curBuf] = '';
 					}
-					var open = (this.open[curSection] || toID(this.search)) ? ' open' : '';
-					bufs[curBuf] += '<p><details' + open + ' section="' + curSection + '">';
+					var open = (this.open[curSection] || filtering) ? ' open' : '';
+					bufs[curBuf] += '<details' + open + ' section="' + BattleLog.escapeHTML(curSection) + '">';
 					bufs[curBuf] += '<summary><strong style="color: #579">';
 					bufs[curBuf] += BattleLog.escapeHTML(curSection) + '</strong></summary>';
 				}
-				if (format.subsection && curSubSection !== format.subsection) {
+				if (curSubSection !== (format.subsection || '')) {
 					if (curSubSection) bufs[curBuf] += '</details>';
-					curSubSection = format.subsection;
-					bufs[curBuf] += '<p><details' + ' subsection="' + curSubSection + '">';
-					bufs[curBuf] += '<summary><style="color: #579">';
-					bufs[curBuf] += BattleLog.escapeHTML(curSubSection) + '</summary>';
+					curSubSection = format.subsection || '';
+					if (curSubSection) {
+						var subOpen = filtering || this.open[curSubSection] ? ' open' : '';
+						bufs[curBuf] += '<details' + subOpen + ' subsection="' + BattleLog.escapeHTML(curSubSection) + '">';
+						bufs[curBuf] += '<summary>' + BattleLog.escapeHTML(curSubSection) + '</summary>';
+					}
 				}
 				var formatName = BattleLog.escapeFormat(format.id);
 				if (formatName.charAt(0) !== '[') formatName = '[Gen 6] ' + formatName;
@@ -1388,6 +1408,8 @@
 					'<i class="fa fa-star subtle" style="float: right;"></i></button></li>'
 				);
 			}
+			if (curSubSection) bufs[curBuf] += '</details>';
+			if (curSection) bufs[curBuf] += '</details>';
 			var html = '';
 			if (bufs.every(function (buf) { return !buf; })) {
 				html = '<ul class="popupmenu"><em>No formats found</em></ul>';
@@ -1417,9 +1439,15 @@
 			this.update();
 		},
 		updateOpen: function (ev) {
-			var section = $(ev.currentTarget).attr('section') || $(ev.currentTarget).attr('subsection');
-			this.open[section] = !this.open[section];
+			if (this.search.trim() || this.modeFilter) return;
+			var details = ev.currentTarget.parentNode;
+			var section = details.getAttribute('section') || details.getAttribute('subsection');
+			this.open[section] = !details.open;
 			Storage.prefs('openformats', this.open);
+		},
+		updateMode: function (event) {
+			this.modeFilter = event.currentTarget.value;
+			this.update();
 		},
 		updateSearch: function (event) {
 			this.search = $(event.currentTarget).val();

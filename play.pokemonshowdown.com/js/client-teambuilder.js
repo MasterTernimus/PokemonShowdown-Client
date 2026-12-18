@@ -76,7 +76,7 @@
 			'keyup .chartinput': 'chartKeyup',
 			'focus .chartinput': 'chartFocus',
 			'blur .chartinput': 'chartChange',
-			'keyup .searchinput': 'searchChange',
+			'input .searchinput': 'searchChange',
 
 			// drag/drop
 			'click .team': 'edit',
@@ -406,23 +406,21 @@
 			// filterFolder === '': show only teams that don't have a folder
 			var filterFolder;
 
+			var count = ' <small class="team-result-count" role="status"></small>';
 			if (!this.curFolder) {
-				buf += '<h2>All teams <small style="font-weight: normal">(' + teams.length + ')</small></h2>';
-			} else {
-				if (this.curFolder.slice(-1) === '/') {
-					filterFolder = this.curFolder.slice(0, -1);
-					if (filterFolder) {
-						buf += '<h2><i class="fa fa-folder-open"></i> ' + filterFolder + ' <button class="button small" style="margin-left:5px" name="renameFolder"><i class="fa fa-pencil"></i> Rename</button> <button class="button small" style="margin-left:5px" name="promptDeleteFolder"><i class="fa fa-times"></i> Remove</button></h2>';
-					} else {
-						buf += '<h2><i class="fa fa-folder-open-o"></i> Teams not in any folders</h2>';
-					}
+				buf += '<h2>All teams' + count + '</h2>';
+			} else if (this.curFolder.slice(-1) === '/') {
+				filterFolder = this.curFolder.slice(0, -1);
+				if (filterFolder) {
+					buf += '<h2><i class="fa fa-folder-open"></i> ' + BattleLog.escapeHTML(filterFolder) + count +
+						' <button class="button small" style="margin-left:5px" name="renameFolder"><i class="fa fa-pencil"></i> Rename</button>' +
+						' <button class="button small" style="margin-left:5px" name="promptDeleteFolder"><i class="fa fa-times"></i> Remove</button></h2>';
 				} else {
-					filterFormat = this.curFolder;
-					var func = function (team) {
-						return team.format === filterFormat;
-					};
-					buf += '<h2><i class="fa fa-folder-open-o"></i> ' + filterFormat + ' <small style="font-weight: normal">(' + teams.filter(func).length + ')</small></h2>';
+					buf += '<h2><i class="fa fa-folder-open-o"></i> Teams not in any folders' + count + '</h2>';
 				}
+			} else {
+				filterFormat = this.curFolder;
+				buf += '<h2><i class="fa fa-folder-open-o"></i> ' + BattleLog.escapeHTML(filterFormat) + count + '</h2>';
 			}
 
 			var newTeamButtonText = "New Team";
@@ -432,7 +430,9 @@
 			}
 			buf += '<p class="team-list-toolbar"><button name="newTop" value="team" class="button"><i class="fa fa-plus-circle"></i> ' + newTeamButtonText + '</button> ' +
 				'<button name="newTop" value="box" class="button big"><i class="fa fa-archive"></i> New Box</button> ' +
-				'<input type="text" id="teamSearchBar" name="search" class="textbox searchinput" value="' + this.curSearchVal + '" placeholder="search teams"/></p>';
+				'<input type="search" id="teamSearchBar" name="search" class="textbox searchinput" value="' +
+				BattleLog.escapeHTML(this.curSearchVal) + '" placeholder="Team, Pokémon, move, folder…" ' +
+				'aria-label="Search teams by name, format, folder, Pokémon, item, ability or move"/></p>';
 
 			buf += '<ul class="teamlist">';
 			var atLeastOne = false;
@@ -447,7 +447,7 @@
 				if (this.deletedTeamLoc >= 0) {
 					buf += '<li><button name="undoDelete"><i class="fa fa-undo"></i> Undo Delete</button></li>';
 				}
-				buf += '<li><p><em>you don\'t have any teams lol</em></p></li>';
+				buf += '<li><p><em>No saved teams yet. Choose New Team to get started.</em></p></li>';
 			} else {
 
 				for (var i = 0; i < teams.length + 1; i++) {
@@ -473,26 +473,6 @@
 					if (filterFormat && filterFormat !== (team.format || 'gen9')) continue;
 					if (filterFolder !== undefined && filterFolder !== team.folder) continue;
 
-					if (this.curSearchVal) {
-						// If a Pokemon hasn't been given a nickname, species is omitted
-						// from the packed team.team in favor of the name field
-						// since the name defaults to the species' display name.
-						// While eliminating this redundancy between name and species
-						// helps with packed team size, the display name unfortunately
-						// won't match the ID search term and so we need to special case
-						// searching for Pokemon here
-						var pokemon = team.team.split(']').map(function (el) {
-							return toID(PSUtils.splitFirst(el, '|')[0]);
-						});
-						var searchVal = this.curSearchVal.split(',').map(function (el) {
-							return toID(el);
-						});
-						var meetsCriteria = searchVal.every(function (el) {
-							return team.team.indexOf(el) > -1 || pokemon.includes(el);
-						});
-						if (!meetsCriteria) continue;
-					}
-
 					if (!atLeastOne) atLeastOne = true;
 					var formatText = '';
 					if (team.format) {
@@ -509,14 +489,9 @@
 					buf += '</small></div><button name="edit" value="' + i + '"><i class="fa fa-pencil" aria-label="Edit" title="Edit (you can also just click on the team)"></i></button><button name="duplicate" value="' + i + '" title="Duplicate" aria-label="Duplicate"><i class="fa fa-clone"></i></button><button name="delete" value="' + i + '"><i class="fa fa-trash"></i> Delete</button></li>';
 
 				}
-				if (!atLeastOne) {
-					if (filterFolder) {
-						buf += '<li><p><em>you don\'t have any teams in this folder lol</em></p></li>';
-					} else {
-						buf += '<li><p><em>you don\'t have any ' + this.curFolder + ' teams lol</em></p></li>';
-					}
-				}
+				if (!atLeastOne) buf += '<li><p><em>No teams saved here yet.</em></p></li>';
 			}
+			buf += '<li class="no-team-matches" hidden>No matches. Try a different Pokémon, move or folder.</li>';
 
 			buf += '</ul><p>';
 			if (atLeastOne) {
@@ -547,20 +522,36 @@
 
 			var $pane = this.$('.teampane');
 			$pane.html(buf);
+			this.filterTeamList();
 			if (resetScroll) {
 				$pane.scrollTop(0);
 			} else if (this.teamScrollPos) {
 				$pane.scrollTop(this.teamScrollPos);
 				this.teamScrollPos = 0;
 			}
-
-			//reset focus to searchbar
-			var teamSearchBar = this.$("#teamSearchBar");
-			var strLength = teamSearchBar.val().length;
-			if (strLength) {
-				teamSearchBar.focus();
-				teamSearchBar[0].setSelectionRange(strLength, strLength);
-			}
+		},
+		filterTeamList: function () {
+			// Keep original row indices, the search caret and the backup controls intact.
+			var terms = this.curSearchVal.split(/[\s,]+/).map(function (word) { return toID(word); }).filter(Boolean);
+			var visible = 0;
+			var rows = this.$('.teampane .teamlist .team[data-value]');
+			rows.each(function () {
+				var team = Storage.teams[this.getAttribute('data-value')];
+				var match = !terms.length;
+				if (!match) {
+					var fields = [team.name, team.folder, team.format || 'gen9'];
+					// Packed sets start with nickname, species, item, ability and moves.
+					team.team.split(']').forEach(function (set) {
+						fields.push.apply(fields, set.split('|', 5));
+					});
+					var index = fields.map(function (field) { return toID(field || ''); }).join(' ');
+					match = terms.every(function (term) { return index.includes(term); });
+				}
+				this.parentNode.hidden = !match;
+				if (match) visible++;
+			});
+			this.$('.team-result-count').text('(' + visible + (terms.length ? ' of ' + rows.length : '') + ')');
+			this.$('.no-team-matches').prop('hidden', !rows.length || !!visible);
 		},
 		updatePersistence: function (state) {
 			if (state) {
@@ -3586,11 +3577,8 @@
 			this.chartSet(val, selectNext);
 		},
 		searchChange: function (e) {
-			// 91 for right CMD / 93 for left CMD / 17 for CTL
-			if (e.keyCode !== 91 && e.keyCode !== 93 && e.keyCode !== 17) {
-				this.curSearchVal = e.currentTarget.value;
-				this.updateTeamList();
-			}
+			this.curSearchVal = e.currentTarget.value;
+			this.filterTeamList();
 		},
 		chartSetCustom: function (val) {
 			val = toID(val);

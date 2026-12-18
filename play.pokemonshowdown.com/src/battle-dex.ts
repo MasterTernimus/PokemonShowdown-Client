@@ -101852,10 +101852,10 @@ for (const [id, update] of Object.entries({
 			"H": "Forewarn",
 		},
 		"baseStats": {
-			"hp": 85,
-			"atk": 60,
+			"hp": 90,
+			"atk": 50,
 			"def": 80,
-			"spa": 93,
+			"spa": 108,
 			"spd": 115,
 			"spe": 67,
 		},
@@ -128594,6 +128594,7 @@ const CUSTOM_ABILITY_DISPLAY_COMPONENTS: {[id: string]: string[]} = {
 	],
 	"royalscales": [
 		"prismscale",
+		"dragonize",
 	],
 	"relicmishap": [
 		"waterabsorb",
@@ -133957,7 +133958,7 @@ Object.assign(CUSTOM_ABILITY_UPDATES, {
 		"name": "Bewitching Majesty",
 		"num": 10045,
 		"gen": 9,
-		"desc": "Protects its side from opposing priority moves. Entry creates 5-turn Bewitched Aura: Psychic/Fairy attacks gain 20% power, once even with both types. G-Max Smite damaging a foe already confused before the attack can convert the field into Bewitched Woods for 5 turns if the holder survives. On conversion, cures one major status, preferring an adjacent ally over the user. Respects field locks; consumes the Aura only on success and cannot extend an existing matching field. Later entries can create the Aura again; ability restarts cannot. Suppression stops new triggers and protections; an existing Aura persists. Silent Reprisal: Misaligned Stars: On entry and opposing switch-ins, reveals foes' Illusions and a super-effective or OHKO move. Takes 25% less damage from the latest warned move until switching out, excluding OHKO moves. On Psychic Terrain, gains +2 Sp. Atk for each foe with no threat. Includes Anticipation. Opposing attacks deal 10% less damage. Remembers each opposing move that hits the holder for the rest of the battle, including across switches. Once per turn, a repeat attack deals half damage and heals 1/4 max HP if the holder survives. The first repeat of a remembered attack after switching back in heals 1/8 instead. A repeat targeted status move is blocked without healing. Each multihit attack counts as one use. Against Ultra Ego and Ultra Instinct, the holder ignores their matchup damage bonuses, protection and positive stat stages they grant. Ultra ability bypass cannot stop the Stars. Shared Anguish: Once per turn after surviving a direct enemy attack, each foe takes 1/3 of the HP lost to that attack, capped at 1/8 of that foe’s max HP. In FFA, share half the loss, capped at 1/6 per foe. Multi-hit moves count once.",
+		"desc": "Protects its side from opposing priority moves. Entry creates 5-turn Bewitched Aura: Psychic/Fairy attacks gain 20% power, once even with both types. G-Max Smite damaging a foe already confused before the attack can convert the field into Bewitched Woods for 5 turns if the holder survives. On conversion, cures one major status, preferring an adjacent ally over the user. Respects field locks; consumes the Aura only on success and cannot extend an existing matching field. Later entries can create the Aura again; ability restarts cannot. Suppression stops new triggers and protections; an existing Aura persists. Silent Reprisal: Misaligned Stars: On entry and opposing switch-ins, reveals foes' Illusions and a super-effective or OHKO move. Takes 25% less damage from the latest warned move until switching out, excluding OHKO moves. On Psychic Terrain, gains +2 Sp. Atk for each foe with no threat. Includes Anticipation. Opposing attacks deal 10% less damage. Remembers each opposing move that hits the holder for the rest of the battle, including across switches. Once per turn, a repeat attack deals half damage and heals 1/4 max HP if the holder survives. The first repeat of a remembered attack after switching back in heals 1/8 instead. A repeat targeted status move is blocked without healing. Each multihit attack counts as one use. Against Ultra Ego and Ultra Instinct, the holder ignores their matchup damage bonuses, protection and positive stat stages they grant. Ultra ability bypass cannot stop the Stars. Shared Anguish: Once per turn after surviving a direct enemy attack, each foe takes 40% of the HP lost to that attack, capped at 1/8 of that foe’s max HP. In FFA, share half the loss, capped at 1/5 per foe. Multi-hit moves count once.",
 		"shortDesc": "Queenly Majesty + Silent Reprisal. Sets Bewitched Aura. G-Max Smite can create Bewitched Woods.",
 		"rating": 5,
 		"flags": {
@@ -135084,7 +135085,7 @@ Object.assign(CUSTOM_ABILITY_UPDATES, {
 		"name": "Corrosive Burn",
 		"num": 10406,
 		"gen": 9,
-		"desc": "Corrosion allows poisoning Poison/Steel types and Poison attacks to hit Steel; newly poisoned foes lose 1 Defense and Sp. Def stage, with field effects retained. Oblivious blocks and cures attraction/Taunt, blocks Captivate and prevents Intimidate. Fire damaging attacks deal 1.2x damage if the target is poisoned or badly poisoned when damage is calculated, once per hit. Fever Pressure: Fire or Poison attacks build once per foe damaged per move. Switching banks progress. The first heals 1/16 HP. After two charges the next qualifying hit releases the effect. Badly poison one healthy foe. Against a poisoned foe, block healing for 3 turns and recover 1/6 HP. Mutable Flesh: Once per entry, after surviving a super-effective enemy attack, recover 1/4 max HP. Further attacks of that type deal half damage to the user until it switches out. Its typing stays the same.",
+		"desc": "Corrosion allows poisoning Poison/Steel types and Poison attacks to hit Steel; newly poisoned foes lose 1 Defense and Sp. Def stage, with field effects retained. Oblivious blocks and cures attraction/Taunt, blocks Captivate and prevents Intimidate. Fire damaging attacks deal 1.2x damage if the target is poisoned or badly poisoned when damage is calculated, once per hit. Fever Pressure: Fire or Poison attacks build once per foe damaged per move. Switching banks progress. The first heals 1/16 HP. After two charges the next qualifying hit releases the effect. Badly poison one healthy foe. Against a poisoned foe, block healing for 3 turns and recover 1/6 HP. Mutable Flesh: Once per entry, after surviving a super-effective enemy attack, cure status and recover 1/4 max HP. Further attacks of that type deal half damage to the user until it switches out. Its typing stays the same.",
 		"shortDesc": "Corrosion + Venom Ignition + Mutable Flesh. Fever badly poisons or blocks healing and heals.",
 		"rating": 5,
 		"flags": {
@@ -138574,8 +138575,8 @@ Object.assign(CUSTOM_ABILITY_UPDATES, {
 		"name": "Immutable",
 		"num": 33991,
 		"gen": 9,
-		"desc": "Clear Body blocks stat drops from other Pokémon. Attacks ignore positive Defense and Sp. Def stages. Takes 20% less attack damage while all seven stat stages are at zero. Even self-inflicted drops disable this protection until all stages return to zero. Divine Favor and Immutable bypass each other’s personal damage guards. In FFAs, the second and third opposing players deal 50% and 70% less damage that turn.",
-		"shortDesc": "Clear Body. Ignores Defense and Sp. Def boosts. Takes 20% less attack damage at neutral stages.",
+		"desc": "Clear Body blocks stat drops from other Pokémon. Attacks ignore positive Defense and Sp. Def stages. Takes 25% less attack damage while all seven stat stages are at zero. Even self-inflicted drops disable this protection until all stages return to zero. Divine Favor and Immutable bypass each other’s personal damage guards. In FFAs, the second and third opposing players deal 50% and 70% less damage that turn.",
+		"shortDesc": "Clear Body. Ignores Defense and Sp. Def boosts. Takes 25% less attack damage at neutral stages.",
 		"rating": 4,
 		"flags": {
 			"breakable": 1,
@@ -139818,8 +139819,8 @@ Object.assign(CUSTOM_ABILITY_UPDATES, {
 		"name": "Memory Feast",
 		"num": 33998,
 		"gen": 9,
-		"desc": "Once per entry, after damaging a foe, disable its last move for two turns and heal 1/8 max HP. Only a successful Disable spends the effect. Spread attacks affect one eligible foe.",
-		"shortDesc": "Once per entry, a hit disables the foe’s last move for two actions and heals 1/8 HP.",
+		"desc": "Once per entry, after damaging a foe, disable its last move for two turns and heal 1/5 max HP. Only a successful Disable spends the effect. Spread attacks affect one eligible foe. Dream Eater also works on awake targets with a disabled move.",
+		"shortDesc": "Once per entry, disable the foe’s last move and heal 1/5 HP. Dream Eater hits disabled foes.",
 		"rating": 3.5,
 		"flags": {},
 		"isNonstandard": null,
@@ -140347,8 +140348,8 @@ Object.assign(CUSTOM_ABILITY_UPDATES, {
 		"name": "Mutable Flesh",
 		"num": 34000,
 		"gen": 9,
-		"desc": "Once per entry, after surviving a super-effective enemy attack, recover 1/4 max HP. Further attacks of that type deal half damage to the user until it switches out. Its typing stays the same.",
-		"shortDesc": "Survive a super-effective hit to heal 1/4 HP and halve later damage of that type until switching.",
+		"desc": "Once per entry, after surviving a super-effective enemy attack, cure status and recover 1/4 max HP. Further attacks of that type deal half damage to the user until it switches out. Its typing stays the same.",
+		"shortDesc": "Survive a super-effective hit to cure status, heal 1/4 HP and halve later damage of that type.",
 		"rating": 4,
 		"flags": {
 			"breakable": 1,
@@ -141627,7 +141628,7 @@ Object.assign(CUSTOM_ABILITY_UPDATES, {
 		"name": "Prism Scale",
 		"num": 10257,
 		"gen": 9,
-		"desc": "Friend Guard reduces attack damage to allies by 25%. Swift Swim boosts Speed in rain and its supported water fields. Mutable Flesh heals 1/4 HP after surviving a super-effective hit once per entry, then halves damage from that type until switching.",
+		"desc": "Friend Guard reduces attack damage to allies by 25%. Swift Swim boosts Speed in rain and its supported water fields. Mutable Flesh cures status and heals 1/4 HP after surviving a super-effective hit once per entry, then halves damage from that type until switching.",
 		"shortDesc": "Friend Guard + Swift Swim + Mutable Flesh.",
 		"rating": 4,
 		"flags": {
@@ -142960,8 +142961,8 @@ Object.assign(CUSTOM_ABILITY_UPDATES, {
 		"name": "Royal Scales",
 		"num": 11122,
 		"gen": 9,
-		"desc": "Mutable Flesh: Once per entry, after surviving a super-effective enemy attack, recover 1/4 max HP. Further attacks of that type deal half damage to the user until it switches out. Its typing stays the same. Friend Guard cuts ally damage by 25%. Swift Swim doubles Speed in rain and supported water fields.",
-		"shortDesc": "Prism Scale with Mutable Flesh, Friend Guard and Swift Swim.",
+		"desc": "Mutable Flesh: Once per entry, after surviving a super-effective enemy attack, cure status and recover 1/4 max HP. Further attacks of that type deal half damage to the user until it switches out. Its typing stays the same. Friend Guard cuts ally damage by 25%. Swift Swim doubles Speed in rain and supported water fields. Dragonize converts eligible Normal moves to Dragon with 1.2x power, or 1.5x in Dragon’s Den and Fairy Tale.",
+		"shortDesc": "Prism Scale + Dragonize. Normal attacks become Dragon and gain 20% power.",
 		"rating": 5,
 		"flags": {
 			"breakable": 1,
@@ -143588,8 +143589,8 @@ Object.assign(CUSTOM_ABILITY_UPDATES, {
 		"name": "Shared Anguish",
 		"num": 33999,
 		"gen": 9,
-		"desc": "Once per turn after surviving a direct enemy attack, each foe takes 1/3 of the HP lost to that attack, capped at 1/8 of that foe’s max HP. In FFA, share half the loss, capped at 1/6 per foe. Multi-hit moves count once.",
-		"shortDesc": "Once a turn, share 1/3 of damage survived with foes (1/2 in FFA).",
+		"desc": "Once per turn after surviving a direct enemy attack, each foe takes 40% of the HP lost to that attack, capped at 1/8 of that foe’s max HP. In FFA, share half the loss, capped at 1/5 per foe. Multi-hit moves count once.",
+		"shortDesc": "Once a turn, share 40% of HP lost with each foe (50% in FFA).",
 		"rating": 3.5,
 		"flags": {
 			"breakable": 1,
@@ -143867,7 +143868,7 @@ Object.assign(CUSTOM_ABILITY_UPDATES, {
 		"name": "Silent Reprisal",
 		"num": 11268,
 		"gen": 9,
-		"desc": "Misaligned Stars: On entry and opposing switch-ins, reveals foes' Illusions and a super-effective or OHKO move. Takes 25% less damage from the latest warned move until switching out, excluding OHKO moves. On Psychic Terrain, gains +2 Sp. Atk for each foe with no threat. Includes Anticipation. Opposing attacks deal 10% less damage. Remembers each opposing move that hits the holder for the rest of the battle, including across switches. Once per turn, a repeat attack deals half damage and heals 1/4 max HP if the holder survives. The first repeat of a remembered attack after switching back in heals 1/8 instead. A repeat targeted status move is blocked without healing. Each multihit attack counts as one use. Against Ultra Ego and Ultra Instinct, the holder ignores their matchup damage bonuses, protection and positive stat stages they grant. Ultra ability bypass cannot stop the Stars. Shared Anguish: Once per turn after surviving a direct enemy attack, each foe takes 1/3 of the HP lost to that attack, capped at 1/8 of that foe’s max HP. In FFA, share half the loss, capped at 1/6 per foe. Multi-hit moves count once.",
+		"desc": "Misaligned Stars: On entry and opposing switch-ins, reveals foes' Illusions and a super-effective or OHKO move. Takes 25% less damage from the latest warned move until switching out, excluding OHKO moves. On Psychic Terrain, gains +2 Sp. Atk for each foe with no threat. Includes Anticipation. Opposing attacks deal 10% less damage. Remembers each opposing move that hits the holder for the rest of the battle, including across switches. Once per turn, a repeat attack deals half damage and heals 1/4 max HP if the holder survives. The first repeat of a remembered attack after switching back in heals 1/8 instead. A repeat targeted status move is blocked without healing. Each multihit attack counts as one use. Against Ultra Ego and Ultra Instinct, the holder ignores their matchup damage bonuses, protection and positive stat stages they grant. Ultra ability bypass cannot stop the Stars. Shared Anguish: Once per turn after surviving a direct enemy attack, each foe takes 40% of the HP lost to that attack, capped at 1/8 of that foe’s max HP. In FFA, share half the loss, capped at 1/5 per foe. Multi-hit moves count once.",
 		"shortDesc": "Misaligned Stars + Shared Anguish. Remembers moves and shares damage with foes.",
 		"rating": 4,
 		"flags": {
@@ -145891,7 +145892,7 @@ Object.assign(CUSTOM_ABILITY_UPDATES, {
 		"name": "Tome of Avarice",
 		"num": 12194,
 		"gen": 9,
-		"desc": "Attacks that previously damaged the user’s HP deal 30% less damage to it for the rest of the battle, including after it switches back in. Forbidden Knowledge: each new attack recorded gives one charge, kept through switches. At two, the next Dark or Ghost hit drains up to 2 PP from each recorded move the surviving foe knows. No drain saves the charges. New records and PP drains earn Revisions. When allies earn Revisions, Mega Sableye heals 1/16 once per turn, even benched. Perfect Outcome steals boosts. Greed Gospel can spend at 4. At 5, survive one lethal move at 25% HP by spending all Revisions. Hollow Paradise keeps two after a payoff. Immutable blocks opposing stat drops and ignores positive defensive stages. At neutral stages, attacks deal 20% less unless the attacker has Divine Favor. In FFAs, the second and third attackers deal 50% and 70% less that turn. Includes Anticipation. Opposing attacks deal 10% less damage. Remembers each opposing move that hits the holder for the rest of the battle, including across switches. Once per turn, a repeat attack deals half damage and heals 1/4 max HP if the holder survives. The first repeat of a remembered attack after switching back in heals 1/8 instead. A repeat targeted status move is blocked without healing. Each multihit attack counts as one use. Against Ultra Ego and Ultra Instinct, the holder ignores their matchup damage bonuses, protection and positive stat stages they grant. Ultra ability bypass cannot stop the Stars.",
+		"desc": "Attacks that previously damaged the user’s HP deal 30% less damage to it for the rest of the battle, including after it switches back in. Forbidden Knowledge: each new attack recorded gives one charge, kept through switches. At two, the next Dark or Ghost hit drains up to 2 PP from each recorded move the surviving foe knows. No drain saves the charges. New records and PP drains earn Revisions. When allies earn Revisions, Mega Sableye heals 1/16 once per turn, even benched. Perfect Outcome steals boosts. Greed Gospel can spend at 4. At 5, survive one lethal move at 25% HP by spending all Revisions. Hollow Paradise keeps two after a payoff. Immutable blocks opposing stat drops and ignores positive defensive stages. At neutral stages, attacks deal 25% less unless the attacker has Divine Favor. In FFAs, the second and third attackers deal 50% and 70% less that turn. Includes Anticipation. Opposing attacks deal 10% less damage. Remembers each opposing move that hits the holder for the rest of the battle, including across switches. Once per turn, a repeat attack deals half damage and heals 1/4 max HP if the holder survives. The first repeat of a remembered attack after switching back in heals 1/8 instead. A repeat targeted status move is blocked without healing. Each multihit attack counts as one use. Against Ultra Ego and Ultra Instinct, the holder ignores their matchup damage bonuses, protection and positive stat stages they grant. Ultra ability bypass cannot stop the Stars.",
 		"shortDesc": "Immutable + Misaligned Stars. Records attacks for 30% resistance and a PP drain.",
 		"rating": 4,
 		"flags": {
@@ -155972,8 +155973,8 @@ Object.assign(CUSTOM_MOVE_UPDATES, {
 			"heal": 1,
 			"metronome": 1,
 		},
-		"desc": "The target is unaffected by this move unless it is asleep. The user recovers 1/2 the HP lost by the target, rounded half up. If Big Root is held by the user, the HP recovered is 1.3x normal, rounded half down.",
-		"shortDesc": "User gains 1/2 HP inflicted. Sleeping target only.",
+		"desc": "Requires sleep unless the user has Night Realm or Dream Refuge. Memory Feast also allows targets under Disable. The user recovers 1/2 the HP lost by the target, rounded half up. If Big Root is held by the user, the HP recovered is 1.3x normal, rounded half down.",
+		"shortDesc": "Drains 1/2 damage. Normally requires sleep.",
 		"hasSheerForceBoost": false,
 	},
 	"drillpeck": {
@@ -180460,6 +180461,7 @@ Object.assign(CUSTOM_ABILITY_COMPONENT_OVERRIDES, {
 	],
 	"royalscales": [
 		"prismscale",
+		"dragonize",
 	],
 	"royalsun": [
 		"supremeoverlord",
@@ -183726,6 +183728,7 @@ const SERVER_ABILITY_COMPONENTS: {[id: string]: readonly string[]} = {
 	],
 	"royalscales": [
 		"prismscale",
+		"dragonize",
 	],
 	"royalsun": [
 		"supremeoverlord",

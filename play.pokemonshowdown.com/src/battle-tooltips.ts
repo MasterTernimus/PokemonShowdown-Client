@@ -122,7 +122,8 @@ class ModifiableValue {
 					'Tyrant Stream',
 					'Mega Launcher',
 					'Fire Mane',
-				'unboundblaze',
+					'Dragonize',
+					'unboundblaze',
 				].includes(abilityName) ||
 				(activeId === 'apexpredator' && abilityName === 'Tough Claws') ||
 				(activeId === 'rupturedheaven' && abilityName === 'Sharpness') ||
@@ -2409,7 +2410,7 @@ class BattleTooltips {
 					if (value.abilityModify(0, 'Pixilate')) moveType = 'Fairy';
 					if (value.abilityModify(0, 'Refrigerate')) moveType = 'Ice';
 					if (value.abilityModify(0, 'Rimebreaker')) moveType = 'Ice';
-					if (moveType === 'Normal' && value.tryAbility('unboundblaze')) moveType = 'Dragon';
+					if (moveType === 'Normal' && (value.tryAbility('unboundblaze') || value.tryAbility('Dragonize'))) moveType = 'Dragon';
 				}
 				if (value.abilityModify(0, 'Normalize')) moveType = 'Normal';
 				if (move.id === 'stomp' && !forMaxMove && moveType === 'Normal' && value.abilityModify(0, 'Seasonal Stride')) {
@@ -3119,10 +3120,10 @@ class BattleTooltips {
 			const typedGilded = ['gildedarrow', 'gildedhelix', 'blacktestament'].includes(move.id) &&
 				Dex.getGildedMoveType(move, pokemon.getTypeList(serverPokemon)) !== 'Normal';
 			if (move.type === 'Normal' && !typedMultipulse && !typedGilded) {
-				if (moveType === 'Dragon' && value.tryAbility('unboundblaze')) {
+				if (moveType === 'Dragon' && (value.tryAbility('unboundblaze') || value.tryAbility('Dragonize'))) {
 					const enhanced = this.battle.pseudoWeather.some(([field]) =>
 						['dragonsdenterrain', 'fairytaleterrain'].includes(this.battle.getTerrainId(field)));
-					value.powerAbilityModify(enhanced ? 1.5 : 1.2, 'Blazing Monarch');
+					value.powerAbilityModify(enhanced ? 1.5 : 1.2, value.tryAbility('unboundblaze') ? 'Blazing Monarch' : 'Dragonize');
 				}
 				value.abilityModify(this.battle.hasPseudoWeather('Mountain Terrain') ||
 					this.battle.hasPseudoWeather('Snowy Mountain Terrain') || this.battle.hasPseudoWeather('Sky Terrain') ? 1.5 : this.battle.gen > 6 ? 1.2 : 1.3, "Aerilate");

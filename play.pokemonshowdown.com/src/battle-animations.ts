@@ -1969,7 +1969,7 @@ function immutableBadge(pokemon: Pokemon) {
 	const own = pokemon.side === battle.mySide ? battle.myPokemon?.[slot] : undefined;
 	if (!pokemon.hasKnownAbilityEffect('immutable' as ID, own) ||
 		Object.values(pokemon.boosts).some(stage => !!stage)) return '';
-	return pressureBadge('steel', '◈', 'Immutable', 'Takes 20% less attack damage while all stat stages are zero. Self-inflicted drops disable this guard. Divine Favor bypasses it.');
+	return pressureBadge('steel', '◈', 'Immutable', 'Takes 25% less attack damage while all stat stages are zero. Self-inflicted drops disable this guard. Divine Favor bypasses it.');
 }
 
 function pressureBadge(
