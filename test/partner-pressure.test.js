@@ -7,6 +7,33 @@ const sprite = new Function('$', 'window', fs.readFileSync('play.pokemonshowdown
 const dex = require('./helpers/isolated-dex.cjs')().Dex;
 
 describe('Partner Pressure previews and badges', () => {
+	it('updates one Fallen Smile badge through buildup, both fires and Last Smile', () => {
+		const battle = new Battle({debug: true, log: ['|init|battle', '|gen|9', '|switch|p1a: Houndoom|Houndoom, L100|100/100',
+			'|switch|p2a: Mew|Mew, L100|100/100',
+			'|-start|p1a: Houndoom|Fallen Smile|[silent]|[count] 2|[role] pride|[trio] 1|[full] 1|[rekindle] -1',
+			'|-start|p1a: Houndoom|Fallen Smile|[silent]|[count] 5|[role] pride|[trio] 1|[full] 1|[guard] 1|[rekindle] -1',
+		]});
+		try {
+			const p = battle.p1.active[0];
+			const tag = () => sprite.getEffectTag('fallensmile', p);
+			assert.equal(tag().match(/<button/g).length, 1);
+			assert.match(tag(), /Obsession 5\/6.*4 turns.*1 HP.*Trio bonus.*All six roles/);
+			const state = p.volatiles.fallensmile[1];
+			Object.assign(state, {turns: '4', count: '6', spent: '1', guard: '0', roles: 'pride,tamer'});
+			assert.match(tag(), /Great Fire · 4.*30% burn chance.*All foes Hunted/);
+			assert.doesNotMatch(tag(), /1 HP|crit stage/);
+			Object.assign(state, {turns: '0', count: '0', rekindle: '2'});
+			assert.match(tag(), /Rekindle 2\/3.*final 2-turn fire/);
+			Object.assign(state, {turns: '2', rekindle: '3', last: '1'});
+			assert.match(tag(), /Great Fire · 2.*Last Smile/);
+			state.turns = '0';
+			assert.match(tag(), /Last Smile.*cannot restart/);
+			state.last = '0';
+			assert.equal(tag(), '');
+		} finally {
+			battle.destroy();
+		}
+	});
 	it('shows one shared book with the stored attack and only the active inherited perks', () => {
 		const battle = new Battle({debug: true, log: ['|init|battle', '|gen|9', '|switch|p1a: Mimikyu|Mimikyu, L100|100/100',
 			'|switch|p2a: Mew|Mew, L100|100/100',

@@ -1,115 +1,14 @@
 {
-	"sourceHead": "f4bd2e6381ba95d78590d9c7b254a3e0b5538251",
-	"base": "83c56176eb13efdf846dad02b47e8705e0f714c5",
-	"builtSourceFingerprint": "5b078aa735da029c01966c3ec5bccd8e713231e471818f8e8761d480fc487424",
-	"sourceDataSHA256": "9eb92b07e2739806be158e63753190575b9205a323f06f91316a35aacc39b02c",
+	"sourceHead": "89245f922254bd7a185a728e1b004dd6a3ee83ca",
+	"base": "0dab58ba5",
+	"builtSourceFingerprint": "8bf55f60998263326cfb1cace94d52768102a3abfd4fb53893aa0544fe2147ff",
+	"sourceDataSHA256": "fa5f78548a55d9692105bd66b0e30603bd776bbd789d11f8ee0b0fec2a596258",
 	"files": [
-		"data/abilities.ts",
-		"data/ability-components.ts",
-		"data/ability-descriptions.ts",
-		"data/ability-display-summaries.ts",
-		"data/ability-display.ts",
-		"data/ability-prose-audit.ts",
-		"data/ability-readability.ts",
-		"data/absorption.ts",
-		"data/aliases.ts",
-		"data/approved-movepool-cuts.ts",
-		"data/approved-support-reworks.ts",
-		"data/archbishop-abilities.ts",
-		"data/audit-cleanup-approved.ts",
-		"data/audit-reworks-approved.ts",
-		"data/awakening-dragons.ts",
-		"data/borrowed-voices.ts",
-		"data/cleanse-ailments.ts",
-		"data/combat-sequences.ts",
-		"data/concise-ability-descriptions.ts",
 		"data/conditions.ts",
-		"data/construction-light.ts",
-		"data/divine-favor.ts",
-		"data/echo-abilities.ts",
-		"data/empoleon-megas.ts",
 		"data/family-links.ts",
-		"data/field-guide-groups.ts",
-		"data/field-guide-index.json",
-		"data/field-guide-presentation.ts",
-		"data/field-guide-reference-details.ts",
-		"data/field-guide-reviewed-reference-data.ts",
-		"data/field-guide.ts",
-		"data/field-message-triggers.ts",
-		"data/field-reference.json",
-		"data/final-passive-migrations.ts",
-		"data/fire-emblem-signatures.ts",
-		"data/flygon-meowstic-abilities.ts",
-		"data/form-balance-text.ts",
-		"data/form-move-aliases.ts",
-		"data/form-signatures.ts",
-		"data/galar-rising.ts",
-		"data/gmax-passive-abilities.ts",
-		"data/gmax-passive-data.ts",
-		"data/gmax-selected-abilities.ts",
-		"data/items.ts",
-		"data/jackpot-salvation.ts",
-		"data/lapras-rework.ts",
-		"data/learnsets.ts",
-		"data/legendary-roster.ts",
-		"data/lore-pairs.ts",
-		"data/mega-charge-perks.ts",
-		"data/mega-hydreigon.ts",
-		"data/mega-meters.ts",
-		"data/mega-signature-expansion.ts",
-		"data/mega-signatures-nov26-a.ts",
-		"data/mega-signatures-nov26-b.ts",
-		"data/mega-signatures-nov26-c.ts",
-		"data/mega-signatures-wave-three.ts",
-		"data/mewtwo-approved.ts",
-		"data/mirrored-techniques.ts",
-		"data/mountain-wind.ts",
-		"data/moves.ts",
-		"data/nature-power.ts",
-		"data/nido-approved.ts",
-		"data/nov16-balance-descriptions.ts",
-		"data/nov16-movepool-removals.ts",
-		"data/nov18-roster.ts",
-		"data/november-roster.ts",
-		"data/ordinary-approved-reductions.ts",
-		"data/passive-ability-cleanup.ts",
-		"data/pokedex.ts",
-		"data/power-drill-batch.ts",
-		"data/pressure-signatures.ts",
 		"data/pride-if.ts",
 		"data/pride-signatures.ts",
-		"data/public-field-guide-remaining.ts",
-		"data/public-field-guide-shared.ts",
-		"data/public-field-guide.ts",
-		"data/queued-abilities-approved.ts",
-		"data/raging-crowns-approved.ts",
-		"data/raid-abilities.ts",
 		"data/revisions.ts",
-		"data/rival-support-approved.ts",
-		"data/rival-support-descriptions.ts",
-		"data/rulesets.ts",
-		"data/selected-mega-simplification-data.ts",
-		"data/selected-mega-simplifications.ts",
-		"data/short-description-audit.ts",
-		"data/signature-move-summaries.ts",
-		"data/signature-passive-data.ts",
-		"data/signature-pressure.ts",
-		"data/sovereign-approved-data.ts",
-		"data/species-passives.ts",
-		"data/spirit-contracts.ts",
-		"data/stone-signatures.ts",
-		"data/swalot-vespiquen-approved.ts",
-		"data/technique-abilities.ts",
-		"data/terrains.ts",
-		"data/text/abilities.ts",
-		"data/text/items.ts",
-		"data/text/moves.ts",
-		"data/twin-stars.ts",
-		"data/ultra-rivalry-description.ts",
-		"data/wraith-procession.ts",
-		"data/yang-bonus-descriptions.ts",
-		"data/yang-signature-moves-a.ts",
-		"data/yang-signature-moves-b.ts",
 		"sim/dex-species.ts"
 	],
 	"deletedFiles": [],
@@ -1526,7 +1425,7 @@
 			"froststalker": {
 				"passive": "stakeout",
 				"shortDesc": "Stakeout + Sharpness + Refrigerate + Witchbeast Tamer. Feeding Frenzy blocks healing.",
-				"desc": "Full local Sharpness, Refrigerate and Witchbeast Tamer. Witchbeast Tamer: Unnerve. Beat Up becomes Witchbeast Parade. Hunts the first foe damaged until it faints, even across switches. Deal 20% more and take 20% less against it. Feeding Frenzy counts each foe damaged per attack. First heals 1/8 HP. Second weakens the hunted foe’s next attack by 40%. Next damaging move adds one 50-power adaptive Dark strike. Guiltylowe clears stat drops and heals 1/4 HP on the first KO of a Hunted foe per entry. Switching banks progress. With three roles, members hit Hunted foes 15% harder. Last Wish permanently Hunts the attacker. Fallen Smile boosts Dark attacks by 10% with a different role, plus 5% per lost role (max 20%). Burning, Volcanic and Superheated add 10 percentage points, even solo. In doubles, two different active roles hitting the same foe boost the second hit by 15% and heal both by 1/16 once per turn. Three roles unlock shared perks and one Last Wish per lost role. Last Smile cures the last survivor, heals half and raises its higher offense. Feeding Frenzy’s extra hit blocks healing for 3 turns."
+				"desc": "Full local Sharpness, Refrigerate and Witchbeast Tamer. Witchbeast Tamer: Unnerve. Beat Up becomes Witchbeast Parade. Hunts the first foe damaged until it faints, even across switches. Deal 20% more and take 20% less against it. Feeding Frenzy counts each foe damaged per attack. First heals 1/8 HP. Second weakens the hunted foe’s next attack by 40%. Next damaging move adds one 50-power adaptive Dark strike. Guiltylowe clears stat drops and heals 1/4 HP on the first KO of a Hunted foe per entry. Switching banks progress. Marking or hitting Hunted foes builds Obsession. Fire Hunts all foes. Last Wish permanently Hunts the attacker. Fallen Smile: two different roles share six Obsession. Focus one foe in doubles or switch roles after a hit for +1 each per turn. Each loss adds two. Each lost role grants one wish. 1: heal 1/8. 2: burned, Hunted or oiled foes deal 10% less. 3: ignore their defensive boosts. 4: drain 1/8. 5: survive one lethal attack at 1 HP, shared. 6: Great Fire gives +20% damage for four turns. World in Ashes, Bloodstained Smile and Witchbeast Tamer together earn +1 per turn for burning or critting a Hunted foe. All six roles can rekindle it once for two turns at three more charges. With three roles, the final survivor heals half, cures status, raises its higher offense and lights or extends the fire by one turn. Dark attacks gain 10% with a partner, +5% per lost role (max 20%) outside the fire. Burning, Volcanic and Superheated add 10%. Feeding Frenzy’s extra hit blocks healing for 3 turns."
 			},
 			"reapersgrip": {
 				"passive": "unaware",
@@ -1551,7 +1450,7 @@
 			"soulcremation": {
 				"passive": "infiltrator",
 				"shortDesc": "Soul Siphon + Flame Body + World in Ashes.",
-				"desc": "Combines Soul Siphon, Flame Body and World in Ashes. Mega Chandelure with active Soul Cremation bypasses Soul Fire's Fire/Ghost attack absorption only. Ordinary type effectiveness and type immunities remain; this grants neither general Mold Breaker nor a damage multiplier. Will-O-Wisp and Soul Fire redirection are unchanged. World in Ashes: Infiltrator. Will-O-Wisp becomes Capital Ablaze. Gain one Obsession per foe damaged per move and one per foe burned. Switching banks charges. First heals 1/8 HP, second reduces attack damage by 25%. Third starts The Great Fire once for three turns. It and Capital Ablaze ignite Flower Garden at stage 3+ unless rain or Water Sport prevents it. Fire moves gain STAB and 30% power, attacks ignore positive defenses. Each turn foes lose 1/16 HP (1/8 if burned). Cannot heal except through Last Smile and loses 1/16 HP. The fire persists through switches and KOs. Ignition removes one opposing Revision. Perfect Outcome shortens the fire by one turn. Members hit 20% harder, burned foes cannot heal and Hunted foes cannot boost. Hits have a 20% chance to burn a Hunted foe. Family burns, Oil use, Hunted KOs and family losses grant Obsession. With three roles, members hit burned foes 15% harder. Last Wish burns the attacker and boosts the next family hit by 30%. Fallen Smile boosts Fire attacks by 10% with a different role, plus 5% per lost role (max 20%). Burning, Volcanic and Superheated add 10 percentage points, even solo. In doubles, two different active roles hitting the same foe boost the second hit by 15% and heal both by 1/16 once per turn. Three roles unlock shared perks and one Last Wish per lost role. Last Smile cures the last survivor, heals half and raises its higher offense."
+				"desc": "Combines Soul Siphon, Flame Body and World in Ashes. Mega Chandelure with active Soul Cremation bypasses Soul Fire's Fire/Ghost attack absorption only. Ordinary type effectiveness and type immunities remain; this grants neither general Mold Breaker nor a damage multiplier. Will-O-Wisp and Soul Fire redirection are unchanged. World in Ashes: Infiltrator. Will-O-Wisp becomes Capital Ablaze. Each foe hit or burned builds Obsession. In a family, Great Fire gives attacks a 30% burn chance. Last Wish burns the attacker and powers the next hit by 30%. Solo: three charges heal 1/8, then guard 25%, then ignite. Solo fire gives Fire STAB and +30% power, ignores positive defenses, blocks recovery and costs 1/16 HP per turn. Both fires damage foes each turn (1/16, or 1/8 if burned) and ignite Flower Garden at stage 3+ unless rain or Water Sport protects it. Fallen Smile: two different roles share six Obsession. Focus one foe in doubles or switch roles after a hit for +1 each per turn. Each loss adds two. Each lost role grants one wish. 1: heal 1/8. 2: burned, Hunted or oiled foes deal 10% less. 3: ignore their defensive boosts. 4: drain 1/8. 5: survive one lethal attack at 1 HP, shared. 6: Great Fire gives +20% damage for four turns. World in Ashes, Bloodstained Smile and Witchbeast Tamer together earn +1 per turn for burning or critting a Hunted foe. All six roles can rekindle it once for two turns at three more charges. With three roles, the final survivor heals half, cures status, raises its higher offense and lights or extends the fire by one turn. Fire attacks gain 10% with a partner, +5% per lost role (max 20%) outside the fire. Burning, Volcanic and Superheated add 10%."
 			},
 			"phantomfist": {
 				"passive": "noguard",
@@ -1730,7 +1629,7 @@
 			},
 			"sirius": {
 				"passive": "rivalmalice",
-				"desc": "Combines Whiplash, Venam's Strike and Bloodstained Smile. Mega Seviper turns Poison Fang into Drake Fang, an 85-power Dragon bite with separate 30% bad poison and 10% flinch chances. Drake Fang gains Venam's Strike's Steel matchup, healing and Heal Block. Bloodstained Smile: Super Luck. Night Slash becomes Crimson Carve. Slices without existing drain heal 1/4 of damage, or 1/3 on critical hits. Ignores positive Defense stages against foes below half HP. Once per battle, surviving below 1/4 HP activates Cursed Doll, curing status, restoring 50% max HP and guaranteeing the next slicing crit. Slices bypass Reflect against Hunted foes. With three roles, members drain 1/8 against foes below half HP. Last Wish guarantees the next family critical hit. Fallen Smile boosts slicing attacks by 10% with a different role, plus 5% per lost role (max 20%). Burning, Volcanic and Superheated add 10 percentage points, even solo. In doubles, two different active roles hitting the same foe boost the second hit by 15% and heal both by 1/16 once per turn. Three roles unlock shared perks and one Last Wish per lost role. Last Smile cures the last survivor, heals half and raises its higher offense.",
+				"desc": "Combines Whiplash, Venam's Strike and Bloodstained Smile. Mega Seviper turns Poison Fang into Drake Fang, an 85-power Dragon bite with separate 30% bad poison and 10% flinch chances. Drake Fang gains Venam's Strike's Steel matchup, healing and Heal Block. Bloodstained Smile: Super Luck. Night Slash becomes Crimson Carve. Slices without existing drain heal 1/4 of damage, or 1/3 on critical hits. Ignores positive Defense stages against foes below half HP. Once per battle, surviving below 1/4 HP activates Cursed Doll, curing status, restoring 50% max HP and guaranteeing the next slicing crit. Slices bypass Reflect against Hunted foes. Crits or hitting foes below half build Obsession. Fire raises critical-hit ratio by one. Last Wish guarantees the next family critical hit. Fallen Smile: two different roles share six Obsession. Focus one foe in doubles or switch roles after a hit for +1 each per turn. Each loss adds two. Each lost role grants one wish. 1: heal 1/8. 2: burned, Hunted or oiled foes deal 10% less. 3: ignore their defensive boosts. 4: drain 1/8. 5: survive one lethal attack at 1 HP, shared. 6: Great Fire gives +20% damage for four turns. World in Ashes, Bloodstained Smile and Witchbeast Tamer together earn +1 per turn for burning or critting a Hunted foe. All six roles can rekindle it once for two turns at three more charges. With three roles, the final survivor heals half, cures status, raises its higher offense and lights or extends the fire by one turn. Slicing attacks gain 10% with a partner, +5% per lost role (max 20%) outside the fire. Burning, Volcanic and Superheated add 10%.",
 				"shortDesc": "Whiplash, Venam’s Strike and Bloodstained Smile. Poison Fang becomes Drake Fang."
 			}
 		},
@@ -39591,7 +39490,7 @@
 				"name": "Aegis Flame",
 				"num": 10034,
 				"gen": 9,
-				"desc": "Magic Guard prevents indirect damage and Magician can take an item after a damaging hit. Once per foe per move, damaging a foe with a major status or Curse, or lowering its Attack/Sp. Atk with Mystical Fire or Hexfire, builds 1 Hex Pressure. At 1/2, raises Delphox’s higher Attack or Sp. Atk by 1 and heals 1/16 max HP; at 2/2, raises Speed by 1 and heals 1/16. The next special Fire, Psychic or Ghost move gains 1.3× power. A full-pressure Hexfire lowers the target’s higher Attack or Sp. Atk by 2 instead of 1. When the boosted move deals damage, it spends both charges, removes the stat stages Hex Pressure granted and heals 1/8 max HP. Charges persist through switching, but stat boosts reset normally. Predestined End: Magician. Once per foe per entry, take 30% less from its repeated attack. Your next damaging hit against that foe becomes super effective if neutral. Future Sight becomes Written Fate. With three roles, repeats deal 15% less to members. Last Wish disables the KO move for three turns. Fallen Smile boosts Psychic attacks by 10% with a different role, plus 5% per lost role (max 20%). Burning, Volcanic and Superheated add 10 percentage points, even solo. In doubles, two different active roles hitting the same foe boost the second hit by 15% and heal both by 1/16 once per turn. Three roles unlock shared perks and one Last Wish per lost role. Last Smile cures the last survivor, heals half and raises its higher offense.",
+				"desc": "Magic Guard prevents indirect damage and Magician can take an item after a damaging hit. Once per foe per move, damaging a foe with a major status or Curse, or lowering its Attack/Sp. Atk with Mystical Fire or Hexfire, builds 1 Hex Pressure. At 1/2, raises Delphox’s higher Attack or Sp. Atk by 1 and heals 1/16 max HP; at 2/2, raises Speed by 1 and heals 1/16. The next special Fire, Psychic or Ghost move gains 1.3× power. A full-pressure Hexfire lowers the target’s higher Attack or Sp. Atk by 2 instead of 1. When the boosted move deals damage, it spends both charges, removes the stat stages Hex Pressure granted and heals 1/8 max HP. Charges persist through switching, but stat boosts reset normally. Predestined End: Magician. Once per foe per entry, take 30% less from its repeated attack. Your next damaging hit against that foe becomes super effective if neutral. Future Sight becomes Written Fate. Predictions and Written Fate hits build Obsession. During the fire, repeated attacks deal 30% less. Last Wish disables the KO move for three turns. Fallen Smile: two different roles share six Obsession. Focus one foe in doubles or switch roles after a hit for +1 each per turn. Each loss adds two. Each lost role grants one wish. 1: heal 1/8. 2: burned, Hunted or oiled foes deal 10% less. 3: ignore their defensive boosts. 4: drain 1/8. 5: survive one lethal attack at 1 HP, shared. 6: Great Fire gives +20% damage for four turns. World in Ashes, Bloodstained Smile and Witchbeast Tamer together earn +1 per turn for burning or critting a Hunted foe. All six roles can rekindle it once for two turns at three more charges. With three roles, the final survivor heals half, cures status, raises its higher offense and lights or extends the fire by one turn. Psychic attacks gain 10% with a partner, +5% per lost role (max 20%) outside the fire. Burning, Volcanic and Superheated add 10%.",
 				"shortDesc": "Magic Guard + Predestined End. Status and Hexfire drops build Hex Pressure.",
 				"rating": 5,
 				"flags": {
@@ -40122,7 +40021,7 @@
 				"name": "Bloodstained Smile",
 				"num": 33985,
 				"gen": 9,
-				"desc": "Super Luck. Night Slash becomes Crimson Carve. Slices without existing drain heal 1/4 of damage, or 1/3 on critical hits. Ignores positive Defense stages against foes below half HP. Once per battle, surviving below 1/4 HP activates Cursed Doll, curing status, restoring 50% max HP and guaranteeing the next slicing crit. Slices bypass Reflect against Hunted foes. With three roles, members drain 1/8 against foes below half HP. Last Wish guarantees the next family critical hit. Fallen Smile boosts slicing attacks by 10% with a different role, plus 5% per lost role (max 20%). Burning, Volcanic and Superheated add 10 percentage points, even solo. In doubles, two different active roles hitting the same foe boost the second hit by 15% and heal both by 1/16 once per turn. Three roles unlock shared perks and one Last Wish per lost role. Last Smile cures the last survivor, heals half and raises its higher offense.",
+				"desc": "Super Luck. Night Slash becomes Crimson Carve. Slices without existing drain heal 1/4 of damage, or 1/3 on critical hits. Ignores positive Defense stages against foes below half HP. Once per battle, surviving below 1/4 HP activates Cursed Doll, curing status, restoring 50% max HP and guaranteeing the next slicing crit. Slices bypass Reflect against Hunted foes. Crits or hitting foes below half build Obsession. Fire raises critical-hit ratio by one. Last Wish guarantees the next family critical hit. Fallen Smile: two different roles share six Obsession. Focus one foe in doubles or switch roles after a hit for +1 each per turn. Each loss adds two. Each lost role grants one wish. 1: heal 1/8. 2: burned, Hunted or oiled foes deal 10% less. 3: ignore their defensive boosts. 4: drain 1/8. 5: survive one lethal attack at 1 HP, shared. 6: Great Fire gives +20% damage for four turns. World in Ashes, Bloodstained Smile and Witchbeast Tamer together earn +1 per turn for burning or critting a Hunted foe. All six roles can rekindle it once for two turns at three more charges. With three roles, the final survivor heals half, cures status, raises its higher offense and lights or extends the fire by one turn. Slicing attacks gain 10% with a partner, +5% per lost role (max 20%) outside the fire. Burning, Volcanic and Superheated add 10%.",
 				"shortDesc": "Super Luck. Slices drain 1/4 or 1/3 on crits. Once below 25% HP, heals half and cures status.",
 				"rating": 4,
 				"flags": {},
@@ -41820,7 +41719,7 @@
 				"name": "Divine Intervention",
 				"num": 10120,
 				"gen": 9,
-				"desc": "Includes Invigorate: healing received by the holder and its allies is multiplied by 1.3, each adjacent ally has a 50% chance to have its major status cured at turn end, and Safeguard lasts 5 turns. After an opposing damaging move finishes, each active teammate, including the holder, that lost HP to that move, survived, and is at half HP or less is healed by 1/4 max HP and cured of major status. Invigorate normally increases this healing to 32.5%. Each recipient can receive this emergency treatment only once per battle, even after switching, changing abilities or being revived. Healing obeys normal restrictions; the allowance is spent only if healing or curing succeeds. Allied, residual and Substitute-only damage do not trigger it. Includes Telepathy: avoids allied damaging moves and doubles Speed on Psychic Terrain or Psychic Aura. Once per opposing Pokemon per entry, replaces the positive stat stages from its own successful status move with one heal of 1/4 max HP. At full HP the boosts are still removed. Preserves stat decreases and other move effects. The foe switching does not reset this; the holder switching does. Attacks, items, abilities and boosts from allies are unaffected. Heals 1/3 max HP on switching out. False Memories: Natural Cure and Water STAB. Healing moves restore 1/8 more max HP below half. Heal Pulse becomes Mercy’s Debt. Once per battle, when a Fallen Smile ally faints, cure status and heal 1/4 HP now or on return. The next different teammate to enter heals 1/8 HP. With three roles, each loss heals the next member in by 1/8. Last Wish cures and heals the family by 1/4. Fallen Smile boosts Water attacks by 10% with a different role, plus 5% per lost role (max 20%). Burning, Volcanic and Superheated add 10 percentage points, even solo. In doubles, two different active roles hitting the same foe boost the second hit by 15% and heal both by 1/16 once per turn. Three roles unlock shared perks and one Last Wish per lost role. Last Smile cures the last survivor, heals half and raises its higher offense.",
+				"desc": "Includes Invigorate: healing received by the holder and its allies is multiplied by 1.3, each adjacent ally has a 50% chance to have its major status cured at turn end, and Safeguard lasts 5 turns. After an opposing damaging move finishes, each active teammate, including the holder, that lost HP to that move, survived, and is at half HP or less is healed by 1/4 max HP and cured of major status. Invigorate normally increases this healing to 32.5%. Each recipient can receive this emergency treatment only once per battle, even after switching, changing abilities or being revived. Healing obeys normal restrictions; the allowance is spent only if healing or curing succeeds. Allied, residual and Substitute-only damage do not trigger it. Includes Telepathy: avoids allied damaging moves and doubles Speed on Psychic Terrain or Psychic Aura. Once per opposing Pokemon per entry, replaces the positive stat stages from its own successful status move with one heal of 1/4 max HP. At full HP the boosts are still removed. Preserves stat decreases and other move effects. The foe switching does not reset this; the holder switching does. Attacks, items, abilities and boosts from allies are unaffected. Heals 1/3 max HP on switching out. False Memories: Natural Cure and Water STAB. Healing moves restore 1/8 more max HP below half. Heal Pulse becomes Mercy’s Debt. Once per battle, when a Fallen Smile ally faints, cure status and heal 1/4 HP now or on return. The next different teammate to enter heals 1/8 HP. Healing or curing a member builds Obsession. Fire restores 1/8 HP per turn. Last Wish cures and heals the family by 1/4. Fallen Smile: two different roles share six Obsession. Focus one foe in doubles or switch roles after a hit for +1 each per turn. Each loss adds two. Each lost role grants one wish. 1: heal 1/8. 2: burned, Hunted or oiled foes deal 10% less. 3: ignore their defensive boosts. 4: drain 1/8. 5: survive one lethal attack at 1 HP, shared. 6: Great Fire gives +20% damage for four turns. World in Ashes, Bloodstained Smile and Witchbeast Tamer together earn +1 per turn for burning or critting a Hunted foe. All six roles can rekindle it once for two turns at three more charges. With three roles, the final survivor heals half, cures status, raises its higher offense and lights or extends the fire by one turn. Water attacks gain 10% with a partner, +5% per lost role (max 20%) outside the fire. Burning, Volcanic and Superheated add 10%.",
 				"shortDesc": "Vital Signs + False Salvation + Regenerator + False Memories.",
 				"rating": 5,
 				"flags": {
@@ -42744,7 +42643,7 @@
 				"name": "False Memories",
 				"num": 34204,
 				"gen": 9,
-				"desc": "Natural Cure and Water STAB. Healing moves restore 1/8 more max HP below half. Heal Pulse becomes Mercy’s Debt. Once per battle, when a Fallen Smile ally faints, cure status and heal 1/4 HP now or on return. The next different teammate to enter heals 1/8 HP. With three roles, each loss heals the next member in by 1/8. Last Wish cures and heals the family by 1/4. Fallen Smile boosts Water attacks by 10% with a different role, plus 5% per lost role (max 20%). Burning, Volcanic and Superheated add 10 percentage points, even solo. In doubles, two different active roles hitting the same foe boost the second hit by 15% and heal both by 1/16 once per turn. Three roles unlock shared perks and one Last Wish per lost role. Last Smile cures the last survivor, heals half and raises its higher offense.",
+				"desc": "Natural Cure and Water STAB. Healing moves restore 1/8 more max HP below half. Heal Pulse becomes Mercy’s Debt. Once per battle, when a Fallen Smile ally faints, cure status and heal 1/4 HP now or on return. The next different teammate to enter heals 1/8 HP. Healing or curing a member builds Obsession. Fire restores 1/8 HP per turn. Last Wish cures and heals the family by 1/4. Fallen Smile: two different roles share six Obsession. Focus one foe in doubles or switch roles after a hit for +1 each per turn. Each loss adds two. Each lost role grants one wish. 1: heal 1/8. 2: burned, Hunted or oiled foes deal 10% less. 3: ignore their defensive boosts. 4: drain 1/8. 5: survive one lethal attack at 1 HP, shared. 6: Great Fire gives +20% damage for four turns. World in Ashes, Bloodstained Smile and Witchbeast Tamer together earn +1 per turn for burning or critting a Hunted foe. All six roles can rekindle it once for two turns at three more charges. With three roles, the final survivor heals half, cures status, raises its higher offense and lights or extends the fire by one turn. Water attacks gain 10% with a partner, +5% per lost role (max 20%) outside the fire. Burning, Volcanic and Superheated add 10%.",
 				"shortDesc": "Natural Cure and Water STAB. A fallen Smile ally triggers a cure and team recovery once.",
 				"rating": 4,
 				"flags": {},
@@ -43212,7 +43111,7 @@
 				"name": "Frost Stalker",
 				"num": 11096,
 				"gen": 9,
-				"desc": "Pressure lowers opposing defenses on entry and drains extra PP. Attacks use double the offensive stat against targets that entered this turn. Slicing moves have 1.5x power, except on Cold Eclipse. Eligible Normal moves become Ice and have 1.2x power, or 1.5x on Icy and Snowy Mountain. Excludes moves whose type is set by their own effect, damaging Z-Moves and Terastallized Tera Blast. Witchbeast Tamer: Unnerve. Beat Up becomes Witchbeast Parade. Hunts the first foe damaged until it faints, even across switches. Deal 20% more and take 20% less against it. Feeding Frenzy counts each foe damaged per attack. First heals 1/8 HP. Second weakens the hunted foe’s next attack by 40%. Next damaging move adds one 50-power adaptive Dark strike. Guiltylowe clears stat drops and heals 1/4 HP on the first KO of a Hunted foe per entry. Switching banks progress. With three roles, members hit Hunted foes 15% harder. Last Wish permanently Hunts the attacker. Fallen Smile boosts Dark attacks by 10% with a different role, plus 5% per lost role (max 20%). Burning, Volcanic and Superheated add 10 percentage points, even solo. In doubles, two different active roles hitting the same foe boost the second hit by 15% and heal both by 1/16 once per turn. Three roles unlock shared perks and one Last Wish per lost role. Last Smile cures the last survivor, heals half and raises its higher offense. Feeding Frenzy’s extra hit blocks healing for 3 turns.",
+				"desc": "Pressure lowers opposing defenses on entry and drains extra PP. Attacks use double the offensive stat against targets that entered this turn. Slicing moves have 1.5x power, except on Cold Eclipse. Eligible Normal moves become Ice and have 1.2x power, or 1.5x on Icy and Snowy Mountain. Excludes moves whose type is set by their own effect, damaging Z-Moves and Terastallized Tera Blast. Witchbeast Tamer: Unnerve. Beat Up becomes Witchbeast Parade. Hunts the first foe damaged until it faints, even across switches. Deal 20% more and take 20% less against it. Feeding Frenzy counts each foe damaged per attack. First heals 1/8 HP. Second weakens the hunted foe’s next attack by 40%. Next damaging move adds one 50-power adaptive Dark strike. Guiltylowe clears stat drops and heals 1/4 HP on the first KO of a Hunted foe per entry. Switching banks progress. Marking or hitting Hunted foes builds Obsession. Fire Hunts all foes. Last Wish permanently Hunts the attacker. Fallen Smile: two different roles share six Obsession. Focus one foe in doubles or switch roles after a hit for +1 each per turn. Each loss adds two. Each lost role grants one wish. 1: heal 1/8. 2: burned, Hunted or oiled foes deal 10% less. 3: ignore their defensive boosts. 4: drain 1/8. 5: survive one lethal attack at 1 HP, shared. 6: Great Fire gives +20% damage for four turns. World in Ashes, Bloodstained Smile and Witchbeast Tamer together earn +1 per turn for burning or critting a Hunted foe. All six roles can rekindle it once for two turns at three more charges. With three roles, the final survivor heals half, cures status, raises its higher offense and lights or extends the fire by one turn. Dark attacks gain 10% with a partner, +5% per lost role (max 20%) outside the fire. Burning, Volcanic and Superheated add 10%. Feeding Frenzy’s extra hit blocks healing for 3 turns.",
 				"shortDesc": "Stakeout + Sharpness + Refrigerate + Witchbeast Tamer. Feeding Frenzy blocks healing.",
 				"rating": 5,
 				"flags": {},
@@ -44097,7 +43996,7 @@
 				"name": "Hellfire Eclipse",
 				"num": 10100,
 				"gen": 9,
-				"desc": "Dark Aura boosts all damaging Dark moves by 4/3, or multiplies them by 0.75 with Aura Break; multiple users do not stack. Immune to hail damage on Cold Eclipse. Unnerve blocks opposing Berries and field Seeds. On Cold Eclipse, lowers opposing Speed on entry. Direct Fire and Dark hits block healing for 2 turns and have a 30% burn chance once per foe per move. World in Ashes: Infiltrator. Will-O-Wisp becomes Capital Ablaze. Gain one Obsession per foe damaged per move and one per foe burned. Switching banks charges. First heals 1/8 HP, second reduces attack damage by 25%. Third starts The Great Fire once for three turns. It and Capital Ablaze ignite Flower Garden at stage 3+ unless rain or Water Sport prevents it. Fire moves gain STAB and 30% power, attacks ignore positive defenses. Each turn foes lose 1/16 HP (1/8 if burned). Cannot heal except through Last Smile and loses 1/16 HP. The fire persists through switches and KOs. Ignition removes one opposing Revision. Perfect Outcome shortens the fire by one turn. Members hit 20% harder, burned foes cannot heal and Hunted foes cannot boost. Hits have a 20% chance to burn a Hunted foe. Family burns, Oil use, Hunted KOs and family losses grant Obsession. With three roles, members hit burned foes 15% harder. Last Wish burns the attacker and boosts the next family hit by 30%. Fallen Smile boosts Fire attacks by 10% with a different role, plus 5% per lost role (max 20%). Burning, Volcanic and Superheated add 10 percentage points, even solo. In doubles, two different active roles hitting the same foe boost the second hit by 15% and heal both by 1/16 once per turn. Three roles unlock shared perks and one Last Wish per lost role. Last Smile cures the last survivor, heals half and raises its higher offense. The first damaging hit each turn in sun grants one extra Obsession. Void Mega also gets this bonus on New World. Hitting an already burned foe during The Great Fire prevents its self-damage that turn.",
+				"desc": "Dark Aura boosts all damaging Dark moves by 4/3, or multiplies them by 0.75 with Aura Break; multiple users do not stack. Immune to hail damage on Cold Eclipse. Unnerve blocks opposing Berries and field Seeds. On Cold Eclipse, lowers opposing Speed on entry. Direct Fire and Dark hits block healing for 2 turns and have a 30% burn chance once per foe per move. World in Ashes: Infiltrator. Will-O-Wisp becomes Capital Ablaze. Each foe hit or burned builds Obsession. In a family, Great Fire gives attacks a 30% burn chance. Last Wish burns the attacker and powers the next hit by 30%. Solo: three charges heal 1/8, then guard 25%, then ignite. Solo fire gives Fire STAB and +30% power, ignores positive defenses, blocks recovery and costs 1/16 HP per turn. Both fires damage foes each turn (1/16, or 1/8 if burned) and ignite Flower Garden at stage 3+ unless rain or Water Sport protects it. Fallen Smile: two different roles share six Obsession. Focus one foe in doubles or switch roles after a hit for +1 each per turn. Each loss adds two. Each lost role grants one wish. 1: heal 1/8. 2: burned, Hunted or oiled foes deal 10% less. 3: ignore their defensive boosts. 4: drain 1/8. 5: survive one lethal attack at 1 HP, shared. 6: Great Fire gives +20% damage for four turns. World in Ashes, Bloodstained Smile and Witchbeast Tamer together earn +1 per turn for burning or critting a Hunted foe. All six roles can rekindle it once for two turns at three more charges. With three roles, the final survivor heals half, cures status, raises its higher offense and lights or extends the fire by one turn. Fire attacks gain 10% with a partner, +5% per lost role (max 20%) outside the fire. Burning, Volcanic and Superheated add 10%. The first damaging hit each turn in sun grants one extra Obsession. Void Mega also gets this bonus on New World. Hitting an already burned foe during The Great Fire prevents its solo self-damage that turn.",
 				"shortDesc": "Dark Aura + Agony Flame + World in Ashes. Sun speeds up Obsession.",
 				"rating": 4.5,
 				"flags": {},
@@ -45821,7 +45720,7 @@
 				"name": "Merchant of Death",
 				"num": 33987,
 				"gen": 9,
-				"desc": "Frisk. Once per entry, Oil Delivery marks the first foe to survive a hit. A teammate’s next hit deals 25% more damage and restores 1/8 of that teammate’s max HP. The mark ends if the foe switches. Last Wish oils all active foes. Fallen Smile boosts Normal attacks by 10% with a different role, plus 5% per lost role (max 20%). Burning, Volcanic and Superheated add 10 percentage points, even solo. In doubles, two different active roles hitting the same foe boost the second hit by 15% and heal both by 1/16 once per turn. Three roles unlock shared perks and one Last Wish per lost role. Last Smile cures the last survivor, heals half and raises its higher offense.",
+				"desc": "Frisk. Once per entry, Oil Delivery marks the first foe to survive a hit. A teammate’s next hit deals 25% more damage and restores 1/8 of that teammate’s max HP. The mark ends if the foe switches. Delivering or consuming Oil builds Obsession. Fire oils each foe once. Last Wish oils all active foes. Fallen Smile: two different roles share six Obsession. Focus one foe in doubles or switch roles after a hit for +1 each per turn. Each loss adds two. Each lost role grants one wish. 1: heal 1/8. 2: burned, Hunted or oiled foes deal 10% less. 3: ignore their defensive boosts. 4: drain 1/8. 5: survive one lethal attack at 1 HP, shared. 6: Great Fire gives +20% damage for four turns. World in Ashes, Bloodstained Smile and Witchbeast Tamer together earn +1 per turn for burning or critting a Hunted foe. All six roles can rekindle it once for two turns at three more charges. With three roles, the final survivor heals half, cures status, raises its higher offense and lights or extends the fire by one turn. Normal attacks gain 10% with a partner, +5% per lost role (max 20%) outside the fire. Burning, Volcanic and Superheated add 10%.",
 				"shortDesc": "Frisk. Once per entry, mark a foe. An ally’s next hit deals 25% more and heals the ally by 1/8.",
 				"rating": 3.5,
 				"flags": {},
@@ -46671,7 +46570,7 @@
 				"name": "Omen Edge",
 				"num": 10102,
 				"gen": 9,
-				"desc": "Sharpness boosts slicing moves by 1.5x outside Cold Eclipse. Disaster Call: Bites, slices and Razor Wind target the lower defense. Razor Wind skips its first charge per entry and still sets Tailwind. Absol uses its higher offense and gets STAB. Two bites, slices or Razor Wind hits ready Ill Omen. The next one applies Embargo for two turns and schedules a 60-power Steel hit of the same category at the end of the next turn. Switching banks progress. A KO or occupied slot saves the charge. Fainting strengthens its pending omen to a 140-power physical Doom Desire, schedules one in empty opposing slots and delays other future attacks by two turns. Bloodstained Smile: Super Luck. Night Slash becomes Crimson Carve. Slices without existing drain heal 1/4 of damage, or 1/3 on critical hits. Ignores positive Defense stages against foes below half HP. Once per battle, surviving below 1/4 HP activates Cursed Doll, curing status, restoring 50% max HP and guaranteeing the next slicing crit. Slices bypass Reflect against Hunted foes. With three roles, members drain 1/8 against foes below half HP. Last Wish guarantees the next family critical hit. Fallen Smile boosts slicing attacks by 10% with a different role, plus 5% per lost role (max 20%). Burning, Volcanic and Superheated add 10 percentage points, even solo. In doubles, two different active roles hitting the same foe boost the second hit by 15% and heal both by 1/16 once per turn. Three roles unlock shared perks and one Last Wish per lost role. Last Smile cures the last survivor, heals half and raises its higher offense.",
+				"desc": "Sharpness boosts slicing moves by 1.5x outside Cold Eclipse. Disaster Call: Bites, slices and Razor Wind target the lower defense. Razor Wind skips its first charge per entry and still sets Tailwind. Absol uses its higher offense and gets STAB. Two bites, slices or Razor Wind hits ready Ill Omen. The next one applies Embargo for two turns and schedules a 60-power Steel hit of the same category at the end of the next turn. Switching banks progress. A KO or occupied slot saves the charge. Fainting strengthens its pending omen to a 140-power physical Doom Desire, schedules one in empty opposing slots and delays other future attacks by two turns. Bloodstained Smile: Super Luck. Night Slash becomes Crimson Carve. Slices without existing drain heal 1/4 of damage, or 1/3 on critical hits. Ignores positive Defense stages against foes below half HP. Once per battle, surviving below 1/4 HP activates Cursed Doll, curing status, restoring 50% max HP and guaranteeing the next slicing crit. Slices bypass Reflect against Hunted foes. Crits or hitting foes below half build Obsession. Fire raises critical-hit ratio by one. Last Wish guarantees the next family critical hit. Fallen Smile: two different roles share six Obsession. Focus one foe in doubles or switch roles after a hit for +1 each per turn. Each loss adds two. Each lost role grants one wish. 1: heal 1/8. 2: burned, Hunted or oiled foes deal 10% less. 3: ignore their defensive boosts. 4: drain 1/8. 5: survive one lethal attack at 1 HP, shared. 6: Great Fire gives +20% damage for four turns. World in Ashes, Bloodstained Smile and Witchbeast Tamer together earn +1 per turn for burning or critting a Hunted foe. All six roles can rekindle it once for two turns at three more charges. With three roles, the final survivor heals half, cures status, raises its higher offense and lights or extends the fire by one turn. Slicing attacks gain 10% with a partner, +5% per lost role (max 20%) outside the fire. Burning, Volcanic and Superheated add 10%.",
 				"shortDesc": "Sharpness + Disaster Call + Bloodstained Smile. Razor Wind, bites and slices build Ill Omen.",
 				"rating": 4,
 				"flags": {
@@ -47456,7 +47355,7 @@
 				"name": "Predestined End",
 				"num": 34205,
 				"gen": 9,
-				"desc": "Magician. Once per foe per entry, take 30% less from its repeated attack. Your next damaging hit against that foe becomes super effective if neutral. Future Sight becomes Written Fate. With three roles, repeats deal 15% less to members. Last Wish disables the KO move for three turns. Fallen Smile boosts Psychic attacks by 10% with a different role, plus 5% per lost role (max 20%). Burning, Volcanic and Superheated add 10 percentage points, even solo. In doubles, two different active roles hitting the same foe boost the second hit by 15% and heal both by 1/16 once per turn. Three roles unlock shared perks and one Last Wish per lost role. Last Smile cures the last survivor, heals half and raises its higher offense.",
+				"desc": "Magician. Once per foe per entry, take 30% less from its repeated attack. Your next damaging hit against that foe becomes super effective if neutral. Future Sight becomes Written Fate. Predictions and Written Fate hits build Obsession. During the fire, repeated attacks deal 30% less. Last Wish disables the KO move for three turns. Fallen Smile: two different roles share six Obsession. Focus one foe in doubles or switch roles after a hit for +1 each per turn. Each loss adds two. Each lost role grants one wish. 1: heal 1/8. 2: burned, Hunted or oiled foes deal 10% less. 3: ignore their defensive boosts. 4: drain 1/8. 5: survive one lethal attack at 1 HP, shared. 6: Great Fire gives +20% damage for four turns. World in Ashes, Bloodstained Smile and Witchbeast Tamer together earn +1 per turn for burning or critting a Hunted foe. All six roles can rekindle it once for two turns at three more charges. With three roles, the final survivor heals half, cures status, raises its higher offense and lights or extends the fire by one turn. Psychic attacks gain 10% with a partner, +5% per lost role (max 20%) outside the fire. Burning, Volcanic and Superheated add 10%.",
 				"shortDesc": "Magician. Punishes a repeated attack once per foe per entry. Future Sight becomes Written Fate.",
 				"rating": 4,
 				"flags": {},
@@ -49966,7 +49865,7 @@
 				"name": "Sirius",
 				"num": 10404,
 				"gen": 9,
-				"desc": "Combines Whiplash, Venam's Strike and Bloodstained Smile. Mega Seviper turns Poison Fang into Drake Fang, an 85-power Dragon bite with separate 30% bad poison and 10% flinch chances. Drake Fang gains Venam's Strike's Steel matchup, healing and Heal Block. Bloodstained Smile: Super Luck. Night Slash becomes Crimson Carve. Slices without existing drain heal 1/4 of damage, or 1/3 on critical hits. Ignores positive Defense stages against foes below half HP. Once per battle, surviving below 1/4 HP activates Cursed Doll, curing status, restoring 50% max HP and guaranteeing the next slicing crit. Slices bypass Reflect against Hunted foes. With three roles, members drain 1/8 against foes below half HP. Last Wish guarantees the next family critical hit. Fallen Smile boosts slicing attacks by 10% with a different role, plus 5% per lost role (max 20%). Burning, Volcanic and Superheated add 10 percentage points, even solo. In doubles, two different active roles hitting the same foe boost the second hit by 15% and heal both by 1/16 once per turn. Three roles unlock shared perks and one Last Wish per lost role. Last Smile cures the last survivor, heals half and raises its higher offense.",
+				"desc": "Combines Whiplash, Venam's Strike and Bloodstained Smile. Mega Seviper turns Poison Fang into Drake Fang, an 85-power Dragon bite with separate 30% bad poison and 10% flinch chances. Drake Fang gains Venam's Strike's Steel matchup, healing and Heal Block. Bloodstained Smile: Super Luck. Night Slash becomes Crimson Carve. Slices without existing drain heal 1/4 of damage, or 1/3 on critical hits. Ignores positive Defense stages against foes below half HP. Once per battle, surviving below 1/4 HP activates Cursed Doll, curing status, restoring 50% max HP and guaranteeing the next slicing crit. Slices bypass Reflect against Hunted foes. Crits or hitting foes below half build Obsession. Fire raises critical-hit ratio by one. Last Wish guarantees the next family critical hit. Fallen Smile: two different roles share six Obsession. Focus one foe in doubles or switch roles after a hit for +1 each per turn. Each loss adds two. Each lost role grants one wish. 1: heal 1/8. 2: burned, Hunted or oiled foes deal 10% less. 3: ignore their defensive boosts. 4: drain 1/8. 5: survive one lethal attack at 1 HP, shared. 6: Great Fire gives +20% damage for four turns. World in Ashes, Bloodstained Smile and Witchbeast Tamer together earn +1 per turn for burning or critting a Hunted foe. All six roles can rekindle it once for two turns at three more charges. With three roles, the final survivor heals half, cures status, raises its higher offense and lights or extends the fire by one turn. Slicing attacks gain 10% with a partner, +5% per lost role (max 20%) outside the fire. Burning, Volcanic and Superheated add 10%.",
 				"shortDesc": "Whiplash, Venam’s Strike and Bloodstained Smile. Poison Fang becomes Drake Fang.",
 				"rating": 5,
 				"flags": {
@@ -50340,7 +50239,7 @@
 				"name": "Soul Cremation",
 				"num": 11259,
 				"gen": 9,
-				"desc": "Absorbs Fire for a 1.5x Fire boost. Direct Fire and Ghost hits drain 1/3 of damage dealt, capped at 1/6 max HP per turn, and block healing through the following turn. Moves with their own drain keep it. Contact has a 30% burn chance (60% on Volcanic). Cold Eclipse disables contact burns and Fire absorption. Once per turn, a Ghost hit lowers a burned foe's Sp. Def by 1. If a foe takes burn damage, a separate heal restores 1/8 max HP at turn end. Mega Chandelure's Fire and Ghost attacks bypass Soul Fire's absorption. World in Ashes: Infiltrator. Will-O-Wisp becomes Capital Ablaze. Gain one Obsession per foe damaged per move and one per foe burned. Switching banks charges. First heals 1/8 HP, second reduces attack damage by 25%. Third starts The Great Fire once for three turns. It and Capital Ablaze ignite Flower Garden at stage 3+ unless rain or Water Sport prevents it. Fire moves gain STAB and 30% power, attacks ignore positive defenses. Each turn foes lose 1/16 HP (1/8 if burned). Cannot heal except through Last Smile and loses 1/16 HP. The fire persists through switches and KOs. Ignition removes one opposing Revision. Perfect Outcome shortens the fire by one turn. Members hit 20% harder, burned foes cannot heal and Hunted foes cannot boost. Hits have a 20% chance to burn a Hunted foe. Family burns, Oil use, Hunted KOs and family losses grant Obsession. With three roles, members hit burned foes 15% harder. Last Wish burns the attacker and boosts the next family hit by 30%. Fallen Smile boosts Fire attacks by 10% with a different role, plus 5% per lost role (max 20%). Burning, Volcanic and Superheated add 10 percentage points, even solo. In doubles, two different active roles hitting the same foe boost the second hit by 15% and heal both by 1/16 once per turn. Three roles unlock shared perks and one Last Wish per lost role. Last Smile cures the last survivor, heals half and raises its higher offense.",
+				"desc": "Absorbs Fire for a 1.5x Fire boost. Direct Fire and Ghost hits drain 1/3 of damage dealt, capped at 1/6 max HP per turn, and block healing through the following turn. Moves with their own drain keep it. Contact has a 30% burn chance (60% on Volcanic). Cold Eclipse disables contact burns and Fire absorption. Once per turn, a Ghost hit lowers a burned foe's Sp. Def by 1. If a foe takes burn damage, a separate heal restores 1/8 max HP at turn end. Mega Chandelure's Fire and Ghost attacks bypass Soul Fire's absorption. World in Ashes: Infiltrator. Will-O-Wisp becomes Capital Ablaze. Each foe hit or burned builds Obsession. In a family, Great Fire gives attacks a 30% burn chance. Last Wish burns the attacker and powers the next hit by 30%. Solo: three charges heal 1/8, then guard 25%, then ignite. Solo fire gives Fire STAB and +30% power, ignores positive defenses, blocks recovery and costs 1/16 HP per turn. Both fires damage foes each turn (1/16, or 1/8 if burned) and ignite Flower Garden at stage 3+ unless rain or Water Sport protects it. Fallen Smile: two different roles share six Obsession. Focus one foe in doubles or switch roles after a hit for +1 each per turn. Each loss adds two. Each lost role grants one wish. 1: heal 1/8. 2: burned, Hunted or oiled foes deal 10% less. 3: ignore their defensive boosts. 4: drain 1/8. 5: survive one lethal attack at 1 HP, shared. 6: Great Fire gives +20% damage for four turns. World in Ashes, Bloodstained Smile and Witchbeast Tamer together earn +1 per turn for burning or critting a Hunted foe. All six roles can rekindle it once for two turns at three more charges. With three roles, the final survivor heals half, cures status, raises its higher offense and lights or extends the fire by one turn. Fire attacks gain 10% with a partner, +5% per lost role (max 20%) outside the fire. Burning, Volcanic and Superheated add 10%.",
 				"shortDesc": "Soul Siphon + Flame Body + World in Ashes.",
 				"rating": 5,
 				"flags": {
@@ -53403,7 +53302,7 @@
 				"name": "Witchbeast Tamer",
 				"num": 33986,
 				"gen": 9,
-				"desc": "Pressure lowers opposing defenses on entry and drains extra PP. Unnerve. Beat Up becomes Witchbeast Parade. Hunts the first foe damaged until it faints, even across switches. Deal 20% more and take 20% less against it. Feeding Frenzy counts each foe damaged per attack. First heals 1/8 HP. Second weakens the hunted foe’s next attack by 40%. Next damaging move adds one 50-power adaptive Dark strike. Guiltylowe clears stat drops and heals 1/4 HP on the first KO of a Hunted foe per entry. Switching banks progress. With three roles, members hit Hunted foes 15% harder. Last Wish permanently Hunts the attacker. Fallen Smile boosts Dark attacks by 10% with a different role, plus 5% per lost role (max 20%). Burning, Volcanic and Superheated add 10 percentage points, even solo. In doubles, two different active roles hitting the same foe boost the second hit by 15% and heal both by 1/16 once per turn. Three roles unlock shared perks and one Last Wish per lost role. Last Smile cures the last survivor, heals half and raises its higher offense.",
+				"desc": "Pressure lowers opposing defenses on entry and drains extra PP. Unnerve. Beat Up becomes Witchbeast Parade. Hunts the first foe damaged until it faints, even across switches. Deal 20% more and take 20% less against it. Feeding Frenzy counts each foe damaged per attack. First heals 1/8 HP. Second weakens the hunted foe’s next attack by 40%. Next damaging move adds one 50-power adaptive Dark strike. Guiltylowe clears stat drops and heals 1/4 HP on the first KO of a Hunted foe per entry. Switching banks progress. Marking or hitting Hunted foes builds Obsession. Fire Hunts all foes. Last Wish permanently Hunts the attacker. Fallen Smile: two different roles share six Obsession. Focus one foe in doubles or switch roles after a hit for +1 each per turn. Each loss adds two. Each lost role grants one wish. 1: heal 1/8. 2: burned, Hunted or oiled foes deal 10% less. 3: ignore their defensive boosts. 4: drain 1/8. 5: survive one lethal attack at 1 HP, shared. 6: Great Fire gives +20% damage for four turns. World in Ashes, Bloodstained Smile and Witchbeast Tamer together earn +1 per turn for burning or critting a Hunted foe. All six roles can rekindle it once for two turns at three more charges. With three roles, the final survivor heals half, cures status, raises its higher offense and lights or extends the fire by one turn. Dark attacks gain 10% with a partner, +5% per lost role (max 20%) outside the fire. Burning, Volcanic and Superheated add 10%.",
 				"shortDesc": "Pressure + Unnerve. Hunts one foe for 20% more damage dealt and 20% less taken.",
 				"rating": 4,
 				"flags": {},
@@ -53513,8 +53412,8 @@
 				"name": "World in Ashes",
 				"num": 33984,
 				"gen": 9,
-				"desc": "Infiltrator. Will-O-Wisp becomes Capital Ablaze. Gain one Obsession per foe damaged per move and one per foe burned. Switching banks charges. First heals 1/8 HP, second reduces attack damage by 25%. Third starts The Great Fire once for three turns. It and Capital Ablaze ignite Flower Garden at stage 3+ unless rain or Water Sport prevents it. Fire moves gain STAB and 30% power, attacks ignore positive defenses. Each turn foes lose 1/16 HP (1/8 if burned). Cannot heal except through Last Smile and loses 1/16 HP. The fire persists through switches and KOs. Ignition removes one opposing Revision. Perfect Outcome shortens the fire by one turn. Members hit 20% harder, burned foes cannot heal and Hunted foes cannot boost. Hits have a 20% chance to burn a Hunted foe. Family burns, Oil use, Hunted KOs and family losses grant Obsession. With three roles, members hit burned foes 15% harder. Last Wish burns the attacker and boosts the next family hit by 30%. Fallen Smile boosts Fire attacks by 10% with a different role, plus 5% per lost role (max 20%). Burning, Volcanic and Superheated add 10 percentage points, even solo. In doubles, two different active roles hitting the same foe boost the second hit by 15% and heal both by 1/16 once per turn. Three roles unlock shared perks and one Last Wish per lost role. Last Smile cures the last survivor, heals half and raises its higher offense.",
-				"shortDesc": "Infiltrator. Hits and burns build Obsession. Will-O-Wisp becomes Capital Ablaze.",
+				"desc": "Infiltrator. Will-O-Wisp becomes Capital Ablaze. Each foe hit or burned builds Obsession. In a family, Great Fire gives attacks a 30% burn chance. Last Wish burns the attacker and powers the next hit by 30%. Solo: three charges heal 1/8, then guard 25%, then ignite. Solo fire gives Fire STAB and +30% power, ignores positive defenses, blocks recovery and costs 1/16 HP per turn. Both fires damage foes each turn (1/16, or 1/8 if burned) and ignite Flower Garden at stage 3+ unless rain or Water Sport protects it. Fallen Smile: two different roles share six Obsession. Focus one foe in doubles or switch roles after a hit for +1 each per turn. Each loss adds two. Each lost role grants one wish. 1: heal 1/8. 2: burned, Hunted or oiled foes deal 10% less. 3: ignore their defensive boosts. 4: drain 1/8. 5: survive one lethal attack at 1 HP, shared. 6: Great Fire gives +20% damage for four turns. World in Ashes, Bloodstained Smile and Witchbeast Tamer together earn +1 per turn for burning or critting a Hunted foe. All six roles can rekindle it once for two turns at three more charges. With three roles, the final survivor heals half, cures status, raises its higher offense and lights or extends the fire by one turn. Fire attacks gain 10% with a partner, +5% per lost role (max 20%) outside the fire. Burning, Volcanic and Superheated add 10%.",
+				"shortDesc": "Infiltrator. Will-O-Wisp becomes Capital Ablaze. Ignite at 3 solo or 6 shared Obsession.",
 				"rating": 4,
 				"flags": {},
 				"isNonstandard": null
@@ -96278,6 +96177,32 @@
 			]
 		},
 		"abilityGuides": {
+			"worldinashes": {
+				"summary": "Infiltrator. Hits and burns charge Great Fire. Will-O-Wisp becomes Capital Ablaze.",
+				"points": [
+					"♦ Obsession 0/6 → Great Fire · 4. Six roles can rekindle once at 3 charges.",
+					"Each foe hit and each burn adds one. Ignite for 3 turns at 3 solo charges or 4 turns at 6 shared charges.",
+					"Six roles can rekindle the fire for 2 turns. Earn 3 more charges after it ends."
+				]
+			},
+			"bloodstainedsmile": {
+				"summary": "Super Luck. Slices heal. Crits and hits on foes below half HP build Obsession.",
+				"points": [
+					"♦ Obsession 0/6 → Great Fire · 4. Six roles can rekindle once at 3 charges."
+				]
+			},
+			"witchbeasttamer": {
+				"summary": "Unnerve and Pressure. Hunt the first foe hit. Marking or hitting it builds Obsession.",
+				"points": [
+					"♦ Obsession 0/6 → Great Fire · 4. Six roles can rekindle once at 3 charges."
+				]
+			},
+			"merchantofdeath": {
+				"summary": "Frisk. Oil empowers an ally’s next hit. Delivering and spending Oil build Obsession.",
+				"points": [
+					"♦ Obsession 0/6 → Great Fire · 4. Six roles can rekindle once at 3 charges."
+				]
+			},
 			"perfectconstruction": {
 				"summary": "Armor blocks crits and reduces damage by 20% until two foes are hit.",
 				"points": [
@@ -96305,12 +96230,14 @@
 			"falsememories": {
 				"summary": "Natural Cure, Water STAB and a one-time team heal when a Fallen Smile ally faints.",
 				"points": [
+					"♦ Obsession 0/6 → Great Fire · 4. Six roles can rekindle once at 3 charges.",
 					"Heal Pulse becomes Mercy’s Debt. Heal an ally by half or drain ⅛ from a foe and block healing for three turns."
 				]
 			},
 			"predestinedend": {
 				"summary": "Magician. Once per foe per entry, a repeated attack deals 30% less and primes a counter.",
 				"points": [
+					"♦ Obsession 0/6 → Great Fire · 4. Six roles can rekindle once at 3 charges.",
 					"Your next neutral hit against that foe becomes super effective. Written Fate bypasses screens and Substitute on burned foes."
 				]
 			},
@@ -96502,17 +96429,23 @@
 			"froststalker": {
 				"summary": "Feeding Frenzy adds a 50-power adaptive Dark hit that blocks healing for 3 turns.",
 				"points": [
+					"♦ Obsession 0/6 → Great Fire · 4. Six roles can rekindle once at 3 charges.",
 					"Each foe damaged adds one charge per move. Build two charges. The next damaging move triggers Feeding Frenzy."
 				]
 			},
 			"hellfireeclipse": {
-				"summary": "Sun speeds up Obsession. Hitting burned foes prevents Great Fire self-damage that turn.",
+				"summary": "Sun speeds up Obsession. Great Fire starts at 3 solo charges or 6 shared charges.",
 				"points": [
+					"♦ Obsession 0/6 → Great Fire · 4. Six roles can rekindle once at 3 charges.",
+					"Three solo charges or six shared charges ignite The Great Fire.",
 					"Get one extra charge per turn on a hit in sun. Void Mega also gets this bonus on New World."
 				]
 			},
 			"soulcremation": {
-				"summary": "Fire and Ghost hits drain HP and block healing. Burns build Obsession."
+				"summary": "Fire and Ghost hits drain HP and block healing. Burns build Obsession.",
+				"points": [
+					"♦ Obsession 0/6 → Great Fire · 4. Six roles can rekindle once at 3 charges."
+				]
 			},
 			"voidcraft": {
 				"summary": "Gains Fairy STAB. Ghost and Fairy hits charge Witch Moon to block healing."

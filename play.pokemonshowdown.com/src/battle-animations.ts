@@ -2050,6 +2050,55 @@ function revisionBadge(stage: number, pokemon?: Pokemon) {
 	const icon = active?.paradiseguard ? '⬟' : active?.forbiddenknowledgeready ? '◈' : '✎';
 	return pressureBadge('mind', icon, stage + '/5', help.join(' ').trim(), ready, next);
 }
+const smileTriggers: Record<string, string> = {
+	pride: 'Damage or burn foes. Each foe hit counts once per move.',
+	smile: 'Land a critical hit or hit a foe below half HP.',
+	tamer: 'Mark a foe or damage a Hunted foe.',
+	merchant: 'Deliver Oil or have an ally use it.',
+	healer: 'Heal or cure a family member.',
+	oracle: 'Predict a repeat or land Written Fate.',
+};
+const smileInheritance: Record<string, string> = {
+	pride: '30% burn chance', smile: '+1 crit stage', tamer: 'All foes Hunted',
+	merchant: 'First hit on each oiled foe +25%', healer: 'Recover 1/8 each turn', oracle: 'Repeats deal 30% less',
+};
+const smileNext = [
+	'Heal every member by 1/8.', 'Take 10% less from marked foes.', 'Ignore positive defenses on marked foes.',
+	'Drain 1/8 of damage.', 'Survive one lethal attack at 1 HP.', 'Ignite The Great Fire for 4 turns.',
+];
+function smileBadge(state: Record<string, string>) {
+	const n = Math.max(0, Math.min(6, Math.floor(Number(state.count) || 0)));
+	const turns = Math.max(0, Math.min(5, Math.floor(Number(state.turns) || 0)));
+	const extra = Number(state.rekindle);
+	const rekindling = !turns && extra >= 0 && extra < 3;
+	const last = state.last === '1';
+	const guard = state.guard === '1';
+	const spent = state.spent === '1';
+	if (spent && !turns && !rekindling && !guard && !last) return '';
+	const label = turns ? 'Great Fire · ' + turns : rekindling ? 'Rekindle ' + extra + '/3' :
+		last ? 'Last Smile' : spent ? 'Hold on' : 'Obsession ' + n + '/6';
+	const lines: string[] = [];
+	if (last) lines.push('Last Smile triggered. Cured status, healed half and raised the higher offense.');
+	if (guard) lines.push('One shared save left. Survive a lethal attack at 1 HP.');
+	if (turns) {
+		lines.push('Family hits deal 20% more. Foes lose 1/16 each turn. Burned foes lose 1/8 and cannot heal. Hunted foes cannot boost.');
+		lines.push((state.roles || '').split(',').filter(key => Object.prototype.hasOwnProperty.call(smileInheritance, key))
+			.map(key => smileInheritance[key]).join(' · '));
+	} else if (!spent || rekindling) {
+		lines.push(smileTriggers[state.role] || '', 'Focus one foe together or switch roles after a hit for +1 each per turn. Losing a member gives +2.');
+		if (state.trio === '1') lines.push('Trio bonus. Burn or critically hit a Hunted foe for +1 once per turn.');
+	} else {
+		lines.push('The Great Fire has ended. It cannot restart.');
+	}
+	if (state.full === '1' && extra < 0) lines.push('All six roles. After the fire, earn 3 more charges to ignite it once more for 2 turns.');
+	if (n >= 2) {
+		lines.push('Burned, Hunted or oiled foes deal 10% less.' + (n >= 3 ? ' Ignore their defensive boosts.' : ''));
+	}
+	if (n >= 4) lines.push('Drain 1/8 of damage.');
+	return pressureBadge('forge', turns ? '♨' : '♦', label, lines.join(' '), !!turns || guard,
+		rekindling ? 'At 3 — one final 2-turn fire.' : !spent && n < 6 ? 'Next — ' + smileNext[n] : 'Fallen Smile');
+}
+
 const greatFireHelp = 'For 3 turns, Fallen Smile deals 20% more. Burned foes cannot heal. Hunted foes cannot boost. ' +
 	'The fire persists through switches and KOs. ';
 
@@ -2514,7 +2563,7 @@ export class PokemonSprite extends Sprite {
 		freezeframe: pressureBadge('shadow', '◫', 'Framed',
 			'Half Speed through the end of the next turn. The next opposing hit deals 25% more damage and breaks the frame. You can still act or switch.'),
 		obsessioncharge: pressureBadge('forge', '♦', 'Obsession 1/3',
-			'Hits, family burns, Oil use, Hunted KOs and family losses build Obsession. Three charges start Great Fire.',
+			'Solo. Each foe hit or burned builds Obsession. Three charges start Great Fire.',
 			false, 'Next charge reduces incoming attack damage by 25%.'),
 		obsessionguard: pressureBadge('forge', '♦', 'Obsession 2/3',
 			'Takes 25% less attack damage. One more charge ignites The Great Fire.',
@@ -2535,9 +2584,9 @@ export class PokemonSprite extends Sprite {
 			'For 3 turns, Final Cut’s next hit ignores defensive boosts, gains 30% power and heals 1/8 HP. Curtain Fall clears the highest boosted stat.'),
 		oildelivery: pressureBadge('forge', '◈', 'Oil Delivery',
 			'The merchant’s teammate deals 25% more damage on the next hit and heals 1/8 max HP. ' +
-			'Ends when the marked foe switches.', false, '', true),
+			'Great Fire Oil instead boosts the first family hit by 25% without healing. Switching clears Oil.', false, '', true),
 		dollrevenge: pressureBadge('forge', '✦', 'Cursed Doll', 'Next slicing hit will be critical.', true),
-		hunted: pressureBadge('forge', '◎', 'Hunted', 'During Great Fire, this foe cannot boost. The Tamer deals 20% more and takes 20% less. Its first Hunted KO per entry clears drops and heals 1/4 HP.'),
+		hunted: pressureBadge('forge', '◎', 'Hunted', 'Cannot boost during Great Fire. The Tamer deals 20% more and takes 20% less against its personal target.'),
 		packfear: pressureBadge('forge', '▼', 'Pack Fear', 'Next attack deals 40% less damage.'),
 		frenzycharge: pressureBadge('forge', '◆', 'Frenzy 1/2', 'Each foe damaged adds one charge.',
 			false, 'Next charge weakens the Hunted foe’s next attack by 40%.'),
@@ -3658,6 +3707,7 @@ export class PokemonSprite extends Sprite {
 	}
 
 	private static getEffectTag(id: string, pokemon?: Pokemon) {
+		if (id === 'fallensmile') return smileBadge(pokemon?.volatiles?.fallensmile?.[1] || {});
 		if (id === 'borrowedvoices') return voiceBadge(pokemon?.volatiles?.borrowedvoices?.[1] || {});
 		const stage = revisionStages.indexOf(id) + 1;
 		if (stage) return revisionBadge(stage, pokemon);
@@ -3683,7 +3733,7 @@ export class PokemonSprite extends Sprite {
 				const guard = id === 'obsessionguard';
 				const field = species === 'houndoomvoidmega' ? 'sun or New World' : 'sun';
 				return pressureBadge('forge', '♦', guard ? 'Obsession 2/3' : 'Obsession 1/3',
-					'Hits, burns, Oil use, Hunted KOs and family losses build Obsession. One extra per turn on a hit in ' + field + '.', false,
+					'Solo. Each foe hit or burned builds Obsession. One extra per turn on a hit in ' + field + '.', false,
 					guard ? 'Take 25% less damage. Next charge starts The Great Fire for 3 turns.' :
 						'Next charge reduces incoming attack damage by 25%.');
 			}
