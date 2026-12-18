@@ -39,7 +39,7 @@ describe('New Mega meters and mirrored techniques', () => {
 		});
 	}
 	it('shows Limitless on both Megas and in Wyrdeer’s event slot only', () => {
-		assert.equal(Dex.species.get('wyrdeer').abilities.S, 'Limitless');
+		assert.equal(Dex.species.get('wyrdeer').abilities.H, 'Limitless');
 		assert.equal(Dex.species.get('metagross').abilities[0], 'Convergence');
 		assert.equal(Dex.species.get('lucario').abilities[1], 'Convergence');
 		assert(!Dex.getAbilityEffects('convergence').has('limitless'));

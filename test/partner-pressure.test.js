@@ -111,9 +111,9 @@ describe('Partner Pressure previews and badges', () => {
 		for (const [ability, users, effect] of [
 			['Memory Feast', ['guzzlord'], /disable.*1\/8/i],
 			['Shared Anguish', ['annihilape', 'wobbuffet'], /1\/3.*1\/8/],
-			['Mutable Flesh', ['milotic', 'zoroark'], /1\/4.*half damage/],
+			['Mutable Flesh', ['zoroark'], /1\/4.*half damage/],
 		]) {
-			for (const user of users) assert.equal(dex.species.get(user).abilities[user === 'guzzlord' ? '0' : 'S'], ability);
+			for (const user of users) assert.equal(dex.species.get(user).abilities[{guzzlord: '0', annihilape: '0', wobbuffet: 'H', zoroark: '1'}[user]], ability);
 			assert.match(dex.abilities.get(ability).desc, effect);
 		}
 	});
@@ -141,9 +141,17 @@ describe('Partner Pressure previews and badges', () => {
 		}
 		assert(dex.getAbilityEffects('argentdevotion').has('spiritknight'));
 		assert(dex.getAbilityEffects('auroradomain').has('frozenpromise'));
-		for (const id of ['ceruledge', 'leavanny', 'doublade']) assert.equal(dex.species.get(id).abilities[id === 'doublade' ? '1' : 'S'], 'Spirit Knight');
-		for (const id of ['ninetalesalola', 'aurorus', 'frosmoth']) assert.equal(dex.species.get(id).abilities.S, 'Frozen Promise');
+		for (const id of ['ceruledge', 'leavanny', 'doublade']) assert.equal(dex.species.get(id).abilities[id === 'doublade' ? '1' : id === 'ceruledge' ? 'H' : '0'], 'Spirit Knight');
+		for (const id of ['ninetalesalola', 'aurorus', 'frosmoth']) {
+			assert.equal(dex.species.get(id).abilities[id === 'aurorus' ? 1 : 0], 'Frozen Promise');
+		}
+		assert.equal(dex.species.get('froslass').abilities[1], 'Cursed Body');
 		assert.equal(dex.species.get('froslass').abilities.H, 'Frozen Promise');
+	});
+	it('explains Holy Cow in battle and shows the banked Sanctuary meter', () => {
+		assert.match(sprite.getEffectTag('sanctuarycharge'), /Sanctuary 1\/2.*Ready Holy Field/);
+		assert.match(sprite.getEffectTag('sanctuaryready'), /Sanctuary ready.*Holy Field for 5 turns/);
+		assert.match(dex.getBankedPressureLabel({ability: 'Holy Cow', bankedPressure: 1}), /Sanctuary 1\/2/);
 	});
 	it('explains Counter Battery and shows the two granted effects together', () => {
 		assert.match(dex.abilities.get('heavyartillery').desc, /Counter Battery: Once per entry/);

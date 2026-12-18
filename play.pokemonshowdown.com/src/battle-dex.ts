@@ -86711,10 +86711,9 @@ for (const [id, update] of Object.entries({
 	},
 	"absol": {
 		"abilities": {
-			"0": "Pressure",
+			"0": "Bloodstained Smile",
 			"1": "Disaster Call",
 			"H": "Magic Bounce",
-			"S": "Bloodstained Smile",
 		},
 		"baseStats": {
 			"hp": 65,
@@ -86798,9 +86797,8 @@ for (const [id, update] of Object.entries({
 	"accelgor": {
 		"abilities": {
 			"0": "Silk Shuriken",
-			"1": "Hidden Scroll",
+			"1": "Radiant Malice",
 			"H": "Unburden",
-			"S": "Radiant Malice",
 		},
 		"baseStats": {
 			"hp": 90,
@@ -87341,10 +87339,9 @@ for (const [id, update] of Object.entries({
 	},
 	"altaria": {
 		"abilities": {
-			"0": "Aroma Veil",
+			"0": "Echo Fiend",
 			"1": "Fluffy",
 			"H": "Cloud Nine",
-			"S": "Echo Fiend",
 		},
 		"baseStats": {
 			"hp": 85,
@@ -87539,10 +87536,9 @@ for (const [id, update] of Object.entries({
 	},
 	"annihilape": {
 		"abilities": {
-			"0": "Unbound Spirit",
+			"0": "Shared Anguish",
 			"1": "Raging Heart",
 			"H": "Defiant",
-			"S": "Shared Anguish",
 		},
 		"baseStats": {
 			"hp": 110,
@@ -88536,8 +88532,7 @@ for (const [id, update] of Object.entries({
 		"abilities": {
 			"0": "Heat Reservoir",
 			"1": "Twin Cannons",
-			"H": "Weak Armor",
-			"S": "Maximum Output",
+			"H": "Maximum Output",
 		},
 		"baseStats": {
 			"hp": 85,
@@ -88687,10 +88682,9 @@ for (const [id, update] of Object.entries({
 	},
 	"audino": {
 		"abilities": {
-			"0": "Vital Signs",
+			"0": "False Memories",
 			"1": "Regenerator",
 			"H": "Triage",
-			"S": "False Memories",
 		},
 		"baseStats": {
 			"hp": 103,
@@ -88752,9 +88746,8 @@ for (const [id, update] of Object.entries({
 	"aurorus": {
 		"abilities": {
 			"0": "Refrigerate",
-			"1": "Serene Grace",
+			"1": "Frozen Promise",
 			"H": "Aurora Current",
-			"S": "Frozen Promise",
 		},
 		"baseStats": {
 			"hp": 123,
@@ -91312,8 +91305,7 @@ for (const [id, update] of Object.entries({
 		"abilities": {
 			"0": "Soul Fire",
 			"1": "Twin Blades",
-			"H": "Weak Armor",
-			"S": "Spirit Knight",
+			"H": "Spirit Knight",
 		},
 		"baseStats": {
 			"hp": 75,
@@ -91378,9 +91370,8 @@ for (const [id, update] of Object.entries({
 	"chandelure": {
 		"abilities": {
 			"0": "Soul Siphon",
-			"1": "Flame Body",
+			"1": "Soul Fire",
 			"H": "World in Ashes",
-			"S": "Soul Fire",
 		},
 		"baseStats": {
 			"hp": 80,
@@ -91696,8 +91687,7 @@ for (const [id, update] of Object.entries({
 		"abilities": {
 			"0": "Chlorophyll",
 			"1": "Everlasting Bloom",
-			"H": "Flower Veil",
-			"S": "Last Spring",
+			"H": "Last Spring",
 		},
 		"baseStats": {
 			"hp": 70,
@@ -91720,8 +91710,7 @@ for (const [id, update] of Object.entries({
 		"abilities": {
 			"0": "Chlorophyll",
 			"1": "Everlasting Bloom",
-			"H": "Flower Veil",
-			"S": "Last Spring",
+			"H": "Last Spring",
 		},
 		"baseStats": {
 			"hp": 70,
@@ -91760,10 +91749,9 @@ for (const [id, update] of Object.entries({
 	},
 	"chesnaught": {
 		"abilities": {
-			"0": "Friend Guard",
+			"0": "Hold the Line",
 			"1": "Iron Barbs",
 			"H": "Guardian Shield",
-			"S": "Hold the Line",
 		},
 		"baseStats": {
 			"hp": 88,
@@ -92343,10 +92331,9 @@ for (const [id, update] of Object.entries({
 	},
 	"clefable": {
 		"abilities": {
-			"0": "Void Promise",
+			"0": "Endless Pursuit",
 			"1": "Magic Guard",
 			"H": "Unaware",
-			"S": "Endless Pursuit",
 		},
 		"baseStats": {
 			"hp": 100,
@@ -92862,10 +92849,9 @@ for (const [id, update] of Object.entries({
 	},
 	"corviknight": {
 		"abilities": {
-			"0": "Pressure",
+			"0": "Burning Quake",
 			"1": "Skywarden",
 			"H": "Steelwing Escort",
-			"S": "Burning Quake",
 		},
 		"baseStats": {
 			"hp": 100,
@@ -93375,9 +93361,8 @@ for (const [id, update] of Object.entries({
 	"crustle": {
 		"abilities": {
 			"0": "Stonewall",
-			"1": "Layered Shell",
+			"1": "Emergency Shell",
 			"H": "Weak Armor",
-			"S": "Emergency Shell",
 		},
 		"baseStats": {
 			"hp": 85,
@@ -94059,8 +94044,7 @@ for (const [id, update] of Object.entries({
 		"abilities": {
 			"0": "Prankster",
 			"1": "Evil Santa",
-			"H": "Friend Guard",
-			"S": "Merchant of Death",
+			"H": "Merchant of Death",
 		},
 		"baseStats": {
 			"hp": 75,
@@ -95953,9 +95937,8 @@ for (const [id, update] of Object.entries({
 	"electivire": {
 		"abilities": {
 			"0": "Motor Drive",
-			"1": "Iron Fist",
+			"1": "Thunder God",
 			"H": "Dynamo Heart",
-			"S": "Thunder God",
 		},
 		"baseStats": {
 			"hp": 85,
@@ -96018,8 +96001,7 @@ for (const [id, update] of Object.entries({
 		"abilities": {
 			"0": "Noble Conduit",
 			"1": "Galvanize",
-			"H": "Flame Body",
-			"S": "Brute Force",
+			"H": "Brute Force",
 		},
 		"baseStats": {
 			"hp": 60,
@@ -96042,8 +96024,7 @@ for (const [id, update] of Object.entries({
 		"abilities": {
 			"0": "Noble Conduit",
 			"1": "Chlorophyll",
-			"H": "Overcoat",
-			"S": "Brute Force",
+			"H": "Brute Force",
 		},
 		"baseStats": {
 			"hp": 60,
@@ -96327,9 +96308,8 @@ for (const [id, update] of Object.entries({
 	"empoleon": {
 		"abilities": {
 			"0": "Competitive",
-			"1": "Imperial Legacy",
+			"1": "Hollow Hero",
 			"H": "Royal Decree",
-			"S": "Hollow Hero",
 		},
 		"baseStats": {
 			"hp": 84,
@@ -96741,9 +96721,8 @@ for (const [id, update] of Object.entries({
 	"falinks": {
 		"abilities": {
 			"0": "Battle Armor",
-			"1": "Skill Link",
+			"1": "Rear Guard",
 			"H": "Defiant",
-			"S": "Rear Guard",
 		},
 		"baseStats": {
 			"hp": 65,
@@ -97642,8 +97621,7 @@ for (const [id, update] of Object.entries({
 		"abilities": {
 			"0": "Sturdy",
 			"1": "Heatproof",
-			"H": "Ballast Plating",
-			"S": "Emergency Shell",
+			"H": "Emergency Shell",
 		},
 		"baseStats": {
 			"hp": 85,
@@ -97766,7 +97744,7 @@ for (const [id, update] of Object.entries({
 	"froslass": {
 		"abilities": {
 			"0": "Haunting Veil",
-			"1": "Ice Body",
+			"1": "Cursed Body",
 			"H": "Frozen Promise",
 			"S": "Bad Seeds",
 		},
@@ -97854,10 +97832,9 @@ for (const [id, update] of Object.entries({
 	},
 	"frosmoth": {
 		"abilities": {
-			"0": "Moonlit Wings",
+			"0": "Frozen Promise",
 			"1": "Silk Ward",
 			"H": "Ice Scales",
-			"S": "Frozen Promise",
 		},
 		"baseStats": {
 			"hp": 75,
@@ -98170,9 +98147,8 @@ for (const [id, update] of Object.entries({
 	"gallade": {
 		"abilities": {
 			"0": "Dual Wield",
-			"1": "Blade Guardian",
+			"1": "Ruptured Heaven",
 			"H": "Divine Favor",
-			"S": "Ruptured Heaven",
 		},
 		"baseStats": {
 			"hp": 75,
@@ -98194,9 +98170,8 @@ for (const [id, update] of Object.entries({
 	"galladeazzy": {
 		"abilities": {
 			"0": "Dual Wield",
-			"1": "Blade Guardian",
+			"1": "Ruptured Heaven",
 			"H": "Divine Favor",
-			"S": "Ruptured Heaven",
 		},
 		"baseStats": {
 			"hp": 75,
@@ -98435,9 +98410,8 @@ for (const [id, update] of Object.entries({
 	"gardevoir": {
 		"abilities": {
 			"0": "Trace",
-			"1": "Dream Guardian",
+			"1": "Sky Fold",
 			"H": "Void Veil",
-			"S": "Sky Fold",
 		},
 		"baseStats": {
 			"hp": 75,
@@ -99925,8 +99899,7 @@ for (const [id, update] of Object.entries({
 		"abilities": {
 			"0": "Shadow Tag",
 			"1": "Temporal Shift",
-			"H": "Astral Concord",
-			"S": "Predestined End",
+			"H": "Predestined End",
 		},
 		"baseStats": {
 			"hp": 75,
@@ -100105,9 +100078,8 @@ for (const [id, update] of Object.entries({
 	"granbull": {
 		"abilities": {
 			"0": "Loyal Guard",
-			"1": "Violent Rush",
+			"1": "Cornered Instinct",
 			"H": "Strong Jaw",
-			"S": "Cornered Instinct",
 		},
 		"baseStats": {
 			"hp": 90,
@@ -100175,9 +100147,8 @@ for (const [id, update] of Object.entries({
 	"grapploct": {
 		"abilities": {
 			"0": "Contrary",
-			"1": "Technician",
+			"1": "Turnabout",
 			"H": "Regenerator",
-			"S": "Turnabout",
 		},
 		"baseStats": {
 			"hp": 80,
@@ -100284,8 +100255,7 @@ for (const [id, update] of Object.entries({
 		"abilities": {
 			"0": "Cheek Pouch",
 			"1": "Accumulation",
-			"H": "Gluttony",
-			"S": "Merchant of Death",
+			"H": "Merchant of Death",
 		},
 		"baseStats": {
 			"hp": 120,
@@ -101460,10 +101430,9 @@ for (const [id, update] of Object.entries({
 	},
 	"hitmontop": {
 		"abilities": {
-			"0": "Contrary",
+			"0": "Hollow Hero",
 			"1": "Intimidate",
 			"H": "Cyclone Rhythm",
-			"S": "Hollow Hero",
 		},
 		"baseStats": {
 			"hp": 68,
@@ -101484,10 +101453,9 @@ for (const [id, update] of Object.entries({
 	},
 	"honchkrow": {
 		"abilities": {
-			"0": "Pressure",
+			"0": "Witchbeast Tamer",
 			"1": "Void Command",
 			"H": "Supreme Overlord",
-			"S": "Witchbeast Tamer",
 		},
 		"baseStats": {
 			"hp": 100,
@@ -101552,7 +101520,7 @@ for (const [id, update] of Object.entries({
 		"abilities": {
 			"0": "Infiltrator",
 			"1": "Ring Trick",
-			"H": "Rift Herald",
+			"S": "Rift Herald",
 		},
 		"baseStats": {
 			"hp": 80,
@@ -102058,7 +102026,6 @@ for (const [id, update] of Object.entries({
 			"0": "False Memories",
 			"1": "Friend Guard",
 			"H": "Psychic Surge",
-			"S": "Neutralization",
 		},
 		"baseStats": {
 			"hp": 70,
@@ -103785,8 +103752,7 @@ for (const [id, update] of Object.entries({
 		"abilities": {
 			"0": "Safe Harbor",
 			"1": "Ocean Lullaby",
-			"H": "Storm Memory",
-			"S": "Frozen Devotion",
+			"H": "Frozen Devotion",
 		},
 		"baseStats": {
 			"hp": 130,
@@ -103853,8 +103819,7 @@ for (const [id, update] of Object.entries({
 		"abilities": {
 			"0": "Safe Harbor",
 			"1": "Ocean Lullaby",
-			"H": "Storm Memory",
-			"S": "Frozen Devotion",
+			"H": "Frozen Devotion",
 		},
 		"baseStats": {
 			"hp": 130,
@@ -104048,10 +104013,9 @@ for (const [id, update] of Object.entries({
 	},
 	"leavanny": {
 		"abilities": {
-			"0": "Triage",
+			"0": "Spirit Knight",
 			"1": "Chlorophyll",
 			"H": "Sharpness",
-			"S": "Spirit Knight",
 		},
 		"baseStats": {
 			"hp": 75,
@@ -104094,8 +104058,7 @@ for (const [id, update] of Object.entries({
 		"abilities": {
 			"0": "Dazzling",
 			"1": "Unaware",
-			"H": "Defiant",
-			"S": "Star Platinum",
+			"H": "Star Platinum",
 		},
 		"baseStats": {
 			"hp": 85,
@@ -104884,10 +104847,9 @@ for (const [id, update] of Object.entries({
 	},
 	"luxray": {
 		"abilities": {
-			"0": "Strong Jaw",
+			"0": "Thunder God",
 			"1": "Galvanize",
 			"H": "Intimidate",
-			"S": "Thunder God",
 		},
 		"baseStats": {
 			"hp": 85,
@@ -104903,6 +104865,7 @@ for (const [id, update] of Object.entries({
 		],
 		"passives": [
 			"rivalry",
+			"strongjaw",
 		],
 		"replaceAbilities": true,
 	},
@@ -105774,10 +105737,9 @@ for (const [id, update] of Object.entries({
 	},
 	"marowak": {
 		"abilities": {
-			"0": "Mold Breaker",
+			"0": "Unconditional Love",
 			"1": "Lightning Rod",
 			"H": "Misaligned Stars",
-			"S": "Unconditional Love",
 		},
 		"baseStats": {
 			"hp": 75,
@@ -105799,9 +105761,8 @@ for (const [id, update] of Object.entries({
 	"marowakalola": {
 		"abilities": {
 			"0": "Lightning Rod",
-			"1": "Misaligned Stars",
+			"1": "Unconditional Love",
 			"H": "Soul Fire",
-			"S": "Unconditional Love",
 		},
 		"baseStats": {
 			"hp": 75,
@@ -106869,7 +106830,6 @@ for (const [id, update] of Object.entries({
 			"0": "Prism Scale",
 			"1": "Competitive",
 			"H": "Queenly Majesty",
-			"S": "Mutable Flesh",
 		},
 		"baseStats": {
 			"hp": 95,
@@ -106958,10 +106918,9 @@ for (const [id, update] of Object.entries({
 	},
 	"miltank": {
 		"abilities": {
-			"0": "Thick Fat",
+			"0": "Holy Cow",
 			"1": "Scrappy",
 			"H": "Sap Sipper",
-			"S": "Holy Cow",
 		},
 		"baseStats": {
 			"hp": 98,
@@ -107666,9 +107625,8 @@ for (const [id, update] of Object.entries({
 	"mrmime": {
 		"abilities": {
 			"0": "Soundproof",
-			"1": "Technician",
+			"1": "Sky Fold",
 			"H": "Filter",
-			"S": "Sky Fold",
 		},
 		"baseStats": {
 			"hp": 57,
@@ -108450,8 +108408,9 @@ for (const [id, update] of Object.entries({
 	"ninetales": {
 		"abilities": {
 			"0": "Solar Enchanter",
-			"1": "Ashen Seeds",
+			"1": "Cursed Body",
 			"H": "Soul Fire",
+			"S": "Ashen Seeds",
 		},
 		"baseStats": {
 			"hp": 73,
@@ -108472,10 +108431,9 @@ for (const [id, update] of Object.entries({
 	},
 	"ninetalesalola": {
 		"abilities": {
-			"0": "Magic Bounce",
-			"1": "Serene Grace",
-			"H": "Void Sanctum",
-			"S": "Frozen Promise",
+			"0": "Frozen Promise",
+			"1": "Frozen Devotion",
+			"H": "Snow Warning",
 		},
 		"baseStats": {
 			"hp": 73,
@@ -108497,8 +108455,9 @@ for (const [id, update] of Object.entries({
 	"ninetalesalt": {
 		"abilities": {
 			"0": "Solar Enchanter",
-			"1": "Ashen Seeds",
+			"1": "Cursed Body",
 			"H": "Soul Fire",
+			"S": "Ashen Seeds",
 		},
 		"baseStats": {
 			"hp": 73,
@@ -108520,8 +108479,9 @@ for (const [id, update] of Object.entries({
 	"ninetalesreborn": {
 		"abilities": {
 			"0": "Solar Enchanter",
-			"1": "Ashen Seeds",
+			"1": "Cursed Body",
 			"H": "Soul Fire",
+			"S": "Ashen Seeds",
 		},
 		"baseStats": {
 			"hp": 73,
@@ -108566,9 +108526,8 @@ for (const [id, update] of Object.entries({
 	"noctowl": {
 		"abilities": {
 			"0": "Duskilate",
-			"1": "Night Watch",
+			"1": "Sky Fold",
 			"H": "Tinted Lens",
-			"S": "Sky Fold",
 		},
 		"baseStats": {
 			"hp": 100,
@@ -108800,9 +108759,8 @@ for (const [id, update] of Object.entries({
 	"octillery": {
 		"abilities": {
 			"0": "Anchored Battery",
-			"1": "Sniper",
+			"1": "Maximum Output",
 			"H": "No Guard",
-			"S": "Maximum Output",
 		},
 		"baseStats": {
 			"hp": 81,
@@ -109620,9 +109578,8 @@ for (const [id, update] of Object.entries({
 	"pangoro": {
 		"abilities": {
 			"0": "Hot Streak",
-			"1": "Raging Beast",
+			"1": "Broken Sanctuary",
 			"H": "Scrappy",
-			"S": "Broken Sanctuary",
 		},
 		"baseStats": {
 			"hp": 105,
@@ -109890,9 +109847,8 @@ for (const [id, update] of Object.entries({
 	"pawmot": {
 		"abilities": {
 			"0": "Volt Absorb",
-			"1": "Natural Cure",
+			"1": "Thunder God",
 			"H": "Iron Fist",
-			"S": "Thunder God",
 		},
 		"baseStats": {
 			"hp": 70,
@@ -110001,10 +109957,9 @@ for (const [id, update] of Object.entries({
 	},
 	"persian": {
 		"abilities": {
-			"0": "Immutable",
+			"0": "Merchant of Death",
 			"1": "Final Cut",
 			"H": "Gilded Grace",
-			"S": "Merchant of Death",
 		},
 		"baseStats": {
 			"hp": 75,
@@ -110026,9 +109981,8 @@ for (const [id, update] of Object.entries({
 	"persianalola": {
 		"abilities": {
 			"0": "Fur Coat",
-			"1": "Competitive",
+			"1": "Witchbeast Tamer",
 			"H": "Stakeout",
-			"S": "Witchbeast Tamer",
 		},
 		"baseStats": {
 			"hp": 95,
@@ -113755,8 +113709,7 @@ for (const [id, update] of Object.entries({
 		"abilities": {
 			"0": "Swift Swim",
 			"1": "Blade Mastery",
-			"H": "Sheer Force",
-			"S": "Shogun Stance",
+			"H": "Shogun Stance",
 		},
 		"baseStats": {
 			"hp": 90,
@@ -113779,8 +113732,7 @@ for (const [id, update] of Object.entries({
 		"abilities": {
 			"0": "Swift Swim",
 			"1": "Blade Mastery",
-			"H": "Sheer Force",
-			"S": "Shogun Stance",
+			"H": "Shogun Stance",
 		},
 		"baseStats": {
 			"hp": 90,
@@ -113803,8 +113755,7 @@ for (const [id, update] of Object.entries({
 		"abilities": {
 			"0": "Lightning Rod",
 			"1": "Blade Mastery",
-			"H": "Swift Swim",
-			"S": "Shogun Stance",
+			"H": "Shogun Stance",
 		},
 		"baseStats": {
 			"hp": 90,
@@ -113827,8 +113778,7 @@ for (const [id, update] of Object.entries({
 		"abilities": {
 			"0": "Lightning Rod",
 			"1": "Blade Mastery",
-			"H": "Swift Swim",
-			"S": "Shogun Stance",
+			"H": "Shogun Stance",
 		},
 		"baseStats": {
 			"hp": 90,
@@ -114503,9 +114453,8 @@ for (const [id, update] of Object.entries({
 	"scrafty": {
 		"abilities": {
 			"0": "Shed Skin",
-			"1": "Gang Leader",
+			"1": "Hot Streak",
 			"H": "Intimidate",
-			"S": "Hot Streak",
 		},
 		"baseStats": {
 			"hp": 65,
@@ -114520,7 +114469,7 @@ for (const [id, update] of Object.entries({
 			"Fighting",
 		],
 		"passives": [
-			"rivalry",
+			"gangleader",
 		],
 		"replaceAbilities": true,
 	},
@@ -115440,8 +115389,7 @@ for (const [id, update] of Object.entries({
 		"abilities": {
 			"0": "RKS System",
 			"1": "Adaptive Arsenal",
-			"H": "Memory Leak",
-			"S": "Patchwork Heart",
+			"H": "Patchwork Heart",
 		},
 		"baseStats": {
 			"hp": 95,
@@ -115461,8 +115409,7 @@ for (const [id, update] of Object.entries({
 		"abilities": {
 			"0": "RKS System",
 			"1": "Adaptive Arsenal",
-			"H": "Memory Leak",
-			"S": "Patchwork Heart",
+			"H": "Patchwork Heart",
 		},
 		"baseStats": {
 			"hp": 95,
@@ -115482,8 +115429,7 @@ for (const [id, update] of Object.entries({
 		"abilities": {
 			"0": "RKS System",
 			"1": "Adaptive Arsenal",
-			"H": "Memory Leak",
-			"S": "Patchwork Heart",
+			"H": "Patchwork Heart",
 		},
 		"baseStats": {
 			"hp": 95,
@@ -115503,8 +115449,7 @@ for (const [id, update] of Object.entries({
 		"abilities": {
 			"0": "RKS System",
 			"1": "Adaptive Arsenal",
-			"H": "Memory Leak",
-			"S": "Patchwork Heart",
+			"H": "Patchwork Heart",
 		},
 		"baseStats": {
 			"hp": 95,
@@ -115524,8 +115469,7 @@ for (const [id, update] of Object.entries({
 		"abilities": {
 			"0": "RKS System",
 			"1": "Adaptive Arsenal",
-			"H": "Memory Leak",
-			"S": "Patchwork Heart",
+			"H": "Patchwork Heart",
 		},
 		"baseStats": {
 			"hp": 95,
@@ -115545,8 +115489,7 @@ for (const [id, update] of Object.entries({
 		"abilities": {
 			"0": "RKS System",
 			"1": "Adaptive Arsenal",
-			"H": "Memory Leak",
-			"S": "Patchwork Heart",
+			"H": "Patchwork Heart",
 		},
 		"baseStats": {
 			"hp": 95,
@@ -115566,8 +115509,7 @@ for (const [id, update] of Object.entries({
 		"abilities": {
 			"0": "RKS System",
 			"1": "Adaptive Arsenal",
-			"H": "Memory Leak",
-			"S": "Patchwork Heart",
+			"H": "Patchwork Heart",
 		},
 		"baseStats": {
 			"hp": 95,
@@ -115587,8 +115529,7 @@ for (const [id, update] of Object.entries({
 		"abilities": {
 			"0": "RKS System",
 			"1": "Adaptive Arsenal",
-			"H": "Memory Leak",
-			"S": "Patchwork Heart",
+			"H": "Patchwork Heart",
 		},
 		"baseStats": {
 			"hp": 95,
@@ -115608,8 +115549,7 @@ for (const [id, update] of Object.entries({
 		"abilities": {
 			"0": "RKS System",
 			"1": "Adaptive Arsenal",
-			"H": "Memory Leak",
-			"S": "Patchwork Heart",
+			"H": "Patchwork Heart",
 		},
 		"baseStats": {
 			"hp": 95,
@@ -115629,8 +115569,7 @@ for (const [id, update] of Object.entries({
 		"abilities": {
 			"0": "RKS System",
 			"1": "Adaptive Arsenal",
-			"H": "Memory Leak",
-			"S": "Patchwork Heart",
+			"H": "Patchwork Heart",
 		},
 		"baseStats": {
 			"hp": 95,
@@ -115650,8 +115589,7 @@ for (const [id, update] of Object.entries({
 		"abilities": {
 			"0": "RKS System",
 			"1": "Adaptive Arsenal",
-			"H": "Memory Leak",
-			"S": "Patchwork Heart",
+			"H": "Patchwork Heart",
 		},
 		"baseStats": {
 			"hp": 95,
@@ -115671,8 +115609,7 @@ for (const [id, update] of Object.entries({
 		"abilities": {
 			"0": "RKS System",
 			"1": "Adaptive Arsenal",
-			"H": "Memory Leak",
-			"S": "Patchwork Heart",
+			"H": "Patchwork Heart",
 		},
 		"baseStats": {
 			"hp": 95,
@@ -115692,8 +115629,7 @@ for (const [id, update] of Object.entries({
 		"abilities": {
 			"0": "RKS System",
 			"1": "Adaptive Arsenal",
-			"H": "Memory Leak",
-			"S": "Patchwork Heart",
+			"H": "Patchwork Heart",
 		},
 		"baseStats": {
 			"hp": 95,
@@ -115713,8 +115649,7 @@ for (const [id, update] of Object.entries({
 		"abilities": {
 			"0": "RKS System",
 			"1": "Adaptive Arsenal",
-			"H": "Memory Leak",
-			"S": "Patchwork Heart",
+			"H": "Patchwork Heart",
 		},
 		"baseStats": {
 			"hp": 95,
@@ -115734,8 +115669,7 @@ for (const [id, update] of Object.entries({
 		"abilities": {
 			"0": "RKS System",
 			"1": "Adaptive Arsenal",
-			"H": "Memory Leak",
-			"S": "Patchwork Heart",
+			"H": "Patchwork Heart",
 		},
 		"baseStats": {
 			"hp": 95,
@@ -115755,8 +115689,7 @@ for (const [id, update] of Object.entries({
 		"abilities": {
 			"0": "RKS System",
 			"1": "Adaptive Arsenal",
-			"H": "Memory Leak",
-			"S": "Patchwork Heart",
+			"H": "Patchwork Heart",
 		},
 		"baseStats": {
 			"hp": 95,
@@ -115776,8 +115709,7 @@ for (const [id, update] of Object.entries({
 		"abilities": {
 			"0": "RKS System",
 			"1": "Adaptive Arsenal",
-			"H": "Memory Leak",
-			"S": "Patchwork Heart",
+			"H": "Patchwork Heart",
 		},
 		"baseStats": {
 			"hp": 95,
@@ -115797,8 +115729,7 @@ for (const [id, update] of Object.entries({
 		"abilities": {
 			"0": "RKS System",
 			"1": "Adaptive Arsenal",
-			"H": "Memory Leak",
-			"S": "Patchwork Heart",
+			"H": "Patchwork Heart",
 		},
 		"baseStats": {
 			"hp": 95,
@@ -117240,8 +117171,7 @@ for (const [id, update] of Object.entries({
 		"abilities": {
 			"0": "Keystone Seal",
 			"1": "Bound Spirits",
-			"H": "Misaligned Stars",
-			"S": "Endless Pursuit",
+			"H": "Endless Pursuit",
 		},
 		"baseStats": {
 			"hp": 75,
@@ -117708,9 +117638,8 @@ for (const [id, update] of Object.entries({
 	"stoutland": {
 		"abilities": {
 			"0": "Loyal Guard",
-			"1": "Sworn Duty",
+			"1": "Rear Guard",
 			"H": "Scrappy",
-			"S": "Rear Guard",
 		},
 		"baseStats": {
 			"hp": 90,
@@ -117772,10 +117701,9 @@ for (const [id, update] of Object.entries({
 	},
 	"stunfisk": {
 		"abilities": {
-			"0": "Livewire Trap",
+			"0": "Adaptive Cycle",
 			"1": "Mudflat Dynamo",
 			"H": "Earth Eater",
-			"S": "Adaptive Cycle",
 		},
 		"baseStats": {
 			"hp": 109,
@@ -118204,9 +118132,8 @@ for (const [id, update] of Object.entries({
 	"swoobat": {
 		"abilities": {
 			"0": "Unaware",
-			"1": "Hospitality",
+			"1": "Sky Fold",
 			"H": "Simple",
-			"S": "Sky Fold",
 		},
 		"baseStats": {
 			"hp": 92,
@@ -118353,8 +118280,7 @@ for (const [id, update] of Object.entries({
 		"abilities": {
 			"0": "Gale Wings",
 			"1": "Wind Rider",
-			"H": "Scorch Sweep",
-			"S": "Hollow Hero",
+			"H": "Hollow Hero",
 		},
 		"baseStats": {
 			"hp": 78,
@@ -118980,10 +118906,9 @@ for (const [id, update] of Object.entries({
 	},
 	"thievul": {
 		"abilities": {
-			"0": "Technician",
+			"0": "Witchbeast Tamer",
 			"1": "Unburden",
 			"H": "Stakeout",
-			"S": "Witchbeast Tamer",
 		},
 		"baseStats": {
 			"hp": 75,
@@ -119841,9 +119766,8 @@ for (const [id, update] of Object.entries({
 	"toxtricitylowkey": {
 		"abilities": {
 			"0": "Punk Rock",
-			"1": "Dark Aura",
+			"1": "Thunder God",
 			"H": "Technician",
-			"S": "Thunder God",
 		},
 		"baseStats": {
 			"hp": 75,
@@ -120584,9 +120508,8 @@ for (const [id, update] of Object.entries({
 	"ursaring": {
 		"abilities": {
 			"0": "Savage Resolve",
-			"1": "Tough Claws",
+			"1": "Broken Sanctuary",
 			"H": "Intimidate",
-			"S": "Broken Sanctuary",
 		},
 		"baseStats": {
 			"hp": 100,
@@ -120752,10 +120675,9 @@ for (const [id, update] of Object.entries({
 	},
 	"vanilluxe": {
 		"abilities": {
-			"0": "Levitate",
+			"0": "Frozen Devotion",
 			"1": "Snow Warning",
 			"H": "Slush Rush",
-			"S": "Frozen Devotion",
 		},
 		"baseStats": {
 			"hp": 71,
@@ -121033,10 +120955,9 @@ for (const [id, update] of Object.entries({
 	},
 	"vespiquen": {
 		"abilities": {
-			"0": "Royal Presence",
+			"0": "Witchbeast Tamer",
 			"1": "Queenly Majesty",
 			"H": "Hive Sanctuary",
-			"S": "Witchbeast Tamer",
 		},
 		"baseStats": {
 			"hp": 78,
@@ -122142,7 +122063,7 @@ for (const [id, update] of Object.entries({
 	"weavile": {
 		"abilities": {
 			"0": "Cold Open",
-			"1": "Pressure",
+			"1": "Infiltrator",
 			"H": "Witchbeast Tamer",
 			"S": "Bad Seeds",
 		},
@@ -122159,7 +122080,7 @@ for (const [id, update] of Object.entries({
 			"Ice",
 		],
 		"passives": [
-			"infiltrator",
+			"pressure",
 		],
 		"replaceAbilities": true,
 	},
@@ -122529,8 +122450,7 @@ for (const [id, update] of Object.entries({
 		"abilities": {
 			"0": "Shadow Tag",
 			"1": "Endless Pursuit",
-			"H": "Telepathy",
-			"S": "Shared Anguish",
+			"H": "Shared Anguish",
 		},
 		"baseStats": {
 			"hp": 190,
@@ -122785,8 +122705,7 @@ for (const [id, update] of Object.entries({
 		"abilities": {
 			"0": "Intimidate",
 			"1": "Magic Guard",
-			"H": "Hisuian Path",
-			"S": "Limitless",
+			"H": "Limitless",
 		},
 		"baseStats": {
 			"hp": 103,
@@ -122809,8 +122728,7 @@ for (const [id, update] of Object.entries({
 		"abilities": {
 			"0": "Temporal Shift",
 			"1": "Neutralization",
-			"H": "Forewarn",
-			"S": "Sky Fold",
+			"H": "Sky Fold",
 		},
 		"baseStats": {
 			"hp": 65,
@@ -123382,9 +123300,8 @@ for (const [id, update] of Object.entries({
 	"zoroark": {
 		"abilities": {
 			"0": "Perfect Illusion",
-			"1": "Opportunist",
+			"1": "Mutable Flesh",
 			"H": "Shadow Feint",
-			"S": "Mutable Flesh",
 		},
 		"baseStats": {
 			"hp": 55,
@@ -127850,7 +127767,9 @@ const CUSTOM_ABILITY_DISPLAY_COMPONENTS: {[id: string]: string[]} = {
 		"levitate",
 		"keeneye",
 	],
-	"mimecraft": [],
+	"mimecraft": [
+		"technician",
+	],
 	"apexflytrap": [
 		"levitate",
 	],
@@ -128676,9 +128595,7 @@ const CUSTOM_ABILITY_DISPLAY_COMPONENTS: {[id: string]: string[]} = {
 		"frozenpromise",
 	],
 	"royalscales": [
-		"mutableflesh",
-		"swiftswim",
-		"dragonize",
+		"prismscale",
 	],
 	"relicmishap": [
 		"waterabsorb",
@@ -128730,7 +128647,9 @@ const CUSTOM_ABILITY_DISPLAY_COMPONENTS: {[id: string]: string[]} = {
 	"forecast": [],
 	"forewarn": [],
 	"searescuer": [],
-	"holycow": [],
+	"holycow": [
+		"thickfat",
+	],
 	"dreepyvanguard": [
 		"stalwart",
 		"longreach",
@@ -128910,6 +128829,7 @@ const CUSTOM_ABILITY_DISPLAY_COMPONENTS: {[id: string]: string[]} = {
 	"prismscale": [
 		"friendguard",
 		"swiftswim",
+		"mutableflesh",
 	],
 	"anchoredbattery": [
 		"megalauncher",
@@ -130217,6 +130137,7 @@ const CUSTOM_ABILITY_DISPLAY_COMPONENTS: {[id: string]: string[]} = {
 	],
 	"steelwingescort": [
 		"swornduty",
+		"pressure",
 	],
 	"silenthunter": [
 		"superluck",
@@ -131008,6 +130929,7 @@ const CUSTOM_ABILITY_DISPLAY_COMPONENTS: {[id: string]: string[]} = {
 	],
 	"witchbeasttamer": [
 		"unnerve",
+		"pressure",
 	],
 	"goldentyrant": [
 		"technician",
@@ -131028,7 +130950,9 @@ const CUSTOM_ABILITY_DISPLAY_COMPONENTS: {[id: string]: string[]} = {
 	"divinefavor": [
 		"innerfocus",
 	],
-	"frozenpromise": [],
+	"frozenpromise": [
+		"icebody",
+	],
 	"spiritknight": [
 		"innerfocus",
 	],
@@ -131053,6 +130977,7 @@ const CUSTOM_ABILITY_DISPLAY_COMPONENTS: {[id: string]: string[]} = {
 	],
 	"endlesspursuit": [
 		"sturdy",
+		"misalignedstars",
 	],
 	"hollowhero": [
 		"innerfocus",
@@ -131350,6 +131275,13 @@ const CUSTOM_SIGNATURE_PASSIVE_COMPONENTS: {[id: string]: readonly string[]} = {
 	"healingmirror": [
 		"magicbounce",
 		"healer",
+	],
+	"mimecraft": [
+		"technician",
+	],
+	"gangleader": [
+		"turnabout",
+		"moxie",
 	],
 	"frameperfect": [
 		"innerfocus",
@@ -131852,6 +131784,9 @@ const CUSTOM_ABILITY_COMPONENT_EXCLUSIONS: {[id: string]: readonly string[]} = {
 const CUSTOM_SHARED_PASSIVE_COMPONENTS: {[id: string]: readonly string[]} = {
 	"thundergod": [
 		"static",
+	],
+	"witchbeasttamer": [
+		"pressure",
 	],
 	"prismscale": [
 		"friendguard",
@@ -133782,7 +133717,7 @@ Object.assign(CUSTOM_ABILITY_UPDATES, {
 		"name": "Aurora Domain",
 		"num": 11121,
 		"gen": 9,
-		"desc": "Aurora Current + Refrigerate. Summons hail and grants Electric STAB. In hail or snow, Electric moves never miss and both defenses rise by 50%. Aurora Current's field entry boosts apply once alongside Relic Armor. Fainting grants or refreshes Aurora Veil for five turns in any weather. Frozen Promise: Immune to hail damage. The first damaging enemy hit per entry deals 25% less damage. Later hits from frostbitten foes deal 15% less. Ice and Fairy attacks have at least a 20% frostbite chance. Glaciation gains one charge per foe damaged by these moves, plus one per turn for inflicting frostbite. Switching saves charges. At three, Puck summons five turns of hail once per battle. For three turns or until switching, Ice moves gain 25% power and ignore the Ice type’s resistance, and special attacks deal 20% less damage. Fainting before awakening instead summons hail and lowers all foes’ Speed by 1.",
+		"desc": "Ice Body restores HP in hail and can frostbite on contact. Aurora Current + Refrigerate. Summons hail and grants Electric STAB. In hail or snow, Electric moves never miss and both defenses rise by 50%. Aurora Current's field entry boosts apply once alongside Relic Armor. Fainting grants or refreshes Aurora Veil for five turns in any weather. Frozen Promise: Immune to hail damage. The first damaging enemy hit per entry deals 25% less damage. Later hits from frostbitten foes deal 15% less. Ice and Fairy attacks have at least a 20% frostbite chance. Glaciation gains one charge per foe damaged by these moves, plus one per turn for inflicting frostbite. Switching saves charges. At three, Puck summons five turns of hail once per battle. For three turns or until switching, Ice moves gain 25% power and ignore the Ice type’s resistance, and special attacks deal 20% less damage. Fainting before awakening instead summons hail and lowers all foes’ Speed by 1.",
 		"shortDesc": "Aurora Current + Refrigerate + Frozen Promise. Fainting grants Aurora Veil.",
 		"rating": 5,
 		"flags": {},
@@ -136606,12 +136541,10 @@ Object.assign(CUSTOM_ABILITY_UPDATES, {
 		"name": "Endless Pursuit",
 		"num": 34208,
 		"gen": 9,
-		"desc": "Sturdy saves grant two Revisions. Counter becomes Return to Zero, returning 1.5× the last foe’s total damage this turn. Mirror Coat returns twice the last hit. A successful counter earns two. Perfect Outcome lets you survive one lethal attack per battle. Hollow Paradise shares 5 Revisions. Gain one per holder per turn from a failed attack, surviving a weakness hit, enemy stat loss or a path trigger. Switching paths after combat adds one per turn. Losing a member adds two. In doubles, two different paths hitting the same foe add one per turn and cut the next attack against each by 20%. 1: Never miss. 2: Take 10% less. 3: Ignore defensive boosts. 4: Heal 1/16 each turn. 5: Next damaging hit breaks screens’ protection, bypasses abilities, gains 30% power and heals 1/4 HP. Keep two. With three paths, the first payoff heals the family by 1/8.",
-		"shortDesc": "Sturdy earns 2 Revisions. Counter and Mirror Coat return either category.",
+		"desc": "Includes Misaligned Stars against repeated attacks. Sturdy saves grant two Revisions. Counter becomes Return to Zero, returning 1.5× the last foe’s total damage this turn. Mirror Coat returns twice the last hit. A successful counter earns two. Perfect Outcome lets you survive one lethal attack per battle. Hollow Paradise shares 5 Revisions. Gain one per holder per turn from a failed attack, surviving a weakness hit, enemy stat loss or a path trigger. Switching paths after combat adds one per turn. Losing a member adds two. In doubles, two different paths hitting the same foe add one per turn and cut the next attack against each by 20%. 1: Never miss. 2: Take 10% less. 3: Ignore defensive boosts. 4: Heal 1/16 each turn. 5: Next damaging hit breaks screens’ protection, bypasses abilities, gains 30% power and heals 1/4 HP. Keep two. With three paths, the first payoff heals the family by 1/8.",
+		"shortDesc": "Misaligned Stars + Sturdy. A Sturdy save grants two Revisions. Upgrades counters.",
 		"rating": 4,
-		"flags": {
-			"breakable": 1,
-		},
+		"flags": {},
 		"isNonstandard": null,
 	},
 	"endlesstorrent": {
@@ -137299,7 +137232,7 @@ Object.assign(CUSTOM_ABILITY_UPDATES, {
 		"name": "Frost Stalker",
 		"num": 11096,
 		"gen": 9,
-		"desc": "Attacks use double the offensive stat against targets that entered this turn. Slicing moves have 1.5x power, except on Cold Eclipse. Eligible Normal moves become Ice and have 1.2x power, or 1.5x on Icy and Snowy Mountain. Excludes moves whose type is set by their own effect, damaging Z-Moves and Terastallized Tera Blast. Witchbeast Tamer: Unnerve. Beat Up becomes Witchbeast Parade. Hunts the first foe damaged until it faints, even across switches. Deal 20% more and take 20% less against it. Feeding Frenzy counts each foe damaged per attack. First heals 1/8 HP. Second weakens the hunted foe’s next attack by 40%. Next damaging move adds one 50-power adaptive Dark strike. Guiltylowe clears stat drops and heals 1/4 HP on the first KO of a Hunted foe per entry. Switching banks progress. With three roles, members hit Hunted foes 15% harder. Last Wish permanently Hunts the attacker. Fallen Smile boosts Dark attacks by 10% with a different role, plus 5% per lost role (max 20%). Burning, Volcanic and Superheated add 10 percentage points, even solo. In doubles, two different active roles hitting the same foe boost the second hit by 15% and heal both by 1/16 once per turn. Three roles unlock shared perks and one Last Wish per lost role. Last Smile cures the last survivor, heals half and raises its higher offense. Feeding Frenzy’s extra hit blocks healing for 3 turns.",
+		"desc": "Pressure lowers opposing defenses on entry and drains extra PP. Attacks use double the offensive stat against targets that entered this turn. Slicing moves have 1.5x power, except on Cold Eclipse. Eligible Normal moves become Ice and have 1.2x power, or 1.5x on Icy and Snowy Mountain. Excludes moves whose type is set by their own effect, damaging Z-Moves and Terastallized Tera Blast. Witchbeast Tamer: Unnerve. Beat Up becomes Witchbeast Parade. Hunts the first foe damaged until it faints, even across switches. Deal 20% more and take 20% less against it. Feeding Frenzy counts each foe damaged per attack. First heals 1/8 HP. Second weakens the hunted foe’s next attack by 40%. Next damaging move adds one 50-power adaptive Dark strike. Guiltylowe clears stat drops and heals 1/4 HP on the first KO of a Hunted foe per entry. Switching banks progress. With three roles, members hit Hunted foes 15% harder. Last Wish permanently Hunts the attacker. Fallen Smile boosts Dark attacks by 10% with a different role, plus 5% per lost role (max 20%). Burning, Volcanic and Superheated add 10 percentage points, even solo. In doubles, two different active roles hitting the same foe boost the second hit by 15% and heal both by 1/16 once per turn. Three roles unlock shared perks and one Last Wish per lost role. Last Smile cures the last survivor, heals half and raises its higher offense. Feeding Frenzy’s extra hit blocks healing for 3 turns.",
 		"shortDesc": "Stakeout + Sharpness + Refrigerate + Witchbeast Tamer. Feeding Frenzy blocks healing.",
 		"rating": 5,
 		"flags": {},
@@ -137339,8 +137272,8 @@ Object.assign(CUSTOM_ABILITY_UPDATES, {
 		"name": "Frozen Promise",
 		"num": 33996,
 		"gen": 9,
-		"desc": "Immune to hail damage. The first damaging enemy hit per entry deals 25% less damage. Later hits from frostbitten foes deal 15% less. Ice and Fairy attacks have at least a 20% frostbite chance. Glaciation gains one charge per foe damaged by these moves, plus one per turn for inflicting frostbite. Switching saves charges. At three, Puck summons five turns of hail once per battle. For three turns or until switching, Ice moves gain 25% power and ignore the Ice type’s resistance, and special attacks deal 20% less damage. Fainting before awakening instead summons hail and lowers all foes’ Speed by 1.",
-		"shortDesc": "First hit each entry deals 25% less. Ice and Fairy hits can frostbite and build toward hail.",
+		"desc": "Ice Body restores HP in hail and can frostbite on contact. Immune to hail damage. The first damaging enemy hit per entry deals 25% less damage. Later hits from frostbitten foes deal 15% less. Ice and Fairy attacks have at least a 20% frostbite chance. Glaciation gains one charge per foe damaged by these moves, plus one per turn for inflicting frostbite. Switching saves charges. At three, Puck summons five turns of hail once per battle. For three turns or until switching, Ice moves gain 25% power and ignore the Ice type’s resistance, and special attacks deal 20% less damage. Fainting before awakening instead summons hail and lowers all foes’ Speed by 1.",
+		"shortDesc": "Ice Body. First hit deals 25% less. Ice and Fairy hits build toward hail.",
 		"rating": 4,
 		"flags": {
 			"breakable": 1,
@@ -138334,8 +138267,8 @@ Object.assign(CUSTOM_ABILITY_UPDATES, {
 		"name": "Holy Cow",
 		"num": 11226,
 		"gen": 9,
-		"desc": "On its first entry each battle, it attempts to create Holy Field for 5 turns; it cannot refresh an existing Holy Field or bypass a protected field. Once per actual entry, Milk Drink that restores HP also cures its status. Ability changes do not reset this cure.",
-		"shortDesc": "First entry: Holy Field for 5 turns. Once per entry, healing Milk Drink cures status.",
+		"desc": "Thick Fat. Gain one charge per foe damaged per attack. Switching keeps charges. At two, the next damaging hit sets Holy Field for five turns. Cannot charge during Holy or replace protected fields. Once per entry, Milk Drink cures status if it restores HP.",
+		"shortDesc": "Thick Fat. Two charges let the next hit set Holy. Milk Drink can cure status.",
 		"rating": 3,
 		"flags": {},
 		"isNonstandard": null,
@@ -139958,8 +139891,8 @@ Object.assign(CUSTOM_ABILITY_UPDATES, {
 		"name": "Mimecraft",
 		"num": 10436,
 		"gen": 9,
-		"desc": "Reflect and Light Screen gain +1 priority. Once per switch-in, the first one it successfully sets heals its lowest-HP active ally by 1/8 of that ally's max HP.",
-		"shortDesc": "+1 priority for Reflect and Light Screen; first successful screen heals an ally by 1/8.",
+		"desc": "Technician boosts attacks of 60 power or less by 50%. Reflect and Light Screen gain +1 priority. Once per switch-in, the first one it successfully sets heals its lowest-HP active ally by 1/8 of that ally's max HP.",
+		"shortDesc": "Technician. Priority screens heal the weakest ally once per entry.",
 		"rating": 3.5,
 		"flags": {},
 		"isNonstandard": null,
@@ -141695,8 +141628,8 @@ Object.assign(CUSTOM_ABILITY_UPDATES, {
 		"name": "Prism Scale",
 		"num": 10257,
 		"gen": 9,
-		"desc": "Friend Guard reduces attack damage to allies by 25%. Swift Swim boosts Speed in rain and its supported water fields.",
-		"shortDesc": "Friend Guard + Swift Swim.",
+		"desc": "Friend Guard reduces attack damage to allies by 25%. Swift Swim boosts Speed in rain and its supported water fields. Mutable Flesh heals 1/4 HP after surviving a super-effective hit once per entry, then halves damage from that type until switching.",
+		"shortDesc": "Friend Guard + Swift Swim + Mutable Flesh.",
 		"rating": 4,
 		"flags": {
 			"breakable": 1,
@@ -143028,8 +142961,8 @@ Object.assign(CUSTOM_ABILITY_UPDATES, {
 		"name": "Royal Scales",
 		"num": 11122,
 		"gen": 9,
-		"desc": "Mutable Flesh: Once per entry, after surviving a super-effective enemy attack, recover 1/4 max HP. Further attacks of that type deal half damage to the user until it switches out. Its typing stays the same. Swift Swim doubles Speed in rain and supported water fields. Normal attacks become Dragon and gain 20% power.",
-		"shortDesc": "Mutable Flesh + Swift Swim + Dragonize.",
+		"desc": "Mutable Flesh: Once per entry, after surviving a super-effective enemy attack, recover 1/4 max HP. Further attacks of that type deal half damage to the user until it switches out. Its typing stays the same. Friend Guard cuts ally damage by 25%. Swift Swim doubles Speed in rain and supported water fields.",
+		"shortDesc": "Prism Scale with Mutable Flesh, Friend Guard and Swift Swim.",
 		"rating": 5,
 		"flags": {
 			"breakable": 1,
@@ -144888,8 +144821,8 @@ Object.assign(CUSTOM_ABILITY_UPDATES, {
 		"name": "Steelwing Escort",
 		"num": 11459,
 		"gen": 9,
-		"desc": "Sworn Duty: on entry heals adjacent allies by 1/4 max HP, or 1/3 on Fairy Tale Field. A successful U-turn protects its incoming replacement from entry-hazard damage during that entry only. Hazard statuses, Sticky Web and hazard layers remain.",
-		"shortDesc": "Sworn Duty; U-turn shields the replacement from entry-hazard damage once.",
+		"desc": "Pressure lowers opposing defenses on entry and drains extra PP. Sworn Duty: on entry heals adjacent allies by 1/4 max HP, or 1/3 on Fairy Tale Field. A successful U-turn protects its incoming replacement from entry-hazard damage during that entry only. Hazard statuses, Sticky Web and hazard layers remain.",
+		"shortDesc": "Pressure + Sworn Duty. U-turn shields the replacement from hazards.",
 		"rating": 4,
 		"flags": {
 			"breakable": 1,
@@ -147490,8 +147423,8 @@ Object.assign(CUSTOM_ABILITY_UPDATES, {
 		"name": "Witchbeast Tamer",
 		"num": 33986,
 		"gen": 9,
-		"desc": "Unnerve. Beat Up becomes Witchbeast Parade. Hunts the first foe damaged until it faints, even across switches. Deal 20% more and take 20% less against it. Feeding Frenzy counts each foe damaged per attack. First heals 1/8 HP. Second weakens the hunted foe’s next attack by 40%. Next damaging move adds one 50-power adaptive Dark strike. Guiltylowe clears stat drops and heals 1/4 HP on the first KO of a Hunted foe per entry. Switching banks progress. With three roles, members hit Hunted foes 15% harder. Last Wish permanently Hunts the attacker. Fallen Smile boosts Dark attacks by 10% with a different role, plus 5% per lost role (max 20%). Burning, Volcanic and Superheated add 10 percentage points, even solo. In doubles, two different active roles hitting the same foe boost the second hit by 15% and heal both by 1/16 once per turn. Three roles unlock shared perks and one Last Wish per lost role. Last Smile cures the last survivor, heals half and raises its higher offense.",
-		"shortDesc": "Unnerve. Hunts the first foe hit for +20% damage dealt and −20% received. Beat Up changes.",
+		"desc": "Pressure lowers opposing defenses on entry and drains extra PP. Unnerve. Beat Up becomes Witchbeast Parade. Hunts the first foe damaged until it faints, even across switches. Deal 20% more and take 20% less against it. Feeding Frenzy counts each foe damaged per attack. First heals 1/8 HP. Second weakens the hunted foe’s next attack by 40%. Next damaging move adds one 50-power adaptive Dark strike. Guiltylowe clears stat drops and heals 1/4 HP on the first KO of a Hunted foe per entry. Switching banks progress. With three roles, members hit Hunted foes 15% harder. Last Wish permanently Hunts the attacker. Fallen Smile boosts Dark attacks by 10% with a different role, plus 5% per lost role (max 20%). Burning, Volcanic and Superheated add 10 percentage points, even solo. In doubles, two different active roles hitting the same foe boost the second hit by 15% and heal both by 1/16 once per turn. Three roles unlock shared perks and one Last Wish per lost role. Last Smile cures the last survivor, heals half and raises its higher offense.",
+		"shortDesc": "Pressure + Unnerve. Hunts one foe for 20% more damage dealt and 20% less taken.",
 		"rating": 4,
 		"flags": {},
 		"isNonstandard": null,
@@ -179143,6 +179076,7 @@ Object.assign(CUSTOM_ABILITY_COMPONENT_OVERRIDES, {
 	"endlessgullet": [],
 	"endlesspursuit": [
 		"sturdy",
+		"misalignedstars",
 	],
 	"endlesstorrent": [
 		"quickfeet",
@@ -179300,7 +179234,9 @@ Object.assign(CUSTOM_ABILITY_COMPONENT_OVERRIDES, {
 		"icebody",
 		"crumblingshell",
 	],
-	"frozenpromise": [],
+	"frozenpromise": [
+		"icebody",
+	],
 	"fruitfulbough": [
 		"harvest",
 	],
@@ -179554,7 +179490,9 @@ Object.assign(CUSTOM_ABILITY_COMPONENT_OVERRIDES, {
 	"hollowhero": [
 		"innerfocus",
 	],
-	"holycow": [],
+	"holycow": [
+		"thickfat",
+	],
 	"honeygather": [],
 	"hospitality": [],
 	"hotstreak": [
@@ -179867,7 +179805,9 @@ Object.assign(CUSTOM_ABILITY_COMPONENT_OVERRIDES, {
 		"strongjaw",
 		"intimidate",
 	],
-	"mimecraft": [],
+	"mimecraft": [
+		"technician",
+	],
 	"mimicry": [],
 	"mindcurrent": [
 		"innerfocus",
@@ -180223,6 +180163,7 @@ Object.assign(CUSTOM_ABILITY_COMPONENT_OVERRIDES, {
 	"prismscale": [
 		"friendguard",
 		"swiftswim",
+		"mutableflesh",
 	],
 	"prismskimmer": [],
 	"prismwings": [
@@ -180519,9 +180460,7 @@ Object.assign(CUSTOM_ABILITY_COMPONENT_OVERRIDES, {
 		"healer",
 	],
 	"royalscales": [
-		"mutableflesh",
-		"swiftswim",
-		"dragonize",
+		"prismscale",
 	],
 	"royalsun": [
 		"supremeoverlord",
@@ -180912,6 +180851,7 @@ Object.assign(CUSTOM_ABILITY_COMPONENT_OVERRIDES, {
 	"steelplumage": [],
 	"steelwingescort": [
 		"swornduty",
+		"pressure",
 	],
 	"steelworker": [],
 	"steelyspirit": [],
@@ -181495,6 +181435,7 @@ Object.assign(CUSTOM_ABILITY_COMPONENT_OVERRIDES, {
 	],
 	"witchbeasttamer": [
 		"unnerve",
+		"pressure",
 	],
 	"witchscounsel": [
 		"forewarn",
@@ -182402,6 +182343,7 @@ const SERVER_ABILITY_COMPONENTS: {[id: string]: readonly string[]} = {
 	"endlessgullet": [],
 	"endlesspursuit": [
 		"sturdy",
+		"misalignedstars",
 	],
 	"endlesstorrent": [
 		"quickfeet",
@@ -182559,7 +182501,9 @@ const SERVER_ABILITY_COMPONENTS: {[id: string]: readonly string[]} = {
 		"icebody",
 		"crumblingshell",
 	],
-	"frozenpromise": [],
+	"frozenpromise": [
+		"icebody",
+	],
 	"fruitfulbough": [
 		"harvest",
 	],
@@ -182813,7 +182757,9 @@ const SERVER_ABILITY_COMPONENTS: {[id: string]: readonly string[]} = {
 	"hollowhero": [
 		"innerfocus",
 	],
-	"holycow": [],
+	"holycow": [
+		"thickfat",
+	],
 	"honeygather": [],
 	"hospitality": [],
 	"hotstreak": [
@@ -183126,7 +183072,9 @@ const SERVER_ABILITY_COMPONENTS: {[id: string]: readonly string[]} = {
 		"strongjaw",
 		"intimidate",
 	],
-	"mimecraft": [],
+	"mimecraft": [
+		"technician",
+	],
 	"mimicry": [],
 	"mindcurrent": [
 		"innerfocus",
@@ -183482,6 +183430,7 @@ const SERVER_ABILITY_COMPONENTS: {[id: string]: readonly string[]} = {
 	"prismscale": [
 		"friendguard",
 		"swiftswim",
+		"mutableflesh",
 	],
 	"prismskimmer": [],
 	"prismwings": [
@@ -183778,9 +183727,7 @@ const SERVER_ABILITY_COMPONENTS: {[id: string]: readonly string[]} = {
 		"healer",
 	],
 	"royalscales": [
-		"mutableflesh",
-		"swiftswim",
-		"dragonize",
+		"prismscale",
 	],
 	"royalsun": [
 		"supremeoverlord",
@@ -184171,6 +184118,7 @@ const SERVER_ABILITY_COMPONENTS: {[id: string]: readonly string[]} = {
 	"steelplumage": [],
 	"steelwingescort": [
 		"swornduty",
+		"pressure",
 	],
 	"steelworker": [],
 	"steelyspirit": [],
@@ -184754,6 +184702,7 @@ const SERVER_ABILITY_COMPONENTS: {[id: string]: readonly string[]} = {
 	],
 	"witchbeasttamer": [
 		"unnerve",
+		"pressure",
 	],
 	"witchscounsel": [
 		"forewarn",
@@ -207521,7 +207470,7 @@ const Dex = new class implements ModdedDex {
 		if (ability === 'froststalker') return stage === 2 ? 'Frenzy ready' : 'Frenzy 1/2';
 		if (ability === 'frozenpromise' || ability === 'auroradomain') return 'Glaciation ' + stage + '/3';
 		const labels: {[id: string]: string} = {
-			sunsovereign: 'Suncrest', siegelauncher: 'Breach', toxicbloom: 'Wild Bloom',
+			holycow: 'Sanctuary', sunsovereign: 'Suncrest', siegelauncher: 'Breach', toxicbloom: 'Wild Bloom',
 			monarchofice: 'Ice Crown', emperorsresolve: 'Tide Crown',
 			deepbore: 'Bedrock', corrosiveburn: 'Fever', crushingvenom: 'Pincer', perfectform: 'Kiai',
 			titansknuckles: 'Titan Chi', dynamoheart: 'Dynamo', furnaceheart: 'Furnace', abysssniper: 'Deadeye',

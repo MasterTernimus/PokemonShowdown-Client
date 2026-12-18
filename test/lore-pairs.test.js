@@ -23,7 +23,7 @@ describe('Lore partnership client metadata', () => {
 				['flygon', '0', 'Mirage Drift', 'overcoat'], ['flygon', 'H', 'Dune Caller', 'sandstream'],
 				['krookodile', 'H', 'Dune Hunter', 'innerfocus'], ['dhelmise', '1', 'Blackwater Anchor', 'steelworker'],
 				['dragalge', '1', 'Blackwater Venom', 'blackwatervenom'], ['espeon', '1', 'Empty Library', 'telepathy'],
-				['arcanine', '0', 'Remembered Flame', 'flashfire'], ['lapras', 'H', 'Storm Memory', 'stormmemory'],
+				['arcanine', '0', 'Remembered Flame', 'flashfire'], ['lapras', 'H', 'Frozen Devotion', 'frozendevotion'],
 				['swanna', '0', 'Jetstream Ballet', 'windrider'],
 			]) {
 				const species = dex.species.get(id);
@@ -42,7 +42,7 @@ describe('Lore partnership client metadata', () => {
             assert(dex.abilities.get('defragment').desc.includes('Once per battle'));
             const gardevoir = dex.species.get('gardevoir');
 			assert.deepEqual(Array.from(gardevoir.passives), ['breakingnews']);
-			assert.deepEqual(JSON.parse(JSON.stringify(gardevoir.abilities)), {0: 'Trace', 1: 'Dream Guardian', H: 'Void Veil', S: 'Sky Fold'});
+			assert.deepEqual(JSON.parse(JSON.stringify(gardevoir.abilities)), {0: 'Trace', 1: 'Sky Fold', H: 'Void Veil'});
 			assert(dex.hasAbilityEffect(gardevoir, 'forewarn'));
 			assert(!dex.hasAbility(gardevoir, 'breakingnews'));
 			assert(dex.abilities.get('breakingnews').desc.includes('opposing switch-in'));

@@ -7,7 +7,7 @@ describe('Approved event, Relic Armor and Pulse client parity', () => {
         it(id + ' learns its migrated signature without a selectable event duplicate', () => {
             // Removed signature slots may now hold a separately approved event ability.
             const replacement = {electivire: 'Thunder God', mismagius: 'Rift Herald', alakazam: 'Aevian Discipline', delphox: 'Predestined End', meowsticf: 'Empty Library'}[id];
-            assert.equal(Dex.species.get(id).abilities[({meowsticf: '0', delphox: 'H'})[id] || slot], replacement);
+            assert.equal(Dex.species.get(id).abilities[({meowsticf: '0', delphox: 'H', electivire: '1'})[id] || slot], replacement);
             const move = Dex.moves.get(ability);
             assert(move.exists, ability);
             assert(move.desc, ability);

@@ -10,7 +10,7 @@ const badge = new Function('$', 'window',
 describe('Immutable status', () => {
 	it('shows the new slots, description and Clear Body component', () => {
 		assert.deepEqual(Dex.species.get('gholdengo').abilities, {0: 'Rattled', 1: 'Magician', H: 'Immutable'});
-		assert.equal(Dex.species.get('persian').abilities[0], 'Immutable');
+		assert.equal(Dex.species.get('persian').abilities[0], 'Merchant of Death');
 		assert.equal(Dex.species.get('cryogonal').abilities.H, 'Immutable');
 		assert.equal(Dex.species.get('klefki').abilities[1], 'Immutable');
 		assert(Dex.getAbilityEffects('tomeofavarice').has('immutable'));

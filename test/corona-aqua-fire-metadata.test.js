@@ -22,7 +22,7 @@ describe('Approved Fire Mane, Armored Shell and Corona Furnace metadata', () => 
 	});
 	it('uses shared Shed Skin recovery for Scrafty without changing its kit', () => {
 		assert.equal(Dex.species.get('scrafty').abilities[0], 'Shed Skin');
-		assert.deepEqual(Dex.species.get('scrafty').passives, ['rivalry']);
+		assert.deepEqual(Dex.species.get('scrafty').passives, ['gangleader']);
 		assert.equal(Dex.species.get('scraftymega').abilities[0], 'Street Tyrant');
 		assert.deepEqual(Dex.species.get('scraftymega').passives, ['shedskin']);
 		for (const id of ['shedskin', 'streettyrant']) {

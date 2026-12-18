@@ -15,7 +15,7 @@ describe('Controlled Fury Anger Point client contract',()=>{
   assert.deepEqual(Dex.species.get('krookodile').abilities,{0:'Intimidate',1:'Dread Jaw',H:'Dune Hunter'});
   for(const id of ['krookodile','annihilape'])assert.deepEqual(Dex.species.get(id).passives,['controlledfury']);
   assert.equal(Dex.species.get('mankey').abilities[1],'Anger Point');
-  assert.deepEqual(Dex.species.get('annihilape').abilities,{0:'Unbound Spirit',1:'Raging Heart',H:'Defiant',S:'Shared Anguish'});
+  assert.deepEqual(Dex.species.get('annihilape').abilities,{0:'Shared Anguish',1:'Raging Heart',H:'Defiant'});
  });
  it('uses accurate chosen-target wording without removing the real secondary',()=>{
   const desc=Dex.abilities.get('ragingheart').desc;

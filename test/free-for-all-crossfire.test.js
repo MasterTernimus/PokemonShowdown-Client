@@ -88,7 +88,7 @@ describe('FFA protection indicators', () => {
 			assert(Object.values(Dex.species.get(id).abilities).includes('Divine Favor'));
 		}
 		for (const id of ['ceruledge', 'leavanny']) {
-			assert.equal(Dex.species.get(id).abilities.S, 'Spirit Knight');
+			assert.equal(Dex.species.get(id).abilities[id === 'ceruledge' ? 'H' : 0], 'Spirit Knight');
 			assert(!Object.values(Dex.species.get(id).abilities).includes('Divine Favor'));
 		}
 	});
@@ -104,16 +104,16 @@ describe('FFA protection indicators', () => {
 	});
 	it('offers Cornered Instinct on all three recipients and describes the new move effects', () => {
 		const {Dex} = require('./helpers/isolated-dex.cjs')();
-		for (const id of ['mightyena', 'zangoose', 'granbull']) assert.equal(Dex.species.get(id).abilities[id === 'mightyena' ? 'H' : 'S'], 'Cornered Instinct');
+		for (const id of ['mightyena', 'zangoose', 'granbull']) assert.equal(Dex.species.get(id).abilities[id === 'mightyena' ? 'H' : id === 'granbull' ? '1' : 'S'], 'Cornered Instinct');
 		assert.match(Dex.abilities.get('corneredinstinct').desc, /half HP/);
 		for (const id of ['shelltrap', 'quickguard', 'retaliate']) assert.match(Dex.moves.get(id).shortDesc, /FFA/);
 	});
 	it('offers the new response abilities and shows both components on Bastiodon and Scrafty', () => {
 		const {Dex} = require('./helpers/isolated-dex.cjs')();
 		for (const [species, slot, name] of [
-			['stoutland', 'S', 'Rear Guard'], ['falinks', 'S', 'Rear Guard'],
-			['throh', '1', 'Turnabout'], ['grapploct', 'S', 'Turnabout'],
-			['bastiodon', '1', 'Rampart Watch'], ['scrafty', '1', 'Gang Leader'],
+			['stoutland', '1', 'Rear Guard'], ['falinks', '1', 'Rear Guard'],
+			['throh', '1', 'Turnabout'], ['grapploct', '1', 'Turnabout'],
+			['bastiodon', '1', 'Rampart Watch'], ['scrafty', '1', 'Hot Streak'],
 		]) assert.equal(Dex.species.get(species).abilities[slot], name);
 		assert(Dex.getAbilityEffects('rampartwatch').has('stalwart'));
 		assert(Dex.getAbilityEffects('rampartwatch').has('rearguard'));

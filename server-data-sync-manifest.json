@@ -1,8 +1,8 @@
 {
-	"sourceHead": "e49344b3ebdf6185c8acf96bf338d22507b0f448",
+	"sourceHead": "341e5ee340e1c64b6b1a9891ef579bc82661eeb8",
 	"base": "83c56176eb13efdf846dad02b47e8705e0f714c5",
-	"builtSourceFingerprint": "cd95db1dc8f7de80c91969c44ebe7a162d5e3d39adf6a1a2aad49eac3fa7a548",
-	"sourceDataSHA256": "6e19fecc434ccb931fff593975e54c92ba93afd2bb6e54bc22228d1afaa06dfe",
+	"builtSourceFingerprint": "c22e2b3be067b95a04aa8a7648bb2c79ab1eab05fb7e7bf82d2dbd2501b6bee9",
+	"sourceDataSHA256": "2be9c8a4393d54734e4c7f818bf23b89b27f015daebf056ffec7d9fb3591c07b",
 	"files": [
 		"data/abilities.ts",
 		"data/ability-components.ts",
@@ -14,6 +14,7 @@
 		"data/absorption.ts",
 		"data/aliases.ts",
 		"data/approved-movepool-cuts.ts",
+		"data/approved-support-reworks.ts",
 		"data/archbishop-abilities.ts",
 		"data/audit-cleanup-approved.ts",
 		"data/audit-reworks-approved.ts",
@@ -366,6 +367,13 @@
 			"healingmirror": [
 				"magicbounce",
 				"healer"
+			],
+			"mimecraft": [
+				"technician"
+			],
+			"gangleader": [
+				"turnabout",
+				"moxie"
 			],
 			"frameperfect": [
 				"innerfocus"
@@ -868,6 +876,9 @@
 		"sharedPassiveComponents": {
 			"thundergod": [
 				"static"
+			],
+			"witchbeasttamer": [
+				"pressure"
 			],
 			"prismscale": [
 				"friendguard"
@@ -1827,10 +1838,9 @@
 			},
 			"absol": {
 				"abilities": {
-					"0": "Pressure",
+					"0": "Bloodstained Smile",
 					"1": "Disaster Call",
-					"H": "Magic Bounce",
-					"S": "Bloodstained Smile"
+					"H": "Magic Bounce"
 				},
 				"baseStats": {
 					"hp": 65,
@@ -1914,9 +1924,8 @@
 			"accelgor": {
 				"abilities": {
 					"0": "Silk Shuriken",
-					"1": "Hidden Scroll",
-					"H": "Unburden",
-					"S": "Radiant Malice"
+					"1": "Radiant Malice",
+					"H": "Unburden"
 				},
 				"baseStats": {
 					"hp": 90,
@@ -2457,10 +2466,9 @@
 			},
 			"altaria": {
 				"abilities": {
-					"0": "Aroma Veil",
+					"0": "Echo Fiend",
 					"1": "Fluffy",
-					"H": "Cloud Nine",
-					"S": "Echo Fiend"
+					"H": "Cloud Nine"
 				},
 				"baseStats": {
 					"hp": 85,
@@ -2655,10 +2663,9 @@
 			},
 			"annihilape": {
 				"abilities": {
-					"0": "Unbound Spirit",
+					"0": "Shared Anguish",
 					"1": "Raging Heart",
-					"H": "Defiant",
-					"S": "Shared Anguish"
+					"H": "Defiant"
 				},
 				"baseStats": {
 					"hp": 110,
@@ -3652,8 +3659,7 @@
 				"abilities": {
 					"0": "Heat Reservoir",
 					"1": "Twin Cannons",
-					"H": "Weak Armor",
-					"S": "Maximum Output"
+					"H": "Maximum Output"
 				},
 				"baseStats": {
 					"hp": 85,
@@ -3803,10 +3809,9 @@
 			},
 			"audino": {
 				"abilities": {
-					"0": "Vital Signs",
+					"0": "False Memories",
 					"1": "Regenerator",
-					"H": "Triage",
-					"S": "False Memories"
+					"H": "Triage"
 				},
 				"baseStats": {
 					"hp": 103,
@@ -3868,9 +3873,8 @@
 			"aurorus": {
 				"abilities": {
 					"0": "Refrigerate",
-					"1": "Serene Grace",
-					"H": "Aurora Current",
-					"S": "Frozen Promise"
+					"1": "Frozen Promise",
+					"H": "Aurora Current"
 				},
 				"baseStats": {
 					"hp": 123,
@@ -6428,8 +6432,7 @@
 				"abilities": {
 					"0": "Soul Fire",
 					"1": "Twin Blades",
-					"H": "Weak Armor",
-					"S": "Spirit Knight"
+					"H": "Spirit Knight"
 				},
 				"baseStats": {
 					"hp": 75,
@@ -6494,9 +6497,8 @@
 			"chandelure": {
 				"abilities": {
 					"0": "Soul Siphon",
-					"1": "Flame Body",
-					"H": "World in Ashes",
-					"S": "Soul Fire"
+					"1": "Soul Fire",
+					"H": "World in Ashes"
 				},
 				"baseStats": {
 					"hp": 80,
@@ -6812,8 +6814,7 @@
 				"abilities": {
 					"0": "Chlorophyll",
 					"1": "Everlasting Bloom",
-					"H": "Flower Veil",
-					"S": "Last Spring"
+					"H": "Last Spring"
 				},
 				"baseStats": {
 					"hp": 70,
@@ -6836,8 +6837,7 @@
 				"abilities": {
 					"0": "Chlorophyll",
 					"1": "Everlasting Bloom",
-					"H": "Flower Veil",
-					"S": "Last Spring"
+					"H": "Last Spring"
 				},
 				"baseStats": {
 					"hp": 70,
@@ -6876,10 +6876,9 @@
 			},
 			"chesnaught": {
 				"abilities": {
-					"0": "Friend Guard",
+					"0": "Hold the Line",
 					"1": "Iron Barbs",
-					"H": "Guardian Shield",
-					"S": "Hold the Line"
+					"H": "Guardian Shield"
 				},
 				"baseStats": {
 					"hp": 88,
@@ -7459,10 +7458,9 @@
 			},
 			"clefable": {
 				"abilities": {
-					"0": "Void Promise",
+					"0": "Endless Pursuit",
 					"1": "Magic Guard",
-					"H": "Unaware",
-					"S": "Endless Pursuit"
+					"H": "Unaware"
 				},
 				"baseStats": {
 					"hp": 100,
@@ -7978,10 +7976,9 @@
 			},
 			"corviknight": {
 				"abilities": {
-					"0": "Pressure",
+					"0": "Burning Quake",
 					"1": "Skywarden",
-					"H": "Steelwing Escort",
-					"S": "Burning Quake"
+					"H": "Steelwing Escort"
 				},
 				"baseStats": {
 					"hp": 100,
@@ -8491,9 +8488,8 @@
 			"crustle": {
 				"abilities": {
 					"0": "Stonewall",
-					"1": "Layered Shell",
-					"H": "Weak Armor",
-					"S": "Emergency Shell"
+					"1": "Emergency Shell",
+					"H": "Weak Armor"
 				},
 				"baseStats": {
 					"hp": 85,
@@ -9175,8 +9171,7 @@
 				"abilities": {
 					"0": "Prankster",
 					"1": "Evil Santa",
-					"H": "Friend Guard",
-					"S": "Merchant of Death"
+					"H": "Merchant of Death"
 				},
 				"baseStats": {
 					"hp": 75,
@@ -11069,9 +11064,8 @@
 			"electivire": {
 				"abilities": {
 					"0": "Motor Drive",
-					"1": "Iron Fist",
-					"H": "Dynamo Heart",
-					"S": "Thunder God"
+					"1": "Thunder God",
+					"H": "Dynamo Heart"
 				},
 				"baseStats": {
 					"hp": 85,
@@ -11134,8 +11128,7 @@
 				"abilities": {
 					"0": "Noble Conduit",
 					"1": "Galvanize",
-					"H": "Flame Body",
-					"S": "Brute Force"
+					"H": "Brute Force"
 				},
 				"baseStats": {
 					"hp": 60,
@@ -11158,8 +11151,7 @@
 				"abilities": {
 					"0": "Noble Conduit",
 					"1": "Chlorophyll",
-					"H": "Overcoat",
-					"S": "Brute Force"
+					"H": "Brute Force"
 				},
 				"baseStats": {
 					"hp": 60,
@@ -11443,9 +11435,8 @@
 			"empoleon": {
 				"abilities": {
 					"0": "Competitive",
-					"1": "Imperial Legacy",
-					"H": "Royal Decree",
-					"S": "Hollow Hero"
+					"1": "Hollow Hero",
+					"H": "Royal Decree"
 				},
 				"baseStats": {
 					"hp": 84,
@@ -11857,9 +11848,8 @@
 			"falinks": {
 				"abilities": {
 					"0": "Battle Armor",
-					"1": "Skill Link",
-					"H": "Defiant",
-					"S": "Rear Guard"
+					"1": "Rear Guard",
+					"H": "Defiant"
 				},
 				"baseStats": {
 					"hp": 65,
@@ -12758,8 +12748,7 @@
 				"abilities": {
 					"0": "Sturdy",
 					"1": "Heatproof",
-					"H": "Ballast Plating",
-					"S": "Emergency Shell"
+					"H": "Emergency Shell"
 				},
 				"baseStats": {
 					"hp": 85,
@@ -12882,7 +12871,7 @@
 			"froslass": {
 				"abilities": {
 					"0": "Haunting Veil",
-					"1": "Ice Body",
+					"1": "Cursed Body",
 					"H": "Frozen Promise",
 					"S": "Bad Seeds"
 				},
@@ -12970,10 +12959,9 @@
 			},
 			"frosmoth": {
 				"abilities": {
-					"0": "Moonlit Wings",
+					"0": "Frozen Promise",
 					"1": "Silk Ward",
-					"H": "Ice Scales",
-					"S": "Frozen Promise"
+					"H": "Ice Scales"
 				},
 				"baseStats": {
 					"hp": 75,
@@ -13286,9 +13274,8 @@
 			"gallade": {
 				"abilities": {
 					"0": "Dual Wield",
-					"1": "Blade Guardian",
-					"H": "Divine Favor",
-					"S": "Ruptured Heaven"
+					"1": "Ruptured Heaven",
+					"H": "Divine Favor"
 				},
 				"baseStats": {
 					"hp": 75,
@@ -13310,9 +13297,8 @@
 			"galladeazzy": {
 				"abilities": {
 					"0": "Dual Wield",
-					"1": "Blade Guardian",
-					"H": "Divine Favor",
-					"S": "Ruptured Heaven"
+					"1": "Ruptured Heaven",
+					"H": "Divine Favor"
 				},
 				"baseStats": {
 					"hp": 75,
@@ -13551,9 +13537,8 @@
 			"gardevoir": {
 				"abilities": {
 					"0": "Trace",
-					"1": "Dream Guardian",
-					"H": "Void Veil",
-					"S": "Sky Fold"
+					"1": "Sky Fold",
+					"H": "Void Veil"
 				},
 				"baseStats": {
 					"hp": 75,
@@ -15041,8 +15026,7 @@
 				"abilities": {
 					"0": "Shadow Tag",
 					"1": "Temporal Shift",
-					"H": "Astral Concord",
-					"S": "Predestined End"
+					"H": "Predestined End"
 				},
 				"baseStats": {
 					"hp": 75,
@@ -15221,9 +15205,8 @@
 			"granbull": {
 				"abilities": {
 					"0": "Loyal Guard",
-					"1": "Violent Rush",
-					"H": "Strong Jaw",
-					"S": "Cornered Instinct"
+					"1": "Cornered Instinct",
+					"H": "Strong Jaw"
 				},
 				"baseStats": {
 					"hp": 90,
@@ -15291,9 +15274,8 @@
 			"grapploct": {
 				"abilities": {
 					"0": "Contrary",
-					"1": "Technician",
-					"H": "Regenerator",
-					"S": "Turnabout"
+					"1": "Turnabout",
+					"H": "Regenerator"
 				},
 				"baseStats": {
 					"hp": 80,
@@ -15400,8 +15382,7 @@
 				"abilities": {
 					"0": "Cheek Pouch",
 					"1": "Accumulation",
-					"H": "Gluttony",
-					"S": "Merchant of Death"
+					"H": "Merchant of Death"
 				},
 				"baseStats": {
 					"hp": 120,
@@ -16576,10 +16557,9 @@
 			},
 			"hitmontop": {
 				"abilities": {
-					"0": "Contrary",
+					"0": "Hollow Hero",
 					"1": "Intimidate",
-					"H": "Cyclone Rhythm",
-					"S": "Hollow Hero"
+					"H": "Cyclone Rhythm"
 				},
 				"baseStats": {
 					"hp": 68,
@@ -16600,10 +16580,9 @@
 			},
 			"honchkrow": {
 				"abilities": {
-					"0": "Pressure",
+					"0": "Witchbeast Tamer",
 					"1": "Void Command",
-					"H": "Supreme Overlord",
-					"S": "Witchbeast Tamer"
+					"H": "Supreme Overlord"
 				},
 				"baseStats": {
 					"hp": 100,
@@ -16668,7 +16647,7 @@
 				"abilities": {
 					"0": "Infiltrator",
 					"1": "Ring Trick",
-					"H": "Rift Herald"
+					"S": "Rift Herald"
 				},
 				"baseStats": {
 					"hp": 80,
@@ -17173,8 +17152,7 @@
 				"abilities": {
 					"0": "False Memories",
 					"1": "Friend Guard",
-					"H": "Psychic Surge",
-					"S": "Neutralization"
+					"H": "Psychic Surge"
 				},
 				"baseStats": {
 					"hp": 70,
@@ -18901,8 +18879,7 @@
 				"abilities": {
 					"0": "Safe Harbor",
 					"1": "Ocean Lullaby",
-					"H": "Storm Memory",
-					"S": "Frozen Devotion"
+					"H": "Frozen Devotion"
 				},
 				"baseStats": {
 					"hp": 130,
@@ -18969,8 +18946,7 @@
 				"abilities": {
 					"0": "Safe Harbor",
 					"1": "Ocean Lullaby",
-					"H": "Storm Memory",
-					"S": "Frozen Devotion"
+					"H": "Frozen Devotion"
 				},
 				"baseStats": {
 					"hp": 130,
@@ -19164,10 +19140,9 @@
 			},
 			"leavanny": {
 				"abilities": {
-					"0": "Triage",
+					"0": "Spirit Knight",
 					"1": "Chlorophyll",
-					"H": "Sharpness",
-					"S": "Spirit Knight"
+					"H": "Sharpness"
 				},
 				"baseStats": {
 					"hp": 75,
@@ -19210,8 +19185,7 @@
 				"abilities": {
 					"0": "Dazzling",
 					"1": "Unaware",
-					"H": "Defiant",
-					"S": "Star Platinum"
+					"H": "Star Platinum"
 				},
 				"baseStats": {
 					"hp": 85,
@@ -20000,10 +19974,9 @@
 			},
 			"luxray": {
 				"abilities": {
-					"0": "Strong Jaw",
+					"0": "Thunder God",
 					"1": "Galvanize",
-					"H": "Intimidate",
-					"S": "Thunder God"
+					"H": "Intimidate"
 				},
 				"baseStats": {
 					"hp": 85,
@@ -20018,7 +19991,8 @@
 					"Dark"
 				],
 				"passives": [
-					"rivalry"
+					"rivalry",
+					"strongjaw"
 				],
 				"replaceAbilities": true
 			},
@@ -20890,10 +20864,9 @@
 			},
 			"marowak": {
 				"abilities": {
-					"0": "Mold Breaker",
+					"0": "Unconditional Love",
 					"1": "Lightning Rod",
-					"H": "Misaligned Stars",
-					"S": "Unconditional Love"
+					"H": "Misaligned Stars"
 				},
 				"baseStats": {
 					"hp": 75,
@@ -20915,9 +20888,8 @@
 			"marowakalola": {
 				"abilities": {
 					"0": "Lightning Rod",
-					"1": "Misaligned Stars",
-					"H": "Soul Fire",
-					"S": "Unconditional Love"
+					"1": "Unconditional Love",
+					"H": "Soul Fire"
 				},
 				"baseStats": {
 					"hp": 75,
@@ -21984,8 +21956,7 @@
 				"abilities": {
 					"0": "Prism Scale",
 					"1": "Competitive",
-					"H": "Queenly Majesty",
-					"S": "Mutable Flesh"
+					"H": "Queenly Majesty"
 				},
 				"baseStats": {
 					"hp": 95,
@@ -22074,10 +22045,9 @@
 			},
 			"miltank": {
 				"abilities": {
-					"0": "Thick Fat",
+					"0": "Holy Cow",
 					"1": "Scrappy",
-					"H": "Sap Sipper",
-					"S": "Holy Cow"
+					"H": "Sap Sipper"
 				},
 				"baseStats": {
 					"hp": 98,
@@ -22782,9 +22752,8 @@
 			"mrmime": {
 				"abilities": {
 					"0": "Soundproof",
-					"1": "Technician",
-					"H": "Filter",
-					"S": "Sky Fold"
+					"1": "Sky Fold",
+					"H": "Filter"
 				},
 				"baseStats": {
 					"hp": 57,
@@ -23566,8 +23535,9 @@
 			"ninetales": {
 				"abilities": {
 					"0": "Solar Enchanter",
-					"1": "Ashen Seeds",
-					"H": "Soul Fire"
+					"1": "Cursed Body",
+					"H": "Soul Fire",
+					"S": "Ashen Seeds"
 				},
 				"baseStats": {
 					"hp": 73,
@@ -23588,10 +23558,9 @@
 			},
 			"ninetalesalola": {
 				"abilities": {
-					"0": "Magic Bounce",
-					"1": "Serene Grace",
-					"H": "Void Sanctum",
-					"S": "Frozen Promise"
+					"0": "Frozen Promise",
+					"1": "Frozen Devotion",
+					"H": "Snow Warning"
 				},
 				"baseStats": {
 					"hp": 73,
@@ -23613,8 +23582,9 @@
 			"ninetalesalt": {
 				"abilities": {
 					"0": "Solar Enchanter",
-					"1": "Ashen Seeds",
-					"H": "Soul Fire"
+					"1": "Cursed Body",
+					"H": "Soul Fire",
+					"S": "Ashen Seeds"
 				},
 				"baseStats": {
 					"hp": 73,
@@ -23636,8 +23606,9 @@
 			"ninetalesreborn": {
 				"abilities": {
 					"0": "Solar Enchanter",
-					"1": "Ashen Seeds",
-					"H": "Soul Fire"
+					"1": "Cursed Body",
+					"H": "Soul Fire",
+					"S": "Ashen Seeds"
 				},
 				"baseStats": {
 					"hp": 73,
@@ -23682,9 +23653,8 @@
 			"noctowl": {
 				"abilities": {
 					"0": "Duskilate",
-					"1": "Night Watch",
-					"H": "Tinted Lens",
-					"S": "Sky Fold"
+					"1": "Sky Fold",
+					"H": "Tinted Lens"
 				},
 				"baseStats": {
 					"hp": 100,
@@ -23916,9 +23886,8 @@
 			"octillery": {
 				"abilities": {
 					"0": "Anchored Battery",
-					"1": "Sniper",
-					"H": "No Guard",
-					"S": "Maximum Output"
+					"1": "Maximum Output",
+					"H": "No Guard"
 				},
 				"baseStats": {
 					"hp": 81,
@@ -24736,9 +24705,8 @@
 			"pangoro": {
 				"abilities": {
 					"0": "Hot Streak",
-					"1": "Raging Beast",
-					"H": "Scrappy",
-					"S": "Broken Sanctuary"
+					"1": "Broken Sanctuary",
+					"H": "Scrappy"
 				},
 				"baseStats": {
 					"hp": 105,
@@ -25006,9 +24974,8 @@
 			"pawmot": {
 				"abilities": {
 					"0": "Volt Absorb",
-					"1": "Natural Cure",
-					"H": "Iron Fist",
-					"S": "Thunder God"
+					"1": "Thunder God",
+					"H": "Iron Fist"
 				},
 				"baseStats": {
 					"hp": 70,
@@ -25117,10 +25084,9 @@
 			},
 			"persian": {
 				"abilities": {
-					"0": "Immutable",
+					"0": "Merchant of Death",
 					"1": "Final Cut",
-					"H": "Gilded Grace",
-					"S": "Merchant of Death"
+					"H": "Gilded Grace"
 				},
 				"baseStats": {
 					"hp": 75,
@@ -25142,9 +25108,8 @@
 			"persianalola": {
 				"abilities": {
 					"0": "Fur Coat",
-					"1": "Competitive",
-					"H": "Stakeout",
-					"S": "Witchbeast Tamer"
+					"1": "Witchbeast Tamer",
+					"H": "Stakeout"
 				},
 				"baseStats": {
 					"hp": 95,
@@ -28871,8 +28836,7 @@
 				"abilities": {
 					"0": "Swift Swim",
 					"1": "Blade Mastery",
-					"H": "Sheer Force",
-					"S": "Shogun Stance"
+					"H": "Shogun Stance"
 				},
 				"baseStats": {
 					"hp": 90,
@@ -28895,8 +28859,7 @@
 				"abilities": {
 					"0": "Swift Swim",
 					"1": "Blade Mastery",
-					"H": "Sheer Force",
-					"S": "Shogun Stance"
+					"H": "Shogun Stance"
 				},
 				"baseStats": {
 					"hp": 90,
@@ -28919,8 +28882,7 @@
 				"abilities": {
 					"0": "Lightning Rod",
 					"1": "Blade Mastery",
-					"H": "Swift Swim",
-					"S": "Shogun Stance"
+					"H": "Shogun Stance"
 				},
 				"baseStats": {
 					"hp": 90,
@@ -28943,8 +28905,7 @@
 				"abilities": {
 					"0": "Lightning Rod",
 					"1": "Blade Mastery",
-					"H": "Swift Swim",
-					"S": "Shogun Stance"
+					"H": "Shogun Stance"
 				},
 				"baseStats": {
 					"hp": 90,
@@ -29619,9 +29580,8 @@
 			"scrafty": {
 				"abilities": {
 					"0": "Shed Skin",
-					"1": "Gang Leader",
-					"H": "Intimidate",
-					"S": "Hot Streak"
+					"1": "Hot Streak",
+					"H": "Intimidate"
 				},
 				"baseStats": {
 					"hp": 65,
@@ -29636,7 +29596,7 @@
 					"Fighting"
 				],
 				"passives": [
-					"rivalry"
+					"gangleader"
 				],
 				"replaceAbilities": true
 			},
@@ -30556,8 +30516,7 @@
 				"abilities": {
 					"0": "RKS System",
 					"1": "Adaptive Arsenal",
-					"H": "Memory Leak",
-					"S": "Patchwork Heart"
+					"H": "Patchwork Heart"
 				},
 				"baseStats": {
 					"hp": 95,
@@ -30577,8 +30536,7 @@
 				"abilities": {
 					"0": "RKS System",
 					"1": "Adaptive Arsenal",
-					"H": "Memory Leak",
-					"S": "Patchwork Heart"
+					"H": "Patchwork Heart"
 				},
 				"baseStats": {
 					"hp": 95,
@@ -30598,8 +30556,7 @@
 				"abilities": {
 					"0": "RKS System",
 					"1": "Adaptive Arsenal",
-					"H": "Memory Leak",
-					"S": "Patchwork Heart"
+					"H": "Patchwork Heart"
 				},
 				"baseStats": {
 					"hp": 95,
@@ -30619,8 +30576,7 @@
 				"abilities": {
 					"0": "RKS System",
 					"1": "Adaptive Arsenal",
-					"H": "Memory Leak",
-					"S": "Patchwork Heart"
+					"H": "Patchwork Heart"
 				},
 				"baseStats": {
 					"hp": 95,
@@ -30640,8 +30596,7 @@
 				"abilities": {
 					"0": "RKS System",
 					"1": "Adaptive Arsenal",
-					"H": "Memory Leak",
-					"S": "Patchwork Heart"
+					"H": "Patchwork Heart"
 				},
 				"baseStats": {
 					"hp": 95,
@@ -30661,8 +30616,7 @@
 				"abilities": {
 					"0": "RKS System",
 					"1": "Adaptive Arsenal",
-					"H": "Memory Leak",
-					"S": "Patchwork Heart"
+					"H": "Patchwork Heart"
 				},
 				"baseStats": {
 					"hp": 95,
@@ -30682,8 +30636,7 @@
 				"abilities": {
 					"0": "RKS System",
 					"1": "Adaptive Arsenal",
-					"H": "Memory Leak",
-					"S": "Patchwork Heart"
+					"H": "Patchwork Heart"
 				},
 				"baseStats": {
 					"hp": 95,
@@ -30703,8 +30656,7 @@
 				"abilities": {
 					"0": "RKS System",
 					"1": "Adaptive Arsenal",
-					"H": "Memory Leak",
-					"S": "Patchwork Heart"
+					"H": "Patchwork Heart"
 				},
 				"baseStats": {
 					"hp": 95,
@@ -30724,8 +30676,7 @@
 				"abilities": {
 					"0": "RKS System",
 					"1": "Adaptive Arsenal",
-					"H": "Memory Leak",
-					"S": "Patchwork Heart"
+					"H": "Patchwork Heart"
 				},
 				"baseStats": {
 					"hp": 95,
@@ -30745,8 +30696,7 @@
 				"abilities": {
 					"0": "RKS System",
 					"1": "Adaptive Arsenal",
-					"H": "Memory Leak",
-					"S": "Patchwork Heart"
+					"H": "Patchwork Heart"
 				},
 				"baseStats": {
 					"hp": 95,
@@ -30766,8 +30716,7 @@
 				"abilities": {
 					"0": "RKS System",
 					"1": "Adaptive Arsenal",
-					"H": "Memory Leak",
-					"S": "Patchwork Heart"
+					"H": "Patchwork Heart"
 				},
 				"baseStats": {
 					"hp": 95,
@@ -30787,8 +30736,7 @@
 				"abilities": {
 					"0": "RKS System",
 					"1": "Adaptive Arsenal",
-					"H": "Memory Leak",
-					"S": "Patchwork Heart"
+					"H": "Patchwork Heart"
 				},
 				"baseStats": {
 					"hp": 95,
@@ -30808,8 +30756,7 @@
 				"abilities": {
 					"0": "RKS System",
 					"1": "Adaptive Arsenal",
-					"H": "Memory Leak",
-					"S": "Patchwork Heart"
+					"H": "Patchwork Heart"
 				},
 				"baseStats": {
 					"hp": 95,
@@ -30829,8 +30776,7 @@
 				"abilities": {
 					"0": "RKS System",
 					"1": "Adaptive Arsenal",
-					"H": "Memory Leak",
-					"S": "Patchwork Heart"
+					"H": "Patchwork Heart"
 				},
 				"baseStats": {
 					"hp": 95,
@@ -30850,8 +30796,7 @@
 				"abilities": {
 					"0": "RKS System",
 					"1": "Adaptive Arsenal",
-					"H": "Memory Leak",
-					"S": "Patchwork Heart"
+					"H": "Patchwork Heart"
 				},
 				"baseStats": {
 					"hp": 95,
@@ -30871,8 +30816,7 @@
 				"abilities": {
 					"0": "RKS System",
 					"1": "Adaptive Arsenal",
-					"H": "Memory Leak",
-					"S": "Patchwork Heart"
+					"H": "Patchwork Heart"
 				},
 				"baseStats": {
 					"hp": 95,
@@ -30892,8 +30836,7 @@
 				"abilities": {
 					"0": "RKS System",
 					"1": "Adaptive Arsenal",
-					"H": "Memory Leak",
-					"S": "Patchwork Heart"
+					"H": "Patchwork Heart"
 				},
 				"baseStats": {
 					"hp": 95,
@@ -30913,8 +30856,7 @@
 				"abilities": {
 					"0": "RKS System",
 					"1": "Adaptive Arsenal",
-					"H": "Memory Leak",
-					"S": "Patchwork Heart"
+					"H": "Patchwork Heart"
 				},
 				"baseStats": {
 					"hp": 95,
@@ -32356,8 +32298,7 @@
 				"abilities": {
 					"0": "Keystone Seal",
 					"1": "Bound Spirits",
-					"H": "Misaligned Stars",
-					"S": "Endless Pursuit"
+					"H": "Endless Pursuit"
 				},
 				"baseStats": {
 					"hp": 75,
@@ -32824,9 +32765,8 @@
 			"stoutland": {
 				"abilities": {
 					"0": "Loyal Guard",
-					"1": "Sworn Duty",
-					"H": "Scrappy",
-					"S": "Rear Guard"
+					"1": "Rear Guard",
+					"H": "Scrappy"
 				},
 				"baseStats": {
 					"hp": 90,
@@ -32888,10 +32828,9 @@
 			},
 			"stunfisk": {
 				"abilities": {
-					"0": "Livewire Trap",
+					"0": "Adaptive Cycle",
 					"1": "Mudflat Dynamo",
-					"H": "Earth Eater",
-					"S": "Adaptive Cycle"
+					"H": "Earth Eater"
 				},
 				"baseStats": {
 					"hp": 109,
@@ -33320,9 +33259,8 @@
 			"swoobat": {
 				"abilities": {
 					"0": "Unaware",
-					"1": "Hospitality",
-					"H": "Simple",
-					"S": "Sky Fold"
+					"1": "Sky Fold",
+					"H": "Simple"
 				},
 				"baseStats": {
 					"hp": 92,
@@ -33469,8 +33407,7 @@
 				"abilities": {
 					"0": "Gale Wings",
 					"1": "Wind Rider",
-					"H": "Scorch Sweep",
-					"S": "Hollow Hero"
+					"H": "Hollow Hero"
 				},
 				"baseStats": {
 					"hp": 78,
@@ -34096,10 +34033,9 @@
 			},
 			"thievul": {
 				"abilities": {
-					"0": "Technician",
+					"0": "Witchbeast Tamer",
 					"1": "Unburden",
-					"H": "Stakeout",
-					"S": "Witchbeast Tamer"
+					"H": "Stakeout"
 				},
 				"baseStats": {
 					"hp": 75,
@@ -34957,9 +34893,8 @@
 			"toxtricitylowkey": {
 				"abilities": {
 					"0": "Punk Rock",
-					"1": "Dark Aura",
-					"H": "Technician",
-					"S": "Thunder God"
+					"1": "Thunder God",
+					"H": "Technician"
 				},
 				"baseStats": {
 					"hp": 75,
@@ -35700,9 +35635,8 @@
 			"ursaring": {
 				"abilities": {
 					"0": "Savage Resolve",
-					"1": "Tough Claws",
-					"H": "Intimidate",
-					"S": "Broken Sanctuary"
+					"1": "Broken Sanctuary",
+					"H": "Intimidate"
 				},
 				"baseStats": {
 					"hp": 100,
@@ -35868,10 +35802,9 @@
 			},
 			"vanilluxe": {
 				"abilities": {
-					"0": "Levitate",
+					"0": "Frozen Devotion",
 					"1": "Snow Warning",
-					"H": "Slush Rush",
-					"S": "Frozen Devotion"
+					"H": "Slush Rush"
 				},
 				"baseStats": {
 					"hp": 71,
@@ -36149,10 +36082,9 @@
 			},
 			"vespiquen": {
 				"abilities": {
-					"0": "Royal Presence",
+					"0": "Witchbeast Tamer",
 					"1": "Queenly Majesty",
-					"H": "Hive Sanctuary",
-					"S": "Witchbeast Tamer"
+					"H": "Hive Sanctuary"
 				},
 				"baseStats": {
 					"hp": 78,
@@ -37258,7 +37190,7 @@
 			"weavile": {
 				"abilities": {
 					"0": "Cold Open",
-					"1": "Pressure",
+					"1": "Infiltrator",
 					"H": "Witchbeast Tamer",
 					"S": "Bad Seeds"
 				},
@@ -37275,7 +37207,7 @@
 					"Ice"
 				],
 				"passives": [
-					"infiltrator"
+					"pressure"
 				],
 				"replaceAbilities": true
 			},
@@ -37645,8 +37577,7 @@
 				"abilities": {
 					"0": "Shadow Tag",
 					"1": "Endless Pursuit",
-					"H": "Telepathy",
-					"S": "Shared Anguish"
+					"H": "Shared Anguish"
 				},
 				"baseStats": {
 					"hp": 190,
@@ -37901,8 +37832,7 @@
 				"abilities": {
 					"0": "Intimidate",
 					"1": "Magic Guard",
-					"H": "Hisuian Path",
-					"S": "Limitless"
+					"H": "Limitless"
 				},
 				"baseStats": {
 					"hp": 103,
@@ -37925,8 +37855,7 @@
 				"abilities": {
 					"0": "Temporal Shift",
 					"1": "Neutralization",
-					"H": "Forewarn",
-					"S": "Sky Fold"
+					"H": "Sky Fold"
 				},
 				"baseStats": {
 					"hp": 65,
@@ -38498,9 +38427,8 @@
 			"zoroark": {
 				"abilities": {
 					"0": "Perfect Illusion",
-					"1": "Opportunist",
-					"H": "Shadow Feint",
-					"S": "Mutable Flesh"
+					"1": "Mutable Flesh",
+					"H": "Shadow Feint"
 				},
 				"baseStats": {
 					"hp": 55,
@@ -39768,7 +39696,7 @@
 				"name": "Aurora Domain",
 				"num": 11121,
 				"gen": 9,
-				"desc": "Aurora Current + Refrigerate. Summons hail and grants Electric STAB. In hail or snow, Electric moves never miss and both defenses rise by 50%. Aurora Current's field entry boosts apply once alongside Relic Armor. Fainting grants or refreshes Aurora Veil for five turns in any weather. Frozen Promise: Immune to hail damage. The first damaging enemy hit per entry deals 25% less damage. Later hits from frostbitten foes deal 15% less. Ice and Fairy attacks have at least a 20% frostbite chance. Glaciation gains one charge per foe damaged by these moves, plus one per turn for inflicting frostbite. Switching saves charges. At three, Puck summons five turns of hail once per battle. For three turns or until switching, Ice moves gain 25% power and ignore the Ice type’s resistance, and special attacks deal 20% less damage. Fainting before awakening instead summons hail and lowers all foes’ Speed by 1.",
+				"desc": "Ice Body restores HP in hail and can frostbite on contact. Aurora Current + Refrigerate. Summons hail and grants Electric STAB. In hail or snow, Electric moves never miss and both defenses rise by 50%. Aurora Current's field entry boosts apply once alongside Relic Armor. Fainting grants or refreshes Aurora Veil for five turns in any weather. Frozen Promise: Immune to hail damage. The first damaging enemy hit per entry deals 25% less damage. Later hits from frostbitten foes deal 15% less. Ice and Fairy attacks have at least a 20% frostbite chance. Glaciation gains one charge per foe damaged by these moves, plus one per turn for inflicting frostbite. Switching saves charges. At three, Puck summons five turns of hail once per battle. For three turns or until switching, Ice moves gain 25% power and ignore the Ice type’s resistance, and special attacks deal 20% less damage. Fainting before awakening instead summons hail and lowers all foes’ Speed by 1.",
 				"shortDesc": "Aurora Current + Refrigerate + Frozen Promise. Fainting grants Aurora Veil.",
 				"rating": 5,
 				"flags": {},
@@ -42592,12 +42520,10 @@
 				"name": "Endless Pursuit",
 				"num": 34208,
 				"gen": 9,
-				"desc": "Sturdy saves grant two Revisions. Counter becomes Return to Zero, returning 1.5× the last foe’s total damage this turn. Mirror Coat returns twice the last hit. A successful counter earns two. Perfect Outcome lets you survive one lethal attack per battle. Hollow Paradise shares 5 Revisions. Gain one per holder per turn from a failed attack, surviving a weakness hit, enemy stat loss or a path trigger. Switching paths after combat adds one per turn. Losing a member adds two. In doubles, two different paths hitting the same foe add one per turn and cut the next attack against each by 20%. 1: Never miss. 2: Take 10% less. 3: Ignore defensive boosts. 4: Heal 1/16 each turn. 5: Next damaging hit breaks screens’ protection, bypasses abilities, gains 30% power and heals 1/4 HP. Keep two. With three paths, the first payoff heals the family by 1/8.",
-				"shortDesc": "Sturdy earns 2 Revisions. Counter and Mirror Coat return either category.",
+				"desc": "Includes Misaligned Stars against repeated attacks. Sturdy saves grant two Revisions. Counter becomes Return to Zero, returning 1.5× the last foe’s total damage this turn. Mirror Coat returns twice the last hit. A successful counter earns two. Perfect Outcome lets you survive one lethal attack per battle. Hollow Paradise shares 5 Revisions. Gain one per holder per turn from a failed attack, surviving a weakness hit, enemy stat loss or a path trigger. Switching paths after combat adds one per turn. Losing a member adds two. In doubles, two different paths hitting the same foe add one per turn and cut the next attack against each by 20%. 1: Never miss. 2: Take 10% less. 3: Ignore defensive boosts. 4: Heal 1/16 each turn. 5: Next damaging hit breaks screens’ protection, bypasses abilities, gains 30% power and heals 1/4 HP. Keep two. With three paths, the first payoff heals the family by 1/8.",
+				"shortDesc": "Misaligned Stars + Sturdy. A Sturdy save grants two Revisions. Upgrades counters.",
 				"rating": 4,
-				"flags": {
-					"breakable": 1
-				},
+				"flags": {},
 				"isNonstandard": null
 			},
 			"endlesstorrent": {
@@ -43285,7 +43211,7 @@
 				"name": "Frost Stalker",
 				"num": 11096,
 				"gen": 9,
-				"desc": "Attacks use double the offensive stat against targets that entered this turn. Slicing moves have 1.5x power, except on Cold Eclipse. Eligible Normal moves become Ice and have 1.2x power, or 1.5x on Icy and Snowy Mountain. Excludes moves whose type is set by their own effect, damaging Z-Moves and Terastallized Tera Blast. Witchbeast Tamer: Unnerve. Beat Up becomes Witchbeast Parade. Hunts the first foe damaged until it faints, even across switches. Deal 20% more and take 20% less against it. Feeding Frenzy counts each foe damaged per attack. First heals 1/8 HP. Second weakens the hunted foe’s next attack by 40%. Next damaging move adds one 50-power adaptive Dark strike. Guiltylowe clears stat drops and heals 1/4 HP on the first KO of a Hunted foe per entry. Switching banks progress. With three roles, members hit Hunted foes 15% harder. Last Wish permanently Hunts the attacker. Fallen Smile boosts Dark attacks by 10% with a different role, plus 5% per lost role (max 20%). Burning, Volcanic and Superheated add 10 percentage points, even solo. In doubles, two different active roles hitting the same foe boost the second hit by 15% and heal both by 1/16 once per turn. Three roles unlock shared perks and one Last Wish per lost role. Last Smile cures the last survivor, heals half and raises its higher offense. Feeding Frenzy’s extra hit blocks healing for 3 turns.",
+				"desc": "Pressure lowers opposing defenses on entry and drains extra PP. Attacks use double the offensive stat against targets that entered this turn. Slicing moves have 1.5x power, except on Cold Eclipse. Eligible Normal moves become Ice and have 1.2x power, or 1.5x on Icy and Snowy Mountain. Excludes moves whose type is set by their own effect, damaging Z-Moves and Terastallized Tera Blast. Witchbeast Tamer: Unnerve. Beat Up becomes Witchbeast Parade. Hunts the first foe damaged until it faints, even across switches. Deal 20% more and take 20% less against it. Feeding Frenzy counts each foe damaged per attack. First heals 1/8 HP. Second weakens the hunted foe’s next attack by 40%. Next damaging move adds one 50-power adaptive Dark strike. Guiltylowe clears stat drops and heals 1/4 HP on the first KO of a Hunted foe per entry. Switching banks progress. With three roles, members hit Hunted foes 15% harder. Last Wish permanently Hunts the attacker. Fallen Smile boosts Dark attacks by 10% with a different role, plus 5% per lost role (max 20%). Burning, Volcanic and Superheated add 10 percentage points, even solo. In doubles, two different active roles hitting the same foe boost the second hit by 15% and heal both by 1/16 once per turn. Three roles unlock shared perks and one Last Wish per lost role. Last Smile cures the last survivor, heals half and raises its higher offense. Feeding Frenzy’s extra hit blocks healing for 3 turns.",
 				"shortDesc": "Stakeout + Sharpness + Refrigerate + Witchbeast Tamer. Feeding Frenzy blocks healing.",
 				"rating": 5,
 				"flags": {},
@@ -43325,8 +43251,8 @@
 				"name": "Frozen Promise",
 				"num": 33996,
 				"gen": 9,
-				"desc": "Immune to hail damage. The first damaging enemy hit per entry deals 25% less damage. Later hits from frostbitten foes deal 15% less. Ice and Fairy attacks have at least a 20% frostbite chance. Glaciation gains one charge per foe damaged by these moves, plus one per turn for inflicting frostbite. Switching saves charges. At three, Puck summons five turns of hail once per battle. For three turns or until switching, Ice moves gain 25% power and ignore the Ice type’s resistance, and special attacks deal 20% less damage. Fainting before awakening instead summons hail and lowers all foes’ Speed by 1.",
-				"shortDesc": "First hit each entry deals 25% less. Ice and Fairy hits can frostbite and build toward hail.",
+				"desc": "Ice Body restores HP in hail and can frostbite on contact. Immune to hail damage. The first damaging enemy hit per entry deals 25% less damage. Later hits from frostbitten foes deal 15% less. Ice and Fairy attacks have at least a 20% frostbite chance. Glaciation gains one charge per foe damaged by these moves, plus one per turn for inflicting frostbite. Switching saves charges. At three, Puck summons five turns of hail once per battle. For three turns or until switching, Ice moves gain 25% power and ignore the Ice type’s resistance, and special attacks deal 20% less damage. Fainting before awakening instead summons hail and lowers all foes’ Speed by 1.",
+				"shortDesc": "Ice Body. First hit deals 25% less. Ice and Fairy hits build toward hail.",
 				"rating": 4,
 				"flags": {
 					"breakable": 1
@@ -44320,8 +44246,8 @@
 				"name": "Holy Cow",
 				"num": 11226,
 				"gen": 9,
-				"desc": "On its first entry each battle, it attempts to create Holy Field for 5 turns; it cannot refresh an existing Holy Field or bypass a protected field. Once per actual entry, Milk Drink that restores HP also cures its status. Ability changes do not reset this cure.",
-				"shortDesc": "First entry: Holy Field for 5 turns. Once per entry, healing Milk Drink cures status.",
+				"desc": "Thick Fat. Gain one charge per foe damaged per attack. Switching keeps charges. At two, the next damaging hit sets Holy Field for five turns. Cannot charge during Holy or replace protected fields. Once per entry, Milk Drink cures status if it restores HP.",
+				"shortDesc": "Thick Fat. Two charges let the next hit set Holy. Milk Drink can cure status.",
 				"rating": 3,
 				"flags": {},
 				"isNonstandard": null
@@ -45944,8 +45870,8 @@
 				"name": "Mimecraft",
 				"num": 10436,
 				"gen": 9,
-				"desc": "Reflect and Light Screen gain +1 priority. Once per switch-in, the first one it successfully sets heals its lowest-HP active ally by 1/8 of that ally's max HP.",
-				"shortDesc": "+1 priority for Reflect and Light Screen; first successful screen heals an ally by 1/8.",
+				"desc": "Technician boosts attacks of 60 power or less by 50%. Reflect and Light Screen gain +1 priority. Once per switch-in, the first one it successfully sets heals its lowest-HP active ally by 1/8 of that ally's max HP.",
+				"shortDesc": "Technician. Priority screens heal the weakest ally once per entry.",
 				"rating": 3.5,
 				"flags": {},
 				"isNonstandard": null
@@ -47681,8 +47607,8 @@
 				"name": "Prism Scale",
 				"num": 10257,
 				"gen": 9,
-				"desc": "Friend Guard reduces attack damage to allies by 25%. Swift Swim boosts Speed in rain and its supported water fields.",
-				"shortDesc": "Friend Guard + Swift Swim.",
+				"desc": "Friend Guard reduces attack damage to allies by 25%. Swift Swim boosts Speed in rain and its supported water fields. Mutable Flesh heals 1/4 HP after surviving a super-effective hit once per entry, then halves damage from that type until switching.",
+				"shortDesc": "Friend Guard + Swift Swim + Mutable Flesh.",
 				"rating": 4,
 				"flags": {
 					"breakable": 1
@@ -49014,8 +48940,8 @@
 				"name": "Royal Scales",
 				"num": 11122,
 				"gen": 9,
-				"desc": "Mutable Flesh: Once per entry, after surviving a super-effective enemy attack, recover 1/4 max HP. Further attacks of that type deal half damage to the user until it switches out. Its typing stays the same. Swift Swim doubles Speed in rain and supported water fields. Normal attacks become Dragon and gain 20% power.",
-				"shortDesc": "Mutable Flesh + Swift Swim + Dragonize.",
+				"desc": "Mutable Flesh: Once per entry, after surviving a super-effective enemy attack, recover 1/4 max HP. Further attacks of that type deal half damage to the user until it switches out. Its typing stays the same. Friend Guard cuts ally damage by 25%. Swift Swim doubles Speed in rain and supported water fields.",
+				"shortDesc": "Prism Scale with Mutable Flesh, Friend Guard and Swift Swim.",
 				"rating": 5,
 				"flags": {
 					"breakable": 1
@@ -50874,8 +50800,8 @@
 				"name": "Steelwing Escort",
 				"num": 11459,
 				"gen": 9,
-				"desc": "Sworn Duty: on entry heals adjacent allies by 1/4 max HP, or 1/3 on Fairy Tale Field. A successful U-turn protects its incoming replacement from entry-hazard damage during that entry only. Hazard statuses, Sticky Web and hazard layers remain.",
-				"shortDesc": "Sworn Duty; U-turn shields the replacement from entry-hazard damage once.",
+				"desc": "Pressure lowers opposing defenses on entry and drains extra PP. Sworn Duty: on entry heals adjacent allies by 1/4 max HP, or 1/3 on Fairy Tale Field. A successful U-turn protects its incoming replacement from entry-hazard damage during that entry only. Hazard statuses, Sticky Web and hazard layers remain.",
+				"shortDesc": "Pressure + Sworn Duty. U-turn shields the replacement from hazards.",
 				"rating": 4,
 				"flags": {
 					"breakable": 1
@@ -53476,8 +53402,8 @@
 				"name": "Witchbeast Tamer",
 				"num": 33986,
 				"gen": 9,
-				"desc": "Unnerve. Beat Up becomes Witchbeast Parade. Hunts the first foe damaged until it faints, even across switches. Deal 20% more and take 20% less against it. Feeding Frenzy counts each foe damaged per attack. First heals 1/8 HP. Second weakens the hunted foe’s next attack by 40%. Next damaging move adds one 50-power adaptive Dark strike. Guiltylowe clears stat drops and heals 1/4 HP on the first KO of a Hunted foe per entry. Switching banks progress. With three roles, members hit Hunted foes 15% harder. Last Wish permanently Hunts the attacker. Fallen Smile boosts Dark attacks by 10% with a different role, plus 5% per lost role (max 20%). Burning, Volcanic and Superheated add 10 percentage points, even solo. In doubles, two different active roles hitting the same foe boost the second hit by 15% and heal both by 1/16 once per turn. Three roles unlock shared perks and one Last Wish per lost role. Last Smile cures the last survivor, heals half and raises its higher offense.",
-				"shortDesc": "Unnerve. Hunts the first foe hit for +20% damage dealt and −20% received. Beat Up changes.",
+				"desc": "Pressure lowers opposing defenses on entry and drains extra PP. Unnerve. Beat Up becomes Witchbeast Parade. Hunts the first foe damaged until it faints, even across switches. Deal 20% more and take 20% less against it. Feeding Frenzy counts each foe damaged per attack. First heals 1/8 HP. Second weakens the hunted foe’s next attack by 40%. Next damaging move adds one 50-power adaptive Dark strike. Guiltylowe clears stat drops and heals 1/4 HP on the first KO of a Hunted foe per entry. Switching banks progress. With three roles, members hit Hunted foes 15% harder. Last Wish permanently Hunts the attacker. Fallen Smile boosts Dark attacks by 10% with a different role, plus 5% per lost role (max 20%). Burning, Volcanic and Superheated add 10 percentage points, even solo. In doubles, two different active roles hitting the same foe boost the second hit by 15% and heal both by 1/16 once per turn. Three roles unlock shared perks and one Last Wish per lost role. Last Smile cures the last survivor, heals half and raises its higher offense.",
+				"shortDesc": "Pressure + Unnerve. Hunts one foe for 20% more damage dealt and 20% less taken.",
 				"rating": 4,
 				"flags": {},
 				"isNonstandard": null
@@ -90640,7 +90566,8 @@
 			],
 			"endlessgullet": [],
 			"endlesspursuit": [
-				"sturdy"
+				"sturdy",
+				"misalignedstars"
 			],
 			"endlesstorrent": [
 				"quickfeet",
@@ -90798,7 +90725,9 @@
 				"icebody",
 				"crumblingshell"
 			],
-			"frozenpromise": [],
+			"frozenpromise": [
+				"icebody"
+			],
 			"fruitfulbough": [
 				"harvest"
 			],
@@ -91052,7 +90981,9 @@
 			"hollowhero": [
 				"innerfocus"
 			],
-			"holycow": [],
+			"holycow": [
+				"thickfat"
+			],
 			"honeygather": [],
 			"hospitality": [],
 			"hotstreak": [
@@ -91365,7 +91296,9 @@
 				"strongjaw",
 				"intimidate"
 			],
-			"mimecraft": [],
+			"mimecraft": [
+				"technician"
+			],
 			"mimicry": [],
 			"mindcurrent": [
 				"innerfocus"
@@ -91720,7 +91653,8 @@
 			"prismarmor": [],
 			"prismscale": [
 				"friendguard",
-				"swiftswim"
+				"swiftswim",
+				"mutableflesh"
 			],
 			"prismskimmer": [],
 			"prismwings": [
@@ -92017,9 +91951,7 @@
 				"healer"
 			],
 			"royalscales": [
-				"mutableflesh",
-				"swiftswim",
-				"dragonize"
+				"prismscale"
 			],
 			"royalsun": [
 				"supremeoverlord",
@@ -92409,7 +92341,8 @@
 			],
 			"steelplumage": [],
 			"steelwingescort": [
-				"swornduty"
+				"swornduty",
+				"pressure"
 			],
 			"steelworker": [],
 			"steelyspirit": [],
@@ -92992,7 +92925,8 @@
 				"triage"
 			],
 			"witchbeasttamer": [
-				"unnerve"
+				"unnerve",
+				"pressure"
 			],
 			"witchscounsel": [
 				"forewarn"
@@ -93090,7 +93024,9 @@
 				"levitate",
 				"keeneye"
 			],
-			"mimecraft": [],
+			"mimecraft": [
+				"technician"
+			],
 			"apexflytrap": [
 				"levitate"
 			],
@@ -93916,9 +93852,7 @@
 				"frozenpromise"
 			],
 			"royalscales": [
-				"mutableflesh",
-				"swiftswim",
-				"dragonize"
+				"prismscale"
 			],
 			"relicmishap": [
 				"waterabsorb",
@@ -93970,7 +93904,9 @@
 			"forecast": [],
 			"forewarn": [],
 			"searescuer": [],
-			"holycow": [],
+			"holycow": [
+				"thickfat"
+			],
 			"dreepyvanguard": [
 				"stalwart",
 				"longreach"
@@ -94149,7 +94085,8 @@
 			"marvelscale": [],
 			"prismscale": [
 				"friendguard",
-				"swiftswim"
+				"swiftswim",
+				"mutableflesh"
 			],
 			"anchoredbattery": [
 				"megalauncher"
@@ -95456,7 +95393,8 @@
 				"infiltrator"
 			],
 			"steelwingescort": [
-				"swornduty"
+				"swornduty",
+				"pressure"
 			],
 			"silenthunter": [
 				"superluck"
@@ -96247,7 +96185,8 @@
 				"superluck"
 			],
 			"witchbeasttamer": [
-				"unnerve"
+				"unnerve",
+				"pressure"
 			],
 			"goldentyrant": [
 				"technician",
@@ -96268,7 +96207,9 @@
 			"divinefavor": [
 				"innerfocus"
 			],
-			"frozenpromise": [],
+			"frozenpromise": [
+				"icebody"
+			],
 			"spiritknight": [
 				"innerfocus"
 			],
@@ -96292,7 +96233,8 @@
 				"infiltrator"
 			],
 			"endlesspursuit": [
-				"sturdy"
+				"sturdy",
+				"misalignedstars"
 			],
 			"hollowhero": [
 				"innerfocus"

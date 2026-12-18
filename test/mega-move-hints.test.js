@@ -245,7 +245,8 @@ describe('Teambuilder Mega move hints', () => {
 			const format = 'gen9nofieldsinglesgame';
 			const abilities = new AbilitySearch('ability', format, set).getBaseResults();
 			const event = abilities.findIndex(row => row[1] === 'Special Event Abilities');
-			assert(event >= 0 && abilities[event + 1][1] === 'shogunstance', species);
+			assert.equal(event, -1, species);
+			assert(abilities.some(row => row[1] === 'shogunstance'), species);
 			assert.equal(Dex.getMegaMoveHint('Razor Shell', set), 'Shogun Stance → ' + name);
 			const search = () => new MoveSearch('move', format, set).getBaseResults();
 			const rows = search();

@@ -17,7 +17,7 @@ function checkEvent(species, ability) {
 }
 describe('Eclipse Special Event ability presentation', () => {
  for (const [species, ability] of events) it('lists ' + ability + ' in the approved slot for ' + species, () => {
-  const slot = {ninetales: '1', hoopa: 'H'}[species] || 'S';
+  const slot = 'S';
   assert.equal(toID(Dex.species.get(species).abilities[slot]), ability);
   if (slot !== 'S') {
    const list = rows(species);

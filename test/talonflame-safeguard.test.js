@@ -7,7 +7,7 @@ describe('Talonflame and Safeguard synchronized client data',()=>{
  it('shows Flame Body as the passive and Gale Wings as an option',()=>{
   const s=Dex.species.get('talonflame');
   assert.deepEqual(Array.from(s.passives),['flamebody']);
-  assert.equal(s.abilities.H,'Scorch Sweep');
+  assert.equal(s.abilities.H,'Hollow Hero');
   assert.equal(s.abilities[0],'Gale Wings');
   assert(Dex.hasAbilityEffect(s,'flamebody'));
  });

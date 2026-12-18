@@ -4,7 +4,7 @@ require('./battle.test');
 
 // Static expectations for the newly approved distributions, independent of older approval fixtures.
 const selected = {
- luxray: {0: 'Strong Jaw', 1: 'Galvanize', H: 'Intimidate', S: 'Thunder God'},
+ luxray: {0: 'Thunder God', 1: 'Galvanize', H: 'Intimidate'},
  beautifly: {0: 'Windy Surge', 1: 'Pastel Sanctuary', H: 'Gale Bloom'},
  dustox: {0: 'Night Forager', 1: 'Unaware', H: 'Shield Dust'},
  pyroar: {0: 'Fire Mane', 1: 'Royal Decree', H: 'Pridecall'},
@@ -21,7 +21,7 @@ describe('Newly approved Rivalry passive distributions', () => {
  });
  for (const [id, abilities] of Object.entries(selected)) it(id + ' shows Rivalry with unchanged selected abilities', () => {
   const species = Dex.species.get(id);
-  assert.deepEqual(species.passives, ['rivalry']);
+  assert.deepEqual(species.passives, id === 'luxray' ? ['rivalry', 'strongjaw'] : ['rivalry']);
   assert.deepEqual(species.abilities, abilities);
   assert(Dex.hasAbilityEffect(species, 'rivalry'));
  });
