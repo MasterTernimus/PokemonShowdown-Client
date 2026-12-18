@@ -346,6 +346,10 @@ const MEGA_ITEM_PICKER_PREFERENCES: {[id: string]: {canonical: ID, species: ID}}
 
 // Filter the current Dex so event slots, form-specific abilities and custom formats stay in sync.
 const teamFamilies = new Map([
+	['tenshadows', {name: 'Ten Shadows', abilities: new Set(['divinewheel', 'perfectblueprint'])}],
+	['hiddeninventory', {
+		name: 'Hidden Inventory', abilities: new Set(['limitless', 'insight', 'coldlogic', 'cursedcollection']),
+	}],
 	['colourlesscourt', {
 		name: 'Colourless Court',
 		abilities: new Set(['colourlessking', 'azureflash', 'shadowretainer', 'loyalattendant',

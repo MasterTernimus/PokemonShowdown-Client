@@ -89441,7 +89441,7 @@ for (const [id, update] of Object.entries({
 	"beheeyem": {
 		"abilities": {
 			"0": "Mirror Chamber",
-			"1": "Neutralization",
+			"1": "Perfect Blueprint",
 			"H": "Memory Leak",
 		},
 		"baseStats": {
@@ -90257,7 +90257,7 @@ for (const [id, update] of Object.entries({
 	"bronzong": {
 		"abilities": {
 			"0": "Elevate",
-			"1": "Heavy Metal",
+			"1": "Divine Wheel",
 			"H": "Misaligned Stars",
 			"S": "Reflector",
 		},
@@ -91370,7 +91370,7 @@ for (const [id, update] of Object.entries({
 	"chandelure": {
 		"abilities": {
 			"0": "Soul Siphon",
-			"1": "Soul Fire",
+			"1": "Cursed Collection",
 			"H": "World in Ashes",
 		},
 		"baseStats": {
@@ -92289,7 +92289,7 @@ for (const [id, update] of Object.entries({
 		"abilities": {
 			"0": "Misaligned Stars",
 			"1": "Relic Beam",
-			"H": "Filter",
+			"H": "Divine Wheel",
 		},
 		"baseStats": {
 			"hp": 60,
@@ -92547,7 +92547,7 @@ for (const [id, update] of Object.entries({
 	"cofagrigus": {
 		"abilities": {
 			"0": "King's Curse",
-			"1": "Neutralization",
+			"1": "Divine Wheel",
 			"H": "Shadow Shield",
 		},
 		"baseStats": {
@@ -95569,7 +95569,7 @@ for (const [id, update] of Object.entries({
 		"abilities": {
 			"0": "Requiem",
 			"1": "Misaligned Stars",
-			"H": "Iron Fist",
+			"H": "Cursed Collection",
 		},
 		"baseStats": {
 			"hp": 58,
@@ -102975,7 +102975,7 @@ for (const [id, update] of Object.entries({
 	},
 	"kingambit": {
 		"abilities": {
-			"0": "Defiant",
+			"0": "Perfect Blueprint",
 			"1": "Conqueror's Will",
 			"H": "Colourless King",
 		},
@@ -106444,7 +106444,7 @@ for (const [id, update] of Object.entries({
 		"abilities": {
 			"0": "Convergence",
 			"1": "Defragment",
-			"H": "Light Metal",
+			"H": "Perfect Blueprint",
 		},
 		"baseStats": {
 			"hp": 80,
@@ -109451,7 +109451,7 @@ for (const [id, update] of Object.entries({
 	"palossand": {
 		"abilities": {
 			"0": "Water Compaction",
-			"1": "Storm Drain",
+			"1": "Cursed Collection",
 			"H": "Perish Body",
 		},
 		"baseStats": {
@@ -117172,7 +117172,7 @@ for (const [id, update] of Object.entries({
 	"spiritomb": {
 		"abilities": {
 			"0": "Keystone Seal",
-			"1": "Bound Spirits",
+			"1": "Cursed Collection",
 			"H": "Endless Pursuit",
 		},
 		"baseStats": {
@@ -131035,6 +131035,11 @@ const CUSTOM_ABILITY_DISPLAY_COMPONENTS: {[id: string]: string[]} = {
 	"loyalattendant": [
 		"naturalcure",
 	],
+	"divinewheel": [],
+	"perfectblueprint": [],
+	"cursedcollection": [
+		"cursedbody",
+	],
 };
 // END SERVER WORKING SYNC DISPLAY COMPONENTS
 // BEGIN SERVER WORKING SYNC PASSIVE COMPONENT EXCLUSIONS
@@ -134826,7 +134831,7 @@ Object.assign(CUSTOM_ABILITY_UPDATES, {
 		"name": "Cold Logic",
 		"num": 10128,
 		"gen": 9,
-		"desc": "Forewarn reveals a strongest opposing move and removes foe Illusions on entry. Takes 20% less move damage, or 25% less from the revealed move until switching out; these reductions do not stack, and OHKO moves are excluded from learned-move protection. A successful reveal on Psychic Terrain grants +2 Sp. Atk. Opponents cannot lower its accuracy stages. An opposing move that knocks it out triggers Aftermath even without contact: the attacker loses 1/4 max HP, or 1/2 on Corrosive Mist. Damp prevents this, and indirect-damage protection applies. Rechecks incoming foes on every switch-in. Prevents other Pokemon's accuracy drops and ignores evasion boosts. Reveals opposing Illusions on activation. Mirror Arena entry gives +1 accuracy and Laser Focus. Limitless includes Convergence. Includes Keen Eye. Land a physical and a special attack in either order to charge the next attack: 1.5× damage, ignoring positive defensive stages, type resistances and screens. Weaknesses and immunities still apply. Each move grants one charge. The charged attack consumes both charges even on a miss or block and earns no charge. Charges persist through switching. While fully charged, Infinity halves one opposing attack, including all hits. Switching does not restore the shield.",
+		"desc": "Forewarn reveals a strongest opposing move and removes foe Illusions on entry. Takes 20% less move damage, or 25% less from the revealed move until switching out; these reductions do not stack, and OHKO moves are excluded from learned-move protection. A successful reveal on Psychic Terrain grants +2 Sp. Atk. Opponents cannot lower its accuracy stages. An opposing move that knocks it out triggers Aftermath even without contact: the attacker loses 1/4 max HP, or 1/2 on Corrosive Mist. Damp prevents this, and indirect-damage protection applies. Rechecks incoming foes on every switch-in. Prevents other Pokemon's accuracy drops and ignores evasion boosts. Reveals opposing Illusions on activation. Mirror Arena entry gives +1 accuracy and Laser Focus. Limitless includes Convergence. Includes Keen Eye. Land a physical and a special attack in either order to charge the next attack: 1.5× damage, ignoring positive defensive stages, type resistances and screens. Weaknesses and immunities still apply. Each move grants one charge. The charged attack consumes both charges even on a miss or block and earns no charge. Charges persist through switching. While fully charged, Infinity halves one opposing attack, including all hits. Switching does not restore the shield. With Cursed Collection it blocks 60% and can cover a lethal hit on that ally. Both full unlock one shared finisher. A fallen collector grants a full charge, a cure, 1/4 HP and 10% Speed.",
 		"shortDesc": "Forewarn + Aftermath + Limitless. At full charge, Infinity halves one incoming attack.",
 		"rating": 4.5,
 		"flags": {},
@@ -135433,6 +135438,16 @@ Object.assign(CUSTOM_ABILITY_UPDATES, {
 		"flags": {},
 		"isNonstandard": null,
 	},
+	"cursedcollection": {
+		"name": "Cursed Collection",
+		"num": 34503,
+		"gen": 9,
+		"desc": "Faints, successful Disables and allied Limitless charges or shield uses add a curse. Direct KOs add two. At 1 heal 1/16, at 2 take 15% less, at 3 gain 20% Ghost/Dark power (does not stack with boosted Mourning Vessel). At 4 Shadow Ball or Dark Pulse becomes Maximum Uzumaki. Pair with Limitless for shared healing and a single joint finisher.",
+		"shortDesc": "Cursed Body. Faints and disables build four curses for Maximum Uzumaki.",
+		"rating": 4,
+		"flags": {},
+		"isNonstandard": null,
+	},
 	"curseddoll": {
 		"name": "Cursed Doll",
 		"num": 10362,
@@ -135896,6 +135911,16 @@ Object.assign(CUSTOM_ABILITY_UPDATES, {
 		"flags": {
 			"breakable": 1,
 		},
+		"isNonstandard": null,
+	},
+	"divinewheel": {
+		"name": "Divine Wheel",
+		"num": 34501,
+		"gen": 9,
+		"desc": "Ignores weather damage. Remembers the last two distinct attack types across switches. Each survived move grants one step (two for charged Limitless). Future hits deal 20%, 35%, then 50% less. Step four heals 1/8 once per type and prepares allied World Slash. If a Blueprint ally falls, heal 1/4 and advance both types.",
+		"shortDesc": "Weatherproof. Survive hits to resist two attack types by up to 50% and heal at full adaptation.",
+		"rating": 4,
+		"flags": {},
 		"isNonstandard": null,
 	},
 	"doomwarning": {
@@ -138722,7 +138747,7 @@ Object.assign(CUSTOM_ABILITY_UPDATES, {
 		"name": "Insight",
 		"num": 11979,
 		"gen": 9,
-		"desc": "Prevents other Pokemon's accuracy drops and ignores evasion boosts. Reveals opposing Illusions on activation. Mirror Arena entry gives +1 accuracy and Laser Focus. Limitless includes Convergence. Includes Keen Eye. Land a physical and a special attack in either order to charge the next attack: 1.5× damage, ignoring positive defensive stages, type resistances and screens. Weaknesses and immunities still apply. Each move grants one charge. The charged attack consumes both charges even on a miss or block and earns no charge. Charges persist through switching. While fully charged, Infinity halves one opposing attack, including all hits. Switching does not restore the shield. Inner Focus prevents flinching and Intimidate's Attack drop. Attacks gain 1.2x power against foes still queued to move or that switched in this turn. The first opposing attack to damage its HP each turn deals 30% less damage across all hits. After an attack damages a foe's HP, the user heals 1/16 max HP once per turn. On Ashen Beach, New World, Starlight Arena and Cold Eclipse, the reduction rises to 35% and healing rises to 1/8. The per-turn limits carry through switching, changing form or ability, and Transform. Ultra Ego cannot bypass active Ultra Instinct, including as part of another ability. Against Ultra Ego, the protected move deals 40% less damage and ignores the attacker's positive Attack or Sp. Atk stages. Ultra Ego ignores its own negative Attack or Sp. Atk stages against Ultra Instinct. Bewitched Woods, Haunted and Holy Field disable Ultra Instinct.",
+		"desc": "Prevents other Pokemon's accuracy drops and ignores evasion boosts. Reveals opposing Illusions on activation. Mirror Arena entry gives +1 accuracy and Laser Focus. Limitless includes Convergence. Includes Keen Eye. Land a physical and a special attack in either order to charge the next attack: 1.5× damage, ignoring positive defensive stages, type resistances and screens. Weaknesses and immunities still apply. Each move grants one charge. The charged attack consumes both charges even on a miss or block and earns no charge. Charges persist through switching. While fully charged, Infinity halves one opposing attack, including all hits. Switching does not restore the shield. With Cursed Collection it blocks 60% and can cover a lethal hit on that ally. Both full unlock one shared finisher. A fallen collector grants a full charge, a cure, 1/4 HP and 10% Speed. Inner Focus prevents flinching and Intimidate's Attack drop. Attacks gain 1.2x power against foes still queued to move or that switched in this turn. The first opposing attack to damage its HP each turn deals 30% less damage across all hits. After an attack damages a foe's HP, the user heals 1/16 max HP once per turn. On Ashen Beach, New World, Starlight Arena and Cold Eclipse, the reduction rises to 35% and healing rises to 1/8. The per-turn limits carry through switching, changing form or ability, and Transform. Ultra Ego cannot bypass active Ultra Instinct, including as part of another ability. Against Ultra Ego, the protected move deals 40% less damage and ignores the attacker's positive Attack or Sp. Atk stages. Ultra Ego ignores its own negative Attack or Sp. Atk stages against Ultra Instinct. Bewitched Woods, Haunted and Holy Field disable Ultra Instinct.",
 		"shortDesc": "Limitless + Ultra Instinct. At full charge, Infinity halves one incoming attack.",
 		"rating": 4,
 		"flags": {},
@@ -139318,7 +139343,7 @@ Object.assign(CUSTOM_ABILITY_UPDATES, {
 		"name": "Limitless",
 		"num": 33994,
 		"gen": 9,
-		"desc": "Includes Keen Eye. Land a physical and a special attack in either order to charge the next attack: 1.5× damage, ignoring positive defensive stages, type resistances and screens. Weaknesses and immunities still apply. Each move grants one charge. The charged attack consumes both charges even on a miss or block and earns no charge. Charges persist through switching. While fully charged, Infinity halves one opposing attack, including all hits. Switching does not restore the shield.",
+		"desc": "Includes Keen Eye. Land a physical and a special attack in either order to charge the next attack: 1.5× damage, ignoring positive defensive stages, type resistances and screens. Weaknesses and immunities still apply. Each move grants one charge. The charged attack consumes both charges even on a miss or block and earns no charge. Charges persist through switching. While fully charged, Infinity halves one opposing attack, including all hits. Switching does not restore the shield. With Cursed Collection it blocks 60% and can cover a lethal hit on that ally. Both full unlock one shared finisher. A fallen collector grants a full charge, a cure, 1/4 HP and 10% Speed.",
 		"shortDesc": "Convergence. At full charge, halves one incoming attack before releasing the 1.5× hit.",
 		"rating": 4,
 		"flags": {},
@@ -141086,6 +141111,16 @@ Object.assign(CUSTOM_ABILITY_UPDATES, {
 		"desc": "Pure Power and Anger Shell: doubles Attack (Sp. Atk instead on Psychic Terrain). Crossing from above half HP to half HP or below through qualifying attack damage triggers normal Anger Shell: +1 Attack, Sp. Atk and Speed; -1 Defense and Sp. Def.",
 		"shortDesc": "Pure Power + Anger Shell.",
 		"rating": 5,
+		"flags": {},
+		"isNonstandard": null,
+	},
+	"perfectblueprint": {
+		"name": "Perfect Blueprint",
+		"num": 34502,
+		"gen": 9,
+		"desc": "A resisted hit teaches that foe’s resistance. Repeating that type lands at least neutrally and readies World Slash. Immunities remain. Divine Wheel shares 10% protection and helps pierce defensive boosts. A fallen Wheel leaves 25% protection for fully adapted types. World Slash replaces Kowtow Cleave, Psychic on Beheeyem or Meteor Mash.",
+		"shortDesc": "Overcome a repeated resistance to ready World Slash and heal 1/8 once per entry.",
+		"rating": 4,
 		"flags": {},
 		"isNonstandard": null,
 	},
@@ -164531,6 +164566,27 @@ Object.assign(CUSTOM_MOVE_UPDATES, {
 		"shortDesc": "Base move affects power. Starts Hail.",
 		"hasSheerForceBoost": false,
 	},
+	"maximumuzumaki": {
+		"name": "Maximum Uzumaki",
+		"num": 34502,
+		"type": "Ghost",
+		"category": "Special",
+		"basePower": 145,
+		"accuracy": 100,
+		"critRatio": 1,
+		"pp": 5,
+		"priority": 0,
+		"target": "normal",
+		"flags": {
+			"protect": 1,
+			"adaptivecategory": 1,
+			"pulse": 1,
+			"bullet": 1,
+		},
+		"desc": "",
+		"shortDesc": "Adaptive Ghost/Dark STAB. Clears boosts, drains 25% and weakens Divine Wheel.",
+		"hasSheerForceBoost": false,
+	},
 	"maxknuckle": {
 		"name": "Max Knuckle",
 		"num": 761,
@@ -176729,6 +176785,27 @@ Object.assign(CUSTOM_MOVE_UPDATES, {
 			"taka",
 		],
 	},
+	"unbounduzumaki": {
+		"name": "Unbound Uzumaki",
+		"num": 34503,
+		"type": "Ghost",
+		"category": "Special",
+		"basePower": 165,
+		"accuracy": 100,
+		"critRatio": 1,
+		"pp": 5,
+		"priority": 0,
+		"target": "normal",
+		"flags": {
+			"protect": 1,
+			"adaptivecategory": 1,
+			"pulse": 1,
+			"bullet": 1,
+		},
+		"desc": "",
+		"shortDesc": "Clears boosts first, ignores abilities and restores allied Infinity.",
+		"hasSheerForceBoost": false,
+	},
 	"upperhand": {
 		"name": "Upper Hand",
 		"num": 918,
@@ -178158,6 +178235,27 @@ Object.assign(CUSTOM_MOVE_UPDATES, {
 		"shortDesc": "Raises the user's Attack and Sp. Atk by 1.",
 		"hasSheerForceBoost": false,
 	},
+	"worldslash": {
+		"name": "World Slash",
+		"num": 34501,
+		"type": "Dark",
+		"category": "Physical",
+		"basePower": 100,
+		"accuracy": true,
+		"critRatio": 1,
+		"pp": 5,
+		"priority": 0,
+		"target": "normal",
+		"flags": {
+			"protect": 1,
+			"adaptivecategory": 1,
+			"bypasssub": 1,
+			"slicing": 1,
+		},
+		"desc": "",
+		"shortDesc": "Adaptive. Pierces screens, Substitute, defensive boosts, resistances and Infinity.",
+		"hasSheerForceBoost": false,
+	},
 	"worryseed": {
 		"name": "Worry Seed",
 		"num": 388,
@@ -179031,6 +179129,9 @@ Object.assign(CUSTOM_ABILITY_COMPONENT_OVERRIDES, {
 		"misalignedstars",
 	],
 	"cursedbody": [],
+	"cursedcollection": [
+		"cursedbody",
+	],
 	"curseddoll": [
 		"toughclaws",
 		"shadowshield",
@@ -179127,6 +179228,7 @@ Object.assign(CUSTOM_ABILITY_COMPONENT_OVERRIDES, {
 		"hydrabond",
 		"moldbreaker",
 	],
+	"divinewheel": [],
 	"doomwarning": [
 		"magicbounce",
 		"disastercall",
@@ -180234,6 +180336,7 @@ Object.assign(CUSTOM_ABILITY_COMPONENT_OVERRIDES, {
 		"purepower",
 		"angershell",
 	],
+	"perfectblueprint": [],
 	"perfectconstruction": [
 		"battlearmor",
 	],
@@ -182313,6 +182416,9 @@ const SERVER_ABILITY_COMPONENTS: {[id: string]: readonly string[]} = {
 		"misalignedstars",
 	],
 	"cursedbody": [],
+	"cursedcollection": [
+		"cursedbody",
+	],
 	"curseddoll": [
 		"toughclaws",
 		"shadowshield",
@@ -182409,6 +182515,7 @@ const SERVER_ABILITY_COMPONENTS: {[id: string]: readonly string[]} = {
 		"hydrabond",
 		"moldbreaker",
 	],
+	"divinewheel": [],
 	"doomwarning": [
 		"magicbounce",
 		"disastercall",
@@ -183516,6 +183623,7 @@ const SERVER_ABILITY_COMPONENTS: {[id: string]: readonly string[]} = {
 		"purepower",
 		"angershell",
 	],
+	"perfectblueprint": [],
 	"perfectconstruction": [
 		"battlearmor",
 	],

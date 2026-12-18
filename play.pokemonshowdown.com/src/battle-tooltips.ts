@@ -251,7 +251,9 @@ class ModifiableValue {
 }
 
 class BattleTooltips {
-	static readonly matchupBeamMoves = new Set(['triattack', 'aurorabeam', 'magnetbomb']);
+	static readonly matchupBeamMoves = new Set([
+		'triattack', 'aurorabeam', 'magnetbomb', 'maximumuzumaki', 'unbounduzumaki',
+	]);
 	static getTypeAbilityWeakness(type: TypeName, ability: ID, dex: ModdedDex = Dex): number {
 		const effects = Dex.getAbilityEffects(ability, new Set<ID>(), dex);
 		const has = (id: string) => effects.has(toID(id));
@@ -810,6 +812,10 @@ class BattleTooltips {
 			const signature = stance?.base === move.id ? stance.move : Dex.megaMoveConversions[move.id]?.[toID(forme)];
 			if (signature && (signature !== 'perfectsphere' || pokemon.volatiles.sphereready)) {
 				move = this.battle.dex.moves.get(signature);
+			}
+			if (move.id === 'worldslash' && pokemon.volatiles.technique?.[1]?.base) {
+				const learned = this.battle.dex.moves.get(pokemon.volatiles.technique[1].base);
+				move = {...move, type: learned.type, accuracy: learned.accuracy, flags: {...learned.flags, ...move.flags}};
 			}
 			if (move.id === 'purgeorder' && pokemon.volatiles.colourlesscourt?.[1]?.last === '1') {
 				move = this.battle.dex.moves.get('colourlessend');
@@ -2263,6 +2269,10 @@ class BattleTooltips {
 
 		let pokemonTypes = pokemon.getTypeList(serverPokemon);
 		if (move.id === 'lightfall' || move.id === 'azuresever') moveType = pokemonTypes[0];
+		if (move.id === 'worldslash') {
+			const base = pokemon.volatiles?.technique?.[1]?.base;
+			if (base) moveType = this.battle.dex.moves.get(base).type;
+		}
 		value.reset();
 		let foe = chosenFoe;
 		if (!foe && BattleTooltips.matchupBeamMoves.has(move.id) && this.battle.gameType !== 'freeforall') {
@@ -2274,7 +2284,9 @@ class BattleTooltips {
 			if (foes.length === 1) foe = foes[0];
 		}
 		if (foe && !foe.fainted) {
-			if (move.id === 'aurorabeam') {
+			if (move.id === 'maximumuzumaki' || move.id === 'unbounduzumaki') {
+				moveType = this.typeMatchupScore('Dark', foe) > this.typeMatchupScore('Ghost', foe) ? 'Dark' : 'Ghost';
+			} else if (move.id === 'aurorabeam') {
 				const fairy = this.typeMatchupScore('Fairy', foe);
 				if (fairy > 0 && fairy > this.typeMatchupScore('Ice', foe)) moveType = 'Fairy';
 			} else if (move.id === 'magnetbomb' && !foe.isGrounded()) {

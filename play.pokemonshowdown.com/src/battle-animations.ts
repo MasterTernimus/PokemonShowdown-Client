@@ -2069,6 +2069,41 @@ const courtPurge: Record<string, string> = {
 	ice: 'Hit a marked foe to inflict frostbite and fill Glaciation.',
 	attendant: 'Hit a marked foe to heal every surviving Court member by 1/4.',
 };
+function techniqueBadge(state: Record<string, string>) {
+	const joint = state.joint === '1';
+	if (state.kind === 'wheel') {
+		const types = String(state.types || '').split(',').map(row => row.split(':'));
+		const help = types.map(([type, n]) => type + ' ' + n + '/4. Take ' + [0, 20, 35, 50, 50][Number(n)] + '% less.').join(' ');
+		const [type, step] = types[types.length - 1];
+		return pressureBadge('mind', '☸', type + ' ' + step + '/4', help, step === '4',
+			'Step 4 heals 1/8 once per type and readies allied World Slash. Remembers two types.');
+	}
+	if (state.kind === 'plan') {
+		const ready = state.ready === '1';
+		return pressureBadge('mind', '◇', ready ? 'World Slash' : 'Blueprint',
+			(ready ? state.base + ' becomes a 100 BP adaptive hit. Bypasses screens, Substitute, boosts, resistance and Infinity.' :
+				'Repeat the resisted type against the same foe to hit neutrally and ready World Slash.') +
+			(state.learned ? ' Learned ' + state.learned + '.' : '') +
+			(state.types ? ' Take 25% less from ' + state.types + '.' : ''), ready);
+	}
+	if (state.kind === 'curses') {
+		const ready = state.count === state.cap;
+		const label = ready ? (joint ? 'Unbound' : 'Uzumaki') : 'Curses ' + state.count + '/' + state.cap;
+		const help = 'Faints and Disables add a curse. 1 heals 1/16, 2 cuts damage by 15%, 3 boosts Ghost/Dark by 20%.' +
+			(state.cap === '3' ? ' Night Parade lowers the cap to 3.' : '') +
+			(state.paired === '1' ? ' Limitless charges and shields also add curses.' : '');
+		return pressureBadge('mind', '◉', label, help, ready, 'Shadow Ball or Dark Pulse at full charge. ' +
+			(joint ? '165 BP, bypasses abilities and restores Infinity. Shares one use with Hollow Purple.' :
+				'145 BP Ghost/Dark, clears boosts and drains 25%.'));
+	}
+	const shield = state.shield !== '1' ? 'Infinity spent. ' : state.paired === '1' ?
+		'Infinity cuts one hit by 60% and can shield a partner from a lethal attack. ' : 'Infinity halves one attack. ';
+	return pressureBadge('mind', '∞', joint ? 'Hollow Purple' : 'Limitless',
+		shield + (state.honoured === '1' ? 'Honoured One grants 10% Speed. ' : '') +
+		(joint ? 'Next attack deals 1.75×, pierces Substitute and clears screens. Shares one use with Unbound.' :
+			'Land physical and special hits for a 1.5× attack.'), joint || state.shield === '1', '', true);
+}
+
 function courtBadge(state: Record<string, string>) {
 	const live = String(state.live || '').split(',');
 	const n = Math.max(0, Math.min(4, Math.floor(Number(state.points) || 0)));
@@ -3753,6 +3788,10 @@ export class PokemonSprite extends Sprite {
 	}
 
 	private static getEffectTag(id: string, pokemon?: Pokemon) {
+		const technique = pokemon?.volatiles?.technique?.[1];
+		if (id === 'technique') return techniqueBadge(technique || {});
+		if (technique?.kind === 'infinity' &&
+			['infinityready', 'limitlessready', 'limitlessphysical', 'limitlessspecial'].includes(id)) return '';
 		if (id === 'colourlesscourt') return courtBadge(pokemon?.volatiles?.colourlesscourt?.[1] || {});
 		if (id === 'fallensmile') return smileBadge(pokemon?.volatiles?.fallensmile?.[1] || {});
 		if (id === 'borrowedvoices') return voiceBadge(pokemon?.volatiles?.borrowedvoices?.[1] || {});
