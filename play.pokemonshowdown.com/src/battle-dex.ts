@@ -77797,8 +77797,8 @@ const CUSTOM_ABILITY_UPDATES: {[id: string]: AnyObject} = {
 	},
 	terragift: {
 		name: 'Terra Gift',
-		desc: "This Pokemon has Hospitality, Unaware, and Proficient's effects.",
-		shortDesc: 'Hospitality + Unaware + Proficient.',
+		desc: 'Hospitality + Unaware. Reveals Illusions. Ground hits heal 1/16 HP once per turn.',
+		shortDesc: 'Hospitality + Unaware. Reveals Illusions. Ground hits heal 1/16 HP once per turn.',
 	},
 	tidaljaw: {
 		name: 'Tidal Jaw',
@@ -78056,8 +78056,8 @@ const CUSTOM_ABILITY_UPDATES: {[id: string]: AnyObject} = {
 	},
 	nobleconduit: {
 		name: "Noble Conduit",
-		desc: "This Pokemon has Battery, Solar Power, and Aftermath's effects.",
-		shortDesc: "Battery + Solar Power + Aftermath.",
+		desc: 'Battery + Aftermath. Boosts special moves and punishes contact KOs.',
+		shortDesc: 'Battery + Aftermath. Boosts special moves and punishes contact KOs.',
 	},
 	nobledance: {
 		name: "Noble Dance",
@@ -78485,8 +78485,8 @@ const CUSTOM_ABILITY_UPDATES: {[id: string]: AnyObject} = {
 	},
 	blazingtempo: {
 		name: "Blazing Tempo",
-		desc: "Speed Boost + Proficient + Striker + Magma Armor + Keen Eye. Gains +1 Speed at the end of each eligible turn; same-type moves have 1.3x power and kicking moves have 1.4x power. Prevents freezing and Accuracy drops, and ignores the target's evasiveness. Magma Armor and Keen Eye also retain their field effects.",
-		shortDesc: "Speed Boost + Proficient + Striker + Magma Armor + Keen Eye.",
+		desc: 'Early Bird + Flying STAB. Fire, Fighting and kick hits build Footwork and can clear Spikes.',
+		shortDesc: 'Early Bird + Flying STAB. Fire, Fighting and kick hits build Footwork and can clear Spikes.',
 	},
 	bloomingsun: {
 		name: "Blooming Sun",
@@ -127991,7 +127991,6 @@ const CUSTOM_ABILITY_DISPLAY_COMPONENTS: {[id: string]: string[]} = {
 	],
 	"nobleconduit": [
 		"battery",
-		"solarpower",
 		"aftermath",
 	],
 	"nobledance": [
@@ -129134,6 +129133,7 @@ const CUSTOM_ABILITY_DISPLAY_COMPONENTS: {[id: string]: string[]} = {
 	],
 	"blazingtempo": [
 		"earlybird",
+		"flyingstab",
 	],
 	"ragingcurrent": [
 		"dryskin",
@@ -134097,8 +134097,8 @@ Object.assign(CUSTOM_ABILITY_UPDATES, {
 		"name": "Raging Flame",
 		"num": 10035,
 		"gen": 9,
-		"desc": "Early Bird halves sleep duration. Fire and Fighting attacks, physical or special, and kicks of any type qualify. Once per entry, damaging a foe or its Substitute clears one layer of Spikes with Flare Step. Footwork counts each foe whose HP is damaged once per move. The first heals 1/16 max HP, the second readies Footwork, and the next qualifying attack that hits heals 1/8 max HP and reduces the next opposing physical hit by 35%. Switching banks charges but clears the guard.",
-		"shortDesc": "Early Bird. Fire, Fighting and kick hits clear Spikes once per entry and build Footwork.",
+		"desc": "Flying moves gain STAB. Early Bird halves sleep duration. Fire and Fighting attacks, physical or special, and kicks of any type qualify. Once per entry, damaging a foe or its Substitute clears one layer of Spikes with Flare Step. Footwork counts each foe whose HP is damaged once per move. The first heals 1/16 max HP, the second readies Footwork, and the next qualifying attack that hits heals 1/8 max HP and reduces the next opposing physical hit by 35%. Switching banks charges but clears the guard.",
+		"shortDesc": "Early Bird + Flying STAB. Fire, Fighting and kick hits build Footwork and can clear Spikes.",
 		"rating": 2.5,
 		"flags": {},
 		"isNonstandard": null,
@@ -140578,8 +140578,8 @@ Object.assign(CUSTOM_ABILITY_UPDATES, {
 		"name": "Noble Conduit",
 		"num": 10341,
 		"gen": 9,
-		"desc": "Special moves have 1.3x power, with a further 1.5x boost on Electric Terrain. Allies' special moves have 1.3x power. In effective sun, Attack and Sp. Atk are 1.5x and it loses 1/8 max HP each turn. Cold Eclipse disables both effects. A contact attacker that knocks it out loses 1/4 max HP, or 1/2 on Corrosive Mist. Damp prevents this damage.",
-		"shortDesc": "Special moves have 1.3x power, with a further 1.5x boost on Electric Terrain.",
+		"desc": "Special moves have 1.3x power, with a further 1.5x boost on Electric Terrain. Allies' special moves have 1.3x power. A contact attacker that knocks it out loses 1/4 max HP, or 1/2 on Corrosive Mist. Damp prevents this damage.",
+		"shortDesc": "Battery + Aftermath. Boosts special moves and punishes contact KOs.",
 		"rating": 5,
 		"flags": {
 			"breakable": 1,
@@ -145669,8 +145669,8 @@ Object.assign(CUSTOM_ABILITY_UPDATES, {
 		"name": "Terra Legacy",
 		"num": 10356,
 		"gen": 9,
-		"desc": "On entry, heals each adjacent ally by 1/4 of that ally's max HP. Ignores target Defense/Sp. Def/evasion stages when attacking, and attacker Attack/Defense/Sp. Atk/accuracy stages when defending. Reveals opposing Illusions on entry. Same-type moves have 1.3x power. Ground moves that damage a foe heal 1/16 max HP once per turn.",
-		"shortDesc": "Same-type moves gain 1.3x power. Ground hits heal 1/16 HP once per turn.",
+		"desc": "On entry, heals each adjacent ally by 1/4 of that ally's max HP. Ignores target Defense/Sp. Def/evasion stages when attacking, and attacker Attack/Defense/Sp. Atk/accuracy stages when defending. Reveals opposing Illusions on entry. Ground moves that damage a foe heal 1/16 max HP once per turn.",
+		"shortDesc": "Hospitality + Unaware. Reveals opposing Illusions. Ground hits heal 1/16 HP once per turn.",
 		"rating": 4,
 		"flags": {
 			"breakable": 1,
@@ -147686,10 +147686,10 @@ const CUSTOM_ABILITY_COMPONENT_OVERRIDES: {[id: string]: readonly ID[]} = {
 	exalt: ['defiant' as ID, 'sharpness' as ID],
 	emperorsresolve: ['swiftswim' as ID, 'competitive' as ID],
 	burningrage: ['proficient' as ID],
-	terragift: ['hospitality' as ID, 'unaware' as ID, 'proficient' as ID],
+	terragift: ['hospitality' as ID, 'unaware' as ID],
 	terraresolve: ['stamina' as ID, 'suctioncups' as ID, 'proficient' as ID],
 	primalego: ['unaware' as ID, 'proficient' as ID, 'ultraego' as ID, 'moldbreaker' as ID],
-	blazingtempo: ['proficient' as ID, 'speedboost' as ID, 'striker' as ID, 'magmaarmor' as ID, 'keeneye' as ID],
+	blazingtempo: ['earlybird' as ID, 'flyingstab' as ID],
 	verdantdrake: ['proficient' as ID, 'dualwield' as ID, 'regenerator' as ID, 'lightningrod' as ID],
 	mightyjaw: ['proficient' as ID],
 	blazingmane: ['firemane' as ID],
@@ -178566,6 +178566,7 @@ Object.assign(CUSTOM_ABILITY_COMPONENT_OVERRIDES, {
 	],
 	"blazingtempo": [
 		"earlybird",
+		"flyingstab",
 	],
 	"bloodchallenge": [],
 	"bloodmoongaze": [
@@ -179943,7 +179944,6 @@ Object.assign(CUSTOM_ABILITY_COMPONENT_OVERRIDES, {
 	],
 	"nobleconduit": [
 		"battery",
-		"solarpower",
 		"aftermath",
 	],
 	"nobledance": [
@@ -181027,7 +181027,6 @@ Object.assign(CUSTOM_ABILITY_COMPONENT_OVERRIDES, {
 	"terragift": [
 		"hospitality",
 		"unaware",
-		"proficient",
 	],
 	"terraresolve": [
 		"suctioncups",
@@ -181833,6 +181832,7 @@ const SERVER_ABILITY_COMPONENTS: {[id: string]: readonly string[]} = {
 	],
 	"blazingtempo": [
 		"earlybird",
+		"flyingstab",
 	],
 	"bloodchallenge": [],
 	"bloodmoongaze": [
@@ -183210,7 +183210,6 @@ const SERVER_ABILITY_COMPONENTS: {[id: string]: readonly string[]} = {
 	],
 	"nobleconduit": [
 		"battery",
-		"solarpower",
 		"aftermath",
 	],
 	"nobledance": [
@@ -184294,7 +184293,6 @@ const SERVER_ABILITY_COMPONENTS: {[id: string]: readonly string[]} = {
 	"terragift": [
 		"hospitality",
 		"unaware",
-		"proficient",
 	],
 	"terraresolve": [
 		"suctioncups",
@@ -187663,11 +187661,13 @@ const SERVER_GEN9_LEARNSET_EXCLUSIONS: {[id: string]: readonly string[]} = {
 		"aurasphere",
 		"naturalgift",
 		"seedflare",
+		"boomburst",
 	],
 	"primarinaalt": [
 		"aurasphere",
 		"naturalgift",
 		"seedflare",
+		"boomburst",
 	],
 	"honchkrow": [
 		"swordsdance",
@@ -189405,6 +189405,7 @@ const SERVER_GEN9_LEARNSET_EXCLUSIONS: {[id: string]: readonly string[]} = {
 	"politoed": [
 		"naturalgift",
 		"seedflare",
+		"boomburst",
 	],
 	"hoppip": [
 		"naturalgift",
@@ -192873,6 +192874,7 @@ const SERVER_GEN9_LEARNSET_EXCLUSIONS: {[id: string]: readonly string[]} = {
 	"kommoo": [
 		"naturalgift",
 		"seedflare",
+		"shellsmash",
 	],
 	"kommooaevian": [
 		"naturalgift",
@@ -192881,6 +192883,7 @@ const SERVER_GEN9_LEARNSET_EXCLUSIONS: {[id: string]: readonly string[]} = {
 	"kommoototem": [
 		"naturalgift",
 		"seedflare",
+		"shellsmash",
 	],
 	"tapukoko": [
 		"naturalgift",
@@ -194644,6 +194647,7 @@ const SERVER_GEN9_LEARNSET_EXCLUSIONS: {[id: string]: readonly string[]} = {
 	"politoedrejuv": [
 		"naturalgift",
 		"seedflare",
+		"boomburst",
 	],
 	"galvantularejuv": [
 		"naturalgift",

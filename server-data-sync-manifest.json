@@ -1,8 +1,8 @@
 {
-	"sourceHead": "97a36feb9c80f735e55eed6cdcaa9246d6a03885",
+	"sourceHead": "60fa067f880678af27b093fe332d5808fc966aef",
 	"base": "83c56176eb13efdf846dad02b47e8705e0f714c5",
-	"builtSourceFingerprint": "a5e5e88ba0a253733d1c8dab9386cff15497eb0c15d24a8df0419f618cd19ff9",
-	"sourceDataSHA256": "54177777f4d50a3d67c72ff77e878846e06fd65059d6467e0c6e9ded73613e4c",
+	"builtSourceFingerprint": "9b9f12df38d900fa690de68d4961c74c8cd1e1fafb8f7a9a4007d35f8bb6c59f",
+	"sourceDataSHA256": "2696f5c94b9c7675b649ecd10173e99315eb3482daa5a2d0f7aaceb4094c12db",
 	"files": [
 		"data/abilities.ts",
 		"data/ability-components.ts",
@@ -40077,8 +40077,8 @@
 				"name": "Raging Flame",
 				"num": 10035,
 				"gen": 9,
-				"desc": "Early Bird halves sleep duration. Fire and Fighting attacks, physical or special, and kicks of any type qualify. Once per entry, damaging a foe or its Substitute clears one layer of Spikes with Flare Step. Footwork counts each foe whose HP is damaged once per move. The first heals 1/16 max HP, the second readies Footwork, and the next qualifying attack that hits heals 1/8 max HP and reduces the next opposing physical hit by 35%. Switching banks charges but clears the guard.",
-				"shortDesc": "Early Bird. Fire, Fighting and kick hits clear Spikes once per entry and build Footwork.",
+				"desc": "Flying moves gain STAB. Early Bird halves sleep duration. Fire and Fighting attacks, physical or special, and kicks of any type qualify. Once per entry, damaging a foe or its Substitute clears one layer of Spikes with Flare Step. Footwork counts each foe whose HP is damaged once per move. The first heals 1/16 max HP, the second readies Footwork, and the next qualifying attack that hits heals 1/8 max HP and reduces the next opposing physical hit by 35%. Switching banks charges but clears the guard.",
+				"shortDesc": "Early Bird + Flying STAB. Fire, Fighting and kick hits build Footwork and can clear Spikes.",
 				"rating": 2.5,
 				"flags": {},
 				"isNonstandard": null
@@ -46558,8 +46558,8 @@
 				"name": "Noble Conduit",
 				"num": 10341,
 				"gen": 9,
-				"desc": "Special moves have 1.3x power, with a further 1.5x boost on Electric Terrain. Allies' special moves have 1.3x power. In effective sun, Attack and Sp. Atk are 1.5x and it loses 1/8 max HP each turn. Cold Eclipse disables both effects. A contact attacker that knocks it out loses 1/4 max HP, or 1/2 on Corrosive Mist. Damp prevents this damage.",
-				"shortDesc": "Special moves have 1.3x power, with a further 1.5x boost on Electric Terrain.",
+				"desc": "Special moves have 1.3x power, with a further 1.5x boost on Electric Terrain. Allies' special moves have 1.3x power. A contact attacker that knocks it out loses 1/4 max HP, or 1/2 on Corrosive Mist. Damp prevents this damage.",
+				"shortDesc": "Battery + Aftermath. Boosts special moves and punishes contact KOs.",
 				"rating": 5,
 				"flags": {
 					"breakable": 1
@@ -51649,8 +51649,8 @@
 				"name": "Terra Legacy",
 				"num": 10356,
 				"gen": 9,
-				"desc": "On entry, heals each adjacent ally by 1/4 of that ally's max HP. Ignores target Defense/Sp. Def/evasion stages when attacking, and attacker Attack/Defense/Sp. Atk/accuracy stages when defending. Reveals opposing Illusions on entry. Same-type moves have 1.3x power. Ground moves that damage a foe heal 1/16 max HP once per turn.",
-				"shortDesc": "Same-type moves gain 1.3x power. Ground hits heal 1/16 HP once per turn.",
+				"desc": "On entry, heals each adjacent ally by 1/4 of that ally's max HP. Ignores target Defense/Sp. Def/evasion stages when attacking, and attacker Attack/Defense/Sp. Atk/accuracy stages when defending. Reveals opposing Illusions on entry. Ground moves that damage a foe heal 1/16 max HP once per turn.",
+				"shortDesc": "Hospitality + Unaware. Reveals opposing Illusions. Ground hits heal 1/16 HP once per turn.",
 				"rating": 4,
 				"flags": {
 					"breakable": 1
@@ -90057,7 +90057,8 @@
 				"flashfire"
 			],
 			"blazingtempo": [
-				"earlybird"
+				"earlybird",
+				"flyingstab"
 			],
 			"bloodchallenge": [],
 			"bloodmoongaze": [
@@ -91435,7 +91436,6 @@
 			],
 			"nobleconduit": [
 				"battery",
-				"solarpower",
 				"aftermath"
 			],
 			"nobledance": [
@@ -92518,8 +92518,7 @@
 			"teravolt": [],
 			"terragift": [
 				"hospitality",
-				"unaware",
-				"proficient"
+				"unaware"
 			],
 			"terraresolve": [
 				"suctioncups",
@@ -93249,7 +93248,6 @@
 			],
 			"nobleconduit": [
 				"battery",
-				"solarpower",
 				"aftermath"
 			],
 			"nobledance": [
@@ -94391,7 +94389,8 @@
 				"predestinedend"
 			],
 			"blazingtempo": [
-				"earlybird"
+				"earlybird",
+				"flyingstab"
 			],
 			"ragingcurrent": [
 				"dryskin",
@@ -98848,12 +98847,14 @@
 			"primarina": [
 				"aurasphere",
 				"naturalgift",
-				"seedflare"
+				"seedflare",
+				"boomburst"
 			],
 			"primarinaalt": [
 				"aurasphere",
 				"naturalgift",
-				"seedflare"
+				"seedflare",
+				"boomburst"
 			],
 			"honchkrow": [
 				"swordsdance",
@@ -100590,7 +100591,8 @@
 			],
 			"politoed": [
 				"naturalgift",
-				"seedflare"
+				"seedflare",
+				"boomburst"
 			],
 			"hoppip": [
 				"naturalgift",
@@ -104058,7 +104060,8 @@
 			],
 			"kommoo": [
 				"naturalgift",
-				"seedflare"
+				"seedflare",
+				"shellsmash"
 			],
 			"kommooaevian": [
 				"naturalgift",
@@ -104066,7 +104069,8 @@
 			],
 			"kommoototem": [
 				"naturalgift",
-				"seedflare"
+				"seedflare",
+				"shellsmash"
 			],
 			"tapukoko": [
 				"naturalgift",
@@ -105829,7 +105833,8 @@
 			],
 			"politoedrejuv": [
 				"naturalgift",
-				"seedflare"
+				"seedflare",
+				"boomburst"
 			],
 			"galvantularejuv": [
 				"naturalgift",

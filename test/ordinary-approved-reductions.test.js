@@ -45,19 +45,32 @@ describe('Mega Meowstic support and offense', () => {
 });
 
 describe('Raging Flame and Flare Step', () => {
- it('shows Early Bird on the ability and Speed Boost on Mega Blaziken', () => {
+ it('shows the retained effects on Torterra and both Electrodes', () => {
+  for (const [name, kept, lost] of [
+   ['Terra Legacy', ['hospitality', 'unaware'], 'proficient'],
+   ['Noble Conduit', ['battery', 'aftermath'], 'solarpower'],
+  ]) {
+   const ability = Dex.abilities.get(name);
+   const parts = Dex.getAbilityEffects(ability.id);
+   for (const id of kept) assert(parts.has(id), id);
+   assert(!parts.has(lost), lost);
+   assert.doesNotMatch(ability.desc, /Same-type moves have 1.3x|effective sun/);
+  }
+ });
+ it('shows Early Bird and Flying STAB on the ability and Speed Boost on Mega Blaziken', () => {
   const ability = Dex.abilities.get('Raging Flame');
   assert.match(ability.desc, /one layer of Spikes/);
   assert.match(ability.desc, /Fire and Fighting attacks, physical or special, and kicks of any type/);
   assert.match(ability.desc, /next opposing physical hit by 35%/);
   const parts = Dex.getAbilityEffects(ability.id);
   assert(parts.has('earlybird'));
+  assert(parts.has('flyingstab'));
   for (const old of ['magmaarmor', 'innerfocus', 'speedboost', 'proficient', 'striker']) assert(!parts.has(old), old);
   assert.deepEqual(Dex.species.get('blazikenmega').passives, ['speedboost']);
  });
 });
 
-describe('Approved Raging and Crown names',()=>{it('resolves new and legacy names to the same canonical ability and exports full packages',()=>{for(const [name,id] of [['Raging Flame','blazingtempo'],['Raging Thicket','verdantdrake'],['Verdant Crown','ancientbloom'],['Tidal Crown','fortressshell'],['Virulence','toxicbloom'],['Bombardment','siegelauncher']]){assert.equal(Dex.abilities.get(name).id,id);assert.equal(Dex.abilities.get(id).name,name);}for(const [id,parts] of [['ragingflame',['earlybird']],['ragingthicket',['regenerator','infiltrator']],['ragingcurrent',['dryskin','damp']],['wisecounsel',['innerfocus','guardianpresence','friendguard','powerspot']]])for(const part of parts)assert(Dex.getAbilityEffects(Dex.abilities.get(id).id).has(part),id+' '+part);assert.equal(Dex.species.get('oranguru').abilities.H,'Symbiosis');assert.equal(Dex.species.get('blastoisemega').abilities[0],'Bombardment');});});
+describe('Approved Raging and Crown names',()=>{it('resolves new and legacy names to the same canonical ability and exports full packages',()=>{for(const [name,id] of [['Raging Flame','blazingtempo'],['Raging Thicket','verdantdrake'],['Verdant Crown','ancientbloom'],['Tidal Crown','fortressshell'],['Virulence','toxicbloom'],['Bombardment','siegelauncher']]){assert.equal(Dex.abilities.get(name).id,id);assert.equal(Dex.abilities.get(id).name,name);}for(const [id,parts] of [['ragingflame',['earlybird','flyingstab']],['ragingthicket',['regenerator','infiltrator']],['ragingcurrent',['dryskin','damp']],['wisecounsel',['innerfocus','guardianpresence','friendguard','powerspot']]])for(const part of parts)assert(Dex.getAbilityEffects(Dex.abilities.get(id).id).has(part),id+' '+part);assert.equal(Dex.species.get('oranguru').abilities.H,'Symbiosis');assert.equal(Dex.species.get('blastoisemega').abilities[0],'Bombardment');});});
 
 describe('Electabuzz and Magmar family rosters', () => {
  for (const [id, passive, ordinary, second, hidden] of [
