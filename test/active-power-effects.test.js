@@ -49,13 +49,18 @@ describe('Active aura and team power displays', () => {
 			assert.equal(power('earthpower'), 90);
 		}
 	});
-	it('shows Seasonal Stride at 1.2x without restoring the removed kick bonus', () => {
+	it('converts only Stomp with no extra power, even while the selected ability is suppressed', () => {
 		own.passives = ['seasonalstride'];
 		p.volatiles.gastroacid = ['gastroacid'];
-		const kick = {...Dex.moves.get('megakick'), basePower: 100, flags: {kick: 1}};
-		assert.equal(tips.getMoveBasePower(kick, 'Grass', new ModifiableValue(battle, p, own), q).value, 120);
-		const fightingKick = {...kick, type: 'Fighting'};
-		assert.equal(tips.getMoveBasePower(fightingKick, 'Fighting', new ModifiableValue(battle, p, own), q).value, 100);
+		for (const [season, type] of Object.entries({Spring: 'Water', Summer: 'Fire', Autumn: 'Ground', Winter: 'Ice'})) {
+			own.speciesForme = p.speciesForme = 'Sawsbuck-' + season;
+			for (const id of ['stomp', 'megakick', 'hypervoice']) {
+				const move = Dex.moves.get(id);
+				const [actual] = tips.getMoveType(move, new ModifiableValue(battle, p, own));
+				assert.equal(actual, id === 'stomp' ? type : 'Normal', season + ' ' + id);
+				assert.equal(tips.getMoveBasePower(move, actual, new ModifiableValue(battle, p, own), q).value, move.basePower);
+			}
+		}
 	});
 	it('shows the kicking boost only on the selected seasonal Striker slot', () => {
 		const kick = {...Dex.moves.get('doublekick'), basePower: 100, flags: {kick: 1}};

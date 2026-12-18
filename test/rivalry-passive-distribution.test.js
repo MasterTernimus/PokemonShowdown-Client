@@ -21,7 +21,7 @@ describe('Newly approved Rivalry passive distributions', () => {
  });
  for (const [id, abilities] of Object.entries(selected)) it(id + ' shows Rivalry with unchanged selected abilities', () => {
   const species = Dex.species.get(id);
-  assert.deepEqual(species.passives, id === 'luxray' ? ['rivalry', 'strongjaw'] : ['rivalry']);
+  assert.deepEqual(species.passives, ['rivalry']);
   assert.deepEqual(species.abilities, abilities);
   assert(Dex.hasAbilityEffect(species, 'rivalry'));
  });

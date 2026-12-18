@@ -1,8 +1,8 @@
 {
-	"sourceHead": "341e5ee340e1c64b6b1a9891ef579bc82661eeb8",
+	"sourceHead": "46ade869e409664930c51ba58da294f0b1238a3f",
 	"base": "83c56176eb13efdf846dad02b47e8705e0f714c5",
-	"builtSourceFingerprint": "c22e2b3be067b95a04aa8a7648bb2c79ab1eab05fb7e7bf82d2dbd2501b6bee9",
-	"sourceDataSHA256": "2be9c8a4393d54734e4c7f818bf23b89b27f015daebf056ffec7d9fb3591c07b",
+	"builtSourceFingerprint": "c7b86fd8adccf34817487ec35a658d8e59c140a16378948d2d18a5580a008e8f",
+	"sourceDataSHA256": "3bc2a9cb82c3683bce6b1fcfddad7af22b5f0180f3b2e60e75183c5ffa09e658",
 	"files": [
 		"data/abilities.ts",
 		"data/ability-components.ts",
@@ -80,6 +80,7 @@
 		"data/public-field-guide-remaining.ts",
 		"data/public-field-guide-shared.ts",
 		"data/public-field-guide.ts",
+		"data/queued-abilities-approved.ts",
 		"data/raging-crowns-approved.ts",
 		"data/raid-abilities.ts",
 		"data/revisions.ts",
@@ -19991,8 +19992,7 @@
 					"Dark"
 				],
 				"passives": [
-					"rivalry",
-					"strongjaw"
+					"rivalry"
 				],
 				"replaceAbilities": true
 			},
@@ -49350,8 +49350,8 @@
 				"name": "Seasonal Stride",
 				"num": 10202,
 				"gen": 9,
-				"desc": "Overcoat protects against powders, Effect Spore, hail and sandstorm damage. Eligible damaging Normal moves become the current primary type and gain 20% power. At turn end, rain selects Spring, sun Summer, sand Autumn, and hail or snow Winter. Clear weather keeps the current season. Changing season carries the selected ability slot across forms.",
-				"shortDesc": "Overcoat. Converts Normal attacks to the primary type at 1.2× power. Weather changes season.",
+				"desc": "Overcoat protects against powders, Effect Spore, hail and sandstorm damage. Only Stomp changes to the seasonal form's primary type, with no extra power bonus. At turn end, rain selects Spring, sun Summer, sand Autumn, and hail or snow Winter. Clear weather keeps the current season. Changing season carries the selected ability slot across forms.",
+				"shortDesc": "Overcoat. Stomp matches the seasonal form's primary type. Weather changes season.",
 				"rating": 4,
 				"flags": {},
 				"isNonstandard": null

@@ -2411,8 +2411,8 @@ class BattleTooltips {
 					if (moveType === 'Normal' && value.tryAbility('unboundblaze')) moveType = 'Dragon';
 				}
 				if (value.abilityModify(0, 'Normalize')) moveType = 'Normal';
-				if (moveType === 'Normal' && value.abilityModify(0, 'Seasonal Stride')) { moveType = pokemon.getTypes(
-					value.serverPokemon)[0][0];
+				if (move.id === 'stomp' && !forMaxMove && moveType === 'Normal' && value.abilityModify(0, 'Seasonal Stride')) {
+					moveType = pokemon.getSpecies(serverPokemon).types[0];
 				}
 			}
 
@@ -3027,7 +3027,6 @@ class BattleTooltips {
 		if (!move.isZ && !move.isMax && ['bodyslam', 'heavyslam'].includes(move.id)) { value.abilityModify(1.5,
 			'Leviathan Wake');
 		}
-		if (move.type === 'Normal' && moveType !== 'Normal') value.abilityModify(1.2, 'Seasonal Stride');
 		if (move.category !== 'Status' && move.basePower <= (drillField === 'coldeclipseterrain' ? 70 : 60) &&
 			value.tryAbility('Relentless Hunt')) {
 			const huntFields = [
