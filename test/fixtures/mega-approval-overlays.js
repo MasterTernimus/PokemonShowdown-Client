@@ -353,7 +353,7 @@ exports.abilities=(id,f)=>({...prior(id,f),...(events[id]?{S:events[id]}:{}),...
   banette:['tatteredmemory'],qwilfish:['spinyhide'],golemalola:['galvanize'],laprasgmax:['liquidvoice'],
   machamp:['innerfocus'],machampalt:['innerfocus'],machampgmax:['innerfocus'],machampgmaxalt:['innerfocus']};
  const effects={apocalypticflame:['apocalypticflame'],railguncircuit:['lightningrod','railguncircuit'],insight:['innerfocus','insight','telepathy'],terraresolve:['solidrock','stamina','suctioncups','terraresolve'],soundproof:['soundproof','soundproof'],mountainhide:['innerfocus','mountainhide'],mountainbreaker:['mountainbreaker'],dreadpresence:['dreadpresence','unnerve'],duskdrive:['duskdrive','keeneye','ultraego'],twilightinstinct:['innerfocus','moldbreaker','opportunist','twilightinstinct','ultrainstinct'],auroraresonance:['auroraresonance'],cursedmarionette:['cursedmarionette'],
-  reapersgrip:['anticipation','misalignedstars','reapersgrip'],safeharbor:['hydration','safeharbor','waterabsorb'],
+  reapersgrip:['anticipation','cursedbody','cursedcollection','misalignedstars','reapersgrip'],safeharbor:['hydration','safeharbor','waterabsorb'],
   triplethreat:['earlybird','innerfocus','keeneye','triplethreat'],oceanlullaby:['icebody','oceanlullaby','shellarmor']};
  exports.passives=(id,f)=>passives[id]||prior.passives(id,f);
  exports.effects=(id,f)=>effects[id]||prior.effects(id,f);

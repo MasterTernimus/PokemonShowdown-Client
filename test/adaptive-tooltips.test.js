@@ -37,19 +37,17 @@ describe('Adaptive category client parity', () => {
    }
   });
  }
- it('displays the learned World Slash type and both possible Uzumaki targets', () => {
+ it('displays both possible Uzumaki targets', () => {
   const previous = global.BattleTypeChart;
   try {
    global.BattleTypeChart = require('../play.pokemonshowdown.com/data/typechart').BattleTypeChart;
    battle.destroy();
    battle = new Battle({debug:true,log:['|init|battle','|gen|9','|gametype|doubles',
-    '|switch|p1a: Metagross|Metagross, L100|100/100','|switch|p2a: Snorlax|Snorlax, L100|100/100',
+    '|switch|p1a: Dusknoir|Dusknoir-Mega, L100|100/100','|switch|p2a: Snorlax|Snorlax, L100|100/100',
     '|switch|p2b: Hariyama|Hariyama, L100|100/100',
-    '|-start|p1a: Metagross|Technique|[silent]|[kind] plan|[ready] 1|[base] Meteor Mash']});
+    '|-start|p1a: Dusknoir|Technique|[silent]|[kind] curses|[count] 4|[cap] 4']});
    p = battle.p1.active[0];
    tips = new BattleTooltips(battle);
-   own.stats.atk = 180;
-   assert.deepEqual(tips.getMoveType(Dex.moves.get('worldslash'), new ModifiableValue(battle,p,own)), ['Steel','Physical']);
    own.stats.spa = 200;
    for(const id of ['maximumuzumaki','unbounduzumaki']) {
     const move = Dex.moves.get(id);

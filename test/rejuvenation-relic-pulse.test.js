@@ -17,10 +17,13 @@ describe('Approved event, Relic Armor and Pulse client parity', () => {
             const rows = BattleAbilitySearch.prototype.getBaseResults.call({ dex: Dex, species: id, format: 'gen9nofieldsinglesgame' });
             assert.equal(rows.some(r => r[0] === 'ability' && r[1] === ability), false);
         });
-    it('Chandelure offers Cursed Collection and retains Spectral Scream as a move', () => {
+    it('Chandelure keeps Soul Fire while Spectral Scream becomes a move', () => {
         const rows = BattleAbilitySearch.prototype.getBaseResults.call({ dex: Dex, species: 'chandelure', format: 'gen9nofieldsinglesgame' });
-        assert(rows.some(r => r[1] === 'cursedcollection'));
-        assert(!rows.some(r => r[1] === 'soulfire'));
+        const events = rows.findIndex(r => r[0] === 'header' && r[1] === 'Special Event Abilities');
+        assert(events > 0);
+        assert(rows.slice(0, events).some(r => r[1] === 'soulfire'));
+        assert(rows.slice(events).some(r => r[1] === 'cursedcollection'));
+        assert(!rows.slice(0, events).some(r => r[1] === 'cursedcollection'));
         assert(!rows.some(r => r[1] === 'spectralscream'));
         assert(Dex.moves.get('spectralscream').exists);
     });

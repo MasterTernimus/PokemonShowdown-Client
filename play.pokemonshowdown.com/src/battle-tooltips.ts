@@ -813,10 +813,6 @@ class BattleTooltips {
 			if (signature && (signature !== 'perfectsphere' || pokemon.volatiles.sphereready)) {
 				move = this.battle.dex.moves.get(signature);
 			}
-			if (move.id === 'worldslash' && pokemon.volatiles.technique?.[1]?.base) {
-				const learned = this.battle.dex.moves.get(pokemon.volatiles.technique[1].base);
-				move = {...move, type: learned.type, accuracy: learned.accuracy, flags: {...learned.flags, ...move.flags}};
-			}
 			if (move.id === 'purgeorder' && pokemon.volatiles.colourlesscourt?.[1]?.last === '1') {
 				move = this.battle.dex.moves.get('colourlessend');
 			}
@@ -2269,10 +2265,6 @@ class BattleTooltips {
 
 		let pokemonTypes = pokemon.getTypeList(serverPokemon);
 		if (move.id === 'lightfall' || move.id === 'azuresever') moveType = pokemonTypes[0];
-		if (move.id === 'worldslash') {
-			const base = pokemon.volatiles?.technique?.[1]?.base;
-			if (base) moveType = this.battle.dex.moves.get(base).type;
-		}
 		value.reset();
 		let foe = chosenFoe;
 		if (!foe && BattleTooltips.matchupBeamMoves.has(move.id) && this.battle.gameType !== 'freeforall') {

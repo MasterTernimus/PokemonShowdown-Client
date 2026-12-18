@@ -8,20 +8,16 @@ const dex = require('./helpers/isolated-dex.cjs')().Dex;
 
 describe('Partner Pressure previews and badges', () => {
 	it('uses one technique badge, restores replay state and explains the charged moves', () => {
-		const b = new Battle({debug: true, log: ['|init|battle', '|gen|9', '|switch|p1a: Claydol|Claydol, L100|100/100',
+		const b = new Battle({debug: true, log: ['|init|battle', '|gen|9', '|switch|p1a: Dusknoir|Dusknoir-Mega, L100|100/100',
 			'|switch|p2a: Mew|Mew, L100|100/100',
-			'|-start|p1a: Claydol|Technique|[silent]|[kind] wheel|[types] Water:1',
-			'|-start|p1a: Claydol|Technique|[silent]|[kind] wheel|[types] Water:2,Fire:4',
+			'|-start|p1a: Dusknoir|Technique|[silent]|[kind] curses|[count] 1|[cap] 4',
+			'|-start|p1a: Dusknoir|Technique|[silent]|[kind] curses|[count] 3|[cap] 4',
 		]});
 		try {
 			const p = b.p1.active[0];
 			const tag = () => sprite.getEffectTag('technique', p);
 			assert.equal(tag().match(/<button/g).length, 1);
-			assert.match(tag(), /Water 2\/4.*35%.*Fire 4\/4.*50%/);
 			const data = p.volatiles.technique[1];
-			Object.assign(data, {kind: 'plan', ready: '1', base: 'Psychic'});
-			assert.match(tag(), /World Slash.*Psychic.*100 BP/);
-			Object.assign(data, {kind: 'curses', count: '3', cap: '4'});
 			assert.match(tag(), /Curses 3\/4.*15%/);
 			data.cap = '3';
 			assert.match(tag(), /Uzumaki.*Night Parade/);
@@ -30,7 +26,7 @@ describe('Partner Pressure previews and badges', () => {
 			Object.assign(data, {kind: 'infinity', shield: '1'});
 			assert.match(tag(), /Hollow Purple.*1.75.*∞/);
 			assert.equal(sprite.getEffectTag('infinityready', p), '');
-			for (const [id, bp] of Object.entries({worldslash: 100, maximumuzumaki: 145, unbounduzumaki: 165})) {
+			for (const [id, bp] of Object.entries({maximumuzumaki: 145, unbounduzumaki: 165})) {
 				assert.equal(dex.moves.get(id).basePower, bp);
 				assert(dex.moves.get(id).flags.adaptivecategory);
 			}

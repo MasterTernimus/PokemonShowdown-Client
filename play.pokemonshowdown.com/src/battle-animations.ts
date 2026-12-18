@@ -2071,21 +2071,6 @@ const courtPurge: Record<string, string> = {
 };
 function techniqueBadge(state: Record<string, string>) {
 	const joint = state.joint === '1';
-	if (state.kind === 'wheel') {
-		const types = String(state.types || '').split(',').map(row => row.split(':'));
-		const help = types.map(([type, n]) => type + ' ' + n + '/4. Take ' + [0, 20, 35, 50, 50][Number(n)] + '% less.').join(' ');
-		const [type, step] = types[types.length - 1];
-		return pressureBadge('mind', '☸', type + ' ' + step + '/4', help, step === '4',
-			'Step 4 heals 1/8 once per type and readies allied World Slash. Remembers two types.');
-	}
-	if (state.kind === 'plan') {
-		const ready = state.ready === '1';
-		return pressureBadge('mind', '◇', ready ? 'World Slash' : 'Blueprint',
-			(ready ? state.base + ' becomes a 100 BP adaptive hit. Bypasses screens, Substitute, boosts, resistance and Infinity.' :
-				'Repeat the resisted type against the same foe to hit neutrally and ready World Slash.') +
-			(state.learned ? ' Learned ' + state.learned + '.' : '') +
-			(state.types ? ' Take 25% less from ' + state.types + '.' : ''), ready);
-	}
 	if (state.kind === 'curses') {
 		const ready = state.count === state.cap;
 		const label = ready ? (joint ? 'Unbound' : 'Uzumaki') : 'Curses ' + state.count + '/' + state.cap;

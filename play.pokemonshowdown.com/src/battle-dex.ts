@@ -89441,7 +89441,7 @@ for (const [id, update] of Object.entries({
 	"beheeyem": {
 		"abilities": {
 			"0": "Mirror Chamber",
-			"1": "Perfect Blueprint",
+			"1": "Neutralization",
 			"H": "Memory Leak",
 		},
 		"baseStats": {
@@ -90257,7 +90257,7 @@ for (const [id, update] of Object.entries({
 	"bronzong": {
 		"abilities": {
 			"0": "Elevate",
-			"1": "Divine Wheel",
+			"1": "Heavy Metal",
 			"H": "Misaligned Stars",
 			"S": "Reflector",
 		},
@@ -91370,8 +91370,9 @@ for (const [id, update] of Object.entries({
 	"chandelure": {
 		"abilities": {
 			"0": "Soul Siphon",
-			"1": "Cursed Collection",
+			"1": "Soul Fire",
 			"H": "World in Ashes",
+			"S": "Cursed Collection",
 		},
 		"baseStats": {
 			"hp": 80,
@@ -92289,7 +92290,7 @@ for (const [id, update] of Object.entries({
 		"abilities": {
 			"0": "Misaligned Stars",
 			"1": "Relic Beam",
-			"H": "Divine Wheel",
+			"H": "Filter",
 		},
 		"baseStats": {
 			"hp": 60,
@@ -92547,7 +92548,7 @@ for (const [id, update] of Object.entries({
 	"cofagrigus": {
 		"abilities": {
 			"0": "King's Curse",
-			"1": "Divine Wheel",
+			"1": "Neutralization",
 			"H": "Shadow Shield",
 		},
 		"baseStats": {
@@ -99524,7 +99525,7 @@ for (const [id, update] of Object.entries({
 		"abilities": {
 			"0": "Swift Swim",
 			"1": "Still Waters",
-			"H": "Competitive",
+			"H": "Limitless",
 		},
 		"baseStats": {
 			"hp": 80,
@@ -102975,7 +102976,7 @@ for (const [id, update] of Object.entries({
 	},
 	"kingambit": {
 		"abilities": {
-			"0": "Perfect Blueprint",
+			"0": "Defiant",
 			"1": "Conqueror's Will",
 			"H": "Colourless King",
 		},
@@ -106444,7 +106445,7 @@ for (const [id, update] of Object.entries({
 		"abilities": {
 			"0": "Convergence",
 			"1": "Defragment",
-			"H": "Perfect Blueprint",
+			"H": "Light Metal",
 		},
 		"baseStats": {
 			"hp": 80,
@@ -128867,6 +128868,7 @@ const CUSTOM_ABILITY_DISPLAY_COMPONENTS: {[id: string]: string[]} = {
 	],
 	"reapersgrip": [
 		"misalignedstars",
+		"cursedcollection",
 	],
 	"moonlitwings": [
 		"serenegrace",
@@ -131035,8 +131037,6 @@ const CUSTOM_ABILITY_DISPLAY_COMPONENTS: {[id: string]: string[]} = {
 	"loyalattendant": [
 		"naturalcure",
 	],
-	"divinewheel": [],
-	"perfectblueprint": [],
 	"cursedcollection": [
 		"cursedbody",
 	],
@@ -135911,16 +135911,6 @@ Object.assign(CUSTOM_ABILITY_UPDATES, {
 		"flags": {
 			"breakable": 1,
 		},
-		"isNonstandard": null,
-	},
-	"divinewheel": {
-		"name": "Divine Wheel",
-		"num": 34501,
-		"gen": 9,
-		"desc": "Ignores weather damage. Remembers the last two distinct attack types across switches. Each survived move grants one step (two for charged Limitless). Future hits deal 20%, 35%, then 50% less. Step four heals 1/8 once per type and prepares allied World Slash. If a Blueprint ally falls, heal 1/4 and advance both types.",
-		"shortDesc": "Weatherproof. Survive hits to resist two attack types by up to 50% and heal at full adaptation.",
-		"rating": 4,
-		"flags": {},
 		"isNonstandard": null,
 	},
 	"doomwarning": {
@@ -141114,16 +141104,6 @@ Object.assign(CUSTOM_ABILITY_UPDATES, {
 		"flags": {},
 		"isNonstandard": null,
 	},
-	"perfectblueprint": {
-		"name": "Perfect Blueprint",
-		"num": 34502,
-		"gen": 9,
-		"desc": "A resisted hit teaches that foe’s resistance. Repeating that type lands at least neutrally and readies World Slash. Immunities remain. Divine Wheel shares 10% protection and helps pierce defensive boosts. A fallen Wheel leaves 25% protection for fully adapted types. World Slash replaces Kowtow Cleave, Psychic on Beheeyem or Meteor Mash.",
-		"shortDesc": "Overcome a repeated resistance to ready World Slash and heal 1/8 once per entry.",
-		"rating": 4,
-		"flags": {},
-		"isNonstandard": null,
-	},
 	"perfectconstruction": {
 		"name": "Perfect Construction",
 		"num": 34202,
@@ -142326,8 +142306,8 @@ Object.assign(CUSTOM_ABILITY_UPDATES, {
 		"name": "Reaper's Grip",
 		"num": 10357,
 		"gen": 9,
-		"desc": "Includes Anticipation. Opposing attacks deal 10% less damage. Remembers each opposing move that hits the holder for the rest of the battle, including across switches. Once per turn, a repeat attack deals half damage and heals 1/4 max HP if the holder survives. The first repeat of a remembered attack after switching back in heals 1/8 instead. A repeat targeted status move is blocked without healing. Each multihit attack counts as one use. Against Ultra Ego and Ultra Instinct, the holder ignores their matchup damage bonuses, protection and positive stat stages they grant. Ultra ability bypass cannot stop the Stars. Entry creates 5-turn Haunted Aura: all Ghost attacks gain 20% power. Its Ghost attacks heal 25% of opposing HP damage dealt. A direct Ghost KO while it survives and Haunted Aura remains attempts to convert the field to Haunted for 5 turns, consuming the Aura only on success. Respects field locks; cannot extend existing Haunted. Later entries can create the Aura again, but ability restarts cannot. Suppression stops new triggers and holder benefits; an existing Aura persists.",
-		"shortDesc": "Misaligned Stars. Haunted Aura. Ghost hits drain 25%. Ghost KOs can set Haunted.",
+		"desc": "Includes Anticipation. Opposing attacks deal 10% less damage. Remembers each opposing move that hits the holder for the rest of the battle, including across switches. Once per turn, a repeat attack deals half damage and heals 1/4 max HP if the holder survives. The first repeat of a remembered attack after switching back in heals 1/8 instead. A repeat targeted status move is blocked without healing. Each multihit attack counts as one use. Against Ultra Ego and Ultra Instinct, the holder ignores their matchup damage bonuses, protection and positive stat stages they grant. Ultra ability bypass cannot stop the Stars. Entry creates 5-turn Haunted Aura: all Ghost attacks gain 20% power. Its Ghost attacks heal 25% of opposing HP damage dealt. A direct Ghost KO while it survives and Haunted Aura remains attempts to convert the field to Haunted for 5 turns, consuming the Aura only on success. Respects field locks; cannot extend existing Haunted. Later entries can create the Aura again, but ability restarts cannot. Suppression stops new triggers and holder benefits; an existing Aura persists. Faints, successful Disables and allied Limitless charges or shield uses add a curse. Direct KOs add two. At 1 heal 1/16, at 2 take 15% less, at 3 gain 20% Ghost/Dark power (does not stack with boosted Mourning Vessel). At 4 Shadow Ball or Dark Pulse becomes Maximum Uzumaki. Pair with Limitless for shared healing and a single joint finisher.",
+		"shortDesc": "Misaligned Stars + Cursed Collection. Haunted Aura. Ghost hits drain 25%.",
 		"rating": 5,
 		"flags": {},
 		"isNonstandard": null,
@@ -164584,7 +164564,7 @@ Object.assign(CUSTOM_MOVE_UPDATES, {
 			"bullet": 1,
 		},
 		"desc": "",
-		"shortDesc": "Adaptive Ghost/Dark STAB. Clears boosts, drains 25% and weakens Divine Wheel.",
+		"shortDesc": "Adaptive Ghost/Dark STAB. Clears positive boosts and drains 25%.",
 		"hasSheerForceBoost": false,
 	},
 	"maxknuckle": {
@@ -178235,27 +178215,6 @@ Object.assign(CUSTOM_MOVE_UPDATES, {
 		"shortDesc": "Raises the user's Attack and Sp. Atk by 1.",
 		"hasSheerForceBoost": false,
 	},
-	"worldslash": {
-		"name": "World Slash",
-		"num": 34501,
-		"type": "Dark",
-		"category": "Physical",
-		"basePower": 100,
-		"accuracy": true,
-		"critRatio": 1,
-		"pp": 5,
-		"priority": 0,
-		"target": "normal",
-		"flags": {
-			"protect": 1,
-			"adaptivecategory": 1,
-			"bypasssub": 1,
-			"slicing": 1,
-		},
-		"desc": "",
-		"shortDesc": "Adaptive. Pierces screens, Substitute, defensive boosts, resistances and Infinity.",
-		"hasSheerForceBoost": false,
-	},
 	"worryseed": {
 		"name": "Worry Seed",
 		"num": 388,
@@ -179228,7 +179187,6 @@ Object.assign(CUSTOM_ABILITY_COMPONENT_OVERRIDES, {
 		"hydrabond",
 		"moldbreaker",
 	],
-	"divinewheel": [],
 	"doomwarning": [
 		"magicbounce",
 		"disastercall",
@@ -180336,7 +180294,6 @@ Object.assign(CUSTOM_ABILITY_COMPONENT_OVERRIDES, {
 		"purepower",
 		"angershell",
 	],
-	"perfectblueprint": [],
 	"perfectconstruction": [
 		"battlearmor",
 	],
@@ -180597,6 +180554,7 @@ Object.assign(CUSTOM_ABILITY_COMPONENT_OVERRIDES, {
 	],
 	"reapersgrip": [
 		"misalignedstars",
+		"cursedcollection",
 	],
 	"rearguard": [],
 	"rebornflower": [
@@ -182515,7 +182473,6 @@ const SERVER_ABILITY_COMPONENTS: {[id: string]: readonly string[]} = {
 		"hydrabond",
 		"moldbreaker",
 	],
-	"divinewheel": [],
 	"doomwarning": [
 		"magicbounce",
 		"disastercall",
@@ -183623,7 +183580,6 @@ const SERVER_ABILITY_COMPONENTS: {[id: string]: readonly string[]} = {
 		"purepower",
 		"angershell",
 	],
-	"perfectblueprint": [],
 	"perfectconstruction": [
 		"battlearmor",
 	],
@@ -183884,6 +183840,7 @@ const SERVER_ABILITY_COMPONENTS: {[id: string]: readonly string[]} = {
 	],
 	"reapersgrip": [
 		"misalignedstars",
+		"cursedcollection",
 	],
 	"rearguard": [],
 	"rebornflower": [

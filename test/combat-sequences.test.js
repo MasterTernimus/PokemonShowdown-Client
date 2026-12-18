@@ -35,7 +35,7 @@ describe('Combat sequence ability data', () => {
 	});
 	it('shows Mega Dusknoir with Pressure and the current Stars recovery amounts', () => {
 		assert.deepEqual([...Dex.species.get('dusknoirmega').passives], ['pressure']);
-		assert.deepEqual([...Dex.getAbilityEffects('reapersgrip')].sort(), ['anticipation', 'misalignedstars', 'reapersgrip']);
+		assert.deepEqual([...Dex.getAbilityEffects('reapersgrip')].sort(), ['anticipation', 'cursedbody', 'cursedcollection', 'misalignedstars', 'reapersgrip']);
 		for (const id of ['misalignedstars', 'reapersgrip']) {
 			const desc = Dex.abilities.get(id).desc;
 			assert.match(desc, /half damage and heals 1\/4/);
