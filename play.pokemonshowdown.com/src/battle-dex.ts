@@ -86993,7 +86993,7 @@ for (const [id, update] of Object.entries({
 	},
 	"alakazam": {
 		"abilities": {
-			"0": "Insomnia",
+			"0": "Limitless",
 			"1": "Grandmaster",
 			"H": "Magic Guard",
 			"S": "Aevian Discipline",
@@ -87016,7 +87016,7 @@ for (const [id, update] of Object.entries({
 	},
 	"alakazamalt": {
 		"abilities": {
-			"0": "Insomnia",
+			"0": "Limitless",
 			"1": "Grandmaster",
 			"H": "Magic Guard",
 			"S": "Aevian Discipline",
@@ -90257,7 +90257,7 @@ for (const [id, update] of Object.entries({
 	"bronzong": {
 		"abilities": {
 			"0": "Elevate",
-			"1": "Heavy Metal",
+			"1": "Limitless",
 			"H": "Misaligned Stars",
 			"S": "Reflector",
 		},
@@ -91370,9 +91370,9 @@ for (const [id, update] of Object.entries({
 	"chandelure": {
 		"abilities": {
 			"0": "Soul Siphon",
-			"1": "Soul Fire",
+			"1": "Cursed Collection",
 			"H": "World in Ashes",
-			"S": "Cursed Collection",
+			"S": "Soul Fire",
 		},
 		"baseStats": {
 			"hp": 80,
@@ -92290,7 +92290,7 @@ for (const [id, update] of Object.entries({
 		"abilities": {
 			"0": "Misaligned Stars",
 			"1": "Relic Beam",
-			"H": "Filter",
+			"H": "Limitless",
 		},
 		"baseStats": {
 			"hp": 60,
@@ -93487,7 +93487,7 @@ for (const [id, update] of Object.entries({
 	},
 	"cursola": {
 		"abilities": {
-			"0": "Cursed Body",
+			"0": "Cursed Collection",
 			"1": "Perish Body",
 			"H": "Temporal Shift",
 		},
@@ -97746,7 +97746,7 @@ for (const [id, update] of Object.entries({
 	"froslass": {
 		"abilities": {
 			"0": "Haunting Veil",
-			"1": "Insomnia",
+			"1": "Cursed Collection",
 			"H": "Frozen Promise",
 			"S": "Bad Seeds",
 		},
@@ -111343,7 +111343,7 @@ for (const [id, update] of Object.entries({
 	"polteageist": {
 		"abilities": {
 			"0": "Temporal Shift",
-			"1": "Innards Out",
+			"1": "Cursed Collection",
 			"H": "Hospitality",
 		},
 		"baseStats": {
@@ -116401,7 +116401,7 @@ for (const [id, update] of Object.entries({
 	},
 	"slowkinggalar": {
 		"abilities": {
-			"0": "Neutralization",
+			"0": "Cursed Collection",
 			"1": "Witch's Counsel",
 			"H": "Regenerator",
 		},
@@ -119875,7 +119875,7 @@ for (const [id, update] of Object.entries({
 	"trevenant": {
 		"abilities": {
 			"0": "Harvest",
-			"1": "Tough Claws",
+			"1": "Cursed Collection",
 			"H": "Grassy Surge",
 		},
 		"baseStats": {
@@ -122730,7 +122730,7 @@ for (const [id, update] of Object.entries({
 	"xatu": {
 		"abilities": {
 			"0": "Temporal Shift",
-			"1": "Neutralization",
+			"1": "Limitless",
 			"H": "Sky Fold",
 		},
 		"baseStats": {

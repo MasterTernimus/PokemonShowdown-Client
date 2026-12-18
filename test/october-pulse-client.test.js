@@ -25,7 +25,7 @@ describe('October Pulse/Chandelure/bone client parity', () => {
   assert(search.results.some(row => row[0] === 'move' && row[1] === 'recover'));
  });
  it('shows the new Chandelure slots and nested Flash Fire exactly once', () => {
-  assert.deepEqual(Dex.species.get('chandelure').abilities, {0: 'Soul Siphon', 1: 'Soul Fire', H: 'World in Ashes', S: 'Cursed Collection'});
+  assert.deepEqual(Dex.species.get('chandelure').abilities, {0: 'Soul Siphon', 1: 'Cursed Collection', H: 'World in Ashes', S: 'Soul Fire'});
   assert.deepEqual(Dex.species.get('chandelure').passives, ['infiltrator']);
   const search = new DexSearch(); search.setType('move', 'gen9nofieldsinglesgame', {species: 'Chandelure', moves: []}); search.find('');
   assert(search.results.some(row => row[0] === 'move' && row[1] === 'spiritmend'));

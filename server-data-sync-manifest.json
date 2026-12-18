@@ -1,18 +1,10 @@
 {
-	"sourceHead": "6cb5505a666d9ad0648d9d5590e07aa59c2bd415",
-	"base": "890f95cab",
-	"builtSourceFingerprint": "463b77a2d423602e676d8455b8026eb54b66f4690ecf3881ba56260b3c349ef9",
-	"sourceDataSHA256": "74e7d074a5e1a80ea235739b8635d7e47adf813871271f12da851e4619ee538a",
+	"sourceHead": "f774bebd99d5d26199da6c660351e78623000943",
+	"base": "6cb5505a6",
+	"builtSourceFingerprint": "abca90066988b6a91d007682644a47ca1fa974cae5b1f780c54a69a5db7a6b24",
+	"sourceDataSHA256": "24480a9b6b1ebaf9953a94a13c4128dad22f2569a92d259beee842d4f7d86932",
 	"files": [
-		"data/abilities.ts",
-		"data/ability-components.ts",
-		"data/combat-sequences.ts",
-		"data/mirrored-techniques.ts",
-		"data/moves.ts",
 		"data/pokedex.ts",
-		"data/technique-families.ts",
-		"data/text/abilities.ts",
-		"data/text/moves.ts",
 		"sim/dex-species.ts"
 	],
 	"deletedFiles": [],
@@ -2025,7 +2017,7 @@
 			},
 			"alakazam": {
 				"abilities": {
-					"0": "Insomnia",
+					"0": "Limitless",
 					"1": "Grandmaster",
 					"H": "Magic Guard",
 					"S": "Aevian Discipline"
@@ -2048,7 +2040,7 @@
 			},
 			"alakazamalt": {
 				"abilities": {
-					"0": "Insomnia",
+					"0": "Limitless",
 					"1": "Grandmaster",
 					"H": "Magic Guard",
 					"S": "Aevian Discipline"
@@ -5289,7 +5281,7 @@
 			"bronzong": {
 				"abilities": {
 					"0": "Elevate",
-					"1": "Heavy Metal",
+					"1": "Limitless",
 					"H": "Misaligned Stars",
 					"S": "Reflector"
 				},
@@ -6402,9 +6394,9 @@
 			"chandelure": {
 				"abilities": {
 					"0": "Soul Siphon",
-					"1": "Soul Fire",
+					"1": "Cursed Collection",
 					"H": "World in Ashes",
-					"S": "Cursed Collection"
+					"S": "Soul Fire"
 				},
 				"baseStats": {
 					"hp": 80,
@@ -7322,7 +7314,7 @@
 				"abilities": {
 					"0": "Misaligned Stars",
 					"1": "Relic Beam",
-					"H": "Filter"
+					"H": "Limitless"
 				},
 				"baseStats": {
 					"hp": 60,
@@ -8519,7 +8511,7 @@
 			},
 			"cursola": {
 				"abilities": {
-					"0": "Cursed Body",
+					"0": "Cursed Collection",
 					"1": "Perish Body",
 					"H": "Temporal Shift"
 				},
@@ -12778,7 +12770,7 @@
 			"froslass": {
 				"abilities": {
 					"0": "Haunting Veil",
-					"1": "Insomnia",
+					"1": "Cursed Collection",
 					"H": "Frozen Promise",
 					"S": "Bad Seeds"
 				},
@@ -26375,7 +26367,7 @@
 			"polteageist": {
 				"abilities": {
 					"0": "Temporal Shift",
-					"1": "Innards Out",
+					"1": "Cursed Collection",
 					"H": "Hospitality"
 				},
 				"baseStats": {
@@ -31433,7 +31425,7 @@
 			},
 			"slowkinggalar": {
 				"abilities": {
-					"0": "Neutralization",
+					"0": "Cursed Collection",
 					"1": "Witch's Counsel",
 					"H": "Regenerator"
 				},
@@ -34907,7 +34899,7 @@
 			"trevenant": {
 				"abilities": {
 					"0": "Harvest",
-					"1": "Tough Claws",
+					"1": "Cursed Collection",
 					"H": "Grassy Surge"
 				},
 				"baseStats": {
@@ -37762,7 +37754,7 @@
 			"xatu": {
 				"abilities": {
 					"0": "Temporal Shift",
-					"1": "Neutralization",
+					"1": "Limitless",
 					"H": "Sky Fold"
 				},
 				"baseStats": {

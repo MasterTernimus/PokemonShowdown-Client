@@ -8,9 +8,9 @@ const {DexSearch}=new Function(fs.readFileSync(path.join(__dirname,'../play.poke
 function search(options={},query='',filters=null,sort=null){const s=new DexSearch();s.setType('pokemon','gen9nofieldsinglesgame');s.pickerOptions=options;s.filters=filters;s.sortCol=sort;s.find(query);return s;}
 function ids(s){return s.results.filter(r=>r[0]==='pokemon').map(r=>r[1]);}
 describe('Pokemon picker view filters',()=>{
- it('finds all Hidden Inventory members through ordinary, event and composite slots',()=>{
+ it('finds all Hidden Inventory members through ordinary, hidden and composite slots',()=>{
   const inventory=ids(search({},'Hidden Inventory'));
-  for(const id of ['dusknoir','dusknoirmega','palossand','spiritomb','chandelure','lucariomega','metagrossmega','wyrdeer','golduck'])assert(inventory.includes(id),id);
+  for(const id of ['dusknoir','dusknoirmega','palossand','spiritomb','chandelure','lucariomega','metagrossmega','wyrdeer','golduck','xatu','bronzong','claydol','alakazam','cursola','polteageist','slowkinggalar','froslass','trevenant'])assert(inventory.includes(id),id);
   assert(!inventory.includes('metagross'));
  });
  it('shows the two Borrowed Voices roles and species, keeping the event slot distinct',()=>{
