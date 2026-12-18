@@ -1,27 +1,11 @@
 {
-	"sourceHead": "78e4c43bbdd917b1e1947b49deff62ae38047ee9",
-	"base": "89245f922",
-	"builtSourceFingerprint": "f040a17d7a7fad667201e67cb63b4a97847a1c43c800530b138745aa11a4a0d9",
-	"sourceDataSHA256": "c55390db7e2697b211c8003979dbfe746939ea613c080a62aaf2ac8f9031e4d0",
+	"sourceHead": "890f95cab1d562045ab20e3218eb84f472e51e71",
+	"base": "78e4c43bb",
+	"builtSourceFingerprint": "551a8debfcf94f2d2ba3beea1c895a051db408874311dd22c905f493566c61ed",
+	"sourceDataSHA256": "1dea4dc307d1188f02ba7a4cf46e4931899b9ed16209742badbeb8c87ef4e19a",
 	"files": [
-		"data/abilities.ts",
-		"data/ability-components.ts",
-		"data/ability-display-summaries.ts",
 		"data/aevian-minor-passives.ts",
-		"data/colourless-court.ts",
-		"data/conditions.ts",
-		"data/court-text.ts",
-		"data/learnsets.ts",
-		"data/moves.ts",
-		"data/nov18-abilities.ts",
-		"data/nov18-roster.ts",
-		"data/passive-ability-cleanup.ts",
-		"data/pokedex.ts",
-		"data/pride-signatures.ts",
-		"data/selected-mega-simplification-data.ts",
 		"data/species-passives.ts",
-		"data/spirit-contracts.ts",
-		"data/text/abilities.ts",
 		"sim/dex-species.ts"
 	],
 	"deletedFiles": [],
@@ -31753,7 +31737,7 @@
 					"Poison"
 				],
 				"passives": [
-					"owntempo"
+					"stickyhold"
 				],
 				"replaceAbilities": true
 			},
@@ -31776,7 +31760,7 @@
 					"Fairy"
 				],
 				"passives": [
-					"owntempo"
+					"stickyhold"
 				],
 				"replaceAbilities": true
 			},

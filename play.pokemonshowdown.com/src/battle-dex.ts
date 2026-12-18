@@ -116712,7 +116712,7 @@ for (const [id, update] of Object.entries({
 			"Poison",
 		],
 		"passives": [
-			"owntempo",
+			"stickyhold",
 		],
 		"replaceAbilities": true,
 	},
@@ -116735,7 +116735,7 @@ for (const [id, update] of Object.entries({
 			"Fairy",
 		],
 		"passives": [
-			"owntempo",
+			"stickyhold",
 		],
 		"replaceAbilities": true,
 	},
