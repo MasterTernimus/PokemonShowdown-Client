@@ -1982,6 +1982,39 @@ function pressureBadge(
 		'"><b aria-hidden="true">' + icon + '</b>' + (iconOnly ? '' : ' ' + escape(label)) + '</button> ';
 }
 
+const revisionStages = ['revisionone', 'revisiontwo', 'revisionthree', 'revisionfour', 'perfectoutcome'];
+const revisionPerks: Record<string, string> = {
+	tomeofavarice: 'Steal the target’s positive stages.',
+	endlesspursuit: 'Survive one lethal hit per battle.',
+	hollowhero: 'Clear drops and raise the higher offense.',
+	frozendevotion: 'Set Aurora Veil for four turns.',
+	emptylibrary: 'Heal living family members by 1/4 HP.',
+	alchemistsight: 'Heal living family members by 1/4 HP.',
+	brokensanctuary: 'Clear entry hazards and set Safeguard.',
+	witchscounsel: 'Cure the family and clear active allies’ drops.',
+};
+function revisionBadge(stage: number, pokemon?: Pokemon) {
+	const active = pokemon?.volatiles;
+	const ability = toID(pokemon?.ability);
+	const greed = ability === 'tomeofavarice' && pokemon?.getSpecies().id === 'sableyemega';
+	const payoff = 'Next damaging hit ignores abilities and screens, gains 30% power and heals 1/4 HP. Keep two.';
+	const benefits = ['Attacks cannot miss.', 'Take 10% less damage.', 'Ignore defensive boosts.', 'Heal 1/16 each turn.'];
+	const extra = [];
+	if (active?.paradiseguard) extra.push('Guarded. Take 20% less from the next attack.');
+	if (active?.forbiddenknowledgeready) extra.push(pressurePayoffs.forbiddenknowledgeready);
+	else if (active?.forbiddenknowledgecharge) extra.push('Knowledge 1/2. Record a new attack to charge the PP drain.');
+	if (greed && stage === 4) extra.push('Greed Gospel can already spend these Revisions.');
+	if (greed && stage === 5) extra.push('Can spend all five to survive a lethal hit once per battle.');
+	const ready = stage === 5;
+	const next = ready ? 'Perfect Outcome' : 'Next — ' + (benefits[stage] || 'Perfect Outcome');
+	const help = ['Hollow Paradise.', ...benefits.slice(0, stage), ...extra];
+	if (ready || stage === 4) help.push(payoff, revisionPerks[ability] || '');
+	const icon = active?.paradiseguard ? '⬟' : active?.forbiddenknowledgeready ? '◈' : '✎';
+	return pressureBadge('mind', icon, stage + '/5', help.join(' ').trim(), ready, next);
+}
+const greatFireHelp = 'For 3 turns, Fallen Smile deals 20% more. Burned foes cannot heal. Hunted foes cannot boost. ' +
+	'The fire persists through switches and KOs. ';
+
 /** Replays carry only the phase and percentages. Never infer hidden HP or ability information. */
 function raidBadge(state: Record<string, string>, ffa: boolean) {
 	const meterValue = (key: string, max: number) => Math.max(0, Math.min(max, Math.floor(Number(state[key]) || 0)));
@@ -2439,18 +2472,16 @@ export class PokemonSprite extends Sprite {
 		freezeframe: pressureBadge('shadow', '◫', 'Framed',
 			'Half Speed through the end of the next turn. The next opposing hit deals 25% more damage and breaks the frame. You can still act or switch.'),
 		obsessioncharge: pressureBadge('forge', '♦', 'Obsession 1/3',
-			'Each foe hit or burned adds a charge. At three, The Great Fire starts for three turns.',
+			'Hits, family burns, Oil use, Hunted KOs and family losses build Obsession. Three charges start Great Fire.',
 			false, 'Next charge reduces incoming attack damage by 25%.'),
 		obsessionguard: pressureBadge('forge', '♦', 'Obsession 2/3',
 			'Takes 25% less attack damage. One more charge ignites The Great Fire.',
 			false, 'Fire gains STAB and 30% power. Lose 1/16 HP per turn and cannot heal.'),
 		thegreatfire: pressureBadge('forge', '♦', 'Great Fire',
-			'Fire gains STAB and 30% power. Ignores defensive boosts. Foes lose 1/16 HP or 1/8 if burned. ' +
-			'No healing. Lose 1/16 HP per turn. Three turns or until switching. Ignites Flower Garden at stage 3+ ' +
+			greatFireHelp + 'Fire gains STAB and 30% power. Ignores defensive boosts. Foes lose 1/16 HP or 1/8 if burned. ' +
+			'Only Last Smile can heal you. Lose 1/16 HP per turn. Ignites Flower Garden at stage 3+ ' +
 			'unless rain or Water Sport prevents it. An attacker that KOs the user risks a burn.', true),
-		revisionone: pressureBadge('mind', '✎', '1/3', 'Hollow Paradise members share Revisions across switches. Attacks cannot miss. At 2, they also ignore defensive boosts.', false, 'Revisions'),
-		revisiontwo: pressureBadge('mind', '✎', '2/3', 'Hollow Paradise attacks cannot miss and ignore defensive boosts. One more Revision unlocks Perfect Outcome.', false, 'Revisions'),
-		perfectoutcome: pressureBadge('mind', '✎', '3/3', 'The next damaging hit spends all Revisions and triggers your Hollow Paradise perk. It never misses, ignores screens and defensive boosts, gains 30% power and heals 1/4 HP.', true, 'Perfect Outcome'),
+		paradiseguard: pressureBadge('mind', '⬟', 'Guard', 'Take 20% less from the next opposing attack.'),
 		frostguard: pressureBadge('tide', '❄', 'Guard', 'Frozen Devotion cuts damage from the next opposing attack by 25%.'),
 		boundone: pressureBadge('mind', '◇', '1/3', 'Two more hits trigger Full Bond. Each foe counts once per move.', false, 'Bond'),
 		boundtwo: pressureBadge('mind', '◇', '2/3', 'One more damaging hit triggers Full Bond and restores 1/4 HP.', false, 'Bond'),
@@ -2464,7 +2495,7 @@ export class PokemonSprite extends Sprite {
 			'The merchant’s teammate deals 25% more damage on the next hit and heals 1/8 max HP. ' +
 			'Ends when the marked foe switches.', false, '', true),
 		dollrevenge: pressureBadge('forge', '✦', 'Cursed Doll', 'Next slicing hit will be critical.', true),
-		hunted: pressureBadge('forge', '◎', 'Hunted', 'The Tamer deals 20% more and takes 20% less. Its first Hunted KO per entry clears drops and heals 1/4 HP.'),
+		hunted: pressureBadge('forge', '◎', 'Hunted', 'During Great Fire, this foe cannot boost. The Tamer deals 20% more and takes 20% less. Its first Hunted KO per entry clears drops and heals 1/4 HP.'),
 		packfear: pressureBadge('forge', '▼', 'Pack Fear', 'Next attack deals 40% less damage.'),
 		frenzycharge: pressureBadge('forge', '◆', 'Frenzy 1/2', 'Each foe damaged adds one charge.',
 			false, 'Next charge weakens the Hunted foe’s next attack by 40%.'),
@@ -3585,6 +3616,10 @@ export class PokemonSprite extends Sprite {
 	}
 
 	private static getEffectTag(id: string, pokemon?: Pokemon) {
+		const stage = revisionStages.indexOf(id) + 1;
+		if (stage) return revisionBadge(stage, pokemon);
+		if (pokemon?.volatiles && ['paradiseguard', 'forbiddenknowledgecharge', 'forbiddenknowledgeready'].includes(id) &&
+			revisionStages.some(key => pokemon.volatiles[key])) return '';
 		if ((id === 'limitlessphysical' || id === 'limitlessspecial') && pokemon?.getSpecies().id === 'metagrossmega') {
 			return pressureBadge('mind', '∞', 'Limitless', 'Charging. Infinity is not active yet.', false, '', true);
 		}
@@ -3599,13 +3634,13 @@ export class PokemonSprite extends Sprite {
 			if (species === 'houndoommega' || species === 'houndoomvoidmega') {
 				if (id === 'thegreatfire') {
 					return pressureBadge('forge', '♦', 'Great Fire',
-						'Fire gains STAB and 30% power. Attacks ignore positive defenses. Foes lose 1/16 HP or 1/8 if burned. ' +
-						'No healing. Hit an already burned foe to skip your 1/16 HP loss. A KO against you burns the attacker. Lasts 3 turns or until switching.', true);
+						greatFireHelp + 'Fire gains STAB and 30% power. Attacks ignore positive defenses. Foes lose 1/16 HP or 1/8 if burned. ' +
+						'Only Last Smile can heal you. Hit an already burned foe to skip your 1/16 HP loss. A KO against you burns the attacker.', true);
 				}
 				const guard = id === 'obsessionguard';
 				const field = species === 'houndoomvoidmega' ? 'sun or New World' : 'sun';
 				return pressureBadge('forge', '♦', guard ? 'Obsession 2/3' : 'Obsession 1/3',
-					'Each foe hit or burned adds a charge. One extra per turn on a hit in ' + field + '.', false,
+					'Hits, burns, Oil use, Hunted KOs and family losses build Obsession. One extra per turn on a hit in ' + field + '.', false,
 					guard ? 'Take 25% less damage. Next charge starts The Great Fire for 3 turns.' :
 						'Next charge reduces incoming attack damage by 25%.');
 			}

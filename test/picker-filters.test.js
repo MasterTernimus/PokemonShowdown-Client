@@ -8,6 +8,29 @@ const {DexSearch}=new Function(fs.readFileSync(path.join(__dirname,'../play.poke
 function search(options={},query='',filters=null,sort=null){const s=new DexSearch();s.setType('pokemon','gen9nofieldsinglesgame');s.pickerOptions=options;s.filters=filters;s.sortCol=sort;s.find(query);return s;}
 function ids(s){return s.results.filter(r=>r[0]==='pokemon').map(r=>r[1]);}
 describe('Pokemon picker view filters',()=>{
+ it('finds family members through ordinary, event and Mega slots with the current filters',()=>{
+  const fallen=ids(search({},'Fallen Smile'));
+  const hollow=ids(search({},'HOLLOW paradise'));
+  for(const id of ['weavile','persian','delphoxmega','houndoomvoidmega','absolmegaz','audinomega']){
+   assert(fallen.includes(id),id+' missing from '+fallen.join(','));
+   assert(!hollow.includes(id));
+  }
+  for(const id of ['espeon','wobbuffet','sableyemega','meowsticfmega','miloticaevian']){
+   assert(hollow.includes(id),id+' missing from '+hollow.join(','));
+   assert(!fallen.includes(id));
+  }
+  assert(!hollow.includes('sableye'));
+  assert.deepEqual(ids(search({},'fallen-smile')),fallen);
+  assert(!ids(search({hideMegas:true},'hollow paradise')).includes('sableyemega'));
+  const filtered=ids(search({},'fallen smile',[['type','Fire']]));
+  assert(filtered.includes('chandelure') && !filtered.includes('seviper'));
+ });
+ it('finds the two families in the ability picker as well',()=>{
+  for(const [query,mon,ability] of [['Fallen Smile','weavile','witchbeasttamer'],['Hollow Paradise','espeon','emptylibrary']]){
+   const s=new DexSearch();s.setType('ability','gen9nofieldsinglesgame',mon);s.find(query);
+   assert(s.results.some(r=>r[0]==='ability'&&r[1]===ability));
+  }
+ });
 	 it('hides the zero-stat placeholder from all picker queries',()=>{
 	  assert(Dex.isSpeciesHidden('0')); assert(Dex.isSpeciesHidden('MissingNo'));
 	  for (const query of ['', '0', 'missingno', '-custom']) assert(!ids(search({},query)).some(id=>id==='0'||id==='missingno'));

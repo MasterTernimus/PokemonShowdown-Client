@@ -7,6 +7,22 @@ const sprite = new Function('$', 'window', fs.readFileSync('play.pokemonshowdown
 const dex = require('./helpers/isolated-dex.cjs')().Dex;
 
 describe('Partner Pressure previews and badges', () => {
+	it('combines guard, knowledge and progression into one accessible family meter', () => {
+		const mon = {ability: 'Tome of Avarice', getSpecies: () => ({id: 'sableyemega'}),
+			volatiles: {paradiseguard: [], forbiddenknowledgeready: []}};
+		for (const [i, key] of ['revisionone', 'revisiontwo', 'revisionthree', 'revisionfour', 'perfectoutcome'].entries()) {
+			mon.volatiles[key] = [];
+			const tag = Object.keys(mon.volatiles).map(id => sprite.getEffectTag(id, mon)).join('');
+			assert.equal(tag.match(/<button/g).length, 1);
+			assert(tag.includes((i + 1) + '/5'));
+			assert.match(tag, /Guarded.*20%.*drains 2 PP/);
+			if (i === 3) assert.match(tag, /Greed Gospel/);
+			if (i === 4) assert.match(tag, /pressure-ready.*survive a lethal hit.*Steal the target/);
+			delete mon.volatiles[key];
+		}
+		assert.match(sprite.getEffectTag('perfectoutcome', {ability: 'Empty Library'}), /Heal living family/);
+		assert.match(sprite.getEffectTag('thegreatfire'), /persists through switches/);
+	});
 	it('uses a single form-specific meter for Mega Houndoom and Mega Weavile', () => {
 		const tag = (id, species) => sprite.getEffectTag(id, {getSpecies: () => ({id: species})});
 		for (const key of ['hellfire', 'coldsnap']) {

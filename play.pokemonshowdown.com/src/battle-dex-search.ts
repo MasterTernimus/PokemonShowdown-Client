@@ -344,6 +344,21 @@ const MEGA_ITEM_PICKER_PREFERENCES: {[id: string]: {canonical: ID, species: ID}}
 	megagolisopite: {canonical: 'golisopite' as ID, species: 'golisopod' as ID},
 };
 
+// Filter the current Dex so event slots, form-specific abilities and custom formats stay in sync.
+const teamFamilies = new Map([
+	['fallensmile', {
+		name: 'Fallen Smile',
+		abilities: new Set(['falsememories', 'divineintervention', 'predestinedend', 'astralwitchcraft',
+			'merchantofdeath', 'worldinashes', 'soulcremation', 'hellfireeclipse', 'bloodstainedsmile',
+			'sirius', 'omenedge', 'witchbeasttamer', 'froststalker']),
+	}],
+	['hollowparadise', {
+		name: 'Hollow Paradise',
+		abilities: new Set(['tomeofavarice', 'alchemistsight', 'endlesspursuit', 'hollowhero',
+			'frozendevotion', 'emptylibrary', 'brokensanctuary', 'witchscounsel']),
+	}],
+]);
+
 class DexSearch {
 	static equipNewSetMegaMove(set: PokemonSet, format: ID, dex: ModdedDex) {
 		if (dex.gen !== 9 || set.moves.some(Boolean)) return;
@@ -717,6 +732,32 @@ class DexSearch {
 
 		this.exactMatch = false;
 		let searchType: SearchType | '' = this.typedSearch?.searchType || '';
+
+		const family = teamFamilies.get(query);
+		if (family && (!searchType || searchType === 'pokemon' || searchType === 'ability')) {
+			window.ensureCustomSpecies?.();
+			if (this.typedSearch?.species && !this.typedSearch.illegalReasons) this.typedSearch.getResults();
+			const abilities = searchType === 'ability';
+			const rows: SearchRow[] = [];
+			const members = Array.from(family.abilities);
+			const names = new Set(members.map(key => toID(this.dex.abilities.get(key).name)));
+			const ids = abilities ? members : Object.keys(window.BattlePokedex || {});
+			for (const id of ids) {
+				if (abilities) {
+					if (!this.dex.abilities.get(id).exists) continue;
+				} else {
+					const species = this.dex.species.get(id);
+					if (!species.exists || isHiddenTeamBuilderSpecies(id)) continue;
+					if (!Object.values(species.abilities).some(a => names.has(toID(a)) || family.abilities.has(toID(a)))) continue;
+				}
+				const row: SearchRow = [abilities ? 'ability' : 'pokemon', id as ID];
+				if (!this.typedSearch || this.typedSearch.filter(row, this.filters || [])) rows.push(row);
+			}
+			rows.sort((a, b) => Number(!!this.illegalLabel(a[1] as ID)) - Number(!!this.illegalLabel(b[1] as ID)) ||
+				String(a[1]).localeCompare(String(b[1])));
+			this.exactMatch = true;
+			return this.results = [['header', family.name], ...rows];
+		}
 
 		// Exact normalized character names reveal their credited moves while preserving
 		// the current move filters and the existing per-species legality labels.
