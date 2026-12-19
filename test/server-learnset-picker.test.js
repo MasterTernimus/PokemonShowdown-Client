@@ -3,6 +3,7 @@ const assert = require('assert').strict;
 const {MoveSearch} = require('./helpers/exclusive-move-picker.cjs')();
 describe('Server-exported Gen 9 move picker', () => {
  for (const [species, ability, move, legal] of [
+  ['farigiraf','Twin Focus','instruct',false], ['oranguru','Inner Focus','instruct',true],
   ['slowking','Regenerator','teleport',true], ['slowkinggalar','Regenerator','teleport',false],
   ['bronzong','Elevate','bodypress',true], ['bronzong','Elevate','recover',true],
   ['hypno','Insomnia','hex',true], ['phione','Hydration','takeheart',true],

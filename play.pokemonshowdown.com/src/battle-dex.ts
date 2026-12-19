@@ -188602,6 +188602,7 @@ const SERVER_GEN9_LEARNSET_EXCLUSIONS: {[id: string]: readonly string[]} = {
 		"moonblast",
 		"naturalgift",
 		"seedflare",
+		"instruct",
 	],
 	"bulbasaur": [
 		"naturalgift",

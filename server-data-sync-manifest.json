@@ -1,11 +1,10 @@
 {
-	"sourceHead": "dfc9933edc6296d5bb8abf1988b4f339513af686",
-	"base": "aa6cf61b68e0cc230a05bbaad3219e4f22f68d95",
-	"builtSourceFingerprint": "9c9bbc65706ab9df5ee8f71ecf023374dfbb9a1e6ed5d7804069d489022950ba",
-	"sourceDataSHA256": "6e1f8c1f625479eaad22112a9c2cd7feff89b9d306ffe5f0f15ddf12da191b3d",
+	"sourceHead": "6537533a7cca05d7d2c1b1287a3f988492101bea",
+	"base": "86b06373205265e2c568472e627f2b0462f444fe",
+	"builtSourceFingerprint": "3d2d311d24a66ea8daf1920dd81fc78b05c4527e577f89c5543cfcd4979279ce",
+	"sourceDataSHA256": "a2c2a811a24a00b3195f9490dd33b5991cc593c84b06995b3d03638d9e37003d",
 	"files": [
-		"data/pokedex.ts",
-		"data/pride-signatures.ts",
+		"data/approved-movepool-cuts.ts",
 		"sim/dex-species.ts"
 	],
 	"deletedFiles": [],
@@ -99842,7 +99841,8 @@
 			"farigiraf": [
 				"moonblast",
 				"naturalgift",
-				"seedflare"
+				"seedflare",
+				"instruct"
 			],
 			"bulbasaur": [
 				"naturalgift",
