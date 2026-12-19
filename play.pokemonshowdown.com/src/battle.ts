@@ -2746,7 +2746,8 @@ export class Battle {
 			if (args[2] === 'Pending Attack') {
 				const id = toID(kwArgs.strike);
 				const due = Number(kwArgs.due);
-				if (poke && ['writtenfate', 'doomdesire', 'futuresight'].includes(id) && Number.isInteger(due) && due >= this.turn) {
+				if (poke && ['writtenfate', 'doomdesire', 'futuresight'].includes(id) &&
+					Number.isInteger(due) && due >= this.turn) {
 					poke.side.pendingAttacks[poke.slot] = {id, due, power: Number(kwArgs.power) || 0};
 					this.scene.updateStatbar(poke);
 				}
