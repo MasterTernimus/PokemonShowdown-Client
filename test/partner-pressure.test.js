@@ -97,10 +97,12 @@ describe('Partner Pressure previews and badges', () => {
 			const p = battle.p1.active[0];
 			const tag = sprite.getEffectTag('borrowedvoices', p);
 			assert.equal(tag.match(/<button/g).length, 1);
-			assert.match(tag, /pressure-ready.*Last companion.*Water Gun.*Heal 1\/16.*Speed/);
+			assert.match(tag, /pressure-ready.*Last companion.*Water Gun.*Take 10% less at half HP.*Speed/);
 			assert.doesNotMatch(tag, /physical damage/);
 			const scorpion = {volatiles: {borrowedvoices: ['borrowedvoices', {role: 'crimsonscorpion', quick: '1', pages: '3'}]}};
-			assert.match(sprite.getEffectTag('borrowedvoices', scorpion), /five times.*\+1 Ready/);
+			const shot = sprite.getEffectTag('borrowedvoices', scorpion);
+			assert.match(shot, /heals you by 1\/8 HP.*five times.*\+1 Ready/);
+			assert.doesNotMatch(shot, /Heal Heart|35 BP|heal both/);
 		} finally {
 			battle.destroy();
 		}
@@ -111,7 +113,7 @@ describe('Partner Pressure previews and badges', () => {
 		assert.match(tag(), /0\/3.*Each faint on either side/);
 		state.pages = '2';
 		state.quick = '1';
-		assert.match(tag(), /Drain 1\/8.*15% less.*\+1 2\/3/);
+		assert.match(tag(), /Drain 1\/16.*10% less.*Only the best.*\+1 2\/3/);
 		state.quick = '0';
 		assert.doesNotMatch(tag(), /\+1|priority|five times/);
 	});
@@ -138,7 +140,8 @@ describe('Partner Pressure previews and badges', () => {
 		const tag = sprite.getEffectTag('borrowedvoices', {side: {battle: {gameType: 'doubles'}},
 			volatiles: {borrowedvoices: ['borrowedvoices', state]}});
 		assert.match(tag, /data-tooltip="voices".*Pages 0\/3.*Dragon Hammer from Machamp.*Swarm through turn 11/);
-		assert.match(tag, /Memories kept.*special damage.*physical damage.*Heal 1\/16.*same foe/);
+		assert.match(tag, /Memories kept.*special damage.*physical damage.*Take 10% less at half HP.*same foe/);
+		assert.match(tag, /second partner gets \+1 crit stage/);
 		assert.doesNotMatch(tag, /pressure-ready/);
 	});
 	it('keeps both Mimic conversions and shows the three-hit alternative for Pin Missile', () => {

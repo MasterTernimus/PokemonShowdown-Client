@@ -1984,7 +1984,7 @@ function pressureBadge(
 }
 
 const voiceMemories: Record<string, string> = {
-	hp: 'Heal 1/16 each turn', atk: '+15% physical damage', spa: '+15% special damage',
+	hp: 'Take 10% less at half HP or below', atk: '+15% physical damage', spa: '+15% special damage',
 	def: 'Take 15% less physical damage', spd: 'Take 15% less special damage', spe: '+20% Speed',
 };
 function voiceBadge(state: Record<string, string>, doubles: boolean) {
@@ -1998,19 +1998,18 @@ function voiceBadge(state: Record<string, string>, doubles: boolean) {
 	if (quick) lines.push(['Priority', 'Next attack gets +1 priority.']);
 	if (alone) {
 		lines.push(['Last companion', heart ? 'Inherited Sniper and Long Reach.' :
-			'Repeated attacks deal 20% less. Hell’s Snipe hits at 35 BP.']);
+			'Repeated attacks deal 20% less.']);
 	}
 	if (pages >= 0) {
-		const now = ['Each faint on either side adds a shared page.', 'Drain 1/8 of damage.',
-			'Drain 1/8 of damage and take 15% less attack damage.'];
-		lines.push(['Pages ' + pages + '/3', now[Math.min(2, pages)]]);
+		const now = ['Each faint on either side adds a shared page.', 'Drain 1/16 of damage.',
+			'Drain 1/16 of damage and take 10% less.', 'Take 10% less. Reconstruction replaces drain.'];
+		lines.push(['Pages ' + pages + '/3', now[pages]]);
 		if (ready) {
-			lines.push(['Reconstruction', 'Next hit spends 3 pages and heals 1/4 HP. ' + (heart ?
+			lines.push(['Reconstruction', 'Next hit spends 3 pages and heals you by 1/8 HP. ' + (heart ?
 				'+25% power, steal boosts and borrow the target’s ability for 3 turns.' :
-				'Hell’s Snipe hits five times. Other attacks get +25% power and an extra shot.' +
-				(alone ? '' : ' Heal Heart by 1/4.'))]);
+				'Hell’s Snipe hits five times. Other attacks get +25% power and an extra shot.')]);
 		} else {
-			const next = ['Drain 1/8 of damage.', 'Take 15% less attack damage.', 'Reconstruction on your next hit.'];
+			const next = ['Drain 1/16 of damage.', 'Take 10% less.', 'Reconstruction on your next hit.'];
 			lines.push(['Next', next[pages]]);
 		}
 	}
@@ -2025,7 +2024,12 @@ function voiceBadge(state: Record<string, string>, doubles: boolean) {
 	}
 	const echoes = (state.echoes || '').split(',').map(key => voiceMemories[key]).filter(Boolean);
 	if (echoes.length) lines.push(['Memories kept', echoes.join(' · ')]);
-	if (doubles && pages >= 0 && !alone) lines.push(['Together', 'Hit the same foe to heal both by 1/8 once per turn.']);
+	if (pages >= 2 || echoes.some(text => text.startsWith('Take'))) {
+		lines.push(['Guard', 'Only the best page, Memory or repeat reduction applies.']);
+	}
+	if (doubles && pages >= 0 && !alone) {
+		lines.push(['Together', 'Hit the same foe this turn. The second partner gets +1 crit stage.']);
+	}
 	const title = pages < 0 ? 'Crimson Scorpion' : 'Borrowed Voices · ' + (heart ? 'Heart' : 'Scorpion');
 	const icon = '<svg width="12" height="11" viewBox="0 0 16 14" aria-hidden="true">' +
 		'<path fill="none" stroke="currentColor" stroke-width="1.5" d="M8 3Q5 1 1 2v9q4-1 7 1 3-2 7-1V2Q11 1 8 3v9"/></svg>';
