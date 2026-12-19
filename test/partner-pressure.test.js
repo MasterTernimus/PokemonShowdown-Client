@@ -19,10 +19,14 @@ describe('Partner Pressure previews and badges', () => {
 			assert.equal(tag().match(/<button/g).length, 1);
 			const data = p.volatiles.technique[1];
 			assert.match(tag(), /Curses 3\/4.*15%/);
+			data.paired = '1';
+			assert.match(tag(), /First curse heals only the collector by 1\/16.*Limitless charges and shields add 1 curse/);
+			assert.doesNotMatch(dex.abilities.get('cursedcollection').desc, /shared healing/);
+			assert.match(dex.abilities.get('cursedcollection').desc, /first curse in each cycle/i);
 			data.cap = '3';
 			assert.match(tag(), /Uzumaki.*Night Parade/);
 			data.joint = '1';
-			assert.match(tag(), /Unbound.*165 BP/);
+			assert.match(tag(), /Unbound.*165 BP.*drains 25%.*restores Infinity/);
 			Object.assign(data, {kind: 'infinity', shield: '1'});
 			assert.match(tag(), /Hollow Purple.*1.75.*∞/);
 			assert.equal(sprite.getEffectTag('infinityready', p), '');
@@ -68,9 +72,15 @@ describe('Partner Pressure previews and badges', () => {
 			assert.equal(tag().match(/<button/g).length, 1);
 			assert.match(tag(), /Obsession 5\/6.*4 turns.*1 HP.*Trio bonus.*All six roles/);
 			const state = p.volatiles.fallensmile[1];
+			for (const count of ['3', '4']) {
+				Object.assign(state, {count, guard: '0'});
+				assert.match(tag(), /Next .*At 5\/6.*1 HP/);
+				assert.doesNotMatch(tag(), /drain/i);
+			}
+			assert.doesNotMatch(dex.abilities.get('worldinashes').desc, /4: drain/i);
 			Object.assign(state, {turns: '4', count: '6', spent: '1', guard: '0', roles: 'pride,tamer'});
 			assert.match(tag(), /Great Fire · 4.*30% burn chance.*All foes Hunted/);
-			assert.doesNotMatch(tag(), /1 HP|crit stage/);
+			assert.doesNotMatch(tag(), /1 HP|crit stage|drain/i);
 			Object.assign(state, {turns: '0', count: '0', rekindle: '2'});
 			assert.match(tag(), /Rekindle 2\/3.*final 2-turn fire/);
 			Object.assign(state, {turns: '2', rekindle: '3', last: '1'});

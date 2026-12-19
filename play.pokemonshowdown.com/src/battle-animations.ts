@@ -2094,11 +2094,12 @@ function techniqueBadge(state: Record<string, string>) {
 	if (state.kind === 'curses') {
 		const ready = state.count === state.cap;
 		const label = ready ? (joint ? 'Unbound' : 'Uzumaki') : 'Curses ' + state.count + '/' + state.cap;
-		const help = 'Faints and Disables add a curse. 1 heals 1/16, 2 cuts damage by 15%, 3 boosts Ghost/Dark by 20%.' +
+		const help = 'Faints and Disables add 1 curse. Direct KOs add 2. ' +
+			'First curse heals only the collector by 1/16. At 2, take 15% less. At 3, gain 20% Ghost/Dark power.' +
 			(state.cap === '3' ? ' Night Parade lowers the cap to 3.' : '') +
-			(state.paired === '1' ? ' Limitless charges and shields also add curses.' : '');
+			(state.paired === '1' ? ' Limitless charges and shields add 1 curse.' : '');
 		return pressureBadge('mind', '◉', label, help, ready, 'Shadow Ball or Dark Pulse at full charge. ' +
-			(joint ? '165 BP, bypasses abilities and restores Infinity. Shares one use with Hollow Purple.' :
+			(joint ? '165 BP, drains 25%, bypasses abilities and restores Infinity. Shares one use with Hollow Purple.' :
 				'145 BP Ghost/Dark, clears boosts and drains 25%.'));
 	}
 	const shield = state.shield !== '1' ? 'Infinity spent. ' : state.paired === '1' ?
@@ -2145,9 +2146,10 @@ function courtBadge(state: Record<string, string>) {
 		n === 4 || shield, loyalty ? next[n] : '');
 }
 
+const smileSave = 'At 5/6, survive one lethal hit at 1 HP. Shared across the team.';
 const smileNext = [
 	'Heal every member by 1/8.', 'Take 10% less from marked foes.', 'Ignore positive defenses on marked foes.',
-	'Drain 1/8 of damage.', 'Survive one lethal attack at 1 HP.', 'Ignite The Great Fire for 4 turns.',
+	smileSave, smileSave, 'Ignite The Great Fire for 4 turns.',
 ];
 function smileBadge(state: Record<string, string>) {
 	const n = Math.max(0, Math.min(6, Math.floor(Number(state.count) || 0)));
@@ -2180,7 +2182,6 @@ function smileBadge(state: Record<string, string>) {
 	if (n >= 2) {
 		lines.push('Burned, Hunted or oiled foes deal 10% less.' + (n >= 3 ? ' Ignore their defensive boosts.' : ''));
 	}
-	if (n >= 4) lines.push('Drain 1/8 of damage.');
 	return pressureBadge('forge', wish ? '&#10022;' : turns ? '♨' : '♦', label, lines.join(' '), !!turns || guard || wish,
 		rekindling ? 'At 3 — one final 2-turn fire.' : !spent && n < 6 ? 'Next — ' + smileNext[n] : 'Fallen Smile');
 }
