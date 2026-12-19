@@ -316,7 +316,6 @@ describe('Partner Pressure previews and badges', () => {
 		['corrosiveburn', 'Fever'],
 		['crushingvenom', 'Pincer'],
 		['perfectform', 'Kiai'],
-		['titansknuckles', 'Titan Chi'],
 		['dynamoheart', 'Dynamo'],
 		['furnaceheart', 'Furnace'],
 		['patriarchswrath', 'Siege'],
@@ -338,7 +337,14 @@ describe('Partner Pressure previews and badges', () => {
 			assert(dex.abilities.get(ability).desc.includes(title + ' Pressure'));
 		});
 	}
-	it('shows all three crit stages separately from Titan Chi and clears them on switching', () => {
+	it('uses a single non-stacking crit badge for G-Max Machamp', () => {
+		assert.match(sprite.chiStrikeBadge(1), /do not stack/);
+		assert.match(sprite.chiStrikeBadge(1, 8), /Caps at \+3/);
+		assert(!dex.getBankedPressureLabel({ability: 'titansknuckles', bankedPressure: 2}));
+		assert.doesNotMatch(dex.abilities.get('titansknuckles').desc, /Titan Chi|heal/i);
+		assert.match(dex.moves.get('gmaxchistrike').shortDesc, /does not stack/i);
+	});
+	it('retains stacked crit stages from older replays and clears them on switching', () => {
 		const battle = new Battle({debug: true, log: ['|gen|9', '|switch|p1a: Mew|Mew|100/100',
 			'|switch|p2a: Mew|Mew|100/100']});
 		try {

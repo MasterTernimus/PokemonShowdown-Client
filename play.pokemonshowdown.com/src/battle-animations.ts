@@ -2449,6 +2449,7 @@ export class PokemonSprite extends Sprite {
 		kiaicharge: pressureBadge('forge', '✦', 'Kiai 1/2',
 			pressurePayoffs.kiaiready, false, 'Land another Fighting or punching hit. Switching saves charges.'),
 		kiaiready: pressureBadge('forge', '✦', 'Kiai ready', pressurePayoffs.kiaiready, true),
+		// Replay support for the retired second G-Max Machamp meter.
 		titanchicharge: pressureBadge('forge', '✦', 'Titan Chi 1/2',
 			pressurePayoffs.titanchiready, false, 'Land another Fighting or punching hit. Switching saves charges.'),
 		titanchiready: pressureBadge('forge', '✦', 'Titan Chi ready', pressurePayoffs.titanchiready, true),
@@ -3795,7 +3796,7 @@ export class PokemonSprite extends Sprite {
 		continue;
 		}
 		if (i === 'gmaxchistrike') {
-			status += PokemonSprite.chiStrikeBadge(pokemon.volatiles[i][1] || 1);
+			status += PokemonSprite.chiStrikeBadge(pokemon.volatiles[i][1] || 1, pokemon.side.battle.gen);
 			continue;
 		}
 		const expiry = pokemon.volatiles[i]?.[1]?.expiresTurn;
@@ -3816,7 +3817,11 @@ export class PokemonSprite extends Sprite {
 		statusbar.html(status);
 	}
 
-	private static chiStrikeBadge(layers: number) {
+	private static chiStrikeBadge(layers: number, gen = 9) {
+		if (gen >= 9 && layers === 1) {
+			return pressureBadge('forge', '✦', 'Crit +1',
+				'G-Max Chi Strike raises crit rate by one stage until switching. Repeated uses do not stack.');
+		}
 		return pressureBadge('forge', '✦', 'Crit +' + layers,
 			'G-Max Chi Strike raised your critical-hit ratio by ' + layers + (layers === 1 ? ' stage.' : ' stages.') +
 			' Caps at +3. Switching clears the boost.', layers === 3);

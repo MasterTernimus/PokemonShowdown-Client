@@ -1,11 +1,18 @@
 {
-	"sourceHead": "8145ddaadccd6bfa2f570c6474f71f2407a91813",
-	"base": "67d9334bef4709c07e5685e5e9fee5087c17b1bd",
-	"builtSourceFingerprint": "c38939e64dd05950bc975339f1dad0335b9328cbccd6d6f226480f4cb31def81",
-	"sourceDataSHA256": "1f896d2993dbf946f7697ad50368b702c1850d657cfe3ff176baf0e23ebac581",
+	"sourceHead": "a1da251763856242889f43261f76802850f79f44",
+	"base": "aa6cf61b68e0cc230a05bbaad3219e4f22f68d95",
+	"builtSourceFingerprint": "87a09622dbb6ef716d3bf69671fc9a9efb9d4b8a3e2e6521806486cced7942a4",
+	"sourceDataSHA256": "d55e7a81ec14b691709007ac81ad8e7eb2c8f18450505b178352f8d8f80a4bc0",
 	"files": [
+		"data/approved-movepool-cuts.ts",
 		"data/borrowed-voices.ts",
 		"data/illusion-split.ts",
+		"data/machamp-rework.ts",
+		"data/mega-meters.ts",
+		"data/moves.ts",
+		"data/pokedex.ts",
+		"data/pride-signatures.ts",
+		"data/text/moves.ts",
 		"sim/dex-species.ts"
 	],
 	"deletedFiles": [],
@@ -51835,8 +51842,8 @@
 				"name": "Titan's Knuckles",
 				"num": 12086,
 				"gen": 9,
-				"desc": "Punching attacks gain 40% power and break Reflect, Light Screen and Aurora Veil before damage. A critical hit damaging an opponent or its Substitute restores 1/8 max HP, once per turn. Titan Chi Pressure: Fighting or punching attacks build once per foe damaged per move. Switching banks progress. The first heals 1/16 HP. After two charges the next qualifying hit releases the effect. Set Reflect and Mist for 3 turns and heal 1/8 HP.",
-				"shortDesc": "Punches gain 40% power and break screens. Crits heal. Titan Chi sets Reflect and Mist.",
+				"desc": "Punching moves gain 40% power and break Reflect, Light Screen and Aurora Veil before damage.",
+				"shortDesc": "Punches gain 40% power and break screens.",
 				"rating": 3,
 				"flags": {},
 				"isNonstandard": null
@@ -63332,8 +63339,8 @@
 				"priority": 0,
 				"target": "adjacentFoe",
 				"flags": {},
-				"desc": "Uses the base move's Max power. Raises the user’s and active allies’ critical-hit ratio by 1 stage, up to 3. G-Max Machamp also restores 1/8 max HP to each of them.",
-				"shortDesc": "Team crit rate +1, up to +3. G-Max Machamp heals the active team by 1/8 HP.",
+				"desc": "Uses the base move's Max power. The user and active allies gain one critical-hit stage until they switch out. Repeated uses do not stack.",
+				"shortDesc": "User and active allies gain +1 crit stage until switching. Does not stack.",
 				"hasSheerForceBoost": false
 			},
 			"gmaxcuddle": {

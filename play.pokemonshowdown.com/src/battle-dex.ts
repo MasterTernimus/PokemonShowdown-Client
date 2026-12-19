@@ -145978,8 +145978,8 @@ Object.assign(CUSTOM_ABILITY_UPDATES, {
 		"name": "Titan's Knuckles",
 		"num": 12086,
 		"gen": 9,
-		"desc": "Punching attacks gain 40% power and break Reflect, Light Screen and Aurora Veil before damage. A critical hit damaging an opponent or its Substitute restores 1/8 max HP, once per turn. Titan Chi Pressure: Fighting or punching attacks build once per foe damaged per move. Switching banks progress. The first heals 1/16 HP. After two charges the next qualifying hit releases the effect. Set Reflect and Mist for 3 turns and heal 1/8 HP.",
-		"shortDesc": "Punches gain 40% power and break screens. Crits heal. Titan Chi sets Reflect and Mist.",
+		"desc": "Punching moves gain 40% power and break Reflect, Light Screen and Aurora Veil before damage.",
+		"shortDesc": "Punches gain 40% power and break screens.",
 		"rating": 3,
 		"flags": {},
 		"isNonstandard": null,
@@ -159565,8 +159565,8 @@ Object.assign(CUSTOM_MOVE_UPDATES, {
 		"priority": 0,
 		"target": "adjacentFoe",
 		"flags": {},
-		"desc": "Uses the base move's Max power. Raises the user’s and active allies’ critical-hit ratio by 1 stage, up to 3. G-Max Machamp also restores 1/8 max HP to each of them.",
-		"shortDesc": "Team crit rate +1, up to +3. G-Max Machamp heals the active team by 1/8 HP.",
+		"desc": "Uses the base move's Max power. The user and active allies gain one critical-hit stage until they switch out. Repeated uses do not stack.",
+		"shortDesc": "User and active allies gain +1 crit stage until switching. Does not stack.",
 		"hasSheerForceBoost": false,
 	},
 	"gmaxcuddle": {
@@ -207964,7 +207964,8 @@ const Dex = new class implements ModdedDex {
 		}
 		if (stage !== 1 && stage !== 2) return '';
 		// Ignore banked counters from battles started before these meters were retired.
-		if (['enlightenment', 'atrocity', 'streettyrant', 'rimeknuckle', 'bogbody', 'slowclamp'].includes(ability)) return '';
+		if (['enlightenment', 'atrocity', 'streettyrant', 'rimeknuckle', 'bogbody', 'slowclamp',
+			'titansknuckles'].includes(ability)) return '';
 		if (ability === 'hellfireeclipse') return 'Obsession ' + stage + '/3';
 		if (ability === 'froststalker') return stage === 2 ? 'Frenzy ready' : 'Frenzy 1/2';
 		if (ability === 'frozenpromise' || ability === 'auroradomain') return 'Glaciation ' + stage + '/3';
@@ -207973,7 +207974,7 @@ const Dex = new class implements ModdedDex {
 			holycow: 'Sanctuary', sunsovereign: 'Suncrest', siegelauncher: 'Breach', toxicbloom: 'Wild Bloom',
 			monarchofice: 'Ice Crown', emperorsresolve: 'Tide Crown',
 			deepbore: 'Bedrock', corrosiveburn: 'Fever', crushingvenom: 'Pincer', perfectform: 'Kiai',
-			titansknuckles: 'Titan Chi', dynamoheart: 'Dynamo', furnaceheart: 'Furnace', abysssniper: 'Deadeye',
+			dynamoheart: 'Dynamo', furnaceheart: 'Furnace', abysssniper: 'Deadeye',
 			patriarchswrath: 'Siege', matriarchsvigil: 'Regency', wingedwraith: 'Bloodwing',
 			goldentalons: 'Razor Plume',
 			gentleembrace: 'Dewdrop', shellboundfury: 'Shellguard',
