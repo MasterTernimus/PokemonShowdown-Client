@@ -175,11 +175,21 @@ describe('Partner Pressure previews and badges', () => {
 			assert.equal(tag.match(/<button/g).length, 1);
 			assert(tag.includes((i + 1) + '/5'));
 			assert.match(tag, /Guarded.*20%.*drains 2 PP/);
+			assert.doesNotMatch(tag, /Heal 1\/16 each turn|30% power|heals 1\/4 HP/);
+			if (i >= 2) assert.match(tag, /Foes cannot lower your stats/);
+			if (i >= 3) assert.match(tag, /25% power.*heals 1\/8 HP.*Keep two Revisions/);
 			if (i === 3) assert.match(tag, /Greed Gospel/);
 			if (i === 4) assert.match(tag, /pressure-ready.*survive a lethal hit.*Steal the target/);
 			delete mon.volatiles[key];
 		}
-		assert.match(sprite.getEffectTag('perfectoutcome', {ability: 'Empty Library'}), /Heal living family/);
+		for (const ability of ['Empty Library', 'Alchemist Sight']) {
+			const help = sprite.getEffectTag('perfectoutcome', {ability});
+			assert.match(help, /every other family member by 1\/8 HP/);
+			assert.doesNotMatch(help, /1\/4 HP/);
+			assert.match(dex.abilities.get(ability).desc, /Foes cannot lower your stats.*25% more power/);
+		}
+		assert.match(dex.abilities.get('hollowhero').desc, /recover 1\/8 HP/);
+		assert.match(dex.abilities.get('brokensanctuary').desc, /20% less physical damage/);
 		assert.match(sprite.getEffectTag('thegreatfire'), /persists through switches/);
 	});
 	it('uses a single form-specific meter for Mega Houndoom and Mega Weavile', () => {

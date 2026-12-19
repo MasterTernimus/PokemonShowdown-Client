@@ -2046,8 +2046,8 @@ const revisionPerks: Record<string, string> = {
 	endlesspursuit: 'Survive one lethal hit per battle.',
 	hollowhero: 'Clear drops and raise the higher offense.',
 	frozendevotion: 'Set Aurora Veil for four turns.',
-	emptylibrary: 'Heal living family members by 1/4 HP.',
-	alchemistsight: 'Heal living family members by 1/4 HP.',
+	emptylibrary: 'Also heal every other family member by 1/8 HP.',
+	alchemistsight: 'Also heal every other family member by 1/8 HP.',
 	brokensanctuary: 'Clear entry hazards and set Safeguard.',
 	witchscounsel: 'Cure the family and clear active allies’ drops.',
 };
@@ -2055,8 +2055,9 @@ function revisionBadge(stage: number, pokemon?: Pokemon) {
 	const active = pokemon?.volatiles;
 	const ability = toID(pokemon?.ability);
 	const greed = ability === 'tomeofavarice' && pokemon?.getSpecies().id === 'sableyemega';
-	const payoff = 'Next damaging hit ignores abilities and screens, gains 30% power and heals 1/4 HP. Keep two.';
-	const benefits = ['Attacks cannot miss.', 'Take 10% less damage.', 'Ignore defensive boosts.', 'Heal 1/16 each turn.'];
+	const payoff = 'your next damaging hit bypasses abilities and screens, gains 25% power and heals 1/8 HP.';
+	const benefits = ['Attacks cannot miss.', 'Take 10% less damage.', 'Ignore defensive boosts.',
+		'Foes cannot lower your stats.'];
 	const extra = [];
 	if (active?.paradiseguard) extra.push('Guarded. Take 20% less from the next attack.');
 	if (active?.forbiddenknowledgeready) extra.push(pressurePayoffs.forbiddenknowledgeready);
@@ -2066,7 +2067,9 @@ function revisionBadge(stage: number, pokemon?: Pokemon) {
 	const ready = stage === 5;
 	const next = ready ? 'Perfect Outcome' : 'Next — ' + (benefits[stage] || 'Perfect Outcome');
 	const help = ['Hollow Paradise.', ...benefits.slice(0, stage), ...extra];
-	if (ready || stage === 4) help.push(payoff, revisionPerks[ability] || '');
+	if (ready || stage === 4) {
+		help.push((ready ? 'At full charge, ' : 'At 5/5, ') + payoff, 'Keep two Revisions.', revisionPerks[ability] || '');
+	}
 	const icon = active?.paradiseguard ? '⬟' : active?.forbiddenknowledgeready ? '◈' : '✎';
 	return pressureBadge('mind', icon, stage + '/5', help.join(' ').trim(), ready, next);
 }

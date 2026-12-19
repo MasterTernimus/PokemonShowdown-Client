@@ -1,13 +1,13 @@
 {
-  "sourceHead": "7048917a21e131c6ab49ccfc335632d7f47a7947",
-  "sourceDataSHA256": "6d4371f5e27e973cb44519c2d32fc790356743a2a01c9e463b8f322c6bc2e4ed",
-  "builtSourceFingerprint": "0be4498cadbfc4d1a170eb5fb38d40b2f9cd90c05fe72ce85b70fcd1b80f2140",
+  "sourceHead": "7996ff553d6987c509e6db5c2d79c80b448d78fb",
+  "sourceDataSHA256": "fde974301612db8403f6e580909f657b87a3f1a442cd4c6748052f0a1c818617",
+  "builtSourceFingerprint": "2a696b0139bc5f7837c9da6ae771498c972055121c5bdc6d45a39acf9fa09f35",
   "outputs": {
-    "data/abilities.js": "4f477bd4cd2f3b3328e95037b819914f44be1cc93271549265a3f4a1c4040328",
+    "data/abilities.js": "c3a51147cff8952471604f53f712018374facf7d7d2d1ce7874d2051fb2e1810",
     "data/aliases.js": "3105c44b5f4bf7c034984014e3bb51543440aa6d0b21f6d9b1eb145ce96abe7b",
     "data/formats-data.js": "088eb0fb8b3fd74e6595d2571cb11b998ec312b841ed3f2ef05191736e208e63",
     "data/formats.js": "0bfe7862cc99edfc986fcae58cff37db8ef2fe9ec7e5a73daf2c3711566351f6",
-    "data/graphics.js": "743e0c7e38cf375decf3213aadafb3c4e3ea3bfb7882d40b1a254607bd0ab732",
+    "data/graphics.js": "a2757d9fd0c9f2a9d32248aad4dbc65eb28b644175044cc3c9c7fb4c2de7bd1c",
     "data/items.js": "62726e99bb1b8dec317f52632e4037d77b720a3a0ebee70933539e7684d75f2a",
     "data/learnsets-g6.js": "1dd617a228f3d17c4f1a4486e61913a8985a5fff3d739f0733d0928567e59a57",
     "data/learnsets.js": "8d41ae5691759b6e172d787ec775592ae5a5ddcb7d1834764eafb266a59bac17",
