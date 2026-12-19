@@ -1,14 +1,20 @@
 {
-	"sourceHead": "5ebf55e0646a85757eabd343b71d15113aa7b5d8",
-	"base": "7cfc55310b2245267a8a43f37f4e9a5d41b91236",
-	"builtSourceFingerprint": "da5c3ef007b6c65c6473a931d0d4c62cc6e6ea2de991ff366469cf29afeef6af",
-	"sourceDataSHA256": "ed26e2228188e4171fa58c52281d2cc1d099b7a6e4543fd91046e34f6ceb8714",
+	"sourceHead": "c27e5fb85ff481397c977e6c205e6dd4fac2df28",
+	"base": "69a2a988f739f354eaa0bac1f666c9c3f507b1dc",
+	"builtSourceFingerprint": "2c056e00526921928df6e908474e45875e8448a0d46f815c74969030a15a861a",
+	"sourceDataSHA256": "9faf9f7d4cac1d503a8e5cf3020fb2d40e7c80cef100479ee0ab2265acbabbdf",
 	"files": [
-		"data/field-guide-index.json",
-		"data/field-guide-reference-details.ts",
-		"data/field-guide.ts",
-		"data/field-setter-reductions.ts",
-		"data/terrains.ts",
+		"data/ability-components.ts",
+		"data/ability-descriptions.ts",
+		"data/ability-display-summaries.ts",
+		"data/approved-signatures.ts",
+		"data/form-signatures.ts",
+		"data/mega-meters.ts",
+		"data/pokedex.ts",
+		"data/signature-passive-data.ts",
+		"data/species-passives.ts",
+		"data/technique-signatures.ts",
+		"data/text/abilities.ts",
 		"sim/dex-species.ts"
 	],
 	"deletedFiles": [],
@@ -72,6 +78,9 @@
 			]
 		},
 		"signaturePassiveComponents": {
+			"maximumoutput": [
+				"innerfocus"
+			],
 			"seasonalstride": [
 				"overcoat"
 			],
@@ -23793,7 +23802,7 @@
 			"octillery": {
 				"abilities": {
 					"0": "Anchored Battery",
-					"1": "Maximum Output",
+					"1": "Sniper",
 					"H": "No Guard"
 				},
 				"baseStats": {
@@ -23809,7 +23818,7 @@
 					"Fire"
 				],
 				"passives": [
-					"suctioncups"
+					"maximumoutput"
 				],
 				"replaceAbilities": true
 			},
@@ -36719,7 +36728,7 @@
 			"volcarona": {
 				"abilities": {
 					"0": "Cinder Scales",
-					"1": "Overcoat",
+					"1": "Shield Dust",
 					"H": "Dawn Herald"
 				},
 				"baseStats": {
@@ -36735,7 +36744,7 @@
 					"Fire"
 				],
 				"passives": [
-					"shielddust"
+					"overcoat"
 				],
 				"replaceAbilities": true
 			},
@@ -41443,12 +41452,10 @@
 				"name": "Dawn Herald",
 				"num": 11253,
 				"gen": 9,
-				"desc": "On entry, summons sun for 5 turns, or 8 with Heat Rock. Allies take 25% less attack damage; the holder does not. Normal weather blocking, ability suppression and bypass rules apply.",
-				"shortDesc": "Summons sun; allies take 25% less attack damage.",
-				"rating": 0,
-				"flags": {
-					"breakable": 1
-				},
+				"desc": "On entry, summons sun for 5 turns (8 with Heat Rock). Daybreak Pressure: Fire or Bug attacks build once per foe damaged per move. Switching banks progress. The first heals 1/16 HP. After two charges the next qualifying hit releases the effect. Rival weather fills both charges. Restore sun or heal 1/8 HP in sun. Blocked weather changes keep Daybreak ready.",
+				"shortDesc": "Drought. Fire or Bug hits charge Daybreak faster in rival weather to restore sun or heal in sun.",
+				"rating": 4,
+				"flags": {},
 				"isNonstandard": null
 			},
 			"dawnpoise": {
@@ -90506,8 +90513,7 @@
 			],
 			"dauntlessshield": [],
 			"dawnherald": [
-				"drought",
-				"friendguard"
+				"drought"
 			],
 			"dawnpoise": [],
 			"daybreakrush": [],
@@ -95196,8 +95202,7 @@
 				"accumulation"
 			],
 			"dawnherald": [
-				"drought",
-				"friendguard"
+				"drought"
 			],
 			"venomignition": [],
 			"transfixinggaze": [

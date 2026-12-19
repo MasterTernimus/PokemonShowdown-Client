@@ -14,6 +14,16 @@ describe('Pressure and performer previews', () => {
 		assert.equal(preview.move.category, category);
 		assert(!Dex.getMegaMovePreview(move, {species, ability: 'No Ability'}));
 	});
+	it('previews Granite Blast from the Octillery passive with all three ability choices', () => {
+		for (const ability of ['Anchored Battery', 'Sniper', 'No Guard']) {
+			const set = {species: 'Octillery', ability};
+			const preview = Dex.getMegaMovePreview('Focus Blast', set);
+			assert.equal(preview.move.name, 'Granite Blast');
+			assert.equal(preview.move.basePower, 100);
+			assert.equal(preview.move.category, 'Special');
+			assert.equal(Dex.getStoneMoveOptions(set).filter(row => row.move.id === 'graniteblast').length, 1);
+		}
+	});
 	it('lists Thin Ice Breaker once alongside Gardevoirite signatures even when Sky Fold is selected', () => {
 		const set = {species: 'Gardevoir', ability: 'Sky Fold', item: 'Gardevoirite'};
 		const rows = Array.from(Dex.getStoneMoveOptions(set), option => option.move.id);

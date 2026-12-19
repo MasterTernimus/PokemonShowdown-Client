@@ -276,6 +276,7 @@ describe('Partner Pressure previews and badges', () => {
 		});
 	}
 	for (const [ability, title] of [
+		['Dawn Herald', 'Daybreak'],
 		['Sun Sovereign', 'Suncrest'],
 		['Bombardment', 'Breach'],
 		['Virulence', 'Wild Bloom'],

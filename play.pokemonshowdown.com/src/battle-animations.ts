@@ -1892,6 +1892,7 @@ export class Sprite {
 
 // Charging and ready badges use the same payoff text.
 const pressurePayoffs = {
+	daybreakready: 'Next Fire or Bug hit restores sun or heals 1/8 HP in sun. If weather is locked, stay ready.',
 	suncrestready: 'Next Fire or Flying hit — Clear your side’s Stealth Rock and set Light Screen for 3 turns.',
 	breachready: 'Next Water, pulse or bullet hit — Break Reflect, Light Screen and Aurora Veil after damage. Lower one foe’s Sp. Def by 1.',
 	wildbloomready: 'Next Grass or Poison hit — Poison one surviving foe. If already statused or immune, lower its higher attacking stat by 1.',
@@ -2403,6 +2404,9 @@ export class PokemonSprite extends Sprite {
 		stormfangcharge: pressureBadge('plasma', 'ϟ', 'Stormfang 1/2',
 			pressurePayoffs.stormfangready, false, 'Land another Electric attack to get ready.'),
 		stormfangready: pressureBadge('plasma', 'ϟ', 'Stormfang ready', pressurePayoffs.stormfangready, true),
+		daybreakcharge: pressureBadge('forge', '\u2600', 'Daybreak 1/2',
+			pressurePayoffs.daybreakready, false, 'Fire or Bug hit. Rival weather fills both. Switching saves charges.'),
+		daybreakready: pressureBadge('forge', '\u2600', 'Daybreak ready', pressurePayoffs.daybreakready, true),
 		suncrestcharge: pressureBadge('forge', '☀', 'Suncrest 1/2',
 			pressurePayoffs.suncrestready, false, 'Land another Fire or Flying hit. Switching saves charges.'),
 		suncrestready: pressureBadge('forge', '☀', 'Suncrest ready', pressurePayoffs.suncrestready, true),

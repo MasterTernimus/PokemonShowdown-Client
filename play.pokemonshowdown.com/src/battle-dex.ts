@@ -86331,7 +86331,7 @@ for (const [id, update] of Object.entries({
 	"volcarona": {
 		"abilities": {
 	"0": "Cinder Scales",
-	"1": "Overcoat",
+	"1": "Shield Dust",
 	"H": "Dawn Herald",
 },
 		"baseStats": {
@@ -86541,7 +86541,7 @@ for (const [id, update] of Object.entries({
 	"volcarona": {
 		"abilities": {
 	"0": "Cinder Scales",
-	"1": "Overcoat",
+	"1": "Shield Dust",
 	"H": "Dawn Herald",
 },
 		"baseStats": {
@@ -108760,7 +108760,7 @@ for (const [id, update] of Object.entries({
 	"octillery": {
 		"abilities": {
 			"0": "Anchored Battery",
-			"1": "Maximum Output",
+			"1": "Sniper",
 			"H": "No Guard",
 		},
 		"baseStats": {
@@ -108776,7 +108776,7 @@ for (const [id, update] of Object.entries({
 			"Fire",
 		],
 		"passives": [
-			"suctioncups",
+			"maximumoutput",
 		],
 		"replaceAbilities": true,
 	},
@@ -121686,7 +121686,7 @@ for (const [id, update] of Object.entries({
 	"volcarona": {
 		"abilities": {
 			"0": "Cinder Scales",
-			"1": "Overcoat",
+			"1": "Shield Dust",
 			"H": "Dawn Herald",
 		},
 		"baseStats": {
@@ -121702,7 +121702,7 @@ for (const [id, update] of Object.entries({
 			"Fire",
 		],
 		"passives": [
-			"shielddust",
+			"overcoat",
 		],
 		"replaceAbilities": true,
 	},
@@ -127354,12 +127354,10 @@ Object.assign(CUSTOM_ABILITY_UPDATES, {
 		"name": "Dawn Herald",
 		"num": 11253,
 		"gen": 9,
-		"desc": "Full Drought + Friend Guard. On entry, summons sun for 5 turns (8 with Heat Rock). While active, allies take 25% less attack damage; this does not protect the holder. Normal weather blocking, ability suppression and bypass rules apply.",
-		"shortDesc": "Drought + Friend Guard; summons sun; allies take 25% less attack damage.",
-		"rating": 0,
-		"flags": {
-			"breakable": 1,
-		},
+		"desc": "On entry, summons sun for 5 turns (8 with Heat Rock). Fire or Bug hits charge Daybreak. Rival weather fills both charges. Restore sun or heal 1/8 HP in sun. Blocked weather changes keep Daybreak ready.",
+		"shortDesc": "Drought. Fire or Bug hits charge Daybreak faster in rival weather to restore sun or heal in sun.",
+		"rating": 4,
+		"flags": {},
 		"isNonstandard": null,
 	},
 	"corrosiveburn": {
@@ -129793,7 +129791,6 @@ const CUSTOM_ABILITY_DISPLAY_COMPONENTS: {[id: string]: string[]} = {
 	],
 	"dawnherald": [
 		"drought",
-		"friendguard",
 	],
 	"venomignition": [],
 	"transfixinggaze": [
@@ -131105,6 +131102,9 @@ const CUSTOM_SIGNATURE_PASSIVE_REMOVED_COMPONENTS: {[id: string]: readonly strin
 	],
 };
 const CUSTOM_SIGNATURE_PASSIVE_COMPONENTS: {[id: string]: readonly string[]} = {
+	"maximumoutput": [
+		"innerfocus",
+	],
 	"seasonalstride": [
 		"overcoat",
 	],
@@ -135586,12 +135586,10 @@ Object.assign(CUSTOM_ABILITY_UPDATES, {
 		"name": "Dawn Herald",
 		"num": 11253,
 		"gen": 9,
-		"desc": "On entry, summons sun for 5 turns, or 8 with Heat Rock. Allies take 25% less attack damage; the holder does not. Normal weather blocking, ability suppression and bypass rules apply.",
-		"shortDesc": "Summons sun; allies take 25% less attack damage.",
-		"rating": 0,
-		"flags": {
-			"breakable": 1,
-		},
+		"desc": "On entry, summons sun for 5 turns (8 with Heat Rock). Daybreak Pressure: Fire or Bug attacks build once per foe damaged per move. Switching banks progress. The first heals 1/16 HP. After two charges the next qualifying hit releases the effect. Rival weather fills both charges. Restore sun or heal 1/8 HP in sun. Blocked weather changes keep Daybreak ready.",
+		"shortDesc": "Drought. Fire or Bug hits charge Daybreak faster in rival weather to restore sun or heal in sun.",
+		"rating": 4,
+		"flags": {},
 		"isNonstandard": null,
 	},
 	"dawnpoise": {
@@ -149725,7 +149723,6 @@ Object.assign(CUSTOM_ABILITY_COMPONENT_OVERRIDES, {
 	"amethystglow": [],
 	"dawnherald": [
 		"drought",
-		"friendguard",
 	],
 	"venomignition": [],
 	"transfixinggaze": [
@@ -179138,7 +179135,6 @@ Object.assign(CUSTOM_ABILITY_COMPONENT_OVERRIDES, {
 	"dauntlessshield": [],
 	"dawnherald": [
 		"drought",
-		"friendguard",
 	],
 	"dawnpoise": [],
 	"daybreakrush": [],
@@ -182427,7 +182423,6 @@ const SERVER_ABILITY_COMPONENTS: {[id: string]: readonly string[]} = {
 	"dauntlessshield": [],
 	"dawnherald": [
 		"drought",
-		"friendguard",
 	],
 	"dawnpoise": [],
 	"daybreakrush": [],
@@ -207918,6 +207913,7 @@ const Dex = new class implements ModdedDex {
 		if (ability === 'froststalker') return stage === 2 ? 'Frenzy ready' : 'Frenzy 1/2';
 		if (ability === 'frozenpromise' || ability === 'auroradomain') return 'Glaciation ' + stage + '/3';
 		const labels: {[id: string]: string} = {
+			dawnherald: 'Daybreak',
 			holycow: 'Sanctuary', sunsovereign: 'Suncrest', siegelauncher: 'Breach', toxicbloom: 'Wild Bloom',
 			monarchofice: 'Ice Crown', emperorsresolve: 'Tide Crown',
 			deepbore: 'Bedrock', corrosiveburn: 'Fever', crushingvenom: 'Pincer', perfectform: 'Kiai',
@@ -208974,11 +208970,11 @@ const Dex = new class implements ModdedDex {
 	};
 
 	getStanceMoveRoute(species: string, ability?: string) {
-		if (!ability) return null;
 		const id = toID(species);
-		const abilityID = this.abilities.get(ability).id;
+		const abilityID = ability ? this.abilities.get(ability).id : '';
 		const route = STANCE_MOVE_ROUTES[id + ':' + abilityID] || STANCE_MOVE_ROUTES[id];
-		return route?.ability === abilityID ? route : null;
+		if (!route) return null;
+		return route.ability === abilityID || this.species.get(species).passives.includes(route.ability) ? route : null;
 	}
 
 	getMegaMovePreviews(moveName: string, set?: Partial<PokemonSet> | null, dex: ModdedDex = this) {
@@ -212467,7 +212463,6 @@ const AUDITED_DESCRIPTION_COMPONENTS: {[id: string]: string[]} = {
 	],
 	"dawnherald": [
 		"drought",
-		"friendguard",
 	],
 	"venomignition": [],
 	"transfixinggaze": [
