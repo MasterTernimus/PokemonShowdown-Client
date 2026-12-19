@@ -163,6 +163,7 @@ const BattleFieldRules = [
 		name: 'Flower Garden 1',
 		notes: [
 			'Flower Garden stage 1/5. Growth and Rototiller raise Attack and Special Attack by 2; Flower Gift and Swarm activate.',
+			'Eternal Flower reduces attack damage by 4% for the holder and 2% for allies. Multiple holders do not stack.',
 			'Starting rain or sun with a Pressure payoff grows the garden once, up to stage 5. Ongoing weather adds no stages.',
 			'Wisteria Maelstrom and Swarm Snare gain an extra 1.1x power, including G-Max attacks based on them.',
 			'Growth raises Attack and Sp. Atk by 2 stages and advances the garden. Cut, X-Scissor and Breaking Swipe cannot lower it further. This stage cannot ignite. Auras are rejected.',
@@ -251,6 +252,7 @@ const BattleFieldRules = [
 		name: 'Flower Garden 2',
 		notes: [
 			'Flower Garden stage 2/5. Grass attacks gain 1.1x power. Cut gains 1.5x power, or 2x against Grass. Harvest and Leaf Guard activate; Ingrain healing doubles.',
+			'Eternal Flower reduces attack damage by 8% for the holder and 4% for allies. Multiple holders do not stack.',
 			'Starting rain or sun with a Pressure payoff grows the garden once, up to stage 5. Ongoing weather adds no stages.',
 			'Wisteria Maelstrom and Swarm Snare gain an extra 1.1x power, including G-Max attacks based on them.',
 			'Growth raises Attack and Sp. Atk by 2 stages and advances the garden. Cut, X-Scissor and Breaking Swipe lower it one stage. This stage cannot ignite. Auras are rejected.',
@@ -339,6 +341,7 @@ const BattleFieldRules = [
 		name: 'Flower Garden 3',
 		notes: [
 			'Flower Garden stage 3/5. Grass attacks gain 1.3x, Bug and Fire attacks 1.5x, and flower moves 1.2x power. Flower Veil protects its holder and Grass allies; the garden can ignite.',
+			'Eternal Flower reduces attack damage by 12% for the holder and 6% for allies. Multiple holders do not stack.',
 			'Starting rain or sun with a Pressure payoff grows the garden once, up to stage 5. Ongoing weather adds no stages.',
 			'Wisteria Maelstrom and Swarm Snare gain an extra 1.2x power, including G-Max attacks based on them.',
 			'Growth raises Attack and Sp. Atk by 3 stages and advances the garden. Cut, X-Scissor and Breaking Swipe lower it one stage. Ignition starts Burning Terrain. Each turn burning costs one stage until the garden returns at stage 1 or is doused. Auras are rejected.',
@@ -427,6 +430,7 @@ const BattleFieldRules = [
 		name: 'Flower Garden 4',
 		notes: [
 			'Flower Garden stage 4/5. Grass attacks gain 1.5x, Bug attacks 2x, Fire attacks 1.5x, and flower moves 1.5x power. Grass weaknesses are annulled; Ingrain healing is quadrupled.',
+			'Eternal Flower reduces attack damage by 16% for the holder and 8% for allies. Multiple holders do not stack.',
 			'Starting rain or sun with a Pressure payoff grows the garden once, up to stage 5. Ongoing weather adds no stages.',
 			'Wisteria Maelstrom and Swarm Snare gain an extra 1.5x power, including G-Max attacks based on them.',
 			'Growth raises Attack and Sp. Atk by 3 stages and advances the garden. Cut, X-Scissor and Breaking Swipe lower it one stage. Ignition starts Burning Terrain. Each turn burning costs one stage until the garden returns at stage 1 or is doused. Auras are rejected.',
@@ -515,6 +519,7 @@ const BattleFieldRules = [
 		name: 'Flower Garden 5',
 		notes: [
 			'Flower Garden stage 5/5. Grass and Bug attacks gain 2x power; Fire attacks 1.5x and flower moves 1.5x. Grass weaknesses are annulled; eligible petal and powder moves hit both foes.',
+			'Eternal Flower reduces attack damage by 20% for the holder and 10% for allies. Multiple holders do not stack.',
 			'Starting rain or sun with a Pressure payoff grows the garden once, up to stage 5. Ongoing weather adds no stages.',
 			'Wisteria Maelstrom and Swarm Snare gain an extra 1.5x power, including G-Max attacks based on them.',
 			'Growth raises Attack and Sp. Atk by 3 stages and advances the garden. Cut, X-Scissor and Breaking Swipe lower it one stage. Ignition starts Burning Terrain. Each turn burning costs one stage until the garden returns at stage 1 or is doused. Auras are rejected.',
