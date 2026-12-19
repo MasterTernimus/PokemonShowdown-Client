@@ -194,7 +194,7 @@ describe('Server data synchronization', () => {
 				const wigglytuff = dex.species.get('wigglytuff');
 				assert.deepEqual(plain(wigglytuff.types), ['Normal', 'Fairy']);
 				assert.deepEqual(plain(wigglytuff.baseStats), {hp: 150, atk: 50, def: 70, spa: 110, spd: 80, spe: 45});
-				assert.deepEqual(plain(wigglytuff.abilities), {0: 'Fluffy', 1: 'Punk Rock', H: 'Perfect Apple'});
+				assert.deepEqual(plain(wigglytuff.abilities), {0: 'Fluffy', 1: 'Perfect Idol', H: 'Perfect Apple'});
 				const learns = require(path.join(client, 'data/learnsets')).BattleLearnsets;
 				assert(learns.wigglytuff.learnset.roar.includes('9M'));
 				assert.deepEqual(plain(dex.species.get('kingler').types), ['Water', 'Steel']);

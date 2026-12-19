@@ -8,6 +8,11 @@ const {DexSearch}=new Function(fs.readFileSync(path.join(__dirname,'../play.poke
 function search(options={},query='',filters=null,sort=null){const s=new DexSearch();s.setType('pokemon','gen9nofieldsinglesgame');s.pickerOptions=options;s.filters=filters;s.sortCol=sort;s.find(query);return s;}
 function ids(s){return s.results.filter(r=>r[0]==='pokemon').map(r=>r[1]);}
 describe('Pokemon picker view filters',()=>{
+ it('finds all four Shattered Stardom roles, including both event choices',()=>{
+  const users=ids(search({},'Shattered Stardom'));
+  for(const id of 'altaria wigglytuff delcatty swanna persian liepard honchkrow mightyena meowsticf indeedeef sylveon meowstic indeedee zoroark'.split(' ')) assert(users.includes(id),id);
+  assert(!users.includes('zoroarkhisui'));
+ });
  it('finds all Hidden Inventory members through ordinary, hidden and composite slots',()=>{
   const inventory=ids(search({},'Hidden Inventory'));
   for(const id of ['dusknoir','dusknoirmega','palossand','spiritomb','chandelure','lucariomega','metagrossmega','wyrdeer','golduck','xatu','bronzong','claydol','alakazam','cursola','polteageist','slowkinggalar','froslass','trevenant'])assert(inventory.includes(id),id);

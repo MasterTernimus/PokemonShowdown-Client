@@ -191,9 +191,9 @@ describe('Partner Pressure previews and badges', () => {
 		for (const [ability, users, effect] of [
 			['Memory Feast', ['guzzlord'], /disable.*1\/5/i],
 			['Shared Anguish', ['annihilape', 'wobbuffet'], /40%.*1\/8/],
-			['Mutable Flesh', ['zoroark'], /1\/4.*half damage/],
+			['Mutable Flesh', ['muk'], /1\/4.*half damage/],
 		]) {
-			for (const user of users) assert.equal(dex.species.get(user).abilities[{guzzlord: '0', annihilape: '0', wobbuffet: 'H', zoroark: '1'}[user]], ability);
+			for (const user of users) assert.equal(dex.species.get(user).abilities[{guzzlord: '0', annihilape: '0', wobbuffet: 'H', muk: '1'}[user]], ability);
 			assert.match(dex.abilities.get(ability).desc, effect);
 		}
 	});
@@ -256,6 +256,16 @@ describe('Partner Pressure previews and badges', () => {
 		['Drapion', 'Crushing Venom', 'Crunch', 'visecrunch', 90],
 		['Machamp', 'Perfect Form', 'Chi Strike', 'fourfoldchi', 85],
 		['Electivire', 'Dynamo Heart', 'Thunder Punch', 'voltagefist', 80],
+		['Meowstic-F', 'Chasing Stars', 'Alluring Voice', 'shiningdream', 90],
+		['Indeedee-F', 'Chasing Stars', 'Alluring Voice', 'shiningdream', 90],
+		['Sylveon', 'Chasing Stars', 'Alluring Voice', 'shiningdream', 90],
+		['Meowstic', 'Cold Read', 'Psychic', 'finalscene', 90],
+		['Indeedee', 'Cold Read', 'Psychic', 'finalscene', 90],
+		['Zoroark', 'Cold Read', 'Psychic', 'finalscene', 90],
+		['Wigglytuff', 'Perfect Idol', 'Alluring Voice', 'starlitlie', 90],
+		['Altaria', 'Perfect Idol', 'Alluring Voice', 'starlitlie', 90],
+		['Honchkrow', 'Final Cut', 'Dark Pulse', 'curtainfall', 90],
+		['Mightyena', 'Final Cut', 'Dark Pulse', 'curtainfall', 90],
 		['Electivire', 'Thunder God', 'Thunder Punch', 'lightningrend', 85],
 		['Magmortar', 'Furnace Heart', 'Flamethrower', 'furnacejet', 80],
 		['Nidoking', 'Royal Onslaught', 'Poison Jab', 'crownjab', 95],

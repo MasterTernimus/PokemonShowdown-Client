@@ -355,6 +355,9 @@ const teamFamilies = new Map([
 		abilities: new Set(['colourlessking', 'azureflash', 'shadowretainer', 'loyalattendant',
 			'uncheckedassault', 'mourningsnow', 'frozenpromise', 'auroradomain']),
 	}],
+	['shatteredstardom', {
+		name: 'Shattered Stardom', abilities: new Set(['perfectidol', 'finalcut', 'chasingstars', 'coldread']),
+	}],
 	['borrowedvoices', {name: 'Borrowed Voices', abilities: new Set(['patchworkheart', 'crimsonscorpion'])}],
 	['fallensmile', {
 		name: 'Fallen Smile',

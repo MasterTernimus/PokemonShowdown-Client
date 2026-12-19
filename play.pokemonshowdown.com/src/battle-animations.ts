@@ -965,6 +965,12 @@ export class BattleScene implements BattleSceneStub {
 	}
 	sideConditionLeft(cond: [string, number, number, number], isFoe: boolean, all?: boolean) {
 		cond = [...cond];
+		if (toID(cond[0]) === 'starspotlight') {
+			const label = (isFoe && !all ? "Foe's " : "") + 'Spotlight';
+			const rules = 'Team takes 15% less attack damage. With Chasing Stars and Cold Read active together, 20% less.';
+			return '<br /><span title="' + rules + '">&#10022; ' + label + '</span> <small>(' +
+				cond[2] + (cond[2] === 1 ? ' turn' : ' turns') + ')</small>' + (all ? '<br />' + rules : '');
+		}
 		if (!cond[2] && !cond[3] && !all) return '';
 		let buf = `<br />${isFoe && !all ? "Foe's " : ""}${Dex.moves.get(cond[0]).name}`;
 		if (this.battle.gen < 7 && this.battle.hardcoreMode) return buf;
@@ -2658,10 +2664,11 @@ export class PokemonSprite extends Sprite {
 		kingsmark: pressureBadge('mind', '♚', 'Curse', 'Lose 1/16 HP per turn for three turns. Hex doubles against you. Switching clears the curse.'),
 		whitestar: pressureBadge('tide', '☆', 'White Star',
 			'For 3 turns, the next attack deals 35% less and heals its target by 1/8 HP. Both stars together cover the whole side. ' +
-			'Delcatty also cures status. With Final Cut, a spent White Star turns black.'),
+			'Delcatty also cures status. With Final Cut or Cold Read, a spent White Star turns black.'),
 		blackstar: pressureBadge('mind', '★', 'Black Star',
-			'For 3 turns, the next Final Cut attack gains 35% power, ignores defensive boosts and heals both partners by 1/8 HP. ' +
-			'Curtain Fall clears the highest boost. With Perfect Idol, one spent Black Star per entry turns white.'),
+			'For 3 turns, either partner can strike through defensive boosts. Final Cut gains 35% power and heals 1/8 HP. ' +
+			'Cold Read heals 1/6 HP. With Perfect Idol, return a White Star once per entry. Chasing Stars extends Spotlight once.'),
+		lastscene: pressureBadge('mind', '\u2726', 'Final Scene', 'Next Final Scene has 117 power and always crits.', true),
 		oildelivery: pressureBadge('forge', '◈', 'Oil Delivery',
 			'The merchant’s teammate deals 25% more damage on the next hit and heals 1/8 max HP. ' +
 			'Great Fire Oil instead boosts the first family hit by 25% without healing. Switching clears Oil.', false, '', true),
