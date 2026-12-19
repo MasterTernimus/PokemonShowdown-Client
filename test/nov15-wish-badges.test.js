@@ -16,6 +16,16 @@ describe('Battle status and delayed Wish indicators', () => {
 		PokemonSprite.prototype.updateStatbar.call({scene: {animating: true}, $statbar: {find: () => ({html: value => { html = value; }})}}, p);
 		return html;
 	}
+	it('shows the Twin Stars bonuses and their handoff on the marked foe', () => {
+		const b = setup(), q = b.p2.active[0];
+		b.add('|-start|p2a: Foe|White Star|[silent]');
+		assert.match(render(q), /White Star.*35% less.*whole side.*Final Cut/);
+		b.add('|-end|p2a: Foe|White Star|[silent]');
+		b.add('|-start|p2a: Foe|Black Star|[silent]');
+		assert.match(render(q), /Black Star.*35% power.*Perfect Idol.*per entry/);
+		assert(!q.volatiles.whitestar);
+		b.destroy();
+	});
 	it('shows Written Fate on the target slot, follows a replacement and clears on impact', () => {
 		const b = setup(), p = b.p1.active[0], q = b.p2.active[0];
 		b.runMinor(['-start', 'p1a: Anna', 'move: Written Fate'], {});

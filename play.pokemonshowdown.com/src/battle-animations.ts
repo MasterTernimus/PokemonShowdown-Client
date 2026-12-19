@@ -2657,9 +2657,11 @@ export class PokemonSprite extends Sprite {
 		fullbond: pressureBadge('mind', '◆', 'Full Bond', 'For three turns, take 20% less attack damage. Copied moves gain 20% power. Pure Love drains 25% of damage dealt.', true),
 		kingsmark: pressureBadge('mind', '♚', 'Curse', 'Lose 1/16 HP per turn for three turns. Hex doubles against you. Switching clears the curse.'),
 		whitestar: pressureBadge('tide', '☆', 'White Star',
-			'For 3 turns, the next attack against the Idol’s side deals 30% less to the first target and heals them by 1/8 HP. Delcatty also cures status.'),
+			'For 3 turns, the next attack deals 35% less and heals its target by 1/8 HP. Both stars together cover the whole side. ' +
+			'Delcatty also cures status. With Final Cut, a spent White Star turns black.'),
 		blackstar: pressureBadge('mind', '★', 'Black Star',
-			'For 3 turns, Final Cut’s next hit ignores defensive boosts, gains 30% power and heals 1/8 HP. Curtain Fall clears the highest boosted stat.'),
+			'For 3 turns, the next Final Cut attack gains 35% power, ignores defensive boosts and heals both partners by 1/8 HP. ' +
+			'Curtain Fall clears the highest boost. With Perfect Idol, one spent Black Star per entry turns white.'),
 		oildelivery: pressureBadge('forge', '◈', 'Oil Delivery',
 			'The merchant’s teammate deals 25% more damage on the next hit and heals 1/8 max HP. ' +
 			'Great Fire Oil instead boosts the first family hit by 25% without healing. Switching clears Oil.', false, '', true),

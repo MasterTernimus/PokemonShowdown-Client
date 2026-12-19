@@ -136904,8 +136904,8 @@ Object.assign(CUSTOM_ABILITY_UPDATES, {
 		"name": "Final Cut",
 		"num": 34207,
 		"gen": 9,
-		"desc": "Infiltrator. A foe that gains a stat stage or KOs an ally gets a Black Star for 3 turns, once per foe per entry. Your next hit against it ignores defensive boosts, gains 30% power and heals you by 1/8 HP. Dark Pulse becomes Curtain Fall. Also heals a Perfect Idol partner, even on the bench. Marks the foe that KOs that partner. Stars end if the marked foe switches.",
-		"shortDesc": "Infiltrator. Mark foes that boost or KO an ally. Next hit pierces boosts, gains 30% and heals.",
+		"desc": "Infiltrator. Once per foe per entry, mark foes that damage you directly, raise stats or KO an ally. For 3 turns, your next attack on that foe ignores defensive boosts, gains 35% power and heals you and a Perfect Idol partner by 1/8 HP each. Once per entry, spending a Black Star gives that foe a White Star if your partner is alive, even on the bench. Spent White Stars can mark again. Dark Pulse becomes Curtain Fall.",
+		"shortDesc": "Infiltrator. Mark foes that hit you, boost or KO an ally. Strike for +35% through boosts and heal.",
 		"rating": 4,
 		"flags": {},
 		"isNonstandard": null,
@@ -141196,8 +141196,8 @@ Object.assign(CUSTOM_ABILITY_UPDATES, {
 		"name": "Perfect Idol",
 		"num": 34206,
 		"gen": 9,
-		"desc": "Dazzling + Wonder Skin. Status moves that check accuracy have 50% accuracy and fail on Rainbow. Damaging sound moves gain STAB. The first sound hit per entry puts a White Star on one foe for 3 turns. Its next attack against your side deals 30% less to the first target and heals them by 1/8 HP. Delcatty also cures their status. Alluring Voice becomes Starlit Lie. With Final Cut, spent White Stars turn black. If that partner falls, the next star protects the whole side against one attack.",
-		"shortDesc": "Dazzling + Wonder Skin. Sound STAB. First sound hit marks a foe to weaken its next attack.",
+		"desc": "Dazzling + Wonder Skin. Status moves that check accuracy have 50% accuracy and fail on Rainbow. Damaging sound moves gain STAB. First sound hit per entry marks a foe for 3 turns. Its next attack deals 35% less to the first target and heals them by 1/8 HP. Delcatty also cures status. With both stars active, this covers the whole side. Spent White Stars turn black with a Final Cut partner, even on the bench. If that partner falls, the next star covers the whole side. Alluring Voice becomes Starlit Lie.",
+		"shortDesc": "Dazzling + Wonder Skin. Sound STAB. First sound hit marks a foe. Its next attack deals 35% less.",
 		"rating": 4,
 		"flags": {
 			"breakable": 1,
@@ -205386,15 +205386,17 @@ const ABILITY_GUIDES: Record<string, {summary: string, points?: string[]}> = {
 	"perfectidol": {
 		"summary": "Dazzling and sound STAB. A White Star weakens the next attack and heals the target.",
 		"points": [
-			"☆ White Star. One attack deals 30% less. The target heals ⅛ HP. Delcatty cures status too.",
-			"Starlit Lie clears stat drops. A Final Cut partner turns a spent White Star black.",
+			"☆ White Star. One attack deals 35% less. The target heals ⅛ HP. Delcatty cures status too.",
+			"With both partners active, protect the whole side. Spent White Stars turn black with Final Cut.",
+			"Starlit Lie clears your stat drops.",
 		],
 	},
 	"finalcut": {
-		"summary": "Infiltrator. Mark a boosting foe or an ally’s attacker after a KO. Hit it harder and heal.",
+		"summary": "Infiltrator. Mark foes that hit you, boost or KO an ally. Strike harder and heal.",
 		"points": [
-			"★ Black Star. The next hit gains 30% and ignores defensive boosts. Heal ⅛ HP.",
-			"Curtain Fall clears the highest boosted stat. A Perfect Idol partner shares the healing.",
+			"★ Black Star. The next hit gains 35% and ignores defensive boosts. Heal ⅛ HP.",
+			"Perfect Idol shares the heal, even benched. Return one White Star per entry.",
+			"Curtain Fall clears the highest boosted stat.",
 		],
 	},
 	"gildedgrace": {
