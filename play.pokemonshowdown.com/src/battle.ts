@@ -1921,7 +1921,9 @@ export class Battle {
 			break;
 		}
 		case '-heal': {
-			const quiet = isRoutineResidualEffect(args, kwArgs);
+			// Older replays name the real ability on every hit, even through a disguise.
+			const voiceHeal = kwArgs.from === 'ability: Patchwork Heart' || kwArgs.from === 'ability: Crimson Scorpion';
+			const quiet = voiceHeal || isRoutineResidualEffect(args, kwArgs);
 			let poke = this.getPokemon(args[1], ['revivalblessing', 'riftofruin'].includes(Dex.getEffect(kwArgs.from).id))!;
 			let damage = poke.healthParse(args[2], true, true);
 			if (damage === null) break;
@@ -1930,7 +1932,7 @@ export class Battle {
 			if (kwArgs.from) {
 				let effect = Dex.getEffect(kwArgs.from);
 				let ofpoke = this.getPokemon(kwArgs.of);
-				this.activateAbility(ofpoke || poke, effect, false, quiet);
+				if (!voiceHeal) this.activateAbility(ofpoke || poke, effect, false, quiet);
 				if (effect.effectType === 'Item' && !CONSUMED.includes(poke.prevItemEffect)) {
 					if (poke.prevItem !== effect.name) {
 						poke.item = effect.name;
@@ -1973,7 +1975,7 @@ export class Battle {
 			}
 			if (!quiet) this.scene.runOtherAnim('heal' as ID, [poke]);
 			this.scene.healAnim(poke, Pokemon.getFormattedRange(range, 0, ' to '), !quiet);
-			this.log(args, kwArgs);
+			if (!voiceHeal) this.log(args, kwArgs);
 			break;
 		}
 		case '-sethp': {

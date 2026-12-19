@@ -135237,7 +135237,7 @@ Object.assign(CUSTOM_ABILITY_UPDATES, {
 		"name": "Crimson Scorpion",
 		"num": 34302,
 		"gen": 9,
-		"desc": "Sniper and Long Reach. Bug and Poison STAB. +1 crit stage against foes that hurt an ally, plus one if they hit your active Patchwork Heart partner this turn. Once per entry, an ally dropping below half HP primes +1 priority on your next attack. Halve one lethal hit on your Heart partner per entry. Pin Missile becomes Hell’s Snipe. Reconstruction heals a Heart partner by 1/4 and other attacks add a 30 BP hit. After the last Heart falls, inherit its protection and Hell’s Snipe rises to 35 BP per hit. Borrowed Voices requires both abilities on the chosen team. Each faint on either side adds a page. 1: drain 1/8 of damage. 2: also take 15% less attack damage. 3: the next successful attack spends all three, gains 25% power and heals 1/4 HP. Hell’s Snipe gets five hits instead of the power bonus. Keep the last three distinct memories of the fallen across switches and spends. Highest base stat gives HP: heal 1/16 per turn, Atk/SpA: deal 15% more with that category, Def/SpD: take 15% less from it, Spe: +20% Speed. In doubles, focus the same foe with both roles to heal each by 1/8 once per turn. When one role falls, fill the book and heal the remaining role by 1/3 once.",
+		"desc": "Sniper and Long Reach. Bug and Poison STAB. +1 crit stage against foes that hurt an ally, plus one if they hit your active Patchwork Heart partner this turn. Once per entry, an ally dropping below half HP primes +1 priority on your next attack. Halve one lethal hit on your Heart partner per entry. Pin Missile becomes Hell’s Snipe. Reconstruction heals a Heart partner by 1/4 and other attacks add a 30 BP hit. After the last Heart falls, inherit its protection and Hell’s Snipe rises to 35 BP per hit. Bring both roles to share pages, even on the bench. Each faint on either side adds one. 1 page drains 1/8 of damage. 2 also cuts incoming attack damage by 15%. At 3, the next hit spends all pages for Reconstruction (+25% power and 1/4 HP back, except Hell’s Snipe gets five hits instead of extra power). Memories stay. Keep three distinct highest base stats from fallen Pokémon. HP heals 1/16 each turn, Speed gives +20%, Atk or SpA gives +15% damage and Def or SpD reduces damage by 15% in that category. In doubles, both hitting the same foe heals each by 1/8 once per turn. Losing a role fills the book and heals the survivor by 1/3 once.",
 		"shortDesc": "Sniper + Long Reach. Bug and Poison STAB. Pin Missile becomes Hell’s Snipe.",
 		"rating": 4,
 		"flags": {},
@@ -141025,8 +141025,8 @@ Object.assign(CUSTOM_ABILITY_UPDATES, {
 		"name": "Patchwork Heart",
 		"num": 34301,
 		"gen": 9,
-		"desc": "Opportunist. Remember opposing attacks that hit you. Repeats deal 20% less. Beside Crimson Scorpion, record its hits taken too and protect it by 10% against repeats. Mimic becomes Stolen Identity. Reconstruction steals boosts and borrows the target’s ability for three turns. After the last Scorpion falls, inherit Sniper and Long Reach. Borrowed Voices requires both abilities on the chosen team. Each faint on either side adds a page. 1: drain 1/8 of damage. 2: also take 15% less attack damage. 3: the next successful attack spends all three, gains 25% power and heals 1/4 HP. Hell’s Snipe gets five hits instead of the power bonus. Keep the last three distinct memories of the fallen across switches and spends. Highest base stat gives HP: heal 1/16 per turn, Atk/SpA: deal 15% more with that category, Def/SpD: take 15% less from it, Spe: +20% Speed. In doubles, focus the same foe with both roles to heal each by 1/8 once per turn. When one role falls, fill the book and heal the remaining role by 1/3 once.",
-		"shortDesc": "Opportunist. Takes 20% less from familiar attacks. Mimic becomes Stolen Identity.",
+		"desc": "Opportunist. Repeated attacks deal 20% less. Beside Crimson Scorpion, remember hits on either partner and reduce repeats on it by 10%. Mimic becomes Stolen Identity, copying the latest eligible attack recorded on a faint. Reconstruction steals boosts and borrows the target’s ability for three turns. If the last Scorpion falls, inherit Sniper and Long Reach. Bring both roles to share pages, even on the bench. Each faint on either side adds one. 1 page drains 1/8 of damage. 2 also cuts incoming attack damage by 15%. At 3, the next hit spends all pages for Reconstruction (+25% power and 1/4 HP back, except Hell’s Snipe gets five hits instead of extra power). Memories stay. Keep three distinct highest base stats from fallen Pokémon. HP heals 1/16 each turn, Speed gives +20%, Atk or SpA gives +15% damage and Def or SpD reduces damage by 15% in that category. In doubles, both hitting the same foe heals each by 1/8 once per turn. Losing a role fills the book and heals the survivor by 1/3 once.",
+		"shortDesc": "Opportunist. Repeated attacks deal 20% less. Mimic copies a fallen Pokémon’s attack.",
 		"rating": 4,
 		"flags": {},
 		"isNonstandard": null,
@@ -205324,6 +205324,22 @@ const ABILITY_FORM_PREVIEWS: {[species: string]: {[ability: string]: string}} = 
 
 // BEGIN SERVER WORKING SYNC ABILITY GUIDES
 const ABILITY_GUIDES: Record<string, {summary: string, points?: string[]}> = {
+	"patchworkheart": {
+		"summary": "Opportunist. Repeated attacks deal 20% less. Pair with Crimson Scorpion to copy attacks with Mimic.",
+		"points": [
+			"Both roles share 1 page per faint. Drain at 1, take 15% less at 2. The next hit at 3 spends all pages and heals 1/4 HP.",
+			"Mimic uses the last eligible attack of a fallen Pokémon. Reconstruction steals boosts and borrows the target’s ability for 3 turns.",
+			"Memories from the highest base stats of fallen Pokémon stay after spending pages.",
+		],
+	},
+	"crimsonscorpion": {
+		"summary": "Sniper + Long Reach. Bug and Poison STAB. Pair with Patchwork Heart to power up Pin Missile.",
+		"points": [
+			"Both roles share 1 page per faint. Drain at 1, take 15% less at 2. The next hit at 3 spends all pages and heals 1/4 HP.",
+			"Pin Missile becomes Hell’s Snipe. Reconstruction gives it 5 hits instead of 3, or adds a follow-up to other attacks.",
+			"Hit the same foe as your partner in doubles to heal both by 1/8 once per turn.",
+		],
+	},
 	"worldinashes": {
 		"summary": "Infiltrator. Hits and burns charge Great Fire. Will-O-Wisp becomes Capital Ablaze.",
 		"points": [

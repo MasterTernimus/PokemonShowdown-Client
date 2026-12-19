@@ -1987,38 +1987,53 @@ const voiceMemories: Record<string, string> = {
 	hp: 'Heal 1/16 each turn', atk: '+15% physical damage', spa: '+15% special damage',
 	def: 'Take 15% less physical damage', spd: 'Take 15% less special damage', spe: '+20% Speed',
 };
-function voiceBadge(state: Record<string, string>) {
+function voiceBadge(state: Record<string, string>, doubles: boolean) {
 	const heart = state.role === 'patchworkheart';
 	const alone = state.alone === state.role;
 	const pages = Number(state.pages);
 	const ready = pages === 3;
 	const quick = state.quick === '1';
 	const label = (quick ? '+1 ' : '') + (pages < 0 ? 'Priority' : ready ? 'Ready' : pages + '/3');
-	const lines: string[] = [];
-	if (quick) lines.push('Next attack has +1 priority.');
+	const lines: string[][] = [];
+	if (quick) lines.push(['Priority', 'Next attack gets +1 priority.']);
 	if (alone) {
-		lines.push(heart ? 'Last companion. Inherited Sniper and Long Reach.' :
-			'Last companion. Repeated attacks deal 20% less. Hell’s Snipe hits at 35 BP.');
+		lines.push(['Last companion', heart ? 'Inherited Sniper and Long Reach.' :
+			'Repeated attacks deal 20% less. Hell’s Snipe hits at 35 BP.']);
 	}
-	if (pages === 0) lines.push('Each faint on either side adds a page. Both partners share the book.');
-	if (pages >= 1) lines.push('Drain 1/8 of damage.');
-	if (pages >= 2) lines.push('Take 15% less attack damage.');
-	if (ready) {
-		lines.push('Next hit heals 1/4 HP and spends all pages.');
-		lines.push(heart ? '+25% power, steal boosts and borrow the foe’s ability for 3 turns.' :
-			'Hell’s Snipe hits five times. Other attacks get +25% power and a 30 BP follow-up. Heal your Heart partner by 1/4.');
+	if (pages >= 0) {
+		const now = ['Each faint on either side adds a shared page.', 'Drain 1/8 of damage.',
+			'Drain 1/8 of damage and take 15% less attack damage.'];
+		lines.push(['Pages ' + pages + '/3', now[Math.min(2, pages)]]);
+		if (ready) {
+			lines.push(['Reconstruction', 'Next hit spends 3 pages and heals 1/4 HP. ' + (heart ?
+				'+25% power, steal boosts and borrow the target’s ability for 3 turns.' :
+				'Hell’s Snipe hits five times. Other attacks get +25% power and an extra shot.' +
+				(alone ? '' : ' Heal Heart by 1/4.'))]);
+		} else {
+			const next = ['Drain 1/8 of damage.', 'Take 15% less attack damage.', 'Reconstruction on your next hit.'];
+			lines.push(['Next', next[pages]]);
+		}
 	}
 	if (heart && state.stored && state.stored !== 'none') {
-		lines.push('Stolen Identity copies ' + Dex.moves.get(toID(state.stored)).name + '.');
+		const origin = state.origin && state.origin !== 'none' ? ' from ' + Dex.species.get(toID(state.origin)).name : '';
+		lines.push(['Mimic', Dex.moves.get(toID(state.stored)).name + origin + ' (adaptive, STAB).']);
 	}
 	if (state.talent && state.talent !== 'none') {
-		lines.push('Borrowing ' + Dex.abilities.get(toID(state.talent)).name + '.');
+		const until = Number(state.until);
+		const talent = Dex.abilities.get(toID(state.talent)).name;
+		lines.push(['Borrowed ability', talent + (until ? ' through turn ' + until : '')]);
 	}
 	const echoes = (state.echoes || '').split(',').map(key => voiceMemories[key]).filter(Boolean);
-	if (echoes.length) lines.push('Memories — ' + echoes.join(' · '));
-	const next = ['Next — drain 1/8 of damage.', 'Next — take 15% less.', 'Next — Reconstruction.', 'Reconstruction'];
-	return pressureBadge('mind', alone ? '✦' : '✧', label, lines.join(' '), ready, pages < 0 ? 'Crimson Scorpion' :
-		'Borrowed Voices · ' + next[pages]);
+	if (echoes.length) lines.push(['Memories kept', echoes.join(' · ')]);
+	if (doubles && pages >= 0 && !alone) lines.push(['Together', 'Hit the same foe to heal both by 1/8 once per turn.']);
+	const title = pages < 0 ? 'Crimson Scorpion' : 'Borrowed Voices · ' + (heart ? 'Heart' : 'Scorpion');
+	const icon = '<svg width="12" height="11" viewBox="0 0 16 14" aria-hidden="true">' +
+		'<path fill="none" stroke="currentColor" stroke-width="1.5" d="M8 3Q5 1 1 2v9q4-1 7 1 3-2 7-1V2Q11 1 8 3v9"/></svg>';
+	return '<button type="button" class="pressure-badge has-tooltip pressure-mind' + (ready ? ' pressure-ready' : '') +
+		'" data-tooltip="voices" data-ownheight="1" data-label="' + title + '" data-lines="' +
+		BattleLog.escapeHTML(JSON.stringify(lines)) + '" aria-label="' +
+		BattleLog.escapeHTML(title + ' ' + label + '. ' + lines.map(line => line.join(' ')).join(' ')) + '">' +
+		icon + ' ' + BattleLog.escapeHTML(label) + '</button> ';
 }
 
 const revisionStages = ['revisionone', 'revisiontwo', 'revisionthree', 'revisionfour', 'perfectoutcome'];
@@ -3829,7 +3844,14 @@ export class PokemonSprite extends Sprite {
 			['infinityready', 'limitlessready', 'limitlessphysical', 'limitlessspecial'].includes(id)) return '';
 		if (id === 'colourlesscourt') return courtBadge(pokemon?.volatiles?.colourlesscourt?.[1] || {});
 		if (id === 'fallensmile') return smileBadge(pokemon?.volatiles?.fallensmile?.[1] || {});
-		if (id === 'borrowedvoices') return voiceBadge(pokemon?.volatiles?.borrowedvoices?.[1] || {});
+		if (id === 'borrowedvoices') {
+			const state = pokemon?.volatiles?.borrowedvoices?.[1];
+			if (!state) return '';
+			// Old public replays sent the hidden role on the disguise. Keep the state for replace.
+			if (!state.origin && state.role && pokemon?.speciesForme &&
+				!Object.values(pokemon.getSpecies().abilities).some(name => toID(name) === state.role)) return '';
+			return voiceBadge(state, pokemon?.side?.battle?.gameType === 'doubles');
+		}
 		const stage = revisionStages.indexOf(id) + 1;
 		if (stage) return revisionBadge(stage, pokemon);
 		if (pokemon?.volatiles && ['paradiseguard', 'forbiddenknowledgecharge', 'forbiddenknowledgeready'].includes(id) &&

@@ -457,6 +457,7 @@ class BattleTooltips {
 
 		let buf: string;
 		switch (type) {
+		case 'voices':
 		case 'raid': {
 			const {label, lines} = elem.dataset;
 			if (!label || !lines) return false;

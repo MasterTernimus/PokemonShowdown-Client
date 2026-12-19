@@ -100,7 +100,7 @@ describe('Partner Pressure previews and badges', () => {
 			assert.match(tag, /pressure-ready.*Last companion.*Water Gun.*Heal 1\/16.*Speed/);
 			assert.doesNotMatch(tag, /physical damage/);
 			const scorpion = {volatiles: {borrowedvoices: ['borrowedvoices', {role: 'crimsonscorpion', quick: '1', pages: '3'}]}};
-			assert.match(sprite.getEffectTag('borrowedvoices', scorpion), /\+1 Ready.*five times/);
+			assert.match(sprite.getEffectTag('borrowedvoices', scorpion), /five times.*\+1 Ready/);
 		} finally {
 			battle.destroy();
 		}
@@ -111,9 +111,35 @@ describe('Partner Pressure previews and badges', () => {
 		assert.match(tag(), /0\/3.*Each faint on either side/);
 		state.pages = '2';
 		state.quick = '1';
-		assert.match(tag(), /\+1 2\/3.*Drain 1\/8.*15% less/);
+		assert.match(tag(), /Drain 1\/8.*15% less.*\+1 2\/3/);
 		state.quick = '0';
 		assert.doesNotMatch(tag(), /\+1|priority|five times/);
+	});
+	it('updates health without naming a disguised Heart in legacy replay healing lines', () => {
+		const b = new Battle({debug: true, log: ['|init|battle', '|gen|9', '|switch|p1a: Shaula|Gliscor|220/251',
+			'|switch|p2a: Galvantula|Galvantula|100/100']});
+		try {
+			const p = b.p1.active[0];
+			b.runMinor(['-start', 'p1a: Shaula', 'Borrowed Voices'], {role: 'patchworkheart', pages: '3', silent: '.'});
+			assert.equal(sprite.getEffectTag('borrowedvoices', p), '');
+			const logs = [];
+			b.log = args => logs.push(args);
+			b.runMinor(['-heal', 'p1a: Shaula', '251/251'], {from: 'ability: Patchwork Heart'});
+			assert.equal(p.hp, 251);
+			assert.notEqual(p.ability, 'Patchwork Heart');
+			assert.equal(logs.length, 0);
+		} finally {
+			b.destroy();
+		}
+	});
+	it('separates the recorded move, borrowed ability, spent pages and lasting memories', () => {
+		const state = {role: 'patchworkheart', pages: '0', stored: 'dragonhammer', origin: 'machamp',
+			echoes: 'spa,atk,hp', talent: 'swarm', until: '11'};
+		const tag = sprite.getEffectTag('borrowedvoices', {side: {battle: {gameType: 'doubles'}},
+			volatiles: {borrowedvoices: ['borrowedvoices', state]}});
+		assert.match(tag, /data-tooltip="voices".*Pages 0\/3.*Dragon Hammer from Machamp.*Swarm through turn 11/);
+		assert.match(tag, /Memories kept.*special damage.*physical damage.*Heal 1\/16.*same foe/);
+		assert.doesNotMatch(tag, /pressure-ready/);
 	});
 	it('keeps both Mimic conversions and shows the three-hit alternative for Pin Missile', () => {
 		for (const species of ['Mimikyu', 'Silvally', 'Zoroark-Hisui']) {
