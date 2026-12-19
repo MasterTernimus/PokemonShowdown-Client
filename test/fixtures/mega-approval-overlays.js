@@ -349,7 +349,7 @@ exports.abilities=(id,f)=>({...prior(id,f),...(events[id]?{S:events[id]}:{}),...
  const prior={...exports};
  const passives={sableye:['prankster'],jumpluff:['cottondown'],jynxalt:['icebody'],shelgon:['shellarmor'],pupitar:['eartheater'],zweilous:['hydrabond'],dodrio:['hydrabond'],
   goodra:['gooey'],goodrahisui:['gooey'],goodrahisuialt:['gooey'],armarouge:['soulforgedarmor'],ceruledge:['soulforgedarmor'],
-  absol:['omensight'],absolmega:['omensight'],absolmegaz:['omensight'],garchompmega:['sharpness'],
+  absol:['omensight'],absolmega:['omensightmega'],absolmegaz:['omensightmega'],garchompmega:['sharpness'],
   banette:['tatteredmemory'],qwilfish:['spinyhide'],golemalola:['galvanize'],laprasgmax:['liquidvoice'],
   machamp:['innerfocus'],machampalt:['innerfocus'],machampgmax:['innerfocus'],machampgmaxalt:['innerfocus']};
  const effects={apocalypticflame:['apocalypticflame'],railguncircuit:['lightningrod','railguncircuit'],insight:['innerfocus','insight','telepathy'],terraresolve:['solidrock','stamina','suctioncups','terraresolve'],soundproof:['soundproof','soundproof'],mountainhide:['innerfocus','mountainhide'],mountainbreaker:['mountainbreaker'],dreadpresence:['dreadpresence','unnerve'],duskdrive:['duskdrive','keeneye','ultraego'],twilightinstinct:['innerfocus','moldbreaker','opportunist','twilightinstinct','ultrainstinct'],auroraresonance:['auroraresonance'],cursedmarionette:['cursedmarionette'],

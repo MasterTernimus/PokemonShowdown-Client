@@ -3717,7 +3717,24 @@ a.ilink.yours {
 .team-search-controls { display:block; padding:8px; }
 .current-team-search { width:min(400px,90%); }
 .selection-undo,.calc-resolved { padding:8px; margin:6px 0; border:1px solid #617383; border-radius:6px; }
-.battle-field-reference { display:flex; gap:4px; justify-content:center; pointer-events:auto; }
+.ps-room .foehint .battle-field-reference {
+	position: absolute;
+	top: 6px;
+	left: 5px;
+	width: 88px;
+	display: flex;
+	flex-direction: column;
+	gap: 4px;
+	pointer-events: auto;
+}
+.ps-room .battle-field-reference .button.small {
+	min-height: 31px;
+	font-size: 14px;
+}
+.ps-room.tiny-layout .battle-field-reference .button.small {
+	min-height: 40px;
+	font-size: 17px;
+}
 
 /* Compact item picker: keep each description beside its item, even with favorites. */
 .teambuilder-results .item-with-favorite { padding-left: 0; }

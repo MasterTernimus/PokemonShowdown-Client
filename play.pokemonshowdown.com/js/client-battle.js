@@ -267,9 +267,19 @@
 		updateControls: function () {
 			if (this.battle) {
 				var field = '', aura = '', self = this;
+				var rulesButton = function (kind, effect, label) {
+					if (!effect) return '';
+					var name = BattleLog.escapeHTML(Dex.getEffect(effect).name || effect);
+					return '<button class="button small" name="fieldReference" value="' + kind +
+						'" title="' + name + ' rules and duration" aria-label="' + label + ' rules: ' + name +
+						'">' + label + '</button>';
+				};
 				(this.battle.pseudoWeather || []).forEach(function (state) { if (/aura$/i.test(toID(state[0]))) aura = state[0]; else if (self.battle.getTerrainId(state[0])) field = state[0]; });
 				this.$('.battle-field-reference').remove();
-				if (field || aura) this.$foeHint.html('<div class="battle-field-reference">' + (field ? '<button class="button small" name="fieldReference" value="field" title="Current field rules and duration">' + BattleLog.escapeHTML(Dex.getEffect(field).name || field) + '</button>' : '') + (aura ? '<button class="button small" name="fieldReference" value="aura" title="Current Aura rules and duration">' + BattleLog.escapeHTML(Dex.getEffect(aura).name || aura) + '</button>' : '') + '</div>');
+				if (field || aura) {
+					this.$foeHint.html('<div class="battle-field-reference">' +
+						rulesButton('field', field, 'Field') + rulesButton('aura', aura, 'Aura') + '</div>');
+				}
 			}
 
 			this.updateControlsInner();
@@ -1899,7 +1909,7 @@ BattleRoom.prototype.showPassives = function (pos) {
 			var name = raw === 'midnightzoneterrain' ? 'Midnight Zone' : state[0];
 			if (raw === 'wonderroom') name = 'Wonder Room';
 			var garden = /^flowergarden([1-5])$/.exec(raw);
-			if (garden) name = 'Flower Garden (Stage ' + garden[1] + ')';
+			if (garden) name = 'Garden ' + garden[1] + '/5';
 			var forecast = field && battle.getFieldForecast(state[0]);
 			var timer = forecast && forecast.held ? '' : duration(battle, state[1], state[2], !!field || aura);
 			if (forecast && forecast.persistent) timer = 'Persistent';

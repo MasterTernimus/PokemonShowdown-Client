@@ -79,6 +79,10 @@ describe('Partner Pressure previews and badges', () => {
 			assert.match(tag(), /Last Smile.*cannot restart/);
 			state.last = '0';
 			assert.equal(tag(), '');
+			state.critwish = '1';
+			assert.match(tag(), /Last Wish.*critical hit/);
+			state.powerwish = '1';
+			assert.match(tag(), /critical hit.*30% more damage/);
 		} finally {
 			battle.destroy();
 		}

@@ -947,7 +947,7 @@ export class BattleScene implements BattleSceneStub {
 		if (toID(pWeather[0]) === 'volcanictopterrain') return '<br />Volcanic Top';
 		if (toID(pWeather[0]) === 'midnightzoneterrain') return '<br />Midnight Zone';
 		const garden = /^flowergarden([1-5])$/.exec(toID(pWeather[0]));
-		if (garden) return `<br />Flower Garden (Stage ${garden[1]})`;
+		if (garden) return `<br />Garden ${garden[1]}/5`;
 		let buf = '<br />' + Dex.moves.get(pWeather[0]).name;
 		if (toID(pWeather[0]) === 'wonderroom') buf += ' · Def ↔ SpD';
 		if (!pWeather[1] && pWeather[2]) {
@@ -1945,7 +1945,7 @@ const pressurePayoffs = {
 	bastionready: 'The next Grass or Fighting hit sets three turns of Reflect if absent.',
 	wardready: 'The next Psychic hit heals the active team by 1/8 HP and sets Reflect for 3 turns if absent.',
 	fractureready: 'The next Psychic hit breaks Light Screen and Aurora Veil and lowers both defenses by one stage after damage.',
-	illomenready: 'The next bite, slice or Razor Wind applies Embargo for 2 turns and schedules a 60 BP Steel hit of the same category. A KO or existing delayed attack saves the charge.',
+	illomenready: 'The next bite, slice or Razor Wind applies Embargo for 2 turns and schedules a 60 BP Steel hit of the same category. A KO or existing delayed attack saves the charge. After release, skip the next turn before charging again.',
 	highnoonready: 'In sun, a Fire hit or Pride Roar cures status and heals the active team by ⅛ HP. ' +
 		'Pride Roar also lowers each damaged foe’s higher Attack or Sp. Atk by 1.',
 	forgeready: 'The next Fire or Fighting hit burns one foe. If already burned, it loses its screens and 1 Defense stage instead. Cooling then doubles Flame Body chances for one turn.',
@@ -2137,10 +2137,13 @@ function smileBadge(state: Record<string, string>) {
 	const last = state.last === '1';
 	const guard = state.guard === '1';
 	const spent = state.spent === '1';
-	if (spent && !turns && !rekindling && !guard && !last) return '';
+	const wish = state.critwish === '1' || state.powerwish === '1';
+	if (spent && !turns && !rekindling && !guard && !last && !wish) return '';
 	const label = turns ? 'Great Fire · ' + turns : rekindling ? 'Rekindle ' + extra + '/3' :
-		last ? 'Last Smile' : spent ? 'Hold on' : 'Obsession ' + n + '/6';
+		last ? 'Last Smile' : spent ? (guard ? 'Hold on' : 'Last Wish') : 'Obsession ' + n + '/6';
 	const lines: string[] = [];
+	if (state.critwish === '1') lines.push('Last Wish: the next family hit is a critical hit.');
+	if (state.powerwish === '1') lines.push('Last Wish: the next family hit deals 30% more damage.');
 	if (last) lines.push('Last Smile triggered. Cured status, healed half and raised the higher offense.');
 	if (guard) lines.push('One shared save left. Survive a lethal attack at 1 HP.');
 	if (turns) {
@@ -2158,7 +2161,7 @@ function smileBadge(state: Record<string, string>) {
 		lines.push('Burned, Hunted or oiled foes deal 10% less.' + (n >= 3 ? ' Ignore their defensive boosts.' : ''));
 	}
 	if (n >= 4) lines.push('Drain 1/8 of damage.');
-	return pressureBadge('forge', turns ? '♨' : '♦', label, lines.join(' '), !!turns || guard,
+	return pressureBadge('forge', wish ? '&#10022;' : turns ? '♨' : '♦', label, lines.join(' '), !!turns || guard || wish,
 		rekindling ? 'At 3 — one final 2-turn fire.' : !spent && n < 6 ? 'Next — ' + smileNext[n] : 'Fallen Smile');
 }
 
@@ -2288,11 +2291,11 @@ export class PokemonSprite extends Sprite {
 		cocoonactive:
 			'<span class="ability-active ability-active-cocoon" title="Cocoon intact: blocks one damaging move, status and secondary effects" aria-label="Cocoon intact">Cocoon</span> ',
 		blazeactive:
-			'<span class="ability-active ability-active-blaze" title="Blaze active" aria-label="Blaze active">Blaze</span> ',
+			'<span class="ability-active ability-active-blaze has-tooltip" tabindex="0" data-tooltip="pressure" data-label="Blaze" data-help="Fire attacks deal 50% more damage while Blaze is active." title="Blaze active" aria-label="Blaze active">Blaze</span> ',
 		torrentactive:
-			'<span class="ability-active ability-active-torrent" title="Torrent active" aria-label="Torrent active">Torrent</span> ',
+			'<span class="ability-active ability-active-torrent has-tooltip" tabindex="0" data-tooltip="pressure" data-label="Torrent" data-help="Water attacks deal 50% more damage while Torrent is active." title="Torrent active" aria-label="Torrent active">Torrent</span> ',
 		overgrowactive:
-			'<span class="ability-active ability-active-overgrow" title="Overgrow active" aria-label="Overgrow active">Overgrow</span> ',
+			'<span class="ability-active ability-active-overgrow has-tooltip" tabindex="0" data-tooltip="pressure" data-label="Overgrow" data-help="Grass attacks gain 50% power, rising to 80% at Garden stage 4 and 100% at stage 5." title="Overgrow active" aria-label="Overgrow active">Overgrow</span> ',
 		shadowforceguard:
 			'<span class="effect-guard" title="Shadow Force Guard: takes 25% less damage for 2 turns." aria-label="Shadow Force Guard: takes 25% less damage for 2 turns">Shadow Guard</span> ',
 		skycharged:
@@ -2357,6 +2360,7 @@ export class PokemonSprite extends Sprite {
 		syrupbomb: ['Syrupy', 'bad'],
 		doomdesire: null,
 		futuresight: null,
+		writtenfate: null,
 		nostraswish: null, // Older logs placed the delayed attack on the caster.
 		wish: null,
 		mimic: ['Mimic', 'good'],
@@ -2599,6 +2603,10 @@ export class PokemonSprite extends Sprite {
 		fractureready: pressureBadge('mind', '✦', 'Fracture ready', pressurePayoffs.fractureready, true),
 		illomencharge: pressureBadge('shadow', '☽', 'Ill Omen 1/2',
 			pressurePayoffs.illomenready, false, 'Another bite, slice or Razor Wind hit readies the omen.'),
+		omenpulsecharged: pressureBadge('shadow', '&#10022;', 'Pulse 105',
+			'Doom Warning reflected a move. Your next Omen Pulse has 105 BP instead of 90. Switching or using it spends the bonus, even into Protect.', true),
+		illomencooling: pressureBadge('shadow', '&#9684;', 'Omen rest',
+			'After releasing Ill Omen, no charges are gained for the rest of that turn or the following turn.'),
 		illomenready: pressureBadge('shadow', '☾', 'Ill Omen ready', pressurePayoffs.illomenready, true),
 		pridecharge: pressureBadge('sun', '☀', 'Pride 1/2',
 			pressurePayoffs.highnoonready, false, 'In sun, one more Fire hit or Pride Roar will ready High Noon.'),
@@ -3715,10 +3723,31 @@ export class PokemonSprite extends Sprite {
 		status += immutableBadge(pokemon);
 		for (const stat in pokemon.boosts) {
 			if (pokemon.boosts[stat]) {
-				status += '<span class="' + pokemon.getBoostType(stat as BoostStatName) + '">' + pokemon.getBoost(stat as BoostStatName) + '</span> ';
+				const key = stat as BoostStatName;
+				const label = pokemon.getBoost(key);
+				const stages = pokemon.boosts[key]!;
+				const direction = stages > 0 ? 'Raised' : 'Lowered';
+				const value = Math.abs(stages);
+				const title = label.replace('&times;', 'x').replace('&nbsp;', ' ');
+				const help = direction + ' by ' + value + (value === 1 ? ' stage.' : ' stages.') +
+					' This multiplier shows stat stages only.';
+				status += '<span class="' + pokemon.getBoostType(key) + ' has-tooltip" tabindex="0" data-tooltip="pressure"' +
+					' data-label="' + title + '" data-help="' + help + '">' + label + '</span> ';
 			}
 		}
 
+		const incoming = pokemon.side.pendingAttacks?.[pokemon.slot];
+		if (incoming) {
+			const {id, due, power} = incoming;
+			const label = id === 'writtenfate' ? 'Written Fate' : id === 'futuresight' ? 'Future Sight' :
+				power === 60 ? 'Ill Omen' : 'Doom Desire';
+			const effect = id === 'writtenfate' ? ' Ignores screens and Substitute against a burned target.' : '';
+			const type = id === 'doomdesire' ? 'Steel' : 'Psychic';
+			status += pressureBadge(id === 'doomdesire' ? 'steel' : 'mind', '&#10022;', label + ' T' + due,
+				(due === pokemon.side.battle.turn ? 'Hits this turn. ' : 'Switching does not cancel it. ') +
+				(power ? power + ' BP ' : '') + type + ' attack. Hits whoever occupies this position at the end of turn ' + due + '.' + effect,
+				due === pokemon.side.battle.turn);
+		}
 		for (const [id, turns] of Object.entries(pokemon.side.pendingSlotEffects[pokemon.slot] || {})) {
 			const healing = id === 'wish';
 			const label = healing ? 'Wish' : 'Nostra';
@@ -3774,6 +3803,21 @@ export class PokemonSprite extends Sprite {
 
 	private static getEffectTag(id: string, pokemon?: Pokemon) {
 		const technique = pokemon?.volatiles?.technique?.[1];
+		if (id === 'embargo') {
+			const until = Number(pokemon?.volatiles.embargo?.[1]?.expiresTurn);
+			return pressureBadge('ravager', '&#8856;', 'Embargo' + (until ? ' T' + until : ''),
+				'The held item is disabled' + (until ? ' through the end of turn ' + until : '') + '. Switching clears Embargo.');
+		}
+		if (id === 'ingrain') {
+			const battle = pokemon?.side?.battle;
+			const field = battle?.pseudoWeather.map(state => battle.getTerrainId(state[0])).find(Boolean) || '';
+			const stage = Number(/^flowergarden([1-5])$/.exec(field)?.[1]) || 0;
+			const caustic = field === 'corrosiveterrain' || field === 'swampterrain';
+			const poisoned = caustic && !pokemon?.getTypeList().some(type => type === 'Poison' || type === 'Steel');
+			const rate = stage >= 4 ? '1/4' : stage >= 2 || field === 'forestterrain' || field === 'grassyterrain' ? '1/8' : '1/16';
+			return pressureBadge(poisoned ? 'ravager' : 'leaf', '&#9752;', 'Ingrain',
+				(poisoned ? 'Loses ' : 'Restores ') + rate + ' max HP each turn. Grounded and rooted against forced switches.');
+		}
 		if (id === 'technique') return techniqueBadge(technique || {});
 		if (technique?.kind === 'infinity' &&
 			['infinityready', 'limitlessready', 'limitlessphysical', 'limitlessspecial'].includes(id)) return '';

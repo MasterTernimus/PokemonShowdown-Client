@@ -6,7 +6,7 @@ const {Dex} = context;
 describe('Omen Sight and concise warning displays', () => {
 	for (const species of ['Absol', 'Absol-Mega', 'Absol-Mega-Z']) {
 		it(species + ' shows the Omen Sight passive', () => {
-			assert.deepEqual([...Dex.species.get(species).passives], ['omensight']);
+			assert.deepEqual([...Dex.species.get(species).passives], [species === 'Absol' ? 'omensight' : 'omensightmega']);
 		});
 	}
 	it('shows the sensing effects and numerical protection without implementation notes', () => {
@@ -26,7 +26,7 @@ describe('Omen Sight and concise warning displays', () => {
 		}
 		assert(Dex.getAbilityEffects('omensight').has('misalignedstars'));
 		const edge = Dex.getAbilityEffects('omenedge');
-		assert(edge.has('disastercall') && edge.has('sharpness'));
+		assert(edge.has('disastercall') && edge.has('bloodstainedsmile') && !edge.has('sharpness'));
 		assert(!edge.has('pressure') && !edge.has('dualwield'));
 		for (const id of ['omenedge', 'doomwarning']) {
 			assert.match(Dex.abilities.get(id).desc, /Embargo for two turns/);
@@ -41,7 +41,14 @@ describe('Omen Sight and concise warning displays', () => {
 		assert(ability.shortDesc.includes('Magic Bounce'));
 		assert(!/Anticipation|reveals threats/.test(ability.desc + ability.shortDesc));
 		assert(Dex.hasAbilityEffect(Dex.species.get('absolmega'), 'magicbounce'));
-		assert(Dex.hasAbilityEffect(Dex.species.get('absolmega'), 'forewarn'));
+		for (const form of ['absolmega', 'absolmegaz']) {
+			const species = Dex.species.get(form);
+			assert(!Dex.hasAbilityEffect(species, 'forewarn'));
+			assert(Dex.hasAbilityEffect(species, 'frisk'));
+			assert(Dex.hasAbilityEffect(species, 'misalignedstars'));
+			assert.equal(species.baseStats.atk, form === 'absolmega' ? 120 : 140);
+			assert.equal(species.baseStats.spa, form === 'absolmega' ? 160 : 99);
+		}
 	});
 	it('renders the revealed move and records it on the correct opponent', () => {
 		const root = path.resolve(__dirname, '../play.pokemonshowdown.com');

@@ -86738,9 +86738,9 @@ for (const [id, update] of Object.entries({
 		},
 		"baseStats": {
 			"hp": 65,
-			"atk": 105,
+			"atk": 120,
 			"def": 65,
-			"spa": 175,
+			"spa": 160,
 			"spd": 65,
 			"spe": 125,
 		},
@@ -86749,7 +86749,7 @@ for (const [id, update] of Object.entries({
 			"Fairy",
 		],
 		"passives": [
-			"omensight",
+			"omensightmega",
 		],
 		"replaceAbilities": true,
 	},
@@ -86759,9 +86759,9 @@ for (const [id, update] of Object.entries({
 		},
 		"baseStats": {
 			"hp": 65,
-			"atk": 154,
+			"atk": 140,
 			"def": 75,
-			"spa": 85,
+			"spa": 99,
 			"spd": 70,
 			"spe": 151,
 		},
@@ -86770,7 +86770,7 @@ for (const [id, update] of Object.entries({
 			"Ghost",
 		],
 		"passives": [
-			"omensight",
+			"omensightmega",
 		],
 		"replaceAbilities": true,
 	},
@@ -128345,7 +128345,6 @@ const CUSTOM_ABILITY_DISPLAY_COMPONENTS: {[id: string]: string[]} = {
 		"divinefavor",
 	],
 	"omenedge": [
-		"sharpness",
 		"disastercall",
 		"bloodstainedsmile",
 	],
@@ -130773,6 +130772,10 @@ const CUSTOM_ABILITY_DISPLAY_COMPONENTS: {[id: string]: string[]} = {
 	"misalignedstars": [
 		"anticipation",
 	],
+	"omensightmega": [
+		"misalignedstars",
+		"frisk",
+	],
 	"frameperfect": [
 		"innerfocus",
 	],
@@ -131130,6 +131133,11 @@ const CUSTOM_SIGNATURE_PASSIVE_COMPONENTS: {[id: string]: readonly string[]} = {
 	"omensight": [
 		"misalignedstars",
 		"forewarn",
+		"anticipation",
+	],
+	"omensightmega": [
+		"misalignedstars",
+		"frisk",
 		"anticipation",
 	],
 	"breakingnews": [
@@ -135917,7 +135925,7 @@ Object.assign(CUSTOM_ABILITY_UPDATES, {
 		"name": "Doom Warning",
 		"num": 10115,
 		"gen": 9,
-		"desc": "Magic Bounce reflects status moves and hazards. Disaster Call: Bites, slices and Razor Wind target the lower defense. Razor Wind skips its first charge per entry and still sets Tailwind. Absol uses its higher offense and gets STAB. Two bites, slices or Razor Wind hits ready Ill Omen. The next one applies Embargo for two turns and schedules a 60-power Steel hit of the same category at the end of the next turn. Switching banks progress. A KO or occupied slot saves the charge. Fainting strengthens its pending omen to a 140-power special Doom Desire, schedules one in empty opposing slots and delays other future attacks by two turns. On Mirror Arena, reflecting a targeted move raises its original user’s evasion by 1.",
+		"desc": "Magic Bounce reflects status moves and hazards. Disaster Call: Bites, slices and Razor Wind target the lower defense. Razor Wind skips its first charge per entry and still sets Tailwind. Absol uses its higher offense and gets STAB. Two bites, slices or Razor Wind hits ready Ill Omen. The next one applies Embargo for two turns and schedules a 60-power Steel hit of the same category at the end of the next turn. Switching banks progress. A KO or occupied slot saves the charge. After release, charging resumes after the next turn. Fainting strengthens its pending omen to a 100-power special Doom Desire, schedules one in empty opposing slots and delays other future attacks by two turns. On Mirror Arena, reflecting a targeted move raises its original user’s evasion by 1.",
 		"shortDesc": "Magic Bounce + Disaster Call. Bites, slices and Razor Wind build Ill Omen.",
 		"rating": 5,
 		"flags": {
@@ -140754,8 +140762,8 @@ Object.assign(CUSTOM_ABILITY_UPDATES, {
 		"name": "Omen Edge",
 		"num": 10102,
 		"gen": 9,
-		"desc": "Sharpness boosts slicing moves by 1.5x outside Cold Eclipse. Disaster Call: Bites, slices and Razor Wind target the lower defense. Razor Wind skips its first charge per entry and still sets Tailwind. Absol uses its higher offense and gets STAB. Two bites, slices or Razor Wind hits ready Ill Omen. The next one applies Embargo for two turns and schedules a 60-power Steel hit of the same category at the end of the next turn. Switching banks progress. A KO or occupied slot saves the charge. Fainting strengthens its pending omen to a 140-power physical Doom Desire, schedules one in empty opposing slots and delays other future attacks by two turns. Bloodstained Smile: Super Luck. Night Slash becomes Crimson Carve. Slices without existing drain heal 1/4 of damage, or 1/3 on critical hits. Ignores positive Defense stages against foes below half HP. Once per battle, surviving below 1/4 HP activates Cursed Doll, curing status, restoring 50% max HP and guaranteeing the next slicing crit. Slices bypass Reflect against Hunted foes. Crits or hitting foes below half build Obsession. Fire raises critical-hit ratio by one. Last Wish guarantees the next family critical hit. Fallen Smile: two different roles share six Obsession. Focus one foe in doubles or switch roles after a hit for +1 each per turn. Each loss adds two. Each lost role grants one wish. 1: heal 1/8. 2: burned, Hunted or oiled foes deal 10% less. 3: ignore their defensive boosts. 4: drain 1/8. 5: survive one lethal attack at 1 HP, shared. 6: Great Fire gives +20% damage for four turns. World in Ashes, Bloodstained Smile and Witchbeast Tamer together earn +1 per turn for burning or critting a Hunted foe. All six roles can rekindle it once for two turns at three more charges. With three roles, the final survivor heals half, cures status, raises its higher offense and lights or extends the fire by one turn. Slicing attacks gain 10% with a partner, +5% per lost role (max 20%) outside the fire. Burning, Volcanic and Superheated add 10%.",
-		"shortDesc": "Sharpness + Disaster Call + Bloodstained Smile. Razor Wind, bites and slices build Ill Omen.",
+		"desc": "Disaster Call: Bites, slices and Razor Wind target the lower defense. Razor Wind skips its first charge per entry and still sets Tailwind. Absol uses its higher offense and gets STAB. Two bites, slices or Razor Wind hits ready Ill Omen. The next one applies Embargo for two turns and schedules a 60-power Steel hit of the same category at the end of the next turn. Switching banks progress. A KO or occupied slot saves the charge. After release, charging resumes after the next turn. Fainting strengthens its pending omen to a 100-power physical Doom Desire, schedules one in empty opposing slots and delays other future attacks by two turns. Bloodstained Smile: Super Luck. Night Slash becomes Crimson Carve. Slices without existing drain heal 1/4 of damage, or 1/3 on critical hits. Ignores positive Defense stages against foes below half HP. Once per battle, surviving below 1/4 HP activates Cursed Doll, curing status, restoring 50% max HP and guaranteeing the next slicing crit. Slices bypass Reflect against Hunted foes. Crits or hitting foes below half build Obsession. Fire raises critical-hit ratio by one. Last Wish guarantees the next family critical hit. Fallen Smile: two different roles share six Obsession. Focus one foe in doubles or switch roles after a hit for +1 each per turn. Each loss adds two. Each lost role grants one wish. 1: heal 1/8. 2: burned, Hunted or oiled foes deal 10% less. 3: ignore their defensive boosts. 4: drain 1/8. 5: survive one lethal attack at 1 HP, shared. 6: Great Fire gives +20% damage for four turns. World in Ashes, Bloodstained Smile and Witchbeast Tamer together earn +1 per turn for burning or critting a Hunted foe. All six roles can rekindle it once for two turns at three more charges. With three roles, the final survivor heals half, cures status, raises its higher offense and lights or extends the fire by one turn. Slicing attacks gain 10% with a partner, +5% per lost role (max 20%) outside the fire. Burning, Volcanic and Superheated add 10%.",
+		"shortDesc": "Disaster Call + Bloodstained Smile. Razor Wind, bites and slices build Ill Omen.",
 		"rating": 4,
 		"flags": {
 			"breakable": 1,
@@ -140768,6 +140776,16 @@ Object.assign(CUSTOM_ABILITY_UPDATES, {
 		"gen": 9,
 		"desc": "On entry and opposing switch-ins, reveals foes' Illusions, a super-effective or OHKO move, and a strongest damaging move. Remembers each foe's warned moves until switching out. Forewarn reduces attack damage by 20%, or 25% for its warning. Anticipation reduces its warned attack by another 25%. Neither warning shields against OHKO moves. On Psychic Terrain, gains +2 Sp. Atk for each strongest-move reveal and each foe with no super-effective or OHKO threat. Includes Misaligned Stars. Includes Anticipation. Opposing attacks deal 10% less damage. Remembers each opposing move that hits the holder for the rest of the battle, including across switches. Once per turn, a repeat attack deals half damage and heals 1/4 max HP if the holder survives. The first repeat of a remembered attack after switching back in heals 1/8 instead. New World reduces repeat damage to 1/3. Starlight Arena increases healing to 1/3, or 1/6 on re-entry. A repeat targeted status move is blocked without healing. Each multihit attack counts as one use. Against Ultra Ego and Ultra Instinct, the holder ignores their matchup damage bonuses, protection and positive stat stages they grant. Ultra ability bypass cannot stop the Stars.",
 		"shortDesc": "Forewarn + Misaligned Stars. Scouts threats, weakens repeat attacks and blocks repeat status moves.",
+		"rating": 4,
+		"flags": {},
+		"isNonstandard": null,
+	},
+	"omensightmega": {
+		"name": "Omen Sight (Mega)",
+		"num": 34785,
+		"gen": 9,
+		"desc": "Misaligned Stars + Frisk. Reveals opposing items on entry, with a 30% chance to apply Embargo. Includes Anticipation. Opposing attacks deal 10% less damage. Remembers each opposing move that hits the holder for the rest of the battle, including across switches. Once per turn, a repeat attack deals half damage and heals 1/4 max HP if the holder survives. The first repeat of a remembered attack after switching back in heals 1/8 instead. New World reduces repeat damage to 1/3. Starlight Arena increases healing to 1/3, or 1/6 on re-entry. A repeat targeted status move is blocked without healing. Each multihit attack counts as one use. Against Ultra Ego and Ultra Instinct, the holder ignores their matchup damage bonuses, protection and positive stat stages they grant. Ultra ability bypass cannot stop the Stars.",
+		"shortDesc": "Misaligned Stars + Frisk. Reads repeated moves and reveals opposing items.",
 		"rating": 4,
 		"flags": {},
 		"isNonstandard": null,
@@ -154498,7 +154516,7 @@ Object.assign(CUSTOM_MOVE_UPDATES, {
 			"slicing": 1,
 			"contact": 1,
 		},
-		"desc": "Uses the higher of the user's Attack and Sp. Atk. Uses the higher offense. High critical rate. A foe left below half HP cannot heal for 2 turns. Mega Absol Z retains the screen breaks of Dread Crescent.",
+		"desc": "Uses the higher of the user's Attack and Sp. Atk. Uses the higher offense. High critical rate. A foe left below half HP cannot heal for 2 turns. Mega Absol Z breaks screens before damage only if its own Ill Omen is pending in that slot.",
 		"shortDesc": "Adaptive. Adaptive. High critical rate. Blocks healing below half HP for 2 turns.",
 		"hasSheerForceBoost": false,
 	},
@@ -166675,7 +166693,7 @@ Object.assign(CUSTOM_MOVE_UPDATES, {
 		"num": 32970,
 		"type": "Dark",
 		"category": "Special",
-		"basePower": 95,
+		"basePower": 90,
 		"accuracy": 100,
 		"critRatio": 1,
 		"pp": 15,
@@ -166690,8 +166708,8 @@ Object.assign(CUSTOM_MOVE_UPDATES, {
 			"adaptivecategory": 1,
 			"megasignature": 1,
 		},
-		"desc": "Uses the higher of the user's Attack and Sp. Atk. 95 power. Reveals the held item of a damaged foe. After Doom Warning reflects a move, the next Omen Pulse this entry has 115 power. Has a 20% chance to flinch.",
-		"shortDesc": "Adaptive. 95 power. Reveals the held item of a damaged foe. After Doom Warning reflects a move, the next Omen Pulse this entry has 115 power. Has a 20% chance to flinch.",
+		"desc": "Uses the higher of the user's Attack and Sp. Atk. 90 power. Reveals the held item of a damaged foe. After Doom Warning reflects a move, the next Omen Pulse this entry has 105 power. Has a 20% chance to flinch.",
+		"shortDesc": "Adaptive. 90 power. Reveals the held item of a damaged foe. After Doom Warning reflects a move, the next Omen Pulse this entry has 105 power. Has a 20% chance to flinch.",
 		"secondaries": [
 			{
 				"chance": 20,
@@ -180219,13 +180237,16 @@ Object.assign(CUSTOM_ABILITY_COMPONENT_OVERRIDES, {
 		"technician",
 	],
 	"omenedge": [
-		"sharpness",
 		"disastercall",
 		"bloodstainedsmile",
 	],
 	"omensight": [
 		"misalignedstars",
 		"forewarn",
+	],
+	"omensightmega": [
+		"misalignedstars",
+		"frisk",
 	],
 	"oneiricdust": [
 		"psychicsurge",
@@ -183505,13 +183526,16 @@ const SERVER_ABILITY_COMPONENTS: {[id: string]: readonly string[]} = {
 		"technician",
 	],
 	"omenedge": [
-		"sharpness",
 		"disastercall",
 		"bloodstainedsmile",
 	],
 	"omensight": [
 		"misalignedstars",
 		"forewarn",
+	],
+	"omensightmega": [
+		"misalignedstars",
+		"frisk",
 	],
 	"oneiricdust": [
 		"psychicsurge",

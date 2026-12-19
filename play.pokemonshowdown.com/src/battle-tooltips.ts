@@ -381,8 +381,9 @@ class BattleTooltips {
 
 	clickTooltipEvent = (e: Event) => {
 		const badge = e.currentTarget as HTMLElement;
-		if (badge.matches('.relic-armor-badge, .flame-mark, .pressure-badge, .raid-barrier')) {
+		if (badge.matches('.relic-armor-badge, .flame-mark, .pressure-badge, .raid-barrier, [data-tooltip="pressure"]')) {
 			e.preventDefault();
+			e.stopPropagation();
 			this.showTooltip(badge);
 			this.lockTooltip();
 			return;
@@ -469,7 +470,7 @@ class BattleTooltips {
 			const {label, next, help} = elem.dataset;
 			if (!label || !help) return false;
 			buf = '<h2>' + BattleLog.escapeHTML(label) + '</h2>' +
-				(next ? '<p><strong>Next</strong> · ' + BattleLog.escapeHTML(next) + '</p>' : '') +
+				(next ? '<p><strong>Next</strong> · ' + BattleLog.escapeHTML(next.replace(/^Next \u2014 /, '')) + '</p>' : '') +
 				'<p>' + (next ? '<strong>Payoff</strong> · ' : '') + BattleLog.escapeHTML(help) + '</p>';
 			break;
 		}
@@ -2687,6 +2688,9 @@ class BattleTooltips {
 		if (move.id === 'ancestralwrath') moveType = this.ancestralWrathType(pokemon, serverPokemon, target);
 		const lantern = move.id === 'lanternwake' || (move.id === 'infernalparade' && move.name === 'Lantern Wake');
 		if (lantern && pokemon.volatiles.lanternready) move = {...move, basePower: 90};
+		if (pokemon.volatiles.omenpulsecharged && (move.id === 'omenpulse' || move.name === 'Omen Pulse')) {
+			move = {...move, basePower: 105};
+		}
 		if (move.id === 'greedgospel') moveType = this.greedGospelType(serverPokemon, target);
 		const fieldPower = (window as any).BattleFieldTooltips?.preview(this.battle,
 			{...move, type: moveType, midnightGround: move.type === 'Ground' && this.battle.hasPseudoWeather('Midnight Zone Terrain')},

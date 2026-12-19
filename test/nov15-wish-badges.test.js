@@ -16,6 +16,57 @@ describe('Battle status and delayed Wish indicators', () => {
 		PokemonSprite.prototype.updateStatbar.call({scene: {animating: true}, $statbar: {find: () => ({html: value => { html = value; }})}}, p);
 		return html;
 	}
+	it('shows Written Fate on the target slot, follows a replacement and clears on impact', () => {
+		const b = setup(), p = b.p1.active[0], q = b.p2.active[0];
+		b.runMinor(['-start', 'p1a: Anna', 'move: Written Fate'], {});
+		assert(!p.volatiles.writtenfate);
+		b.add('|-start|p2a: Foe|Pending Attack|[silent]|[strike] writtenfate|[due] 2|[power] 120');
+		assert.match(render(q), /Written Fate T2.*120 BP Psychic.*burned target/);
+		assert(!render(p).includes('Written Fate'));
+		b.add('|switch|p2a: Replacement|Chansey|100/100');
+		b.add('|turn|2');
+		const replacement = b.p2.active[0];
+		assert.match(render(replacement), /pressure-ready.*Hits this turn/);
+		b.add('|-end|p2a: Replacement|move: Written Fate');
+		assert(!render(replacement).includes('Written Fate'));
+		b.destroy();
+	});
+	it('shows Ill Omen power, upgrades the delayed strike and expires without a hit', () => {
+		const b = setup(), p = b.p1.active[0];
+		for (const [power, name] of [[60, 'Ill Omen'], [100, 'Doom Desire']]) {
+			b.runMinor(['-start', 'p1a: Anna', 'Pending Attack'], {strike: 'doomdesire', due: '2', power: String(power)});
+			assert(render(p).includes(name + ' T2'));
+			assert(render(p).includes(power + ' BP Steel'));
+		}
+		assert(!render(p).includes('60 BP'));
+		b.setTurn(3);
+		assert(!render(p).includes('Doom Desire'));
+		assert.match(PokemonSprite.getEffectTag('illomencooling'), /Omen rest.*following turn/);
+		b.destroy();
+	});
+	it('tracks the current Embargo deadline, Omen Pulse charge and stat stages', () => {
+		const b = setup(), p = b.p1.active[0];
+		b.add('|-start|p1a: Anna|Embargo|[until] 3');
+		b.add('|-start|p1a: Anna|Omen Pulse Charged|[silent]');
+		b.add('|-boost|p1a: Anna|spa|2');
+		assert.match(render(p), /Embargo T3.*through the end of turn 3/);
+		assert.match(render(p), /Pulse 105.*even into Protect/);
+		assert.match(render(p), /Raised by 2 stages/);
+		b.add('|-end|p1a: Anna|Embargo');
+		b.add('|-end|p1a: Anna|Omen Pulse Charged|[silent]');
+		assert.doesNotMatch(render(p), /Embargo|Pulse 105/);
+		b.destroy();
+	});
+	it('updates Ingrain for each garden stage and exposes starter help', () => {
+		const b = setup(), p = b.p1.active[0];
+		p.addVolatile('ingrain');
+		for (const [stage, rate] of [[1, 16], [2, 8], [3, 8], [4, 4], [5, 4]]) {
+			b.pseudoWeather = [['Flower Garden ' + stage, 0, 0]];
+			assert(render(p).includes('Restores 1/' + rate + ' max HP'));
+		}
+		assert.match(PokemonSprite.getEffectTag('blazeactive'), /data-tooltip="pressure".*Fire attacks/);
+		b.destroy();
+	});
 	it('shows readable separate attack and healing counters, scoped to the correct slots', () => {
 		const b = setup(), p = b.p1.active[0], q = b.p2.active[0];
 		b.runMinor(['-start', 'p1a: Anna', 'move: Nostras Wish'], {of: 'p2a: Foe', slot: 'attack', turns: '2'});

@@ -701,6 +701,7 @@ export class Side {
 
 	/** [effectName, levels, minDuration, maxDuration] */
 	pendingSlotEffects: {[slot: number]: {[id: string]: number}} = {};
+	pendingAttacks: {[slot: number]: {id: string, due: number, power: number}} = {};
 	sideConditions: {[id: string]: [string, number, number, number]} = {};
 	faintCounter = 0;
 
@@ -739,6 +740,7 @@ export class Side {
 		this.clearPokemon();
 		this.sideConditions = {};
 		this.pendingSlotEffects = {};
+		this.pendingAttacks = {};
 		this.faintCounter = 0;
 	}
 	setAvatar(avatar: string) {
@@ -1465,6 +1467,13 @@ export class Battle {
 		}
 		if (this.turn && !this.usesUpkeep) this.updateTurnCounters(); // for compatibility with old replays
 		this.turn = turnNum;
+		for (const side of this.sides) {
+			for (const key in side.pendingAttacks) {
+				const slot = Number(key);
+				if (side.pendingAttacks[slot].due < turnNum) delete side.pendingAttacks[slot];
+				if (side.active[slot]) this.scene.updateStatbar(side.active[slot]!);
+			}
+		}
 		this.started = true;
 
 		if (this.seeking === null) this.turnsSinceMoved++;
@@ -2734,6 +2743,15 @@ export class Battle {
 		}
 		case '-start': {
 			let poke = this.getPokemon(args[1])!;
+			if (args[2] === 'Pending Attack') {
+				const id = toID(kwArgs.strike);
+				const due = Number(kwArgs.due);
+				if (poke && ['writtenfate', 'doomdesire', 'futuresight'].includes(id) && Number.isInteger(due) && due >= this.turn) {
+					poke.side.pendingAttacks[poke.slot] = {id, due, power: Number(kwArgs.power) || 0};
+					this.scene.updateStatbar(poke);
+				}
+				break;
+			}
 			if (args[2] === 'Technique') {
 				poke.addVolatile('technique' as ID, kwArgs);
 				this.scene.updateStatbar(poke);
@@ -2946,6 +2964,11 @@ export class Battle {
 				this.scene.resultAnim(poke, 'Reflect', 'good');
 				break;
 			}
+			// Delayed attacks belong to the target position, even after either Pokemon switches.
+			if (['writtenfate', 'doomdesire', 'futuresight'].includes(effect.id)) {
+				this.log(args, kwArgs);
+				break;
+			}
 			if (!(effect.id === 'typechange' && poke.terastallized)) {
 				poke.addVolatile(effect.id);
 				if (effect.id === 'gmaxchistrike') {
@@ -2957,7 +2980,7 @@ export class Battle {
 					poke.volatiles[effect.id][1] = {turn: this.turn, frames: Number(kwArgs.speedframes) || 0};
 				}
 				if (effect.id === 'powershift') poke.volatiles[effect.id][1] = !!kwArgs.fullshift;
-				if (kwArgs.until && ['firespin', 'desertsmark', 'barbedweb', 'swarmsnare'].includes(effect.id)) {
+				if (kwArgs.until && ['embargo', 'firespin', 'desertsmark', 'barbedweb', 'swarmsnare'].includes(effect.id)) {
 					poke.volatiles[effect.id][1] = {expiresTurn: Number(kwArgs.until)};
 				}
 			}
@@ -2970,6 +2993,7 @@ export class Battle {
 			let poke = this.getPokemon(args[1])!;
 			let effect = Dex.getEffect(args[2]);
 			let fromeffect = Dex.getEffect(kwArgs.from);
+			if (poke.side.pendingAttacks[poke.slot]?.id === effect.id) delete poke.side.pendingAttacks[poke.slot];
 			if (effect.id === 'nostraswish' || effect.id === 'wish') {
 				delete poke.side.pendingSlotEffects[poke.slot]?.[effect.id];
 			}
@@ -3067,7 +3091,7 @@ export class Battle {
 						if (effect.name === 'Doom Desire') {
 							this.scene.runOtherAnim('doomdesirehit' as ID, [poke]);
 						}
-						if (effect.name === 'Future Sight' || effect.name === 'Nostras Wish') {
+						if (effect.name === 'Future Sight' || effect.name === 'Written Fate' || effect.name === 'Nostras Wish') {
 							this.scene.runOtherAnim('futuresighthit' as ID, [poke]);
 						}
 					}
