@@ -123175,7 +123175,7 @@ for (const [id, update] of Object.entries({
 	},
 	"zebstrika": {
 		"abilities": {
-			"0": "Thunder God",
+			"0": "Solar Power",
 			"1": "Lightning Rod",
 			"H": "Speed Boost",
 		},
@@ -123192,7 +123192,7 @@ for (const [id, update] of Object.entries({
 			"Fire",
 		],
 		"passives": [
-			"static",
+			"thundergod",
 		],
 		"replaceAbilities": true,
 	},
@@ -131104,6 +131104,9 @@ const CUSTOM_SIGNATURE_PASSIVE_REMOVED_COMPONENTS: {[id: string]: readonly strin
 const CUSTOM_SIGNATURE_PASSIVE_COMPONENTS: {[id: string]: readonly string[]} = {
 	"maximumoutput": [
 		"innerfocus",
+	],
+	"thundergod": [
+		"static",
 	],
 	"seasonalstride": [
 		"overcoat",

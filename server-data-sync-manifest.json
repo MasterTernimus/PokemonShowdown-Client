@@ -1,20 +1,13 @@
 {
-	"sourceHead": "c27e5fb85ff481397c977e6c205e6dd4fac2df28",
-	"base": "69a2a988f739f354eaa0bac1f666c9c3f507b1dc",
-	"builtSourceFingerprint": "2c056e00526921928df6e908474e45875e8448a0d46f815c74969030a15a861a",
-	"sourceDataSHA256": "9faf9f7d4cac1d503a8e5cf3020fb2d40e7c80cef100479ee0ab2265acbabbdf",
+	"sourceHead": "e667607a6570a497b863b26834dfef102a9c006e",
+	"base": "84d44e162ff201f72d043803b869c2f5f12f1371",
+	"builtSourceFingerprint": "c9c52e156d2d57cacdba9552a6641509fd096fff4daa902f3fc8ccc3cb6013e7",
+	"sourceDataSHA256": "dd93462e845a78ad02f40fc83346829855fb8d5e0c77d8bbcc1adfdb2524fb3d",
 	"files": [
-		"data/ability-components.ts",
-		"data/ability-descriptions.ts",
-		"data/ability-display-summaries.ts",
-		"data/approved-signatures.ts",
-		"data/form-signatures.ts",
-		"data/mega-meters.ts",
 		"data/pokedex.ts",
 		"data/signature-passive-data.ts",
 		"data/species-passives.ts",
-		"data/technique-signatures.ts",
-		"data/text/abilities.ts",
+		"data/technique-abilities.ts",
 		"sim/dex-species.ts"
 	],
 	"deletedFiles": [],
@@ -80,6 +73,9 @@
 		"signaturePassiveComponents": {
 			"maximumoutput": [
 				"innerfocus"
+			],
+			"thundergod": [
+				"static"
 			],
 			"seasonalstride": [
 				"overcoat"
@@ -38217,7 +38213,7 @@
 			},
 			"zebstrika": {
 				"abilities": {
-					"0": "Thunder God",
+					"0": "Solar Power",
 					"1": "Lightning Rod",
 					"H": "Speed Boost"
 				},
@@ -38234,7 +38230,7 @@
 					"Fire"
 				],
 				"passives": [
-					"static"
+					"thundergod"
 				],
 				"replaceAbilities": true
 			},
