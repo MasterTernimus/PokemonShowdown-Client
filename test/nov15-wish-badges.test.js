@@ -26,19 +26,6 @@ describe('Battle status and delayed Wish indicators', () => {
 		assert(!q.volatiles.whitestar);
 		b.destroy();
 	});
-	it('updates the Spotlight timer and removes the one-shot Final Scene badge', () => {
-		const b = setup(), p = b.p1.active[0];
-		b.add('|-sidestart|p1: Team|Star Spotlight|[turns] 3|[silent]');
-		assert.equal(b.p1.sideConditions.starspotlight[2], 3);
-		b.add('|-sidestart|p1: Team|Star Spotlight|[turns] 4|[silent]');
-		assert.equal(b.p1.sideConditions.starspotlight[2], 4);
-		b.add('|-start|p1a: Anna|Last Scene|[silent]');
-		assert.match(render(p), /Final Scene.*117 power.*always crits/);
-		b.add('|-end|p1a: Anna|Last Scene|[silent]');
-		b.add('|-sideend|p1: Team|Star Spotlight|[silent]');
-		assert(!b.p1.sideConditions.starspotlight && !p.volatiles.lastscene);
-		b.destroy();
-	});
 	it('shows Written Fate on the target slot, follows a replacement and clears on impact', () => {
 		const b = setup(), p = b.p1.active[0], q = b.p2.active[0];
 		b.runMinor(['-start', 'p1a: Anna', 'move: Written Fate'], {});

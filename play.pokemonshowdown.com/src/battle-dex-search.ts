@@ -356,7 +356,7 @@ const teamFamilies = new Map([
 			'uncheckedassault', 'mourningsnow', 'frozenpromise', 'auroradomain']),
 	}],
 	['shatteredstardom', {
-		name: 'Shattered Stardom', abilities: new Set(['perfectidol', 'finalcut', 'chasingstars', 'coldread']),
+		name: 'Shattered Stardom', abilities: new Set(['perfectidol', 'finalcut']),
 	}],
 	['borrowedvoices', {name: 'Borrowed Voices', abilities: new Set(['patchworkheart', 'crimsonscorpion'])}],
 	['fallensmile', {
@@ -746,7 +746,8 @@ class DexSearch {
 		this.exactMatch = false;
 		let searchType: SearchType | '' = this.typedSearch?.searchType || '';
 
-		const family = teamFamilies.get(query === 'colorlesscourt' ? 'colourlesscourt' : query);
+		const family = teamFamilies.get(query === 'colorlesscourt' ? 'colourlesscourt' :
+			query === 'twinstars' ? 'shatteredstardom' : query);
 		if (family && (!searchType || searchType === 'pokemon' || searchType === 'ability')) {
 			window.ensureCustomSpecies?.();
 			if (this.typedSearch?.species && !this.typedSearch.illegalReasons) this.typedSearch.getResults();

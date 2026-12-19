@@ -102004,7 +102004,7 @@ for (const [id, update] of Object.entries({
 	"indeedee": {
 		"abilities": {
 			"0": "Neutralization",
-			"1": "Cold Read",
+			"1": "Friend Guard",
 			"H": "Psychic Surge",
 		},
 		"baseStats": {
@@ -102020,14 +102020,14 @@ for (const [id, update] of Object.entries({
 			"Normal",
 		],
 		"passives": [
-			"friendguard",
+			"sweetveil",
 		],
 		"replaceAbilities": true,
 	},
 	"indeedeef": {
 		"abilities": {
 			"0": "False Memories",
-			"1": "Chasing Stars",
+			"1": "Friend Guard",
 			"H": "Psychic Surge",
 		},
 		"baseStats": {
@@ -102043,7 +102043,7 @@ for (const [id, update] of Object.entries({
 			"Normal",
 		],
 		"passives": [
-			"friendguard",
+			"sweetveil",
 		],
 		"replaceAbilities": true,
 	},
@@ -106255,7 +106255,7 @@ for (const [id, update] of Object.entries({
 	"meowstic": {
 		"abilities": {
 			"0": "Symbiosis",
-			"1": "Cold Read",
+			"1": "Infiltrator",
 			"H": "Prankster",
 		},
 		"baseStats": {
@@ -106279,7 +106279,7 @@ for (const [id, update] of Object.entries({
 		"abilities": {
 			"0": "Empty Library",
 			"1": "Infiltrator",
-			"H": "Chasing Stars",
+			"H": "Competitive",
 		},
 		"baseStats": {
 			"hp": 74,
@@ -107780,7 +107780,7 @@ for (const [id, update] of Object.entries({
 	"muk": {
 		"abilities": {
 			"0": "Accumulation",
-			"1": "Mutable Flesh",
+			"1": "Poison Touch",
 			"H": "Regenerator",
 		},
 		"baseStats": {
@@ -118203,7 +118203,7 @@ for (const [id, update] of Object.entries({
 	},
 	"sylveon": {
 		"abilities": {
-			"0": "Chasing Stars",
+			"0": "Competitive",
 			"1": "Soothing Presence",
 			"H": "Natural Cure",
 		},
@@ -123307,7 +123307,7 @@ for (const [id, update] of Object.entries({
 	"zoroark": {
 		"abilities": {
 			"0": "Perfect Illusion",
-			"1": "Cold Read",
+			"1": "Mutable Flesh",
 			"H": "Shadow Retainer",
 		},
 		"baseStats": {
@@ -130980,12 +130980,6 @@ const CUSTOM_ABILITY_DISPLAY_COMPONENTS: {[id: string]: string[]} = {
 	"radiantmalice": [
 		"illuminate",
 	],
-	"chasingstars": [
-		"competitive",
-	],
-	"coldread": [
-		"infiltrator",
-	],
 	"perfectidol": [
 		"dazzling",
 		"wonderskin",
@@ -134677,16 +134671,6 @@ Object.assign(CUSTOM_ABILITY_UPDATES, {
 		"flags": {},
 		"isNonstandard": null,
 	},
-	"chasingstars": {
-		"name": "Chasing Stars",
-		"num": 34381,
-		"gen": 9,
-		"desc": "Competitive. Sound attacks gain STAB. The first sound hit each entry starts Spotlight for 3 turns. Your side takes 15% less attack damage, or 20% less alongside Cold Read. Alluring Voice becomes Shining Dream. Once per battle, losing an ally heals you by 1/4 and renews Spotlight. Losing Cold Read also grants +1 Sp. Atk. With Cold Read, starting Spotlight marks the last attacker. Spending a Black Star heals you by 1/8 and extends Spotlight once.",
-		"shortDesc": "Competitive and sound STAB. First sound hit starts 3 turns of team protection.",
-		"rating": 4,
-		"flags": {},
-		"isNonstandard": null,
-	},
 	"checkhook": {
 		"name": "Check Hook",
 		"num": 12000,
@@ -134874,16 +134858,6 @@ Object.assign(CUSTOM_ABILITY_UPDATES, {
 		"gen": 9,
 		"desc": "Its first successful damaging move each genuine entry ignores positive defensive stat stages and screens. All hits of that move benefit. Misses and Protect preserve the effect; it does not bypass Substitute. Ability changes or restarts do not refresh the spent entry budget.",
 		"shortDesc": "First successful damaging move each entry ignores boosted defenses and screens.",
-		"rating": 4,
-		"flags": {},
-		"isNonstandard": null,
-	},
-	"coldread": {
-		"name": "Cold Read",
-		"num": 34382,
-		"gen": 9,
-		"desc": "Infiltrator. Record the last attack to damage your side. You take 25% less from that foe repeating it. Foes that KO allies get a Black Star for 3 turns. Hit a marked foe to ignore defensive boosts and heal 1/6 HP. Psychic becomes Final Scene. It lowers the recorded attacker's higher offense and disables the recorded move for 2 turns on a Black Star. If Chasing Stars falls, your next Final Scene gains 30% power and always crits. Either Black Star user can spend the mark.",
-		"shortDesc": "Infiltrator. Resist repeats by 25%. Mark ally killers. Black Star hits heal 1/6 HP.",
 		"rating": 4,
 		"flags": {},
 		"isNonstandard": null,
@@ -136934,7 +136908,7 @@ Object.assign(CUSTOM_ABILITY_UPDATES, {
 		"name": "Final Cut",
 		"num": 34207,
 		"gen": 9,
-		"desc": "Infiltrator. Once per foe per entry, mark foes that damage you directly, raise stats or KO an ally. For 3 turns, your next attack on that foe ignores defensive boosts, gains 35% power and heals you and a Perfect Idol partner by 1/8 HP each. Once per entry, spending a Black Star gives that foe a White Star if your partner is alive, even on the bench. Spent White Stars can mark again. Spending a star heals Chasing Stars and extends Spotlight once. Dark Pulse becomes Curtain Fall.",
+		"desc": "Infiltrator. Once per foe per entry, mark foes that damage you directly, raise stats or KO an ally. For 3 turns, your next attack on that foe ignores defensive boosts, gains 35% power and heals you and a Perfect Idol partner by 1/8 HP each. Once per entry, spending a Black Star gives that foe a White Star if your partner is alive, even on the bench. Spent White Stars can mark again. Dark Pulse becomes Curtain Fall.",
 		"shortDesc": "Infiltrator. Mark foes that hit you, boost or KO an ally. Strike for +35% through boosts and heal.",
 		"rating": 4,
 		"flags": {},
@@ -141226,7 +141200,7 @@ Object.assign(CUSTOM_ABILITY_UPDATES, {
 		"name": "Perfect Idol",
 		"num": 34206,
 		"gen": 9,
-		"desc": "Dazzling + Wonder Skin. Status moves that check accuracy have 50% accuracy and fail on Rainbow. Damaging sound moves gain STAB. First sound hit per entry marks a foe for 3 turns. Its next attack deals 35% less to the first target and heals them by 1/8 HP. Delcatty also cures status. With both stars active, this covers the whole side. Spent White Stars turn black with a Final Cut or Cold Read partner, even on the bench. If that partner falls, the next star covers the whole side. Alluring Voice becomes Starlit Lie.",
+		"desc": "Dazzling + Wonder Skin. Status moves that check accuracy have 50% accuracy and fail on Rainbow. Damaging sound moves gain STAB. First sound hit per entry marks a foe for 3 turns. Its next attack deals 35% less to the first target and heals them by 1/8 HP. Delcatty also cures status. With both stars active, this covers the whole side. Spent White Stars turn black with a Final Cut partner, even on the bench. If that partner falls, the next star covers the whole side. Alluring Voice becomes Starlit Lie.",
 		"shortDesc": "Dazzling + Wonder Skin. Sound STAB. First sound hit marks a foe. Its next attack deals 35% less.",
 		"rating": 4,
 		"flags": {
@@ -157613,27 +157587,6 @@ Object.assign(CUSTOM_MOVE_UPDATES, {
 		"shortDesc": "Does damage equal to the user's HP. User faints.",
 		"hasSheerForceBoost": false,
 	},
-	"finalscene": {
-		"name": "Final Scene",
-		"num": 34382,
-		"type": "Psychic",
-		"category": "Special",
-		"basePower": 90,
-		"accuracy": 100,
-		"critRatio": 1,
-		"pp": 10,
-		"priority": 0,
-		"target": "normal",
-		"flags": {
-			"protect": 1,
-			"mirror": 1,
-			"metronome": 1,
-			"adaptivecategory": 1,
-		},
-		"desc": "",
-		"shortDesc": "Adaptive. Lowers a recorded foe's higher offense. Black Star disables its recorded attack for 2 turns.",
-		"hasSheerForceBoost": false,
-	},
 	"fireblast": {
 		"name": "Fire Blast",
 		"num": 126,
@@ -171681,29 +171634,6 @@ Object.assign(CUSTOM_MOVE_UPDATES, {
 		"shortDesc": "Raises the user's Speed by 2 and Attack by 1.",
 		"hasSheerForceBoost": false,
 	},
-	"shiningdream": {
-		"name": "Shining Dream",
-		"num": 34381,
-		"type": "Fairy",
-		"category": "Special",
-		"basePower": 90,
-		"accuracy": 100,
-		"critRatio": 1,
-		"pp": 10,
-		"priority": 0,
-		"target": "normal",
-		"flags": {
-			"protect": 1,
-			"mirror": 1,
-			"sound": 1,
-			"bypasssub": 1,
-			"metronome": 1,
-			"adaptivecategory": 1,
-		},
-		"desc": "",
-		"shortDesc": "Adaptive sound. Clears your drops. Cures team status once per Spotlight.",
-		"hasSheerForceBoost": false,
-	},
 	"shockdoctrine": {
 		"name": "Shock Doctrine",
 		"num": 12007,
@@ -179029,9 +178959,6 @@ Object.assign(CUSTOM_ABILITY_COMPONENT_OVERRIDES, {
 	"championscommand": [],
 	"championspoise": [],
 	"chargedtail": [],
-	"chasingstars": [
-		"competitive",
-	],
 	"checkhook": [
 		"unseenfist",
 		"ironfist",
@@ -179068,9 +178995,6 @@ Object.assign(CUSTOM_ABILITY_COMPONENT_OVERRIDES, {
 		"limitless",
 	],
 	"coldopen": [],
-	"coldread": [
-		"infiltrator",
-	],
 	"coldreserve": [],
 	"colorchange": [],
 	"colossalframe": [],
@@ -182323,9 +182247,6 @@ const SERVER_ABILITY_COMPONENTS: {[id: string]: readonly string[]} = {
 	"championscommand": [],
 	"championspoise": [],
 	"chargedtail": [],
-	"chasingstars": [
-		"competitive",
-	],
 	"checkhook": [
 		"unseenfist",
 		"ironfist",
@@ -182362,9 +182283,6 @@ const SERVER_ABILITY_COMPONENTS: {[id: string]: readonly string[]} = {
 		"limitless",
 	],
 	"coldopen": [],
-	"coldread": [
-		"infiltrator",
-	],
 	"coldreserve": [],
 	"colorchange": [],
 	"colossalframe": [],
@@ -205469,26 +205387,11 @@ const ABILITY_GUIDES: Record<string, {summary: string, points?: string[]}> = {
 			"Your next neutral hit against that foe becomes super effective. Written Fate bypasses screens and Substitute on burned foes.",
 		],
 	},
-	"chasingstars": {
-		"summary": "Competitive and sound STAB. Start Spotlight with a sound hit to guard your team.",
-		"points": [
-			"Spotlight lasts 3 turns. Take 15% less damage, or 20% with Cold Read active beside you.",
-			"Shining Dream clears your drops and cures team status once per Spotlight.",
-			"Spend a Black Star to heal the singer and extend Spotlight once.",
-		],
-	},
-	"coldread": {
-		"summary": "Infiltrator. Take 25% less from repeat attacks. Mark foes that KO an ally.",
-		"points": [
-			"Final Scene lowers the last attacker's higher offense. A Black Star also disables the recorded move.",
-			"Spend a Black Star to ignore defensive boosts and heal 1/6 HP. Spotlight can mark the last attacker.",
-		],
-	},
 	"perfectidol": {
 		"summary": "Dazzling and sound STAB. A White Star weakens the next attack and heals the target.",
 		"points": [
 			"☆ White Star. One attack deals 35% less. The target heals ⅛ HP. Delcatty cures status too.",
-			"With Final Cut active, guard the whole side. Spent White Stars turn black with Final Cut or Cold Read.",
+			"With both partners active, protect the whole side. Spent White Stars turn black with Final Cut.",
 			"Starlit Lie clears your stat drops.",
 		],
 	},
@@ -205496,7 +205399,7 @@ const ABILITY_GUIDES: Record<string, {summary: string, points?: string[]}> = {
 		"summary": "Infiltrator. Mark foes that hit you, boost or KO an ally. Strike harder and heal.",
 		"points": [
 			"★ Black Star. The next hit gains 35% and ignores defensive boosts. Heal ⅛ HP.",
-			"Perfect Idol and Chasing Stars share the heal, even benched. Return one White Star per entry with Perfect Idol.",
+			"Perfect Idol shares the heal, even benched. Return one White Star per entry.",
 			"Curtain Fall clears the highest boosted stat.",
 		],
 	},
@@ -207269,36 +207172,6 @@ const STANCE_MOVE_ROUTES: Record<string, {ability: string, base: string, move: s
 		"ability": "finalcut",
 		"base": "darkpulse",
 		"move": "curtainfall",
-	},
-	"meowsticf:chasingstars": {
-		"ability": "chasingstars",
-		"base": "alluringvoice",
-		"move": "shiningdream",
-	},
-	"indeedeef:chasingstars": {
-		"ability": "chasingstars",
-		"base": "alluringvoice",
-		"move": "shiningdream",
-	},
-	"sylveon:chasingstars": {
-		"ability": "chasingstars",
-		"base": "alluringvoice",
-		"move": "shiningdream",
-	},
-	"meowstic:coldread": {
-		"ability": "coldread",
-		"base": "psychic",
-		"move": "finalscene",
-	},
-	"indeedee:coldread": {
-		"ability": "coldread",
-		"base": "psychic",
-		"move": "finalscene",
-	},
-	"zoroark:coldread": {
-		"ability": "coldread",
-		"base": "psychic",
-		"move": "finalscene",
 	},
 	"wobbuffet:endlesspursuit": {
 		"ability": "endlesspursuit",

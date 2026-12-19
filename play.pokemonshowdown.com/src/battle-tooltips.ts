@@ -817,9 +817,6 @@ class BattleTooltips {
 			if (move.id === 'purgeorder' && pokemon.volatiles.colourlesscourt?.[1]?.last === '1') {
 				move = this.battle.dex.moves.get('colourlessend');
 			}
-			if (move.id === 'finalscene' && pokemon.volatiles.lastscene) {
-				move = {...move, basePower: 117, shortDesc: 'Always critical. ' + move.shortDesc};
-			}
 			if (move.id === 'purgeorder') {
 				const roles = String(pokemon.volatiles.colourlesscourt?.[1]?.live || '').split(',');
 				const n = Number(roles.includes('ice')) + Number(roles.includes('attendant')) +
