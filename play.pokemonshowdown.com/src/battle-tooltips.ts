@@ -3020,7 +3020,9 @@ class BattleTooltips {
 			if (this.battle.hasPseudoWeather('Chessboard Terrain')) multiplier *= 1.2;
 			if (multiplier !== 1) value.powerAbilityModify(multiplier, 'Tyrant Stream');
 		}
-		if (value.value <= value.technicianThreshold()) {
+		if (move.multihit && toID(serverPokemon.speciesForme) === 'ambipom' && value.tryAbility('Skill Link')) {
+			value.abilityModify(1.5, 'Skill Link');
+		} else if (value.value <= value.technicianThreshold()) {
 			value.abilityModify(1.5, "Technician");
 		}
 		if ((move.flags as any).kick) value.abilityModify(1.1, 'Tripwire Kick');

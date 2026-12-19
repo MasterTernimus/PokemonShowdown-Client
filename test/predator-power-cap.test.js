@@ -2,26 +2,19 @@
 const assert = require('assert').strict;
 const {Dex} = require('./helpers/isolated-dex.cjs')();
 
-describe('Predator power cap presentation', () => {
- it('explains reduced field and matchup bonuses without advertising doubled power', () => {
-  const ability = Dex.abilities.get('predator');
-  assert(ability.desc.includes('1.5x'));
-  assert(ability.desc.includes('1.3x'));
-  for (const name of ['Neutralization', 'Royal Decree', 'Empress', 'Mountain', 'Rocky']) {
-   assert(ability.desc.includes(name), name);
-  }
-  assert(!/\b2x\b|\bdoubles\b/i.test(ability.desc + ' ' + ability.shortDesc));
-  assert.doesNotMatch(ability.desc, /Ultra Ego|Ultra Instinct|positive Defense/);
- });
- it('uses the same cap in Mega Staraptor’s displayed ability alongside its Contrary passive', () => {
+describe("Predator and Raptor's Grip", () => {
+ it('shows the trap duration without any retired multipliers', () => {
   const species = Dex.species.get('Staraptor-Mega');
   assert.deepEqual(Array.from(species.passives), ['contrary']);
-  const display = Dex.getAbilityDisplayDetails(Dex.abilities.get('predator'), species.passives, species.id);
-  assert(display.desc.includes('1.5x'));
-  assert.doesNotMatch(display.desc, /Ultra Ego|Ultra Instinct|positive Defense/);
-  assert(!/\b2x\b|\bdoubles\b/i.test(display.desc + ' ' + display.shortDesc));
-  for (const phrase of ['Neutralization', 'Royal Decree', 'Empress', 'Mountain', 'Rocky']) {
-   assert(display.desc.includes(phrase), phrase);
+  const ability = Dex.abilities.get('predator');
+  const display = Dex.getAbilityDisplayDetails(ability, species.passives, species.id);
+  for (const info of [ability, display]) {
+   assert.match(info.desc, /Raptor's Grip.*first foe.*Flying.*each entry.*end of the next turn/);
+   assert.doesNotMatch(info.desc + ' ' + info.shortDesc, /1\.3x|1\.5x|2x|authority|Mountain/i);
   }
+  assert.doesNotMatch(display.desc, /Contrary|Reverses stat/i);
+ });
+ it('explains the Ambipom exception to Technician', () => {
+  assert.match(Dex.abilities.get('technician').desc, /Ambipom.*does not stack with Skill Link/);
  });
 });

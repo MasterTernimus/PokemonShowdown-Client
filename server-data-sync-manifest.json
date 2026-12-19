@@ -1,13 +1,18 @@
 {
-	"sourceHead": "e667607a6570a497b863b26834dfef102a9c006e",
-	"base": "84d44e162ff201f72d043803b869c2f5f12f1371",
-	"builtSourceFingerprint": "c9c52e156d2d57cacdba9552a6641509fd096fff4daa902f3fc8ccc3cb6013e7",
-	"sourceDataSHA256": "dd93462e845a78ad02f40fc83346829855fb8d5e0c77d8bbcc1adfdb2524fb3d",
+	"sourceHead": "03b91023ba6f6d704f65ccfb2c6baa2ea0fbf6b1",
+	"base": "a6f038b52e8d0c074cab8a32d7777d43a2e3dc64",
+	"builtSourceFingerprint": "e8b9557d4f5fa4112a526c0d61ce85eca4e6ef3db82193e9910d424b2220a42e",
+	"sourceDataSHA256": "da1e6bded96bb8eb229f7e0703048a198f0871ca56a911d9ba740403c79449ab",
 	"files": [
+		"data/abilities.ts",
+		"data/ability-descriptions.ts",
+		"data/conditions.ts",
+		"data/field-guide-reviewed-reference-data.ts",
+		"data/nov18-roster.ts",
+		"data/passive-ability-cleanup.ts",
 		"data/pokedex.ts",
-		"data/signature-passive-data.ts",
 		"data/species-passives.ts",
-		"data/technique-abilities.ts",
+		"data/text/abilities.ts",
 		"sim/dex-species.ts"
 	],
 	"deletedFiles": [],
@@ -1414,8 +1419,8 @@
 			},
 			"predator": {
 				"passive": "contrary",
-				"shortDesc": "1.3x power against fresh or pending foes. Up to 1.5x on rocky fields or against authority.",
-				"desc": "Attacks have 1.3x power against a foe that just switched in or still has a move queued, rising to 1.5x on Mountain, Snowy Mountain and Rocky. Against Neutralization, or Royal Decree or Empress while Neutralization is absent, attacks have 1.5x power. Only the highest bonus applies."
+				"desc": "Raptor's Grip traps the first foe hit by a Flying attack each entry through the end of the next turn.",
+				"shortDesc": "First Flying hit each entry traps one foe through next turn."
 			},
 			"nighthunt": {
 				"passive": "strongjaw",
@@ -2442,7 +2447,7 @@
 			"ambipom": {
 				"abilities": {
 					"0": "Whiplash",
-					"1": "Pickup",
+					"1": "Technician",
 					"H": "Scrappy"
 				},
 				"baseStats": {
@@ -2458,7 +2463,7 @@
 					"Fighting"
 				],
 				"passives": [
-					"doublestrike"
+					"skilllink"
 				],
 				"replaceAbilities": true
 			},
@@ -21959,7 +21964,7 @@
 				"abilities": {
 					"0": "Holy Cow",
 					"1": "Scrappy",
-					"H": "Sap Sipper"
+					"H": "Stamina"
 				},
 				"baseStats": {
 					"hp": 98,
@@ -21973,7 +21978,7 @@
 					"Normal"
 				],
 				"passives": [
-					"healer"
+					"sapsipper"
 				],
 				"replaceAbilities": true
 			},
@@ -47407,8 +47412,8 @@
 				"name": "Predator",
 				"num": 10002,
 				"gen": 9,
-				"desc": "Reverses received stat-stage changes without stacking with Contrary. Attacks have 1.3x power against a foe that just switched in or still has a move queued, rising to 1.5x on Mountain, Snowy Mountain and Rocky. Against Neutralization, or Royal Decree or Empress while Neutralization is absent, attacks have 1.5x power. Only the highest bonus applies.",
-				"shortDesc": "Reverses stat changes; boosted damage against authority users and fresh foes.",
+				"desc": "Reverses stat changes except Z-Power. Raptor's Grip traps the first foe hit by a Flying attack each entry through the end of the next turn.",
+				"shortDesc": "Contrary. First Flying hit each entry traps one foe through next turn.",
 				"rating": 4,
 				"flags": {},
 				"isNonstandard": null
@@ -51482,7 +51487,7 @@
 				"name": "Technician",
 				"num": 101,
 				"gen": 4,
-				"desc": "Moves with effective power of 60 or less have 1.5x power; the threshold is 80 on Factory Field.",
+				"desc": "Moves up to 60 power (80 on Factory) gain 1.5x power. On Ambipom this does not stack with Skill Link.",
 				"shortDesc": "1.5x power for moves at 60 power or less (80 on Factory).",
 				"rating": 3.5,
 				"flags": {},
