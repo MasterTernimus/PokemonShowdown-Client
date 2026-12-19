@@ -922,6 +922,7 @@ const BattleFieldRules = [
 		id: 'chessboardterrain',
 		name: 'Chess Board Terrain',
 		notes: [
+			'Colourless King overrides normal role selection. Full Court starts at 2 Loyalty. First Purge traps for one turn. Azure Flash earns extra Loyalty, Ice slows a mark, Shadow Passage shields entry and rescue costs 1/8 HP.',
 			'Roles: King adds +1 move priority. Rook and Queen gain +1 Defense and Special Defense on entry. Bishop gains +1 Attack and Special Attack on entry. A full-HP Pawn survives one otherwise lethal direct attack with 1 HP, then becomes a used Pawn.',
 			'Queen attacks gain 1.5× power. Knight attacks against a Queen gain 3×; Knight attacks targeting all adjacent foes gain another 1.25×.',
 			'Ancient Power, Barrage, Continental Crush, Psychic, Rock Throw, Secret Power, Shattered Psyche and Strength gain Rock typing and 1.5× power. They gain another 2× against confused targets or targets with Unaware, Simple, Klutz, Oblivious or Defeatist; Adaptability, Synchronize, Anticipation and Telepathy instead halve them. Barrage also gains its own 2× bonus.',
@@ -2648,6 +2649,8 @@ const BattleFieldRules = [
 		id: 'newworldterrain',
 		name: 'New World Terrain',
 		notes: [
+			'Borrowed Voices keeps four Memories and offers two attacks through Mimic. First faint adds two pages. First Reconstruction keeps one. Crimson Scorpion with a living Heart ignores the grounded Speed penalty.',
+			'Hollow Paradise clears drops and keeps three on its first payoff. Empty Library and Witch’s Counsel record a hit to weaken its next use by 25%. The last King gets four turns and avoids the grounded Speed penalty.',
 			'Rejects weather and Auras. Grounded Pokémon lose 25% Speed unless protected by Duskilate, Limber, Web Assassin or Spiral Evolution. Airborne Pokémon normally lose 10% Defense and Sp. Def. Gravity-exempt Pokémon and Void Crossing avoid this penalty. Fortress Shell grants +1 Defense and Sp. Def once per qualifying field. Terrain Pulse chooses a random type.',
 			'Misaligned Stars reduces a repeat attack to 1/3 damage instead of half, once per turn.',
 		],
@@ -3180,6 +3183,7 @@ const BattleFieldRules = [
 		id: 'starlightarenaterrain',
 		name: 'Starlight Arena Terrain',
 		notes: [
+			'Hollow Paradise clears one negative stage on a path change. First qualifying weakness hit adds an extra Revision.',
 			'Weather can suppress starlight attack bonuses. Fortress Shell grants +1 Defense and Special Defense once per qualifying field. Cosmic and beam move modifiers are listed below.',
 			'Misaligned Stars heals 1/3 max HP after surviving a repeat attack, or 1/6 on the first repeat of that move after switching back in. Once per turn.',
 		],

@@ -103,7 +103,7 @@ describe('Advanced rooms client parity',()=>{
   assert(parser.extractMessage('|-end|p1a: Mew|ability: World Axis').includes('charge ended'));
  });
  it('exports the dedicated setters and shows the exact Lost Epoch timer',()=>{
-  for(const[id,slot,name]of [['lunatone','1','Gravity Well'],['solrock','1','Gravity Well'],['carbink','0','Arcane Chamber'],['beheeyem','0','Mirror Chamber'],['unown','0','Lost Epoch']]) {
+  for(const[id,slot,name]of [['lunatone','1','Gravity Well'],['solrock','1','Gravity Well'],['carbink','0','Arcane Chamber'],['beheeyem','S','Mirror Chamber'],['unown','0','Lost Epoch']]) {
    assert.equal(Dex.species.get(id).abilities[slot],name);
    assert(Dex.abilities.get(name).desc.length>30);
   }

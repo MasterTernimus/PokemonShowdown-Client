@@ -7,7 +7,8 @@ describe('November roster client data',()=>{
   for(const[id,passive]of Object.entries(passives))assert.deepEqual(Array.from(Dex.species.get(id).passives),[passive],id);
  });
  it('shows the grouped Eeveelution choices and Flame Body',()=>{
-  for(const id of ['vaporeon','jolteon','flareon'])assert.equal(Dex.species.get(id).abilities.H,'Adaptability');
+  for(const [id,ability] of Object.entries({vaporeon:'Abyss Sniper',jolteon:'Radiant Malice',flareon:'Furnace Heart'}))assert.equal(Dex.species.get(id).abilities.H,ability);
+  assert(!Dex.species.get('jolteon').abilities.S);
   for(const id of ['leafeon','glaceon'])assert.equal(Dex.species.get(id).abilities.H,'Technician');
   assert.equal(Dex.species.get('flareon').abilities[1],'Flame Body');
  });

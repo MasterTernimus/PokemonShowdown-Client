@@ -21,9 +21,10 @@ describe('Pokemon picker view filters',()=>{
  it('shows the two Borrowed Voices roles and species, keeping the event slot distinct',()=>{
   const users=ids(search({},'Borrowed Voices'));
   for(const id of ['mimikyu','silvally','zoroarkhisui','drapion','gliscor'])assert(users.includes(id),id);
-  assert(!users.includes('ariados')&&!users.includes('zoroark'));
+  for(const id of ['ariados','banette','porygonz','scolipede'])assert(users.includes(id),id);
+  assert(!users.includes('zoroark'));
   const s=new DexSearch();s.setType('ability','gen9nofieldsinglesgame','mimikyu');s.find('borrowed voices');
-  assert.deepEqual(s.results.filter(row=>row[0]==='ability').map(row=>row[1]).sort(),['crimsonscorpion','patchworkheart']);
+  assert.deepEqual(s.results.filter(row=>row[0]==='ability').map(row=>row[1]).sort(),['crimsonscorpion','cursedmarionette','patchworkheart','silkendecoy','venombastion']);
  });
  it('finds family members through ordinary, event and Mega slots with the current filters',()=>{
   const court=ids(search({},'Colourless Court'));
@@ -47,7 +48,7 @@ describe('Pokemon picker view filters',()=>{
   assert(filtered.includes('chandelure') && !filtered.includes('seviper'));
  });
  it('finds the two families in the ability picker as well',()=>{
-  for(const [query,mon,ability] of [['Fallen Smile','weavile','witchbeasttamer'],['Hollow Paradise','espeon','emptylibrary']]){
+  for(const [query,mon,ability] of [['Fallen Smile','weavile','witchbeasttamer'],['Hollow Paradise','espeon','emptylibrary'],['Hollow Paradise','escavalier','hollowhero']]){
    const s=new DexSearch();s.setType('ability','gen9nofieldsinglesgame',mon);s.find(query);
    assert(s.results.some(r=>r[0]==='ability'&&r[1]===ability));
   }

@@ -6,6 +6,12 @@ describe('Passive component separation client parity', () => {
  for (const row of before) for (const slot of row.slots.filter(s => s.overlap.length)) {
   it(row.id + ' slot ' + slot.slot + ' separates selected and passive identities', () => {
    const species = Dex.species.get(row.id);
+   if (row.id === 'watchog') {
+    assert.deepEqual(species.passives, ['frisk']);
+    assert.equal(species.abilities[1], 'Infiltrator');
+    assert(!Dex.getAbilityEffects('infiltrator').has('frisk'));
+    return;
+   }
    if (row.id === 'dustox' && slot.slot === '0') {
     assert.deepEqual(species.passives, ['rivalry']);
     assert.equal(species.abilities[0], 'Night Forager');

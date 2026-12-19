@@ -1987,7 +1987,7 @@ const voiceMemories: Record<string, string> = {
 	hp: 'Take 10% less at half HP or below', atk: '+15% physical damage', spa: '+15% special damage',
 	def: 'Take 15% less physical damage', spd: 'Take 15% less special damage', spe: '+20% Speed',
 };
-function voiceBadge(state: Record<string, string>, doubles: boolean) {
+function voiceBadge(state: Record<string, string>, doubles: boolean, world = false) {
 	const heart = state.role === 'patchworkheart';
 	const alone = state.alone === state.role;
 	const pages = Number(state.pages);
@@ -1995,13 +1995,18 @@ function voiceBadge(state: Record<string, string>, doubles: boolean) {
 	const quick = state.quick === '1';
 	const label = (quick ? '+1 ' : '') + (pages < 0 ? 'Priority' : ready ? 'Ready' : pages + '/3');
 	const lines: string[][] = [];
+	if (world && pages >= 0) {
+		lines.push(['New World', 'Four Memories. First faint adds two pages. First Reconstruction keeps one.']);
+		lines.push(['Partner', heart ? 'Pick between two recorded attacks with Mimic.' :
+			'With a living Heart, ignore the Speed penalty. Charged Hell’s Snipe ignores defensive boosts.']);
+	}
 	if (quick) lines.push(['Priority', 'Next attack gets +1 priority.']);
 	if (alone) {
 		lines.push(['Last companion', heart ? 'Inherited Sniper and Long Reach.' :
 			'Repeated attacks deal 20% less.']);
 	}
 	if (pages >= 0) {
-		const now = ['Each faint on either side adds a shared page.', 'Drain 1/16 of damage.',
+		const now = ['Each faint adds a page. Inheritance gives no extra pages.', 'Drain 1/16 of damage.',
 			'Drain 1/16 of damage and take 10% less.', 'Take 10% less. Reconstruction replaces drain.'];
 		lines.push(['Pages ' + pages + '/3', now[pages]]);
 		if (ready) {
@@ -2013,6 +2018,7 @@ function voiceBadge(state: Record<string, string>, doubles: boolean) {
 			lines.push(['Next', next[pages]]);
 		}
 	}
+	if (!heart) lines.push(['Critical hits', 'Razor Claw and Scope Lens replace the partner crit bonus.']);
 	if (heart && state.stored && state.stored !== 'none') {
 		const origin = state.origin && state.origin !== 'none' ? ' from ' + Dex.species.get(toID(state.origin)).name : '';
 		lines.push(['Mimic', Dex.moves.get(toID(state.stored)).name + origin + ' (adaptive, STAB).']);
@@ -2048,9 +2054,13 @@ const revisionPerks: Record<string, string> = {
 	frozendevotion: 'Set Aurora Veil for four turns.',
 	emptylibrary: 'Also heal every other family member by 1/8 HP.',
 	alchemistsight: 'Also heal every other family member by 1/8 HP.',
-	brokensanctuary: 'Clear entry hazards and set Safeguard.',
+	brokensanctuary: 'Clear entry hazards on your side.',
 	witchscounsel: 'Cure the family and clear active allies’ drops.',
 };
+function familyField(pokemon?: Pokemon) {
+	const battle = pokemon?.side?.battle;
+	return battle?.pseudoWeather?.map(state => battle.getTerrainId(state[0])).find(Boolean) || '';
+}
 function revisionBadge(stage: number, pokemon?: Pokemon) {
 	const active = pokemon?.volatiles;
 	const ability = toID(pokemon?.ability);
@@ -2066,7 +2076,10 @@ function revisionBadge(stage: number, pokemon?: Pokemon) {
 	if (greed && stage === 5) extra.push('Can spend all five to survive a lethal hit once per battle.');
 	const ready = stage === 5;
 	const next = ready ? 'Perfect Outcome' : 'Next — ' + (benefits[stage] || 'Perfect Outcome');
-	const help = ['Hollow Paradise.', ...benefits.slice(0, stage), ...extra];
+	const help = ['Hollow Paradise. A fallen member adds one Revision.', ...benefits.slice(0, stage), ...extra];
+	const field = familyField(pokemon);
+	if (field === 'newworldterrain') help.push('First payoff here clears drops and keeps three instead.');
+	if (field === 'starlightarenaterrain') help.push('Swap paths to clear one drop. First weakness hit earns one extra.');
 	if (ready || stage === 4) {
 		help.push((ready ? 'At full charge, ' : 'At 5/5, ') + payoff, 'Keep two Revisions.', revisionPerks[ability] || '');
 	}
@@ -2113,7 +2126,7 @@ function techniqueBadge(state: Record<string, string>) {
 			'Land physical and special hits for a 1.5× attack.'), joint || state.shield === '1', '', true);
 }
 
-function courtBadge(state: Record<string, string>) {
+function courtBadge(state: Record<string, string>, field = '') {
 	const live = String(state.live || '').split(',');
 	const n = Math.max(0, Math.min(4, Math.floor(Number(state.points) || 0)));
 	const sword = state.sword === 'Masayume' ? 'Masayume' : 'Murasame';
@@ -2126,6 +2139,13 @@ function courtBadge(state: Record<string, string>) {
 	const label = loyalty ? (n === 4 ? 'Purge ready' : 'Loyalty ' + n + '/4') :
 		state.role === 'azure' ? sword : 'Ice guard';
 	const help = [];
+	if (field === 'chessboardterrain') {
+		help.push('King overrides other roles. Full Court starts at 2 Loyalty. First Purge traps.');
+		if (state.role === 'ice') help.push('First Ice hit on a mark lowers Speed.');
+		if (state.role === 'attendant') help.push('Saving the King costs 1/8 HP.');
+		if (state.role === 'azure') help.push('First slice against a mark adds extra Loyalty.');
+		if (state.role === 'shadow') help.push('Shadow Passage protects replacements from hazards.');
+	}
 	if (shield) help.push('The next hit against the Court deals 25% less damage.');
 	if (state.role === 'azure') {
 		help.push(sword === 'Masayume' ? 'Masayume — your next slice always hits and ignores defensive boosts.' :
@@ -2167,6 +2187,7 @@ function smileBadge(state: Record<string, string>) {
 	const label = turns ? 'Great Fire · ' + turns : rekindling ? 'Rekindle ' + extra + '/3' :
 		last ? 'Last Smile' : spent ? (guard ? 'Hold on' : 'Last Wish') : 'Obsession ' + n + '/6';
 	const lines: string[] = [];
+	if (!turns && !spent) lines.push('Ignites Forest, Grassy, Superheated and Garden 3+ unless protected.');
 	if (state.critwish === '1') lines.push('Last Wish: the next family hit is a critical hit.');
 	if (state.powerwish === '1') lines.push('Last Wish: the next family hit deals 30% more damage.');
 	if (last) lines.push('Last Smile triggered. Cured status, healed half and raised the higher offense.');
@@ -2728,7 +2749,7 @@ export class PokemonSprite extends Sprite {
 		crossfireguard70: pressureBadge('steel', '⬟', 'Crossfire −70%',
 			'The third opposing player to damage this Pokémon this turn deals 70% less damage.'),
 		blessing1: pressureBadge('steel', '✦', 'Blessing 1/3',
-			'Earn a blessing for resisting a super-effective hit, healing below half HP or cutting a boost with a slice. Each works once per entry. Blessings survive switching.'),
+			'Earn a blessing for resisting a super-effective hit, healing below half HP or hitting a boosted foe with a slice. Each works once per entry. Blessings survive switching.'),
 		blessing2: pressureBadge('steel', '✦', 'Blessing 2/3',
 			'One more blessing readies Heaven’s Verdict. Each protection works once per entry. Blessings survive switching.'),
 		verdictready: pressureBadge('steel', '⚔', 'Verdict Ready',
@@ -3793,6 +3814,7 @@ export class PokemonSprite extends Sprite {
 				' has-tooltip" tabindex="0" data-tooltip="pokemon|' + pokemon.side.n + '|' + pokemon.side.pokemon.indexOf(pokemon) +
 				'"><span aria-hidden="true">&#8635;</span> Adapted:&nbsp;' + count + (pokemon.adaptation.active ? '' : '&nbsp;(paused)') + '</span> ';
 		}
+		const meters: string[] = [];
 		for (let i in pokemon.volatiles) {
 		if (i === 'raid') {
 			status = raidBadge(pokemon.volatiles[i][1], this.scene.battle.gameType === 'freeforall') + status;
@@ -3812,8 +3834,14 @@ export class PokemonSprite extends Sprite {
 				status += '<span class="bad" title="Binding ends after turn ' + expiry + '. Normal escape effects still apply.">' + BattleLog.escapeHTML(Dex.moves.get(i).name) + ' (ends T' + expiry + ')</span> ';
 				continue;
 			}
-		status += PokemonSprite.getEffectTag(i, pokemon);
+		const tag = PokemonSprite.getEffectTag(i, pokemon);
+		if (tag?.includes('class="pressure-badge') && !['ingrain', 'embargo', 'courtmark', 'hunted'].includes(i)) {
+			meters.push(tag);
+		} else {
+			status += tag;
 		}
+		}
+		status += PokemonSprite.combineMeters(meters);
 		for (let i in pokemon.turnstatuses) {
 			if (i === 'roost' && !pokemon.getTypeList().includes('Flying')) continue;
 			status += PokemonSprite.getEffectTag(i);
@@ -3835,6 +3863,32 @@ export class PokemonSprite extends Sprite {
 			' Caps at +3. Switching clears the boost.', layers === 3);
 	}
 
+	private static combineMeters(tags: string[]) {
+		if (tags.length < 2) return tags.join('');
+		const labels: string[] = [];
+		const rows: string[][] = [];
+		let ready = false;
+		const read = (tag: string, key: string) => (new RegExp(' ' + key + '="([^"]*)"').exec(tag)?.[1] || '')
+			.replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/&lt;/g, '<').replace(/&gt;/g, '>')
+			.replace(/&amp;/g, '&');
+		for (const tag of tags) {
+			const label = read(tag, 'data-label');
+			const spoken = read(tag, 'aria-label');
+			if (!label || !spoken) return tags.join('');
+			const charged = tag.includes('pressure-ready');
+			ready = ready || charged;
+			const symbol = tag.includes('data-tooltip="voices"') ? '▤' :
+				/<b aria-hidden="true">([^<]+)<\/b>/.exec(tag)?.[1] || label.split(' ')[0];
+			const progress = charged ? '✓' : spoken.match(/\b\d+\/\d+\b/)?.[0] || '';
+			labels.push(symbol + (progress ? ' ' + progress : ''));
+			rows.push([label, spoken.startsWith(label) ? spoken.slice(label.length).trim() : spoken]);
+		}
+		return '<button type="button" class="pressure-badge has-tooltip pressure-mind' + (ready ? ' pressure-ready' : '') +
+			'" data-tooltip="voices" data-ownheight="1" data-label="Active effects" data-lines="' +
+			BattleLog.escapeHTML(JSON.stringify(rows)) + '" aria-label="' +
+			BattleLog.escapeHTML(rows.map(row => row.join(' ')).join('. ')) + '">' +
+			BattleLog.escapeHTML(labels.join(' · ')) + '</button> ';
+	}
 	private static getEffectTag(id: string, pokemon?: Pokemon) {
 		const technique = pokemon?.volatiles?.technique?.[1];
 		if (id === 'embargo') {
@@ -3855,7 +3909,7 @@ export class PokemonSprite extends Sprite {
 		if (id === 'technique') return techniqueBadge(technique || {});
 		if (technique?.kind === 'infinity' &&
 			['infinityready', 'limitlessready', 'limitlessphysical', 'limitlessspecial'].includes(id)) return '';
-		if (id === 'colourlesscourt') return courtBadge(pokemon?.volatiles?.colourlesscourt?.[1] || {});
+		if (id === 'colourlesscourt') return courtBadge(pokemon?.volatiles?.colourlesscourt?.[1] || {}, familyField(pokemon));
 		if (id === 'fallensmile') return smileBadge(pokemon?.volatiles?.fallensmile?.[1] || {});
 		if (id === 'borrowedvoices') {
 			const state = pokemon?.volatiles?.borrowedvoices?.[1];
@@ -3863,7 +3917,7 @@ export class PokemonSprite extends Sprite {
 			// Old public replays sent the hidden role on the disguise. Keep the state for replace.
 			if (!state.origin && state.role && pokemon?.speciesForme &&
 				!Object.values(pokemon.getSpecies().abilities).some(name => toID(name) === state.role)) return '';
-			return voiceBadge(state, pokemon?.side?.battle?.gameType === 'doubles');
+			return voiceBadge(state, pokemon?.side?.battle?.gameType === 'doubles', familyField(pokemon) === 'newworldterrain');
 		}
 		const stage = revisionStages.indexOf(id) + 1;
 		if (stage) return revisionBadge(stage, pokemon);

@@ -892,6 +892,14 @@
 					moveMenu += '<div class="battle-move-grid">' + movebuttons + '</div>';
 				}
 				moveMenu += '<div class="battle-move-options">';
+				if (curActive.voiceOptions && !currentlyDynamaxed) {
+					var memories = curActive.voiceOptions;
+					var mimicSlot = curActive.moves.findIndex(function (slot) { return slot.id === 'mimic'; }) + 1;
+					var memoryLabel = function (option) { return BattleLog.escapeHTML(option.move + ' · ' + option.species); };
+					if (mimicSlot) moveMenu += '<label class="megaevo">Mimic <select name="voicememory" data-slot="' + mimicSlot +
+						'" aria-label="Recorded attack"><option value="current">' + memoryLabel(memories[0]) +
+						'</option><option value="previous">' + memoryLabel(memories[1]) + '</option></select></label>';
+				}
 				if (canMegaEvo) {
 					moveMenu += '<label class="megaevo"><input type="checkbox" name="megaevo"' + (pulsePreview && pulsePreview.request === this.request && pulsePreview.pos === pos && pulsePreview.selected === 'megaevo' ? ' checked' : '') + ' />&nbsp;' + BattleLog.escapeHTML(megaLabel) + '</label>';
 				}
@@ -1447,7 +1455,14 @@
 				}
 				var choosableTargets = {normal: 1, normalOrSelf: 1, any: 1, adjacentAlly: 1, adjacentAllyOrSelf: 1, adjacentFoe: 1};
 
-				this.choice.choices.push('move ' + pos + (isMega ? ' mega' : '') + (isMegaX ? ' megax' : '') + (isMegaY ? ' megay' : '') + (isZMove ? ' zmove' : '') + (isUltraBurst ? ' ultra' : '') + (isDynamax ? ' dynamax' : '') + (isTerastal ? ' terastallize' : ''));
+				var voiceOptions = this.request.active[this.choice.choices.length].voiceOptions;
+				var memory = voiceOptions && this.$('select[name=voicememory]')[0];
+				var previous = false;
+				if (memory && Number(pos) === Number(memory.getAttribute('data-slot')) && !isZMove && !isDynamax) {
+					previous = memory.value === 'previous';
+					target = voiceOptions[previous ? 1 : 0].target;
+				}
+				this.choice.choices.push('move ' + pos + (previous ? ' previous' : '') + (isMega ? ' mega' : '') + (isMegaX ? ' megax' : '') + (isMegaY ? ' megay' : '') + (isZMove ? ' zmove' : '') + (isUltraBurst ? ' ultra' : '') + (isDynamax ? ' dynamax' : '') + (isTerastal ? ' terastallize' : ''));
 				if ((nearActive.length > 1 || target === 'normalOrSelf') && target in choosableTargets) {
 					this.choice.type = 'movetarget';
 					this.choice.moveTarget = target;

@@ -59,17 +59,26 @@ describe('Pulse choices in the modern battle client', () => {
 		context.ConsoleRoom = context.Popup = {extend: proto => {function Room() {} Room.prototype = proto; return Room;}};
 		context.jQuery = () => {};
 		vm.runInContext(fs.readFileSync(path.join(__dirname, '../play.pokemonshowdown.com/js/client-battle.js'), 'utf8'), context);
-		for (const checkbox of ['megaevo', 'megaevox', '']) {
+		for (const checkbox of ['megaevo', 'megaevox', '', 'memory']) {
 			const room = Object.create(context.BattleRoom.prototype);
 			room.choice = {choices: []};
 			room.tooltips = {hideTooltip() {}};
 			room.battle = {nearSide: {active: [{}, {}]}};
 			room.$ = selector => [{checked: selector === 'input[name=' + checkbox + ']'}];
 			room.request = {active: [{moves: [{target: 'allAdjacent', megaTarget: 'normal'}]}]};
+			if (checkbox === 'memory') {
+				room.request.active[0].voiceOptions = [{target: 'allAdjacent'}, {target: 'normal'}];
+				room.$ = selector => selector === 'select[name=voicememory]' ?
+					[{value: 'previous', getAttribute: () => '1'}] : [];
+			}
 			room.updateControlsForPlayer = () => {};
 			room.endChoice = () => {};
 			room.chooseMove(1, {getAttribute: () => 'allAdjacent'});
-			if (checkbox === 'megaevo') {
+			if (checkbox === 'memory') {
+				assert.equal(room.choice.moveTarget, 'normal');
+				room.chooseMoveTarget('2');
+				assert.equal(room.choice.choices[0], 'move 1 previous 2');
+			} else if (checkbox === 'megaevo') {
 				assert.equal(room.choice.moveTarget, 'normal');
 				room.chooseMoveTarget('2');
 				assert.equal(room.choice.choices[0], 'move 1 mega 2');

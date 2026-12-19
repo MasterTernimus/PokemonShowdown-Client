@@ -7,6 +7,20 @@ const sprite = new Function('$', 'window', fs.readFileSync('play.pokemonshowdown
 const dex = require('./helpers/isolated-dex.cjs')().Dex;
 
 describe('Partner Pressure previews and badges', () => {
+	it('combines overlapping meters without losing either tooltip or changing single badges', () => {
+		const book = sprite.getEffectTag('borrowedvoices', {volatiles: {
+			borrowedvoices: ['borrowedvoices', {role: 'patchworkheart', pages: '2'}],
+		}});
+		const curses = sprite.getEffectTag('technique', {volatiles: {
+			technique: ['technique', {kind: 'curses', count: '1', cap: '4'}],
+		}});
+		assert.equal(sprite.combineMeters([book]), book);
+		const combined = sprite.combineMeters([book, curses]);
+		assert.equal(combined.match(/<button/g).length, 1);
+		assert.match(combined, /data-lines="[^"]*Borrowed Voices[^"]*Curses/);
+		assert.match(combined, /▤ 2\/3 · [^<]+ 1\/4<\/button>/);
+	});
+
 	it('uses one technique badge, restores replay state and explains the charged moves', () => {
 		const b = new Battle({debug: true, log: ['|init|battle', '|gen|9', '|switch|p1a: Dusknoir|Dusknoir-Mega, L100|100/100',
 			'|switch|p2a: Mew|Mew, L100|100/100',
@@ -120,7 +134,7 @@ describe('Partner Pressure previews and badges', () => {
 	it('explains empty and partial books and clears priority when spent', () => {
 		const state = {role: 'crimsonscorpion', pages: '0', quick: '0'};
 		const tag = () => sprite.getEffectTag('borrowedvoices', {volatiles: {borrowedvoices: ['borrowedvoices', state]}});
-		assert.match(tag(), /0\/3.*Each faint on either side/);
+		assert.match(tag(), /0\/3.*Each faint adds a page.*Inheritance gives no extra pages/);
 		state.pages = '2';
 		state.quick = '1';
 		assert.match(tag(), /Drain 1\/16.*10% less.*Only the best.*\+1 2\/3/);
@@ -188,7 +202,10 @@ describe('Partner Pressure previews and badges', () => {
 			assert.doesNotMatch(help, /1\/4 HP/);
 			assert.match(dex.abilities.get(ability).desc, /Foes cannot lower your stats.*25% more power/);
 		}
-		assert.match(dex.abilities.get('hollowhero').desc, /recover 1\/8 HP/);
+		assert.doesNotMatch(dex.abilities.get('hollowhero').desc, /recover 1\/8 HP/);
+		assert.match(dex.abilities.get('hollowhero').desc, /Losing a member adds one/);
+		assert.doesNotMatch(sprite.getEffectTag('perfectoutcome', {ability: 'Broken Sanctuary'}), /Safeguard/);
+		assert.match(sprite.getEffectTag('blessing1'), /boosted foe/);
 		assert.match(dex.abilities.get('brokensanctuary').desc, /20% less physical damage/);
 		assert.match(sprite.getEffectTag('thegreatfire'), /persists through switches/);
 	});

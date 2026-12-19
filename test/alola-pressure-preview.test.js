@@ -3,6 +3,9 @@ const assert = require('node:assert/strict');
 const {Dex} = require('./helpers/isolated-dex.cjs')();
 describe('Pressure and performer previews', () => {
 	for (const [species, ability, move, name, category] of [
+		['Vaporeon', 'Abyss Sniper', 'Water Pulse', 'Abyss Pulse', 'Special'],
+		['Flareon', 'Furnace Heart', 'Flamethrower', 'Furnace Jet', 'Physical'],
+		['Xatu', 'Predestined End', 'Future Sight', 'Written Fate', 'Special'],
 		['Clawitzer', 'Maximum Output', 'Focus Blast', 'Granite Blast', 'Special'],
 		...['Xatu', 'Sigilyph', 'Gardevoir', 'Gardevoir-Void', 'Starmie', 'Noctowl', 'Drifblim'].map(species =>
 			[species, 'Sky Fold', 'Psychic', 'Thin Ice Breaker', 'Special']),

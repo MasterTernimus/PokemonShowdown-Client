@@ -898,7 +898,7 @@ describe('Team Builder sprites', () => {
 	it('shows the added composite ability effects', () => {
 		assert.match(Dex.abilities.get('Pollen Bloom').desc, /Aroma Veil protects/);
 		assert(Dex.getAbilityEffects('pollenbloom').has('aromaveil'));
-		assert.match(Dex.abilities.get('Territorial').desc, /Opposing hits heal 1.16 HP; the first each turn raises Defense/);
+		assert.match(Dex.abilities.get('Territorial').desc, /first damaging enemy hit each turn heals 1\/16 HP and raises Defense/);
 		assert.match(Dex.abilities.get('Lunar Dread').desc, /sleep/i);
 		assert(Dex.abilities.get('Dishearten').exists);
 		assert.equal(Dex.abilities.get('Dishearten').num, 11234);

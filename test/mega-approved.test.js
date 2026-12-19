@@ -16,9 +16,9 @@ describe('Approved Mega and Eevee client integration',()=>{
  for(const[id,ability]of [['gengarmega','Shadow Double'],['scovillainmega','Crossfire'],['lucariomega','Insight'],['salamencemega','Sky Tyrant']])it(id+' has its approved selected replacement and complete text',()=>{
   assert.equal(Dex.species.get(id).abilities[0],ability);assert(Dex.abilities.get(ability).desc.length>100);
  });
- it('mirrors Eevee Starter Alt without granting Adaptability to evolved forms',()=>{
-  assert.deepEqual(Dex.species.get('eeveestarteralt').passives,['adaptability']);
-  assert(!Dex.species.get('vaporeon').passives.includes('adaptability'));
+ it('mirrors Eevee Starter Alt without granting Scrappy to evolved forms',()=>{
+  assert.deepEqual(Dex.species.get('eeveestarteralt').passives,['scrappy']);
+  assert(!Dex.species.get('vaporeon').passives.includes('scrappy'));
  });
  it('explains target-dependent Aura Convergence instead of inventing hidden opponent stats',()=>{
   const battle=new Battle({debug:true,log:['|init|battle','|gen|9','|gametype|singles','|switch|p1a: Lucario|Lucario-Mega, L100|100/100','|switch|p2a: Mew|Mew, L100|100/100']});
