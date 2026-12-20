@@ -90875,7 +90875,8 @@ for (const [id, update] of Object.entries({
 	"carbink": {
 		"abilities": {
 			"0": "Arcane Chamber",
-			"H": "Sturdy",
+			"1": "Sturdy",
+			"H": "Filter",
 		},
 		"baseStats": {
 			"hp": 50,
@@ -96767,17 +96768,17 @@ for (const [id, update] of Object.entries({
 	},
 	"farfetchd": {
 		"abilities": {
-			"0": "Keen Eye",
+			"0": "Sharpness",
 			"1": "Inner Focus",
 			"H": "Defiant",
 		},
 		"baseStats": {
-			"hp": 67,
-			"atk": 90,
-			"def": 55,
+			"hp": 77,
+			"atk": 105,
+			"def": 65,
 			"spa": 58,
-			"spd": 62,
-			"spe": 60,
+			"spd": 72,
+			"spe": 65,
 		},
 		"types": [
 			"Normal",
@@ -97527,7 +97528,7 @@ for (const [id, update] of Object.entries({
 			"hp": 80,
 			"atk": 100,
 			"def": 80,
-			"spa": 80,
+			"spa": 90,
 			"spd": 80,
 			"spe": 100,
 		},
@@ -100069,7 +100070,7 @@ for (const [id, update] of Object.entries({
 		"baseStats": {
 			"hp": 63,
 			"atk": 95,
-			"def": 65,
+			"def": 75,
 			"spa": 80,
 			"spd": 72,
 			"spe": 110,
@@ -101919,7 +101920,7 @@ for (const [id, update] of Object.entries({
 	},
 	"illumise": {
 		"abilities": {
-			"0": "Oblivious",
+			"0": "Guiding Beacon",
 			"1": "Tinted Lens",
 			"H": "Prankster",
 		},
@@ -103135,22 +103136,22 @@ for (const [id, update] of Object.entries({
 	"klawf": {
 		"abilities": {
 			"0": "Anger Shell",
-			"1": "Shell Armor",
+			"1": "Solid Rock",
 			"H": "Regenerator",
 		},
 		"baseStats": {
-			"hp": 70,
+			"hp": 85,
 			"atk": 100,
 			"def": 115,
 			"spa": 35,
-			"spd": 55,
+			"spd": 70,
 			"spe": 75,
 		},
 		"types": [
 			"Rock",
 		],
 		"passives": [
-			"suctioncups",
+			"shellarmor",
 		],
 		"replaceAbilities": true,
 	},
@@ -103267,7 +103268,9 @@ for (const [id, update] of Object.entries({
 	},
 	"komala": {
 		"abilities": {
-			"0": "Comatose",
+			"0": "Thick Fat",
+			"1": "Sap Sipper",
+			"H": "Sleepwalker",
 		},
 		"baseStats": {
 			"hp": 65,
@@ -103281,7 +103284,7 @@ for (const [id, update] of Object.entries({
 			"Normal",
 		],
 		"passives": [
-			"stickyhold",
+			"comatose",
 		],
 		"replaceAbilities": true,
 	},
@@ -107267,7 +107270,7 @@ for (const [id, update] of Object.entries({
 	},
 	"minun": {
 		"abilities": {
-			"0": "Battery",
+			"0": "Negative Circuit",
 			"1": "Lightning Rod",
 			"H": "Symbiosis",
 		},
@@ -110678,21 +110681,22 @@ for (const [id, update] of Object.entries({
 	"pincurchin": {
 		"abilities": {
 			"0": "Lightning Rod",
-			"H": "Electric Surge",
+			"1": "Electric Surge",
+			"H": "Regenerator",
 		},
 		"baseStats": {
-			"hp": 48,
+			"hp": 68,
 			"atk": 101,
 			"def": 95,
 			"spa": 91,
-			"spd": 85,
+			"spd": 95,
 			"spe": 15,
 		},
 		"types": [
 			"Electric",
 		],
 		"passives": [
-			"suctioncups",
+			"ironbarbs",
 		],
 		"replaceAbilities": true,
 	},
@@ -110821,7 +110825,7 @@ for (const [id, update] of Object.entries({
 	},
 	"plusle": {
 		"abilities": {
-			"0": "Battery",
+			"0": "Positive Circuit",
 			"1": "Lightning Rod",
 			"H": "Friend Guard",
 		},
@@ -114836,9 +114840,9 @@ for (const [id, update] of Object.entries({
 		"baseStats": {
 			"hp": 75,
 			"atk": 104,
-			"def": 68,
+			"def": 74,
 			"spa": 100,
-			"spd": 64,
+			"spd": 68,
 			"spe": 84,
 		},
 		"types": [
@@ -117161,14 +117165,14 @@ for (const [id, update] of Object.entries({
 	"spinda": {
 		"abilities": {
 			"0": "Drunken Master",
-			"1": "Tangled Feet",
+			"1": "Own Tempo",
 			"H": "Contrary",
 		},
 		"baseStats": {
-			"hp": 70,
-			"atk": 60,
+			"hp": 80,
+			"atk": 75,
 			"def": 70,
-			"spa": 60,
+			"spa": 75,
 			"spd": 70,
 			"spe": 60,
 		},
@@ -117269,9 +117273,9 @@ for (const [id, update] of Object.entries({
 			"H": "Guts",
 		},
 		"baseStats": {
-			"hp": 82,
+			"hp": 92,
 			"atk": 96,
-			"def": 51,
+			"def": 61,
 			"spa": 45,
 			"spd": 51,
 			"spe": 92,
@@ -117281,7 +117285,7 @@ for (const [id, update] of Object.entries({
 			"Flying",
 		],
 		"passives": [
-			"keeneye",
+			"windrider",
 		],
 		"replaceAbilities": true,
 	},
@@ -117292,9 +117296,9 @@ for (const [id, update] of Object.entries({
 			"H": "Guts",
 		},
 		"baseStats": {
-			"hp": 82,
+			"hp": 92,
 			"atk": 96,
-			"def": 51,
+			"def": 61,
 			"spa": 45,
 			"spd": 51,
 			"spe": 92,
@@ -117304,7 +117308,7 @@ for (const [id, update] of Object.entries({
 			"Flying",
 		],
 		"passives": [
-			"keeneye",
+			"windrider",
 		],
 		"replaceAbilities": true,
 	},
@@ -117315,9 +117319,9 @@ for (const [id, update] of Object.entries({
 			"H": "Sheer Force",
 		},
 		"baseStats": {
-			"hp": 82,
+			"hp": 92,
 			"atk": 96,
-			"def": 51,
+			"def": 61,
 			"spa": 45,
 			"spd": 51,
 			"spe": 92,
@@ -117327,7 +117331,7 @@ for (const [id, update] of Object.entries({
 			"Flying",
 		],
 		"passives": [
-			"keeneye",
+			"windrider",
 		],
 		"replaceAbilities": true,
 	},
@@ -117338,9 +117342,9 @@ for (const [id, update] of Object.entries({
 			"H": "Sheer Force",
 		},
 		"baseStats": {
-			"hp": 82,
+			"hp": 92,
 			"atk": 96,
-			"def": 51,
+			"def": 61,
 			"spa": 45,
 			"spd": 51,
 			"spe": 92,
@@ -117350,7 +117354,7 @@ for (const [id, update] of Object.entries({
 			"Flying",
 		],
 		"passives": [
-			"keeneye",
+			"windrider",
 		],
 		"replaceAbilities": true,
 	},
@@ -117631,20 +117635,22 @@ for (const [id, update] of Object.entries({
 	"stonjourner": {
 		"abilities": {
 			"0": "Power Spot",
+			"1": "Sturdy",
+			"H": "Solid Rock",
 		},
 		"baseStats": {
 			"hp": 100,
 			"atk": 125,
 			"def": 135,
 			"spa": 20,
-			"spd": 20,
+			"spd": 50,
 			"spe": 70,
 		},
 		"types": [
 			"Rock",
 		],
 		"passives": [
-			"suctioncups",
+			"rockypayload",
 		],
 		"replaceAbilities": true,
 	},
@@ -121650,7 +121656,7 @@ for (const [id, update] of Object.entries({
 	"volbeat": {
 		"abilities": {
 			"0": "Battery",
-			"1": "Swarm",
+			"1": "Signal Light",
 			"H": "Prankster",
 		},
 		"baseStats": {
@@ -131021,7 +131027,7 @@ const CUSTOM_ABILITY_DISPLAY_COMPONENTS: {[id: string]: string[]} = {
 	],
 	"starplatinum": [],
 	"drunkenmaster": [
-		"owntempo",
+		"scrappy",
 	],
 	"emergencybattery": [
 		"cheekpouch",
@@ -131051,6 +131057,19 @@ const CUSTOM_ABILITY_DISPLAY_COMPONENTS: {[id: string]: string[]} = {
 	],
 	"cursedcollection": [
 		"cursedbody",
+	],
+	"sleepwalker": [],
+	"positivecircuit": [
+		"battery",
+	],
+	"negativecircuit": [
+		"battery",
+	],
+	"signallight": [
+		"swarm",
+	],
+	"guidingbeacon": [
+		"oblivious",
 	],
 };
 // END SERVER WORKING SYNC DISPLAY COMPONENTS
@@ -135347,8 +135366,8 @@ Object.assign(CUSTOM_ABILITY_UPDATES, {
 		"name": "Crushing Venom",
 		"num": 11296,
 		"gen": 9,
-		"desc": "Strong Jaw gives biting moves 1.5x power. Once per entry, its first damaging bite against a foe applies two-turn Heal Block after HP damage. A hit absorbed by Substitute spends the use without affecting its holder; misses, protection and immunity do not spend it. Bug attacks also get STAB. Pincer Pressure: Dark, Poison, Bug or biting attacks build once per foe damaged per move. Switching banks progress. The first heals 1/16 HP. After two charges the next qualifying hit releases the effect. Lower one surviving foe’s Defense and Speed by one stage each and recover 1/8 HP. Signature move: Vise Crunch.",
-		"shortDesc": "Strong Jaw, Bug STAB and first-bite Heal Block. Pincer lowers Defense and Speed and heals 1/8 HP.",
+		"desc": "Strong Jaw gives biting moves 1.5x power. Once per entry, its first damaging bite against a foe applies two-turn Heal Block after HP damage. A hit absorbed by Substitute spends the use without affecting its holder; misses, protection and immunity do not spend it. Bug attacks also get STAB. Pincer Pressure: Dark, Poison, Bug or biting attacks build once per foe damaged per move. Switching banks progress. First charge cuts the next attack by 25%. After two charges the next qualifying hit releases the effect. Lower one surviving foe’s Defense and Speed by one stage each and recover 1/8 HP. U-turn heals the replacement instead. Signature move: Vise Crunch.",
+		"shortDesc": "Strong Jaw, Bug STAB, first-bite Heal Block. Pincer guards, then drops Def and Speed and heals 1/8.",
 		"rating": 4,
 		"flags": {},
 		"isNonstandard": null,
@@ -136176,12 +136195,10 @@ Object.assign(CUSTOM_ABILITY_UPDATES, {
 		"name": "Drunken Master",
 		"num": 34216,
 		"gen": 9,
-		"desc": "Own Tempo. Contact attacks use the higher offense. After an opposing stat drop, the next damaging hit confuses. Confused foes deal 20% less damage. Dizzy Punch becomes Stumbling Fist.",
-		"shortDesc": "Own Tempo. Adaptive contact. Foe stat drops arm confusion. Confused foes deal 20% less.",
+		"desc": "Scrappy. Contact attacks use the higher offense. After an opposing stat drop, the next damaging hit confuses. Confused foes deal 20% less damage. Dizzy Punch becomes Stumbling Fist.",
+		"shortDesc": "Scrappy. Adaptive contact. Foe stat drops arm confusion. Confused foes deal 20% less.",
 		"rating": 3,
-		"flags": {
-			"breakable": 1,
-		},
+		"flags": {},
 		"isNonstandard": null,
 	},
 	"dryskin": {
@@ -137926,6 +137943,18 @@ Object.assign(CUSTOM_ABILITY_UPDATES, {
 		"flags": {},
 		"isNonstandard": null,
 	},
+	"guidingbeacon": {
+		"name": "Guiding Beacon",
+		"num": 47626,
+		"gen": 9,
+		"desc": "Oblivious. Ally support heals 1/16 once per turn. Helping Hand clears offensive drops.",
+		"shortDesc": "Oblivious. Ally support heals 1/16 once per turn. Helping Hand clears offensive drops.",
+		"rating": 3,
+		"flags": {
+			"breakable": 1,
+		},
+		"isNonstandard": null,
+	},
 	"guidinggallop": {
 		"name": "Guiding Gallop",
 		"num": 11290,
@@ -138361,8 +138390,8 @@ Object.assign(CUSTOM_ABILITY_UPDATES, {
 		"name": "Hospitality",
 		"num": 299,
 		"gen": 9,
-		"desc": "On entry, heals each adjacent ally by 1/4 of that ally's max HP.",
-		"shortDesc": "Entry heals adjacent allies by 1/4 HP.",
+		"desc": "On entry, heals each adjacent ally by 1/4 of that ally's max HP. If no ally is adjacent, regular Meganium heals 1/8 of its own HP instead.",
+		"shortDesc": "Entry heals adjacent allies by 1/4. Base Meganium alone heals itself by 1/8.",
 		"rating": 0,
 		"flags": {},
 		"isNonstandard": null,
@@ -138810,8 +138839,8 @@ Object.assign(CUSTOM_ABILITY_UPDATES, {
 		"name": "Invigorate",
 		"num": 10144,
 		"gen": 9,
-		"desc": "Healing received by it and its allies is multiplied by 1.3. At turn end, it has a 50% chance to cure each adjacent ally's status condition.",
-		"shortDesc": "User/allies receive 1.3x healing; 50% to cure ally status each turn.",
+		"desc": "Healing received by it and its allies is multiplied by 1.3. At turn end, it has a 50% chance to cure each adjacent ally's status condition. Regular Meganium also rolls for itself.",
+		"shortDesc": "Team healing +30%. Each turn, 50% to cure each ally and regular Meganium.",
 		"rating": 3,
 		"flags": {
 			"breakable": 1,
@@ -140504,6 +140533,16 @@ Object.assign(CUSTOM_ABILITY_UPDATES, {
 		"flags": {},
 		"isNonstandard": null,
 	},
+	"negativecircuit": {
+		"name": "Negative Circuit",
+		"num": 47624,
+		"gen": 9,
+		"desc": "Battery. Once per entry, after a foe damages an ally, that ally takes 30% less from the next Electric or Steel hit. With Positive Circuit active, both take 15% less attack damage and either’s first Electric hit heals both by 1/16 once per turn. Battery applies once.",
+		"shortDesc": "Battery. After an ally is hit, it takes 30% less from the next Electric or Steel hit once per entry.",
+		"rating": 3,
+		"flags": {},
+		"isNonstandard": null,
+	},
 	"nerveparasite": {
 		"name": "Nerve Parasite",
 		"num": 12330,
@@ -141478,8 +141517,18 @@ Object.assign(CUSTOM_ABILITY_UPDATES, {
 		"name": "Pollen Engine",
 		"num": 10501,
 		"gen": 9,
-		"desc": "Doubles Speed in sun or Flower Garden stages 4-5. Once per turn, successfully hitting a foe with a powder move or damaging Grass move heals itself and adjacent allies by 1/16 max HP, or 1/8 in sunlight.",
-		"shortDesc": "Grass or powder hits heal it and its allies, more in sun.",
+		"desc": "Doubles Speed in sun or Flower Garden stages 4-5. Once per turn, successfully hitting a foe with a powder move or damaging Grass or Poison move heals itself and adjacent allies by 1/16 max HP, or 1/8 in sunlight.",
+		"shortDesc": "Grass, Poison or powder hits heal the user and allies once per turn. Sun doubles healing.",
+		"rating": 3,
+		"flags": {},
+		"isNonstandard": null,
+	},
+	"positivecircuit": {
+		"name": "Positive Circuit",
+		"num": 47623,
+		"gen": 9,
+		"desc": "Battery. Once per turn, an ally damaging a foe with an Electric move heals 1/16 HP. With Negative Circuit active, both take 15% less attack damage and either’s first Electric hit heals both once per turn. Battery applies once.",
+		"shortDesc": "Battery. An ally’s Electric hit heals it by 1/16 once per turn. Pairs with Negative Circuit.",
 		"rating": 3,
 		"flags": {},
 		"isNonstandard": null,
@@ -142570,8 +142619,8 @@ Object.assign(CUSTOM_ABILITY_UPDATES, {
 		"name": "Resonance Force",
 		"num": 10200,
 		"gen": 9,
-		"desc": "Sound-based moves used by its side gain 1.5x power. Its side is protected from allied damaging sound-based moves. Each move uses its normal offensive stat.",
-		"shortDesc": "Side sound moves gain 1.5x power; allies avoid allied damaging sound moves.",
+		"desc": "Sound power rises 50% for the user and 30% for allies. Allied sound attacks spare teammates. Only the strongest sound ability bonus applies. Sound moves keep their normal offensive stat.",
+		"shortDesc": "Sound power rises 50% for the user and 30% for allies. Allied sound attacks spare teammates.",
 		"rating": 4.5,
 		"flags": {
 			"breakable": 1,
@@ -142780,8 +142829,8 @@ Object.assign(CUSTOM_ABILITY_UPDATES, {
 		"name": "Riot Amp",
 		"num": 10133,
 		"gen": 9,
-		"desc": "Eligible Normal moves become Electric with 1.2x power. Its side's sound moves have 1.5x power and cannot damage allies; its sound moves use its higher attacking stat. Absorbs other Pokemon's Electric moves, healing 1/4 max HP instead of being hit. Heals 1/16 max HP each turn on Electric Terrain and Short-Circuit.",
-		"shortDesc": "Turns Normal moves Electric. Team sound moves gain 50% power and spare allies. Absorbs Electric.",
+		"desc": "Eligible Normal moves become Electric with 1.2x power. Sound moves gain 50% power for the user or 30% for allies (strongest sound bonus only) and cannot damage allies; its sound moves use its higher attacking stat. Absorbs other Pokemon's Electric moves, healing 1/4 max HP instead of being hit. Heals 1/16 max HP each turn on Electric Terrain and Short-Circuit.",
+		"shortDesc": "Galvanize, Volt Absorb and Resonance Force. Sound power +50% for the user, +30% for allies.",
 		"rating": 5,
 		"flags": {},
 		"isNonstandard": null,
@@ -143308,8 +143357,8 @@ Object.assign(CUSTOM_ABILITY_UPDATES, {
 		"name": "Scale Shelter",
 		"num": 11292,
 		"gen": 9,
-		"desc": "Full local Overcoat prevents powder moves, Rage Powder redirection, Effect Spore, sandstorm damage and hail damage. Opposing Pokemon cannot lower its accuracy. Self and ally accuracy changes remain possible.",
-		"shortDesc": "Overcoat; blocks opposing accuracy drops.",
+		"desc": "Full local Overcoat prevents powder moves, Rage Powder redirection, Effect Spore, sandstorm damage and hail damage. Opposing Pokemon cannot lower its accuracy. Self and ally accuracy changes remain possible. With Sticky Web known, the first enemy attack before setting it deals 25% less. Setting a fresh web heals 1/8 HP once per entry.",
+		"shortDesc": "Overcoat. Blocks accuracy drops. First hit before Sticky Web deals 25% less. Setting it heals 1/8.",
 		"rating": 4,
 		"flags": {
 			"breakable": 1,
@@ -143465,8 +143514,8 @@ Object.assign(CUSTOM_ABILITY_UPDATES, {
 		"name": "Seasonal Stride",
 		"num": 10202,
 		"gen": 9,
-		"desc": "Overcoat protects against powders, Effect Spore, hail and sandstorm damage. Only Stomp changes to the seasonal form's primary type, with no extra power bonus. At turn end, rain selects Spring, sun Summer, sand Autumn, and hail or snow Winter. Clear weather keeps the current season. Changing season carries the selected ability slot across forms.",
-		"shortDesc": "Overcoat. Stomp matches the seasonal form's primary type. Weather changes season.",
+		"desc": "Overcoat protects against powders, Effect Spore, hail and sandstorm damage. Only Stomp changes to the seasonal form's primary type, with no extra power bonus. At turn end, rain selects Spring, sun Summer, sand Autumn, and hail or snow Winter. Clear weather keeps the current season. Changing season carries the selected ability slot across forms. First change per entry only. Spring heals 1/8, Summer cures status, Autumn clears defense drops and Winter cuts the next attack by 25%.",
+		"shortDesc": "Overcoat. Weather changes form and Stomp type. First season change each entry gives a perk.",
 		"rating": 4,
 		"flags": {},
 		"isNonstandard": null,
@@ -143924,6 +143973,16 @@ Object.assign(CUSTOM_ABILITY_UPDATES, {
 		"flags": {},
 		"isNonstandard": null,
 	},
+	"signallight": {
+		"name": "Signal Light",
+		"num": 47625,
+		"gen": 9,
+		"desc": "Swarm. Bug hits lower a foe’s Sp. Atk once per turn. Tail Glow clears the user’s drops.",
+		"shortDesc": "Swarm. Bug hits lower a foe’s Sp. Atk once per turn. Tail Glow clears the user’s drops.",
+		"rating": 3,
+		"flags": {},
+		"isNonstandard": null,
+	},
 	"signaturedrive": {
 		"name": "Signature Drive",
 		"num": 33525,
@@ -144142,6 +144201,16 @@ Object.assign(CUSTOM_ABILITY_UPDATES, {
 		"desc": "Wind Rider. After successful Defog clears effects, creates five-turn Mist without shortening longer Mist. The first successful Defog each entry heals 1/8 max HP; this allowance is consumed even at full HP. Defog is not a wind move.",
 		"shortDesc": "Wind Rider; successful Defog sets Mist and first per entry heals 1/8 HP.",
 		"rating": 4,
+		"flags": {},
+		"isNonstandard": null,
+	},
+	"sleepwalker": {
+		"name": "Sleepwalker",
+		"num": 47622,
+		"gen": 9,
+		"desc": "Attacks bypass screens. A successful Rapid Spin restores 1/8 HP.",
+		"shortDesc": "Attacks bypass screens. A successful Rapid Spin restores 1/8 HP.",
+		"rating": 3,
 		"flags": {},
 		"isNonstandard": null,
 	},
@@ -144851,8 +144920,8 @@ Object.assign(CUSTOM_ABILITY_UPDATES, {
 		"name": "Static Reserve",
 		"num": 11303,
 		"gen": 9,
-		"desc": "Static: contact attackers have a 30% paralysis chance, or 60% on Electric Terrain and Short-Circuit. Once per entry, successfully causing paralysis with Static grants Charge. Failed status attempts do not spend the use.",
-		"shortDesc": "Its first successful Static paralysis each entry grants Charge.",
+		"desc": "Static: contact attackers have a 30% paralysis chance, or 60% on Electric Terrain and Short-Circuit. Once per entry, successfully causing paralysis with Static or a move grants Charge. Failed status attempts do not spend the use.",
+		"shortDesc": "Static. First paralysis caused by Static or a move each entry grants Charge.",
 		"rating": 4,
 		"flags": {},
 		"isNonstandard": null,
@@ -146134,8 +146203,8 @@ Object.assign(CUSTOM_ABILITY_UPDATES, {
 		"name": "Toxic Signature",
 		"num": 11236,
 		"gen": 9,
-		"desc": "Unnerve, including its field effects. Poison attacks dealing opposing HP damage place one Toxic Spikes layer on that side only if none exists. Damaging attacks against poisoned targets ignore accuracy and evasion stages but retain their base accuracy and other accuracy modifiers.",
-		"shortDesc": "Poison HP hits lay a first Toxic Spikes layer; ignores stages vs poisoned foes.",
+		"desc": "Unnerve, including its field effects. Poison attacks dealing opposing HP damage place one Toxic Spikes layer on that side only if none exists. Damaging attacks against poisoned targets ignore accuracy and evasion stages but retain their base accuracy and other accuracy modifiers. The first layer placed this way each entry reduces the next enemy attack by 20%.",
+		"shortDesc": "Poison hits set Toxic Spikes. First placement cuts the next attack by 20%. Unnerve.",
 		"rating": 1,
 		"flags": {},
 		"isNonstandard": null,
@@ -146213,7 +146282,7 @@ Object.assign(CUSTOM_ABILITY_UPDATES, {
 		"name": "Tremor",
 		"num": 10017,
 		"gen": 9,
-		"desc": "Allied sound attacks have 1.5× power and spare allies. Shield Dust blocks secondary effects of incoming attacks. Its damaging sound moves use its higher attacking stat and ignore screens. Dune Echo also adapts its category. Seismic Pressure counts sound attacks that damage opposing HP, once per foe per move. The first heals 1/16 max HP, the second readies the tremor, and the third removes Reflect, Light Screen and Aurora Veil from the first foe hit’s side and grants Aftershock Guard, even without screens. One guard reduces the next opposing attack that damages Flygon by 25% across all hits. Switching clears the guard and banks pressure.",
+		"desc": "Sound attacks gain 50% power for the user or 30% for allies (strongest sound bonus only) and spare allies. Shield Dust blocks secondary effects of incoming attacks. Its damaging sound moves use its higher attacking stat and ignore screens. Dune Echo also adapts its category. Seismic Pressure counts sound attacks that damage opposing HP, once per foe per move. The first heals 1/16 max HP, the second readies the tremor, and the third removes Reflect, Light Screen and Aurora Veil from the first foe hit’s side and grants Aftershock Guard, even without screens. One guard reduces the next opposing attack that damages Flygon by 25% across all hits. Switching clears the guard and banks pressure.",
 		"shortDesc": "Resonance Force + Shield Dust. Sound hits charge a screen break and a guard.",
 		"rating": 3.5,
 		"flags": {},
@@ -147323,8 +147392,8 @@ Object.assign(CUSTOM_ABILITY_UPDATES, {
 		"name": "Whiplash",
 		"num": 10396,
 		"gen": 9,
-		"desc": "Tail moves have 1.5x power. Includes Super Luck, which raises the critical-hit rate by one stage.",
-		"shortDesc": "Tail moves have 1.5x power. Super Luck raises critical-hit rate.",
+		"desc": "Tail moves have 1.5x power. Includes Super Luck, which raises the critical-hit rate by one stage. Tail moves do not make contact.",
+		"shortDesc": "Super Luck. Tail moves gain 50% power and avoid contact.",
 		"rating": 3.5,
 		"flags": {},
 		"isNonstandard": null,
@@ -179304,7 +179373,7 @@ Object.assign(CUSTOM_ABILITY_COMPONENT_OVERRIDES, {
 		"soundproof",
 	],
 	"drunkenmaster": [
-		"owntempo",
+		"scrappy",
 	],
 	"dryskin": [],
 	"dualwield": [],
@@ -179685,6 +179754,9 @@ Object.assign(CUSTOM_ABILITY_COMPONENT_OVERRIDES, {
 	"guardianpresence": [
 		"friendguard",
 		"powerspot",
+	],
+	"guidingbeacon": [
+		"oblivious",
 	],
 	"guidinggallop": [
 		"pastelveil",
@@ -180220,6 +180292,9 @@ Object.assign(CUSTOM_ABILITY_COMPONENT_OVERRIDES, {
 		"regenerator",
 	],
 	"nebuladrift": [],
+	"negativecircuit": [
+		"battery",
+	],
 	"nerveparasite": [],
 	"neuroforce": [],
 	"neurotoxin": [
@@ -180434,6 +180509,9 @@ Object.assign(CUSTOM_ABILITY_COMPONENT_OVERRIDES, {
 	],
 	"pollenengine": [
 		"chlorophyll",
+	],
+	"positivecircuit": [
+		"battery",
 	],
 	"powerconstruct": [],
 	"powerdrill": [],
@@ -180958,6 +181036,9 @@ Object.assign(CUSTOM_ABILITY_COMPONENT_OVERRIDES, {
 	"siegetusks": [
 		"moldbreaker",
 	],
+	"signallight": [
+		"swarm",
+	],
 	"signaturedrive": [],
 	"silentact": [
 		"soundproof",
@@ -181005,6 +181086,7 @@ Object.assign(CUSTOM_ABILITY_COMPONENT_OVERRIDES, {
 	"skywarden": [
 		"windrider",
 	],
+	"sleepwalker": [],
 	"slipstream": [
 		"levitate",
 		"keeneye",
@@ -182594,7 +182676,7 @@ const SERVER_ABILITY_COMPONENTS: {[id: string]: readonly string[]} = {
 		"soundproof",
 	],
 	"drunkenmaster": [
-		"owntempo",
+		"scrappy",
 	],
 	"dryskin": [],
 	"dualwield": [],
@@ -182975,6 +183057,9 @@ const SERVER_ABILITY_COMPONENTS: {[id: string]: readonly string[]} = {
 	"guardianpresence": [
 		"friendguard",
 		"powerspot",
+	],
+	"guidingbeacon": [
+		"oblivious",
 	],
 	"guidinggallop": [
 		"pastelveil",
@@ -183510,6 +183595,9 @@ const SERVER_ABILITY_COMPONENTS: {[id: string]: readonly string[]} = {
 		"regenerator",
 	],
 	"nebuladrift": [],
+	"negativecircuit": [
+		"battery",
+	],
 	"nerveparasite": [],
 	"neuroforce": [],
 	"neurotoxin": [
@@ -183724,6 +183812,9 @@ const SERVER_ABILITY_COMPONENTS: {[id: string]: readonly string[]} = {
 	],
 	"pollenengine": [
 		"chlorophyll",
+	],
+	"positivecircuit": [
+		"battery",
 	],
 	"powerconstruct": [],
 	"powerdrill": [],
@@ -184248,6 +184339,9 @@ const SERVER_ABILITY_COMPONENTS: {[id: string]: readonly string[]} = {
 	"siegetusks": [
 		"moldbreaker",
 	],
+	"signallight": [
+		"swarm",
+	],
 	"signaturedrive": [],
 	"silentact": [
 		"soundproof",
@@ -184295,6 +184389,7 @@ const SERVER_ABILITY_COMPONENTS: {[id: string]: readonly string[]} = {
 	"skywarden": [
 		"windrider",
 	],
+	"sleepwalker": [],
 	"slipstream": [
 		"levitate",
 		"keeneye",

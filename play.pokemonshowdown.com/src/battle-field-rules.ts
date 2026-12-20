@@ -4241,13 +4241,13 @@ const BattleFieldMoveRules = {
 		onBasePower(basePower, pokemon, target) {
 			if (
 				adaptiveCycle.adaptiveEnvironment(target, 'fields') &&
-				!(target.status || target.hasAbility('comatose'))
+				!(target.status || target.hasAbilityOrPassive('comatose'))
 			) {
 				return;
 			}
 			if (
 				target.status ||
-				target.hasAbility('comatose') ||
+				target.hasAbilityOrPassive('comatose') ||
 				this.field.isTerrain([
 					'corrosivemistterrain',
 					'murkwatersurfaceterrain',
@@ -4839,7 +4839,7 @@ const BattleFieldMoveRules = {
 				cursedHex ||
 				target.volatiles.kingsmark ||
 				target.status ||
-				target.hasAbility('comatose') ||
+				target.hasAbilityOrPassive('comatose') ||
 				this.field.isTerrain('infernaleclipseterrain') ||
 				(pokemon.hasAbility('hauntingpresence') &&
 					['taunt', 'encore', 'disable', 'healblock'].some(id => !!target.volatiles[id]))
@@ -4901,14 +4901,14 @@ const BattleFieldMoveRules = {
 			if (
 				adaptiveCycle.adaptiveEnvironment(target, 'fields') &&
 				!target.status &&
-				!target.hasAbility('comatose') &&
+				!target.hasAbilityOrPassive('comatose') &&
 				!pokemon.hasAbility('sinisterblaze')
 			) {
 				return move.basePower;
 			}
 			if (
 				target.status ||
-				target.hasAbility('comatose') ||
+				target.hasAbilityOrPassive('comatose') ||
 				this.field.isTerrain('hauntedterrain') ||
 				pokemon.hasAbility('sinisterblaze')
 			) {
@@ -8440,14 +8440,14 @@ const BattleFieldMoveRules = {
 			if (
 				adaptiveCycle.adaptiveEnvironment(target, 'fields') &&
 				!target.status &&
-				!target.hasAbility('comatose') &&
+				!target.hasAbilityOrPassive('comatose') &&
 				!pokemon.hasAbility('sinisterblaze')
 			) {
 				return move.basePower;
 			}
 			if (
 				target.status ||
-				target.hasAbility('comatose') ||
+				target.hasAbilityOrPassive('comatose') ||
 				this.field.isTerrain('hauntedterrain') ||
 				pokemon.hasAbility('sinisterblaze')
 			) {

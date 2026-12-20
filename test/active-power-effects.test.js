@@ -183,6 +183,17 @@ describe('Active aura and team power displays', () => {
 		own.ability = 'Steely Spirit';
 		assert.equal(power('Steel').value, fairyTaleBaseline * 2);
 	});
+	it('uses just the strongest sound bonus or Battery once per attack', () => {
+		battle.p1.active[1].ability = 'Resonance Force';
+		assert.equal(power('Dark', {sound: 1}).value, 104);
+		own.ability = 'Punk Rock';
+		assert.equal(power('Dark', {sound: 1}).value, 104);
+		own.ability = 'Tremor';
+		assert.equal(power('Dark', {sound: 1}).value, 120);
+		own.ability = 'Positive Circuit';
+		battle.p1.active[1].ability = 'Negative Circuit';
+		assert.equal(power().value, 104);
+	});
 	it('Resonance Force boosts sound moves only, once per holder', () => {
 		own.ability = 'Resonance Force'; own.passives = ['resonanceforce'];
 		assert.equal(power('Dark', {sound: 1}).value, 120);

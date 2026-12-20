@@ -44,10 +44,15 @@ describe('Wraith Procession, Infernal Parade and Moon Veil client parity', () =>
 		assert(/Soul Fire does not independently double/.test(move.desc));
 		vm.runInContext(fs.readFileSync(path.resolve(__dirname, '../play.pokemonshowdown.com/js/battle-field-rules.js'), 'utf8'), context);
 		const callback = context.BattleFieldMoveRules.infernalparade.basePowerCallback;
-		const actor = ability => ({hasAbility: input => [].concat(input).includes(ability), status: ''});
+		const actor = (ability, passive) => ({
+			hasAbility: input => [].concat(input).includes(ability),
+			hasAbilityOrPassive: input => [].concat(input).some(id => id === ability || id === passive),
+			status: '',
+		});
 		const field = {isTerrain: () => false};
 		const user = actor('soulfire'), foe = actor('noability');
 		assert.equal(callback.call({field}, user, foe, move), 65);
+		assert.equal(callback.call({field}, user, actor('sleepwalker', 'comatose'), move), 130);
 		foe.status = 'brn'; assert.equal(callback.call({field}, user, foe, move), 130); foe.status = '';
 		assert.equal(callback.call({field}, actor('sinisterblaze'), foe, move), 130);
 		assert.equal(callback.call({field: {isTerrain: () => true}}, user, foe, move), 130);

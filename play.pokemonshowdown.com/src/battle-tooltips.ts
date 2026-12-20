@@ -3095,13 +3095,6 @@ class BattleTooltips {
 				value.powerAbilityModify(1.2, 'Hydra Bond');
 			}
 		}
-		if (move.flags['sound']) {
-			value.abilityModify(1.3, "Punk Rock");
-			const tidalBoosted = value.abilityModify(1.2, 'Tidal Voice');
-			if (move.category !== 'Status') value.abilityModify(1.2, 'Venom Canticle');
-			if (move.category !== 'Status' && !tidalBoosted && !value.abilityModify(1.2, 'Dissonant Echo') &&
-				!value.abilityModify(1.2, 'Liquid Voice')) value.abilityModify(1.2, 'Storm Calling');
-		}
 		if (move.flags.slicing && move.category !== 'Status') {
 			const cold = drillField === 'coldeclipseterrain';
 			if (!drillProfile && !cold) value.abilityModify(1.5, 'Sharpness');
@@ -3167,6 +3160,17 @@ class BattleTooltips {
 			let auraBoosted = '';
 			let auraBroken = false;
 			let ownAura = false;
+			let soundFactor = 1;
+			let soundName = '';
+			let soundHolder = pokemon;
+			let batteryHolder: Pokemon | undefined;
+			const offerSound = (factor: number, name: string, holder: Pokemon) => {
+				if (factor > soundFactor || (factor === soundFactor && holder === pokemon)) {
+					soundFactor = factor;
+					soundName = name;
+					soundHolder = holder;
+				}
+			};
 			const applyPower = (factor: number, name: string, holder: Pokemon) => holder === pokemon ?
 				value.powerAbilityModify(factor, name) : value.modify(factor, name);
 			for (const active of this.battle.getAllActive()) {
@@ -3183,10 +3187,23 @@ class BattleTooltips {
 				const allied = active.side === pokemon.side || this.battle.gameType === 'multi' &&
 					active.side.n % 2 === pokemon.side.n % 2;
 				if (!allied) continue;
-				if (move.flags.sound && effects.has('resonanceforce' as ID)) applyPower(1.5, 'Resonance Force', active);
-				if (move.category === 'Special' && effects.has('battery' as ID)) {
-					const self = active === pokemon;
-					applyPower(self && this.battle.hasPseudoWeather('Electric Terrain') ? 1.95 : 1.3, 'Battery', active);
+				if (move.flags.sound) {
+					if (effects.has('resonanceforce' as ID)) offerSound(active === pokemon ? 1.5 : 1.3, 'Resonance Force', active);
+					if (active === pokemon) {
+						if (effects.has('punkrock' as ID)) {
+							offerSound(['bigtopterrain', 'caveterrain'].includes(drillField) ? 1.5 : 1.3, 'Punk Rock', active);
+						}
+						if (effects.has('echofiend' as ID)) {
+							const fields = ['caveterrain', 'volcanicterrain', 'crystalcavernterrain', 'mountainterrain', 'snowymountainterrain'];
+							offerSound(fields.includes(drillField) ? 1.5 : 1.2, 'Echo Fiend', active);
+						}
+						for (const name of ['Tidal Voice', 'Venom Canticle', 'Dissonant Echo', 'Liquid Voice', 'Storm Calling']) {
+							if (effects.has(toID(name))) offerSound(1.2, name, active);
+						}
+					}
+				}
+				if (move.category === 'Special' && effects.has('battery' as ID) && (!batteryHolder || active === pokemon)) {
+					batteryHolder = active;
 				}
 				if (active !== pokemon && effects.has('powerspot' as ID)) {
 					const boosted = ['Haunted Terrain', 'Bewitched Woods Terrain', 'Holy Terrain', 'Psychic Terrain']
@@ -3196,6 +3213,11 @@ class BattleTooltips {
 				if (moveType === 'Steel' && effects.has('steelyspirit' as ID)) {
 					applyPower(this.battle.hasPseudoWeather('Fairy Tale Terrain') ? 2 : 1.5, 'Steely Spirit', active);
 				}
+			}
+			if (soundFactor > 1) applyPower(soundFactor, soundName, soundHolder);
+			if (batteryHolder) {
+				const terrain = batteryHolder === pokemon && this.battle.hasPseudoWeather('Electric Terrain');
+				applyPower(terrain ? 1.95 : 1.3, 'Battery', batteryHolder);
 			}
 			if (auraBoosted) {
 				if (auraBroken) {
