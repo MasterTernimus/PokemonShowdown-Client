@@ -1,8 +1,8 @@
 {
-	"sourceHead": "69fe603e1d28ca3be3c99669e391c62b2b3e63fa",
+	"sourceHead": "a663feffba494cb332a0495579bc224f9610ac7b",
 	"base": "aa6cf61b68e0cc230a05bbaad3219e4f22f68d95",
-	"builtSourceFingerprint": "6b7e1ce8c8ccb5d752719ca6cb55d92ba433c3f79b35228593c56dddb086a3e7",
-	"sourceDataSHA256": "19d433e1a42a635c5b6b1e41cee3bb4e0e808c0c7278c7c623b8da94405e2358",
+	"builtSourceFingerprint": "a0d86ddbb93c408451679b38c0547331772c6d0a193af8e2816cdfed912fb90d",
+	"sourceDataSHA256": "35972e41340c055e7d852c368951e24242c98c03ec1aa5df622efe51b81c762f",
 	"files": [
 		"data/abilities.ts",
 		"data/ability-components.ts",
@@ -37,6 +37,7 @@
 		"data/signature-pressure.ts",
 		"data/species-passives.ts",
 		"data/spirit-contracts.ts",
+		"data/stat-balance-approved.ts",
 		"data/technique-families.ts",
 		"data/terrains.ts",
 		"data/text/abilities.ts",
@@ -15784,9 +15785,9 @@
 				"baseStats": {
 					"hp": 88,
 					"atk": 110,
-					"def": 60,
+					"def": 70,
 					"spa": 55,
-					"spd": 60,
+					"spd": 70,
 					"spe": 45
 				},
 				"types": [
@@ -19738,7 +19739,7 @@
 					"H": "Drizzle"
 				},
 				"baseStats": {
-					"hp": 78,
+					"hp": 86,
 					"atk": 69,
 					"def": 78,
 					"spa": 84,
@@ -19761,7 +19762,7 @@
 					"H": "Drizzle"
 				},
 				"baseStats": {
-					"hp": 78,
+					"hp": 86,
 					"atk": 69,
 					"def": 78,
 					"spa": 84,
@@ -19888,10 +19889,10 @@
 					"H": "Hydration"
 				},
 				"baseStats": {
-					"hp": 63,
+					"hp": 78,
 					"atk": 30,
 					"def": 55,
-					"spa": 40,
+					"spa": 60,
 					"spd": 65,
 					"spe": 97
 				},
@@ -20737,9 +20738,9 @@
 				"baseStats": {
 					"hp": 75,
 					"atk": 86,
-					"def": 67,
+					"def": 77,
 					"spa": 106,
-					"spd": 67,
+					"spd": 77,
 					"spe": 60
 				},
 				"types": [
@@ -24407,7 +24408,7 @@
 					"H": "Electric Surge"
 				},
 				"baseStats": {
-					"hp": 60,
+					"hp": 70,
 					"atk": 45,
 					"def": 70,
 					"spa": 45,
@@ -25025,7 +25026,7 @@
 					"atk": 110,
 					"def": 100,
 					"spa": 50,
-					"spd": 60,
+					"spd": 70,
 					"spe": 50
 				},
 				"types": [
@@ -32189,10 +32190,11 @@
 			"spidops": {
 				"abilities": {
 					"0": "Insomnia",
+					"1": "Frisk",
 					"H": "Stakeout"
 				},
 				"baseStats": {
-					"hp": 60,
+					"hp": 75,
 					"atk": 79,
 					"def": 92,
 					"spa": 52,
@@ -37731,7 +37733,7 @@
 					"H": "Hydra Bond"
 				},
 				"baseStats": {
-					"hp": 35,
+					"hp": 45,
 					"atk": 100,
 					"def": 50,
 					"spa": 50,

@@ -100713,9 +100713,9 @@ for (const [id, update] of Object.entries({
 		"baseStats": {
 			"hp": 88,
 			"atk": 110,
-			"def": 60,
+			"def": 70,
 			"spa": 55,
-			"spd": 60,
+			"spd": 70,
 			"spe": 45,
 		},
 		"types": [
@@ -104667,7 +104667,7 @@ for (const [id, update] of Object.entries({
 			"H": "Drizzle",
 		},
 		"baseStats": {
-			"hp": 78,
+			"hp": 86,
 			"atk": 69,
 			"def": 78,
 			"spa": 84,
@@ -104690,7 +104690,7 @@ for (const [id, update] of Object.entries({
 			"H": "Drizzle",
 		},
 		"baseStats": {
-			"hp": 78,
+			"hp": 86,
 			"atk": 69,
 			"def": 78,
 			"spa": 84,
@@ -104817,10 +104817,10 @@ for (const [id, update] of Object.entries({
 			"H": "Hydration",
 		},
 		"baseStats": {
-			"hp": 63,
+			"hp": 78,
 			"atk": 30,
 			"def": 55,
-			"spa": 40,
+			"spa": 60,
 			"spd": 65,
 			"spe": 97,
 		},
@@ -105666,9 +105666,9 @@ for (const [id, update] of Object.entries({
 		"baseStats": {
 			"hp": 75,
 			"atk": 86,
-			"def": 67,
+			"def": 77,
 			"spa": 106,
-			"spd": 67,
+			"spd": 77,
 			"spe": 60,
 		},
 		"types": [
@@ -109336,7 +109336,7 @@ for (const [id, update] of Object.entries({
 			"H": "Electric Surge",
 		},
 		"baseStats": {
-			"hp": 60,
+			"hp": 70,
 			"atk": 45,
 			"def": 70,
 			"spa": 45,
@@ -109954,7 +109954,7 @@ for (const [id, update] of Object.entries({
 			"atk": 110,
 			"def": 100,
 			"spa": 50,
-			"spd": 60,
+			"spd": 70,
 			"spe": 50,
 		},
 		"types": [
@@ -117118,10 +117118,11 @@ for (const [id, update] of Object.entries({
 	"spidops": {
 		"abilities": {
 			"0": "Insomnia",
+			"1": "Frisk",
 			"H": "Stakeout",
 		},
 		"baseStats": {
-			"hp": 60,
+			"hp": 75,
 			"atk": 79,
 			"def": 92,
 			"spa": 52,
@@ -122660,7 +122661,7 @@ for (const [id, update] of Object.entries({
 			"H": "Hydra Bond",
 		},
 		"baseStats": {
-			"hp": 35,
+			"hp": 45,
 			"atk": 100,
 			"def": 50,
 			"spa": 50,
