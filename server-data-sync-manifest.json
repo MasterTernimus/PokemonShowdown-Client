@@ -1,8 +1,8 @@
 {
-	"sourceHead": "5ba6dd5fe4367f515268f14150df29d6710c3b2d",
+	"sourceHead": "9bf57e75c018b33bdcbc62be4cab20485a3a9137",
 	"base": "aa6cf61b68e0cc230a05bbaad3219e4f22f68d95",
-	"builtSourceFingerprint": "b6f58668b665a22fe88b68dc64b6003ae55a11eac49a2ab79e03807c056554bf",
-	"sourceDataSHA256": "b6d12858919f05de080c26684be72e4d4d4a1182132a5d83c01c6db8b31e5d20",
+	"builtSourceFingerprint": "ae2a825900935c0e605ae995337c9d955be77bc7035e8a7ed4c10279f8676834",
+	"sourceDataSHA256": "920e4ac9d5f977d1507c3fc195978cf0d45b883a3c8347a6356bacf170b3c8bf",
 	"files": [
 		"data/abilities.ts",
 		"data/ability-components.ts",
@@ -12264,7 +12264,7 @@
 				"abilities": {
 					"0": "Levitate",
 					"1": "Hustle",
-					"H": "Corrosion"
+					"H": "Wind Rider"
 				},
 				"baseStats": {
 					"hp": 75,
@@ -14550,8 +14550,8 @@
 				"baseStats": {
 					"hp": 123,
 					"atk": 100,
-					"def": 62,
-					"spa": 97,
+					"def": 72,
+					"spa": 87,
 					"spd": 81,
 					"spe": 68
 				},
@@ -22657,9 +22657,9 @@
 				"baseStats": {
 					"hp": 58,
 					"atk": 115,
-					"def": 58,
+					"def": 65,
 					"spa": 70,
-					"spd": 58,
+					"spd": 65,
 					"spe": 107
 				},
 				"types": [
@@ -22678,9 +22678,9 @@
 				"baseStats": {
 					"hp": 58,
 					"atk": 115,
-					"def": 58,
+					"def": 65,
 					"spa": 70,
-					"spd": 58,
+					"spd": 65,
 					"spe": 107
 				},
 				"types": [
@@ -24858,6 +24858,7 @@
 			"passimian": {
 				"abilities": {
 					"0": "Receiver",
+					"1": "Rear Guard",
 					"H": "Defiant"
 				},
 				"baseStats": {

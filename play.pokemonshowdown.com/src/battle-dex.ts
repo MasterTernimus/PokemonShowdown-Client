@@ -97184,7 +97184,7 @@ for (const [id, update] of Object.entries({
 		"abilities": {
 			"0": "Levitate",
 			"1": "Hustle",
-			"H": "Corrosion",
+			"H": "Wind Rider",
 		},
 		"baseStats": {
 			"hp": 75,
@@ -99470,8 +99470,8 @@ for (const [id, update] of Object.entries({
 		"baseStats": {
 			"hp": 123,
 			"atk": 100,
-			"def": 62,
-			"spa": 97,
+			"def": 72,
+			"spa": 87,
 			"spd": 81,
 			"spe": 68,
 		},
@@ -107577,9 +107577,9 @@ for (const [id, update] of Object.entries({
 		"baseStats": {
 			"hp": 58,
 			"atk": 115,
-			"def": 58,
+			"def": 65,
 			"spa": 70,
-			"spd": 58,
+			"spd": 65,
 			"spe": 107,
 		},
 		"types": [
@@ -107598,9 +107598,9 @@ for (const [id, update] of Object.entries({
 		"baseStats": {
 			"hp": 58,
 			"atk": 115,
-			"def": 58,
+			"def": 65,
 			"spa": 70,
-			"spd": 58,
+			"spd": 65,
 			"spe": 107,
 		},
 		"types": [
@@ -109778,6 +109778,7 @@ for (const [id, update] of Object.entries({
 	"passimian": {
 		"abilities": {
 			"0": "Receiver",
+			"1": "Rear Guard",
 			"H": "Defiant",
 		},
 		"baseStats": {

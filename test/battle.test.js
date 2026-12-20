@@ -672,7 +672,7 @@ describe('Team Builder sprites', () => {
 	});
 
 	it('syncs the updated Flapple and Cetitan abilities', () => {
-		assert.deepEqual(Dex.species.get('Flapple').abilities, {0: 'Levitate', 1: 'Hustle', H: 'Corrosion'});
+		assert.deepEqual(Dex.species.get('Flapple').abilities, {0: 'Levitate', 1: 'Hustle', H: 'Wind Rider'});
 		assert.deepEqual(Dex.species.get('Cetitan').abilities, {0: 'Slush Rush', 1: 'Water Absorb', H: 'Glacial Mass'});
 	});
 
