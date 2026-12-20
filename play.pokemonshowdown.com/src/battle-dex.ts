@@ -95396,7 +95396,7 @@ for (const [id, update] of Object.entries({
 	},
 	"dugtrioalola": {
 		"abilities": {
-			"0": "Sand Veil",
+			"0": "Sturdy",
 			"1": "Tangling Hair",
 			"H": "Sand Force",
 		},
@@ -109272,7 +109272,7 @@ for (const [id, update] of Object.entries({
 		"abilities": {
 			"0": "Sturdy",
 			"1": "Filter",
-			"H": "Sand Veil",
+			"H": "Sand Spit",
 		},
 		"baseStats": {
 			"hp": 70,
@@ -112075,7 +112075,7 @@ for (const [id, update] of Object.entries({
 			"H": "Intimidate",
 		},
 		"baseStats": {
-			"hp": 65,
+			"hp": 75,
 			"atk": 95,
 			"def": 85,
 			"spa": 55,
@@ -145671,8 +145671,8 @@ Object.assign(CUSTOM_ABILITY_UPDATES, {
 		"name": "Tap Tempo",
 		"num": 11476,
 		"gen": 9,
-		"desc": "Own Tempo. After an Ice- or Psychic-type attack damages an opponent, attempts to lower that opponent's Speed by one stage with 30% probability, once per whole move. Does not trigger on allies or Substitute-only damage.",
-		"shortDesc": "Own Tempo; damaging Ice/Psychic attacks have one 30% Speed-drop roll.",
+		"desc": "Own Tempo. Once per entry, after the first Ice or Psychic attack that damages a foe, lower one surviving target's Speed by one stage. Hits on allies and Substitutes do not count.",
+		"shortDesc": "Own Tempo. First Ice or Psychic hit per entry lowers one foe’s Speed by 1.",
 		"rating": 4,
 		"flags": {
 			"breakable": 1,

@@ -1,8 +1,8 @@
 {
-	"sourceHead": "9bf57e75c018b33bdcbc62be4cab20485a3a9137",
+	"sourceHead": "dd17e30d7d85adc7c738589ca79e32714218eb0b",
 	"base": "aa6cf61b68e0cc230a05bbaad3219e4f22f68d95",
-	"builtSourceFingerprint": "ae2a825900935c0e605ae995337c9d955be77bc7035e8a7ed4c10279f8676834",
-	"sourceDataSHA256": "920e4ac9d5f977d1507c3fc195978cf0d45b883a3c8347a6356bacf170b3c8bf",
+	"builtSourceFingerprint": "1b5d87e3e03ae82b7f54d100ab7244f7d7bcedd3356d6675d0e8a62cfcdbe028",
+	"sourceDataSHA256": "a056d1956a9d8008e60eb307c6cc3ec95dc98204dc720dd08f5087a2bc2d9bf1",
 	"files": [
 		"data/abilities.ts",
 		"data/ability-components.ts",
@@ -23,6 +23,7 @@
 		"data/divine-favor.ts",
 		"data/draft-support.ts",
 		"data/echo-abilities.ts",
+		"data/fairy-eclipse-approved.ts",
 		"data/field-guide.ts",
 		"data/flygon-meowstic-abilities.ts",
 		"data/illusion-split.ts",
@@ -10476,7 +10477,7 @@
 			},
 			"dugtrioalola": {
 				"abilities": {
-					"0": "Sand Veil",
+					"0": "Sturdy",
 					"1": "Tangling Hair",
 					"H": "Sand Force"
 				},
@@ -24352,7 +24353,7 @@
 				"abilities": {
 					"0": "Sturdy",
 					"1": "Filter",
-					"H": "Sand Veil"
+					"H": "Sand Spit"
 				},
 				"baseStats": {
 					"hp": 70,
@@ -27155,7 +27156,7 @@
 					"H": "Intimidate"
 				},
 				"baseStats": {
-					"hp": 65,
+					"hp": 75,
 					"atk": 95,
 					"def": 85,
 					"spa": 55,
@@ -51557,8 +51558,8 @@
 				"name": "Tap Tempo",
 				"num": 11476,
 				"gen": 9,
-				"desc": "Own Tempo. After an Ice- or Psychic-type attack damages an opponent, attempts to lower that opponent's Speed by one stage with 30% probability, once per whole move. Does not trigger on allies or Substitute-only damage.",
-				"shortDesc": "Own Tempo; damaging Ice/Psychic attacks have one 30% Speed-drop roll.",
+				"desc": "Own Tempo. Once per entry, after the first Ice or Psychic attack that damages a foe, lower one surviving target's Speed by one stage. Hits on allies and Substitutes do not count.",
+				"shortDesc": "Own Tempo. First Ice or Psychic hit per entry lowers one foe’s Speed by 1.",
 				"rating": 4,
 				"flags": {
 					"breakable": 1
