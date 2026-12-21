@@ -1,8 +1,8 @@
 {
-	"sourceHead": "b378a8e758552b09619a2933840d2defd9fad786",
+	"sourceHead": "d68e9d35f12eba1bf764fa9a4d7cdb5861f81a7b",
 	"base": "aa6cf61b68e0cc230a05bbaad3219e4f22f68d95",
-	"builtSourceFingerprint": "2b3a535549a551415adf135c07ace4a6644166ec1e7dec88463efb5da2dc9649",
-	"sourceDataSHA256": "d7fc6d2270debab49b4a823aaf04a6679a9d03be325c27939949424f32b499d4",
+	"builtSourceFingerprint": "0e3af0ca2f18069440a42cc526d9616cac0f90fe264a3fb5405157e0523a4bec",
+	"sourceDataSHA256": "b548cab60df1eadb4c9330045d21bfff50617d9ffa2b3b1fc56a77e986f4ef71",
 	"files": [
 		"data/abilities.ts",
 		"data/ability-components.ts",
@@ -51,6 +51,7 @@
 		"data/rival-support-descriptions.ts",
 		"data/roster-expansion-wave2.ts",
 		"data/rulesets.ts",
+		"data/sand-dream-descriptions.ts",
 		"data/signature-pressure.ts",
 		"data/species-passives.ts",
 		"data/spirit-contracts.ts",
@@ -4429,20 +4430,23 @@
 			"bayleef": {
 				"abilities": {
 					"0": "Overgrow",
-					"H": "Invigorate"
+					"H": "Invigorate",
+					"S": "False Memories"
 				},
 				"baseStats": {
-					"hp": 60,
+					"hp": 75,
 					"atk": 62,
 					"def": 80,
 					"spa": 63,
-					"spd": 80,
+					"spd": 90,
 					"spe": 60
 				},
 				"types": [
 					"Grass"
 				],
-				"passives": [],
+				"passives": [
+					"aromaveil"
+				],
 				"replaceAbilities": true
 			},
 			"beartic": {
@@ -6996,9 +7000,7 @@
 				"abilities": {
 					"0": "Temple Chime",
 					"1": "Restorative Chime",
-					"H": "Dissonant Chime",
-					"S": "Empty Library",
-					"E": "False Memories"
+					"H": "Dissonant Chime"
 				},
 				"baseStats": {
 					"hp": 75,
@@ -9339,20 +9341,23 @@
 			"dewott": {
 				"abilities": {
 					"0": "Torrent",
-					"H": "Shell Armor"
+					"H": "Shell Armor",
+					"S": "Bloodstained Smile"
 				},
 				"baseStats": {
 					"hp": 75,
-					"atk": 75,
+					"atk": 90,
 					"def": 60,
 					"spa": 83,
 					"spd": 60,
-					"spe": 60
+					"spe": 70
 				},
 				"types": [
 					"Water"
 				],
-				"passives": [],
+				"passives": [
+					"hypercutter"
+				],
 				"replaceAbilities": true
 			},
 			"dewpider": {
@@ -11887,11 +11892,9 @@
 			},
 			"farfetchd": {
 				"abilities": {
-					"0": "Sharpness",
-					"1": "Inner Focus",
-					"H": "Defiant",
-					"S": "Hollow Hero",
-					"E": "Azure Flash"
+					"0": "Hollow Hero",
+					"1": "Azure Flash",
+					"H": "Clean Sweep"
 				},
 				"baseStats": {
 					"hp": 77,
@@ -11899,14 +11902,14 @@
 					"def": 65,
 					"spa": 58,
 					"spd": 72,
-					"spe": 65
+					"spe": 80
 				},
 				"types": [
 					"Normal",
 					"Flying"
 				],
 				"passives": [
-					"hypercutter"
+					"leekguard"
 				],
 				"replaceAbilities": true
 			},
@@ -15724,16 +15727,18 @@
 				},
 				"baseStats": {
 					"hp": 50,
-					"atk": 65,
+					"atk": 85,
 					"def": 45,
 					"spa": 85,
 					"spd": 65,
-					"spe": 95
+					"spe": 105
 				},
 				"types": [
 					"Grass"
 				],
-				"passives": [],
+				"passives": [
+					"limber"
+				],
 				"replaceAbilities": true
 			},
 			"growlithe": {
@@ -17891,7 +17896,8 @@
 				"abilities": {
 					"0": "Synchronize",
 					"1": "Inner Focus",
-					"H": "Magic Guard"
+					"H": "Magic Guard",
+					"S": "Empty Library"
 				},
 				"baseStats": {
 					"hp": 40,
@@ -19325,8 +19331,7 @@
 					"0": "Prankster",
 					"1": "Pickpocket",
 					"H": "Alley Ambush",
-					"S": "Final Cut",
-					"E": "Bloodstained Smile"
+					"S": "Final Cut"
 				},
 				"baseStats": {
 					"hp": 70,
@@ -19907,8 +19912,7 @@
 					"0": "Lunar Idol",
 					"1": "Gravity Well",
 					"H": "Shadow Shield",
-					"S": "Witch's Counsel",
-					"E": "Predestined End"
+					"S": "Predestined End"
 				},
 				"baseStats": {
 					"hp": 93,
@@ -32215,7 +32219,8 @@
 				"abilities": {
 					"0": "Solar Idol",
 					"1": "Gravity Well",
-					"H": "Full Metal Body"
+					"H": "Full Metal Body",
+					"S": "Witch's Counsel"
 				},
 				"baseStats": {
 					"hp": 93,
@@ -36318,11 +36323,11 @@
 				},
 				"baseStats": {
 					"hp": 80,
-					"atk": 80,
+					"atk": 95,
 					"def": 80,
 					"spa": 55,
 					"spd": 55,
-					"spe": 90
+					"spe": 95
 				},
 				"types": [
 					"Normal"
@@ -37250,17 +37255,19 @@
 					"H": "Rain Dish"
 				},
 				"baseStats": {
-					"hp": 59,
+					"hp": 70,
 					"atk": 63,
 					"def": 80,
-					"spa": 65,
+					"spa": 75,
 					"spd": 80,
 					"spe": 58
 				},
 				"types": [
 					"Water"
 				],
-				"passives": [],
+				"passives": [
+					"hydration"
+				],
 				"replaceAbilities": true
 			},
 			"watchog": {
@@ -40807,6 +40814,16 @@
 				"desc": "Flame Body and Swarm, including their field effects. Prevents externally inflicted accuracy-stage drops; self-inflicted accuracy costs still apply.",
 				"shortDesc": "Flame Body and Swarm, including their field effects.",
 				"rating": 2,
+				"flags": {},
+				"isNonstandard": null
+			},
+			"cleansweep": {
+				"name": "Clean Sweep",
+				"num": 47628,
+				"gen": 9,
+				"desc": "Once per entry, landing a critical hit on a foe clears entry hazards from your side and raises Speed by one stage.",
+				"shortDesc": "First critical hit on a foe per entry clears allied hazards and raises Speed by 1.",
+				"rating": 3,
 				"flags": {},
 				"isNonstandard": null
 			},
@@ -45319,6 +45336,16 @@
 				"gen": 9,
 				"desc": "Once per entry, a successful Splash switches the user out if it can switch.",
 				"shortDesc": "Once per entry, Splash switches the user out if it can switch.",
+				"rating": 4,
+				"flags": {},
+				"isNonstandard": null
+			},
+			"leekguard": {
+				"name": "Leek Guard",
+				"num": 47627,
+				"gen": 9,
+				"desc": "Boosts Defense and Sp. Def by 50% without requiring a held item. Does not stack with Eviolite.",
+				"shortDesc": "Defense and Sp. Def are 1.5×. Does not stack with Eviolite.",
 				"rating": 4,
 				"flags": {},
 				"isNonstandard": null
@@ -90634,6 +90661,7 @@
 				"flamebody",
 				"swarm"
 			],
+			"cleansweep": [],
 			"clearbellecho": [],
 			"clearbody": [],
 			"climatereserve": [],
@@ -91599,6 +91627,7 @@
 			],
 			"leafguard": [],
 			"leapoffaith": [],
+			"leekguard": [],
 			"leviathanwake": [],
 			"levitate": [],
 			"libero": [],
@@ -96583,6 +96612,8 @@
 			"tripwirekick": [
 				"hydrabond"
 			],
+			"leekguard": [],
+			"cleansweep": [],
 			"restlessdrive": [],
 			"shogunstance": [],
 			"duskpoise": [],
@@ -98328,7 +98359,7 @@
 				"base": "infernalparade",
 				"move": "lanternwake"
 			},
-			"chimecho": {
+			"bayleef": {
 				"ability": "falsememories",
 				"base": "healpulse",
 				"move": "mercysdebt"
@@ -98428,7 +98459,7 @@
 				"base": "nightslash",
 				"move": "crimsoncarve"
 			},
-			"liepard": {
+			"dewott": {
 				"ability": "bloodstainedsmile",
 				"base": "nightslash",
 				"move": "crimsoncarve"

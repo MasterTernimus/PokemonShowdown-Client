@@ -1914,7 +1914,8 @@ class BattleTooltips {
 					// Pokemon with Hisui evolutions
 					evoSpecies.isNonstandard === "Unobtainable";
 		});
-		if ((item === 'eviolite' && (isNFE || this.battle.dex.species.get(serverPokemon.speciesForme).id === 'dipplin')) ||
+		if (fieldAbilityEffects.has(toID('leekguard')) ||
+			(item === 'eviolite' && (isNFE || this.battle.dex.species.get(serverPokemon.speciesForme).id === 'dipplin')) ||
 			(item === 'eeviumz' && eeviumZBoostsDefenses(serverPokemon.speciesForme,
 				clientPokemon?.getSpeciesForme(serverPokemon) || serverPokemon.speciesForme))) {
 			stats.def = Math.floor(stats.def * 1.5);

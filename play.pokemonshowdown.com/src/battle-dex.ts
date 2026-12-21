@@ -89344,19 +89344,22 @@ for (const [id, update] of Object.entries({
 		"abilities": {
 			"0": "Overgrow",
 			"H": "Invigorate",
+			"S": "False Memories",
 		},
 		"baseStats": {
-			"hp": 60,
+			"hp": 75,
 			"atk": 62,
 			"def": 80,
 			"spa": 63,
-			"spd": 80,
+			"spd": 90,
 			"spe": 60,
 		},
 		"types": [
 			"Grass",
 		],
-		"passives": [],
+		"passives": [
+			"aromaveil",
+		],
 		"replaceAbilities": true,
 	},
 	"beartic": {
@@ -91911,8 +91914,6 @@ for (const [id, update] of Object.entries({
 			"0": "Temple Chime",
 			"1": "Restorative Chime",
 			"H": "Dissonant Chime",
-			"S": "Empty Library",
-			"E": "False Memories",
 		},
 		"baseStats": {
 			"hp": 75,
@@ -94254,19 +94255,22 @@ for (const [id, update] of Object.entries({
 		"abilities": {
 			"0": "Torrent",
 			"H": "Shell Armor",
+			"S": "Bloodstained Smile",
 		},
 		"baseStats": {
 			"hp": 75,
-			"atk": 75,
+			"atk": 90,
 			"def": 60,
 			"spa": 83,
 			"spd": 60,
-			"spe": 60,
+			"spe": 70,
 		},
 		"types": [
 			"Water",
 		],
-		"passives": [],
+		"passives": [
+			"hypercutter",
+		],
 		"replaceAbilities": true,
 	},
 	"dewpider": {
@@ -96801,11 +96805,9 @@ for (const [id, update] of Object.entries({
 	},
 	"farfetchd": {
 		"abilities": {
-			"0": "Sharpness",
-			"1": "Inner Focus",
-			"H": "Defiant",
-			"S": "Hollow Hero",
-			"E": "Azure Flash",
+			"0": "Hollow Hero",
+			"1": "Azure Flash",
+			"H": "Clean Sweep",
 		},
 		"baseStats": {
 			"hp": 77,
@@ -96813,14 +96815,14 @@ for (const [id, update] of Object.entries({
 			"def": 65,
 			"spa": 58,
 			"spd": 72,
-			"spe": 65,
+			"spe": 80,
 		},
 		"types": [
 			"Normal",
 			"Flying",
 		],
 		"passives": [
-			"hypercutter",
+			"leekguard",
 		],
 		"replaceAbilities": true,
 	},
@@ -100638,16 +100640,18 @@ for (const [id, update] of Object.entries({
 		},
 		"baseStats": {
 			"hp": 50,
-			"atk": 65,
+			"atk": 85,
 			"def": 45,
 			"spa": 85,
 			"spd": 65,
-			"spe": 95,
+			"spe": 105,
 		},
 		"types": [
 			"Grass",
 		],
-		"passives": [],
+		"passives": [
+			"limber",
+		],
 		"replaceAbilities": true,
 	},
 	"growlithe": {
@@ -102806,6 +102810,7 @@ for (const [id, update] of Object.entries({
 			"0": "Synchronize",
 			"1": "Inner Focus",
 			"H": "Magic Guard",
+			"S": "Empty Library",
 		},
 		"baseStats": {
 			"hp": 40,
@@ -104240,7 +104245,6 @@ for (const [id, update] of Object.entries({
 			"1": "Pickpocket",
 			"H": "Alley Ambush",
 			"S": "Final Cut",
-			"E": "Bloodstained Smile",
 		},
 		"baseStats": {
 			"hp": 70,
@@ -104821,8 +104825,7 @@ for (const [id, update] of Object.entries({
 			"0": "Lunar Idol",
 			"1": "Gravity Well",
 			"H": "Shadow Shield",
-			"S": "Witch's Counsel",
-			"E": "Predestined End",
+			"S": "Predestined End",
 		},
 		"baseStats": {
 			"hp": 93,
@@ -117130,6 +117133,7 @@ for (const [id, update] of Object.entries({
 			"0": "Solar Idol",
 			"1": "Gravity Well",
 			"H": "Full Metal Body",
+			"S": "Witch's Counsel",
 		},
 		"baseStats": {
 			"hp": 93,
@@ -121232,11 +121236,11 @@ for (const [id, update] of Object.entries({
 		},
 		"baseStats": {
 			"hp": 80,
-			"atk": 80,
+			"atk": 95,
 			"def": 80,
 			"spa": 55,
 			"spd": 55,
-			"spe": 90,
+			"spe": 95,
 		},
 		"types": [
 			"Normal",
@@ -122164,17 +122168,19 @@ for (const [id, update] of Object.entries({
 			"H": "Rain Dish",
 		},
 		"baseStats": {
-			"hp": 59,
+			"hp": 70,
 			"atk": 63,
 			"def": 80,
-			"spa": 65,
+			"spa": 75,
 			"spd": 80,
 			"spe": 58,
 		},
 		"types": [
 			"Water",
 		],
-		"passives": [],
+		"passives": [
+			"hydration",
+		],
 		"replaceAbilities": true,
 	},
 	"watchog": {
@@ -131033,6 +131039,8 @@ const CUSTOM_ABILITY_DISPLAY_COMPONENTS: {[id: string]: string[]} = {
 	"tripwirekick": [
 		"hydrabond",
 	],
+	"leekguard": [],
+	"cleansweep": [],
 	"restlessdrive": [],
 	"shogunstance": [],
 	"duskpoise": [],
@@ -134911,6 +134919,16 @@ Object.assign(CUSTOM_ABILITY_UPDATES, {
 		"desc": "Flame Body and Swarm, including their field effects. Prevents externally inflicted accuracy-stage drops; self-inflicted accuracy costs still apply.",
 		"shortDesc": "Flame Body and Swarm, including their field effects.",
 		"rating": 2,
+		"flags": {},
+		"isNonstandard": null,
+	},
+	"cleansweep": {
+		"name": "Clean Sweep",
+		"num": 47628,
+		"gen": 9,
+		"desc": "Once per entry, landing a critical hit on a foe clears entry hazards from your side and raises Speed by one stage.",
+		"shortDesc": "First critical hit on a foe per entry clears allied hazards and raises Speed by 1.",
+		"rating": 3,
 		"flags": {},
 		"isNonstandard": null,
 	},
@@ -139423,6 +139441,16 @@ Object.assign(CUSTOM_ABILITY_UPDATES, {
 		"gen": 9,
 		"desc": "Once per entry, a successful Splash switches the user out if it can switch.",
 		"shortDesc": "Once per entry, Splash switches the user out if it can switch.",
+		"rating": 4,
+		"flags": {},
+		"isNonstandard": null,
+	},
+	"leekguard": {
+		"name": "Leek Guard",
+		"num": 47627,
+		"gen": 9,
+		"desc": "Boosts Defense and Sp. Def by 50% without requiring a held item. Does not stack with Eviolite.",
+		"shortDesc": "Defense and Sp. Def are 1.5×. Does not stack with Eviolite.",
 		"rating": 4,
 		"flags": {},
 		"isNonstandard": null,
@@ -179225,6 +179253,7 @@ Object.assign(CUSTOM_ABILITY_COMPONENT_OVERRIDES, {
 		"flamebody",
 		"swarm",
 	],
+	"cleansweep": [],
 	"clearbellecho": [],
 	"clearbody": [],
 	"climatereserve": [],
@@ -180190,6 +180219,7 @@ Object.assign(CUSTOM_ABILITY_COMPONENT_OVERRIDES, {
 	],
 	"leafguard": [],
 	"leapoffaith": [],
+	"leekguard": [],
 	"leviathanwake": [],
 	"levitate": [],
 	"libero": [],
@@ -182527,6 +182557,7 @@ const SERVER_ABILITY_COMPONENTS: {[id: string]: readonly string[]} = {
 		"flamebody",
 		"swarm",
 	],
+	"cleansweep": [],
 	"clearbellecho": [],
 	"clearbody": [],
 	"climatereserve": [],
@@ -183492,6 +183523,7 @@ const SERVER_ABILITY_COMPONENTS: {[id: string]: readonly string[]} = {
 	],
 	"leafguard": [],
 	"leapoffaith": [],
+	"leekguard": [],
 	"leviathanwake": [],
 	"levitate": [],
 	"libero": [],
@@ -207265,7 +207297,7 @@ const STANCE_MOVE_ROUTES: Record<string, {ability: string, base: string, move: s
 		"base": "infernalparade",
 		"move": "lanternwake",
 	},
-	"chimecho": {
+	"bayleef": {
 		"ability": "falsememories",
 		"base": "healpulse",
 		"move": "mercysdebt",
@@ -207365,7 +207397,7 @@ const STANCE_MOVE_ROUTES: Record<string, {ability: string, base: string, move: s
 		"base": "nightslash",
 		"move": "crimsoncarve",
 	},
-	"liepard": {
+	"dewott": {
 		"ability": "bloodstainedsmile",
 		"base": "nightslash",
 		"move": "crimsoncarve",

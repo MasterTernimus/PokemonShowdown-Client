@@ -23,6 +23,15 @@ describe('Passive tooltip calculations', () => {
   delete p.volatiles.gastroacid; p.ability = own.ability = own.baseAbility = 'Compound Eyes'; assert.equal(accuracy(), 91);
   own.passives = []; p.volatiles.gastroacid = ['gastroacid']; assert.equal(accuracy(), 70);
  });
+ it('shows Leek Guard on Kanto Farfetchd with or without its Leek', () => {
+  own.speciesForme = p.speciesForme = 'Farfetchd';
+  own.ability = own.baseAbility = p.ability = 'Clean Sweep';
+  for (const item of ['', 'leek', 'eviolite']) {
+   own.item = item;
+   const stats = tips.calculateModifiedStats(p, own);
+   assert.deepEqual([stats.def, stats.spd], [150, 150]);
+  }
+ });
  for (const [species, ability, passive, weather, field] of [
   ['Sandslash', 'Broken Sanctuary', 'sandrush', 'sandstorm', 'Desert Terrain'],
   ['Sandslash-Alola', 'Frozen Devotion', 'slushrush', 'hail', 'Icy Terrain'],
