@@ -1,8 +1,8 @@
 {
-	"sourceHead": "665015e91708642886d8755a6c251252244caaaa",
+	"sourceHead": "355848a4556b3d1b0872225039f8bc8cf8c13c15",
 	"base": "aa6cf61b68e0cc230a05bbaad3219e4f22f68d95",
-	"builtSourceFingerprint": "ae7358379c39fe2c54c0f495780a23fd1b9cc273be502d1146d2762e03fca708",
-	"sourceDataSHA256": "0a571b7582564ea6ae82f33c5855f30b6725fdd0b950286296db5131800ab2b9",
+	"builtSourceFingerprint": "894add5b144da338f8c702558c2e16593f64fc764355852b2123bcbb185da5db",
+	"sourceDataSHA256": "4940847b7c68f111a0383ed3bf284ddea1460c1597f497f3da9d004b468f9210",
 	"files": [
 		"data/abilities.ts",
 		"data/ability-components.ts",
@@ -29085,8 +29085,8 @@
 				"abilities": {
 					"0": "Dune Claws",
 					"1": "Sturdy",
-					"H": "Sand Force",
-					"S": "Broken Sanctuary"
+					"H": "Broken Sanctuary",
+					"S": "Sand Force"
 				},
 				"baseStats": {
 					"hp": 85,
@@ -29109,8 +29109,8 @@
 				"abilities": {
 					"0": "Glacier Claws",
 					"1": "Heatproof",
-					"H": "Battle Armor",
-					"S": "Frozen Devotion"
+					"H": "Frozen Devotion",
+					"S": "Battle Armor"
 				},
 				"baseStats": {
 					"hp": 85,
@@ -29133,8 +29133,8 @@
 				"abilities": {
 					"0": "Dune Claws",
 					"1": "Sturdy",
-					"H": "Sand Force",
-					"S": "Broken Sanctuary"
+					"H": "Broken Sanctuary",
+					"S": "Sand Force"
 				},
 				"baseStats": {
 					"hp": 85,
@@ -29157,8 +29157,8 @@
 				"abilities": {
 					"0": "Dune Claws",
 					"1": "Sturdy",
-					"H": "Sand Force",
-					"S": "Broken Sanctuary"
+					"H": "Broken Sanctuary",
+					"S": "Sand Force"
 				},
 				"baseStats": {
 					"hp": 85,

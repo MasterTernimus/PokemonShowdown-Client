@@ -113999,8 +113999,8 @@ for (const [id, update] of Object.entries({
 		"abilities": {
 			"0": "Dune Claws",
 			"1": "Sturdy",
-			"H": "Sand Force",
-			"S": "Broken Sanctuary",
+			"H": "Broken Sanctuary",
+			"S": "Sand Force",
 		},
 		"baseStats": {
 			"hp": 85,
@@ -114023,8 +114023,8 @@ for (const [id, update] of Object.entries({
 		"abilities": {
 			"0": "Glacier Claws",
 			"1": "Heatproof",
-			"H": "Battle Armor",
-			"S": "Frozen Devotion",
+			"H": "Frozen Devotion",
+			"S": "Battle Armor",
 		},
 		"baseStats": {
 			"hp": 85,
@@ -114047,8 +114047,8 @@ for (const [id, update] of Object.entries({
 		"abilities": {
 			"0": "Dune Claws",
 			"1": "Sturdy",
-			"H": "Sand Force",
-			"S": "Broken Sanctuary",
+			"H": "Broken Sanctuary",
+			"S": "Sand Force",
 		},
 		"baseStats": {
 			"hp": 85,
@@ -114071,8 +114071,8 @@ for (const [id, update] of Object.entries({
 		"abilities": {
 			"0": "Dune Claws",
 			"1": "Sturdy",
-			"H": "Sand Force",
-			"S": "Broken Sanctuary",
+			"H": "Broken Sanctuary",
+			"S": "Sand Force",
 		},
 		"baseStats": {
 			"hp": 85,

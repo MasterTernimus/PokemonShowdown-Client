@@ -20,6 +20,10 @@ describe('Approved event, Relic Armor and Pulse client parity', () => {
     it('shows each non-Mega family option once in its assigned section', () => {
         const roles = new Set([...teamFamilies.values()].flatMap(family => [...family.abilities]));
         const promoted = {
+            sandslash: {brokensanctuary: 'H'},
+            sandslashalt: {brokensanctuary: 'H'},
+            sandslashreborn: {brokensanctuary: 'H'},
+            sandslashalola: {frozendevotion: 'H'},
             thievul: {witchbeasttamer: '0', colourlessking: '1'},
             noctowl: {witchscounsel: 'H'},
             wyrdeer: {limitless: 'H'},
