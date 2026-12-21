@@ -252,7 +252,14 @@ describe('Partner Pressure previews and badges', () => {
 		assert.equal(dex.species.get('hatterene').abilities.H, 'Tinted Lens');
 		assert.equal(dex.species.get('hypno').abilities.S, "Witch's Counsel");
 		for (const name of ['swalot', 'salazzle', 'hatterene']) assert(!dex.species.get(name).abilities.S);
-		for (const name of ['silentreprisal', 'bewitchingmajesty']) {
+		assert.equal(dex.species.get('hatterene').abilities[1], 'Mourning Mist');
+		assert(dex.getAbilityEffects('bewitchingmajesty').has('queenlymajesty'));
+		for (const name of ['mourningmist', 'bewitchingmajesty']) {
+			assert.match(dex.abilities.get(name).desc, /Misty Aura/);
+			assert(!dex.getAbilityEffects(name).has('misalignedstars'));
+			assert(!dex.getAbilityEffects(name).has('sharedanguish'));
+		}
+		for (const name of ['silentreprisal']) {
 			assert(dex.getAbilityEffects(name).has('misalignedstars'));
 			assert(dex.getAbilityEffects(name).has('sharedanguish'));
 			assert(!dex.getAbilityEffects(name).has('soundproof'));

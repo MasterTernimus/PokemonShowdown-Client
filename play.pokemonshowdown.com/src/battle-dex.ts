@@ -22995,6 +22995,7 @@ const SPRITE_ASSET_DIMENSIONS: {[path: string]: number[]} = {
 	"gen5/magby.png": [96, 96],
 	"gen5/magcargo.png": [96, 96],
 	"gen5/magearna-mega.png": [164, 152],
+	"gen5/magearna-megaz.png": [166, 184],
 	"gen5/magearna-original.png": [96, 96],
 	"gen5/magearna-pokeball.png": [96, 96],
 	"gen5/magearna.png": [90, 128],
@@ -24926,6 +24927,7 @@ const SPRITE_ASSET_DIMENSIONS: {[path: string]: number[]} = {
 	"gen5-shiny/magby.png": [96, 96],
 	"gen5-shiny/magcargo.png": [96, 96],
 	"gen5-shiny/magearna-mega.png": [164, 152],
+	"gen5-shiny/magearna-megaz.png": [166, 184],
 	"gen5-shiny/magearna-original.png": [96, 96],
 	"gen5-shiny/magearna-pokeball.png": [96, 96],
 	"gen5-shiny/magearna.png": [90, 128],
@@ -26817,6 +26819,7 @@ const SPRITE_ASSET_DIMENSIONS: {[path: string]: number[]} = {
 	"gen5-back/magby.png": [96, 96],
 	"gen5-back/magcargo.png": [96, 96],
 	"gen5-back/magearna-mega.png": [190, 148],
+	"gen5-back/magearna-megaz.png": [134, 182],
 	"gen5-back/magearna-original.png": [96, 96],
 	"gen5-back/magearna-pokeball.png": [96, 96],
 	"gen5-back/magearna.png": [82, 128],
@@ -28714,6 +28717,7 @@ const SPRITE_ASSET_DIMENSIONS: {[path: string]: number[]} = {
 	"gen5-back-shiny/magby.png": [96, 96],
 	"gen5-back-shiny/magcargo.png": [96, 96],
 	"gen5-back-shiny/magearna-mega.png": [190, 148],
+	"gen5-back-shiny/magearna-megaz.png": [134, 182],
 	"gen5-back-shiny/magearna-original.png": [96, 96],
 	"gen5-back-shiny/magearna-pokeball.png": [96, 96],
 	"gen5-back-shiny/magearna.png": [82, 128],
@@ -44547,6 +44551,7 @@ const SPRITE_IMAGE_METRICS: {[path: string]: number[]} = {
 	"gen5/magby.png": [96, 96, 34, 28, 29, 39, 1],
 	"gen5/magcargo.png": [96, 96, 23, 20, 50, 56, 1],
 	"gen5/magearna-mega.png": [164, 152, 0, 0, 164, 152, 2],
+	"gen5/magearna-megaz.png": [166, 184, 0, 0, 166, 184, 2],
 	"gen5/magearna-original.png": [96, 96, 23, 17, 45, 64, 1],
 	"gen5/magearna-pokeball.png": [96, 96, 26, 14, 44, 68, 1],
 	"gen5/magearna.png": [90, 128, 0, 0, 90, 128, 2],
@@ -46478,6 +46483,7 @@ const SPRITE_IMAGE_METRICS: {[path: string]: number[]} = {
 	"gen5-shiny/magby.png": [96, 96, 34, 28, 29, 39, 1],
 	"gen5-shiny/magcargo.png": [96, 96, 23, 20, 50, 56, 1],
 	"gen5-shiny/magearna-mega.png": [164, 152, 0, 0, 164, 152, 2],
+	"gen5-shiny/magearna-megaz.png": [166, 184, 0, 0, 166, 184, 2],
 	"gen5-shiny/magearna-original.png": [96, 96, 23, 17, 45, 64, 1],
 	"gen5-shiny/magearna-pokeball.png": [96, 96, 26, 14, 44, 68, 1],
 	"gen5-shiny/magearna.png": [90, 128, 0, 0, 90, 128, 2],
@@ -48369,6 +48375,7 @@ const SPRITE_IMAGE_METRICS: {[path: string]: number[]} = {
 	"gen5-back/magby.png": [96, 96, 35, 27, 27, 40, 1],
 	"gen5-back/magcargo.png": [96, 96, 24, 14, 45, 58, 1],
 	"gen5-back/magearna-mega.png": [190, 148, 0, 0, 190, 148, 2],
+	"gen5-back/magearna-megaz.png": [134, 182, 0, 0, 134, 182, 2],
 	"gen5-back/magearna-original.png": [96, 96, 27, 16, 41, 64, 1],
 	"gen5-back/magearna-pokeball.png": [96, 96, 26, 14, 44, 68, 1],
 	"gen5-back/magearna.png": [82, 128, 0, 0, 82, 128, 2],
@@ -50266,6 +50273,7 @@ const SPRITE_IMAGE_METRICS: {[path: string]: number[]} = {
 	"gen5-back-shiny/magby.png": [96, 96, 35, 27, 27, 40, 1],
 	"gen5-back-shiny/magcargo.png": [96, 96, 24, 14, 45, 58, 1],
 	"gen5-back-shiny/magearna-mega.png": [190, 148, 0, 0, 190, 148, 2],
+	"gen5-back-shiny/magearna-megaz.png": [134, 182, 0, 0, 134, 182, 2],
 	"gen5-back-shiny/magearna-original.png": [96, 96, 27, 16, 41, 64, 1],
 	"gen5-back-shiny/magearna-pokeball.png": [96, 96, 26, 14, 44, 68, 1],
 	"gen5-back-shiny/magearna.png": [82, 128, 0, 0, 82, 128, 2],
@@ -69682,6 +69690,7 @@ const CUSTOM_ICON_SPRITES: {[id: string]: string} = {
 	alakazammegaalt: 'alakazam-mega-alt',
 	magearna: 'magearna',
 	magearnamega: 'magearna-mega',
+	magearnamegaz: 'magearna-megaz',
 	gengarmega: 'gengar-mega',
 	gengargmax: 'gengar-gmax',
 	houndoommega: 'houndoom-mega',
@@ -70153,6 +70162,12 @@ const CUSTOM_PARTY_ICON_SPRITES: {[id: string]: {
 		normalFemale: 'garchompmega-menu.svg',
 		shiny: 'garchompmega-menu-shiny.svg',
 		shinyFemale: 'garchompmega-menu-shiny.svg',
+	},
+	magearnamegaz: {
+		normal: 'magearnamegaz.png',
+		normalFemale: 'magearnamegaz.png',
+		shiny: 'magearnamegaz-shiny.png',
+		shinyFemale: 'magearnamegaz-shiny.png',
 	},
 	garchompmegaz: {
 		normal: 'garchompmegaz-menu.svg',
@@ -72704,6 +72719,12 @@ const CUSTOM_STATIC_BATTLE_SPRITES: {[id: string]: {
 		shinyFront: {w: 164, h: 152},
 		shinyBack: {w: 190, h: 148},
 	},
+	magearnamegaz: {
+		front: {w: 166, h: 184},
+		back: {w: 134, h: 182},
+		shinyFront: {w: 166, h: 184},
+		shinyBack: {w: 134, h: 182},
+	},
 	victreebel: {
 		front: {w: 149, h: 121},
 		back: {w: 135, h: 139},
@@ -74095,6 +74116,13 @@ const CUSTOM_BW_SPRITES: {[id: string]: AnyObject} = {
 		back: {w: 190, h: 148},
 		shinyFront: {w: 164, h: 152},
 		shinyBack: {w: 190, h: 148},
+	},
+	magearnamegaz: {
+		num: 801,
+		front: {w: 166, h: 184},
+		back: {w: 134, h: 182},
+		shinyFront: {w: 166, h: 184},
+		shinyBack: {w: 134, h: 182},
 	},
 	toxtricityaevian: {
 		num: 849,
@@ -89695,7 +89723,7 @@ for (const [id, update] of Object.entries({
 		"abilities": {
 			"0": "Defiant",
 			"1": "Sharpness",
-			"H": "Pressure",
+			"H": "Heavenly Restriction",
 		},
 		"baseStats": {
 			"hp": 65,
@@ -91324,6 +91352,7 @@ for (const [id, update] of Object.entries({
 			"0": "Soul Fire",
 			"1": "Twin Blades",
 			"H": "Spirit Knight",
+			"S": "Heavenly Restriction",
 		},
 		"baseStats": {
 			"hp": 75,
@@ -101017,7 +101046,7 @@ for (const [id, update] of Object.entries({
 	"hatterene": {
 		"abilities": {
 			"0": "Invigorate",
-			"1": "Silent Reprisal",
+			"1": "Mourning Mist",
 			"H": "Tinted Lens",
 		},
 		"baseStats": {
@@ -105239,7 +105268,9 @@ for (const [id, update] of Object.entries({
 	},
 	"magearna": {
 		"abilities": {
-			"0": "Soul-Heart",
+			"0": "Clear Body",
+			"1": "Analytic",
+			"H": "Filter",
 		},
 		"baseStats": {
 			"hp": 80,
@@ -105254,13 +105285,13 @@ for (const [id, update] of Object.entries({
 			"Fairy",
 		],
 		"passives": [
-			"owntempo",
+			"soulheart",
 		],
 		"replaceAbilities": true,
 	},
 	"magearnamega": {
 		"abilities": {
-			"0": "Soul-Heart",
+			"0": "Clockwork Core",
 		},
 		"baseStats": {
 			"hp": 80,
@@ -105275,13 +105306,36 @@ for (const [id, update] of Object.entries({
 			"Fairy",
 		],
 		"passives": [
-			"owntempo",
+			"soulheart",
+		],
+		"replaceAbilities": true,
+	},
+	"magearnamegaz": {
+		"abilities": {
+			"0": "Protocol ZGR",
+		},
+		"baseStats": {
+			"hp": 80,
+			"atk": 125,
+			"def": 100,
+			"spa": 144,
+			"spd": 100,
+			"spe": 151,
+		},
+		"types": [
+			"Steel",
+			"Fairy",
+		],
+		"passives": [
+			"soulheart",
 		],
 		"replaceAbilities": true,
 	},
 	"magearnaoriginal": {
 		"abilities": {
-			"0": "Soul-Heart",
+			"0": "Clear Body",
+			"1": "Analytic",
+			"H": "Filter",
 		},
 		"baseStats": {
 			"hp": 80,
@@ -105296,13 +105350,13 @@ for (const [id, update] of Object.entries({
 			"Fairy",
 		],
 		"passives": [
-			"owntempo",
+			"soulheart",
 		],
 		"replaceAbilities": true,
 	},
 	"magearnaoriginalmega": {
 		"abilities": {
-			"0": "Soul-Heart",
+			"0": "Clockwork Core",
 		},
 		"baseStats": {
 			"hp": 80,
@@ -105317,7 +105371,7 @@ for (const [id, update] of Object.entries({
 			"Fairy",
 		],
 		"passives": [
-			"owntempo",
+			"soulheart",
 		],
 		"replaceAbilities": true,
 	},
@@ -106760,7 +106814,7 @@ for (const [id, update] of Object.entries({
 		"abilities": {
 			"0": "Frame Perfect",
 			"1": "Regenerator",
-			"H": "Infiltrator",
+			"H": "Heavenly Restriction",
 		},
 		"baseStats": {
 			"hp": 65,
@@ -109866,7 +109920,7 @@ for (const [id, update] of Object.entries({
 	},
 	"passimian": {
 		"abilities": {
-			"0": "Receiver",
+			"0": "Heavenly Restriction",
 			"1": "Rear Guard",
 			"H": "Defiant",
 		},
@@ -109882,7 +109936,7 @@ for (const [id, update] of Object.entries({
 			"Fighting",
 		],
 		"passives": [
-			"stickyhold",
+			"receiver",
 		],
 		"replaceAbilities": true,
 	},
@@ -113826,11 +113880,11 @@ for (const [id, update] of Object.entries({
 			"H": "Shogun Stance",
 		},
 		"baseStats": {
-			"hp": 90,
+			"hp": 95,
 			"atk": 100,
-			"def": 85,
+			"def": 95,
 			"spa": 105,
-			"spd": 80,
+			"spd": 90,
 			"spe": 75,
 		},
 		"types": [
@@ -113849,11 +113903,11 @@ for (const [id, update] of Object.entries({
 			"H": "Shogun Stance",
 		},
 		"baseStats": {
-			"hp": 90,
+			"hp": 95,
 			"atk": 100,
-			"def": 85,
+			"def": 95,
 			"spa": 105,
-			"spd": 80,
+			"spd": 90,
 			"spe": 75,
 		},
 		"types": [
@@ -128487,7 +128541,6 @@ const CUSTOM_ABILITY_DISPLAY_COMPONENTS: {[id: string]: string[]} = {
 	],
 	"bewitchingmajesty": [
 		"queenlymajesty",
-		"silentreprisal",
 	],
 	"mythicscale": [
 		"marvelscale",
@@ -130875,6 +130928,7 @@ const CUSTOM_ABILITY_DISPLAY_COMPONENTS: {[id: string]: string[]} = {
 	"titansknuckles": [
 		"ironfist",
 	],
+	"mourningmist": [],
 	"shelteringbreeze": [
 		"friendguard",
 		"windrider",
@@ -131041,6 +131095,11 @@ const CUSTOM_ABILITY_DISPLAY_COMPONENTS: {[id: string]: string[]} = {
 	"tripwirekick": [
 		"hydrabond",
 	],
+	"protocolzgr": [],
+	"clockworkcore": [
+		"filter",
+	],
+	"heavenlyrestriction": [],
 	"leekguard": [
 		"sharpness",
 	],
@@ -134199,8 +134258,8 @@ Object.assign(CUSTOM_ABILITY_UPDATES, {
 		"name": "Bewitching Majesty",
 		"num": 10045,
 		"gen": 9,
-		"desc": "Protects its side from opposing priority moves. Entry creates 5-turn Bewitched Aura: Psychic/Fairy attacks gain 20% power, once even with both types. G-Max Smite damaging a foe already confused before the attack can convert the field into Bewitched Woods for 5 turns if the holder survives. On conversion, cures one major status, preferring an adjacent ally over the user. Respects field locks; consumes the Aura only on success and cannot extend an existing matching field. Later entries can create the Aura again; ability restarts cannot. Suppression stops new triggers and protections; an existing Aura persists. Silent Reprisal: Misaligned Stars: On entry and opposing switch-ins, reveals foes' Illusions and a super-effective or OHKO move. Takes 25% less damage from the latest warned move until switching out, excluding OHKO moves. On Psychic Terrain, gains +2 Sp. Atk for each foe with no threat. Includes Anticipation. Opposing attacks deal 10% less damage. Remembers each opposing move that hits the holder for the rest of the battle, including across switches. Once per turn, a repeat attack deals half damage and heals 1/4 max HP if the holder survives. The first repeat of a remembered attack after switching back in heals 1/8 instead. New World reduces repeat damage to 1/3. Starlight Arena increases healing to 1/3, or 1/6 on re-entry. A repeat targeted status move is blocked without healing. Each multihit attack counts as one use. Against Ultra Ego and Ultra Instinct, the holder ignores their matchup damage bonuses, protection and positive stat stages they grant. Ultra ability bypass cannot stop the Stars. Shared Anguish: Once per turn after surviving a direct enemy attack, each foe takes 40% of the HP lost to that attack, capped at 1/8 of that foe’s max HP. In FFA, share half the loss, capped at 1/5 per foe. Multi-hit moves count once. On Haunted, Infernal Eclipse or New World, the attacker also loses 1 PP from that move.",
-		"shortDesc": "Queenly Majesty + Silent Reprisal. Sets Bewitched Aura. G-Max Smite can create Bewitched Woods.",
+		"desc": "Protects its side from priority moves. Sets Misty Aura for 5 turns on entry. Deals 15% more attack damage per fainted ally and takes 10% less per fainted foe, counting up to five each. After a faint, heals the active team by 1/8 max HP once per turn. G-Max Smite hitting an already confused foe can turn this mist into Bewitched Woods for 5 turns and cure one ally’s status, preferring a teammate.",
+		"shortDesc": "Blocks priority. Misty Aura. +15% damage per fallen ally, −10% per fallen foe. Faints heal allies.",
 		"rating": 5,
 		"flags": {
 			"breakable": 1,
@@ -134988,6 +135047,18 @@ Object.assign(CUSTOM_ABILITY_UPDATES, {
 		"desc": "Blocks powder and weather chip. Bug attacks gain 20% power. At turn end, sun or rain makes Plant Cloak, sand makes Sandy Cloak, and hail or snow makes Trash Cloak. Keeps the selected ability slot and last cloak when switching.",
 		"shortDesc": "Overcoat. Bug attacks gain 20% power. Weather changes the cloak at turn end.",
 		"rating": 2,
+		"flags": {
+			"breakable": 1,
+		},
+		"isNonstandard": null,
+	},
+	"clockworkcore": {
+		"name": "Clockwork Core",
+		"num": 47635,
+		"gen": 9,
+		"desc": "Filter reduces attack damage by 10%, then by another 25% on super-effective hits. Once per turn, restores 1/6 max HP if its own move lowers Attack or Sp. Atk.",
+		"shortDesc": "Filter. Once a turn, heals 1/6 HP when its own move lowers Attack or Sp. Atk.",
+		"rating": 4,
 		"flags": {
 			"breakable": 1,
 		},
@@ -138358,6 +138429,18 @@ Object.assign(CUSTOM_ABILITY_UPDATES, {
 		},
 		"isNonstandard": null,
 	},
+	"heavenlyrestriction": {
+		"name": "Heavenly Restriction",
+		"num": 47632,
+		"gen": 9,
+		"desc": "While holding no item, opposing priority attacks fail against this Pokémon. Its damaging contact moves ignore breakable abilities, Reflect, Light Screen and Aurora Veil. Protect, Substitute and type immunities still apply.",
+		"shortDesc": "Itemless: immune to priority attacks. Contact attacks bypass abilities and screens.",
+		"rating": 3.5,
+		"flags": {
+			"breakable": 1,
+		},
+		"isNonstandard": null,
+	},
 	"heavyartillery": {
 		"name": "Heavy Artillery",
 		"num": 10383,
@@ -140558,6 +140641,18 @@ Object.assign(CUSTOM_ABILITY_UPDATES, {
 		},
 		"isNonstandard": null,
 	},
+	"mourningmist": {
+		"name": "Mourning Mist",
+		"num": 47633,
+		"gen": 9,
+		"desc": "Sets Misty Aura for 3 turns on entry. Deals 5% more attack damage per fainted ally and takes 3% less per fainted foe, counting up to five each. After a faint, heals the active team by 1/16 max HP once per turn.",
+		"shortDesc": "3-turn Misty Aura. +5% damage per fallen ally, −3% taken per fallen foe. Faints heal allies.",
+		"rating": 3.5,
+		"flags": {
+			"breakable": 1,
+		},
+		"isNonstandard": null,
+	},
 	"mourningsnow": {
 		"name": "Mourning Snow",
 		"num": 10116,
@@ -142035,6 +142130,16 @@ Object.assign(CUSTOM_ABILITY_UPDATES, {
 		"flags": {
 			"breakable": 1,
 		},
+		"isNonstandard": null,
+	},
+	"protocolzgr": {
+		"name": "Protocol ZGR",
+		"num": 47634,
+		"gen": 9,
+		"desc": "Uses the higher of Attack and Sp. Atk before boosts. Physical attacks still use Attack stages and special attacks use Sp. Atk stages. Defense-based attacks and Foul Play keep their usual stats.",
+		"shortDesc": "Uses the higher unboosted offense for both categories, then applies each category’s own stages.",
+		"rating": 4,
+		"flags": {},
 		"isNonstandard": null,
 	},
 	"protosynthesis": {
@@ -158450,6 +158555,27 @@ Object.assign(CUSTOM_MOVE_UPDATES, {
 		},
 		"desc": "Uses the higher of the user's Attack and Sp. Atk. 130 power and 100% accuracy. Lowers the user’s higher Attack or Sp. Atk by 2 stages (Sp. Atk on ties).",
 		"shortDesc": "Adaptive. 130 power and 100% accuracy. Lowers the user’s higher Attack or Sp. Atk by 2 stages (Sp. Atk on ties).",
+		"hasSheerForceBoost": false,
+	},
+	"fleurshift": {
+		"name": "Fleur Shift",
+		"num": 33395,
+		"type": "Fairy",
+		"category": "Special",
+		"basePower": 130,
+		"accuracy": 100,
+		"critRatio": 1,
+		"pp": 5,
+		"priority": 0,
+		"target": "normal",
+		"flags": {
+			"protect": 1,
+			"mirror": 1,
+			"adaptivecategory": 1,
+			"megasignature": 1,
+		},
+		"desc": "Uses the higher of the user's Attack and Sp. Atk. 130 power and 100% accuracy. Lowers the attacking stat used by 2 stages. Protocol ZGR compares stages and prefers Special on ties.",
+		"shortDesc": "Adaptive. 130 power and 100% accuracy. Lowers the attacking stat used by 2 stages. Protocol ZGR compares stages and prefers Special on ties.",
 		"hasSheerForceBoost": false,
 	},
 	"fling": {
@@ -179120,7 +179246,6 @@ Object.assign(CUSTOM_ABILITY_COMPONENT_OVERRIDES, {
 	"berserk": [],
 	"bewitchingmajesty": [
 		"queenlymajesty",
-		"silentreprisal",
 	],
 	"beyondfear": [],
 	"bigpecks": [],
@@ -179303,6 +179428,9 @@ Object.assign(CUSTOM_ABILITY_COMPONENT_OVERRIDES, {
 	"climatereserve": [],
 	"cloakweave": [
 		"overcoat",
+	],
+	"clockworkcore": [
+		"filter",
 	],
 	"closedcircuit": [
 		"clearbody",
@@ -180032,6 +180160,7 @@ Object.assign(CUSTOM_ABILITY_COMPONENT_OVERRIDES, {
 		"pixilate",
 		"fluffy",
 	],
+	"heavenlyrestriction": [],
 	"heavyartillery": [
 		"maximumoutput",
 	],
@@ -180485,6 +180614,7 @@ Object.assign(CUSTOM_ABILITY_COMPONENT_OVERRIDES, {
 	"mourningcoat": [
 		"fluffy",
 	],
+	"mourningmist": [],
 	"mourningsnow": [
 		"snowwarning",
 		"misalignedstars",
@@ -180787,6 +180917,7 @@ Object.assign(CUSTOM_ABILITY_COMPONENT_OVERRIDES, {
 		"shellarmor",
 		"waterabsorb",
 	],
+	"protocolzgr": [],
 	"protosynthesis": [],
 	"psychedominion": [
 		"psychicsurge",
@@ -182431,7 +182562,6 @@ const SERVER_ABILITY_COMPONENTS: {[id: string]: readonly string[]} = {
 	"berserk": [],
 	"bewitchingmajesty": [
 		"queenlymajesty",
-		"silentreprisal",
 	],
 	"beyondfear": [],
 	"bigpecks": [],
@@ -182614,6 +182744,9 @@ const SERVER_ABILITY_COMPONENTS: {[id: string]: readonly string[]} = {
 	"climatereserve": [],
 	"cloakweave": [
 		"overcoat",
+	],
+	"clockworkcore": [
+		"filter",
 	],
 	"closedcircuit": [
 		"clearbody",
@@ -183343,6 +183476,7 @@ const SERVER_ABILITY_COMPONENTS: {[id: string]: readonly string[]} = {
 		"pixilate",
 		"fluffy",
 	],
+	"heavenlyrestriction": [],
 	"heavyartillery": [
 		"maximumoutput",
 	],
@@ -183796,6 +183930,7 @@ const SERVER_ABILITY_COMPONENTS: {[id: string]: readonly string[]} = {
 	"mourningcoat": [
 		"fluffy",
 	],
+	"mourningmist": [],
 	"mourningsnow": [
 		"snowwarning",
 		"misalignedstars",
@@ -184098,6 +184233,7 @@ const SERVER_ABILITY_COMPONENTS: {[id: string]: readonly string[]} = {
 		"shellarmor",
 		"waterabsorb",
 	],
+	"protocolzgr": [],
 	"protosynthesis": [],
 	"psychedominion": [
 		"psychicsurge",
@@ -193646,6 +193782,10 @@ const SERVER_GEN9_LEARNSET_EXCLUSIONS: {[id: string]: readonly string[]} = {
 		"naturalgift",
 		"seedflare",
 	],
+	"magearnamegaz": [
+		"naturalgift",
+		"seedflare",
+	],
 	"marshadow": [
 		"naturalgift",
 		"seedflare",
@@ -199775,6 +199915,25 @@ Object.assign(CUSTOM_ITEM_UPDATES, {
 			"Magearna": "Magearna-Mega",
 			"Magearna-Original": "Magearna-Original-Mega",
 		},
+		"fling": {
+			"basePower": 80,
+		},
+	},
+	"magearnitez": {
+		"name": "Magearnite Z",
+		"num": 20005,
+		"desc": "Allows Magearna or Magearna-Original to Mega Evolve into Magearna-Mega-Z.",
+		"shortDesc": "Allows Magearna or Magearna-Original to Mega Evolve into Magearna-Mega-Z.",
+		"gen": 9,
+		"isNonstandard": null,
+		"megaStone": {
+			"Magearna": "Magearna-Mega-Z",
+			"Magearna-Original": "Magearna-Mega-Z",
+		},
+		"itemUser": [
+			"Magearna",
+			"Magearna-Original",
+		],
 		"fling": {
 			"basePower": 80,
 		},
@@ -206773,6 +206932,20 @@ const STONE_MOVE_ROUTES = [
 		"move": "starverdict",
 	},
 	{
+		"form": "magearnamegaz",
+		"species": "magearna",
+		"stone": "magearnitez",
+		"base": "fleurcannon",
+		"move": "fleurshift",
+	},
+	{
+		"form": "magearnamegaz",
+		"species": "magearnaoriginal",
+		"stone": "magearnitez",
+		"base": "fleurcannon",
+		"move": "fleurshift",
+	},
+	{
 		"form": "magearnamega",
 		"species": "magearna",
 		"stone": "magearnite",
@@ -209809,6 +209982,7 @@ const Dex = new class implements ModdedDex {
 	}
 
 	private adaptiveSetCategory(move: Move, set: Partial<PokemonSet>, species: Species): Move['category'] {
+		if (move.id === 'fleurshift' && species.id === 'magearnamegaz') return 'Special';
 		const nature = set.nature && BattleNatures[set.nature];
 		const stat = (id: 'atk' | 'def' | 'spa') => {
 			const base = 2 * species.baseStats[id] + (set.ivs?.[id] ?? 31) + Math.floor((set.evs?.[id] ?? 0) / 4);

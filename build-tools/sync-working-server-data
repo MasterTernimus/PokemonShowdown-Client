@@ -133,7 +133,8 @@ snapshot.stoneMoveRoutes = [
 	...Object.entries(pride).filter(([form]) => Dex.species.get(form).isMega),
 ].flatMap(([form, signature]) => {
 	const species = Dex.species.get(form);
-	const origins = Array.isArray(species.battleOnly) ? species.battleOnly : [species.battleOnly || species.baseSpecies];
+	const origins = form === 'magearnamegaz' ? ['Magearna', 'Magearna-Original'] :
+		Array.isArray(species.battleOnly) ? species.battleOnly : [species.battleOnly || species.baseSpecies];
 	const items = species.requiredItems || (species.requiredMove ? [''] : []);
 	return origins.flatMap(origin => items.map(item => ({
 		form, species: Dex.species.get(origin).id, stone: item ? Dex.items.get(item).id : '',

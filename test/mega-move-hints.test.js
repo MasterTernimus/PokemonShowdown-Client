@@ -5,6 +5,34 @@ const {Dex, BattleSearch, MoveSearch} = context;
 const DexSearch = require('vm').runInContext('DexSearch', context);
 
 describe('Teambuilder Mega move hints', () => {
+	it('matches both Magearna color forms to the correct stone, ability and Fleur Cannon upgrade', () => {
+		for (const species of ['Magearna', 'Magearna-Original']) {
+			for (const [item, ability, name] of [
+				['Magearnite', 'Clockwork Core', 'Fleur Salvo'],
+				['Magearnite Z', 'Protocol ZGR', 'Fleur Shift'],
+			]) {
+				const previews = Dex.getMegaMovePreviews('Fleur Cannon', {species, item});
+				assert.equal(previews.length, 1, species + ' ' + item);
+				assert.equal(previews[0].move.name, name);
+				assert.equal(previews[0].ability, ability);
+				assert.equal(previews[0].move.accuracy, 100);
+				assert.equal(previews[0].move.basePower, 130);
+			}
+		}
+	});
+	it('uses the supplied front, back and menu sprites for Mega Magearna Z', () => {
+		const species = 'Magearna-Mega-Z';
+		for (const shiny of [false, true]) {
+			for (const front of [false, true]) {
+				const sprite = Dex.getSpriteData(species, front, {gen: 9, shiny});
+				const folder = 'gen5' + (front ? '' : '-back') + (shiny ? '-shiny' : '');
+				assert(sprite.url.includes('/' + folder + '/magearna-megaz.png'), sprite.url);
+				assert(sprite.pixelated);
+			}
+			const icon = Dex.getPokemonIcon({speciesForme: species, species, shiny});
+			assert(icon.includes('/magearnamegaz' + (shiny ? '-shiny' : '') + '.png'), icon);
+		}
+	});
 	it('shows Pride IF conversions only with the matching ability or Mega Stone', () => {
 		for (const [species, ability, base, name, power] of [
 			['Chandelure', 'World in Ashes', 'Will-O-Wisp', 'Capital Ablaze', 100],

@@ -1,19 +1,22 @@
 {
-	"sourceHead": "a0c05106747d59cc06af128b7b76bfb5d97856bd",
+	"sourceHead": "8a4067124a551775f3a1ecd889b5e79155410ef7",
 	"base": "aa6cf61b68e0cc230a05bbaad3219e4f22f68d95",
-	"builtSourceFingerprint": "aa6d734f06391daac59fa7e3541a5bbf8b0224ba75bfb45c3ac252eca74d262f",
-	"sourceDataSHA256": "aa00a6be1d50d36fd5821fdfb53bec7c3082567bd612d037bc648c2e8cdda2fc",
+	"builtSourceFingerprint": "04065785e2bb91d8fd00c9a41e67aabe81dc10ebdf42e8a3bc9fac5a32ade16f",
+	"sourceDataSHA256": "c63d8afe07d5bba86305a4db2c6bc866e29f0bdad83e452a05425bca7d3f921c",
 	"files": [
 		"data/abilities.ts",
 		"data/ability-components.ts",
 		"data/ability-descriptions.ts",
+		"data/ability-display-summaries.ts",
 		"data/ability-prose-audit.ts",
+		"data/ability-readability.ts",
 		"data/alcremie-approved.ts",
 		"data/approved-ability-reworks.ts",
 		"data/approved-movepool-cuts.ts",
 		"data/approved-signatures.ts",
 		"data/archbishop-abilities.ts",
 		"data/audit-cleanup-approved.ts",
+		"data/audit-reworks-approved.ts",
 		"data/borrowed-voices.ts",
 		"data/colourless-court.ts",
 		"data/concise-ability-descriptions.ts",
@@ -29,10 +32,14 @@
 		"data/field-guide.ts",
 		"data/flygon-meowstic-abilities.ts",
 		"data/form-balance-text.ts",
+		"data/form-signatures.ts",
 		"data/illusion-split.ts",
+		"data/items.ts",
 		"data/learnsets.ts",
+		"data/legendary-roster.ts",
 		"data/machamp-rework.ts",
 		"data/mega-meters.ts",
+		"data/mega-signatures-nov26-b.ts",
 		"data/moves.ts",
 		"data/nov16-balance-descriptions.ts",
 		"data/nov18-roster.ts",
@@ -56,10 +63,12 @@
 		"data/signature-pressure.ts",
 		"data/species-passives.ts",
 		"data/spirit-contracts.ts",
+		"data/starter-family-links.ts",
 		"data/stat-balance-approved.ts",
 		"data/technique-families.ts",
 		"data/terrains.ts",
 		"data/text/abilities.ts",
+		"data/text/items.ts",
 		"data/text/moves.ts",
 		"sim/dex-species.ts"
 	],
@@ -4786,7 +4795,7 @@
 				"abilities": {
 					"0": "Defiant",
 					"1": "Sharpness",
-					"H": "Pressure"
+					"H": "Heavenly Restriction"
 				},
 				"baseStats": {
 					"hp": 65,
@@ -6414,7 +6423,8 @@
 				"abilities": {
 					"0": "Soul Fire",
 					"1": "Twin Blades",
-					"H": "Spirit Knight"
+					"H": "Spirit Knight",
+					"S": "Heavenly Restriction"
 				},
 				"baseStats": {
 					"hp": 75,
@@ -16108,7 +16118,7 @@
 			"hatterene": {
 				"abilities": {
 					"0": "Invigorate",
-					"1": "Silent Reprisal",
+					"1": "Mourning Mist",
 					"H": "Tinted Lens"
 				},
 				"baseStats": {
@@ -20330,7 +20340,9 @@
 			},
 			"magearna": {
 				"abilities": {
-					"0": "Soul-Heart"
+					"0": "Clear Body",
+					"1": "Analytic",
+					"H": "Filter"
 				},
 				"baseStats": {
 					"hp": 80,
@@ -20345,13 +20357,13 @@
 					"Fairy"
 				],
 				"passives": [
-					"owntempo"
+					"soulheart"
 				],
 				"replaceAbilities": true
 			},
 			"magearnamega": {
 				"abilities": {
-					"0": "Soul-Heart"
+					"0": "Clockwork Core"
 				},
 				"baseStats": {
 					"hp": 80,
@@ -20366,13 +20378,36 @@
 					"Fairy"
 				],
 				"passives": [
-					"owntempo"
+					"soulheart"
+				],
+				"replaceAbilities": true
+			},
+			"magearnamegaz": {
+				"abilities": {
+					"0": "Protocol ZGR"
+				},
+				"baseStats": {
+					"hp": 80,
+					"atk": 125,
+					"def": 100,
+					"spa": 144,
+					"spd": 100,
+					"spe": 151
+				},
+				"types": [
+					"Steel",
+					"Fairy"
+				],
+				"passives": [
+					"soulheart"
 				],
 				"replaceAbilities": true
 			},
 			"magearnaoriginal": {
 				"abilities": {
-					"0": "Soul-Heart"
+					"0": "Clear Body",
+					"1": "Analytic",
+					"H": "Filter"
 				},
 				"baseStats": {
 					"hp": 80,
@@ -20387,13 +20422,13 @@
 					"Fairy"
 				],
 				"passives": [
-					"owntempo"
+					"soulheart"
 				],
 				"replaceAbilities": true
 			},
 			"magearnaoriginalmega": {
 				"abilities": {
-					"0": "Soul-Heart"
+					"0": "Clockwork Core"
 				},
 				"baseStats": {
 					"hp": 80,
@@ -20408,7 +20443,7 @@
 					"Fairy"
 				],
 				"passives": [
-					"owntempo"
+					"soulheart"
 				],
 				"replaceAbilities": true
 			},
@@ -21851,7 +21886,7 @@
 				"abilities": {
 					"0": "Frame Perfect",
 					"1": "Regenerator",
-					"H": "Infiltrator"
+					"H": "Heavenly Restriction"
 				},
 				"baseStats": {
 					"hp": 65,
@@ -24957,7 +24992,7 @@
 			},
 			"passimian": {
 				"abilities": {
-					"0": "Receiver",
+					"0": "Heavenly Restriction",
 					"1": "Rear Guard",
 					"H": "Defiant"
 				},
@@ -24973,7 +25008,7 @@
 					"Fighting"
 				],
 				"passives": [
-					"stickyhold"
+					"receiver"
 				],
 				"replaceAbilities": true
 			},
@@ -28917,11 +28952,11 @@
 					"H": "Shogun Stance"
 				},
 				"baseStats": {
-					"hp": 90,
+					"hp": 95,
 					"atk": 100,
-					"def": 85,
+					"def": 95,
 					"spa": 105,
-					"spd": 80,
+					"spd": 90,
 					"spe": 75
 				},
 				"types": [
@@ -28940,11 +28975,11 @@
 					"H": "Shogun Stance"
 				},
 				"baseStats": {
-					"hp": 90,
+					"hp": 95,
 					"atk": 100,
-					"def": 85,
+					"def": 95,
 					"spa": 105,
-					"spd": 80,
+					"spd": 90,
 					"spe": 75
 				},
 				"types": [
@@ -40088,8 +40123,8 @@
 				"name": "Bewitching Majesty",
 				"num": 10045,
 				"gen": 9,
-				"desc": "Protects its side from opposing priority moves. Entry creates 5-turn Bewitched Aura: Psychic/Fairy attacks gain 20% power, once even with both types. G-Max Smite damaging a foe already confused before the attack can convert the field into Bewitched Woods for 5 turns if the holder survives. On conversion, cures one major status, preferring an adjacent ally over the user. Respects field locks; consumes the Aura only on success and cannot extend an existing matching field. Later entries can create the Aura again; ability restarts cannot. Suppression stops new triggers and protections; an existing Aura persists. Silent Reprisal: Misaligned Stars: On entry and opposing switch-ins, reveals foes' Illusions and a super-effective or OHKO move. Takes 25% less damage from the latest warned move until switching out, excluding OHKO moves. On Psychic Terrain, gains +2 Sp. Atk for each foe with no threat. Includes Anticipation. Opposing attacks deal 10% less damage. Remembers each opposing move that hits the holder for the rest of the battle, including across switches. Once per turn, a repeat attack deals half damage and heals 1/4 max HP if the holder survives. The first repeat of a remembered attack after switching back in heals 1/8 instead. New World reduces repeat damage to 1/3. Starlight Arena increases healing to 1/3, or 1/6 on re-entry. A repeat targeted status move is blocked without healing. Each multihit attack counts as one use. Against Ultra Ego and Ultra Instinct, the holder ignores their matchup damage bonuses, protection and positive stat stages they grant. Ultra ability bypass cannot stop the Stars. Shared Anguish: Once per turn after surviving a direct enemy attack, each foe takes 40% of the HP lost to that attack, capped at 1/8 of that foe’s max HP. In FFA, share half the loss, capped at 1/5 per foe. Multi-hit moves count once. On Haunted, Infernal Eclipse or New World, the attacker also loses 1 PP from that move.",
-				"shortDesc": "Queenly Majesty + Silent Reprisal. Sets Bewitched Aura. G-Max Smite can create Bewitched Woods.",
+				"desc": "Protects its side from priority moves. Sets Misty Aura for 5 turns on entry. Deals 15% more attack damage per fainted ally and takes 10% less per fainted foe, counting up to five each. After a faint, heals the active team by 1/8 max HP once per turn. G-Max Smite hitting an already confused foe can turn this mist into Bewitched Woods for 5 turns and cure one ally’s status, preferring a teammate.",
+				"shortDesc": "Blocks priority. Misty Aura. +15% damage per fallen ally, −10% per fallen foe. Faints heal allies.",
 				"rating": 5,
 				"flags": {
 					"breakable": 1
@@ -40877,6 +40912,18 @@
 				"desc": "Blocks powder and weather chip. Bug attacks gain 20% power. At turn end, sun or rain makes Plant Cloak, sand makes Sandy Cloak, and hail or snow makes Trash Cloak. Keeps the selected ability slot and last cloak when switching.",
 				"shortDesc": "Overcoat. Bug attacks gain 20% power. Weather changes the cloak at turn end.",
 				"rating": 2,
+				"flags": {
+					"breakable": 1
+				},
+				"isNonstandard": null
+			},
+			"clockworkcore": {
+				"name": "Clockwork Core",
+				"num": 47635,
+				"gen": 9,
+				"desc": "Filter reduces attack damage by 10%, then by another 25% on super-effective hits. Once per turn, restores 1/6 max HP if its own move lowers Attack or Sp. Atk.",
+				"shortDesc": "Filter. Once a turn, heals 1/6 HP when its own move lowers Attack or Sp. Atk.",
+				"rating": 4,
 				"flags": {
 					"breakable": 1
 				},
@@ -44247,6 +44294,18 @@
 				},
 				"isNonstandard": null
 			},
+			"heavenlyrestriction": {
+				"name": "Heavenly Restriction",
+				"num": 47632,
+				"gen": 9,
+				"desc": "While holding no item, opposing priority attacks fail against this Pokémon. Its damaging contact moves ignore breakable abilities, Reflect, Light Screen and Aurora Veil. Protect, Substitute and type immunities still apply.",
+				"shortDesc": "Itemless: immune to priority attacks. Contact attacks bypass abilities and screens.",
+				"rating": 3.5,
+				"flags": {
+					"breakable": 1
+				},
+				"isNonstandard": null
+			},
 			"heavyartillery": {
 				"name": "Heavy Artillery",
 				"num": 10383,
@@ -46447,6 +46506,18 @@
 				},
 				"isNonstandard": null
 			},
+			"mourningmist": {
+				"name": "Mourning Mist",
+				"num": 47633,
+				"gen": 9,
+				"desc": "Sets Misty Aura for 3 turns on entry. Deals 5% more attack damage per fainted ally and takes 3% less per fainted foe, counting up to five each. After a faint, heals the active team by 1/16 max HP once per turn.",
+				"shortDesc": "3-turn Misty Aura. +5% damage per fallen ally, −3% taken per fallen foe. Faints heal allies.",
+				"rating": 3.5,
+				"flags": {
+					"breakable": 1
+				},
+				"isNonstandard": null
+			},
 			"mourningsnow": {
 				"name": "Mourning Snow",
 				"num": 10116,
@@ -47924,6 +47995,16 @@
 				"flags": {
 					"breakable": 1
 				},
+				"isNonstandard": null
+			},
+			"protocolzgr": {
+				"name": "Protocol ZGR",
+				"num": 47634,
+				"gen": 9,
+				"desc": "Uses the higher of Attack and Sp. Atk before boosts. Physical attacks still use Attack stages and special attacks use Sp. Atk stages. Defense-based attacks and Foul Play keep their usual stats.",
+				"shortDesc": "Uses the higher unboosted offense for both categories, then applies each category’s own stages.",
+				"rating": 4,
+				"flags": {},
 				"isNonstandard": null
 			},
 			"protosynthesis": {
@@ -62249,6 +62330,27 @@
 				},
 				"desc": "Uses the higher of the user's Attack and Sp. Atk. 130 power and 100% accuracy. Lowers the user’s higher Attack or Sp. Atk by 2 stages (Sp. Atk on ties).",
 				"shortDesc": "Adaptive. 130 power and 100% accuracy. Lowers the user’s higher Attack or Sp. Atk by 2 stages (Sp. Atk on ties).",
+				"hasSheerForceBoost": false
+			},
+			"fleurshift": {
+				"name": "Fleur Shift",
+				"num": 33395,
+				"type": "Fairy",
+				"category": "Special",
+				"basePower": 130,
+				"accuracy": 100,
+				"critRatio": 1,
+				"pp": 5,
+				"priority": 0,
+				"target": "normal",
+				"flags": {
+					"protect": 1,
+					"mirror": 1,
+					"adaptivecategory": 1,
+					"megasignature": 1
+				},
+				"desc": "Uses the higher of the user's Attack and Sp. Atk. 130 power and 100% accuracy. Lowers the attacking stat used by 2 stages. Protocol ZGR compares stages and prefers Special on ties.",
+				"shortDesc": "Adaptive. 130 power and 100% accuracy. Lowers the attacking stat used by 2 stages. Protocol ZGR compares stages and prefers Special on ties.",
 				"hasSheerForceBoost": false
 			},
 			"fling": {
@@ -86260,6 +86362,25 @@
 					"basePower": 80
 				}
 			},
+			"magearnitez": {
+				"name": "Magearnite Z",
+				"num": 20005,
+				"desc": "Allows Magearna or Magearna-Original to Mega Evolve into Magearna-Mega-Z.",
+				"shortDesc": "Allows Magearna or Magearna-Original to Mega Evolve into Magearna-Mega-Z.",
+				"gen": 9,
+				"isNonstandard": null,
+				"megaStone": {
+					"Magearna": "Magearna-Mega-Z",
+					"Magearna-Original": "Magearna-Mega-Z"
+				},
+				"itemUser": [
+					"Magearna",
+					"Magearna-Original"
+				],
+				"fling": {
+					"basePower": 80
+				}
+			},
 			"magicalseed": {
 				"name": "Magical Seed",
 				"num": 883,
@@ -90521,8 +90642,7 @@
 			],
 			"berserk": [],
 			"bewitchingmajesty": [
-				"queenlymajesty",
-				"silentreprisal"
+				"queenlymajesty"
 			],
 			"beyondfear": [],
 			"bigpecks": [],
@@ -90705,6 +90825,9 @@
 			"climatereserve": [],
 			"cloakweave": [
 				"overcoat"
+			],
+			"clockworkcore": [
+				"filter"
 			],
 			"closedcircuit": [
 				"clearbody"
@@ -91434,6 +91557,7 @@
 				"pixilate",
 				"fluffy"
 			],
+			"heavenlyrestriction": [],
 			"heavyartillery": [
 				"maximumoutput"
 			],
@@ -91887,6 +92011,7 @@
 			"mourningcoat": [
 				"fluffy"
 			],
+			"mourningmist": [],
 			"mourningsnow": [
 				"snowwarning",
 				"misalignedstars",
@@ -92189,6 +92314,7 @@
 				"shellarmor",
 				"waterabsorb"
 			],
+			"protocolzgr": [],
 			"protosynthesis": [],
 			"psychedominion": [
 				"psychicsurge",
@@ -94100,8 +94226,7 @@
 				"superluck"
 			],
 			"bewitchingmajesty": [
-				"queenlymajesty",
-				"silentreprisal"
+				"queenlymajesty"
 			],
 			"mythicscale": [
 				"marvelscale",
@@ -96489,6 +96614,7 @@
 			"titansknuckles": [
 				"ironfist"
 			],
+			"mourningmist": [],
 			"shelteringbreeze": [
 				"friendguard",
 				"windrider"
@@ -96655,6 +96781,11 @@
 			"tripwirekick": [
 				"hydrabond"
 			],
+			"protocolzgr": [],
+			"clockworkcore": [
+				"filter"
+			],
+			"heavenlyrestriction": [],
 			"leekguard": [
 				"sharpness"
 			],
@@ -97829,6 +97960,20 @@
 				"stone": "jirachite",
 				"base": "doomdesire",
 				"move": "starverdict"
+			},
+			{
+				"form": "magearnamegaz",
+				"species": "magearna",
+				"stone": "magearnitez",
+				"base": "fleurcannon",
+				"move": "fleurshift"
+			},
+			{
+				"form": "magearnamegaz",
+				"species": "magearnaoriginal",
+				"stone": "magearnitez",
+				"base": "fleurcannon",
+				"move": "fleurshift"
 			},
 			{
 				"form": "magearnamega",
@@ -105171,6 +105316,10 @@
 				"seedflare"
 			],
 			"magearnaoriginalmega": [
+				"naturalgift",
+				"seedflare"
+			],
+			"magearnamegaz": [
 				"naturalgift",
 				"seedflare"
 			],

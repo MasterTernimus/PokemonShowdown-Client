@@ -1622,6 +1622,11 @@ class BattleTooltips {
 			if (statName === 'spa' && new ModifiableValue(this.battle, clientPokemon!, serverPokemon).tryAbility(
 				'Twin Fang')) sourceStatName = physicalSwap ? 'def' : 'atk';
 			stats[statName] = serverPokemon.stats[sourceStatName];
+			if (statStagesOnly === 'mega-signature' && (statName === 'atk' || statName === 'spa') &&
+				new ModifiableValue(this.battle, clientPokemon!, serverPokemon).tryAbility('Protocol ZGR')) {
+				stats[statName] = Math.max(serverPokemon.stats[physicalSwap ? 'def' : 'atk'],
+					serverPokemon.stats[specialSwap ? 'spd' : 'spa']);
+			}
 			if (!clientPokemon) continue;
 
 			let clientStatName =
