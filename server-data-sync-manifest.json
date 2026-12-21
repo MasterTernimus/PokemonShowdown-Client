@@ -1,8 +1,8 @@
 {
-	"sourceHead": "355848a4556b3d1b0872225039f8bc8cf8c13c15",
+	"sourceHead": "b378a8e758552b09619a2933840d2defd9fad786",
 	"base": "aa6cf61b68e0cc230a05bbaad3219e4f22f68d95",
-	"builtSourceFingerprint": "894add5b144da338f8c702558c2e16593f64fc764355852b2123bcbb185da5db",
-	"sourceDataSHA256": "4940847b7c68f111a0383ed3bf284ddea1460c1597f497f3da9d004b468f9210",
+	"builtSourceFingerprint": "2b3a535549a551415adf135c07ace4a6644166ec1e7dec88463efb5da2dc9649",
+	"sourceDataSHA256": "d7fc6d2270debab49b4a823aaf04a6679a9d03be325c27939949424f32b499d4",
 	"files": [
 		"data/abilities.ts",
 		"data/ability-components.ts",
@@ -6996,7 +6996,9 @@
 				"abilities": {
 					"0": "Temple Chime",
 					"1": "Restorative Chime",
-					"H": "Dissonant Chime"
+					"H": "Dissonant Chime",
+					"S": "Empty Library",
+					"E": "False Memories"
 				},
 				"baseStats": {
 					"hp": 75,
@@ -7867,7 +7869,8 @@
 				"abilities": {
 					"0": "Withering Shell",
 					"1": "Perish Body",
-					"H": "Lightning Rod"
+					"H": "Lightning Rod",
+					"S": "Broken Sanctuary"
 				},
 				"baseStats": {
 					"hp": 85,
@@ -9156,7 +9159,8 @@
 					"0": "Prankster",
 					"1": "Evil Santa",
 					"H": "Hustle",
-					"S": "Merchant of Death"
+					"S": "Merchant of Death",
+					"E": "Frozen Promise"
 				},
 				"baseStats": {
 					"hp": 75,
@@ -9312,7 +9316,8 @@
 				"abilities": {
 					"0": "Snow Warning",
 					"1": "Ice Scales",
-					"H": "Fur Coat"
+					"H": "Fur Coat",
+					"S": "Frozen Promise"
 				},
 				"baseStats": {
 					"hp": 90,
@@ -11884,7 +11889,9 @@
 				"abilities": {
 					"0": "Sharpness",
 					"1": "Inner Focus",
-					"H": "Defiant"
+					"H": "Defiant",
+					"S": "Hollow Hero",
+					"E": "Azure Flash"
 				},
 				"baseStats": {
 					"hp": 77,
@@ -18554,7 +18561,8 @@
 				"abilities": {
 					"0": "Technician",
 					"1": "Sharpness",
-					"H": "Opening Overture"
+					"H": "Opening Overture",
+					"S": "Bloodstained Smile"
 				},
 				"baseStats": {
 					"hp": 85,
@@ -19317,7 +19325,8 @@
 					"0": "Prankster",
 					"1": "Pickpocket",
 					"H": "Alley Ambush",
-					"S": "Final Cut"
+					"S": "Final Cut",
+					"E": "Bloodstained Smile"
 				},
 				"baseStats": {
 					"hp": 70,
@@ -19463,7 +19472,8 @@
 				"abilities": {
 					"0": "Pickup",
 					"1": "Scrappy",
-					"H": "Quick Feet"
+					"H": "Quick Feet",
+					"S": "Merchant of Death"
 				},
 				"baseStats": {
 					"hp": 78,
@@ -19896,7 +19906,9 @@
 				"abilities": {
 					"0": "Lunar Idol",
 					"1": "Gravity Well",
-					"H": "Shadow Shield"
+					"H": "Shadow Shield",
+					"S": "Witch's Counsel",
+					"E": "Predestined End"
 				},
 				"baseStats": {
 					"hp": 93,
@@ -24492,7 +24504,8 @@
 				"abilities": {
 					"0": "Run Away",
 					"1": "Volt Absorb",
-					"H": "Electric Surge"
+					"H": "Electric Surge",
+					"S": "Merchant of Death"
 				},
 				"baseStats": {
 					"hp": 70,
@@ -27093,7 +27106,8 @@
 			"pyukumuku": {
 				"abilities": {
 					"0": "Innards Out",
-					"H": "Unaware"
+					"H": "Unaware",
+					"S": "Endless Pursuit"
 				},
 				"baseStats": {
 					"hp": 55,
@@ -27601,7 +27615,8 @@
 				"abilities": {
 					"0": "Cornered Fang",
 					"1": "Strong Jaw",
-					"H": "Hustle"
+					"H": "Hustle",
+					"S": "Witchbeast Tamer"
 				},
 				"baseStats": {
 					"hp": 75,
@@ -30349,7 +30364,8 @@
 				"abilities": {
 					"0": "Guiding Glow",
 					"1": "Neutralization",
-					"H": "Rainlit Growth"
+					"H": "Rainlit Growth",
+					"S": "Witch's Counsel"
 				},
 				"baseStats": {
 					"hp": 60,
@@ -32321,7 +32337,9 @@
 				"abilities": {
 					"0": "Insomnia",
 					"1": "Frisk",
-					"H": "Stakeout"
+					"H": "Stakeout",
+					"S": "Endless Pursuit",
+					"E": "Shadow Retainer"
 				},
 				"baseStats": {
 					"hp": 75,
@@ -33353,7 +33371,8 @@
 				"abilities": {
 					"0": "Unaware",
 					"1": "Sky Fold",
-					"H": "Simple"
+					"H": "Simple",
+					"S": "Predestined End"
 				},
 				"baseStats": {
 					"hp": 92,
@@ -98274,7 +98293,7 @@
 				"base": "psychic",
 				"move": "thinicebreaker"
 			},
-			"swoobat": {
+			"swoobat:skyfold": {
 				"ability": "skyfold",
 				"base": "psychic",
 				"move": "thinicebreaker"
@@ -98308,6 +98327,21 @@
 				"ability": "wraithprocession",
 				"base": "infernalparade",
 				"move": "lanternwake"
+			},
+			"chimecho": {
+				"ability": "falsememories",
+				"base": "healpulse",
+				"move": "mercysdebt"
+			},
+			"lunatone": {
+				"ability": "predestinedend",
+				"base": "futuresight",
+				"move": "writtenfate"
+			},
+			"swoobat": {
+				"ability": "predestinedend",
+				"base": "futuresight",
+				"move": "writtenfate"
 			},
 			"aromatisse": {
 				"ability": "falsememories",
@@ -98389,6 +98423,16 @@
 				"base": "willowisp",
 				"move": "capitalablaze"
 			},
+			"kricketune": {
+				"ability": "bloodstainedsmile",
+				"base": "nightslash",
+				"move": "crimsoncarve"
+			},
+			"liepard": {
+				"ability": "bloodstainedsmile",
+				"base": "nightslash",
+				"move": "crimsoncarve"
+			},
 			"kabutops": {
 				"ability": "bloodstainedsmile",
 				"base": "nightslash",
@@ -98410,6 +98454,11 @@
 				"move": "crimsoncarve"
 			},
 			"weavile": {
+				"ability": "witchbeasttamer",
+				"base": "beatup",
+				"move": "witchbeastparade"
+			},
+			"raticate": {
 				"ability": "witchbeasttamer",
 				"base": "beatup",
 				"move": "witchbeastparade"
@@ -98594,6 +98643,16 @@
 				"base": "darkpulse",
 				"move": "curtainfall"
 			},
+			"pyukumuku:endlesspursuit": {
+				"ability": "endlesspursuit",
+				"base": "counter",
+				"move": "returntozero"
+			},
+			"spidops:endlesspursuit": {
+				"ability": "endlesspursuit",
+				"base": "counter",
+				"move": "returntozero"
+			},
 			"wobbuffet:endlesspursuit": {
 				"ability": "endlesspursuit",
 				"base": "counter",
@@ -98774,6 +98833,11 @@
 				"base": "snarl",
 				"move": "purgeorder"
 			},
+			"farfetchd:azureflash": {
+				"ability": "azureflash",
+				"base": "nightslash",
+				"move": "azuresever"
+			},
 			"scyther:azureflash": {
 				"ability": "azureflash",
 				"base": "nightslash",
@@ -98825,6 +98889,11 @@
 				"move": "shadowpassage"
 			},
 			"sneasler:shadowretainer": {
+				"ability": "shadowretainer",
+				"base": "uturn",
+				"move": "shadowpassage"
+			},
+			"spidops:shadowretainer": {
 				"ability": "shadowretainer",
 				"base": "uturn",
 				"move": "shadowpassage"

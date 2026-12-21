@@ -26,6 +26,16 @@ describe('Pokemon picker view filters',()=>{
   const s=new DexSearch();s.setType('ability','gen9nofieldsinglesgame','mimikyu');s.find('borrowed voices');
   assert.deepEqual(s.results.filter(row=>row[0]==='ability').map(row=>row[1]).sort(),['crimsonscorpion','cursedmarionette','patchworkheart','silkendecoy','venombastion']);
  });
+ it('finds expanded event rosters including members with a second family choice',()=>{
+  for(const [family, roster] of [
+   ['Hollow Paradise','pyukumuku spidops farfetchd chimecho corsola shiinotic lunatone'],
+   ['Fallen Smile','kricketune liepard raticate linoone pachirisu chimecho lunatone swoobat delibird'],
+   ['Colourless Court','farfetchd spidops delibird dewgong'],
+  ]){
+   const users=ids(search({},family));
+   for(const id of roster.split(' ')) assert.equal(users.filter(user=>user===id).length,1,id+' in '+family);
+  }
+ });
  it('finds family members through ordinary, event and Mega slots with the current filters',()=>{
   const court=ids(search({},'Colourless Court'));
   for (const id of ['thievul','froslassmega','ninjask','lopunnymega','sneasler','doublade','purugly']) assert(court.includes(id),id);

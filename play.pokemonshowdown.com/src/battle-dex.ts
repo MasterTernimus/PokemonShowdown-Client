@@ -91911,6 +91911,8 @@ for (const [id, update] of Object.entries({
 			"0": "Temple Chime",
 			"1": "Restorative Chime",
 			"H": "Dissonant Chime",
+			"S": "Empty Library",
+			"E": "False Memories",
 		},
 		"baseStats": {
 			"hp": 75,
@@ -92782,6 +92784,7 @@ for (const [id, update] of Object.entries({
 			"0": "Withering Shell",
 			"1": "Perish Body",
 			"H": "Lightning Rod",
+			"S": "Broken Sanctuary",
 		},
 		"baseStats": {
 			"hp": 85,
@@ -94071,6 +94074,7 @@ for (const [id, update] of Object.entries({
 			"1": "Evil Santa",
 			"H": "Hustle",
 			"S": "Merchant of Death",
+			"E": "Frozen Promise",
 		},
 		"baseStats": {
 			"hp": 75,
@@ -94227,6 +94231,7 @@ for (const [id, update] of Object.entries({
 			"0": "Snow Warning",
 			"1": "Ice Scales",
 			"H": "Fur Coat",
+			"S": "Frozen Promise",
 		},
 		"baseStats": {
 			"hp": 90,
@@ -96799,6 +96804,8 @@ for (const [id, update] of Object.entries({
 			"0": "Sharpness",
 			"1": "Inner Focus",
 			"H": "Defiant",
+			"S": "Hollow Hero",
+			"E": "Azure Flash",
 		},
 		"baseStats": {
 			"hp": 77,
@@ -103469,6 +103476,7 @@ for (const [id, update] of Object.entries({
 			"0": "Technician",
 			"1": "Sharpness",
 			"H": "Opening Overture",
+			"S": "Bloodstained Smile",
 		},
 		"baseStats": {
 			"hp": 85,
@@ -104232,6 +104240,7 @@ for (const [id, update] of Object.entries({
 			"1": "Pickpocket",
 			"H": "Alley Ambush",
 			"S": "Final Cut",
+			"E": "Bloodstained Smile",
 		},
 		"baseStats": {
 			"hp": 70,
@@ -104378,6 +104387,7 @@ for (const [id, update] of Object.entries({
 			"0": "Pickup",
 			"1": "Scrappy",
 			"H": "Quick Feet",
+			"S": "Merchant of Death",
 		},
 		"baseStats": {
 			"hp": 78,
@@ -104811,6 +104821,8 @@ for (const [id, update] of Object.entries({
 			"0": "Lunar Idol",
 			"1": "Gravity Well",
 			"H": "Shadow Shield",
+			"S": "Witch's Counsel",
+			"E": "Predestined End",
 		},
 		"baseStats": {
 			"hp": 93,
@@ -109407,6 +109419,7 @@ for (const [id, update] of Object.entries({
 			"0": "Run Away",
 			"1": "Volt Absorb",
 			"H": "Electric Surge",
+			"S": "Merchant of Death",
 		},
 		"baseStats": {
 			"hp": 70,
@@ -112008,6 +112021,7 @@ for (const [id, update] of Object.entries({
 		"abilities": {
 			"0": "Innards Out",
 			"H": "Unaware",
+			"S": "Endless Pursuit",
 		},
 		"baseStats": {
 			"hp": 55,
@@ -112516,6 +112530,7 @@ for (const [id, update] of Object.entries({
 			"0": "Cornered Fang",
 			"1": "Strong Jaw",
 			"H": "Hustle",
+			"S": "Witchbeast Tamer",
 		},
 		"baseStats": {
 			"hp": 75,
@@ -115264,6 +115279,7 @@ for (const [id, update] of Object.entries({
 			"0": "Guiding Glow",
 			"1": "Neutralization",
 			"H": "Rainlit Growth",
+			"S": "Witch's Counsel",
 		},
 		"baseStats": {
 			"hp": 60,
@@ -117236,6 +117252,8 @@ for (const [id, update] of Object.entries({
 			"0": "Insomnia",
 			"1": "Frisk",
 			"H": "Stakeout",
+			"S": "Endless Pursuit",
+			"E": "Shadow Retainer",
 		},
 		"baseStats": {
 			"hp": 75,
@@ -118268,6 +118286,7 @@ for (const [id, update] of Object.entries({
 			"0": "Unaware",
 			"1": "Sky Fold",
 			"H": "Simple",
+			"S": "Predestined End",
 		},
 		"baseStats": {
 			"hp": 92,
@@ -207211,7 +207230,7 @@ const STANCE_MOVE_ROUTES: Record<string, {ability: string, base: string, move: s
 		"base": "psychic",
 		"move": "thinicebreaker",
 	},
-	"swoobat": {
+	"swoobat:skyfold": {
 		"ability": "skyfold",
 		"base": "psychic",
 		"move": "thinicebreaker",
@@ -207245,6 +207264,21 @@ const STANCE_MOVE_ROUTES: Record<string, {ability: string, base: string, move: s
 		"ability": "wraithprocession",
 		"base": "infernalparade",
 		"move": "lanternwake",
+	},
+	"chimecho": {
+		"ability": "falsememories",
+		"base": "healpulse",
+		"move": "mercysdebt",
+	},
+	"lunatone": {
+		"ability": "predestinedend",
+		"base": "futuresight",
+		"move": "writtenfate",
+	},
+	"swoobat": {
+		"ability": "predestinedend",
+		"base": "futuresight",
+		"move": "writtenfate",
 	},
 	"aromatisse": {
 		"ability": "falsememories",
@@ -207326,6 +207360,16 @@ const STANCE_MOVE_ROUTES: Record<string, {ability: string, base: string, move: s
 		"base": "willowisp",
 		"move": "capitalablaze",
 	},
+	"kricketune": {
+		"ability": "bloodstainedsmile",
+		"base": "nightslash",
+		"move": "crimsoncarve",
+	},
+	"liepard": {
+		"ability": "bloodstainedsmile",
+		"base": "nightslash",
+		"move": "crimsoncarve",
+	},
 	"kabutops": {
 		"ability": "bloodstainedsmile",
 		"base": "nightslash",
@@ -207347,6 +207391,11 @@ const STANCE_MOVE_ROUTES: Record<string, {ability: string, base: string, move: s
 		"move": "crimsoncarve",
 	},
 	"weavile": {
+		"ability": "witchbeasttamer",
+		"base": "beatup",
+		"move": "witchbeastparade",
+	},
+	"raticate": {
 		"ability": "witchbeasttamer",
 		"base": "beatup",
 		"move": "witchbeastparade",
@@ -207531,6 +207580,16 @@ const STANCE_MOVE_ROUTES: Record<string, {ability: string, base: string, move: s
 		"base": "darkpulse",
 		"move": "curtainfall",
 	},
+	"pyukumuku:endlesspursuit": {
+		"ability": "endlesspursuit",
+		"base": "counter",
+		"move": "returntozero",
+	},
+	"spidops:endlesspursuit": {
+		"ability": "endlesspursuit",
+		"base": "counter",
+		"move": "returntozero",
+	},
 	"wobbuffet:endlesspursuit": {
 		"ability": "endlesspursuit",
 		"base": "counter",
@@ -207711,6 +207770,11 @@ const STANCE_MOVE_ROUTES: Record<string, {ability: string, base: string, move: s
 		"base": "snarl",
 		"move": "purgeorder",
 	},
+	"farfetchd:azureflash": {
+		"ability": "azureflash",
+		"base": "nightslash",
+		"move": "azuresever",
+	},
 	"scyther:azureflash": {
 		"ability": "azureflash",
 		"base": "nightslash",
@@ -207762,6 +207826,11 @@ const STANCE_MOVE_ROUTES: Record<string, {ability: string, base: string, move: s
 		"move": "shadowpassage",
 	},
 	"sneasler:shadowretainer": {
+		"ability": "shadowretainer",
+		"base": "uturn",
+		"move": "shadowpassage",
+	},
+	"spidops:shadowretainer": {
 		"ability": "shadowretainer",
 		"base": "uturn",
 		"move": "shadowpassage",
