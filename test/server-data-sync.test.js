@@ -48,6 +48,12 @@ describe('Server data synchronization', () => {
 				assert.match(dex.abilities.get('Unconditional Love').desc, /Full Bond/);
 				assert.match(dex.moves.get('Pure Love').shortDesc, /Full Bond/);
 			});
+			it('shows Defiant inside Heavenly Restriction and the new standalone options', () => {
+				assert(dex.getAbilityEffects('heavenlyrestriction').has('defiant'));
+				assert.match(dex.abilities.get('heavenlyrestriction').desc, /Defiant gives \+2 Attack/);
+				assert.equal(dex.species.get('Bisharp').abilities[0], 'Battle Armor');
+				assert.equal(dex.species.get('Passimian').abilities.H, 'Scrappy');
+			});
 			it('selects Twin Stars by ability and preserves Delcatty’s other signature', () => {
 				for (const [species, ability, base, signature] of [
 					['Delcatty', 'Perfect Idol', 'Alluring Voice', 'starlitlie'],

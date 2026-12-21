@@ -89721,7 +89721,7 @@ for (const [id, update] of Object.entries({
 	},
 	"bisharp": {
 		"abilities": {
-			"0": "Defiant",
+			"0": "Battle Armor",
 			"1": "Sharpness",
 			"H": "Heavenly Restriction",
 		},
@@ -109922,7 +109922,7 @@ for (const [id, update] of Object.entries({
 		"abilities": {
 			"0": "Heavenly Restriction",
 			"1": "Rear Guard",
-			"H": "Defiant",
+			"H": "Scrappy",
 		},
 		"baseStats": {
 			"hp": 100,
@@ -131101,7 +131101,9 @@ const CUSTOM_ABILITY_DISPLAY_COMPONENTS: {[id: string]: string[]} = {
 	"clockworkcore": [
 		"filter",
 	],
-	"heavenlyrestriction": [],
+	"heavenlyrestriction": [
+		"defiant",
+	],
 	"leekguard": [
 		"sharpness",
 	],
@@ -138435,8 +138437,8 @@ Object.assign(CUSTOM_ABILITY_UPDATES, {
 		"name": "Heavenly Restriction",
 		"num": 47632,
 		"gen": 9,
-		"desc": "While holding no item, opposing priority attacks fail against this Pokémon. Its damaging contact moves ignore breakable abilities, Reflect, Light Screen and Aurora Veil. Protect, Substitute and type immunities still apply.",
-		"shortDesc": "Itemless: immune to priority attacks. Contact attacks bypass abilities and screens.",
+		"desc": "Defiant gives +2 Attack when a foe lowers a stat, even with a held item. Without an item, this Pokémon blocks opposing priority attacks and its damaging contact moves ignore breakable abilities, Reflect, Light Screen and Aurora Veil. Protect, Substitute and type immunities still apply.",
+		"shortDesc": "Defiant. Itemless: blocks priority attacks and bypasses abilities and screens on contact.",
 		"rating": 3.5,
 		"flags": {
 			"breakable": 1,
@@ -180164,7 +180166,9 @@ Object.assign(CUSTOM_ABILITY_COMPONENT_OVERRIDES, {
 		"pixilate",
 		"fluffy",
 	],
-	"heavenlyrestriction": [],
+	"heavenlyrestriction": [
+		"defiant",
+	],
 	"heavyartillery": [
 		"maximumoutput",
 	],
@@ -183482,7 +183486,9 @@ const SERVER_ABILITY_COMPONENTS: {[id: string]: readonly string[]} = {
 		"pixilate",
 		"fluffy",
 	],
-	"heavenlyrestriction": [],
+	"heavenlyrestriction": [
+		"defiant",
+	],
 	"heavyartillery": [
 		"maximumoutput",
 	],

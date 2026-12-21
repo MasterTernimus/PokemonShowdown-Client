@@ -1,8 +1,8 @@
 {
-	"sourceHead": "c456358ffcebb95ac728e08a5ab196257e6d5e46",
+	"sourceHead": "6a16577e626f9a24e87e4d0302acceb1a3e0e3da",
 	"base": "aa6cf61b68e0cc230a05bbaad3219e4f22f68d95",
-	"builtSourceFingerprint": "36ffa9437889ac01990a36e6da37b20b0c8a1b22790049fc3949fc30d327a9df",
-	"sourceDataSHA256": "7dc0af9e37976d3d1bedd4416e80807065934960af948400066aed7849e4d252",
+	"builtSourceFingerprint": "4b7b7a739fafbc3be2ea5f84bdf1b25dc9d89290e3de8e900ffc64201f5baf35",
+	"sourceDataSHA256": "92831db419d003264cdc8ac61475ab66d4d0ce876e83545500bec88a46603767",
 	"files": [
 		"data/abilities.ts",
 		"data/ability-components.ts",
@@ -4793,7 +4793,7 @@
 			},
 			"bisharp": {
 				"abilities": {
-					"0": "Defiant",
+					"0": "Battle Armor",
 					"1": "Sharpness",
 					"H": "Heavenly Restriction"
 				},
@@ -24994,7 +24994,7 @@
 				"abilities": {
 					"0": "Heavenly Restriction",
 					"1": "Rear Guard",
-					"H": "Defiant"
+					"H": "Scrappy"
 				},
 				"baseStats": {
 					"hp": 100,
@@ -44298,8 +44298,8 @@
 				"name": "Heavenly Restriction",
 				"num": 47632,
 				"gen": 9,
-				"desc": "While holding no item, opposing priority attacks fail against this Pokémon. Its damaging contact moves ignore breakable abilities, Reflect, Light Screen and Aurora Veil. Protect, Substitute and type immunities still apply.",
-				"shortDesc": "Itemless: immune to priority attacks. Contact attacks bypass abilities and screens.",
+				"desc": "Defiant gives +2 Attack when a foe lowers a stat, even with a held item. Without an item, this Pokémon blocks opposing priority attacks and its damaging contact moves ignore breakable abilities, Reflect, Light Screen and Aurora Veil. Protect, Substitute and type immunities still apply.",
+				"shortDesc": "Defiant. Itemless: blocks priority attacks and bypasses abilities and screens on contact.",
 				"rating": 3.5,
 				"flags": {
 					"breakable": 1
@@ -91559,7 +91559,9 @@
 				"pixilate",
 				"fluffy"
 			],
-			"heavenlyrestriction": [],
+			"heavenlyrestriction": [
+				"defiant"
+			],
 			"heavyartillery": [
 				"maximumoutput"
 			],
@@ -96789,7 +96791,9 @@
 			"clockworkcore": [
 				"filter"
 			],
-			"heavenlyrestriction": [],
+			"heavenlyrestriction": [
+				"defiant"
+			],
 			"leekguard": [
 				"sharpness"
 			],
