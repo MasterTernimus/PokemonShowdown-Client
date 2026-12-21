@@ -23,6 +23,21 @@ describe('Passive tooltip calculations', () => {
   delete p.volatiles.gastroacid; p.ability = own.ability = own.baseAbility = 'Compound Eyes'; assert.equal(accuracy(), 91);
   own.passives = []; p.volatiles.gastroacid = ['gastroacid']; assert.equal(accuracy(), 70);
  });
+ for (const [species, ability, passive, weather, field] of [
+  ['Sandslash', 'Broken Sanctuary', 'sandrush', 'sandstorm', 'Desert Terrain'],
+  ['Sandslash-Alola', 'Frozen Devotion', 'slushrush', 'hail', 'Icy Terrain'],
+ ]) it(species + ' shows the passive Speed boost exactly once in weather and on its field', () => {
+  own.speciesForme = p.speciesForme = species;
+  own.passives = [passive];
+  own.ability = own.baseAbility = p.ability = ability;
+  assert.equal(tips.calculateModifiedStats(p, own).spe, 100);
+  battle.weather = weather;
+  assert.equal(tips.calculateModifiedStats(p, own).spe, 200);
+  battle.pseudoWeather = [[field, 0, 0]];
+  assert.equal(tips.calculateModifiedStats(p, own).spe, 200);
+  battle.weather = '';
+  assert.equal(tips.calculateModifiedStats(p, own).spe, 200);
+ });
  for (const ability of ['Sand Rush', 'Cactus Chorus']) it(ability + ' doubles Speed only once and respects suppression', () => {
   p.ability = own.ability = own.baseAbility = ability; own.passives = [];
   assert.equal(tips.calculateModifiedStats(p, own).spe, 100);

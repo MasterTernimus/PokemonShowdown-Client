@@ -1762,9 +1762,6 @@ class BattleTooltips {
 			if (this.pokemonHasType(pokemon, 'Ice') && weather === 'snow') {
 				stats.def = Math.floor(stats.def * 1.5);
 			}
-			if (ability === 'slushrush' && (weather === 'hail' || weather === 'snow')) {
-				speedModifiers.push(2);
-			}
 			if (item !== 'utilityumbrella') {
 				if (weather === 'sunnyday' || weather === 'desolateland') {
 					if (ability === 'chlorophyll') {
@@ -1808,10 +1805,14 @@ class BattleTooltips {
 		for (const passive of fieldPassives) { for (const effect of Array.from(Dex.getPassiveAbilityEffects(toID(
 			passive)))) fieldAbilityEffects.add(effect);
 		}
-		if (fieldAbilityEffects.has('monarchofice' as ID)) {
-			if (['hail', 'snow', 'snowscape'].includes(weather) ||
-				['Icy Terrain', 'Snowy Mountain Terrain', 'Cold Eclipse Terrain'].some(
-					field => this.battle.hasPseudoWeather(field))) speedModifiers.push(2);
+		const slushRush = fieldAbilityEffects.has(toID('slushrush'));
+		const monarchOfIce = fieldAbilityEffects.has(toID('monarchofice'));
+		if ((slushRush || monarchOfIce) && (['hail', 'snow', 'snowscape'].includes(weather) ||
+			['Icy Terrain', 'Snowy Mountain Terrain', 'Cold Eclipse Terrain'].some(
+				field => this.battle.hasPseudoWeather(field)) || (slushRush && this.battle.hasPseudoWeather('Snowy Terrain')))) {
+			speedModifiers.push(2);
+		}
+		if (monarchOfIce) {
 			if (weather === 'hail') { stats.def = Math.floor(stats.def * (this.battle.hasPseudoWeather(
 				'Snowy Mountain Terrain') ? 2.25 : 1.5));
 			}

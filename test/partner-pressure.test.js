@@ -199,6 +199,7 @@ describe('Partner Pressure previews and badges', () => {
 		}
 		for (const ability of ['Empty Library', 'Alchemist Sight']) {
 			const help = sprite.getEffectTag('perfectoutcome', {ability});
+			assert.match(help, /Lucky Chant/);
 			assert.match(help, /every other family member by 1\/8 HP/);
 			assert.doesNotMatch(help, /1\/4 HP/);
 			assert.match(help, /Foes cannot lower your stats.*25% power/);
@@ -207,6 +208,13 @@ describe('Partner Pressure previews and badges', () => {
 		assert.doesNotMatch(dex.abilities.get('hollowhero').desc, /recover 1\/8 HP/);
 		assert.match(sprite.getEffectTag('revisionone', {ability: 'Hollow Hero'}), /fallen member adds one/);
 		assert.doesNotMatch(sprite.getEffectTag('perfectoutcome', {ability: 'Broken Sanctuary'}), /Safeguard/);
+		assert.match(sprite.getEffectTag('perfectoutcome', {ability: "Witch's Counsel"}), /Safeguard/);
+		const shield = {ability: 'Broken Sanctuary', volatiles: {sanctuaryguard: [], paradiseguard: [], perfectoutcome: []}};
+		const tag = Object.keys(shield.volatiles).map(id => sprite.getEffectTag(id, shield)).join('');
+		assert.equal(tag.match(/<button/g).length, 1);
+		assert.match(tag, /Guarded.*25% less.*heals 1\/4 HP.*Mist/);
+		assert.doesNotMatch(tag, /20% less|heals 1\/8 HP/);
+		assert.match(sprite.getEffectTag('sanctuaryguard', {volatiles: {sanctuaryguard: []}}), /25% less/);
 		assert.match(sprite.getEffectTag('blessing1'), /boosted foe/);
 		assert.match(dex.abilities.get('brokensanctuary').desc, /20% less physical damage/);
 		assert.match(sprite.getEffectTag('thegreatfire'), /persists through switches/);

@@ -113998,7 +113998,7 @@ for (const [id, update] of Object.entries({
 	"sandslash": {
 		"abilities": {
 			"0": "Dune Claws",
-			"1": "Sand Rush",
+			"1": "Sturdy",
 			"H": "Sand Force",
 			"S": "Broken Sanctuary",
 		},
@@ -114015,15 +114015,16 @@ for (const [id, update] of Object.entries({
 			"Bug",
 		],
 		"passives": [
-			"ironbarbs",
+			"sandrush",
 		],
 		"replaceAbilities": true,
 	},
 	"sandslashalola": {
 		"abilities": {
 			"0": "Glacier Claws",
-			"1": "Slush Rush",
-			"H": "Ice Body",
+			"1": "Heatproof",
+			"H": "Battle Armor",
+			"S": "Frozen Devotion",
 		},
 		"baseStats": {
 			"hp": 85,
@@ -114038,14 +114039,14 @@ for (const [id, update] of Object.entries({
 			"Steel",
 		],
 		"passives": [
-			"ironbarbs",
+			"slushrush",
 		],
 		"replaceAbilities": true,
 	},
 	"sandslashalt": {
 		"abilities": {
 			"0": "Dune Claws",
-			"1": "Sand Rush",
+			"1": "Sturdy",
 			"H": "Sand Force",
 			"S": "Broken Sanctuary",
 		},
@@ -114062,14 +114063,14 @@ for (const [id, update] of Object.entries({
 			"Bug",
 		],
 		"passives": [
-			"ironbarbs",
+			"sandrush",
 		],
 		"replaceAbilities": true,
 	},
 	"sandslashreborn": {
 		"abilities": {
 			"0": "Dune Claws",
-			"1": "Sand Rush",
+			"1": "Sturdy",
 			"H": "Sand Force",
 			"S": "Broken Sanctuary",
 		},
@@ -114086,7 +114087,7 @@ for (const [id, update] of Object.entries({
 			"Bug",
 		],
 		"passives": [
-			"ironbarbs",
+			"sandrush",
 		],
 		"replaceAbilities": true,
 	},
@@ -133317,7 +133318,7 @@ Object.assign(CUSTOM_ABILITY_UPDATES, {
 		"name": "Alchemist Sight",
 		"num": 34171,
 		"gen": 9,
-		"desc": "An opposing stat drop raises Sp. Atk by 2. On Chessboard, Competitive instead increases move power as HP falls. Attacks have +1 critical-hit stage. Empty Library absorbs a Psychic or Ghost attack once per entry for ¼ HP and 2 Hollow Paradise Revisions.",
+		"desc": "An opposing stat drop raises Sp. Atk by 2. On Chessboard, Competitive instead increases move power as HP falls. Attacks have +1 critical-hit stage. Empty Library absorbs a Psychic or Ghost attack once per entry for ¼ HP and 2 Hollow Paradise Revisions. Perfect Outcome sets Lucky Chant and heals other members by ⅛ HP.",
 		"shortDesc": "Competitive, Super Luck and Empty Library. Shares Revisions.",
 		"rating": 4,
 		"flags": {},
@@ -134461,7 +134462,7 @@ Object.assign(CUSTOM_ABILITY_UPDATES, {
 		"name": "Broken Sanctuary",
 		"num": 34212,
 		"gen": 9,
-		"desc": "Battle Armor. Below half HP, take 20% less physical damage. Blocking a crit or dropping below half HP earns a Revision. Perfect Outcome clears hazards from your side. Hollow Paradise shares Revisions. At 5, hit 25% harder through abilities and screens and heal ⅛ HP.",
+		"desc": "Battle Armor. Below half HP, take 20% less physical damage. +1 Revision on entering hazards. Contact or dropping below half earns 1 per turn, 2 for a blocked crit. At 5 Hollow Paradise Revisions, hit 25% harder through abilities and screens, heal ¼, clear hazards and set Mist. Active allies and user take 25% less from the next attack within 2 turns.",
 		"shortDesc": "Battle Armor. Below half HP, take 20% less physical damage.",
 		"rating": 4,
 		"flags": {
@@ -136726,7 +136727,7 @@ Object.assign(CUSTOM_ABILITY_UPDATES, {
 		"name": "Empty Library",
 		"num": 34211,
 		"gen": 9,
-		"desc": "Telepathy. Absorb one Psychic or Ghost attack per entry for ¼ HP and 2 Revisions. Absorbing shields a partner on another path. Your first Psychic or Ghost hit heals the weakest teammate in the family by ⅛. Perfect Outcome heals all other members instead. Hollow Paradise shares Revisions. At 5, hit 25% harder through abilities and screens and heal ⅛ HP.",
+		"desc": "Telepathy. Absorb one Psychic or Ghost attack per entry for ¼ HP and 2 Revisions. Absorbing shields a partner on another path. Your first Psychic or Ghost hit heals the weakest teammate in the family by ⅛. Perfect Outcome heals all other members and sets Lucky Chant. Hollow Paradise shares Revisions. At 5, hit 25% harder through abilities and screens and heal ⅛ HP.",
 		"shortDesc": "Telepathy. Absorb one Psychic or Ghost attack per entry for ¼ HP and 2 Revisions.",
 		"rating": 4,
 		"flags": {
@@ -147732,7 +147733,7 @@ Object.assign(CUSTOM_ABILITY_UPDATES, {
 		"name": "Witch's Counsel",
 		"num": 34213,
 		"gen": 9,
-		"desc": "Forewarn. Survive the predicted move to heal the family by ⅛ HP. Revealing the move earns a Revision. Surviving it earns another once per entry. Perfect Outcome cures the family and clears active allies’ stat drops. Hollow Paradise shares Revisions. At 5, hit 25% harder through abilities and screens and heal ⅛ HP.",
+		"desc": "Forewarn. Survive the predicted move to heal the family by ⅛ HP. Revealing the move earns a Revision. Surviving it earns another once per entry. Perfect Outcome cures the family, clears active allies’ stat drops and sets Safeguard. Hollow Paradise shares Revisions. At 5, hit 25% harder through abilities and screens and heal ⅛ HP.",
 		"shortDesc": "Forewarn. Survive the predicted move to heal the family by ⅛ HP.",
 		"rating": 4,
 		"flags": {},
@@ -205843,7 +205844,7 @@ const ABILITY_GUIDES: Record<string, {summary: string, points?: string[]}> = {
 		"summary": "Absorb Psychic or Ghost to guard a partner. Hit with either to heal a teammate.",
 		"points": [
 			"At 5 Revisions, hit 25% harder through abilities and screens, heal ⅛ HP and keep 2 Revisions.",
-			"Perfect Outcome also heals each other Hollow Paradise member by 1/8 HP once.",
+			"Perfect Outcome sets Lucky Chant and heals every other family member by 1/8 HP.",
 		],
 	},
 	"truehydra": {

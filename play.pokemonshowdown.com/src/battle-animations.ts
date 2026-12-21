@@ -2052,24 +2052,27 @@ const revisionPerks: Record<string, string> = {
 	endlesspursuit: 'Survive one lethal hit per battle.',
 	hollowhero: 'Clear drops and raise the higher offense.',
 	frozendevotion: 'Set Aurora Veil for four turns.',
-	emptylibrary: 'Also heal every other family member by 1/8 HP.',
-	alchemistsight: 'Also heal every other family member by 1/8 HP.',
-	brokensanctuary: 'Clear entry hazards on your side.',
-	witchscounsel: 'Cure the family and clear active allies’ drops.',
+	emptylibrary: 'Set Lucky Chant and heal every other family member by 1/8 HP.',
+	alchemistsight: 'Set Lucky Chant and heal every other family member by 1/8 HP.',
+	brokensanctuary: 'Clear hazards and set Mist for 5 turns. You and your ally take 25% less from the next attack within 2 turns.',
+	witchscounsel: 'Set Safeguard, cure the family and clear active allies’ drops.',
 };
 function familyField(pokemon?: Pokemon) {
 	const battle = pokemon?.side?.battle;
 	return battle?.pseudoWeather?.map(state => battle.getTerrainId(state[0])).find(Boolean) || '';
 }
+const sanctuaryGuardHelp = 'Guarded. Take 25% less from the next opposing attack within 2 turns.';
 function revisionBadge(stage: number, pokemon?: Pokemon) {
 	const active = pokemon?.volatiles;
 	const ability = toID(pokemon?.ability);
 	const greed = ability === 'tomeofavarice' && pokemon?.getSpecies().id === 'sableyemega';
-	const payoff = 'your next damaging hit bypasses abilities and screens, gains 25% power and heals 1/8 HP.';
+	const payoff = 'your next damaging hit bypasses abilities and screens, gains 25% power and heals ' +
+		(ability === 'brokensanctuary' ? '1/4' : '1/8') + ' HP.';
 	const benefits = ['Attacks cannot miss.', 'Take 10% less damage.', 'Ignore defensive boosts.',
 		'Foes cannot lower your stats.'];
 	const extra = [];
-	if (active?.paradiseguard) extra.push('Guarded. Take 20% less from the next attack.');
+	if (active?.sanctuaryguard) extra.push(sanctuaryGuardHelp);
+	else if (active?.paradiseguard) extra.push('Guarded. Take 20% less from the next attack.');
 	if (active?.forbiddenknowledgeready) extra.push(pressurePayoffs.forbiddenknowledgeready);
 	else if (active?.forbiddenknowledgecharge) extra.push('Knowledge 1/2. Record a new attack to charge the PP drain.');
 	if (greed && stage === 4) extra.push('Greed Gospel can already spend these Revisions.');
@@ -2083,7 +2086,7 @@ function revisionBadge(stage: number, pokemon?: Pokemon) {
 	if (ready || stage === 4) {
 		help.push((ready ? 'At full charge, ' : 'At 5/5, ') + payoff, 'Keep two Revisions.', revisionPerks[ability] || '');
 	}
-	const icon = active?.paradiseguard ? '⬟' : active?.forbiddenknowledgeready ? '◈' : '✎';
+	const icon = active?.sanctuaryguard || active?.paradiseguard ? '⬟' : active?.forbiddenknowledgeready ? '◈' : '✎';
 	return pressureBadge('mind', icon, stage + '/5', help.join(' ').trim(), ready, next);
 }
 const smileTriggers: Record<string, string> = {
@@ -2699,6 +2702,7 @@ export class PokemonSprite extends Sprite {
 			greatFireHelp + 'Fire gains STAB and 30% power. Ignores defensive boosts. Foes lose 1/16 HP or 1/8 if burned. ' +
 			'Only Last Smile can heal you. Lose 1/16 HP per turn. Ignites Flower Garden at stage 3+ ' +
 			'unless rain or Water Sport prevents it. An attacker that KOs the user risks a burn.', true),
+		sanctuaryguard: pressureBadge('mind', '\u2b1f', 'Guard', sanctuaryGuardHelp),
 		paradiseguard: pressureBadge('mind', '⬟', 'Guard', 'Take 20% less from the next opposing attack.'),
 		frostguard: pressureBadge('tide', '❄', 'Guard', 'Frozen Devotion cuts damage from the next opposing attack by 25%.'),
 		boundone: pressureBadge('mind', '◇', '1/3', 'Two more hits trigger Full Bond. Each foe counts once per move.', false, 'Bond'),
@@ -3925,7 +3929,8 @@ export class PokemonSprite extends Sprite {
 		}
 		const stage = revisionStages.indexOf(id) + 1;
 		if (stage) return revisionBadge(stage, pokemon);
-		if (pokemon?.volatiles && ['paradiseguard', 'forbiddenknowledgecharge', 'forbiddenknowledgeready'].includes(id) &&
+		if (pokemon?.volatiles?.sanctuaryguard && (id === 'paradiseguard' || id === 'frostguard')) return '';
+		if (pokemon?.volatiles && ['sanctuaryguard', 'paradiseguard', 'forbiddenknowledgecharge', 'forbiddenknowledgeready'].includes(id) &&
 			revisionStages.some(key => pokemon.volatiles[key])) return '';
 		if ((id === 'limitlessphysical' || id === 'limitlessspecial') && pokemon?.getSpecies().id === 'metagrossmega') {
 			return pressureBadge('mind', '∞', 'Limitless', 'Charging. Infinity is not active yet.', false, '', true);

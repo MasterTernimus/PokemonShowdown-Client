@@ -1,8 +1,8 @@
 {
-	"sourceHead": "c5cba85cb6a5a1972586b88152aaa55a9eda21a0",
+	"sourceHead": "665015e91708642886d8755a6c251252244caaaa",
 	"base": "aa6cf61b68e0cc230a05bbaad3219e4f22f68d95",
-	"builtSourceFingerprint": "efa457f3a5c8168fb8c8f3193fec29ce1ac349310ecb7a0489d9fc96544aab99",
-	"sourceDataSHA256": "aef607a5630d8ffa86806b81f8d88aa667c3a1187e56f83f257d98f262f253ca",
+	"builtSourceFingerprint": "ae7358379c39fe2c54c0f495780a23fd1b9cc273be502d1146d2762e03fca708",
+	"sourceDataSHA256": "0a571b7582564ea6ae82f33c5855f30b6725fdd0b950286296db5131800ab2b9",
 	"files": [
 		"data/abilities.ts",
 		"data/ability-components.ts",
@@ -22,6 +22,7 @@
 		"data/dissonant-echo.ts",
 		"data/divine-favor.ts",
 		"data/draft-support.ts",
+		"data/dune-carver.ts",
 		"data/echo-abilities.ts",
 		"data/fairy-eclipse-approved.ts",
 		"data/family-links.ts",
@@ -29083,7 +29084,7 @@
 			"sandslash": {
 				"abilities": {
 					"0": "Dune Claws",
-					"1": "Sand Rush",
+					"1": "Sturdy",
 					"H": "Sand Force",
 					"S": "Broken Sanctuary"
 				},
@@ -29100,15 +29101,16 @@
 					"Bug"
 				],
 				"passives": [
-					"ironbarbs"
+					"sandrush"
 				],
 				"replaceAbilities": true
 			},
 			"sandslashalola": {
 				"abilities": {
 					"0": "Glacier Claws",
-					"1": "Slush Rush",
-					"H": "Ice Body"
+					"1": "Heatproof",
+					"H": "Battle Armor",
+					"S": "Frozen Devotion"
 				},
 				"baseStats": {
 					"hp": 85,
@@ -29123,14 +29125,14 @@
 					"Steel"
 				],
 				"passives": [
-					"ironbarbs"
+					"slushrush"
 				],
 				"replaceAbilities": true
 			},
 			"sandslashalt": {
 				"abilities": {
 					"0": "Dune Claws",
-					"1": "Sand Rush",
+					"1": "Sturdy",
 					"H": "Sand Force",
 					"S": "Broken Sanctuary"
 				},
@@ -29147,14 +29149,14 @@
 					"Bug"
 				],
 				"passives": [
-					"ironbarbs"
+					"sandrush"
 				],
 				"replaceAbilities": true
 			},
 			"sandslashreborn": {
 				"abilities": {
 					"0": "Dune Claws",
-					"1": "Sand Rush",
+					"1": "Sturdy",
 					"H": "Sand Force",
 					"S": "Broken Sanctuary"
 				},
@@ -29171,7 +29173,7 @@
 					"Bug"
 				],
 				"passives": [
-					"ironbarbs"
+					"sandrush"
 				],
 				"replaceAbilities": true
 			},
@@ -39212,7 +39214,7 @@
 				"name": "Alchemist Sight",
 				"num": 34171,
 				"gen": 9,
-				"desc": "An opposing stat drop raises Sp. Atk by 2. On Chessboard, Competitive instead increases move power as HP falls. Attacks have +1 critical-hit stage. Empty Library absorbs a Psychic or Ghost attack once per entry for ¼ HP and 2 Hollow Paradise Revisions.",
+				"desc": "An opposing stat drop raises Sp. Atk by 2. On Chessboard, Competitive instead increases move power as HP falls. Attacks have +1 critical-hit stage. Empty Library absorbs a Psychic or Ghost attack once per entry for ¼ HP and 2 Hollow Paradise Revisions. Perfect Outcome sets Lucky Chant and heals other members by ⅛ HP.",
 				"shortDesc": "Competitive, Super Luck and Empty Library. Shares Revisions.",
 				"rating": 4,
 				"flags": {},
@@ -40356,7 +40358,7 @@
 				"name": "Broken Sanctuary",
 				"num": 34212,
 				"gen": 9,
-				"desc": "Battle Armor. Below half HP, take 20% less physical damage. Blocking a crit or dropping below half HP earns a Revision. Perfect Outcome clears hazards from your side. Hollow Paradise shares Revisions. At 5, hit 25% harder through abilities and screens and heal ⅛ HP.",
+				"desc": "Battle Armor. Below half HP, take 20% less physical damage. +1 Revision on entering hazards. Contact or dropping below half earns 1 per turn, 2 for a blocked crit. At 5 Hollow Paradise Revisions, hit 25% harder through abilities and screens, heal ¼, clear hazards and set Mist. Active allies and user take 25% less from the next attack within 2 turns.",
 				"shortDesc": "Battle Armor. Below half HP, take 20% less physical damage.",
 				"rating": 4,
 				"flags": {
@@ -42621,7 +42623,7 @@
 				"name": "Empty Library",
 				"num": 34211,
 				"gen": 9,
-				"desc": "Telepathy. Absorb one Psychic or Ghost attack per entry for ¼ HP and 2 Revisions. Absorbing shields a partner on another path. Your first Psychic or Ghost hit heals the weakest teammate in the family by ⅛. Perfect Outcome heals all other members instead. Hollow Paradise shares Revisions. At 5, hit 25% harder through abilities and screens and heal ⅛ HP.",
+				"desc": "Telepathy. Absorb one Psychic or Ghost attack per entry for ¼ HP and 2 Revisions. Absorbing shields a partner on another path. Your first Psychic or Ghost hit heals the weakest teammate in the family by ⅛. Perfect Outcome heals all other members and sets Lucky Chant. Hollow Paradise shares Revisions. At 5, hit 25% harder through abilities and screens and heal ⅛ HP.",
 				"shortDesc": "Telepathy. Absorb one Psychic or Ghost attack per entry for ¼ HP and 2 Revisions.",
 				"rating": 4,
 				"flags": {
@@ -53627,7 +53629,7 @@
 				"name": "Witch's Counsel",
 				"num": 34213,
 				"gen": 9,
-				"desc": "Forewarn. Survive the predicted move to heal the family by ⅛ HP. Revealing the move earns a Revision. Surviving it earns another once per entry. Perfect Outcome cures the family and clears active allies’ stat drops. Hollow Paradise shares Revisions. At 5, hit 25% harder through abilities and screens and heal ⅛ HP.",
+				"desc": "Forewarn. Survive the predicted move to heal the family by ⅛ HP. Revealing the move earns a Revision. Surviving it earns another once per entry. Perfect Outcome cures the family, clears active allies’ stat drops and sets Safeguard. Hollow Paradise shares Revisions. At 5, hit 25% harder through abilities and screens and heal ⅛ HP.",
 				"shortDesc": "Forewarn. Survive the predicted move to heal the family by ⅛ HP.",
 				"rating": 4,
 				"flags": {},
@@ -97009,7 +97011,7 @@
 				"summary": "Absorb Psychic or Ghost to guard a partner. Hit with either to heal a teammate.",
 				"points": [
 					"At 5 Revisions, hit 25% harder through abilities and screens, heal ⅛ HP and keep 2 Revisions.",
-					"Perfect Outcome also heals each other Hollow Paradise member by 1/8 HP once."
+					"Perfect Outcome sets Lucky Chant and heals every other family member by 1/8 HP."
 				]
 			},
 			"truehydra": {
