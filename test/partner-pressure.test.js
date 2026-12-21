@@ -292,8 +292,8 @@ describe('Partner Pressure previews and badges', () => {
 		for (const id of ['ninetalesalola', 'aurorus', 'frosmoth']) {
 			assert.equal(dex.species.get(id).abilities.S, 'Frozen Promise');
 		}
-		assert.equal(dex.species.get('froslass').abilities.E, 'Cursed Collection');
-		assert.equal(dex.species.get('froslass').abilities.F, 'Frozen Promise');
+		assert.equal(dex.species.get('froslass').abilities.H, 'Cursed Collection');
+		assert.equal(dex.species.get('froslass').abilities[1], 'Frozen Promise');
 	});
 	it('explains Holy Cow in battle and shows the banked Sanctuary meter', () => {
 		assert.match(sprite.getEffectTag('sanctuarycharge'), /Sanctuary 1\/2.*Ready Holy Field/);

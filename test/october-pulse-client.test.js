@@ -28,10 +28,9 @@ describe('October Pulse/Chandelure/bone client parity', () => {
   assert.deepEqual(Dex.species.get('chandelure').abilities, {
     0: 'Soul Siphon',
     1: 'Flame Body',
-    H: 'Levitate',
+    H: 'Cursed Collection',
     S: 'Soul Fire',
-    E: 'Cursed Collection',
-    F: 'World in Ashes',
+    E: 'World in Ashes',
   });
   assert.deepEqual(Dex.species.get('chandelure').passives, ['infiltrator']);
   const search = new DexSearch(); search.setType('move', 'gen9nofieldsinglesgame', {species: 'Chandelure', moves: []}); search.find('');

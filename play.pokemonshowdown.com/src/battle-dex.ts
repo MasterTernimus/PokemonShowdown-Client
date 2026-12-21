@@ -91386,10 +91386,9 @@ for (const [id, update] of Object.entries({
 		"abilities": {
 			"0": "Soul Siphon",
 			"1": "Flame Body",
-			"H": "Levitate",
+			"H": "Cursed Collection",
 			"S": "Soul Fire",
-			"E": "Cursed Collection",
-			"F": "World in Ashes",
+			"E": "World in Ashes",
 		},
 		"baseStats": {
 			"hp": 80,
@@ -97778,11 +97777,9 @@ for (const [id, update] of Object.entries({
 	"froslass": {
 		"abilities": {
 			"0": "Haunting Veil",
-			"1": "Snow Warning",
-			"H": "Competitive",
+			"1": "Frozen Promise",
+			"H": "Cursed Collection",
 			"S": "Bad Seeds",
-			"E": "Cursed Collection",
-			"F": "Frozen Promise",
 		},
 		"baseStats": {
 			"hp": 70,
@@ -101509,12 +101506,11 @@ for (const [id, update] of Object.entries({
 	},
 	"honchkrow": {
 		"abilities": {
-			"0": "Super Luck",
+			"0": "Final Cut",
 			"1": "Void Command",
 			"H": "Insomnia",
-			"S": "Final Cut",
-			"E": "Witchbeast Tamer",
-			"F": "Colourless King",
+			"S": "Witchbeast Tamer",
+			"E": "Colourless King",
 		},
 		"baseStats": {
 			"hp": 100,

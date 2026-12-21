@@ -1,8 +1,8 @@
 {
-	"sourceHead": "1e2ceb8ec73f5163bb5704da33e2a68a1823c35d",
+	"sourceHead": "939971e738c4ec41cba3b2e4f62b34d76695c021",
 	"base": "aa6cf61b68e0cc230a05bbaad3219e4f22f68d95",
-	"builtSourceFingerprint": "8dafa317da96ea37b0afb11b2374fa0e92c40a0d93081226f99f13364386a02d",
-	"sourceDataSHA256": "eff9c74408c7ae9d49b5dc65db7411f110db874a106dc928acab5facc55bbb08",
+	"builtSourceFingerprint": "e5e417300a7d513f9ad70c68bf5aa90f6bcb3fa811fc73d851982a5cacf5c553",
+	"sourceDataSHA256": "7d6bbdad5fb05172e437732d6603bff4b941b4866f54ecf47dd0a1f23781323c",
 	"files": [
 		"data/abilities.ts",
 		"data/ability-components.ts",
@@ -6466,10 +6466,9 @@
 				"abilities": {
 					"0": "Soul Siphon",
 					"1": "Flame Body",
-					"H": "Levitate",
+					"H": "Cursed Collection",
 					"S": "Soul Fire",
-					"E": "Cursed Collection",
-					"F": "World in Ashes"
+					"E": "World in Ashes"
 				},
 				"baseStats": {
 					"hp": 80,
@@ -12858,11 +12857,9 @@
 			"froslass": {
 				"abilities": {
 					"0": "Haunting Veil",
-					"1": "Snow Warning",
-					"H": "Competitive",
-					"S": "Bad Seeds",
-					"E": "Cursed Collection",
-					"F": "Frozen Promise"
+					"1": "Frozen Promise",
+					"H": "Cursed Collection",
+					"S": "Bad Seeds"
 				},
 				"baseStats": {
 					"hp": 70,
@@ -16589,12 +16586,11 @@
 			},
 			"honchkrow": {
 				"abilities": {
-					"0": "Super Luck",
+					"0": "Final Cut",
 					"1": "Void Command",
 					"H": "Insomnia",
-					"S": "Final Cut",
-					"E": "Witchbeast Tamer",
-					"F": "Colourless King"
+					"S": "Witchbeast Tamer",
+					"E": "Colourless King"
 				},
 				"baseStats": {
 					"hp": 100,
