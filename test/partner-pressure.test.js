@@ -84,6 +84,7 @@ describe('Partner Pressure previews and badges', () => {
 			const p = battle.p1.active[0];
 			const tag = () => sprite.getEffectTag('fallensmile', p);
 			assert.equal(tag().match(/<button/g).length, 1);
+			assert.match(tag(), /same foe with two roles this turn or next/);
 			assert.match(tag(), /Obsession 5\/6.*4 turns.*1 HP.*Trio bonus.*All six roles/);
 			const state = p.volatiles.fallensmile[1];
 			for (const count of ['3', '4']) {
@@ -200,10 +201,11 @@ describe('Partner Pressure previews and badges', () => {
 			const help = sprite.getEffectTag('perfectoutcome', {ability});
 			assert.match(help, /every other family member by 1\/8 HP/);
 			assert.doesNotMatch(help, /1\/4 HP/);
-			assert.match(dex.abilities.get(ability).desc, /Foes cannot lower your stats.*25% more power/);
+			assert.match(help, /Foes cannot lower your stats.*25% power/);
+			assert.match(dex.abilities.get(ability).desc, /Hollow Paradise/);
 		}
 		assert.doesNotMatch(dex.abilities.get('hollowhero').desc, /recover 1\/8 HP/);
-		assert.match(dex.abilities.get('hollowhero').desc, /Losing a member adds one/);
+		assert.match(sprite.getEffectTag('revisionone', {ability: 'Hollow Hero'}), /fallen member adds one/);
 		assert.doesNotMatch(sprite.getEffectTag('perfectoutcome', {ability: 'Broken Sanctuary'}), /Safeguard/);
 		assert.match(sprite.getEffectTag('blessing1'), /boosted foe/);
 		assert.match(dex.abilities.get('brokensanctuary').desc, /20% less physical damage/);

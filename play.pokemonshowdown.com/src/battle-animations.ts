@@ -2076,7 +2076,7 @@ function revisionBadge(stage: number, pokemon?: Pokemon) {
 	if (greed && stage === 5) extra.push('Can spend all five to survive a lethal hit once per battle.');
 	const ready = stage === 5;
 	const next = ready ? 'Perfect Outcome' : 'Next — ' + (benefits[stage] || 'Perfect Outcome');
-	const help = ['Hollow Paradise. A fallen member adds one Revision.', ...benefits.slice(0, stage), ...extra];
+	const help = ['Hollow Paradise shares Revisions. A fallen member adds one.', ...benefits.slice(0, stage), ...extra];
 	const field = familyField(pokemon);
 	if (field === 'newworldterrain') help.push('First payoff here clears drops and keeps three instead.');
 	if (field === 'starlightarenaterrain') help.push('Swap paths to clear one drop. First weakness hit earns one extra.');
@@ -2197,7 +2197,7 @@ function smileBadge(state: Record<string, string>) {
 		lines.push((state.roles || '').split(',').filter(key => Object.prototype.hasOwnProperty.call(smileInheritance, key))
 			.map(key => smileInheritance[key]).join(' · '));
 	} else if (!spent || rekindling) {
-		lines.push(smileTriggers[state.role] || '', 'Focus one foe together or switch roles after a hit for +1 each per turn. Losing a member gives +2.');
+		lines.push(smileTriggers[state.role] || '', 'Once per turn, gain +1 by switching roles after a hit or hitting the same foe with two roles this turn or next. A loss gives +2.');
 		if (state.trio === '1') lines.push('Trio bonus. Burn or critically hit a Hunted foe for +1 once per turn.');
 	} else {
 		lines.push('The Great Fire has ended. It cannot restart.');

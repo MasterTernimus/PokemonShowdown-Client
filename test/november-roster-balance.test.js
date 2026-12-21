@@ -26,8 +26,10 @@ describe('November roster client data',()=>{
   assert(!/20%|KOs boost/.test(Dex.abilities.get('voidcommand').shortDesc));
  });
  it('shows the latest selectable abilities and composite components',()=>{
-  assert.deepEqual(Object.values(Dex.species.get('farigiraf').abilities),['Cud Chew','Twin Focus','Sap Sipper']);
-  assert.deepEqual(Object.values(Dex.species.get('slowking').abilities),['Royal Decree','Measured Counsel','Regenerator']);
+  assert.deepEqual(Object.values(Dex.species.get('farigiraf').abilities),['Gluttony','Twin Focus','Sap Sipper']);
+  assert.deepEqual(Object.values(Dex.species.get('slowking').abilities),['Neutralization','Measured Counsel','Regenerator']);
+  assert.equal(Dex.species.get('vespiquen').abilities[0],'Royal Decree');
+  assert.match(Dex.abilities.get('twinfocus').shortDesc,/15%/);
   assert.equal(Dex.species.get('starmie').abilities[0],'Cosmic Analysis');
   assert.equal(Dex.species.get('sylveon').abilities.H,'Natural Cure');
   assert.deepEqual(Object.values(Dex.species.get('tyranitar').abilities),['Earth Eater', 'Battle Armor', 'Dread Presence', 'Colourless King']);
