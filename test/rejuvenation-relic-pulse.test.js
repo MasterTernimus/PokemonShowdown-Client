@@ -20,6 +20,10 @@ describe('Approved event, Relic Armor and Pulse client parity', () => {
     it('shows each non-Mega family option once in its assigned section', () => {
         const roles = new Set([...teamFamilies.values()].flatMap(family => [...family.abilities]));
         const promoted = {
+            thievul: {witchbeasttamer: '0', colourlessking: '1'},
+            noctowl: {witchscounsel: 'H'},
+            wyrdeer: {limitless: 'H'},
+            heatmor: {worldinashes: '1'},
             chandelure: {cursedcollection: 'H'},
             honchkrow: {finalcut: '0'},
             froslass: {frozenpromise: '1', cursedcollection: 'H'},
@@ -31,14 +35,15 @@ describe('Approved event, Relic Armor and Pulse client parity', () => {
             if (!choices.length) continue;
             const rows = BattleAbilitySearch.prototype.getBaseResults.call({dex: Dex, species: id, format: 'gen9nofieldsinglesgame'});
             const events = rows.findIndex(r => r[0] === 'header' && r[1] === 'Special Event Abilities');
-            assert(events > 0, id);
+            const hasEvents = ['S', 'E', 'F', 'G'].some(slot => species.abilities[slot]);
+            assert.equal(events > 0, hasEvents, id);
             for (const [slot, name] of choices) {
                 const ordinary = promoted[id]?.[toID(name)];
                 if (ordinary) assert.equal(slot, ordinary);
                 else assert(['S', 'E', 'F', 'G'].includes(slot), id + '/' + name);
                 const matches = row => row[0] === 'ability' && row[1] === toID(name);
                 assert.equal(rows.filter(matches).length, 1, id + '/' + name);
-                assert.equal(rows.findIndex(matches) > events, !ordinary, id + '/' + name);
+                assert.equal(events >= 0 && rows.findIndex(matches) > events, !ordinary, id + '/' + name);
             }
         }
     });

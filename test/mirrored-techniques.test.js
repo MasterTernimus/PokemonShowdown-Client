@@ -39,7 +39,7 @@ describe('New Mega meters and mirrored techniques', () => {
 		});
 	}
 	it('shows Limitless on both Megas, Wyrdeer and Golduck', () => {
-		assert.equal(Dex.species.get('wyrdeer').abilities.S, 'Limitless');
+		assert.equal(Dex.species.get('wyrdeer').abilities.H, 'Limitless');
 		assert.equal(Dex.species.get('golduck').abilities.S, 'Limitless');
 		assert.equal(Dex.species.get('metagross').abilities[0], 'Convergence');
 		assert.equal(Dex.species.get('lucario').abilities[1], 'Convergence');

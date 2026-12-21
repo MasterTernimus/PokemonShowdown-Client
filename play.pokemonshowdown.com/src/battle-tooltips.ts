@@ -3113,10 +3113,8 @@ class BattleTooltips {
 				value.abilityModify(1 + 0.1 * i, "Supreme Overlord");
 			}
 		}
-		if (target) {
-			if (move.category !== 'Status' && (!target.gender || target.gender === 'N' || pokemon.gender === target.gender)) {
-								value.abilityModify(1.3, "Rivalry");
-						}
+		if (target && move.category !== 'Status' && (!target.gender || target.gender === 'N' || pokemon.gender === target.gender)) {
+			value.abilityModify(1.2, "Rivalry");
 		}
 		const noTypeOverride = [
 			'judgment', 'multiattack', 'naturalgift', 'revelationdance', 'struggle', 'technoblast', 'terrainpulse', 'weatherball',

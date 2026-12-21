@@ -1,8 +1,8 @@
 {
-	"sourceHead": "a0442e378a7074ca98ab61113b9361f1bb0ee645",
+	"sourceHead": "1bfacf296d04846ef3b6991d3708c798255ace5a",
 	"base": "aa6cf61b68e0cc230a05bbaad3219e4f22f68d95",
-	"builtSourceFingerprint": "22e4d38e8babc283512a32416729538953f1559aba18fc38862865d58c653db9",
-	"sourceDataSHA256": "923e6d9f6e0727ce5680ba5a1c42d80e8860dbb40ab3a015f9b8cc72f66cf200",
+	"builtSourceFingerprint": "fa52dc15a0d3e53904eaef46f6a17724e3f08269330cd75b8c5aab5112bd6518",
+	"sourceDataSHA256": "e514051117f2135ee8374c9ab602cd4a9bf64d36f6adb0a2e7c9cea747dc65ac",
 	"files": [
 		"data/abilities.ts",
 		"data/ability-components.ts",
@@ -37,6 +37,7 @@
 		"data/november-roster.ts",
 		"data/ordinary-approved-reductions.ts",
 		"data/passive-ability-cleanup.ts",
+		"data/passive-cleanup-approved.ts",
 		"data/pokedex.ts",
 		"data/pressure-signatures.ts",
 		"data/pride-if.ts",
@@ -44,6 +45,7 @@
 		"data/queued-abilities-approved.ts",
 		"data/raging-crowns-approved.ts",
 		"data/revisions.ts",
+		"data/rival-support-descriptions.ts",
 		"data/roster-expansion-wave2.ts",
 		"data/rulesets.ts",
 		"data/signature-pressure.ts",
@@ -16260,9 +16262,8 @@
 			"heatmor": {
 				"abilities": {
 					"0": "Tough Claws",
-					"1": "Gluttony",
-					"H": "Mold Breaker",
-					"S": "World in Ashes"
+					"1": "World in Ashes",
+					"H": "Mold Breaker"
 				},
 				"baseStats": {
 					"hp": 85,
@@ -23691,8 +23692,7 @@
 				"abilities": {
 					"0": "Duskilate",
 					"1": "Sky Fold",
-					"H": "Tinted Lens",
-					"S": "Witch's Counsel"
+					"H": "Witch's Counsel"
 				},
 				"baseStats": {
 					"hp": 100,
@@ -23707,7 +23707,7 @@
 					"Flying"
 				],
 				"passives": [
-					"keeneye"
+					"telepathy"
 				],
 				"replaceAbilities": true
 			},
@@ -34123,11 +34123,9 @@
 			},
 			"thievul": {
 				"abilities": {
-					"0": "Unburden",
-					"1": "Strong Jaw",
-					"H": "Magician",
-					"S": "Witchbeast Tamer",
-					"E": "Colourless King"
+					"0": "Witchbeast Tamer",
+					"1": "Colourless King",
+					"H": "Unburden"
 				},
 				"baseStats": {
 					"hp": 75,
@@ -37934,8 +37932,7 @@
 				"abilities": {
 					"0": "Intimidate",
 					"1": "Magic Guard",
-					"H": "Frisk",
-					"S": "Limitless"
+					"H": "Limitless"
 				},
 				"baseStats": {
 					"hp": 103,
@@ -48953,8 +48950,8 @@
 				"name": "Rivalry",
 				"num": 79,
 				"gen": 4,
-				"desc": "Damaging moves have 1.3x power against targets of the same gender or genderless targets. All other matchups retain normal power with no penalty. Other allies take 25% less attack damage, including friendly fire, regardless of gender; the holder does not protect itself. Protection stacks with Friend Guard and with each other Rivalry holder. The same holder's active and passive Rivalry do not duplicate its effects. With Solid Rock, Filter or Prism Armor, only the strongest damage cut from abilities, passives, Mist, Safeguard or Lucky Chant applies.",
-				"shortDesc": "1.3x power vs same-gender or genderless targets; other allies take 0.75x attack damage. Stacks.",
+				"desc": "Damaging moves have 1.2x power against targets of the same gender or genderless targets. All other matchups retain normal power with no penalty. Other allies take 25% less attack damage, including friendly fire, regardless of gender; the holder does not protect itself. Protection stacks with Friend Guard and with each other Rivalry holder. The same holder's active and passive Rivalry do not duplicate its effects. With Solid Rock, Filter or Prism Armor, only the strongest damage cut from abilities, passives, Mist, Safeguard or Lucky Chant applies.",
+				"shortDesc": "1.2x power vs same-gender or genderless targets; other allies take 0.75x attack damage. Stacks.",
 				"rating": 0,
 				"flags": {},
 				"isNonstandard": null
@@ -52490,7 +52487,7 @@
 				"name": "Twin Fang",
 				"num": 11486,
 				"gen": 9,
-				"desc": "Special Attack uses calculated unboosted Attack, including Attack EVs, IVs and nature, then applies its own Special Attack stages and modifiers. Attack stages and Attack-only multipliers are not copied; species base stats remain unchanged. Normally single-hit contact attacks gain a second hit at 30% calculated damage. No stacking with other extra-hit effects, retargeting after KO, recursive hits, extra secondaries or self-stat rolls. Excludes native multihit, spread, fixed/OHKO, Z/Max, delayed, charge/recharge, self-KO and item-consuming/repeating exceptions. Full local Rivalry gives damaging moves 1.3x power against a same-gender or genderless target, with no opposite-gender penalty. Other active allies take 25% less calculated attack damage, including friendly fire; the holder is not protected by its own Rivalry. Separate holders retain normal stacking. Selected-ability suppression disables these added effects.",
+				"desc": "Special Attack uses calculated unboosted Attack, including Attack EVs, IVs and nature, then applies its own Special Attack stages and modifiers. Attack stages and Attack-only multipliers are not copied; species base stats remain unchanged. Normally single-hit contact attacks gain a second hit at 30% calculated damage. No stacking with other extra-hit effects, retargeting after KO, recursive hits, extra secondaries or self-stat rolls. Excludes native multihit, spread, fixed/OHKO, Z/Max, delayed, charge/recharge, self-KO and item-consuming/repeating exceptions. Full local Rivalry gives damaging moves 1.2x power against a same-gender or genderless target, with no opposite-gender penalty. Other active allies take 25% less calculated attack damage, including friendly fire; the holder is not protected by its own Rivalry. Separate holders retain normal stacking. Selected-ability suppression disables these added effects.",
 				"shortDesc": "Rivalry; Sp. Atk copies unboosted Attack; eligible contact attacks gain a 30% second hit.",
 				"rating": 5,
 				"flags": {},

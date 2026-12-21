@@ -101179,9 +101179,8 @@ for (const [id, update] of Object.entries({
 	"heatmor": {
 		"abilities": {
 			"0": "Tough Claws",
-			"1": "Gluttony",
+			"1": "World in Ashes",
 			"H": "Mold Breaker",
-			"S": "World in Ashes",
 		},
 		"baseStats": {
 			"hp": 85,
@@ -108610,8 +108609,7 @@ for (const [id, update] of Object.entries({
 		"abilities": {
 			"0": "Duskilate",
 			"1": "Sky Fold",
-			"H": "Tinted Lens",
-			"S": "Witch's Counsel",
+			"H": "Witch's Counsel",
 		},
 		"baseStats": {
 			"hp": 100,
@@ -108626,7 +108624,7 @@ for (const [id, update] of Object.entries({
 			"Flying",
 		],
 		"passives": [
-			"keeneye",
+			"telepathy",
 		],
 		"replaceAbilities": true,
 	},
@@ -119042,11 +119040,9 @@ for (const [id, update] of Object.entries({
 	},
 	"thievul": {
 		"abilities": {
-			"0": "Unburden",
-			"1": "Strong Jaw",
-			"H": "Magician",
-			"S": "Witchbeast Tamer",
-			"E": "Colourless King",
+			"0": "Witchbeast Tamer",
+			"1": "Colourless King",
+			"H": "Unburden",
 		},
 		"baseStats": {
 			"hp": 75,
@@ -122853,8 +122849,7 @@ for (const [id, update] of Object.entries({
 		"abilities": {
 			"0": "Intimidate",
 			"1": "Magic Guard",
-			"H": "Frisk",
-			"S": "Limitless",
+			"H": "Limitless",
 		},
 		"baseStats": {
 			"hp": 103,
@@ -143062,8 +143057,8 @@ Object.assign(CUSTOM_ABILITY_UPDATES, {
 		"name": "Rivalry",
 		"num": 79,
 		"gen": 4,
-		"desc": "Damaging moves have 1.3x power against targets of the same gender or genderless targets. All other matchups retain normal power with no penalty. Other allies take 25% less attack damage, including friendly fire, regardless of gender; the holder does not protect itself. Protection stacks with Friend Guard and with each other Rivalry holder. The same holder's active and passive Rivalry do not duplicate its effects. With Solid Rock, Filter or Prism Armor, only the strongest damage cut from abilities, passives, Mist, Safeguard or Lucky Chant applies.",
-		"shortDesc": "1.3x power vs same-gender or genderless targets; other allies take 0.75x attack damage. Stacks.",
+		"desc": "Damaging moves have 1.2x power against targets of the same gender or genderless targets. All other matchups retain normal power with no penalty. Other allies take 25% less attack damage, including friendly fire, regardless of gender; the holder does not protect itself. Protection stacks with Friend Guard and with each other Rivalry holder. The same holder's active and passive Rivalry do not duplicate its effects. With Solid Rock, Filter or Prism Armor, only the strongest damage cut from abilities, passives, Mist, Safeguard or Lucky Chant applies.",
+		"shortDesc": "1.2x power vs same-gender or genderless targets; other allies take 0.75x attack damage. Stacks.",
 		"rating": 0,
 		"flags": {},
 		"isNonstandard": null,
@@ -146599,7 +146594,7 @@ Object.assign(CUSTOM_ABILITY_UPDATES, {
 		"name": "Twin Fang",
 		"num": 11486,
 		"gen": 9,
-		"desc": "Special Attack uses calculated unboosted Attack, including Attack EVs, IVs and nature, then applies its own Special Attack stages and modifiers. Attack stages and Attack-only multipliers are not copied; species base stats remain unchanged. Normally single-hit contact attacks gain a second hit at 30% calculated damage. No stacking with other extra-hit effects, retargeting after KO, recursive hits, extra secondaries or self-stat rolls. Excludes native multihit, spread, fixed/OHKO, Z/Max, delayed, charge/recharge, self-KO and item-consuming/repeating exceptions. Full local Rivalry gives damaging moves 1.3x power against a same-gender or genderless target, with no opposite-gender penalty. Other active allies take 25% less calculated attack damage, including friendly fire; the holder is not protected by its own Rivalry. Separate holders retain normal stacking. Selected-ability suppression disables these added effects.",
+		"desc": "Special Attack uses calculated unboosted Attack, including Attack EVs, IVs and nature, then applies its own Special Attack stages and modifiers. Attack stages and Attack-only multipliers are not copied; species base stats remain unchanged. Normally single-hit contact attacks gain a second hit at 30% calculated damage. No stacking with other extra-hit effects, retargeting after KO, recursive hits, extra secondaries or self-stat rolls. Excludes native multihit, spread, fixed/OHKO, Z/Max, delayed, charge/recharge, self-KO and item-consuming/repeating exceptions. Full local Rivalry gives damaging moves 1.2x power against a same-gender or genderless target, with no opposite-gender penalty. Other active allies take 25% less calculated attack damage, including friendly fire; the holder is not protected by its own Rivalry. Separate holders retain normal stacking. Selected-ability suppression disables these added effects.",
 		"shortDesc": "Rivalry; Sp. Atk copies unboosted Attack; eligible contact attacks gain a 30% second hit.",
 		"rating": 5,
 		"flags": {},
