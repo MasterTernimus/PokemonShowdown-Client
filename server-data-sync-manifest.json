@@ -1,8 +1,8 @@
 {
-	"sourceHead": "d68e9d35f12eba1bf764fa9a4d7cdb5861f81a7b",
+	"sourceHead": "a0c05106747d59cc06af128b7b76bfb5d97856bd",
 	"base": "aa6cf61b68e0cc230a05bbaad3219e4f22f68d95",
-	"builtSourceFingerprint": "0e3af0ca2f18069440a42cc526d9616cac0f90fe264a3fb5405157e0523a4bec",
-	"sourceDataSHA256": "b548cab60df1eadb4c9330045d21bfff50617d9ffa2b3b1fc56a77e986f4ef71",
+	"builtSourceFingerprint": "aa6d734f06391daac59fa7e3541a5bbf8b0224ba75bfb45c3ac252eca74d262f",
+	"sourceDataSHA256": "aa00a6be1d50d36fd5821fdfb53bec7c3082567bd612d037bc648c2e8cdda2fc",
 	"files": [
 		"data/abilities.ts",
 		"data/ability-components.ts",
@@ -52,6 +52,7 @@
 		"data/roster-expansion-wave2.ts",
 		"data/rulesets.ts",
 		"data/sand-dream-descriptions.ts",
+		"data/signature-passive-data.ts",
 		"data/signature-pressure.ts",
 		"data/species-passives.ts",
 		"data/spirit-contracts.ts",
@@ -123,6 +124,9 @@
 			]
 		},
 		"signaturePassiveComponents": {
+			"leekguard": [
+				"sharpness"
+			],
 			"maximumoutput": [
 				"innerfocus"
 			],
@@ -4430,8 +4434,8 @@
 			"bayleef": {
 				"abilities": {
 					"0": "Overgrow",
-					"H": "Invigorate",
-					"S": "False Memories"
+					"1": "Leaf Balm",
+					"H": "Invigorate"
 				},
 				"baseStats": {
 					"hp": 75,
@@ -9341,8 +9345,8 @@
 			"dewott": {
 				"abilities": {
 					"0": "Torrent",
-					"H": "Shell Armor",
-					"S": "Bloodstained Smile"
+					"1": "Shell Draw",
+					"H": "Shell Armor"
 				},
 				"baseStats": {
 					"hp": 75,
@@ -17894,10 +17898,9 @@
 			},
 			"kadabra": {
 				"abilities": {
-					"0": "Synchronize",
+					"0": "Spoon Bend",
 					"1": "Inner Focus",
-					"H": "Magic Guard",
-					"S": "Empty Library"
+					"H": "Magic Guard"
 				},
 				"baseStats": {
 					"hp": 40,
@@ -19935,7 +19938,8 @@
 				"abilities": {
 					"0": "Intimidate",
 					"1": "Chlorophyll",
-					"H": "Contrary"
+					"H": "Contrary",
+					"S": "Bloodstained Smile"
 				},
 				"baseStats": {
 					"hp": 79,
@@ -24308,7 +24312,8 @@
 				"abilities": {
 					"0": "Magic Bounce",
 					"1": "Psychic Surge",
-					"H": "Sky Fold"
+					"H": "Sky Fold",
+					"S": "Empty Library"
 				},
 				"baseStats": {
 					"hp": 60,
@@ -27596,7 +27601,8 @@
 				"abilities": {
 					"0": "Psychic Surge",
 					"1": "Speed Boost",
-					"H": "Rapid Response"
+					"H": "Rapid Response",
+					"S": "False Memories"
 				},
 				"baseStats": {
 					"hp": 78,
@@ -40821,8 +40827,8 @@
 				"name": "Clean Sweep",
 				"num": 47628,
 				"gen": 9,
-				"desc": "Once per entry, landing a critical hit on a foe clears entry hazards from your side and raises Speed by one stage.",
-				"shortDesc": "First critical hit on a foe per entry clears allied hazards and raises Speed by 1.",
+				"desc": "Inner Focus blocks flinching and Intimidate. Once per entry, a critical hit on a foe clears allied hazards and raises Speed by one stage.",
+				"shortDesc": "Inner Focus. First crit on a foe per entry clears allied hazards and gives +1 Speed.",
 				"rating": 3,
 				"flags": {},
 				"isNonstandard": null
@@ -45318,6 +45324,16 @@
 				},
 				"isNonstandard": null
 			},
+			"leafbalm": {
+				"name": "Leaf Balm",
+				"num": 47630,
+				"gen": 9,
+				"desc": "Once per entry, damaging a foe with a Grass move cures status and restores ⅙ HP to the active teammate with the lowest HP percentage, including the user. Waits until someone needs aid.",
+				"shortDesc": "Once per entry, a Grass hit cures and heals the weakest active teammate by ⅙ HP.",
+				"rating": 3,
+				"flags": {},
+				"isNonstandard": null
+			},
 			"leafguard": {
 				"name": "Leaf Guard",
 				"num": 102,
@@ -45344,8 +45360,8 @@
 				"name": "Leek Guard",
 				"num": 47627,
 				"gen": 9,
-				"desc": "Boosts Defense and Sp. Def by 50% without requiring a held item. Does not stack with Eviolite.",
-				"shortDesc": "Defense and Sp. Def are 1.5×. Does not stack with Eviolite.",
+				"desc": "Sharpness boosts slicing moves by 50% outside Cold Eclipse. Defense and Sp. Def rise by 50% without stacking with Eviolite.",
+				"shortDesc": "Sharpness + 1.5× Defense and Sp. Def. Does not stack with Eviolite.",
 				"rating": 4,
 				"flags": {},
 				"isNonstandard": null
@@ -49933,6 +49949,16 @@
 				},
 				"isNonstandard": null
 			},
+			"shelldraw": {
+				"name": "Shell Draw",
+				"num": 47629,
+				"gen": 9,
+				"desc": "If its first action after switching in is a damaging slicing move, it gains +1 priority.",
+				"shortDesc": "Slicing attacks get +1 priority on the first turn after entering.",
+				"rating": 3,
+				"flags": {},
+				"isNonstandard": null
+			},
 			"shelteringbreeze": {
 				"name": "Sheltering Breeze",
 				"num": 12190,
@@ -50801,6 +50827,16 @@
 				"desc": "Prevents critical hits. A foe that knocks out the holder with a contact move loses 1/4 of its maximum HP, or 1/2 on Corrosive Mist. Damp prevents this damage.",
 				"shortDesc": "Blocks critical hits. Contact KOs trigger Aftermath.",
 				"rating": 3,
+				"flags": {},
+				"isNonstandard": null
+			},
+			"spoonbend": {
+				"name": "Spoon Bend",
+				"num": 47631,
+				"gen": 9,
+				"desc": "Psychic attacks use each foe’s lower Defense or Sp. Def after modifiers. The attacking stat and move category stay the same.",
+				"shortDesc": "Psychic attacks target the lower of Defense and Sp. Def.",
+				"rating": 3.5,
 				"flags": {},
 				"isNonstandard": null
 			},
@@ -90661,7 +90697,9 @@
 				"flamebody",
 				"swarm"
 			],
-			"cleansweep": [],
+			"cleansweep": [
+				"innerfocus"
+			],
 			"clearbellecho": [],
 			"clearbody": [],
 			"climatereserve": [],
@@ -91625,9 +91663,12 @@
 			"layeredshell": [
 				"shellarmor"
 			],
+			"leafbalm": [],
 			"leafguard": [],
 			"leapoffaith": [],
-			"leekguard": [],
+			"leekguard": [
+				"sharpness"
+			],
 			"leviathanwake": [],
 			"levitate": [],
 			"libero": [],
@@ -92594,6 +92635,7 @@
 				"megalauncher",
 				"oblivious"
 			],
+			"shelldraw": [],
 			"shelteringbreeze": [
 				"friendguard",
 				"windrider"
@@ -92780,6 +92822,7 @@
 			"splintershell": [
 				"aftermath"
 			],
+			"spoonbend": [],
 			"sporeshroud": [
 				"effectspore"
 			],
@@ -96612,8 +96655,15 @@
 			"tripwirekick": [
 				"hydrabond"
 			],
-			"leekguard": [],
-			"cleansweep": [],
+			"leekguard": [
+				"sharpness"
+			],
+			"cleansweep": [
+				"innerfocus"
+			],
+			"shelldraw": [],
+			"leafbalm": [],
+			"spoonbend": [],
 			"restlessdrive": [],
 			"shogunstance": [],
 			"duskpoise": [],
@@ -98359,7 +98409,7 @@
 				"base": "infernalparade",
 				"move": "lanternwake"
 			},
-			"bayleef": {
+			"rapidashgalar": {
 				"ability": "falsememories",
 				"base": "healpulse",
 				"move": "mercysdebt"
@@ -98459,7 +98509,7 @@
 				"base": "nightslash",
 				"move": "crimsoncarve"
 			},
-			"dewott": {
+			"lurantis": {
 				"ability": "bloodstainedsmile",
 				"base": "nightslash",
 				"move": "crimsoncarve"

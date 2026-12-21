@@ -28,12 +28,12 @@ describe('Pokemon picker view filters',()=>{
  });
  it('finds expanded event rosters including members with a second family choice',()=>{
   for(const [family, roster] of [
-   ['Hollow Paradise','pyukumuku spidops farfetchd kadabra corsola shiinotic solrock'],
-   ['Fallen Smile','kricketune dewott raticate linoone pachirisu bayleef lunatone swoobat delibird'],
+   ['Hollow Paradise','pyukumuku spidops farfetchd orbeetle corsola shiinotic solrock'],
+   ['Fallen Smile','kricketune lurantis raticate linoone pachirisu rapidashgalar lunatone swoobat delibird'],
    ['Colourless Court','farfetchd spidops delibird dewgong'],
   ]){
    const users=ids(search({},family));
-   assert(!users.includes('chimecho'));
+   for(const id of ['chimecho','dewott','bayleef','kadabra'])assert(!users.includes(id));
    if(family==='Fallen Smile')assert(!users.includes('liepard'));
    for(const id of roster.split(' ')) assert.equal(users.filter(user=>user===id).length,1,id+' in '+family);
   }

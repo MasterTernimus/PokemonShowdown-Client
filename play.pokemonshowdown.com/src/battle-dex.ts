@@ -89343,8 +89343,8 @@ for (const [id, update] of Object.entries({
 	"bayleef": {
 		"abilities": {
 			"0": "Overgrow",
+			"1": "Leaf Balm",
 			"H": "Invigorate",
-			"S": "False Memories",
 		},
 		"baseStats": {
 			"hp": 75,
@@ -94254,8 +94254,8 @@ for (const [id, update] of Object.entries({
 	"dewott": {
 		"abilities": {
 			"0": "Torrent",
+			"1": "Shell Draw",
 			"H": "Shell Armor",
-			"S": "Bloodstained Smile",
 		},
 		"baseStats": {
 			"hp": 75,
@@ -102807,10 +102807,9 @@ for (const [id, update] of Object.entries({
 	},
 	"kadabra": {
 		"abilities": {
-			"0": "Synchronize",
+			"0": "Spoon Bend",
 			"1": "Inner Focus",
 			"H": "Magic Guard",
-			"S": "Empty Library",
 		},
 		"baseStats": {
 			"hp": 40,
@@ -104849,6 +104848,7 @@ for (const [id, update] of Object.entries({
 			"0": "Intimidate",
 			"1": "Chlorophyll",
 			"H": "Contrary",
+			"S": "Bloodstained Smile",
 		},
 		"baseStats": {
 			"hp": 79,
@@ -109222,6 +109222,7 @@ for (const [id, update] of Object.entries({
 			"0": "Magic Bounce",
 			"1": "Psychic Surge",
 			"H": "Sky Fold",
+			"S": "Empty Library",
 		},
 		"baseStats": {
 			"hp": 60,
@@ -112510,6 +112511,7 @@ for (const [id, update] of Object.entries({
 			"0": "Psychic Surge",
 			"1": "Speed Boost",
 			"H": "Rapid Response",
+			"S": "False Memories",
 		},
 		"baseStats": {
 			"hp": 78,
@@ -131039,8 +131041,15 @@ const CUSTOM_ABILITY_DISPLAY_COMPONENTS: {[id: string]: string[]} = {
 	"tripwirekick": [
 		"hydrabond",
 	],
-	"leekguard": [],
-	"cleansweep": [],
+	"leekguard": [
+		"sharpness",
+	],
+	"cleansweep": [
+		"innerfocus",
+	],
+	"shelldraw": [],
+	"leafbalm": [],
+	"spoonbend": [],
 	"restlessdrive": [],
 	"shogunstance": [],
 	"duskpoise": [],
@@ -131290,6 +131299,9 @@ const CUSTOM_SIGNATURE_PASSIVE_REMOVED_COMPONENTS: {[id: string]: readonly strin
 	],
 };
 const CUSTOM_SIGNATURE_PASSIVE_COMPONENTS: {[id: string]: readonly string[]} = {
+	"leekguard": [
+		"sharpness",
+	],
 	"maximumoutput": [
 		"innerfocus",
 	],
@@ -134926,8 +134938,8 @@ Object.assign(CUSTOM_ABILITY_UPDATES, {
 		"name": "Clean Sweep",
 		"num": 47628,
 		"gen": 9,
-		"desc": "Once per entry, landing a critical hit on a foe clears entry hazards from your side and raises Speed by one stage.",
-		"shortDesc": "First critical hit on a foe per entry clears allied hazards and raises Speed by 1.",
+		"desc": "Inner Focus blocks flinching and Intimidate. Once per entry, a critical hit on a foe clears allied hazards and raises Speed by one stage.",
+		"shortDesc": "Inner Focus. First crit on a foe per entry clears allied hazards and gives +1 Speed.",
 		"rating": 3,
 		"flags": {},
 		"isNonstandard": null,
@@ -139423,6 +139435,16 @@ Object.assign(CUSTOM_ABILITY_UPDATES, {
 		},
 		"isNonstandard": null,
 	},
+	"leafbalm": {
+		"name": "Leaf Balm",
+		"num": 47630,
+		"gen": 9,
+		"desc": "Once per entry, damaging a foe with a Grass move cures status and restores ⅙ HP to the active teammate with the lowest HP percentage, including the user. Waits until someone needs aid.",
+		"shortDesc": "Once per entry, a Grass hit cures and heals the weakest active teammate by ⅙ HP.",
+		"rating": 3,
+		"flags": {},
+		"isNonstandard": null,
+	},
 	"leafguard": {
 		"name": "Leaf Guard",
 		"num": 102,
@@ -139449,8 +139471,8 @@ Object.assign(CUSTOM_ABILITY_UPDATES, {
 		"name": "Leek Guard",
 		"num": 47627,
 		"gen": 9,
-		"desc": "Boosts Defense and Sp. Def by 50% without requiring a held item. Does not stack with Eviolite.",
-		"shortDesc": "Defense and Sp. Def are 1.5×. Does not stack with Eviolite.",
+		"desc": "Sharpness boosts slicing moves by 50% outside Cold Eclipse. Defense and Sp. Def rise by 50% without stacking with Eviolite.",
+		"shortDesc": "Sharpness + 1.5× Defense and Sp. Def. Does not stack with Eviolite.",
 		"rating": 4,
 		"flags": {},
 		"isNonstandard": null,
@@ -144038,6 +144060,16 @@ Object.assign(CUSTOM_ABILITY_UPDATES, {
 		},
 		"isNonstandard": null,
 	},
+	"shelldraw": {
+		"name": "Shell Draw",
+		"num": 47629,
+		"gen": 9,
+		"desc": "If its first action after switching in is a damaging slicing move, it gains +1 priority.",
+		"shortDesc": "Slicing attacks get +1 priority on the first turn after entering.",
+		"rating": 3,
+		"flags": {},
+		"isNonstandard": null,
+	},
 	"shelteringbreeze": {
 		"name": "Sheltering Breeze",
 		"num": 12190,
@@ -144906,6 +144938,16 @@ Object.assign(CUSTOM_ABILITY_UPDATES, {
 		"desc": "Prevents critical hits. A foe that knocks out the holder with a contact move loses 1/4 of its maximum HP, or 1/2 on Corrosive Mist. Damp prevents this damage.",
 		"shortDesc": "Blocks critical hits. Contact KOs trigger Aftermath.",
 		"rating": 3,
+		"flags": {},
+		"isNonstandard": null,
+	},
+	"spoonbend": {
+		"name": "Spoon Bend",
+		"num": 47631,
+		"gen": 9,
+		"desc": "Psychic attacks use each foe’s lower Defense or Sp. Def after modifiers. The attacking stat and move category stay the same.",
+		"shortDesc": "Psychic attacks target the lower of Defense and Sp. Def.",
+		"rating": 3.5,
 		"flags": {},
 		"isNonstandard": null,
 	},
@@ -179253,7 +179295,9 @@ Object.assign(CUSTOM_ABILITY_COMPONENT_OVERRIDES, {
 		"flamebody",
 		"swarm",
 	],
-	"cleansweep": [],
+	"cleansweep": [
+		"innerfocus",
+	],
 	"clearbellecho": [],
 	"clearbody": [],
 	"climatereserve": [],
@@ -180217,9 +180261,12 @@ Object.assign(CUSTOM_ABILITY_COMPONENT_OVERRIDES, {
 	"layeredshell": [
 		"shellarmor",
 	],
+	"leafbalm": [],
 	"leafguard": [],
 	"leapoffaith": [],
-	"leekguard": [],
+	"leekguard": [
+		"sharpness",
+	],
 	"leviathanwake": [],
 	"levitate": [],
 	"libero": [],
@@ -181186,6 +181233,7 @@ Object.assign(CUSTOM_ABILITY_COMPONENT_OVERRIDES, {
 		"megalauncher",
 		"oblivious",
 	],
+	"shelldraw": [],
 	"shelteringbreeze": [
 		"friendguard",
 		"windrider",
@@ -181372,6 +181420,7 @@ Object.assign(CUSTOM_ABILITY_COMPONENT_OVERRIDES, {
 	"splintershell": [
 		"aftermath",
 	],
+	"spoonbend": [],
 	"sporeshroud": [
 		"effectspore",
 	],
@@ -182557,7 +182606,9 @@ const SERVER_ABILITY_COMPONENTS: {[id: string]: readonly string[]} = {
 		"flamebody",
 		"swarm",
 	],
-	"cleansweep": [],
+	"cleansweep": [
+		"innerfocus",
+	],
 	"clearbellecho": [],
 	"clearbody": [],
 	"climatereserve": [],
@@ -183521,9 +183572,12 @@ const SERVER_ABILITY_COMPONENTS: {[id: string]: readonly string[]} = {
 	"layeredshell": [
 		"shellarmor",
 	],
+	"leafbalm": [],
 	"leafguard": [],
 	"leapoffaith": [],
-	"leekguard": [],
+	"leekguard": [
+		"sharpness",
+	],
 	"leviathanwake": [],
 	"levitate": [],
 	"libero": [],
@@ -184490,6 +184544,7 @@ const SERVER_ABILITY_COMPONENTS: {[id: string]: readonly string[]} = {
 		"megalauncher",
 		"oblivious",
 	],
+	"shelldraw": [],
 	"shelteringbreeze": [
 		"friendguard",
 		"windrider",
@@ -184676,6 +184731,7 @@ const SERVER_ABILITY_COMPONENTS: {[id: string]: readonly string[]} = {
 	"splintershell": [
 		"aftermath",
 	],
+	"spoonbend": [],
 	"sporeshroud": [
 		"effectspore",
 	],
@@ -207297,7 +207353,7 @@ const STANCE_MOVE_ROUTES: Record<string, {ability: string, base: string, move: s
 		"base": "infernalparade",
 		"move": "lanternwake",
 	},
-	"bayleef": {
+	"rapidashgalar": {
 		"ability": "falsememories",
 		"base": "healpulse",
 		"move": "mercysdebt",
@@ -207397,7 +207453,7 @@ const STANCE_MOVE_ROUTES: Record<string, {ability: string, base: string, move: s
 		"base": "nightslash",
 		"move": "crimsoncarve",
 	},
-	"dewott": {
+	"lurantis": {
 		"ability": "bloodstainedsmile",
 		"base": "nightslash",
 		"move": "crimsoncarve",
