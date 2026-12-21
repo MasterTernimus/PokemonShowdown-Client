@@ -1,8 +1,8 @@
 {
-	"sourceHead": "1bfacf296d04846ef3b6991d3708c798255ace5a",
+	"sourceHead": "31f521de4fd61dd65cb32ea29c3e1a34ad0f9689",
 	"base": "aa6cf61b68e0cc230a05bbaad3219e4f22f68d95",
-	"builtSourceFingerprint": "fa52dc15a0d3e53904eaef46f6a17724e3f08269330cd75b8c5aab5112bd6518",
-	"sourceDataSHA256": "e514051117f2135ee8374c9ab602cd4a9bf64d36f6adb0a2e7c9cea747dc65ac",
+	"builtSourceFingerprint": "9e7c446fada0ebb0e83c552472bd0a66488bbb7448184e495534f06e2cb90360",
+	"sourceDataSHA256": "dc58aa95c0a3e5e10ff4557decbe7e432646adc0b94f221b15e5f8bcc7c953d7",
 	"files": [
 		"data/abilities.ts",
 		"data/ability-components.ts",
@@ -5033,7 +5033,7 @@
 				"abilities": {
 					"0": "Unburden",
 					"1": "Pressure",
-					"H": "Rocky Payload"
+					"H": "Unnerve"
 				},
 				"baseStats": {
 					"hp": 70,
@@ -5048,7 +5048,7 @@
 					"Dark"
 				],
 				"passives": [
-					"keeneye"
+					"rockypayload"
 				],
 				"replaceAbilities": true
 			},
@@ -12270,7 +12270,7 @@
 			},
 			"flamigo": {
 				"abilities": {
-					"0": "Scrappy",
+					"0": "Dancer",
 					"1": "Tangled Feet",
 					"H": "Costar"
 				},
@@ -12287,7 +12287,7 @@
 					"Fighting"
 				],
 				"passives": [
-					"keeneye"
+					"scrappy"
 				],
 				"replaceAbilities": true
 			},
@@ -15386,7 +15386,7 @@
 				"abilities": {
 					"0": "Cheek Pouch",
 					"1": "Accumulation",
-					"H": "Gluttony",
+					"H": "Pickup",
 					"S": "Merchant of Death"
 				},
 				"baseStats": {
@@ -15401,7 +15401,7 @@
 					"Normal"
 				],
 				"passives": [
-					"stickyhold"
+					"gluttony"
 				],
 				"replaceAbilities": true
 			},
@@ -15787,7 +15787,7 @@
 			},
 			"grumpig": {
 				"abilities": {
-					"0": "Thick Fat",
+					"0": "Own Tempo",
 					"1": "Magic Bounce",
 					"H": "Gluttony",
 					"S": "Empty Library"
@@ -15804,7 +15804,7 @@
 					"Psychic"
 				],
 				"passives": [
-					"oblivious"
+					"thickfat"
 				],
 				"replaceAbilities": true
 			},
@@ -18094,7 +18094,7 @@
 			"kilowattrel": {
 				"abilities": {
 					"0": "Wind Power",
-					"1": "Volt Absorb",
+					"1": "Hydration",
 					"H": "Storm Power"
 				},
 				"baseStats": {
@@ -18110,7 +18110,7 @@
 					"Flying"
 				],
 				"passives": [
-					"keeneye"
+					"voltabsorb"
 				],
 				"replaceAbilities": true
 			},
@@ -20000,7 +20000,7 @@
 				"abilities": {
 					"0": "Thunder God",
 					"1": "Galvanize",
-					"H": "Intimidate"
+					"H": "Unnerve"
 				},
 				"baseStats": {
 					"hp": 85,
@@ -20015,7 +20015,7 @@
 					"Dark"
 				],
 				"passives": [
-					"rivalry"
+					"intimidate"
 				],
 				"replaceAbilities": true
 			},
@@ -24488,7 +24488,7 @@
 			"pachirisu": {
 				"abilities": {
 					"0": "Run Away",
-					"1": "Cheek Pouch",
+					"1": "Volt Absorb",
 					"H": "Electric Surge"
 				},
 				"baseStats": {
@@ -24503,7 +24503,7 @@
 					"Electric"
 				],
 				"passives": [
-					"pickup"
+					"cheekpouch"
 				],
 				"replaceAbilities": true
 			},
@@ -24616,7 +24616,7 @@
 			},
 			"palossand": {
 				"abilities": {
-					"0": "Water Compaction",
+					"0": "Sand Spit",
 					"1": "Sand Force",
 					"H": "Perish Body",
 					"S": "Cursed Collection"
@@ -24634,7 +24634,7 @@
 					"Ground"
 				],
 				"passives": [
-					"suctioncups"
+					"watercompaction"
 				],
 				"replaceAbilities": true
 			},
@@ -27618,7 +27618,7 @@
 			},
 			"raticatealola": {
 				"abilities": {
-					"0": "Gluttony",
+					"0": "Pickup",
 					"1": "Night Hoard",
 					"H": "Thick Fat"
 				},
@@ -27635,7 +27635,7 @@
 					"Normal"
 				],
 				"passives": [
-					"pickup"
+					"gluttony"
 				],
 				"replaceAbilities": true
 			},

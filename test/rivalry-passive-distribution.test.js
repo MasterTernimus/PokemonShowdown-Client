@@ -4,7 +4,6 @@ require('./battle.test');
 
 // Static expectations for the newly approved distributions, independent of older approval fixtures.
 const selected = {
- luxray: {0: 'Thunder God', 1: 'Galvanize', H: 'Intimidate'},
  beautifly: {0: 'Windy Surge', 1: 'Pastel Sanctuary', H: 'Gale Bloom'},
  dustox: {0: 'Night Forager', 1: 'Unaware', H: 'Shield Dust'},
  pyroar: { 0: 'Fire Mane', 1: 'Royal Decree', H: 'Pridecall', S: 'Colourless King' },
@@ -40,6 +39,6 @@ describe('Newly approved Rivalry passive distributions', () => {
   assert(Dex.hasAbilityEffect(mega, 'rivalry'));
  });
  it('keeps separate battle forms and pre-evolutions outside the new distribution', () => {
-  for (const id of ['shinx', 'luxio', 'wurmple', 'silcoon', 'litleo', 'pidove', 'tranquill', 'luxraymega', 'pyroarmega']) assert(!Dex.species.get(id).passives.includes('rivalry'), id);
+  for (const id of ['shinx', 'luxio', 'luxray', 'wurmple', 'silcoon', 'litleo', 'pidove', 'tranquill', 'luxraymega', 'pyroarmega']) assert(!Dex.species.get(id).passives.includes('rivalry'), id);
  });
 });

@@ -89950,7 +89950,7 @@ for (const [id, update] of Object.entries({
 		"abilities": {
 			"0": "Unburden",
 			"1": "Pressure",
-			"H": "Rocky Payload",
+			"H": "Unnerve",
 		},
 		"baseStats": {
 			"hp": 70,
@@ -89965,7 +89965,7 @@ for (const [id, update] of Object.entries({
 			"Dark",
 		],
 		"passives": [
-			"keeneye",
+			"rockypayload",
 		],
 		"replaceAbilities": true,
 	},
@@ -97187,7 +97187,7 @@ for (const [id, update] of Object.entries({
 	},
 	"flamigo": {
 		"abilities": {
-			"0": "Scrappy",
+			"0": "Dancer",
 			"1": "Tangled Feet",
 			"H": "Costar",
 		},
@@ -97204,7 +97204,7 @@ for (const [id, update] of Object.entries({
 			"Fighting",
 		],
 		"passives": [
-			"keeneye",
+			"scrappy",
 		],
 		"replaceAbilities": true,
 	},
@@ -100303,7 +100303,7 @@ for (const [id, update] of Object.entries({
 		"abilities": {
 			"0": "Cheek Pouch",
 			"1": "Accumulation",
-			"H": "Gluttony",
+			"H": "Pickup",
 			"S": "Merchant of Death",
 		},
 		"baseStats": {
@@ -100318,7 +100318,7 @@ for (const [id, update] of Object.entries({
 			"Normal",
 		],
 		"passives": [
-			"stickyhold",
+			"gluttony",
 		],
 		"replaceAbilities": true,
 	},
@@ -100704,7 +100704,7 @@ for (const [id, update] of Object.entries({
 	},
 	"grumpig": {
 		"abilities": {
-			"0": "Thick Fat",
+			"0": "Own Tempo",
 			"1": "Magic Bounce",
 			"H": "Gluttony",
 			"S": "Empty Library",
@@ -100721,7 +100721,7 @@ for (const [id, update] of Object.entries({
 			"Psychic",
 		],
 		"passives": [
-			"oblivious",
+			"thickfat",
 		],
 		"replaceAbilities": true,
 	},
@@ -103011,7 +103011,7 @@ for (const [id, update] of Object.entries({
 	"kilowattrel": {
 		"abilities": {
 			"0": "Wind Power",
-			"1": "Volt Absorb",
+			"1": "Hydration",
 			"H": "Storm Power",
 		},
 		"baseStats": {
@@ -103027,7 +103027,7 @@ for (const [id, update] of Object.entries({
 			"Flying",
 		],
 		"passives": [
-			"keeneye",
+			"voltabsorb",
 		],
 		"replaceAbilities": true,
 	},
@@ -104917,7 +104917,7 @@ for (const [id, update] of Object.entries({
 		"abilities": {
 			"0": "Thunder God",
 			"1": "Galvanize",
-			"H": "Intimidate",
+			"H": "Unnerve",
 		},
 		"baseStats": {
 			"hp": 85,
@@ -104932,7 +104932,7 @@ for (const [id, update] of Object.entries({
 			"Dark",
 		],
 		"passives": [
-			"rivalry",
+			"intimidate",
 		],
 		"replaceAbilities": true,
 	},
@@ -109405,7 +109405,7 @@ for (const [id, update] of Object.entries({
 	"pachirisu": {
 		"abilities": {
 			"0": "Run Away",
-			"1": "Cheek Pouch",
+			"1": "Volt Absorb",
 			"H": "Electric Surge",
 		},
 		"baseStats": {
@@ -109420,7 +109420,7 @@ for (const [id, update] of Object.entries({
 			"Electric",
 		],
 		"passives": [
-			"pickup",
+			"cheekpouch",
 		],
 		"replaceAbilities": true,
 	},
@@ -109533,7 +109533,7 @@ for (const [id, update] of Object.entries({
 	},
 	"palossand": {
 		"abilities": {
-			"0": "Water Compaction",
+			"0": "Sand Spit",
 			"1": "Sand Force",
 			"H": "Perish Body",
 			"S": "Cursed Collection",
@@ -109551,7 +109551,7 @@ for (const [id, update] of Object.entries({
 			"Ground",
 		],
 		"passives": [
-			"suctioncups",
+			"watercompaction",
 		],
 		"replaceAbilities": true,
 	},
@@ -112535,7 +112535,7 @@ for (const [id, update] of Object.entries({
 	},
 	"raticatealola": {
 		"abilities": {
-			"0": "Gluttony",
+			"0": "Pickup",
 			"1": "Night Hoard",
 			"H": "Thick Fat",
 		},
@@ -112552,7 +112552,7 @@ for (const [id, update] of Object.entries({
 			"Normal",
 		],
 		"passives": [
-			"pickup",
+			"gluttony",
 		],
 		"replaceAbilities": true,
 	},
