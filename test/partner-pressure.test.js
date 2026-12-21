@@ -240,7 +240,8 @@ describe('Partner Pressure previews and badges', () => {
 		assert.equal(dex.species.get('swalot').abilities[1], 'Memory Feast');
 		assert.equal(dex.species.get('salazzle').abilities.H, 'Mutable Flesh');
 		assert.equal(dex.species.get('hatterene').abilities.H, 'Tinted Lens');
-		for (const name of ['hypno', 'swalot', 'salazzle', 'hatterene']) assert(!dex.species.get(name).abilities.S);
+		assert.equal(dex.species.get('hypno').abilities.S, "Witch's Counsel");
+		for (const name of ['swalot', 'salazzle', 'hatterene']) assert(!dex.species.get(name).abilities.S);
 		for (const name of ['silentreprisal', 'bewitchingmajesty']) {
 			assert(dex.getAbilityEffects(name).has('misalignedstars'));
 			assert(dex.getAbilityEffects(name).has('sharedanguish'));
@@ -289,10 +290,10 @@ describe('Partner Pressure previews and badges', () => {
 		assert(dex.getAbilityEffects('auroradomain').has('frozenpromise'));
 		for (const id of ['ceruledge', 'leavanny', 'doublade']) assert.equal(dex.species.get(id).abilities[id === 'doublade' ? '1' : id === 'ceruledge' ? 'H' : '0'], 'Spirit Knight');
 		for (const id of ['ninetalesalola', 'aurorus', 'frosmoth']) {
-			assert.equal(dex.species.get(id).abilities[id === 'aurorus' ? 1 : 0], 'Frozen Promise');
+			assert.equal(dex.species.get(id).abilities.S, 'Frozen Promise');
 		}
-		assert.equal(dex.species.get('froslass').abilities[1], 'Cursed Collection');
-		assert.equal(dex.species.get('froslass').abilities.H, 'Frozen Promise');
+		assert.equal(dex.species.get('froslass').abilities.E, 'Cursed Collection');
+		assert.equal(dex.species.get('froslass').abilities.F, 'Frozen Promise');
 	});
 	it('explains Holy Cow in battle and shows the banked Sanctuary meter', () => {
 		assert.match(sprite.getEffectTag('sanctuarycharge'), /Sanctuary 1\/2.*Ready Holy Field/);

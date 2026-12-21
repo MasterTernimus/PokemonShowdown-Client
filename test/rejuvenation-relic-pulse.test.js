@@ -1,13 +1,13 @@
 'use strict';
 const assert = require('assert').strict, fs = require('fs'), path = require('path');
 require('./battle.test');
-const { BattleAbilitySearch } = new Function(fs.readFileSync(path.join(__dirname, '../play.pokemonshowdown.com/js/battle-dex-search.js'), 'utf8') + '\nreturn {BattleAbilitySearch};')();
+const { BattleAbilitySearch, teamFamilies } = new Function(fs.readFileSync(path.join(__dirname, '../play.pokemonshowdown.com/js/battle-dex-search.js'), 'utf8') + '\nreturn {BattleAbilitySearch, teamFamilies};')();
 describe('Approved event, Relic Armor and Pulse client parity', () => {
     for (const [id, slot, ability] of [['bewear', 'S', 'multipulse'], ['primarina', 'S', 'aquabatics'], ['toxtricityaevian', 'S', 'feverpitch'], ['electivire', 'S', 'thunderraid'], ['torterra', 'S', 'desertsmark'], ['metagross', 'S', 'superumdmove'], ['duraludon', 'S', 'superumdmove'], ['lucario', 'S', 'galestrike'], ['dusclops', 'S', 'spectralscream'], ['chandelure', 'E', 'spectralscream'], ['mismagius', 'S', 'spectralscream'], ['araquanid', 'S', 'barbedweb'], ['walrein', 'S', 'coldtruth'], ['medicham', 'S', 'bunrakubeatdown'], ['meowsticf', 'S', 'bunrakubeatdown'], ['aerodactyl', 'S', 'matrixshot'], ['alakazam', 'S', 'pyrokinesis'], ['delphox', 'S', 'pyrokinesis'], ['seviper', 'S', 'venamskiss'], ['pidgeot', 'S', 'heavenlywing']])
         it(id + ' learns its migrated signature without a selectable event duplicate', () => {
             // Removed signature slots may now hold a separately approved event ability.
-            const replacement = {electivire: 'Thunder God', mismagius: 'Rift Herald', alakazam: 'Aevian Discipline', delphox: 'Predestined End', meowsticf: 'Empty Library'}[id];
-            assert.equal(Dex.species.get(id).abilities[({meowsticf: '0', delphox: 'H', electivire: '1'})[id] || slot], replacement);
+            const replacement = {chandelure: 'Cursed Collection', seviper: 'Bloodstained Smile', electivire: 'Thunder God', mismagius: 'Rift Herald', alakazam: 'Aevian Discipline', delphox: 'Predestined End', meowsticf: 'Empty Library'}[id];
+            assert.equal(Dex.species.get(id).abilities[({meowsticf: 'S', delphox: 'S', electivire: '1'})[id] || slot], replacement);
             const move = Dex.moves.get(ability);
             assert(move.exists, ability);
             assert(move.desc, ability);
@@ -17,12 +17,38 @@ describe('Approved event, Relic Armor and Pulse client parity', () => {
             const rows = BattleAbilitySearch.prototype.getBaseResults.call({ dex: Dex, species: id, format: 'gen9nofieldsinglesgame' });
             assert.equal(rows.some(r => r[0] === 'ability' && r[1] === ability), false);
         });
-    it('Chandelure lists Cursed Collection normally and Soul Fire under special events', () => {
+    it('shows every non-Mega family option once under Special Event Abilities', () => {
+        const roles = new Set([...teamFamilies.values()].flatMap(family => [...family.abilities]));
+        for (const id of Object.keys(BattlePokedex)) {
+            const species = Dex.species.get(id);
+            if (species.isMega) continue;
+            const choices = Object.entries(species.abilities).filter(([, name]) => roles.has(toID(name)));
+            if (!choices.length) continue;
+            const rows = BattleAbilitySearch.prototype.getBaseResults.call({dex: Dex, species: id, format: 'gen9nofieldsinglesgame'});
+            const events = rows.findIndex(r => r[0] === 'header' && r[1] === 'Special Event Abilities');
+            assert(events > 0, id);
+            for (const [slot, name] of choices) {
+                assert(['S', 'E', 'F', 'G'].includes(slot), id + '/' + name);
+                const matches = row => row[0] === 'ability' && row[1] === toID(name);
+                assert.equal(rows.filter(matches).length, 1, id + '/' + name);
+                assert(rows.findIndex(matches) > events, id + '/' + name);
+            }
+        }
+    });
+    it('Witchbeast Tamer provides Unnerve without Pressure, including on Frost Stalker', () => {
+        for (const id of ['witchbeasttamer', 'froststalker']) {
+            assert(Dex.getAbilityEffects(id).has('unnerve'));
+            assert(!Dex.getAbilityEffects(id).has('pressure'));
+            assert.doesNotMatch(Dex.abilities.get(id).desc, /Pressure lowers/);
+        }
+    });
+    it('Chandelure keeps Cursed Collection, World in Ashes and Soul Fire together under events', () => {
         const rows = BattleAbilitySearch.prototype.getBaseResults.call({ dex: Dex, species: 'chandelure', format: 'gen9nofieldsinglesgame' });
         const events = rows.findIndex(r => r[0] === 'header' && r[1] === 'Special Event Abilities');
         assert(events > 0);
-        assert(rows.slice(0, events).some(r => r[1] === 'cursedcollection'));
-        assert(!rows.slice(events).some(r => r[1] === 'cursedcollection'));
+        assert(!rows.slice(0, events).some(r => r[1] === 'cursedcollection'));
+        assert(rows.slice(events).some(r => r[1] === 'cursedcollection'));
+        assert(rows.slice(events).some(r => r[1] === 'worldinashes'));
         assert(rows.slice(events).some(r => r[1] === 'soulfire'));
         assert(!rows.slice(0, events).some(r => r[1] === 'soulfire'));
         assert(!rows.some(r => r[1] === 'spectralscream'));

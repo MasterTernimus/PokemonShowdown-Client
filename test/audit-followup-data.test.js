@@ -19,7 +19,12 @@ describe('Requested audit follow-up client data', () => {
   });
  }
  it('Seviper gets Strong Jaw from Rival Malice and Smile in a regular slot', () => {
-  assert.deepEqual(Dex.species.get('Seviper').abilities, {0:'Bloodstained Smile', 1:'Whiplash', H:"Venam's Strike"});
+  assert.deepEqual(Dex.species.get('Seviper').abilities, {
+    0: 'Infiltrator',
+    1: 'Whiplash',
+    H: "Venam's Strike",
+    S: 'Bloodstained Smile',
+  });
   assert(Dex.getPassiveAbilityEffects('rivalmalice').has('strongjaw'));
   assert(!Dex.getAbilityEffects('sirius').has('strongjaw'));
   assert(Dex.abilities.get('rivalmalice').desc.includes('Strong Jaw'));
@@ -30,7 +35,7 @@ describe('Requested audit follow-up client data', () => {
  it('shows Fallen Smile on the Megas and their partners, including the three merchants', () => {
   assert(Dex.getAbilityEffects('merchantofdeath').has('frisk'));
   for (const species of ['persian','greedent','delibird']) {
-   assert.equal(Dex.species.get(species).abilities[species === 'persian' ? 0 : 'H'], 'Merchant of Death');
+   assert.equal(Dex.species.get(species).abilities.S, 'Merchant of Death');
   }
   assert(Dex.getAbilityEffects('hellfireeclipse').has('worldinashes'));
   for (const id of ['hellfireeclipse','sirius','worldinashes','witchbeasttamer','bloodstainedsmile','omenedge','soulcremation','froststalker']) {

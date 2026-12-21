@@ -39,7 +39,7 @@ describe('Server data synchronization', () => {
 					assert(!dex.getMegaMovePreview(base, {species, ability: 'No Ability'}));
 				}
 				assert(dex.getAbilityEffects('alchemistsight').has('emptylibrary'));
-				assert.equal(dex.species.get('Espeon').abilities[1], 'Empty Library');
+				assert.equal(dex.species.get('Espeon').abilities.F, 'Empty Library');
 				assert.equal(dex.species.get('Kecleon').abilities[1], 'Adaptive Cycle');
 				for (const species of ['Bisharp', 'Kecleon']) {
 					assert(!Object.values(dex.species.get(species).abilities).includes('Unconditional Love'));
@@ -194,7 +194,12 @@ describe('Server data synchronization', () => {
 				const wigglytuff = dex.species.get('wigglytuff');
 				assert.deepEqual(plain(wigglytuff.types), ['Normal', 'Fairy']);
 				assert.deepEqual(plain(wigglytuff.baseStats), {hp: 150, atk: 50, def: 70, spa: 110, spd: 80, spe: 45});
-				assert.deepEqual(plain(wigglytuff.abilities), {0: 'Fluffy', 1: 'Perfect Idol', H: 'Perfect Apple'});
+				assert.deepEqual(plain(wigglytuff.abilities), {
+					0: 'Fluffy',
+					1: 'Competitive',
+					H: 'Perfect Apple',
+					S: 'Perfect Idol',
+				});
 				const learns = require(path.join(client, 'data/learnsets')).BattleLearnsets;
 				assert(learns.wigglytuff.learnset.roar.includes('9M'));
 				assert.deepEqual(plain(dex.species.get('kingler').types), ['Water', 'Steel']);

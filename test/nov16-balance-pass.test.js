@@ -3,7 +3,7 @@ const assert=require('assert').strict,loadDex=require('./helpers/isolated-dex.cj
 describe('November 16 local roster and ability parity',()=>{
  const {Dex}=loadDex();
  it('exports the approved species slots and passives',()=>{
-  for(const [id,slot,name] of [['meganium','0','Hospitality'],['meganium','1','Verdant Awakening'],['beedrill','0','Swarm'],['clefable','0','Endless Pursuit'],['clefable','H','Unaware'],['gengar','H','Bad Dreams'],['hydreigon','H','Dark Aura'],['venomoth','1','Psychic Surge']])assert.equal(Dex.species.get(id).abilities[slot],name,id);
+  for(const [id,slot,name] of [['meganium','0','Hospitality'],['meganium','1','Verdant Awakening'],['beedrill','0','Swarm'],['clefable','S','Endless Pursuit'],['clefable','H','Unaware'],['gengar','H','Bad Dreams'],['hydreigon','H','Dark Aura'],['venomoth','1','Psychic Surge']])assert.equal(Dex.species.get(id).abilities[slot],name,id);
   for(const id of ['tauros','taurospaldeacombat','taurospaldeablaze','taurospaldeaaqua'])assert.equal(Dex.species.get(id).abilities[0],'Intimidate');
   assert.deepEqual([...Dex.species.get('garchomp').passives],['roughskin']);
   assert.deepEqual([...Dex.species.get('garchompbattlebond').passives],['serratedscales']);

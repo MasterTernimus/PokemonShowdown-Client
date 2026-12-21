@@ -6,7 +6,7 @@ describe('Audino support metadata', () => {
   assert.deepEqual(Dex.species.get('audino').baseStats, {hp:103,atk:60,def:91,spa:77,spd:91,spe:50});
   assert.deepEqual(Dex.species.get('audinomega').baseStats, {hp:103,atk:60,def:131,spa:97,spd:131,spe:50});
   assert.deepEqual(Dex.species.get('audinomega').types, ['Normal','Fairy']);
-  assert.equal(Dex.species.get('audino').abilities[0], 'False Memories');
+  assert.equal(Dex.species.get('audino').abilities.S, 'False Memories');
   assert.equal(Dex.species.get('audinomega').abilities[0], 'Divine Intervention');
  });
  it('prunes nested Invigorate from Divine Includes and describes the emergency', () => {

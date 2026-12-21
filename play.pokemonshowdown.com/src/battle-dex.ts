@@ -86711,9 +86711,10 @@ for (const [id, update] of Object.entries({
 	},
 	"absol": {
 		"abilities": {
-			"0": "Bloodstained Smile",
+			"0": "Intimidate",
 			"1": "Disaster Call",
 			"H": "Magic Bounce",
+			"S": "Bloodstained Smile",
 		},
 		"baseStats": {
 			"hp": 65,
@@ -86798,7 +86799,8 @@ for (const [id, update] of Object.entries({
 		"abilities": {
 			"0": "Silk Shuriken",
 			"1": "Radiant Malice",
-			"H": "Shadow Retainer",
+			"H": "Unburden",
+			"S": "Shadow Retainer",
 		},
 		"baseStats": {
 			"hp": 90,
@@ -86993,10 +86995,11 @@ for (const [id, update] of Object.entries({
 	},
 	"alakazam": {
 		"abilities": {
-			"0": "Limitless",
+			"0": "Synchronize",
 			"1": "Grandmaster",
 			"H": "Magic Guard",
 			"S": "Aevian Discipline",
+			"E": "Limitless",
 		},
 		"baseStats": {
 			"hp": 80,
@@ -87016,10 +87019,11 @@ for (const [id, update] of Object.entries({
 	},
 	"alakazamalt": {
 		"abilities": {
-			"0": "Limitless",
+			"0": "Synchronize",
 			"1": "Grandmaster",
 			"H": "Magic Guard",
 			"S": "Aevian Discipline",
+			"E": "Limitless",
 		},
 		"baseStats": {
 			"hp": 80,
@@ -87341,7 +87345,8 @@ for (const [id, update] of Object.entries({
 		"abilities": {
 			"0": "Echo Fiend",
 			"1": "Fluffy",
-			"H": "Perfect Idol",
+			"H": "Cloud Nine",
+			"S": "Perfect Idol",
 		},
 		"baseStats": {
 			"hp": 85,
@@ -88464,8 +88469,9 @@ for (const [id, update] of Object.entries({
 	"ariados": {
 		"abilities": {
 			"0": "Neutralization",
-			"1": "Crimson Scorpion",
+			"1": "Compound Eyes",
 			"H": "Web Assassin",
+			"S": "Crimson Scorpion",
 		},
 		"baseStats": {
 			"hp": 80,
@@ -88554,8 +88560,9 @@ for (const [id, update] of Object.entries({
 	"aromatisse": {
 		"abilities": {
 			"0": "Invigorate",
-			"1": "False Memories",
+			"1": "Healer",
 			"H": "Triage",
+			"S": "False Memories",
 		},
 		"baseStats": {
 			"hp": 101,
@@ -88682,9 +88689,10 @@ for (const [id, update] of Object.entries({
 	},
 	"audino": {
 		"abilities": {
-			"0": "False Memories",
+			"0": "Healer",
 			"1": "Regenerator",
 			"H": "Triage",
+			"S": "False Memories",
 		},
 		"baseStats": {
 			"hp": 103,
@@ -88746,8 +88754,9 @@ for (const [id, update] of Object.entries({
 	"aurorus": {
 		"abilities": {
 			"0": "Refrigerate",
-			"1": "Frozen Promise",
+			"1": "Solid Rock",
 			"H": "Aurora Current",
+			"S": "Frozen Promise",
 		},
 		"baseStats": {
 			"hp": 123,
@@ -89001,9 +89010,11 @@ for (const [id, update] of Object.entries({
 	},
 	"banette": {
 		"abilities": {
-			"0": "Patchwork Heart",
-			"1": "Bloodstained Smile",
+			"0": "Insomnia",
+			"1": "Infiltrator",
 			"H": "Cursed Doll",
+			"S": "Patchwork Heart",
+			"E": "Bloodstained Smile",
 		},
 		"baseStats": {
 			"hp": 75,
@@ -89440,10 +89451,11 @@ for (const [id, update] of Object.entries({
 	},
 	"beheeyem": {
 		"abilities": {
-			"0": "Predestined End",
+			"0": "Synchronize",
 			"1": "Neutralization",
 			"H": "Memory Leak",
 			"S": "Mirror Chamber",
+			"E": "Predestined End",
 		},
 		"baseStats": {
 			"hp": 85,
@@ -90258,9 +90270,10 @@ for (const [id, update] of Object.entries({
 	"bronzong": {
 		"abilities": {
 			"0": "Elevate",
-			"1": "Limitless",
+			"1": "Heavy Metal",
 			"H": "Misaligned Stars",
 			"S": "Reflector",
+			"E": "Limitless",
 		},
 		"baseStats": {
 			"hp": 67,
@@ -91372,9 +91385,11 @@ for (const [id, update] of Object.entries({
 	"chandelure": {
 		"abilities": {
 			"0": "Soul Siphon",
-			"1": "Cursed Collection",
-			"H": "World in Ashes",
+			"1": "Flame Body",
+			"H": "Levitate",
 			"S": "Soul Fire",
+			"E": "Cursed Collection",
+			"F": "World in Ashes",
 		},
 		"baseStats": {
 			"hp": 80,
@@ -92101,6 +92116,7 @@ for (const [id, update] of Object.entries({
 			"0": "Plush Whiplash",
 			"1": "Skill Link",
 			"H": "Silken Salvo",
+			"S": "Loyal Attendant",
 		},
 		"baseStats": {
 			"hp": 75,
@@ -92124,6 +92140,7 @@ for (const [id, update] of Object.entries({
 			"0": "Plush Whiplash",
 			"1": "Skill Link",
 			"H": "Silken Salvo",
+			"S": "Loyal Attendant",
 		},
 		"baseStats": {
 			"hp": 75,
@@ -92292,7 +92309,8 @@ for (const [id, update] of Object.entries({
 		"abilities": {
 			"0": "Misaligned Stars",
 			"1": "Relic Beam",
-			"H": "Limitless",
+			"H": "Clear Body",
+			"S": "Limitless",
 		},
 		"baseStats": {
 			"hp": 60,
@@ -92334,9 +92352,10 @@ for (const [id, update] of Object.entries({
 	},
 	"clefable": {
 		"abilities": {
-			"0": "Endless Pursuit",
+			"0": "Competitive",
 			"1": "Magic Guard",
 			"H": "Unaware",
+			"S": "Endless Pursuit",
 		},
 		"baseStats": {
 			"hp": 100,
@@ -93386,9 +93405,10 @@ for (const [id, update] of Object.entries({
 	},
 	"cryogonal": {
 		"abilities": {
-			"0": "Frozen Devotion",
+			"0": "Slush Rush",
 			"1": "Mirror Armor",
 			"H": "Immutable",
+			"S": "Frozen Devotion",
 		},
 		"baseStats": {
 			"hp": 80,
@@ -93489,9 +93509,10 @@ for (const [id, update] of Object.entries({
 	},
 	"cursola": {
 		"abilities": {
-			"0": "Cursed Collection",
+			"0": "Weak Armor",
 			"1": "Perish Body",
 			"H": "Temporal Shift",
+			"S": "Cursed Collection",
 		},
 		"baseStats": {
 			"hp": 60,
@@ -94023,8 +94044,10 @@ for (const [id, update] of Object.entries({
 	"delcatty": {
 		"abilities": {
 			"0": "Prankster",
-			"1": "False Memories",
-			"H": "Perfect Idol",
+			"1": "Fluffy",
+			"H": "Normalize",
+			"S": "False Memories",
+			"E": "Perfect Idol",
 		},
 		"baseStats": {
 			"hp": 90,
@@ -94047,7 +94070,8 @@ for (const [id, update] of Object.entries({
 		"abilities": {
 			"0": "Prankster",
 			"1": "Evil Santa",
-			"H": "Merchant of Death",
+			"H": "Hustle",
+			"S": "Merchant of Death",
 		},
 		"baseStats": {
 			"hp": 75,
@@ -94070,7 +94094,8 @@ for (const [id, update] of Object.entries({
 		"abilities": {
 			"0": "Guardian Flame",
 			"1": "Magic Guard",
-			"H": "Predestined End",
+			"H": "Flame Body",
+			"S": "Predestined End",
 		},
 		"baseStats": {
 			"hp": 75,
@@ -95005,9 +95030,10 @@ for (const [id, update] of Object.entries({
 	"drapion": {
 		"abilities": {
 			"0": "Battle Armor",
-			"1": "Crimson Scorpion",
+			"1": "Unnerve",
 			"H": "Crushing Venom",
 			"S": "Aevian Toxin",
+			"E": "Crimson Scorpion",
 		},
 		"baseStats": {
 			"hp": 80,
@@ -95572,7 +95598,8 @@ for (const [id, update] of Object.entries({
 		"abilities": {
 			"0": "Requiem",
 			"1": "Misaligned Stars",
-			"H": "Cursed Collection",
+			"H": "Frisk",
+			"S": "Cursed Collection",
 		},
 		"baseStats": {
 			"hp": 58,
@@ -96312,8 +96339,9 @@ for (const [id, update] of Object.entries({
 	"empoleon": {
 		"abilities": {
 			"0": "Competitive",
-			"1": "Hollow Hero",
+			"1": "Defiant",
 			"H": "Royal Decree",
+			"S": "Hollow Hero",
 		},
 		"baseStats": {
 			"hp": 84,
@@ -96509,10 +96537,11 @@ for (const [id, update] of Object.entries({
 	"espeon": {
 		"abilities": {
 			"0": "Trace",
-			"1": "Empty Library",
+			"1": "Synchronize",
 			"H": "Psychic Surge",
 			"S": "Mind Freeze",
 			"E": "Eclipse",
+			"F": "Empty Library",
 		},
 		"baseStats": {
 			"hp": 65,
@@ -97749,9 +97778,11 @@ for (const [id, update] of Object.entries({
 	"froslass": {
 		"abilities": {
 			"0": "Haunting Veil",
-			"1": "Cursed Collection",
-			"H": "Frozen Promise",
+			"1": "Snow Warning",
+			"H": "Competitive",
 			"S": "Bad Seeds",
+			"E": "Cursed Collection",
+			"F": "Frozen Promise",
 		},
 		"baseStats": {
 			"hp": 70,
@@ -97837,9 +97868,10 @@ for (const [id, update] of Object.entries({
 	},
 	"frosmoth": {
 		"abilities": {
-			"0": "Frozen Promise",
+			"0": "Shield Dust",
 			"1": "Silk Ward",
 			"H": "Ice Scales",
+			"S": "Frozen Promise",
 		},
 		"baseStats": {
 			"hp": 75,
@@ -98109,7 +98141,8 @@ for (const [id, update] of Object.entries({
 		"abilities": {
 			"0": "Spring Fur",
 			"1": "Simple",
-			"H": "Loyal Attendant",
+			"H": "Frisk",
+			"S": "Loyal Attendant",
 		},
 		"baseStats": {
 			"hp": 90,
@@ -99398,8 +99431,9 @@ for (const [id, update] of Object.entries({
 	"gliscor": {
 		"abilities": {
 			"0": "Hyper Cutter",
-			"1": "Crimson Scorpion",
+			"1": "Infiltrator",
 			"H": "Wind Rider",
+			"S": "Crimson Scorpion",
 		},
 		"baseStats": {
 			"hp": 88,
@@ -99421,8 +99455,9 @@ for (const [id, update] of Object.entries({
 	"gliscoralt": {
 		"abilities": {
 			"0": "Hyper Cutter",
-			"1": "Crimson Scorpion",
+			"1": "Infiltrator",
 			"H": "Wind Rider",
+			"S": "Crimson Scorpion",
 		},
 		"baseStats": {
 			"hp": 88,
@@ -99528,7 +99563,8 @@ for (const [id, update] of Object.entries({
 		"abilities": {
 			"0": "Swift Swim",
 			"1": "Still Waters",
-			"H": "Limitless",
+			"H": "Competitive",
+			"S": "Limitless",
 		},
 		"baseStats": {
 			"hp": 80,
@@ -99904,7 +99940,8 @@ for (const [id, update] of Object.entries({
 		"abilities": {
 			"0": "Shadow Tag",
 			"1": "Temporal Shift",
-			"H": "Predestined End",
+			"H": "Frisk",
+			"S": "Predestined End",
 		},
 		"baseStats": {
 			"hp": 75,
@@ -99924,9 +99961,10 @@ for (const [id, update] of Object.entries({
 	},
 	"gothorita": {
 		"abilities": {
-			"0": "Empty Library",
+			"0": "Frisk",
 			"1": "Competitive",
 			"H": "Shadow Tag",
+			"S": "Empty Library",
 		},
 		"baseStats": {
 			"hp": 60,
@@ -99967,10 +100005,11 @@ for (const [id, update] of Object.entries({
 	},
 	"gourgeist": {
 		"abilities": {
-			"0": "World in Ashes",
+			"0": "Frisk",
 			"1": "Harvest",
 			"H": "Flare Boost",
 			"S": "Soul Fire",
+			"E": "World in Ashes",
 		},
 		"baseStats": {
 			"hp": 85,
@@ -99991,10 +100030,11 @@ for (const [id, update] of Object.entries({
 	},
 	"gourgeistlarge": {
 		"abilities": {
-			"0": "World in Ashes",
+			"0": "Frisk",
 			"1": "Harvest",
 			"H": "Flare Boost",
 			"S": "Soul Fire",
+			"E": "World in Ashes",
 		},
 		"baseStats": {
 			"hp": 75,
@@ -100015,10 +100055,11 @@ for (const [id, update] of Object.entries({
 	},
 	"gourgeistsmall": {
 		"abilities": {
-			"0": "World in Ashes",
+			"0": "Frisk",
 			"1": "Harvest",
 			"H": "Flare Boost",
 			"S": "Soul Fire",
+			"E": "World in Ashes",
 		},
 		"baseStats": {
 			"hp": 55,
@@ -100039,10 +100080,11 @@ for (const [id, update] of Object.entries({
 	},
 	"gourgeistsuper": {
 		"abilities": {
-			"0": "World in Ashes",
+			"0": "Frisk",
 			"1": "Harvest",
 			"H": "Flare Boost",
 			"S": "Soul Fire",
+			"E": "World in Ashes",
 		},
 		"baseStats": {
 			"hp": 85,
@@ -100264,7 +100306,8 @@ for (const [id, update] of Object.entries({
 		"abilities": {
 			"0": "Cheek Pouch",
 			"1": "Accumulation",
-			"H": "Merchant of Death",
+			"H": "Gluttony",
+			"S": "Merchant of Death",
 		},
 		"baseStats": {
 			"hp": 120,
@@ -100286,8 +100329,9 @@ for (const [id, update] of Object.entries({
 		"abilities": {
 			"0": "Guardian Tide",
 			"1": "Protean",
-			"H": "Shadow Retainer",
+			"H": "Swift Swim",
 			"S": "Battle Bond",
+			"E": "Shadow Retainer",
 		},
 		"baseStats": {
 			"hp": 72,
@@ -100665,7 +100709,8 @@ for (const [id, update] of Object.entries({
 		"abilities": {
 			"0": "Thick Fat",
 			"1": "Magic Bounce",
-			"H": "Empty Library",
+			"H": "Gluttony",
+			"S": "Empty Library",
 		},
 		"baseStats": {
 			"hp": 97,
@@ -101137,8 +101182,9 @@ for (const [id, update] of Object.entries({
 	"heatmor": {
 		"abilities": {
 			"0": "Tough Claws",
-			"1": "World in Ashes",
+			"1": "Gluttony",
 			"H": "Mold Breaker",
+			"S": "World in Ashes",
 		},
 		"baseStats": {
 			"hp": 85,
@@ -101439,9 +101485,10 @@ for (const [id, update] of Object.entries({
 	},
 	"hitmontop": {
 		"abilities": {
-			"0": "Hollow Hero",
+			"0": "Limber",
 			"1": "Intimidate",
 			"H": "Cyclone Rhythm",
+			"S": "Hollow Hero",
 		},
 		"baseStats": {
 			"hp": 68,
@@ -101462,10 +101509,12 @@ for (const [id, update] of Object.entries({
 	},
 	"honchkrow": {
 		"abilities": {
-			"0": "Witchbeast Tamer",
+			"0": "Super Luck",
 			"1": "Void Command",
-			"H": "Colourless King",
+			"H": "Insomnia",
 			"S": "Final Cut",
+			"E": "Witchbeast Tamer",
+			"F": "Colourless King",
 		},
 		"baseStats": {
 			"hp": 100,
@@ -101637,7 +101686,8 @@ for (const [id, update] of Object.entries({
 		"abilities": {
 			"0": "Agony Flame",
 			"1": "Insomnia",
-			"H": "World in Ashes",
+			"H": "Solar Power",
+			"S": "World in Ashes",
 		},
 		"baseStats": {
 			"hp": 75,
@@ -101681,7 +101731,8 @@ for (const [id, update] of Object.entries({
 		"abilities": {
 			"0": "Agony Flame",
 			"1": "Insomnia",
-			"H": "World in Ashes",
+			"H": "Solar Power",
+			"S": "World in Ashes",
 		},
 		"baseStats": {
 			"hp": 75,
@@ -101859,7 +101910,8 @@ for (const [id, update] of Object.entries({
 		"abilities": {
 			"0": "Pendulum Swing",
 			"1": "Neutralizing Gas",
-			"H": "Witch's Counsel",
+			"H": "Inner Focus",
+			"S": "Witch's Counsel",
 		},
 		"baseStats": {
 			"hp": 90,
@@ -102013,6 +102065,7 @@ for (const [id, update] of Object.entries({
 			"0": "Neutralization",
 			"1": "Friend Guard",
 			"H": "Psychic Surge",
+			"S": "Loyal Attendant",
 		},
 		"baseStats": {
 			"hp": 60,
@@ -102033,9 +102086,10 @@ for (const [id, update] of Object.entries({
 	},
 	"indeedeef": {
 		"abilities": {
-			"0": "False Memories",
+			"0": "Telepathy",
 			"1": "Friend Guard",
 			"H": "Psychic Surge",
+			"S": "False Memories",
 		},
 		"baseStats": {
 			"hp": 70,
@@ -102726,6 +102780,7 @@ for (const [id, update] of Object.entries({
 			"0": "Swift Swim",
 			"1": "Sharpness",
 			"H": "Blood Sickle",
+			"S": "Bloodstained Smile",
 		},
 		"baseStats": {
 			"hp": 65,
@@ -102985,7 +103040,8 @@ for (const [id, update] of Object.entries({
 		"abilities": {
 			"0": "Defiant",
 			"1": "Conqueror's Will",
-			"H": "Colourless King",
+			"H": "Inner Focus",
+			"S": "Colourless King",
 		},
 		"baseStats": {
 			"hp": 105,
@@ -103482,6 +103538,7 @@ for (const [id, update] of Object.entries({
 			"0": "Intimidate",
 			"1": "Dread Jaw",
 			"H": "Dune Hunter",
+			"S": "Colourless King",
 		},
 		"baseStats": {
 			"hp": 100,
@@ -103763,7 +103820,8 @@ for (const [id, update] of Object.entries({
 		"abilities": {
 			"0": "Safe Harbor",
 			"1": "Ocean Lullaby",
-			"H": "Frozen Devotion",
+			"H": "Thick Fat",
+			"S": "Frozen Devotion",
 		},
 		"baseStats": {
 			"hp": 130,
@@ -103830,7 +103888,8 @@ for (const [id, update] of Object.entries({
 		"abilities": {
 			"0": "Safe Harbor",
 			"1": "Ocean Lullaby",
-			"H": "Frozen Devotion",
+			"H": "Thick Fat",
+			"S": "Frozen Devotion",
 		},
 		"baseStats": {
 			"hp": 130,
@@ -104175,8 +104234,9 @@ for (const [id, update] of Object.entries({
 	"liepard": {
 		"abilities": {
 			"0": "Prankster",
-			"1": "Final Cut",
+			"1": "Pickpocket",
 			"H": "Alley Ambush",
+			"S": "Final Cut",
 		},
 		"baseStats": {
 			"hp": 70,
@@ -104425,8 +104485,9 @@ for (const [id, update] of Object.entries({
 	"lokix": {
 		"abilities": {
 			"0": "Swarm Drive",
-			"1": "Shadow Retainer",
+			"1": "Unnerve",
 			"H": "Tinted Lens",
+			"S": "Shadow Retainer",
 		},
 		"baseStats": {
 			"hp": 71,
@@ -104470,7 +104531,8 @@ for (const [id, update] of Object.entries({
 		"abilities": {
 			"0": "Fur Coat",
 			"1": "Striker",
-			"H": "Loyal Attendant",
+			"H": "Scrappy",
+			"S": "Loyal Attendant",
 		},
 		"baseStats": {
 			"hp": 65,
@@ -105900,6 +105962,7 @@ for (const [id, update] of Object.entries({
 			"0": "Technician",
 			"1": "Cheek Pouch",
 			"H": "Hospitality",
+			"S": "Loyal Attendant",
 		},
 		"baseStats": {
 			"hp": 74,
@@ -105922,6 +105985,7 @@ for (const [id, update] of Object.entries({
 			"0": "Technician",
 			"1": "Cheek Pouch",
 			"H": "Hospitality",
+			"S": "Loyal Attendant",
 		},
 		"baseStats": {
 			"hp": 74,
@@ -106285,9 +106349,10 @@ for (const [id, update] of Object.entries({
 	},
 	"meowsticf": {
 		"abilities": {
-			"0": "Empty Library",
+			"0": "Prankster",
 			"1": "Infiltrator",
 			"H": "Competitive",
+			"S": "Empty Library",
 		},
 		"baseStats": {
 			"hp": 74,
@@ -106707,8 +106772,9 @@ for (const [id, update] of Object.entries({
 		"abilities": {
 			"0": "Intimidate",
 			"1": "Black Fang",
-			"H": "Colourless King",
+			"H": "Quick Feet",
 			"S": "Final Cut",
+			"E": "Colourless King",
 		},
 		"baseStats": {
 			"hp": 85,
@@ -106731,8 +106797,9 @@ for (const [id, update] of Object.entries({
 		"abilities": {
 			"0": "Intimidate",
 			"1": "Black Fang",
-			"H": "Colourless King",
+			"H": "Quick Feet",
 			"S": "Final Cut",
+			"E": "Colourless King",
 		},
 		"baseStats": {
 			"hp": 85,
@@ -106755,8 +106822,9 @@ for (const [id, update] of Object.entries({
 		"abilities": {
 			"0": "Intimidate",
 			"1": "Black Fang",
-			"H": "Colourless King",
+			"H": "Quick Feet",
 			"S": "Final Cut",
+			"E": "Colourless King",
 		},
 		"baseStats": {
 			"hp": 85,
@@ -106974,9 +107042,10 @@ for (const [id, update] of Object.entries({
 	},
 	"mimikyu": {
 		"abilities": {
-			"0": "Patchwork Heart",
+			"0": "Unnerve",
 			"1": "Misaligned Stars",
 			"H": "Unconditional Love",
+			"S": "Patchwork Heart",
 		},
 		"baseStats": {
 			"hp": 55,
@@ -106997,9 +107066,10 @@ for (const [id, update] of Object.entries({
 	},
 	"mimikyubusted": {
 		"abilities": {
-			"0": "Patchwork Heart",
+			"0": "Unnerve",
 			"1": "Misaligned Stars",
 			"H": "Unconditional Love",
+			"S": "Patchwork Heart",
 		},
 		"baseStats": {
 			"hp": 55,
@@ -107765,8 +107835,9 @@ for (const [id, update] of Object.entries({
 	"mudsdale": {
 		"abilities": {
 			"0": "Unyielding",
-			"1": "Broken Sanctuary",
+			"1": "Own Tempo",
 			"H": "Surefoot",
+			"S": "Broken Sanctuary",
 		},
 		"baseStats": {
 			"hp": 110,
@@ -108444,9 +108515,11 @@ for (const [id, update] of Object.entries({
 	},
 	"ninetalesalola": {
 		"abilities": {
-			"0": "Frozen Promise",
-			"1": "Frozen Devotion",
+			"0": "Competitive",
+			"1": "Clear Body",
 			"H": "Snow Warning",
+			"S": "Frozen Promise",
+			"E": "Frozen Devotion",
 		},
 		"baseStats": {
 			"hp": 73,
@@ -108517,7 +108590,8 @@ for (const [id, update] of Object.entries({
 		"abilities": {
 			"0": "Speed Boost",
 			"1": "Frame Perfect",
-			"H": "Azure Flash",
+			"H": "Infiltrator",
+			"S": "Azure Flash",
 		},
 		"baseStats": {
 			"hp": 70,
@@ -108540,7 +108614,8 @@ for (const [id, update] of Object.entries({
 		"abilities": {
 			"0": "Duskilate",
 			"1": "Sky Fold",
-			"H": "Witch's Counsel",
+			"H": "Tinted Lens",
+			"S": "Witch's Counsel",
 		},
 		"baseStats": {
 			"hp": 100,
@@ -109113,7 +109188,8 @@ for (const [id, update] of Object.entries({
 		"abilities": {
 			"0": "Wise Counsel",
 			"1": "Primal Tactics",
-			"H": "Witch's Counsel",
+			"H": "Symbiosis",
+			"S": "Witch's Counsel",
 		},
 		"baseStats": {
 			"hp": 90,
@@ -109464,8 +109540,9 @@ for (const [id, update] of Object.entries({
 	"palossand": {
 		"abilities": {
 			"0": "Water Compaction",
-			"1": "Cursed Collection",
+			"1": "Sand Force",
 			"H": "Perish Body",
+			"S": "Cursed Collection",
 		},
 		"baseStats": {
 			"hp": 100,
@@ -109591,8 +109668,9 @@ for (const [id, update] of Object.entries({
 	"pangoro": {
 		"abilities": {
 			"0": "Hot Streak",
-			"1": "Broken Sanctuary",
+			"1": "Iron Fist",
 			"H": "Scrappy",
+			"S": "Broken Sanctuary",
 		},
 		"baseStats": {
 			"hp": 105,
@@ -109971,9 +110049,11 @@ for (const [id, update] of Object.entries({
 	},
 	"persian": {
 		"abilities": {
-			"0": "Merchant of Death",
-			"1": "Final Cut",
+			"0": "Unnerve",
+			"1": "Adaptability",
 			"H": "Gilded Grace",
+			"S": "Merchant of Death",
+			"E": "Final Cut",
 		},
 		"baseStats": {
 			"hp": 75,
@@ -109995,8 +110075,9 @@ for (const [id, update] of Object.entries({
 	"persianalola": {
 		"abilities": {
 			"0": "Fur Coat",
-			"1": "Witchbeast Tamer",
+			"1": "Technician",
 			"H": "Stakeout",
+			"S": "Witchbeast Tamer",
 		},
 		"baseStats": {
 			"hp": 95,
@@ -111357,8 +111438,9 @@ for (const [id, update] of Object.entries({
 	"polteageist": {
 		"abilities": {
 			"0": "Temporal Shift",
-			"1": "Cursed Collection",
+			"1": "Weak Armor",
 			"H": "Hospitality",
+			"S": "Cursed Collection",
 		},
 		"baseStats": {
 			"hp": 60,
@@ -111524,7 +111606,8 @@ for (const [id, update] of Object.entries({
 		"abilities": {
 			"0": "Defragment",
 			"1": "Adaptability",
-			"H": "Patchwork Heart",
+			"H": "Analytic",
+			"S": "Patchwork Heart",
 		},
 		"baseStats": {
 			"hp": 95,
@@ -111842,7 +111925,8 @@ for (const [id, update] of Object.entries({
 		"abilities": {
 			"0": "Own Tempo",
 			"1": "Defiant",
-			"H": "Loyal Attendant",
+			"H": "Vital Spirit",
+			"S": "Loyal Attendant",
 		},
 		"baseStats": {
 			"hp": 81,
@@ -111886,6 +111970,7 @@ for (const [id, update] of Object.entries({
 			"0": "Fire Mane",
 			"1": "Royal Decree",
 			"H": "Pridecall",
+			"S": "Colourless King",
 		},
 		"baseStats": {
 			"hp": 86,
@@ -113920,7 +114005,8 @@ for (const [id, update] of Object.entries({
 		"abilities": {
 			"0": "Dune Claws",
 			"1": "Sand Rush",
-			"H": "Broken Sanctuary",
+			"H": "Sand Force",
+			"S": "Broken Sanctuary",
 		},
 		"baseStats": {
 			"hp": 85,
@@ -113966,7 +114052,8 @@ for (const [id, update] of Object.entries({
 		"abilities": {
 			"0": "Dune Claws",
 			"1": "Sand Rush",
-			"H": "Broken Sanctuary",
+			"H": "Sand Force",
+			"S": "Broken Sanctuary",
 		},
 		"baseStats": {
 			"hp": 85,
@@ -113989,7 +114076,8 @@ for (const [id, update] of Object.entries({
 		"abilities": {
 			"0": "Dune Claws",
 			"1": "Sand Rush",
-			"H": "Broken Sanctuary",
+			"H": "Sand Force",
+			"S": "Broken Sanctuary",
 		},
 		"baseStats": {
 			"hp": 85,
@@ -114319,8 +114407,9 @@ for (const [id, update] of Object.entries({
 	"scolipede": {
 		"abilities": {
 			"0": "Venom Spurs",
-			"1": "Crimson Scorpion",
+			"1": "Swarm",
 			"H": "Speed Boost",
+			"S": "Crimson Scorpion",
 		},
 		"baseStats": {
 			"hp": 83,
@@ -114342,8 +114431,9 @@ for (const [id, update] of Object.entries({
 	"scolipedeazzy": {
 		"abilities": {
 			"0": "Venom Spurs",
-			"1": "Crimson Scorpion",
+			"1": "Swarm",
 			"H": "Speed Boost",
+			"S": "Crimson Scorpion",
 		},
 		"baseStats": {
 			"hp": 83,
@@ -114579,8 +114669,9 @@ for (const [id, update] of Object.entries({
 	"scyther": {
 		"abilities": {
 			"0": "Technician",
-			"1": "Azure Flash",
+			"1": "Hyper Cutter",
 			"H": "Swarm",
+			"S": "Azure Flash",
 		},
 		"baseStats": {
 			"hp": 70,
@@ -114834,9 +114925,10 @@ for (const [id, update] of Object.entries({
 	},
 	"seviper": {
 		"abilities": {
-			"0": "Bloodstained Smile",
+			"0": "Infiltrator",
 			"1": "Whiplash",
 			"H": "Venam's Strike",
+			"S": "Bloodstained Smile",
 		},
 		"baseStats": {
 			"hp": 75,
@@ -115151,8 +115243,9 @@ for (const [id, update] of Object.entries({
 	"shiftry": {
 		"abilities": {
 			"0": "Chlorophyll",
-			"1": "Merchant of Death",
+			"1": "Pickpocket",
 			"H": "Gale Revel",
+			"S": "Merchant of Death",
 		},
 		"baseStats": {
 			"hp": 90,
@@ -115406,7 +115499,8 @@ for (const [id, update] of Object.entries({
 		"abilities": {
 			"0": "RKS System",
 			"1": "Adaptive Arsenal",
-			"H": "Patchwork Heart",
+			"H": "Clear Body",
+			"S": "Patchwork Heart",
 		},
 		"baseStats": {
 			"hp": 95,
@@ -115426,7 +115520,8 @@ for (const [id, update] of Object.entries({
 		"abilities": {
 			"0": "RKS System",
 			"1": "Adaptive Arsenal",
-			"H": "Patchwork Heart",
+			"H": "Clear Body",
+			"S": "Patchwork Heart",
 		},
 		"baseStats": {
 			"hp": 95,
@@ -115446,7 +115541,8 @@ for (const [id, update] of Object.entries({
 		"abilities": {
 			"0": "RKS System",
 			"1": "Adaptive Arsenal",
-			"H": "Patchwork Heart",
+			"H": "Clear Body",
+			"S": "Patchwork Heart",
 		},
 		"baseStats": {
 			"hp": 95,
@@ -115466,7 +115562,8 @@ for (const [id, update] of Object.entries({
 		"abilities": {
 			"0": "RKS System",
 			"1": "Adaptive Arsenal",
-			"H": "Patchwork Heart",
+			"H": "Clear Body",
+			"S": "Patchwork Heart",
 		},
 		"baseStats": {
 			"hp": 95,
@@ -115486,7 +115583,8 @@ for (const [id, update] of Object.entries({
 		"abilities": {
 			"0": "RKS System",
 			"1": "Adaptive Arsenal",
-			"H": "Patchwork Heart",
+			"H": "Clear Body",
+			"S": "Patchwork Heart",
 		},
 		"baseStats": {
 			"hp": 95,
@@ -115506,7 +115604,8 @@ for (const [id, update] of Object.entries({
 		"abilities": {
 			"0": "RKS System",
 			"1": "Adaptive Arsenal",
-			"H": "Patchwork Heart",
+			"H": "Clear Body",
+			"S": "Patchwork Heart",
 		},
 		"baseStats": {
 			"hp": 95,
@@ -115526,7 +115625,8 @@ for (const [id, update] of Object.entries({
 		"abilities": {
 			"0": "RKS System",
 			"1": "Adaptive Arsenal",
-			"H": "Patchwork Heart",
+			"H": "Clear Body",
+			"S": "Patchwork Heart",
 		},
 		"baseStats": {
 			"hp": 95,
@@ -115546,7 +115646,8 @@ for (const [id, update] of Object.entries({
 		"abilities": {
 			"0": "RKS System",
 			"1": "Adaptive Arsenal",
-			"H": "Patchwork Heart",
+			"H": "Clear Body",
+			"S": "Patchwork Heart",
 		},
 		"baseStats": {
 			"hp": 95,
@@ -115566,7 +115667,8 @@ for (const [id, update] of Object.entries({
 		"abilities": {
 			"0": "RKS System",
 			"1": "Adaptive Arsenal",
-			"H": "Patchwork Heart",
+			"H": "Clear Body",
+			"S": "Patchwork Heart",
 		},
 		"baseStats": {
 			"hp": 95,
@@ -115586,7 +115688,8 @@ for (const [id, update] of Object.entries({
 		"abilities": {
 			"0": "RKS System",
 			"1": "Adaptive Arsenal",
-			"H": "Patchwork Heart",
+			"H": "Clear Body",
+			"S": "Patchwork Heart",
 		},
 		"baseStats": {
 			"hp": 95,
@@ -115606,7 +115709,8 @@ for (const [id, update] of Object.entries({
 		"abilities": {
 			"0": "RKS System",
 			"1": "Adaptive Arsenal",
-			"H": "Patchwork Heart",
+			"H": "Clear Body",
+			"S": "Patchwork Heart",
 		},
 		"baseStats": {
 			"hp": 95,
@@ -115626,7 +115730,8 @@ for (const [id, update] of Object.entries({
 		"abilities": {
 			"0": "RKS System",
 			"1": "Adaptive Arsenal",
-			"H": "Patchwork Heart",
+			"H": "Clear Body",
+			"S": "Patchwork Heart",
 		},
 		"baseStats": {
 			"hp": 95,
@@ -115646,7 +115751,8 @@ for (const [id, update] of Object.entries({
 		"abilities": {
 			"0": "RKS System",
 			"1": "Adaptive Arsenal",
-			"H": "Patchwork Heart",
+			"H": "Clear Body",
+			"S": "Patchwork Heart",
 		},
 		"baseStats": {
 			"hp": 95,
@@ -115666,7 +115772,8 @@ for (const [id, update] of Object.entries({
 		"abilities": {
 			"0": "RKS System",
 			"1": "Adaptive Arsenal",
-			"H": "Patchwork Heart",
+			"H": "Clear Body",
+			"S": "Patchwork Heart",
 		},
 		"baseStats": {
 			"hp": 95,
@@ -115686,7 +115793,8 @@ for (const [id, update] of Object.entries({
 		"abilities": {
 			"0": "RKS System",
 			"1": "Adaptive Arsenal",
-			"H": "Patchwork Heart",
+			"H": "Clear Body",
+			"S": "Patchwork Heart",
 		},
 		"baseStats": {
 			"hp": 95,
@@ -115706,7 +115814,8 @@ for (const [id, update] of Object.entries({
 		"abilities": {
 			"0": "RKS System",
 			"1": "Adaptive Arsenal",
-			"H": "Patchwork Heart",
+			"H": "Clear Body",
+			"S": "Patchwork Heart",
 		},
 		"baseStats": {
 			"hp": 95,
@@ -115726,7 +115835,8 @@ for (const [id, update] of Object.entries({
 		"abilities": {
 			"0": "RKS System",
 			"1": "Adaptive Arsenal",
-			"H": "Patchwork Heart",
+			"H": "Clear Body",
+			"S": "Patchwork Heart",
 		},
 		"baseStats": {
 			"hp": 95,
@@ -115746,7 +115856,8 @@ for (const [id, update] of Object.entries({
 		"abilities": {
 			"0": "RKS System",
 			"1": "Adaptive Arsenal",
-			"H": "Patchwork Heart",
+			"H": "Clear Body",
+			"S": "Patchwork Heart",
 		},
 		"baseStats": {
 			"hp": 95,
@@ -115917,9 +116028,10 @@ for (const [id, update] of Object.entries({
 	},
 	"sirfetchd": {
 		"abilities": {
-			"0": "Hollow Hero",
+			"0": "Sharpness",
 			"1": "Ruined Sky",
 			"H": "Scrappy",
+			"S": "Hollow Hero",
 		},
 		"baseStats": {
 			"hp": 62,
@@ -116177,7 +116289,8 @@ for (const [id, update] of Object.entries({
 		"abilities": {
 			"0": "Aftermath",
 			"1": "Corrosion",
-			"H": "Loyal Attendant",
+			"H": "Unnerve",
+			"S": "Loyal Attendant",
 		},
 		"baseStats": {
 			"hp": 105,
@@ -116415,9 +116528,11 @@ for (const [id, update] of Object.entries({
 	},
 	"slowkinggalar": {
 		"abilities": {
-			"0": "Cursed Collection",
-			"1": "Witch's Counsel",
+			"0": "Oblivious",
+			"1": "Cloud Nine",
 			"H": "Regenerator",
+			"S": "Cursed Collection",
+			"E": "Witch's Counsel",
 		},
 		"baseStats": {
 			"hp": 95,
@@ -116710,9 +116825,10 @@ for (const [id, update] of Object.entries({
 	},
 	"sneasler": {
 		"abilities": {
-			"0": "Shadow Retainer",
-			"1": "Bloodstained Smile",
+			"0": "Unburden",
+			"1": "Poison Touch",
 			"H": "Hisuian Oath",
+			"S": "Shadow Retainer",
 		},
 		"baseStats": {
 			"hp": 80,
@@ -117188,8 +117304,10 @@ for (const [id, update] of Object.entries({
 	"spiritomb": {
 		"abilities": {
 			"0": "Keystone Seal",
-			"1": "Cursed Collection",
-			"H": "Endless Pursuit",
+			"1": "Unnerve",
+			"H": "Infiltrator",
+			"S": "Cursed Collection",
+			"E": "Endless Pursuit",
 		},
 		"baseStats": {
 			"hp": 75,
@@ -118046,7 +118164,8 @@ for (const [id, update] of Object.entries({
 		"abilities": {
 			"0": "Jetstream Ballet",
 			"1": "Swift Swim",
-			"H": "Perfect Idol",
+			"H": "Competitive",
+			"S": "Perfect Idol",
 		},
 		"baseStats": {
 			"hp": 75,
@@ -118300,7 +118419,8 @@ for (const [id, update] of Object.entries({
 		"abilities": {
 			"0": "Gale Wings",
 			"1": "Wind Rider",
-			"H": "Hollow Hero",
+			"H": "Infiltrator",
+			"S": "Hollow Hero",
 		},
 		"baseStats": {
 			"hp": 78,
@@ -118926,9 +119046,11 @@ for (const [id, update] of Object.entries({
 	},
 	"thievul": {
 		"abilities": {
-			"0": "Witchbeast Tamer",
-			"1": "Colourless King",
+			"0": "Unburden",
+			"1": "Strong Jaw",
 			"H": "Stakeout",
+			"S": "Witchbeast Tamer",
+			"E": "Colourless King",
 		},
 		"baseStats": {
 			"hp": 75,
@@ -119892,8 +120014,9 @@ for (const [id, update] of Object.entries({
 	"trevenant": {
 		"abilities": {
 			"0": "Harvest",
-			"1": "Cursed Collection",
+			"1": "Frisk",
 			"H": "Grassy Surge",
+			"S": "Cursed Collection",
 		},
 		"baseStats": {
 			"hp": 95,
@@ -120246,6 +120369,7 @@ for (const [id, update] of Object.entries({
 			"0": "Earth Eater",
 			"1": "Battle Armor",
 			"H": "Dread Presence",
+			"S": "Colourless King",
 		},
 		"baseStats": {
 			"hp": 100,
@@ -120288,8 +120412,9 @@ for (const [id, update] of Object.entries({
 	"tyrantrum": {
 		"abilities": {
 			"0": "Tyrant Stream",
-			"1": "Colourless King",
+			"1": "Strong Jaw",
 			"H": "Supreme Overlord",
+			"S": "Colourless King",
 		},
 		"baseStats": {
 			"hp": 82,
@@ -120528,8 +120653,9 @@ for (const [id, update] of Object.entries({
 	"ursaring": {
 		"abilities": {
 			"0": "Savage Resolve",
-			"1": "Broken Sanctuary",
+			"1": "Unnerve",
 			"H": "Intimidate",
+			"S": "Broken Sanctuary",
 		},
 		"baseStats": {
 			"hp": 100,
@@ -120695,9 +120821,10 @@ for (const [id, update] of Object.entries({
 	},
 	"vanilluxe": {
 		"abilities": {
-			"0": "Frozen Devotion",
+			"0": "Weak Armor",
 			"1": "Snow Warning",
 			"H": "Slush Rush",
+			"S": "Frozen Devotion",
 		},
 		"baseStats": {
 			"hp": 71,
@@ -120975,9 +121102,10 @@ for (const [id, update] of Object.entries({
 	},
 	"vespiquen": {
 		"abilities": {
-			"0": "Witchbeast Tamer",
+			"0": "Pressure",
 			"1": "Queenly Majesty",
 			"H": "Hive Sanctuary",
+			"S": "Witchbeast Tamer",
 		},
 		"baseStats": {
 			"hp": 78,
@@ -122041,7 +122169,8 @@ for (const [id, update] of Object.entries({
 		"abilities": {
 			"0": "Stakeout",
 			"1": "Infiltrator",
-			"H": "Loyal Attendant",
+			"H": "Analytic",
+			"S": "Loyal Attendant",
 		},
 		"baseStats": {
 			"hp": 75,
@@ -122084,8 +122213,9 @@ for (const [id, update] of Object.entries({
 		"abilities": {
 			"0": "Cold Open",
 			"1": "Infiltrator",
-			"H": "Witchbeast Tamer",
+			"H": "Pickpocket",
 			"S": "Bad Seeds",
+			"E": "Witchbeast Tamer",
 		},
 		"baseStats": {
 			"hp": 85,
@@ -122302,8 +122432,9 @@ for (const [id, update] of Object.entries({
 	"wigglytuff": {
 		"abilities": {
 			"0": "Fluffy",
-			"1": "Perfect Idol",
+			"1": "Competitive",
 			"H": "Perfect Apple",
+			"S": "Perfect Idol",
 		},
 		"baseStats": {
 			"hp": 150,
@@ -122469,8 +122600,9 @@ for (const [id, update] of Object.entries({
 	"wobbuffet": {
 		"abilities": {
 			"0": "Shadow Tag",
-			"1": "Endless Pursuit",
+			"1": "Oblivious",
 			"H": "Shared Anguish",
+			"S": "Endless Pursuit",
 		},
 		"baseStats": {
 			"hp": 190,
@@ -122725,7 +122857,8 @@ for (const [id, update] of Object.entries({
 		"abilities": {
 			"0": "Intimidate",
 			"1": "Magic Guard",
-			"H": "Limitless",
+			"H": "Sap Sipper",
+			"S": "Limitless",
 		},
 		"baseStats": {
 			"hp": 103,
@@ -122746,9 +122879,11 @@ for (const [id, update] of Object.entries({
 	},
 	"xatu": {
 		"abilities": {
-			"0": "Predestined End",
-			"1": "Limitless",
+			"0": "Synchronize",
+			"1": "Tinted Lens",
 			"H": "Sky Fold",
+			"S": "Predestined End",
+			"E": "Limitless",
 		},
 		"baseStats": {
 			"hp": 65,
@@ -123055,10 +123190,11 @@ for (const [id, update] of Object.entries({
 	},
 	"zangoose": {
 		"abilities": {
-			"0": "Azure Flash",
+			"0": "Quick Feet",
 			"1": "Toxic Boost",
 			"H": "Scrappy",
 			"S": "Cornered Instinct",
+			"E": "Azure Flash",
 		},
 		"baseStats": {
 			"hp": 83,
@@ -123321,7 +123457,8 @@ for (const [id, update] of Object.entries({
 		"abilities": {
 			"0": "Perfect Illusion",
 			"1": "Mutable Flesh",
-			"H": "Shadow Retainer",
+			"H": "Unnerve",
+			"S": "Shadow Retainer",
 		},
 		"baseStats": {
 			"hp": 55,
@@ -123343,8 +123480,9 @@ for (const [id, update] of Object.entries({
 	"zoroarkhisui": {
 		"abilities": {
 			"0": "Perfect Illusion",
-			"1": "Patchwork Heart",
+			"1": "Infiltrator",
 			"H": "Shadow Tag",
+			"S": "Patchwork Heart",
 		},
 		"baseStats": {
 			"hp": 55,
@@ -130958,7 +131096,6 @@ const CUSTOM_ABILITY_DISPLAY_COMPONENTS: {[id: string]: string[]} = {
 	],
 	"witchbeasttamer": [
 		"unnerve",
-		"pressure",
 	],
 	"goldentyrant": [
 		"technician",
@@ -131850,9 +131987,6 @@ const CUSTOM_ABILITY_COMPONENT_EXCLUSIONS: {[id: string]: readonly string[]} = {
 const CUSTOM_SHARED_PASSIVE_COMPONENTS: {[id: string]: readonly string[]} = {
 	"thundergod": [
 		"static",
-	],
-	"witchbeasttamer": [
-		"pressure",
 	],
 	"prismscale": [
 		"friendguard",
@@ -137324,7 +137458,7 @@ Object.assign(CUSTOM_ABILITY_UPDATES, {
 		"name": "Frost Stalker",
 		"num": 11096,
 		"gen": 9,
-		"desc": "Pressure lowers opposing defenses on entry and drains extra PP. Attacks use double the offensive stat against targets that entered this turn. Slicing moves have 1.5x power, except on Cold Eclipse. Eligible Normal moves become Ice and have 1.2x power, or 1.5x on Icy and Snowy Mountain. Excludes moves whose type is set by their own effect, damaging Z-Moves and Terastallized Tera Blast. Witchbeast Tamer: Unnerve. Beat Up becomes Witchbeast Parade. Hunts the first foe damaged until it faints, even across switches. Deal 20% more and take 20% less against it. Feeding Frenzy counts each foe damaged per attack. First heals 1/8 HP. Second weakens the hunted foe’s next attack by 40%. Next damaging move adds one 50-power adaptive Dark strike. Guiltylowe clears stat drops and heals 1/4 HP on the first KO of a Hunted foe per entry. Switching banks progress. First attack each turn against a burned foe treats it as Hunted. Marking or hitting Hunted foes builds Obsession. Fire Hunts all foes. Last Wish permanently Hunts the attacker. Fallen Smile: two different roles share six Obsession. Focus one foe in doubles or switch roles after a hit for +1 each per turn. Each loss adds two. Each lost role grants one wish. 1: heal 1/8. 2: burned, Hunted or oiled foes deal 10% less. 3: ignore their defensive boosts. 5: survive one lethal attack at 1 HP, shared. 6: Great Fire gives +20% damage for four turns. World in Ashes, Bloodstained Smile and Witchbeast Tamer together earn +1 per turn for burning or critting a Hunted foe. All six roles can rekindle it once for two turns at three more charges. With three roles, the final survivor heals half, cures status, raises its higher offense and lights or extends the fire by one turn. Dark attacks gain 10% with a partner, +5% per lost role (max 20%) outside the fire. Burning, Volcanic and Superheated add 10%. Feeding Frenzy’s extra hit blocks healing for 3 turns.",
+		"desc": "Attacks use double the offensive stat against targets that entered this turn. Slicing moves have 1.5x power, except on Cold Eclipse. Eligible Normal moves become Ice and have 1.2x power, or 1.5x on Icy and Snowy Mountain. Excludes moves whose type is set by their own effect, damaging Z-Moves and Terastallized Tera Blast. Witchbeast Tamer: Unnerve. Beat Up becomes Witchbeast Parade. Hunts the first foe damaged until it faints, even across switches. Deal 20% more and take 20% less against it. Feeding Frenzy counts each foe damaged per attack. First heals 1/8 HP. Second weakens the hunted foe’s next attack by 40%. Next damaging move adds one 50-power adaptive Dark strike. Guiltylowe clears stat drops and heals 1/4 HP on the first KO of a Hunted foe per entry. Switching banks progress. First attack each turn against a burned foe treats it as Hunted. Marking or hitting Hunted foes builds Obsession. Fire Hunts all foes. Last Wish permanently Hunts the attacker. Fallen Smile: two different roles share six Obsession. Focus one foe in doubles or switch roles after a hit for +1 each per turn. Each loss adds two. Each lost role grants one wish. 1: heal 1/8. 2: burned, Hunted or oiled foes deal 10% less. 3: ignore their defensive boosts. 5: survive one lethal attack at 1 HP, shared. 6: Great Fire gives +20% damage for four turns. World in Ashes, Bloodstained Smile and Witchbeast Tamer together earn +1 per turn for burning or critting a Hunted foe. All six roles can rekindle it once for two turns at three more charges. With three roles, the final survivor heals half, cures status, raises its higher offense and lights or extends the fire by one turn. Dark attacks gain 10% with a partner, +5% per lost role (max 20%) outside the fire. Burning, Volcanic and Superheated add 10%. Feeding Frenzy’s extra hit blocks healing for 3 turns.",
 		"shortDesc": "Stakeout + Sharpness + Refrigerate + Witchbeast Tamer. Feeding Frenzy blocks healing.",
 		"rating": 5,
 		"flags": {},
@@ -147597,8 +147731,8 @@ Object.assign(CUSTOM_ABILITY_UPDATES, {
 		"name": "Witchbeast Tamer",
 		"num": 33986,
 		"gen": 9,
-		"desc": "Pressure lowers opposing defenses on entry and drains extra PP. Unnerve. Beat Up becomes Witchbeast Parade. Hunts the first foe damaged until it faints, even across switches. Deal 20% more and take 20% less against it. Feeding Frenzy counts each foe damaged per attack. First heals 1/8 HP. Second weakens the hunted foe’s next attack by 40%. Next damaging move adds one 50-power adaptive Dark strike. Guiltylowe clears stat drops and heals 1/4 HP on the first KO of a Hunted foe per entry. Switching banks progress. First attack each turn against a burned foe treats it as Hunted. Marking or hitting Hunted foes builds Obsession. Fire Hunts all foes. Last Wish permanently Hunts the attacker. Fallen Smile: two different roles share six Obsession. Focus one foe in doubles or switch roles after a hit for +1 each per turn. Each loss adds two. Each lost role grants one wish. 1: heal 1/8. 2: burned, Hunted or oiled foes deal 10% less. 3: ignore their defensive boosts. 5: survive one lethal attack at 1 HP, shared. 6: Great Fire gives +20% damage for four turns. World in Ashes, Bloodstained Smile and Witchbeast Tamer together earn +1 per turn for burning or critting a Hunted foe. All six roles can rekindle it once for two turns at three more charges. With three roles, the final survivor heals half, cures status, raises its higher offense and lights or extends the fire by one turn. Dark attacks gain 10% with a partner, +5% per lost role (max 20%) outside the fire. Burning, Volcanic and Superheated add 10%.",
-		"shortDesc": "Pressure + Unnerve. Hunts one foe for 20% more damage dealt and 20% less taken.",
+		"desc": "Unnerve. Beat Up becomes Witchbeast Parade. Hunts the first foe damaged until it faints, even across switches. Deal 20% more and take 20% less against it. Feeding Frenzy counts each foe damaged per attack. First heals 1/8 HP. Second weakens the hunted foe’s next attack by 40%. Next damaging move adds one 50-power adaptive Dark strike. Guiltylowe clears stat drops and heals 1/4 HP on the first KO of a Hunted foe per entry. Switching banks progress. First attack each turn against a burned foe treats it as Hunted. Marking or hitting Hunted foes builds Obsession. Fire Hunts all foes. Last Wish permanently Hunts the attacker. Fallen Smile: two different roles share six Obsession. Focus one foe in doubles or switch roles after a hit for +1 each per turn. Each loss adds two. Each lost role grants one wish. 1: heal 1/8. 2: burned, Hunted or oiled foes deal 10% less. 3: ignore their defensive boosts. 5: survive one lethal attack at 1 HP, shared. 6: Great Fire gives +20% damage for four turns. World in Ashes, Bloodstained Smile and Witchbeast Tamer together earn +1 per turn for burning or critting a Hunted foe. All six roles can rekindle it once for two turns at three more charges. With three roles, the final survivor heals half, cures status, raises its higher offense and lights or extends the fire by one turn. Dark attacks gain 10% with a partner, +5% per lost role (max 20%) outside the fire. Burning, Volcanic and Superheated add 10%.",
+		"shortDesc": "Unnerve. Hunts one foe for 20% more damage dealt and 20% less taken.",
 		"rating": 4,
 		"flags": {},
 		"isNonstandard": null,
@@ -181833,7 +181967,6 @@ Object.assign(CUSTOM_ABILITY_COMPONENT_OVERRIDES, {
 	],
 	"witchbeasttamer": [
 		"unnerve",
-		"pressure",
 	],
 	"witchscounsel": [
 		"forewarn",
@@ -185136,7 +185269,6 @@ const SERVER_ABILITY_COMPONENTS: {[id: string]: readonly string[]} = {
 	],
 	"witchbeasttamer": [
 		"unnerve",
-		"pressure",
 	],
 	"witchscounsel": [
 		"forewarn",
@@ -207195,7 +207327,7 @@ const STANCE_MOVE_ROUTES: Record<string, {ability: string, base: string, move: s
 		"base": "willowisp",
 		"move": "capitalablaze",
 	},
-	"sneasler": {
+	"kabutops": {
 		"ability": "bloodstainedsmile",
 		"base": "nightslash",
 		"move": "crimsoncarve",
@@ -207565,6 +207697,21 @@ const STANCE_MOVE_ROUTES: Record<string, {ability: string, base: string, move: s
 		"base": "snarl",
 		"move": "purgeorder",
 	},
+	"pyroar:colourlessking": {
+		"ability": "colourlessking",
+		"base": "snarl",
+		"move": "purgeorder",
+	},
+	"krookodile:colourlessking": {
+		"ability": "colourlessking",
+		"base": "snarl",
+		"move": "purgeorder",
+	},
+	"tyranitar:colourlessking": {
+		"ability": "colourlessking",
+		"base": "snarl",
+		"move": "purgeorder",
+	},
 	"scyther:azureflash": {
 		"ability": "azureflash",
 		"base": "nightslash",
@@ -207641,6 +207788,31 @@ const STANCE_MOVE_ROUTES: Record<string, {ability: string, base: string, move: s
 		"move": "fiercedevotion",
 	},
 	"furret:loyalattendant": {
+		"ability": "loyalattendant",
+		"base": "fakeout",
+		"move": "fiercedevotion",
+	},
+	"indeedee:loyalattendant": {
+		"ability": "loyalattendant",
+		"base": "fakeout",
+		"move": "fiercedevotion",
+	},
+	"cinccino:loyalattendant": {
+		"ability": "loyalattendant",
+		"base": "fakeout",
+		"move": "fiercedevotion",
+	},
+	"cinccinodeso:loyalattendant": {
+		"ability": "loyalattendant",
+		"base": "fakeout",
+		"move": "fiercedevotion",
+	},
+	"maushold:loyalattendant": {
+		"ability": "loyalattendant",
+		"base": "fakeout",
+		"move": "fiercedevotion",
+	},
+	"mausholdfour:loyalattendant": {
 		"ability": "loyalattendant",
 		"base": "fakeout",
 		"move": "fiercedevotion",

@@ -3,16 +3,16 @@ const assert=require('assert').strict;require('./battle.test');
 describe('Approved October batch metadata',()=>{
  for(const [species,slot,id,components] of [
  ['hydreigon','1','puppetstrings',[]],
- ['slowkinggalar','1','eldritchremedy',['owntempo','curiousmedicine']],
+ ['slowkinggalar','E','eldritchremedy',['owntempo','curiousmedicine']],
  ['charizard','1','rivalry',[]],
  ['blastoise','H','hydration',[]],
  ['gengar','1','hauntingpresence',['levitate']],
  ['snorlax','1','slumberinggiant',['thickfat','comatose']],
  ['lapras','1','oceanlullaby',['shellarmor']],
- ['greninja','H','shadowretainer',[]],
- ['clefable','0','endlesspursuit',['sturdy','misalignedstars']],
+ ['greninja','E','shadowretainer',[]],
+ ['clefable','S','endlesspursuit',['sturdy','misalignedstars']],
  ['flygon','0','miragedrift',['overcoat']],
- ['delphox','H','voidguile',['magician']],
+ ['delphox','S','voidguile',['magician']],
  ['garchomp','H','voidwrath',['moldbreaker']],
  ['venusaur','1','unaware',[]],
  ])it(species+' distribution, components and descriptions',()=>{
