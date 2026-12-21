@@ -108626,7 +108626,7 @@ for (const [id, update] of Object.entries({
 			"Flying",
 		],
 		"passives": [
-			"frisk",
+			"keeneye",
 		],
 		"replaceAbilities": true,
 	},
@@ -119044,7 +119044,7 @@ for (const [id, update] of Object.entries({
 		"abilities": {
 			"0": "Unburden",
 			"1": "Strong Jaw",
-			"H": "Stakeout",
+			"H": "Magician",
 			"S": "Witchbeast Tamer",
 			"E": "Colourless King",
 		},
@@ -119061,7 +119061,7 @@ for (const [id, update] of Object.entries({
 			"Dark",
 		],
 		"passives": [
-			"stickyhold",
+			"stakeout",
 		],
 		"replaceAbilities": true,
 	},
@@ -122853,7 +122853,7 @@ for (const [id, update] of Object.entries({
 		"abilities": {
 			"0": "Intimidate",
 			"1": "Magic Guard",
-			"H": "Sap Sipper",
+			"H": "Frisk",
 			"S": "Limitless",
 		},
 		"baseStats": {
@@ -122869,7 +122869,7 @@ for (const [id, update] of Object.entries({
 			"Psychic",
 		],
 		"passives": [
-			"frisk",
+			"sapsipper",
 		],
 		"replaceAbilities": true,
 	},

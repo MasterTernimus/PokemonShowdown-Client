@@ -1,8 +1,8 @@
 {
-	"sourceHead": "939971e738c4ec41cba3b2e4f62b34d76695c021",
+	"sourceHead": "a0442e378a7074ca98ab61113b9361f1bb0ee645",
 	"base": "aa6cf61b68e0cc230a05bbaad3219e4f22f68d95",
-	"builtSourceFingerprint": "e5e417300a7d513f9ad70c68bf5aa90f6bcb3fa811fc73d851982a5cacf5c553",
-	"sourceDataSHA256": "7d6bbdad5fb05172e437732d6603bff4b941b4866f54ecf47dd0a1f23781323c",
+	"builtSourceFingerprint": "22e4d38e8babc283512a32416729538953f1559aba18fc38862865d58c653db9",
+	"sourceDataSHA256": "923e6d9f6e0727ce5680ba5a1c42d80e8860dbb40ab3a015f9b8cc72f66cf200",
 	"files": [
 		"data/abilities.ts",
 		"data/ability-components.ts",
@@ -33,6 +33,7 @@
 		"data/mega-meters.ts",
 		"data/moves.ts",
 		"data/nov16-balance-descriptions.ts",
+		"data/nov18-roster.ts",
 		"data/november-roster.ts",
 		"data/ordinary-approved-reductions.ts",
 		"data/passive-ability-cleanup.ts",
@@ -23706,7 +23707,7 @@
 					"Flying"
 				],
 				"passives": [
-					"frisk"
+					"keeneye"
 				],
 				"replaceAbilities": true
 			},
@@ -34124,7 +34125,7 @@
 				"abilities": {
 					"0": "Unburden",
 					"1": "Strong Jaw",
-					"H": "Stakeout",
+					"H": "Magician",
 					"S": "Witchbeast Tamer",
 					"E": "Colourless King"
 				},
@@ -34141,7 +34142,7 @@
 					"Dark"
 				],
 				"passives": [
-					"stickyhold"
+					"stakeout"
 				],
 				"replaceAbilities": true
 			},
@@ -37933,7 +37934,7 @@
 				"abilities": {
 					"0": "Intimidate",
 					"1": "Magic Guard",
-					"H": "Sap Sipper",
+					"H": "Frisk",
 					"S": "Limitless"
 				},
 				"baseStats": {
@@ -37949,7 +37950,7 @@
 					"Psychic"
 				],
 				"passives": [
-					"frisk"
+					"sapsipper"
 				],
 				"replaceAbilities": true
 			},
