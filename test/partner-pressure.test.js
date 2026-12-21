@@ -84,7 +84,7 @@ describe('Partner Pressure previews and badges', () => {
 			const p = battle.p1.active[0];
 			const tag = () => sprite.getEffectTag('fallensmile', p);
 			assert.equal(tag().match(/<button/g).length, 1);
-			assert.match(tag(), /same foe with two roles this turn or next/);
+			assert.match(tag(), /Switch roles after a hit \(\+1\).*same foe this turn or next \(\+1\).*Each once per turn/);
 			assert.match(tag(), /Obsession 5\/6.*4 turns.*1 HP.*Trio bonus.*All six roles/);
 			const state = p.volatiles.fallensmile[1];
 			for (const count of ['3', '4']) {

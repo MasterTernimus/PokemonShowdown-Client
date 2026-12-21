@@ -205605,7 +205605,7 @@ const ABILITY_GUIDES: Record<string, {summary: string, points?: string[]}> = {
 		"summary": "Infiltrator. Hits and burns charge Great Fire. Will-O-Wisp becomes Capital Ablaze.",
 		"points": [
 			"♦ Two roles share Obsession. At 5, survive one KO. At 6, gain 20% damage for 4 turns.",
-			"Switch roles after a hit or hit the same foe with two roles this turn or next for +1 per turn. A loss gives +2.",
+			"Switch roles after a hit (+1). Two roles hit the same foe this turn or next (+1). Each once per turn. A loss gives +2.",
 			"Each foe hit and each burn adds one. Ignite for 3 turns at 3 solo charges or 4 turns at 6 shared charges.",
 			"Six roles can rekindle the fire for 2 turns. Earn 3 more charges after it ends.",
 		],
@@ -205614,14 +205614,14 @@ const ABILITY_GUIDES: Record<string, {summary: string, points?: string[]}> = {
 		"summary": "Super Luck. Slices heal. Crits and hits on foes below half HP build Obsession.",
 		"points": [
 			"♦ Two roles share Obsession. At 5, survive one KO. At 6, gain 20% damage for 4 turns.",
-			"Switch roles after a hit or hit the same foe with two roles this turn or next for +1 per turn. A loss gives +2.",
+			"Switch roles after a hit (+1). Two roles hit the same foe this turn or next (+1). Each once per turn. A loss gives +2.",
 		],
 	},
 	"witchbeasttamer": {
 		"summary": "Unnerve. Hunt one foe to deal 20% more and take 20% less against it.",
 		"points": [
 			"♦ Two roles share Obsession. At 5, survive one KO. At 6, gain 20% damage for 4 turns.",
-			"Switch roles after a hit or hit the same foe with two roles this turn or next for +1 per turn. A loss gives +2.",
+			"Switch roles after a hit (+1). Two roles hit the same foe this turn or next (+1). Each once per turn. A loss gives +2.",
 			"Mark or hit your quarry for +1. Defeat it to heal ¼ HP and clear stat drops once per entry.",
 		],
 	},
@@ -205629,7 +205629,7 @@ const ABILITY_GUIDES: Record<string, {summary: string, points?: string[]}> = {
 		"summary": "Frisk. Oil empowers an ally’s next hit. Delivering and spending Oil build Obsession.",
 		"points": [
 			"♦ Two roles share Obsession. At 5, survive one KO. At 6, gain 20% damage for 4 turns.",
-			"Switch roles after a hit or hit the same foe with two roles this turn or next for +1 per turn. A loss gives +2.",
+			"Switch roles after a hit (+1). Two roles hit the same foe this turn or next (+1). Each once per turn. A loss gives +2.",
 		],
 	},
 	"perfectconstruction": {
@@ -205660,7 +205660,7 @@ const ABILITY_GUIDES: Record<string, {summary: string, points?: string[]}> = {
 		"summary": "Natural Cure, Water STAB and a one-time team heal when a Fallen Smile ally faints.",
 		"points": [
 			"♦ Two roles share Obsession. At 5, survive one KO. At 6, gain 20% damage for 4 turns.",
-			"Switch roles after a hit or hit the same foe with two roles this turn or next for +1 per turn. A loss gives +2.",
+			"Switch roles after a hit (+1). Two roles hit the same foe this turn or next (+1). Each once per turn. A loss gives +2.",
 			"Heal Pulse becomes Mercy’s Debt. Heal an ally by half or drain ⅛ from a foe and block healing for three turns.",
 		],
 	},
@@ -205668,7 +205668,7 @@ const ABILITY_GUIDES: Record<string, {summary: string, points?: string[]}> = {
 		"summary": "Magician. Once per foe per entry, a repeated attack deals 30% less and primes a counter.",
 		"points": [
 			"♦ Two roles share Obsession. At 5, survive one KO. At 6, gain 20% damage for 4 turns.",
-			"Switch roles after a hit or hit the same foe with two roles this turn or next for +1 per turn. A loss gives +2.",
+			"Switch roles after a hit (+1). Two roles hit the same foe this turn or next (+1). Each once per turn. A loss gives +2.",
 			"Your next neutral hit is super effective. Written Fate bypasses screens and Substitute on burned foes.",
 		],
 	},

@@ -1,8 +1,8 @@
 {
-	"sourceHead": "73d8bf73af7b771efe474eda924fa8b4446d87fa",
+	"sourceHead": "c5cba85cb6a5a1972586b88152aaa55a9eda21a0",
 	"base": "aa6cf61b68e0cc230a05bbaad3219e4f22f68d95",
-	"builtSourceFingerprint": "ba8eb3f7a596803b3153d28bb088a1dcf74eb6cf74b7d4e059ae8bd60641fe56",
-	"sourceDataSHA256": "097125e117ac8c8e449c35a5e15bc797154a3a6e59ac3d6b3cb432d7e11328ea",
+	"builtSourceFingerprint": "efa457f3a5c8168fb8c8f3193fec29ce1ac349310ecb7a0489d9fc96544aab99",
+	"sourceDataSHA256": "aef607a5630d8ffa86806b81f8d88aa667c3a1187e56f83f257d98f262f253ca",
 	"files": [
 		"data/abilities.ts",
 		"data/ability-components.ts",
@@ -96771,7 +96771,7 @@
 				"summary": "Infiltrator. Hits and burns charge Great Fire. Will-O-Wisp becomes Capital Ablaze.",
 				"points": [
 					"♦ Two roles share Obsession. At 5, survive one KO. At 6, gain 20% damage for 4 turns.",
-					"Switch roles after a hit or hit the same foe with two roles this turn or next for +1 per turn. A loss gives +2.",
+					"Switch roles after a hit (+1). Two roles hit the same foe this turn or next (+1). Each once per turn. A loss gives +2.",
 					"Each foe hit and each burn adds one. Ignite for 3 turns at 3 solo charges or 4 turns at 6 shared charges.",
 					"Six roles can rekindle the fire for 2 turns. Earn 3 more charges after it ends."
 				]
@@ -96780,14 +96780,14 @@
 				"summary": "Super Luck. Slices heal. Crits and hits on foes below half HP build Obsession.",
 				"points": [
 					"♦ Two roles share Obsession. At 5, survive one KO. At 6, gain 20% damage for 4 turns.",
-					"Switch roles after a hit or hit the same foe with two roles this turn or next for +1 per turn. A loss gives +2."
+					"Switch roles after a hit (+1). Two roles hit the same foe this turn or next (+1). Each once per turn. A loss gives +2."
 				]
 			},
 			"witchbeasttamer": {
 				"summary": "Unnerve. Hunt one foe to deal 20% more and take 20% less against it.",
 				"points": [
 					"♦ Two roles share Obsession. At 5, survive one KO. At 6, gain 20% damage for 4 turns.",
-					"Switch roles after a hit or hit the same foe with two roles this turn or next for +1 per turn. A loss gives +2.",
+					"Switch roles after a hit (+1). Two roles hit the same foe this turn or next (+1). Each once per turn. A loss gives +2.",
 					"Mark or hit your quarry for +1. Defeat it to heal ¼ HP and clear stat drops once per entry."
 				]
 			},
@@ -96795,7 +96795,7 @@
 				"summary": "Frisk. Oil empowers an ally’s next hit. Delivering and spending Oil build Obsession.",
 				"points": [
 					"♦ Two roles share Obsession. At 5, survive one KO. At 6, gain 20% damage for 4 turns.",
-					"Switch roles after a hit or hit the same foe with two roles this turn or next for +1 per turn. A loss gives +2."
+					"Switch roles after a hit (+1). Two roles hit the same foe this turn or next (+1). Each once per turn. A loss gives +2."
 				]
 			},
 			"perfectconstruction": {
@@ -96826,7 +96826,7 @@
 				"summary": "Natural Cure, Water STAB and a one-time team heal when a Fallen Smile ally faints.",
 				"points": [
 					"♦ Two roles share Obsession. At 5, survive one KO. At 6, gain 20% damage for 4 turns.",
-					"Switch roles after a hit or hit the same foe with two roles this turn or next for +1 per turn. A loss gives +2.",
+					"Switch roles after a hit (+1). Two roles hit the same foe this turn or next (+1). Each once per turn. A loss gives +2.",
 					"Heal Pulse becomes Mercy’s Debt. Heal an ally by half or drain ⅛ from a foe and block healing for three turns."
 				]
 			},
@@ -96834,7 +96834,7 @@
 				"summary": "Magician. Once per foe per entry, a repeated attack deals 30% less and primes a counter.",
 				"points": [
 					"♦ Two roles share Obsession. At 5, survive one KO. At 6, gain 20% damage for 4 turns.",
-					"Switch roles after a hit or hit the same foe with two roles this turn or next for +1 per turn. A loss gives +2.",
+					"Switch roles after a hit (+1). Two roles hit the same foe this turn or next (+1). Each once per turn. A loss gives +2.",
 					"Your next neutral hit is super effective. Written Fate bypasses screens and Substitute on burned foes."
 				]
 			},

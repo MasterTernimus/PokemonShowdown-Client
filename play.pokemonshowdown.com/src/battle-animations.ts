@@ -2197,7 +2197,7 @@ function smileBadge(state: Record<string, string>) {
 		lines.push((state.roles || '').split(',').filter(key => Object.prototype.hasOwnProperty.call(smileInheritance, key))
 			.map(key => smileInheritance[key]).join(' · '));
 	} else if (!spent || rekindling) {
-		lines.push(smileTriggers[state.role] || '', 'Once per turn, gain +1 by switching roles after a hit or hitting the same foe with two roles this turn or next. A loss gives +2.');
+		lines.push(smileTriggers[state.role] || '', 'Switch roles after a hit (+1). Two roles hit the same foe this turn or next (+1). Each once per turn. A loss gives +2.');
 		if (state.trio === '1') lines.push('Trio bonus. Burn or critically hit a Hunted foe for +1 once per turn.');
 	} else {
 		lines.push('The Great Fire has ended. It cannot restart.');
