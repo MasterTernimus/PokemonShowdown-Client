@@ -1,8 +1,8 @@
 {
-	"sourceHead": "31f521de4fd61dd65cb32ea29c3e1a34ad0f9689",
+	"sourceHead": "b0bd944985598e8e8e75e2d6c30ab28c0921b51e",
 	"base": "aa6cf61b68e0cc230a05bbaad3219e4f22f68d95",
-	"builtSourceFingerprint": "9e7c446fada0ebb0e83c552472bd0a66488bbb7448184e495534f06e2cb90360",
-	"sourceDataSHA256": "dc58aa95c0a3e5e10ff4557decbe7e432646adc0b94f221b15e5f8bcc7c953d7",
+	"builtSourceFingerprint": "634287dff42f8e46a659d42899ac7b080aaf01ea3b4677741e66fe6e69c5d310",
+	"sourceDataSHA256": "15577e6ebce95ba45a957ce36ebfd55a47348af0b8118dfc9d2fdeb1121f4ed3",
 	"files": [
 		"data/abilities.ts",
 		"data/ability-components.ts",
@@ -44,6 +44,7 @@
 		"data/pride-signatures.ts",
 		"data/queued-abilities-approved.ts",
 		"data/raging-crowns-approved.ts",
+		"data/random-teams.ts",
 		"data/revisions.ts",
 		"data/rival-support-descriptions.ts",
 		"data/roster-expansion-wave2.ts",
@@ -11921,9 +11922,9 @@
 			},
 			"farigiraf": {
 				"abilities": {
-					"0": "Twin Appetite",
+					"0": "Cud Chew",
 					"1": "Twin Focus",
-					"H": "Royal Decree"
+					"H": "Sap Sipper"
 				},
 				"baseStats": {
 					"hp": 120,
@@ -31582,7 +31583,7 @@
 			},
 			"slowking": {
 				"abilities": {
-					"0": "Neutralization",
+					"0": "Royal Decree",
 					"1": "Measured Counsel",
 					"H": "Regenerator"
 				},

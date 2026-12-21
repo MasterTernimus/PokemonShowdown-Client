@@ -96838,9 +96838,9 @@ for (const [id, update] of Object.entries({
 	},
 	"farigiraf": {
 		"abilities": {
-			"0": "Twin Appetite",
+			"0": "Cud Chew",
 			"1": "Twin Focus",
-			"H": "Royal Decree",
+			"H": "Sap Sipper",
 		},
 		"baseStats": {
 			"hp": 120,
@@ -116499,7 +116499,7 @@ for (const [id, update] of Object.entries({
 	},
 	"slowking": {
 		"abilities": {
-			"0": "Neutralization",
+			"0": "Royal Decree",
 			"1": "Measured Counsel",
 			"H": "Regenerator",
 		},
