@@ -249,17 +249,19 @@ describe('Partner Pressure previews and badges', () => {
 		assert.deepEqual([...dex.species.get('hypno').passives], ['memoryfeast']);
 		assert.equal(dex.species.get('swalot').abilities[1], 'Memory Feast');
 		assert.equal(dex.species.get('salazzle').abilities.H, 'Mutable Flesh');
-		assert.equal(dex.species.get('hatterene').abilities.H, 'Tinted Lens');
+		assert.equal(dex.species.get('hatterene').abilities.H, 'Mourning Mist');
 		assert.equal(dex.species.get('hypno').abilities.S, "Witch's Counsel");
 		for (const name of ['swalot', 'salazzle', 'hatterene']) assert(!dex.species.get(name).abilities.S);
-		assert.equal(dex.species.get('hatterene').abilities[1], 'Mourning Mist');
+		assert.equal(dex.species.get('hatterene').abilities[1], 'Silent Reprisal');
 		assert(dex.getAbilityEffects('bewitchingmajesty').has('queenlymajesty'));
 		for (const name of ['mourningmist', 'bewitchingmajesty']) {
 			assert.match(dex.abilities.get(name).desc, /Misty Aura/);
-			assert(!dex.getAbilityEffects(name).has('misalignedstars'));
-			assert(!dex.getAbilityEffects(name).has('sharedanguish'));
 		}
-		for (const name of ['silentreprisal']) {
+		assert(!dex.getAbilityEffects('mourningmist').has('misalignedstars'));
+		assert(!dex.getAbilityEffects('mourningmist').has('sharedanguish'));
+		assert(dex.getAbilityEffects('bewitchingmajesty').has('mourningmist'));
+		assert(dex.getAbilityEffects('bewitchingmajesty').has('silentreprisal'));
+		for (const name of ['silentreprisal', 'bewitchingmajesty']) {
 			assert(dex.getAbilityEffects(name).has('misalignedstars'));
 			assert(dex.getAbilityEffects(name).has('sharedanguish'));
 			assert(!dex.getAbilityEffects(name).has('soundproof'));

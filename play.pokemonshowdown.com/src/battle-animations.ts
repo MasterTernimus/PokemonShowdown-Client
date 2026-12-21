@@ -3930,7 +3930,8 @@ export class PokemonSprite extends Sprite {
 		const stage = revisionStages.indexOf(id) + 1;
 		if (stage) return revisionBadge(stage, pokemon);
 		if (pokemon?.volatiles?.sanctuaryguard && (id === 'paradiseguard' || id === 'frostguard')) return '';
-		if (pokemon?.volatiles && ['sanctuaryguard', 'paradiseguard', 'forbiddenknowledgecharge', 'forbiddenknowledgeready'].includes(id) &&
+		if (pokemon?.volatiles &&
+			['sanctuaryguard', 'paradiseguard', 'forbiddenknowledgecharge', 'forbiddenknowledgeready'].includes(id) &&
 			revisionStages.some(key => pokemon.volatiles[key])) return '';
 		if ((id === 'limitlessphysical' || id === 'limitlessspecial') && pokemon?.getSpecies().id === 'metagrossmega') {
 			return pressureBadge('mind', '∞', 'Limitless', 'Charging. Infinity is not active yet.', false, '', true);

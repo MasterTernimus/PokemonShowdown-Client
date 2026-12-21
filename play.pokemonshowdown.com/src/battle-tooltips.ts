@@ -3120,7 +3120,8 @@ class BattleTooltips {
 				value.abilityModify(1 + 0.1 * i, "Supreme Overlord");
 			}
 		}
-		if (target && move.category !== 'Status' && (!target.gender || target.gender === 'N' || pokemon.gender === target.gender)) {
+		if (target && move.category !== 'Status' &&
+			(!target.gender || target.gender === 'N' || pokemon.gender === target.gender)) {
 			value.abilityModify(1.2, "Rivalry");
 		}
 		const noTypeOverride = [

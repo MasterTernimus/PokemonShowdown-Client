@@ -30,7 +30,7 @@ describe('Omen Sight and concise warning displays', () => {
 		assert(!edge.has('pressure') && !edge.has('dualwield'));
 		for (const id of ['omenedge', 'doomwarning']) {
 			assert.match(Dex.abilities.get(id).desc, /Embargo for two turns/);
-			assert.match(Dex.abilities.get(id).desc, /60-power Steel hit/);
+			assert.match(Dex.abilities.get(id).desc, /60-power Steel (?:hit|attack)/);
 		}
 		for (const id of ['shadowtag', 'crueltag']) {
 			assert.doesNotMatch(Dex.abilities.get(id).desc, /0\.[78]\d*x damage|less attack damage/);

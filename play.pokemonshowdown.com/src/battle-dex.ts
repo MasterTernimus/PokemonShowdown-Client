@@ -101046,8 +101046,8 @@ for (const [id, update] of Object.entries({
 	"hatterene": {
 		"abilities": {
 			"0": "Invigorate",
-			"1": "Mourning Mist",
-			"H": "Tinted Lens",
+			"1": "Silent Reprisal",
+			"H": "Mourning Mist",
 		},
 		"baseStats": {
 			"hp": 57,
@@ -113927,11 +113927,11 @@ for (const [id, update] of Object.entries({
 			"S": "Azure Flash",
 		},
 		"baseStats": {
-			"hp": 90,
+			"hp": 95,
 			"atk": 115,
-			"def": 80,
+			"def": 90,
 			"spa": 100,
-			"spd": 65,
+			"spd": 75,
 			"spe": 85,
 		},
 		"types": [
@@ -113951,11 +113951,11 @@ for (const [id, update] of Object.entries({
 			"S": "Azure Flash",
 		},
 		"baseStats": {
-			"hp": 90,
+			"hp": 95,
 			"atk": 115,
-			"def": 80,
+			"def": 90,
 			"spa": 100,
-			"spd": 65,
+			"spd": 75,
 			"spe": 85,
 		},
 		"types": [
@@ -128541,6 +128541,8 @@ const CUSTOM_ABILITY_DISPLAY_COMPONENTS: {[id: string]: string[]} = {
 	],
 	"bewitchingmajesty": [
 		"queenlymajesty",
+		"silentreprisal",
+		"mourningmist",
 	],
 	"mythicscale": [
 		"marvelscale",
@@ -134258,8 +134260,8 @@ Object.assign(CUSTOM_ABILITY_UPDATES, {
 		"name": "Bewitching Majesty",
 		"num": 10045,
 		"gen": 9,
-		"desc": "Protects its side from priority moves. Sets Misty Aura for 5 turns on entry. Deals 15% more attack damage per fainted ally and takes 10% less per fainted foe, counting up to five each. After a faint, heals the active team by 1/8 max HP once per turn. G-Max Smite hitting an already confused foe can turn this mist into Bewitched Woods for 5 turns and cure one ally’s status, preferring a teammate.",
-		"shortDesc": "Blocks priority. Misty Aura. +15% damage per fallen ally, −10% per fallen foe. Faints heal allies.",
+		"desc": "Protects its side from priority. Silent Reprisal grants Misaligned Stars and Shared Anguish. Enhanced Mourning Mist sets Misty Aura for 5 turns on entry. Deals 15% more attack damage per fainted ally and takes 10% less per fainted foe, counting up to five each. After a faint, heals the active team by 1/8 max HP once per turn. G-Max Smite hitting an already confused foe can turn this mist into Bewitched Woods for 5 turns and cure one ally’s status, preferring a teammate.",
+		"shortDesc": "Priority protection, Silent Reprisal and stronger Mourning Mist. G-Max Smite can create Woods.",
 		"rating": 5,
 		"flags": {
 			"breakable": 1,
@@ -179246,6 +179248,8 @@ Object.assign(CUSTOM_ABILITY_COMPONENT_OVERRIDES, {
 	"berserk": [],
 	"bewitchingmajesty": [
 		"queenlymajesty",
+		"silentreprisal",
+		"mourningmist",
 	],
 	"beyondfear": [],
 	"bigpecks": [],
@@ -182562,6 +182566,8 @@ const SERVER_ABILITY_COMPONENTS: {[id: string]: readonly string[]} = {
 	"berserk": [],
 	"bewitchingmajesty": [
 		"queenlymajesty",
+		"silentreprisal",
+		"mourningmist",
 	],
 	"beyondfear": [],
 	"bigpecks": [],

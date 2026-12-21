@@ -1,8 +1,8 @@
 {
-	"sourceHead": "8a4067124a551775f3a1ecd889b5e79155410ef7",
+	"sourceHead": "c456358ffcebb95ac728e08a5ab196257e6d5e46",
 	"base": "aa6cf61b68e0cc230a05bbaad3219e4f22f68d95",
-	"builtSourceFingerprint": "04065785e2bb91d8fd00c9a41e67aabe81dc10ebdf42e8a3bc9fac5a32ade16f",
-	"sourceDataSHA256": "c63d8afe07d5bba86305a4db2c6bc866e29f0bdad83e452a05425bca7d3f921c",
+	"builtSourceFingerprint": "36ffa9437889ac01990a36e6da37b20b0c8a1b22790049fc3949fc30d327a9df",
+	"sourceDataSHA256": "7dc0af9e37976d3d1bedd4416e80807065934960af948400066aed7849e4d252",
 	"files": [
 		"data/abilities.ts",
 		"data/ability-components.ts",
@@ -16118,8 +16118,8 @@
 			"hatterene": {
 				"abilities": {
 					"0": "Invigorate",
-					"1": "Mourning Mist",
-					"H": "Tinted Lens"
+					"1": "Silent Reprisal",
+					"H": "Mourning Mist"
 				},
 				"baseStats": {
 					"hp": 57,
@@ -28999,11 +28999,11 @@
 					"S": "Azure Flash"
 				},
 				"baseStats": {
-					"hp": 90,
+					"hp": 95,
 					"atk": 115,
-					"def": 80,
+					"def": 90,
 					"spa": 100,
-					"spd": 65,
+					"spd": 75,
 					"spe": 85
 				},
 				"types": [
@@ -29023,11 +29023,11 @@
 					"S": "Azure Flash"
 				},
 				"baseStats": {
-					"hp": 90,
+					"hp": 95,
 					"atk": 115,
-					"def": 80,
+					"def": 90,
 					"spa": 100,
-					"spd": 65,
+					"spd": 75,
 					"spe": 85
 				},
 				"types": [
@@ -40123,8 +40123,8 @@
 				"name": "Bewitching Majesty",
 				"num": 10045,
 				"gen": 9,
-				"desc": "Protects its side from priority moves. Sets Misty Aura for 5 turns on entry. Deals 15% more attack damage per fainted ally and takes 10% less per fainted foe, counting up to five each. After a faint, heals the active team by 1/8 max HP once per turn. G-Max Smite hitting an already confused foe can turn this mist into Bewitched Woods for 5 turns and cure one ally’s status, preferring a teammate.",
-				"shortDesc": "Blocks priority. Misty Aura. +15% damage per fallen ally, −10% per fallen foe. Faints heal allies.",
+				"desc": "Protects its side from priority. Silent Reprisal grants Misaligned Stars and Shared Anguish. Enhanced Mourning Mist sets Misty Aura for 5 turns on entry. Deals 15% more attack damage per fainted ally and takes 10% less per fainted foe, counting up to five each. After a faint, heals the active team by 1/8 max HP once per turn. G-Max Smite hitting an already confused foe can turn this mist into Bewitched Woods for 5 turns and cure one ally’s status, preferring a teammate.",
+				"shortDesc": "Priority protection, Silent Reprisal and stronger Mourning Mist. G-Max Smite can create Woods.",
 				"rating": 5,
 				"flags": {
 					"breakable": 1
@@ -90642,7 +90642,9 @@
 			],
 			"berserk": [],
 			"bewitchingmajesty": [
-				"queenlymajesty"
+				"queenlymajesty",
+				"silentreprisal",
+				"mourningmist"
 			],
 			"beyondfear": [],
 			"bigpecks": [],
@@ -94226,7 +94228,9 @@
 				"superluck"
 			],
 			"bewitchingmajesty": [
-				"queenlymajesty"
+				"queenlymajesty",
+				"silentreprisal",
+				"mourningmist"
 			],
 			"mythicscale": [
 				"marvelscale",
