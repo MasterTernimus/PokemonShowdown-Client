@@ -6,7 +6,7 @@ const code=fs.readFileSync('play.pokemonshowdown.com/js/battle-dex-search.js','u
 const MoveSearch=new Function(code+'\nreturn BattleMoveSearch;')();
 describe('Explicit Delcatty redesign data and selection',()=>{
  it('shows approved typing, stats, selected abilities and one passive',()=>{
-  const s=Dex.species.get('delcatty');assert.deepEqual(s.types,['Normal','Ghost']);assert.deepEqual(s.baseStats,{hp:90,atk:70,def:75,spa:100,spd:100,spe:115});assert.equal(s.bst,550);
+  const s=Dex.species.get('delcatty');assert.deepEqual(s.types,['Normal','Ghost']);assert.deepEqual(s.baseStats,{hp:90,atk:70,def:75,spa:100,spd:100,spe:105});assert.equal(s.bst,540);
   assert.deepEqual(s.abilities,{
     0: 'Prankster',
     1: 'Fluffy',

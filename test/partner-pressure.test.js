@@ -407,6 +407,24 @@ describe('Partner Pressure previews and badges', () => {
 			assert(dex.abilities.get(ability).desc.includes(title + ' Pressure'));
 		});
 	}
+	for (const [key, retained, removed] of [
+		['daybreak', /restores sun/i, /rival weather|fills both/i],
+		['razorplume', /Spikes/, /recover|heal/i],
+		['suncrest', /Stealth Rock/, /Light Screen/],
+		['breach', /Aurora Veil/, /Sp. Def/],
+		['wildbloom', /Poison one/, /attacking stat/],
+		['bedrock', /Reflect/, /Speed/],
+		['fever', /1\/8 HP/, /1\/6 HP/],
+		['pincer', /Defense and Speed/, /heal|U-turn/i],
+	]) {
+		it(key + ' previews the current payoff on both badges', () => {
+			for (const suffix of ['charge', 'ready']) {
+				const badge = sprite.getEffectTag(key + suffix);
+				assert.match(badge, retained);
+				assert.doesNotMatch(badge, removed);
+			}
+		});
+	}
 	it('uses a single non-stacking crit badge for G-Max Machamp', () => {
 		assert.match(sprite.chiStrikeBadge(1), /do not stack/);
 		assert.match(sprite.chiStrikeBadge(1, 8), /Caps at \+3/);

@@ -13,5 +13,5 @@ describe('Twenty-three family approved metadata',()=>{
   assert(ability.shortDesc.length < 160);
  });
  for(const form of ['castform','castformsunny','castformrainy','castformsnowy','castformsandy','castformwindy'])it(form+' retains all three choices',()=>{assert.deepEqual(Dex.species.get(form).abilities,{0:'Perfect Forecast',1:'Memory Leak',H:'Climate Reserve'});assert(!Dex.getAbilityEffects('climatereserve').has('forecast'));});
- it('exports selected balance numbers and exceptions',()=>{assert.equal(Dex.species.get('delibird').baseStats.spe,116);assert.match(Dex.abilities.get('rimeknuckle').desc,/20% chance.*40%/);assert.match(Dex.abilities.get('perishbody').desc,/Cursola and its forms never shorten/);assert.match(Dex.abilities.get('verdanthospitality').desc,/Natural Cure/);});
+ it('exports selected balance numbers and exceptions',()=>{assert.equal(Dex.species.get('delibird').baseStats.spe,95);assert.match(Dex.abilities.get('rimeknuckle').desc,/20% chance.*40%/);assert.match(Dex.abilities.get('perishbody').desc,/Cursola and its forms never shorten/);assert.match(Dex.abilities.get('verdanthospitality').desc,/Natural Cure/);});
 });

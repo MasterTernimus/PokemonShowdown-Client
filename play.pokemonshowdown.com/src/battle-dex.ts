@@ -86749,8 +86749,8 @@ for (const [id, update] of Object.entries({
 			"atk": 105,
 			"def": 65,
 			"spa": 100,
-			"spd": 65,
-			"spe": 100,
+			"spd": 75,
+			"spe": 90,
 		},
 		"types": [
 			"Dark",
@@ -86767,11 +86767,11 @@ for (const [id, update] of Object.entries({
 		},
 		"baseStats": {
 			"hp": 65,
-			"atk": 120,
+			"atk": 125,
 			"def": 65,
 			"spa": 160,
 			"spd": 65,
-			"spe": 125,
+			"spe": 120,
 		},
 		"types": [
 			"Dark",
@@ -87400,10 +87400,10 @@ for (const [id, update] of Object.entries({
 		"baseStats": {
 			"hp": 85,
 			"atk": 110,
-			"def": 110,
-			"spa": 110,
-			"spd": 105,
-			"spe": 100,
+			"def": 115,
+			"spa": 115,
+			"spd": 110,
+			"spe": 85,
 		},
 		"types": [
 			"Dragon",
@@ -88551,7 +88551,7 @@ for (const [id, update] of Object.entries({
 			"def": 120,
 			"spa": 30,
 			"spd": 105,
-			"spe": 55,
+			"spe": 50,
 		},
 		"types": [
 			"Rock",
@@ -89048,9 +89048,9 @@ for (const [id, update] of Object.entries({
 			"hp": 75,
 			"atk": 120,
 			"def": 75,
-			"spa": 83,
+			"spa": 93,
 			"spd": 71,
-			"spe": 85,
+			"spe": 75,
 		},
 		"types": [
 			"Ghost",
@@ -89069,9 +89069,9 @@ for (const [id, update] of Object.entries({
 			"hp": 75,
 			"atk": 165,
 			"def": 93,
-			"spa": 93,
+			"spa": 98,
 			"spd": 90,
-			"spe": 93,
+			"spe": 88,
 		},
 		"types": [
 			"Ghost",
@@ -89402,7 +89402,7 @@ for (const [id, update] of Object.entries({
 			"def": 86,
 			"spa": 70,
 			"spd": 83,
-			"spe": 61,
+			"spe": 56,
 		},
 		"types": [
 			"Ice",
@@ -89425,7 +89425,7 @@ for (const [id, update] of Object.entries({
 			"def": 75,
 			"spa": 115,
 			"spd": 75,
-			"spe": 105,
+			"spe": 90,
 		},
 		"types": [
 			"Psychic",
@@ -89581,7 +89581,7 @@ for (const [id, update] of Object.entries({
 			"def": 98,
 			"spa": 99,
 			"spd": 100,
-			"spe": 70,
+			"spe": 60,
 		},
 		"types": [
 			"Grass",
@@ -89989,7 +89989,7 @@ for (const [id, update] of Object.entries({
 			"def": 85,
 			"spa": 88,
 			"spd": 85,
-			"spe": 94,
+			"spe": 89,
 		},
 		"types": [
 			"Flying",
@@ -90181,7 +90181,7 @@ for (const [id, update] of Object.entries({
 			"def": 80,
 			"spa": 123,
 			"spd": 80,
-			"spe": 80,
+			"spe": 75,
 		},
 		"types": [
 			"Psychic",
@@ -90599,11 +90599,11 @@ for (const [id, update] of Object.entries({
 		},
 		"baseStats": {
 			"hp": 75,
-			"atk": 38,
+			"atk": 48,
 			"def": 71,
 			"spa": 108,
 			"spd": 93,
-			"spe": 90,
+			"spe": 80,
 		},
 		"types": [
 			"Bug",
@@ -90624,7 +90624,7 @@ for (const [id, update] of Object.entries({
 			"def": 71,
 			"spa": 108,
 			"spd": 93,
-			"spe": 90,
+			"spe": 80,
 		},
 		"types": [
 			"Bug",
@@ -90712,7 +90712,7 @@ for (const [id, update] of Object.entries({
 			"def": 66,
 			"spa": 115,
 			"spd": 67,
-			"spe": 71,
+			"spe": 66,
 		},
 		"types": [
 			"Grass",
@@ -90735,7 +90735,7 @@ for (const [id, update] of Object.entries({
 			"def": 66,
 			"spa": 115,
 			"spd": 67,
-			"spe": 71,
+			"spe": 66,
 		},
 		"types": [
 			"Grass",
@@ -90992,7 +90992,7 @@ for (const [id, update] of Object.entries({
 			"def": 84,
 			"spa": 90,
 			"spd": 75,
-			"spe": 67,
+			"spe": 57,
 		},
 		"types": [
 			"Grass",
@@ -91721,7 +91721,7 @@ for (const [id, update] of Object.entries({
 			"def": 60,
 			"spa": 105,
 			"spd": 65,
-			"spe": 110,
+			"spe": 105,
 		},
 		"types": [
 			"Normal",
@@ -91767,7 +91767,7 @@ for (const [id, update] of Object.entries({
 			"def": 74,
 			"spa": 99,
 			"spd": 117,
-			"spe": 95,
+			"spe": 90,
 		},
 		"types": [
 			"Grass",
@@ -92410,11 +92410,11 @@ for (const [id, update] of Object.entries({
 		},
 		"baseStats": {
 			"hp": 100,
-			"atk": 80,
+			"atk": 85,
 			"def": 95,
 			"spa": 135,
 			"spd": 110,
-			"spe": 88,
+			"spe": 83,
 		},
 		"types": [
 			"Fairy",
@@ -93552,7 +93552,7 @@ for (const [id, update] of Object.entries({
 			"def": 57,
 			"spa": 145,
 			"spd": 130,
-			"spe": 50,
+			"spe": 40,
 		},
 		"types": [
 			"Ghost",
@@ -93864,7 +93864,7 @@ for (const [id, update] of Object.entries({
 			"def": 80,
 			"spa": 85,
 			"spd": 90,
-			"spe": 85,
+			"spe": 80,
 		},
 		"types": [
 			"Grass",
@@ -93887,7 +93887,7 @@ for (const [id, update] of Object.entries({
 			"def": 80,
 			"spa": 85,
 			"spd": 90,
-			"spe": 85,
+			"spe": 80,
 		},
 		"types": [
 			"Grass",
@@ -93910,7 +93910,7 @@ for (const [id, update] of Object.entries({
 			"def": 80,
 			"spa": 80,
 			"spd": 85,
-			"spe": 80,
+			"spe": 70,
 		},
 		"types": [
 			"Grass",
@@ -93933,7 +93933,7 @@ for (const [id, update] of Object.entries({
 			"def": 80,
 			"spa": 80,
 			"spd": 85,
-			"spe": 80,
+			"spe": 70,
 		},
 		"types": [
 			"Grass",
@@ -94087,7 +94087,7 @@ for (const [id, update] of Object.entries({
 			"def": 75,
 			"spa": 100,
 			"spd": 100,
-			"spe": 115,
+			"spe": 105,
 		},
 		"types": [
 			"Normal",
@@ -94107,12 +94107,12 @@ for (const [id, update] of Object.entries({
 			"E": "Frozen Promise",
 		},
 		"baseStats": {
-			"hp": 75,
-			"atk": 114,
-			"def": 70,
-			"spa": 35,
-			"spd": 80,
-			"spe": 116,
+			"hp": 70,
+			"atk": 90,
+			"def": 65,
+			"spa": 70,
+			"spd": 75,
+			"spe": 95,
 		},
 		"types": [
 			"Ice",
@@ -94292,7 +94292,7 @@ for (const [id, update] of Object.entries({
 			"def": 60,
 			"spa": 83,
 			"spd": 60,
-			"spe": 70,
+			"spe": 65,
 		},
 		"types": [
 			"Water",
@@ -95314,9 +95314,9 @@ for (const [id, update] of Object.entries({
 			"hp": 96,
 			"atk": 124,
 			"def": 98,
-			"spa": 60,
+			"spa": 65,
 			"spd": 90,
-			"spe": 62,
+			"spe": 57,
 		},
 		"types": [
 			"Dragon",
@@ -95709,7 +95709,7 @@ for (const [id, update] of Object.entries({
 			"def": 85,
 			"spa": 75,
 			"spd": 115,
-			"spe": 80,
+			"spe": 75,
 		},
 		"types": [
 			"Bug",
@@ -95835,7 +95835,7 @@ for (const [id, update] of Object.entries({
 			"def": 70,
 			"spa": 65,
 			"spd": 85,
-			"spe": 75,
+			"spe": 65,
 		},
 		"types": [
 			"Normal",
@@ -96844,7 +96844,7 @@ for (const [id, update] of Object.entries({
 			"def": 65,
 			"spa": 58,
 			"spd": 72,
-			"spe": 80,
+			"spe": 70,
 		},
 		"types": [
 			"Normal",
@@ -96927,7 +96927,7 @@ for (const [id, update] of Object.entries({
 			"def": 70,
 			"spa": 61,
 			"spd": 69,
-			"spe": 120,
+			"spe": 110,
 		},
 		"types": [
 			"Normal",
@@ -97235,7 +97235,7 @@ for (const [id, update] of Object.entries({
 			"def": 80,
 			"spa": 75,
 			"spd": 70,
-			"spe": 105,
+			"spe": 100,
 		},
 		"types": [
 			"Flying",
@@ -97258,7 +97258,7 @@ for (const [id, update] of Object.entries({
 			"def": 80,
 			"spa": 95,
 			"spd": 60,
-			"spe": 90,
+			"spe": 80,
 		},
 		"types": [
 			"Grass",
@@ -97279,7 +97279,7 @@ for (const [id, update] of Object.entries({
 			"def": 85,
 			"spa": 95,
 			"spd": 60,
-			"spe": 90,
+			"spe": 80,
 		},
 		"types": [
 			"Grass",
@@ -97886,11 +97886,11 @@ for (const [id, update] of Object.entries({
 		},
 		"baseStats": {
 			"hp": 70,
-			"atk": 80,
+			"atk": 85,
 			"def": 80,
 			"spa": 140,
 			"spd": 100,
-			"spe": 130,
+			"spe": 125,
 		},
 		"types": [
 			"Ice",
@@ -97914,7 +97914,7 @@ for (const [id, update] of Object.entries({
 			"def": 65,
 			"spa": 130,
 			"spd": 100,
-			"spe": 75,
+			"spe": 70,
 		},
 		"types": [
 			"Ice",
@@ -97956,7 +97956,7 @@ for (const [id, update] of Object.entries({
 			"def": 75,
 			"spa": 65,
 			"spd": 90,
-			"spe": 112,
+			"spe": 107,
 		},
 		"types": [
 			"Normal",
@@ -98185,7 +98185,7 @@ for (const [id, update] of Object.entries({
 			"def": 70,
 			"spa": 45,
 			"spd": 75,
-			"spe": 105,
+			"spe": 100,
 		},
 		"types": [
 			"Normal",
@@ -98206,7 +98206,7 @@ for (const [id, update] of Object.entries({
 			"def": 85,
 			"spa": 60,
 			"spd": 75,
-			"spe": 92,
+			"spe": 87,
 		},
 		"types": [
 			"Dragon",
@@ -99192,8 +99192,8 @@ for (const [id, update] of Object.entries({
 			"atk": 80,
 			"def": 85,
 			"spa": 80,
-			"spd": 85,
-			"spe": 90,
+			"spd": 90,
+			"spe": 85,
 		},
 		"types": [
 			"Ice",
@@ -99630,7 +99630,7 @@ for (const [id, update] of Object.entries({
 			"def": 130,
 			"spa": 55,
 			"spd": 65,
-			"spe": 62,
+			"spe": 57,
 		},
 		"types": [
 			"Rock",
@@ -99653,7 +99653,7 @@ for (const [id, update] of Object.entries({
 			"def": 130,
 			"spa": 55,
 			"spd": 65,
-			"spe": 62,
+			"spe": 57,
 		},
 		"types": [
 			"Rock",
@@ -100242,7 +100242,7 @@ for (const [id, update] of Object.entries({
 			"def": 85,
 			"spa": 40,
 			"spd": 90,
-			"spe": 82,
+			"spe": 67,
 		},
 		"types": [
 			"Fighting",
@@ -100673,7 +100673,7 @@ for (const [id, update] of Object.entries({
 			"def": 45,
 			"spa": 85,
 			"spd": 65,
-			"spe": 105,
+			"spe": 100,
 		},
 		"types": [
 			"Grass",
@@ -100970,7 +100970,7 @@ for (const [id, update] of Object.entries({
 			"def": 100,
 			"spa": 65,
 			"spd": 85,
-			"spe": 75,
+			"spe": 70,
 		},
 		"types": [
 			"Dragon",
@@ -101508,7 +101508,7 @@ for (const [id, update] of Object.entries({
 			"def": 70,
 			"spa": 39,
 			"spd": 110,
-			"spe": 104,
+			"spe": 99,
 		},
 		"types": [
 			"Fighting",
@@ -101557,7 +101557,7 @@ for (const [id, update] of Object.entries({
 			"def": 72,
 			"spa": 71,
 			"spd": 72,
-			"spe": 90,
+			"spe": 85,
 		},
 		"types": [
 			"Dark",
@@ -101730,7 +101730,7 @@ for (const [id, update] of Object.entries({
 			"def": 60,
 			"spa": 115,
 			"spd": 85,
-			"spe": 100,
+			"spe": 95,
 		},
 		"types": [
 			"Dark",
@@ -101751,7 +101751,7 @@ for (const [id, update] of Object.entries({
 			"def": 100,
 			"spa": 145,
 			"spd": 95,
-			"spe": 120,
+			"spe": 115,
 		},
 		"types": [
 			"Dark",
@@ -101775,7 +101775,7 @@ for (const [id, update] of Object.entries({
 			"def": 60,
 			"spa": 115,
 			"spd": 85,
-			"spe": 100,
+			"spe": 95,
 		},
 		"types": [
 			"Dark",
@@ -101796,7 +101796,7 @@ for (const [id, update] of Object.entries({
 			"def": 100,
 			"spa": 145,
 			"spd": 95,
-			"spe": 120,
+			"spe": 115,
 		},
 		"types": [
 			"Dark",
@@ -101886,7 +101886,7 @@ for (const [id, update] of Object.entries({
 			"def": 110,
 			"spa": 120,
 			"spd": 85,
-			"spe": 54,
+			"spe": 49,
 		},
 		"types": [
 			"Grass",
@@ -102017,7 +102017,7 @@ for (const [id, update] of Object.entries({
 			"def": 75,
 			"spa": 90,
 			"spd": 85,
-			"spe": 105,
+			"spe": 95,
 		},
 		"types": [
 			"Bug",
@@ -102823,7 +102823,7 @@ for (const [id, update] of Object.entries({
 			"def": 120,
 			"spa": 40,
 			"spd": 90,
-			"spe": 90,
+			"spe": 85,
 		},
 		"types": [
 			"Rock",
@@ -102971,7 +102971,7 @@ for (const [id, update] of Object.entries({
 			"def": 85,
 			"spa": 50,
 			"spd": 125,
-			"spe": 50,
+			"spe": 45,
 		},
 		"types": [
 			"Normal",
@@ -103107,7 +103107,7 @@ for (const [id, update] of Object.entries({
 			"def": 90,
 			"spa": 105,
 			"spd": 90,
-			"spe": 95,
+			"spe": 90,
 		},
 		"types": [
 			"Water",
@@ -103517,7 +103517,7 @@ for (const [id, update] of Object.entries({
 			"def": 75,
 			"spa": 80,
 			"spd": 75,
-			"spe": 80,
+			"spe": 75,
 		},
 		"types": [
 			"Bug",
@@ -104168,11 +104168,11 @@ for (const [id, update] of Object.entries({
 		},
 		"baseStats": {
 			"hp": 85,
-			"atk": 45,
+			"atk": 50,
 			"def": 50,
 			"spa": 55,
 			"spd": 110,
-			"spe": 95,
+			"spe": 90,
 		},
 		"types": [
 			"Bug",
@@ -104728,7 +104728,7 @@ for (const [id, update] of Object.entries({
 			"def": 70,
 			"spa": 100,
 			"spd": 100,
-			"spe": 80,
+			"spe": 75,
 		},
 		"types": [
 			"Water",
@@ -104885,7 +104885,7 @@ for (const [id, update] of Object.entries({
 			"def": 90,
 			"spa": 80,
 			"spd": 90,
-			"spe": 71,
+			"spe": 61,
 		},
 		"types": [
 			"Grass",
@@ -104967,9 +104967,9 @@ for (const [id, update] of Object.entries({
 			"hp": 85,
 			"atk": 125,
 			"def": 85,
-			"spa": 65,
+			"spa": 75,
 			"spd": 85,
-			"spe": 90,
+			"spe": 80,
 		},
 		"types": [
 			"Electric",
@@ -105059,7 +105059,7 @@ for (const [id, update] of Object.entries({
 			"def": 78,
 			"spa": 40,
 			"spd": 80,
-			"spe": 97,
+			"spe": 92,
 		},
 		"types": [
 			"Rock",
@@ -105105,7 +105105,7 @@ for (const [id, update] of Object.entries({
 			"def": 89,
 			"spa": 69,
 			"spd": 85,
-			"spe": 68,
+			"spe": 63,
 		},
 		"types": [
 			"Fighting",
@@ -105128,7 +105128,7 @@ for (const [id, update] of Object.entries({
 			"def": 89,
 			"spa": 69,
 			"spd": 85,
-			"spe": 68,
+			"spe": 63,
 		},
 		"types": [
 			"Fighting",
@@ -105149,7 +105149,7 @@ for (const [id, update] of Object.entries({
 			"def": 90,
 			"spa": 70,
 			"spd": 85,
-			"spe": 75,
+			"spe": 65,
 		},
 		"types": [
 			"Fighting",
@@ -105170,7 +105170,7 @@ for (const [id, update] of Object.entries({
 			"def": 90,
 			"spa": 70,
 			"spd": 85,
-			"spe": 75,
+			"spe": 65,
 		},
 		"types": [
 			"Fighting",
@@ -105474,7 +105474,7 @@ for (const [id, update] of Object.entries({
 			"def": 95,
 			"spa": 120,
 			"spd": 70,
-			"spe": 85,
+			"spe": 80,
 		},
 		"types": [
 			"Electric",
@@ -105883,7 +105883,7 @@ for (const [id, update] of Object.entries({
 			"def": 110,
 			"spa": 50,
 			"spd": 80,
-			"spe": 60,
+			"spe": 55,
 		},
 		"types": [
 			"Ground",
@@ -105906,7 +105906,7 @@ for (const [id, update] of Object.entries({
 			"def": 110,
 			"spa": 50,
 			"spd": 80,
-			"spe": 60,
+			"spe": 55,
 		},
 		"types": [
 			"Fire",
@@ -106010,7 +106010,7 @@ for (const [id, update] of Object.entries({
 			"def": 72,
 			"spa": 104,
 			"spd": 89,
-			"spe": 92,
+			"spe": 87,
 		},
 		"types": [
 			"Bug",
@@ -106142,9 +106142,9 @@ for (const [id, update] of Object.entries({
 			"hp": 75,
 			"atk": 100,
 			"def": 95,
-			"spa": 85,
+			"spa": 90,
 			"spd": 85,
-			"spe": 110,
+			"spe": 105,
 		},
 		"types": [
 			"Fighting",
@@ -106715,9 +106715,9 @@ for (const [id, update] of Object.entries({
 			"hp": 106,
 			"atk": 195,
 			"def": 130,
-			"spa": 99,
+			"spa": 109,
 			"spd": 100,
-			"spe": 150,
+			"spe": 140,
 		},
 		"types": [
 			"Psychic",
@@ -106734,11 +106734,11 @@ for (const [id, update] of Object.entries({
 		},
 		"baseStats": {
 			"hp": 106,
-			"atk": 90,
+			"atk": 95,
 			"def": 100,
 			"spa": 199,
 			"spd": 130,
-			"spe": 155,
+			"spe": 150,
 		},
 		"types": [
 			"Psychic",
@@ -106844,9 +106844,9 @@ for (const [id, update] of Object.entries({
 			"hp": 85,
 			"atk": 105,
 			"def": 75,
-			"spa": 75,
+			"spa": 90,
 			"spd": 75,
-			"spe": 100,
+			"spe": 85,
 		},
 		"types": [
 			"Dark",
@@ -106869,9 +106869,9 @@ for (const [id, update] of Object.entries({
 			"hp": 85,
 			"atk": 105,
 			"def": 75,
-			"spa": 75,
+			"spa": 90,
 			"spd": 75,
-			"spe": 100,
+			"spe": 85,
 		},
 		"types": [
 			"Dark",
@@ -106894,9 +106894,9 @@ for (const [id, update] of Object.entries({
 			"hp": 85,
 			"atk": 105,
 			"def": 75,
-			"spa": 75,
+			"spa": 90,
 			"spd": 75,
-			"spe": 100,
+			"spe": 85,
 		},
 		"types": [
 			"Dark",
@@ -107714,7 +107714,7 @@ for (const [id, update] of Object.entries({
 			"def": 65,
 			"spa": 70,
 			"spd": 65,
-			"spe": 107,
+			"spe": 102,
 		},
 		"types": [
 			"Electric",
@@ -107735,7 +107735,7 @@ for (const [id, update] of Object.entries({
 			"def": 65,
 			"spa": 70,
 			"spd": 65,
-			"spe": 107,
+			"spe": 102,
 		},
 		"types": [
 			"Electric",
@@ -107758,7 +107758,7 @@ for (const [id, update] of Object.entries({
 			"def": 60,
 			"spa": 120,
 			"spd": 60,
-			"spe": 110,
+			"spe": 95,
 		},
 		"types": [
 			"Bug",
@@ -108079,7 +108079,7 @@ for (const [id, update] of Object.entries({
 			"def": 52,
 			"spa": 85,
 			"spd": 52,
-			"spe": 101,
+			"spe": 96,
 		},
 		"types": [
 			"Dark",
@@ -109215,7 +109215,7 @@ for (const [id, update] of Object.entries({
 			"def": 130,
 			"spa": 125,
 			"spd": 90,
-			"spe": 70,
+			"spe": 65,
 		},
 		"types": [
 			"Rock",
@@ -109743,7 +109743,7 @@ for (const [id, update] of Object.entries({
 			"def": 76,
 			"spa": 69,
 			"spd": 69,
-			"spe": 70,
+			"spe": 65,
 		},
 		"types": [
 			"Fighting",
@@ -110013,7 +110013,7 @@ for (const [id, update] of Object.entries({
 			"def": 70,
 			"spa": 70,
 			"spd": 60,
-			"spe": 115,
+			"spe": 110,
 		},
 		"types": [
 			"Electric",
@@ -110126,7 +110126,7 @@ for (const [id, update] of Object.entries({
 			"def": 65,
 			"spa": 115,
 			"spd": 65,
-			"spe": 125,
+			"spe": 120,
 		},
 		"types": [
 			"Normal",
@@ -111955,7 +111955,7 @@ for (const [id, update] of Object.entries({
 			"def": 90,
 			"spa": 65,
 			"spd": 85,
-			"spe": 70,
+			"spe": 65,
 		},
 		"types": [
 			"Rock",
@@ -112043,7 +112043,7 @@ for (const [id, update] of Object.entries({
 			"def": 72,
 			"spa": 109,
 			"spd": 66,
-			"spe": 116,
+			"spe": 106,
 		},
 		"types": [
 			"Fire",
@@ -112064,14 +112064,14 @@ for (const [id, update] of Object.entries({
 			"def": 92,
 			"spa": 129,
 			"spd": 86,
-			"spe": 136,
+			"spe": 126,
 		},
 		"types": [
 			"Fire",
 			"Normal",
 		],
 		"passives": [
-			"flamebody",
+			"firemane",
 		],
 		"replaceAbilities": true,
 	},
@@ -112109,7 +112109,7 @@ for (const [id, update] of Object.entries({
 			"def": 95,
 			"spa": 75,
 			"spd": 95,
-			"spe": 45,
+			"spe": 40,
 		},
 		"types": [
 			"Water",
@@ -112296,7 +112296,7 @@ for (const [id, update] of Object.entries({
 			"def": 90,
 			"spa": 115,
 			"spd": 100,
-			"spe": 58,
+			"spe": 53,
 		},
 		"types": [
 			"Bug",
@@ -112342,7 +112342,7 @@ for (const [id, update] of Object.entries({
 			"def": 55,
 			"spa": 90,
 			"spd": 80,
-			"spe": 120,
+			"spe": 115,
 		},
 		"types": [
 			"Electric",
@@ -112364,7 +112364,7 @@ for (const [id, update] of Object.entries({
 			"def": 50,
 			"spa": 95,
 			"spd": 85,
-			"spe": 120,
+			"spe": 115,
 		},
 		"types": [
 			"Electric",
@@ -112385,7 +112385,7 @@ for (const [id, update] of Object.entries({
 			"def": 95,
 			"spa": 85,
 			"spd": 95,
-			"spe": 120,
+			"spe": 115,
 		},
 		"types": [
 			"Electric",
@@ -112405,7 +112405,7 @@ for (const [id, update] of Object.entries({
 			"def": 55,
 			"spa": 160,
 			"spd": 80,
-			"spe": 140,
+			"spe": 135,
 		},
 		"types": [
 			"Electric",
@@ -112526,7 +112526,7 @@ for (const [id, update] of Object.entries({
 			"def": 80,
 			"spa": 50,
 			"spd": 75,
-			"spe": 83,
+			"spe": 73,
 		},
 		"types": [
 			"Rock",
@@ -113090,7 +113090,7 @@ for (const [id, update] of Object.entries({
 			"def": 127,
 			"spa": 45,
 			"spd": 58,
-			"spe": 50,
+			"spe": 45,
 		},
 		"types": [
 			"Ground",
@@ -114082,7 +114082,7 @@ for (const [id, update] of Object.entries({
 			"def": 120,
 			"spa": 45,
 			"spd": 65,
-			"spe": 80,
+			"spe": 75,
 		},
 		"types": [
 			"Ground",
@@ -114106,7 +114106,7 @@ for (const [id, update] of Object.entries({
 			"def": 120,
 			"spa": 45,
 			"spd": 65,
-			"spe": 80,
+			"spe": 75,
 		},
 		"types": [
 			"Ice",
@@ -114130,7 +114130,7 @@ for (const [id, update] of Object.entries({
 			"def": 120,
 			"spa": 45,
 			"spd": 65,
-			"spe": 80,
+			"spe": 75,
 		},
 		"types": [
 			"Ground",
@@ -114154,7 +114154,7 @@ for (const [id, update] of Object.entries({
 			"def": 120,
 			"spa": 45,
 			"spd": 65,
-			"spe": 80,
+			"spe": 75,
 		},
 		"types": [
 			"Ground",
@@ -114791,7 +114791,7 @@ for (const [id, update] of Object.entries({
 			"def": 70,
 			"spa": 65,
 			"spd": 85,
-			"spe": 78,
+			"spe": 73,
 		},
 		"types": [
 			"Water",
@@ -115005,7 +115005,7 @@ for (const [id, update] of Object.entries({
 			"def": 74,
 			"spa": 100,
 			"spd": 68,
-			"spe": 84,
+			"spe": 79,
 		},
 		"types": [
 			"Poison",
@@ -115089,9 +115089,9 @@ for (const [id, update] of Object.entries({
 			"hp": 70,
 			"atk": 150,
 			"def": 70,
-			"spa": 110,
+			"spa": 115,
 			"spd": 65,
-			"spe": 120,
+			"spe": 115,
 		},
 		"types": [
 			"Water",
@@ -118030,11 +118030,11 @@ for (const [id, update] of Object.entries({
 		},
 		"baseStats": {
 			"hp": 90,
-			"atk": 60,
+			"atk": 65,
 			"def": 70,
 			"spa": 120,
 			"spd": 85,
-			"spe": 45,
+			"spe": 40,
 		},
 		"types": [
 			"Grass",
@@ -118220,9 +118220,9 @@ for (const [id, update] of Object.entries({
 			"hp": 100,
 			"atk": 150,
 			"def": 120,
-			"spa": 65,
+			"spa": 70,
 			"spd": 120,
-			"spe": 80,
+			"spe": 75,
 		},
 		"types": [
 			"Water",
@@ -119130,7 +119130,7 @@ for (const [id, update] of Object.entries({
 			"def": 63,
 			"spa": 99,
 			"spd": 92,
-			"spe": 113,
+			"spe": 103,
 		},
 		"types": [
 			"Normal",
@@ -119515,7 +119515,7 @@ for (const [id, update] of Object.entries({
 			"def": 85,
 			"spa": 80,
 			"spd": 105,
-			"spe": 50,
+			"spe": 45,
 		},
 		"types": [
 			"Fairy",
@@ -119660,9 +119660,9 @@ for (const [id, update] of Object.entries({
 			"hp": 95,
 			"atk": 109,
 			"def": 105,
-			"spa": 75,
+			"spa": 80,
 			"spd": 85,
-			"spe": 66,
+			"spe": 61,
 		},
 		"types": [
 			"Grass",
@@ -120096,7 +120096,7 @@ for (const [id, update] of Object.entries({
 			"def": 90,
 			"spa": 65,
 			"spd": 92,
-			"spe": 68,
+			"spe": 63,
 		},
 		"types": [
 			"Ghost",
@@ -120119,7 +120119,7 @@ for (const [id, update] of Object.entries({
 			"def": 90,
 			"spa": 75,
 			"spd": 90,
-			"spe": 70,
+			"spe": 65,
 		},
 		"types": [
 			"Grass",
@@ -120185,7 +120185,7 @@ for (const [id, update] of Object.entries({
 			"def": 100,
 			"spa": 72,
 			"spd": 100,
-			"spe": 90,
+			"spe": 85,
 		},
 		"types": [
 			"Grass",
@@ -120208,7 +120208,7 @@ for (const [id, update] of Object.entries({
 			"def": 100,
 			"spa": 72,
 			"spd": 100,
-			"spe": 90,
+			"spe": 85,
 		},
 		"types": [
 			"Grass",
@@ -120735,7 +120735,7 @@ for (const [id, update] of Object.entries({
 			"def": 80,
 			"spa": 40,
 			"spd": 80,
-			"spe": 70,
+			"spe": 65,
 		},
 		"types": [
 			"Normal",
@@ -120904,7 +120904,7 @@ for (const [id, update] of Object.entries({
 			"def": 85,
 			"spa": 110,
 			"spd": 95,
-			"spe": 95,
+			"spe": 90,
 		},
 		"types": [
 			"Ice",
@@ -121075,7 +121075,7 @@ for (const [id, update] of Object.entries({
 			"def": 70,
 			"spa": 110,
 			"spd": 85,
-			"spe": 100,
+			"spe": 95,
 		},
 		"types": [
 			"Poison",
@@ -121272,8 +121272,8 @@ for (const [id, update] of Object.entries({
 			"atk": 135,
 			"def": 85,
 			"spa": 135,
-			"spd": 95,
-			"spe": 90,
+			"spd": 105,
+			"spe": 80,
 		},
 		"types": [
 			"Grass",
@@ -121866,7 +121866,7 @@ for (const [id, update] of Object.entries({
 			"def": 85,
 			"spa": 90,
 			"spd": 85,
-			"spe": 115,
+			"spe": 100,
 		},
 		"types": [
 			"Bug",
@@ -122252,7 +122252,7 @@ for (const [id, update] of Object.entries({
 			"def": 85,
 			"spa": 55,
 			"spd": 85,
-			"spe": 95,
+			"spe": 90,
 		},
 		"types": [
 			"Normal",
@@ -122620,7 +122620,7 @@ for (const [id, update] of Object.entries({
 			"def": 130,
 			"spa": 135,
 			"spd": 130,
-			"spe": 60,
+			"spe": 45,
 		},
 		"types": [
 			"Water",
@@ -122660,7 +122660,7 @@ for (const [id, update] of Object.entries({
 			"def": 130,
 			"spa": 135,
 			"spd": 130,
-			"spe": 60,
+			"spe": 45,
 		},
 		"types": [
 			"Ghost",
@@ -123645,7 +123645,7 @@ for (const [id, update] of Object.entries({
 			"def": 85,
 			"spa": 65,
 			"spd": 85,
-			"spe": 68,
+			"spe": 63,
 		},
 		"types": [
 			"Dark",
@@ -127582,8 +127582,8 @@ Object.assign(CUSTOM_ABILITY_UPDATES, {
 		"name": "Dawn Herald",
 		"num": 11253,
 		"gen": 9,
-		"desc": "On entry, summons sun for 5 turns (8 with Heat Rock). Fire or Bug hits charge Daybreak. Rival weather fills both charges. Restore sun or heal 1/8 HP in sun. Blocked weather changes keep Daybreak ready.",
-		"shortDesc": "Drought. Fire or Bug hits charge Daybreak faster in rival weather to restore sun or heal in sun.",
+		"desc": "On entry, summons sun for 5 turns (8 with Heat Rock). Daybreak gains one charge per foe damaged by a Fire or Bug move. After two charges, the next qualifying hit triggers it. Restore sun or heal 1/8 HP in sun. Blocked weather changes keep Daybreak ready.",
+		"shortDesc": "Drought. Daybreak charges once per foe hit by Fire or Bug moves. Restores sun or heals in sun.",
 		"rating": 4,
 		"flags": {},
 		"isNonstandard": null,
@@ -128563,7 +128563,6 @@ const CUSTOM_ABILITY_DISPLAY_COMPONENTS: {[id: string]: string[]} = {
 		"stalwart",
 	],
 	"hellfireeclipse": [
-		"darkaura",
 		"agonyflame",
 		"worldinashes",
 	],
@@ -129344,7 +129343,7 @@ const CUSTOM_ABILITY_DISPLAY_COMPONENTS: {[id: string]: string[]} = {
 	"royalhive": [],
 	"royalsun": [
 		"supremeoverlord",
-		"drought",
+		"unnerve",
 	],
 	"tremor": [
 		"resonanceforce",
@@ -131849,7 +131848,7 @@ const CUSTOM_ABILITY_COMPONENT_EXCLUSIONS: {[id: string]: readonly string[]} = {
 	],
 	"royalsun": [
 		"flamebody",
-		"unnerve",
+		"drought",
 	],
 	"toxicrenewal": [
 		"regenerator",
@@ -132056,6 +132055,7 @@ const CUSTOM_ABILITY_COMPONENT_EXCLUSIONS: {[id: string]: readonly string[]} = {
 	"hellfireeclipse": [
 		"solarpower",
 		"flashfire",
+		"darkaura",
 	],
 	"venomarmor": [
 		"poisonheal",
@@ -132315,7 +132315,7 @@ const CUSTOM_SHARED_PASSIVE_COMPONENTS: {[id: string]: readonly string[]} = {
 		"auraguard",
 	],
 	"royalsun": [
-		"flamebody",
+		"firemane",
 	],
 	"inversion": [
 		"contrary",
@@ -132688,8 +132688,8 @@ const CUSTOM_SHARED_PASSIVE_DESCRIPTIONS: {[id: string]: {passive: string; desc:
 	},
 	"goldentalons": {
 		"passive": "stalwart",
-		"shortDesc": "Good as Gold + Sharpness. Razor Plume sets Spikes and heals 1/8 HP.",
-		"desc": "Sharpness and Good as Gold retain their full local field effects. Razor Plume Pressure: Steel, Flying or slicing attacks build once per foe damaged per move. Switching banks progress. The first heals 1/16 HP. After two charges the next qualifying hit releases the effect. Scatter one layer of Spikes on the target’s side and heal 1/8 HP even if Spikes are full.",
+		"shortDesc": "Good as Gold + Sharpness. Razor Plume sets Spikes.",
+		"desc": "Sharpness and Good as Gold retain their full local field effects. Razor Plume Pressure: Steel, Flying or slicing attacks build once per foe damaged per move. Switching banks progress. The first heals 1/16 HP. After two charges the next qualifying hit releases the effect. Scatter one layer of Spikes on the target’s side.",
 	},
 	"corrosivetouch": {
 		"passive": "technician",
@@ -132781,11 +132781,6 @@ const CUSTOM_SHARED_PASSIVE_DESCRIPTIONS: {[id: string]: {passive: string; desc:
 		"shortDesc": "Dual Wield, Technician and Inner Focus.",
 		"desc": "Has its paired attacks, Technician power and Inner Focus.",
 	},
-	"royalsun": {
-		"passive": "flamebody",
-		"shortDesc": "Drought + Supreme Overlord. Sunny Fire hits and Pride Roar charge team healing.",
-		"desc": "Summons sun for 5 turns, or 8 with Heat Rock. Each fainted ally adds 10% move power, capped at 5 after Free-for-All doubles the effective count, for at most 1.5x power. At 2 fallen allies, gains Infiltrator; at 4, flinch immunity; at 5, Magic Guard and a one-time +1 Attack and Sp. Atk. In sunlight, Fire attacks and Pride Roar advance the cycle once per foe damaged. The first heals the user by 1/16 max HP. The second readies High Noon. The next qualifying attack cures the user and its active allies of major status and restores 1/8 of their own max HP. Releasing High Noon with Pride Roar also lowers each damaged foe’s higher Attack or Sp. Atk by 1. Switching banks progress.",
-	},
 	"inversion": {
 		"passive": "contrary",
 		"shortDesc": "Sets Inverse Field; Infiltrator; Hypnosis bypasses accuracy. Contrary is separate.",
@@ -132845,6 +132840,11 @@ const CUSTOM_SHARED_PASSIVE_DESCRIPTIONS: {[id: string]: {passive: string; desc:
 		"passive": "intimidate",
 		"shortDesc": "Storm Power + Lightning Rod.",
 		"desc": "Rain multiplies Sp. Atk by 1.5 and costs 1/8 max HP at turn end. Redirects eligible Electric moves, including allied moves, and absorbs them for +1 Attack and Sp. Atk. Electric Terrain entry grants both boosts.",
+	},
+	"royalsun": {
+		"passive": "firemane",
+		"shortDesc": "Supreme Overlord + Unnerve. Fallen allies boost moves. Foes cannot use Berries or field seeds.",
+		"desc": "Unnerve blocks opposing Berries and field seeds. Each fainted ally adds 10% move power, up to 50%. Free-for-All counts each twice. At 2, gains Infiltrator. At 4, prevents flinching. At 5, gains Magic Guard and raises Attack and Sp. Atk once.",
 	},
 	"toxicrenewal": {
 		"passive": "regenerator",
@@ -133757,8 +133757,8 @@ Object.assign(CUSTOM_ABILITY_UPDATES, {
 		"name": "Armor Tail",
 		"num": 296,
 		"gen": 9,
-		"desc": "Protects its side from opposing priority moves. Takes 20% less attack damage; only the strongest ability/passive or Mist, Safeguard and Lucky Chant reduction applies. Fairy Tale entry still raises Defense and Sp. Def by 1.",
-		"shortDesc": "Blocks opposing priority moves for allies; takes 20% less attack damage.",
+		"desc": "Protects the team from opposing priority moves. On Fairy Tale entry, raises Defense and Sp. Def by 1.",
+		"shortDesc": "Protects the team from opposing priority moves.",
 		"rating": 2.5,
 		"flags": {
 			"breakable": 1,
@@ -133781,8 +133781,8 @@ Object.assign(CUSTOM_ABILITY_UPDATES, {
 		"name": "Ascendance",
 		"num": 10378,
 		"gen": 9,
-		"desc": "All damaging moves get the same-type attack bonus once, including ??? moves, and bypass type immunities. On Holy Field, its Attack and Special Attack are raised by 1 on entry. Eevee-Starter and Umbreon transform into Divineon on entry; Umbreon uses Umbreon-Perfect's appearance while retaining Umbreon's full movepool.",
-		"shortDesc": "All attacks gain STAB and bypass type immunities. Starter Eevee and Umbreon become Divineon.",
+		"desc": "All damaging moves get the same-type attack bonus once, including ??? moves, and bypass type immunities. On Holy Field, its Attack and Special Attack are raised by 2 on entry. Eevee-Starter and Umbreon transform into Divineon on entry; Umbreon uses Umbreon-Perfect's appearance while retaining Umbreon's full movepool.",
+		"shortDesc": "All attacks gain STAB and bypass type immunities. Holy entry gives +2 Attack and Sp. Atk.",
 		"rating": 5,
 		"flags": {
 			"breakable": 1,
@@ -135421,7 +135421,7 @@ Object.assign(CUSTOM_ABILITY_UPDATES, {
 		"name": "Corrosive Burn",
 		"num": 10406,
 		"gen": 9,
-		"desc": "Corrosion allows poisoning Poison/Steel types and Poison attacks to hit Steel; newly poisoned foes lose 1 Defense and Sp. Def stage, with field effects retained. Oblivious blocks and cures attraction/Taunt, blocks Captivate and prevents Intimidate. Fire damaging attacks deal 1.2x damage if the target is poisoned or badly poisoned when damage is calculated, once per hit. Fever Pressure: Fire or Poison attacks build once per foe damaged per move. Switching banks progress. The first heals 1/16 HP. After two charges the next qualifying hit releases the effect. Badly poison one healthy foe. Against a poisoned foe, block healing for 3 turns and recover 1/6 HP. Mutable Flesh: Once per entry, after surviving a super-effective enemy attack, cure status and recover 1/4 max HP. Further attacks of that type deal half damage to the user until it switches out. On Corrosive or Wasteland, also clear Defense and Sp. Def drops.",
+		"desc": "Corrosion allows poisoning Poison/Steel types and Poison attacks to hit Steel; newly poisoned foes lose 1 Defense and Sp. Def stage, with field effects retained. Oblivious blocks and cures attraction/Taunt, blocks Captivate and prevents Intimidate. Fire damaging attacks deal 1.2x damage if the target is poisoned or badly poisoned when damage is calculated, once per hit. Fever Pressure: Fire or Poison attacks build once per foe damaged per move. Switching banks progress. The first heals 1/16 HP. After two charges the next qualifying hit releases the effect. Badly poison one healthy foe. Against a poisoned foe, block healing for 3 turns and recover 1/8 HP. Mutable Flesh: Once per entry, after surviving a super-effective enemy attack, cure status and recover 1/4 max HP. Further attacks of that type deal half damage to the user until it switches out. On Corrosive or Wasteland, also clear Defense and Sp. Def drops.",
 		"shortDesc": "Corrosion + Venom Ignition + Mutable Flesh. Fever badly poisons or blocks healing and heals.",
 		"rating": 5,
 		"flags": {
@@ -135617,8 +135617,8 @@ Object.assign(CUSTOM_ABILITY_UPDATES, {
 		"name": "Crushing Venom",
 		"num": 11296,
 		"gen": 9,
-		"desc": "Strong Jaw gives biting moves 1.5x power. Once per entry, its first damaging bite against a foe applies two-turn Heal Block after HP damage. A hit absorbed by Substitute spends the use without affecting its holder; misses, protection and immunity do not spend it. Bug attacks also get STAB. Pincer Pressure: Dark, Poison, Bug or biting attacks build once per foe damaged per move. Switching banks progress. First charge cuts the next attack by 25%. After two charges the next qualifying hit releases the effect. Lower one surviving foe’s Defense and Speed by one stage each and recover 1/8 HP. U-turn heals the replacement instead. Signature move: Vise Crunch.",
-		"shortDesc": "Strong Jaw, Bug STAB, first-bite Heal Block. Pincer guards, then drops Def and Speed and heals 1/8.",
+		"desc": "Strong Jaw gives biting moves 1.5x power. Once per entry, its first damaging bite against a foe applies two-turn Heal Block after HP damage. A hit absorbed by Substitute spends the use without affecting its holder; misses, protection and immunity do not spend it. Bug attacks also get STAB. Pincer Pressure: Dark, Poison, Bug or biting attacks build once per foe damaged per move. Switching banks progress. First charge cuts the next attack by 25%. After two charges the next qualifying hit releases the effect. Lower one surviving foe’s Defense and Speed by one stage each. Signature move: Vise Crunch.",
+		"shortDesc": "Strong Jaw, Bug STAB, first-bite Heal Block. Pincer guards, then drops Def and Speed.",
 		"rating": 4,
 		"flags": {},
 		"isNonstandard": null,
@@ -135871,8 +135871,8 @@ Object.assign(CUSTOM_ABILITY_UPDATES, {
 		"name": "Dawn Herald",
 		"num": 11253,
 		"gen": 9,
-		"desc": "On entry, summons sun for 5 turns (8 with Heat Rock). Daybreak Pressure: Fire or Bug attacks build once per foe damaged per move. Switching banks progress. The first heals 1/16 HP. After two charges the next qualifying hit releases the effect. Rival weather fills both charges. Restore sun or heal 1/8 HP in sun. Blocked weather changes keep Daybreak ready.",
-		"shortDesc": "Drought. Fire or Bug hits charge Daybreak faster in rival weather to restore sun or heal in sun.",
+		"desc": "On entry, summons sun for 5 turns (8 with Heat Rock). Daybreak Pressure: Fire or Bug attacks build once per foe damaged per move. Switching banks progress. The first heals 1/16 HP. After two charges the next qualifying hit releases the effect. Restore sun or heal 1/8 HP in sun. Blocked weather changes keep Daybreak ready.",
+		"shortDesc": "Drought. Daybreak charges once per foe hit by Fire or Bug moves. Restores sun or heals in sun.",
 		"rating": 4,
 		"flags": {},
 		"isNonstandard": null,
@@ -135935,8 +135935,8 @@ Object.assign(CUSTOM_ABILITY_UPDATES, {
 		"name": "Deep Bore",
 		"num": 11350,
 		"gen": 9,
-		"desc": "Full Mold Breaker and Power Drill. Moves ignore bypassable opposing abilities. Drill and horn moves have 1.5x power, or 2x on Rocky, Mountain, Snowy Mountain, Cave and Volcanic, where they bypass protection at full damage. Once per entry, after a directly selected drill or horn move damages an opponent's HP and the holder survives, clears its side's entry hazards and its own Leech Seed and binding. Only spends the use when something is removed. Bedrock Pressure: Ground or Steel attacks build once per foe damaged per move. Switching banks progress. The first heals 1/16 HP. After two charges the next qualifying hit releases the effect. Set Reflect for 3 turns and lower one surviving foe’s Speed by one stage.",
-		"shortDesc": "Mold Breaker + Power Drill. Ground and Steel hits charge Reflect and a Speed drop.",
+		"desc": "Full Mold Breaker and Power Drill. Moves ignore bypassable opposing abilities. Drill and horn moves have 1.5x power, or 2x on Rocky, Mountain, Snowy Mountain, Cave and Volcanic, where they bypass protection at full damage. Once per entry, after a directly selected drill or horn move damages an opponent's HP and the holder survives, clears its side's entry hazards and its own Leech Seed and binding. Only spends the use when something is removed. Bedrock Pressure: Ground or Steel attacks build once per foe damaged per move. Switching banks progress. The first heals 1/16 HP. After two charges the next qualifying hit releases the effect. Set Reflect for 3 turns.",
+		"shortDesc": "Mold Breaker + Power Drill. Ground and Steel hits charge a 3-turn Reflect.",
 		"rating": 4,
 		"flags": {},
 		"isNonstandard": null,
@@ -136971,8 +136971,8 @@ Object.assign(CUSTOM_ABILITY_UPDATES, {
 		"name": "Eternal Flower",
 		"num": 276,
 		"gen": 9,
-		"desc": "Mold Breaker. Deals 2x damage to Pulse forms. Grass moves use 1.5x Attack and Sp. Atk. Each Flower Garden stage reduces attack damage by 4% for the holder and 2% for allies. Multiple holders do not stack. Opposing Mega, G-Max, Terastallized, Stellar and Ultra Beast Pokemon have their five non-HP stats reduced to 0.7x while it is active. Once per battle, fainting heals its immediate replacement by 25% of its max HP after entry hazards. A fainted, full-HP or heal-blocked replacement consumes the gift.",
-		"shortDesc": "Boosts Grass and damage to Pulse. Weakens gimmicks. Protects the team in Flower Garden.",
+		"desc": "Mold Breaker. Deals 2x damage to Pulse forms. Grass moves use 1.5x Attack and Sp. Atk. Resists Grass and Poison. Holy Field multiplies Attack and Sp. Atk by 1.5. Flower Garden neutralizes its weaknesses. Each Flower Garden stage reduces attack damage by 4% for the holder and 2% for allies. Multiple holders do not stack. Opposing Mega, G-Max, Terastallized, Stellar and Ultra Beast Pokemon have their five non-HP stats reduced to 0.7x while it is active. Once per battle, fainting heals its immediate replacement by 25% of its max HP after entry hazards. A fainted, full-HP or heal-blocked replacement consumes the gift.",
+		"shortDesc": "Resists Grass and Poison. No weaknesses in Flower Garden. Stronger on Holy Field.",
 		"rating": 3.5,
 		"flags": {},
 		"isNonstandard": null,
@@ -137936,8 +137936,8 @@ Object.assign(CUSTOM_ABILITY_UPDATES, {
 		"name": "Golden Talons",
 		"num": 10368,
 		"gen": 9,
-		"desc": "Moves cannot be redirected. On New World, Starlight Arena, Fairy Tale and Chessboard entry, gains +1 Sp. Atk. It is immune to Status moves. Slicing moves have 1.5x power, except on Cold Eclipse. Razor Plume Pressure: Steel, Flying or slicing attacks build once per foe damaged per move. Switching banks progress. The first heals 1/16 HP. After two charges the next qualifying hit releases the effect. Scatter one layer of Spikes on the target’s side and heal 1/8 HP even if Spikes are full.",
-		"shortDesc": "Good as Gold + Sharpness. Razor Plume sets Spikes and heals 1/8 HP.",
+		"desc": "Moves cannot be redirected. On New World, Starlight Arena, Fairy Tale and Chessboard entry, gains +1 Sp. Atk. It is immune to Status moves. Slicing moves have 1.5x power, except on Cold Eclipse. Razor Plume Pressure: Steel, Flying or slicing attacks build once per foe damaged per move. Switching banks progress. The first heals 1/16 HP. After two charges the next qualifying hit releases the effect. Scatter one layer of Spikes on the target’s side.",
+		"shortDesc": "Good as Gold + Sharpness. Razor Plume sets Spikes.",
 		"rating": 5,
 		"flags": {
 			"breakable": 1,
@@ -138483,8 +138483,8 @@ Object.assign(CUSTOM_ABILITY_UPDATES, {
 		"name": "Hellfire Eclipse",
 		"num": 10100,
 		"gen": 9,
-		"desc": "Dark Aura + Agony Flame + World in Ashes. Sun speeds up Obsession. Fire and Dark hits block healing for 2 turns and can burn. Sun gives 1 extra Obsession on your first hit each turn. Void also gets this on New World. Fallen Smile shares 6 Obsession across different roles. Great Fire gives the group +20% damage for 4 turns.",
-		"shortDesc": "Dark Aura + Agony Flame + World in Ashes. Sun speeds up Obsession.",
+		"desc": "Agony Flame + World in Ashes. Sun speeds up Obsession. Fire and Dark hits block healing for 2 turns and can burn. Sun gives 1 extra Obsession on your first hit each turn. Void also gets this on New World. Fallen Smile shares 6 Obsession across different roles. Great Fire gives the group +20% damage for 4 turns.",
+		"shortDesc": "Agony Flame + World in Ashes. Sun speeds up Obsession.",
 		"rating": 4.5,
 		"flags": {},
 		"isNonstandard": null,
@@ -138621,8 +138621,8 @@ Object.assign(CUSTOM_ABILITY_UPDATES, {
 		"name": "Hollow Hero",
 		"num": 34209,
 		"gen": 9,
-		"desc": "Inner Focus. Each fallen ally grants +1 priority for one attack. An avenging hit clears offensive drops and earns a Revision. Perfect Outcome clears all drops and raises your higher offense. Hollow Paradise shares Revisions. At 5, hit 25% harder through abilities and screens and heal ⅛ HP.",
-		"shortDesc": "Inner Focus. Each fallen ally grants +1 priority for one attack.",
+		"desc": "Inner Focus. Once per entry after taking a direct hit, hit a foe to clear Attack and Sp. Atk drops and earn 1 Revision. Each fallen Hollow Paradise ally grants +1 priority for one attack with the same effect. Perfect Outcome clears all drops and raises your higher offense. Hollow Paradise shares Revisions. At 5, hit 25% harder through abilities and screens and heal ⅛ HP.",
+		"shortDesc": "Inner Focus. Strike back to clear offensive drops. Fallen Hollow Paradise allies grant priority.",
 		"rating": 4,
 		"flags": {
 			"breakable": 1,
@@ -140393,8 +140393,8 @@ Object.assign(CUSTOM_ABILITY_UPDATES, {
 		"name": "Mirror Armor",
 		"num": 240,
 		"gen": 8,
-		"desc": "When another Pokemon would lower its stat stages, those stat drops are reflected onto that Pokemon instead. It also takes 20% less damage from attacks.",
-		"shortDesc": "Reflects opposing stat drops; takes 0.8x damage from attacks.",
+		"desc": "Reflects stat drops back to their source. On entry, gains +1 Defense and Sp. Def on Fairy Tale or +1 evasion on Mirror Arena. Blocks opposing priority on Starlight Arena.",
+		"shortDesc": "Reflects stat drops back to their source.",
 		"rating": 2,
 		"flags": {
 			"breakable": 1,
@@ -143421,8 +143421,8 @@ Object.assign(CUSTOM_ABILITY_UPDATES, {
 		"name": "Royal Sun",
 		"num": 10142,
 		"gen": 9,
-		"desc": "Summons sun for 5 turns, or 8 with Heat Rock. Each fainted ally adds 10% move power, capped at 5 after Free-for-All doubles the effective count, for at most 1.5x power. At 2 fallen allies, gains Infiltrator; at 4, flinch immunity; at 5, Magic Guard and a one-time +1 Attack and Sp. Atk. In sunlight, Fire attacks and Pride Roar advance the cycle once per foe damaged. The first heals the user by 1/16 max HP. The second readies High Noon. The next qualifying attack cures the user and its active allies of major status and restores 1/8 of their own max HP. Releasing High Noon with Pride Roar also lowers each damaged foe’s higher Attack or Sp. Atk by 1. Switching banks progress.",
-		"shortDesc": "Drought + Supreme Overlord. Sunny Fire hits and Pride Roar charge team healing.",
+		"desc": "Unnerve blocks opposing Berries and field seeds. Each fainted ally adds 10% move power, up to 50%. Free-for-All counts each twice. At 2, gains Infiltrator. At 4, prevents flinching. At 5, gains Magic Guard and raises Attack and Sp. Atk once.",
+		"shortDesc": "Supreme Overlord + Unnerve. Fallen allies boost moves. Foes cannot use Berries or field seeds.",
 		"rating": 4.5,
 		"flags": {},
 		"isNonstandard": null,
@@ -144262,8 +144262,8 @@ Object.assign(CUSTOM_ABILITY_UPDATES, {
 		"name": "Bombardment",
 		"num": 10038,
 		"gen": 9,
-		"desc": "Prevents critical hits and takes 20% less attack damage. Gains +1 Defense on Fairy Tale or Dragon's Den entry and +2 Sp. Def when a foe lowers its stats. Heals 1/16 max HP each turn in effective rain. Moves ignore redirection and bypass the target’s Substitute. On entry in New World, Starlight Arena, Fairy Tale or Chessboard, raises Sp. Atk by 1. Breach Pressure: Water, pulse or bullet attacks build once per foe damaged per move. Switching banks progress. The first heals 1/16 HP. After two charges the next qualifying hit releases the effect. After damage, break Reflect, Light Screen and Aurora Veil on the target’s side and lower its Sp. Def by 1.",
-		"shortDesc": "Tidal Monarch + Stalwart. Breach breaks screens and lowers Sp. Def by 1.",
+		"desc": "Prevents critical hits and takes 20% less attack damage. Gains +1 Defense on Fairy Tale or Dragon's Den entry and +2 Sp. Def when a foe lowers its stats. Heals 1/16 max HP each turn in effective rain. Moves ignore redirection and bypass the target’s Substitute. On entry in New World, Starlight Arena, Fairy Tale or Chessboard, raises Sp. Atk by 1. Breach Pressure: Water, pulse or bullet attacks build once per foe damaged per move. Switching banks progress. The first heals 1/16 HP. After two charges the next qualifying hit releases the effect. After damage, break Reflect, Light Screen and Aurora Veil on the target’s side.",
+		"shortDesc": "Tidal Monarch + Stalwart. Breach breaks screens.",
 		"rating": 4.5,
 		"flags": {},
 		"isNonstandard": null,
@@ -145725,8 +145725,8 @@ Object.assign(CUSTOM_ABILITY_UPDATES, {
 		"name": "Sun Sovereign",
 		"num": 10039,
 		"gen": 9,
-		"desc": "Ignores Stealth Rock damage. A direct Fire attack that damages a foe clears sand and readies Molten Guard once per turn. Until used or the holder leaves, the guard caps the next opposing Rock hit at neutral effectiveness. Later hits of the same move use normal effectiveness. Prevents opposing stat drops. Gains +1 Attack and Sp. Atk on Volcanic or Dragon's Den entry. Its Drought passive sets sun for 8 turns. Suncrest Pressure: Fire or Flying attacks build once per foe damaged per move. Switching banks progress. The first heals 1/16 HP. After two charges the next qualifying hit releases the effect. Clear Stealth Rock from your side and set Light Screen for 3 turns.",
-		"shortDesc": "Infernal Dominion + White Smoke. Drought lasts 8 turns. Suncrest clears rocks and sets Light Screen.",
+		"desc": "Ignores Stealth Rock damage. A direct Fire attack that damages a foe clears sand and readies Molten Guard once per turn. Until used or the holder leaves, the guard caps the next opposing Rock hit at neutral effectiveness. Later hits of the same move use normal effectiveness. Prevents opposing stat drops. Gains +1 Attack and Sp. Atk on Volcanic or Dragon's Den entry. Its Drought passive sets sun for 8 turns. Suncrest Pressure: Fire or Flying attacks build once per foe damaged per move. Switching banks progress. The first heals 1/16 HP. After two charges the next qualifying hit releases the effect. Clear Stealth Rock from your side.",
+		"shortDesc": "Infernal Dominion + White Smoke. Drought lasts 8 turns. Suncrest clears Stealth Rock.",
 		"rating": 4.5,
 		"flags": {},
 		"isNonstandard": null,
@@ -146434,8 +146434,8 @@ Object.assign(CUSTOM_ABILITY_UPDATES, {
 		"name": "Virulence",
 		"num": 10037,
 		"gen": 9,
-		"desc": "Halves the attacking stat of incoming Fire and Ice moves and protects against hail. Aroma Veil protects the holder and its allies from attraction and move restrictions. Heals 1/16 max HP each turn. Immune to sandstorm and hail damage. Wild Bloom Pressure: Grass or Poison attacks build once per foe damaged per move. Switching banks progress. The first heals 1/16 HP. After two charges the next qualifying hit releases the effect. Poison one surviving foe. If it already has a status or cannot be poisoned, lower its higher attacking stat by 1.",
-		"shortDesc": "Verdant Monarch + Self Sufficient. Wild Bloom poisons or lowers the foe’s higher offense.",
+		"desc": "Halves the attacking stat of incoming Fire and Ice moves and protects against hail. Aroma Veil protects the holder and its allies from attraction and move restrictions. Heals 1/16 max HP each turn. Immune to sandstorm and hail damage. Wild Bloom Pressure: Grass or Poison attacks build once per foe damaged per move. Switching banks progress. The first heals 1/16 HP. After two charges the next qualifying hit releases the effect. Poison one surviving foe if possible.",
+		"shortDesc": "Verdant Monarch + Self Sufficient. Wild Bloom poisons one foe.",
 		"rating": 4.5,
 		"flags": {
 			"breakable": 1,
@@ -168726,8 +168726,8 @@ Object.assign(CUSTOM_MOVE_UPDATES, {
 			"adaptivecategory": 1,
 			"megasignature": 1,
 		},
-		"desc": "Uses the higher of the user's Attack and Sp. Atk. 95 power. In sun, charges High Noon. Releasing High Noon lowers each damaged foe’s higher Attack or Sp. Atk by 1. Ties favor Sp. Atk.",
-		"shortDesc": "Adaptive. 95 power. In sun, charges High Noon. Releasing High Noon lowers each damaged foe’s higher Attack or Sp. Atk by 1. Ties favor Sp. Atk.",
+		"desc": "Uses the higher of the user's Attack and Sp. Atk. 95 power. A sound attack that hits all adjacent foes and bypasses Substitute.",
+		"shortDesc": "Adaptive. 95 power. A sound attack that hits all adjacent foes and bypasses Substitute.",
 		"hasSheerForceBoost": false,
 	},
 	"prismaticlaser": {
@@ -175287,7 +175287,7 @@ Object.assign(CUSTOM_MOVE_UPDATES, {
 			"protect": 1,
 			"mirror": 1,
 		},
-		"desc": "Bennett's move. Uses higher staged Attack or Sp. Atk with matching defense (Special on ties). After damage, binds the target through the following turn by default, using ordinary binding rules. Additional field effects: Forest or Flower Garden: new binds last 3 turns without refreshing. While the source remains active and alive, it heals half the actual residual HP damage this bind inflicts on these fields. Flower Garden grants extra power at stages 1-2 (1.1x), 3 (1.2x) and 4-5 (1.5x), even as a G-Max source.",
+		"desc": "Bennett's move. Uses higher staged Attack or Sp. Atk with matching defense (Special on ties). After damage, binds the target through the following turn by default, using ordinary binding rules. Additional field effects: Forest or Flower Garden: new binds last 3 turns without refreshing. While the source remains active and alive, it heals half the actual residual HP damage this bind inflicts on these fields. Flower Garden grants extra power at stages 1-2 (1.1x), 3 (1.2x) and 4-5 (1.25x), even as a G-Max source.",
 		"shortDesc": "Adaptive; binds for 2 turns (3 on Forest/Garden); field-based recovery.",
 		"hasSheerForceBoost": false,
 		"signatureCharacters": [
@@ -180180,7 +180180,6 @@ Object.assign(CUSTOM_ABILITY_COMPONENT_OVERRIDES, {
 		"swiftswim",
 	],
 	"hellfireeclipse": [
-		"darkaura",
 		"agonyflame",
 		"worldinashes",
 	],
@@ -181215,7 +181214,7 @@ Object.assign(CUSTOM_ABILITY_COMPONENT_OVERRIDES, {
 	],
 	"royalsun": [
 		"supremeoverlord",
-		"drought",
+		"unnerve",
 	],
 	"rubblewake": [],
 	"ruinedsky": [
@@ -183500,7 +183499,6 @@ const SERVER_ABILITY_COMPONENTS: {[id: string]: readonly string[]} = {
 		"swiftswim",
 	],
 	"hellfireeclipse": [
-		"darkaura",
 		"agonyflame",
 		"worldinashes",
 	],
@@ -184535,7 +184533,7 @@ const SERVER_ABILITY_COMPONENTS: {[id: string]: readonly string[]} = {
 	],
 	"royalsun": [
 		"supremeoverlord",
-		"drought",
+		"unnerve",
 	],
 	"rubblewake": [],
 	"ruinedsky": [
@@ -187988,6 +187986,18 @@ const SERVER_GEN9_LEARNSET_EXCLUSIONS: {[id: string]: readonly string[]} = {
 		"bleakwindstorm",
 		"naturalgift",
 		"seedflare",
+		"partingshot",
+		"destinybond",
+		"memento",
+		"milkdrink",
+		"flipturn",
+		"deluge",
+		"futuresight",
+		"gunkshot",
+		"drillrun",
+		"dynamicpunch",
+		"tripleaxel",
+		"wideguard",
 	],
 	"doublade": [
 		"tachyoncutter",
@@ -206140,11 +206150,7 @@ const ABILITY_GUIDES: Record<string, {summary: string, points?: string[]}> = {
 		],
 	},
 	"royalsun": {
-		"summary": "Starts sun. Fire hits and Pride Roar in sun charge a team cleanse and heal.",
-		"points": [
-			"☀ Pride 1/2 means one charge. ☀ High Noon is ready to heal the team. Release with Pride Roar to lower each damaged foe’s higher offense by 1.",
-			"After two charges, the next sunny Fire hit or Pride Roar cures status and heals ⅛ HP for your active side.",
-		],
+		"summary": "Supreme Overlord + Unnerve. Fallen allies boost moves. Foes cannot use Berries or field seeds.",
 	},
 	"froststalker": {
 		"summary": "Feeding Frenzy adds a 50-power adaptive Dark hit that blocks healing for 3 turns.",
@@ -208758,7 +208764,7 @@ const Dex = new class implements ModdedDex {
 		if (stage !== 1 && stage !== 2) return '';
 		// Ignore banked counters from battles started before these meters were retired.
 		if (['enlightenment', 'atrocity', 'streettyrant', 'rimeknuckle', 'bogbody', 'slowclamp',
-			'titansknuckles'].includes(ability)) return '';
+			'titansknuckles', 'royalsun'].includes(ability)) return '';
 		if (ability === 'hellfireeclipse') return 'Obsession ' + stage + '/3';
 		if (ability === 'froststalker') return stage === 2 ? 'Frenzy ready' : 'Frenzy 1/2';
 		if (ability === 'frozenpromise' || ability === 'auroradomain') return 'Glaciation ' + stage + '/3';
@@ -208776,7 +208782,7 @@ const Dex = new class implements ModdedDex {
 			alchemistsurge: 'Ward', tremor: 'Seismic', shogunstance: 'Iai',
 			omenedge: 'Ill Omen', doomwarning: 'Ill Omen', heartofthefurnace: 'Heat', skytyrant: 'Jetstream',
 			verdantdrake: 'Canopy', blazingtempo: 'Footwork', ragingcurrent: 'Levee', draconicforce: 'Lockjaw',
-			bloomingsun: 'Shelter', solareruption: 'Brand', royalsun: 'Pride',
+			bloomingsun: 'Shelter', solareruption: 'Brand',
 			enviousshadow: 'Envy', voidcraft: 'Knell', wraithprocession: 'Lantern',
 			woolyconductor: 'Tempest', stormfright: 'Stormfang',
 			voidvoice: 'Devotion', tomeofavarice: 'Forbidden Knowledge', expiration: 'Threefold Ruin',
@@ -208788,7 +208794,6 @@ const Dex = new class implements ModdedDex {
 			adaptivecore: 'Reboot', cursedmarionette: 'Grudge', dunecarver: 'Fault Line',
 		};
 		if (ability === 'heartofthefurnace' && stage === 2) return 'Meltdown';
-		if (ability === 'royalsun' && stage === 2) return 'High Noon';
 		return (labels[ability] || 'Pressure') + (stage === 2 ? ' ready' : ' 1/2');
 	}
 

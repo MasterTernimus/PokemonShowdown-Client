@@ -7,18 +7,19 @@ const loadDex = require('./helpers/isolated-dex.cjs');
 
 describe('Wraith Procession, Infernal Parade and Moon Veil client parity', () => {
 	const context = loadDex(), {Dex} = context;
-	it('shows the burn release and High Noon stat drop in the Dex and on the meters', () => {
+	it('shows the burn release and removes the retired High Noon display', () => {
 		const tags = new Function('$', 'window', fs.readFileSync('play.pokemonshowdown.com/js/battle-animations.js', 'utf8') +
 			'\nreturn PokemonSprite.statusTable;')({easing: {}}, {});
 		assert.match(tags.lanternready, /90 BP.*180.*100% burn/);
-		assert.match(tags.highnoonready, /Pride Roar also lowers/);
-		assert.match(tags.pridecharge, /ready High Noon/);
+		assert(!tags.highnoonready);
+		assert(!tags.pridecharge);
 		assert.match(Dex.moves.get('lanternwake').desc, /90 power/);
 		assert.equal(Dex.moves.get('prideroar').basePower, 95);
-		assert.match(Dex.moves.get('prideroar').desc, /Releasing High Noon lowers/);
+		assert.doesNotMatch(Dex.moves.get('prideroar').desc, /High Noon/);
 		assert.doesNotMatch(Dex.moves.get('prideroar').desc, /rall(y|ies)|raise|clear/i);
-		const sun = Dex.getAbilityDisplayDetails(Dex.abilities.get('royalsun'), ['flamebody'], 'Pyroar-Mega');
-		assert.match(sun.desc, /Pride Roar/);
+		const sun = Dex.getAbilityDisplayDetails(Dex.abilities.get('royalsun'), ['firemane'], 'Pyroar-Mega');
+		assert.match(sun.desc, /Unnerve/);
+		assert.doesNotMatch(sun.desc, /High Noon|Drought/);
 	});
 	it('shows the new hidden ability with existing choices and Blaze intact', () => {
 		const species = Dex.species.get('Typhlosion-Hisui');

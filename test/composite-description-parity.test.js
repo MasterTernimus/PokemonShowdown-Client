@@ -38,9 +38,9 @@ describe('Composite description client parity', () => {
     assert.deepEqual(snapshot[id][property], value, id + ' manifest ' + property);
    }
   }
-  assert.equal(Dex.species.get('beautifly').bst, 495);
+  assert.equal(Dex.species.get('beautifly').bst, 480);
   assert(!Dex.getAbilityEffects('carrionwatch').has('unnerve'));
-  assert.equal(Dex.species.get('delcatty').bst, 550);
+  assert.equal(Dex.species.get('delcatty').bst, 540);
  });
  it('resolves renamed aliases and nested identities without repeated effects', () => {
   assert.deepEqual([...Dex.getAbilityEffects('shadowguard')].sort(), [...Dex.getAbilityEffects('voidcraft')].sort());

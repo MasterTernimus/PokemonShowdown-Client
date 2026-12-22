@@ -163,7 +163,7 @@ const BattleFieldRules = [
 		name: 'Flower Garden 1',
 		notes: [
 			'Flower Garden stage 1/5. Growth and Rototiller raise Attack and Special Attack by 2; Flower Gift and Swarm activate.',
-			'Eternal Flower reduces attack damage by 4% for the holder and 2% for allies. Multiple holders do not stack.',
+			'Eternal Flower reduces attack damage by 4% for the holder and 2% for allies. Multiple holders do not stack. The holder resists Grass and Poison and has no weaknesses here.',
 			'Starting rain or sun with a Pressure payoff grows the garden once, up to stage 5. Ongoing weather adds no stages.',
 			'Wisteria Maelstrom and Swarm Snare gain an extra 1.1x power, including G-Max attacks based on them.',
 			'Growth raises Attack and Sp. Atk by 2 stages and advances the garden. Cut, X-Scissor and Breaking Swipe cannot lower it further. This stage cannot ignite. Auras are rejected.',
@@ -193,11 +193,12 @@ const BattleFieldRules = [
 				move.isMax && (move.id.startsWith('gmax') || source.species.id.includes('gmax'));
 			const signature = gmax ? move.baseMove : move.id;
 			if (signature === 'wisteriamaelstrom' || signature === 'swarmsnare') {
+				const lateBonus = signature === 'swarmsnare' ? 1.25 : 1.5;
 				modifier *= adaptiveCycle.adaptiveFieldMultiplier(
 					this,
 					source,
 					target,
-					1 < 3 ? 1.1 : 1 === 3 ? 1.2 : 1.5
+					1 < 3 ? 1.1 : 1 === 3 ? 1.2 : lateBonus
 				);
 			}
 			if (1 >= 2 && move.id === 'cut') {
@@ -252,7 +253,7 @@ const BattleFieldRules = [
 		name: 'Flower Garden 2',
 		notes: [
 			'Flower Garden stage 2/5. Grass attacks gain 1.1x power. Cut gains 1.5x power, or 2x against Grass. Harvest and Leaf Guard activate; Ingrain healing doubles.',
-			'Eternal Flower reduces attack damage by 8% for the holder and 4% for allies. Multiple holders do not stack.',
+			'Eternal Flower reduces attack damage by 8% for the holder and 4% for allies. Multiple holders do not stack. The holder resists Grass and Poison and has no weaknesses here.',
 			'Starting rain or sun with a Pressure payoff grows the garden once, up to stage 5. Ongoing weather adds no stages.',
 			'Wisteria Maelstrom and Swarm Snare gain an extra 1.1x power, including G-Max attacks based on them.',
 			'Growth raises Attack and Sp. Atk by 2 stages and advances the garden. Cut, X-Scissor and Breaking Swipe lower it one stage. This stage cannot ignite. Auras are rejected.',
@@ -282,11 +283,12 @@ const BattleFieldRules = [
 				move.isMax && (move.id.startsWith('gmax') || source.species.id.includes('gmax'));
 			const signature = gmax ? move.baseMove : move.id;
 			if (signature === 'wisteriamaelstrom' || signature === 'swarmsnare') {
+				const lateBonus = signature === 'swarmsnare' ? 1.25 : 1.5;
 				modifier *= adaptiveCycle.adaptiveFieldMultiplier(
 					this,
 					source,
 					target,
-					2 < 3 ? 1.1 : 2 === 3 ? 1.2 : 1.5
+					2 < 3 ? 1.1 : 2 === 3 ? 1.2 : lateBonus
 				);
 			}
 			if (2 >= 2 && move.id === 'cut') {
@@ -341,7 +343,7 @@ const BattleFieldRules = [
 		name: 'Flower Garden 3',
 		notes: [
 			'Flower Garden stage 3/5. Grass attacks gain 1.3x, Bug and Fire attacks 1.5x, and flower moves 1.2x power. Flower Veil protects its holder and Grass allies; the garden can ignite.',
-			'Eternal Flower reduces attack damage by 12% for the holder and 6% for allies. Multiple holders do not stack.',
+			'Eternal Flower reduces attack damage by 12% for the holder and 6% for allies. Multiple holders do not stack. The holder resists Grass and Poison and has no weaknesses here.',
 			'Starting rain or sun with a Pressure payoff grows the garden once, up to stage 5. Ongoing weather adds no stages.',
 			'Wisteria Maelstrom and Swarm Snare gain an extra 1.2x power, including G-Max attacks based on them.',
 			'Growth raises Attack and Sp. Atk by 3 stages and advances the garden. Cut, X-Scissor and Breaking Swipe lower it one stage. Ignition starts Burning Terrain. Each turn burning costs one stage until the garden returns at stage 1 or is doused. Auras are rejected.',
@@ -371,11 +373,12 @@ const BattleFieldRules = [
 				move.isMax && (move.id.startsWith('gmax') || source.species.id.includes('gmax'));
 			const signature = gmax ? move.baseMove : move.id;
 			if (signature === 'wisteriamaelstrom' || signature === 'swarmsnare') {
+				const lateBonus = signature === 'swarmsnare' ? 1.25 : 1.5;
 				modifier *= adaptiveCycle.adaptiveFieldMultiplier(
 					this,
 					source,
 					target,
-					3 < 3 ? 1.1 : 3 === 3 ? 1.2 : 1.5
+					3 < 3 ? 1.1 : 3 === 3 ? 1.2 : lateBonus
 				);
 			}
 			if (3 >= 2 && move.id === 'cut') {
@@ -430,9 +433,9 @@ const BattleFieldRules = [
 		name: 'Flower Garden 4',
 		notes: [
 			'Flower Garden stage 4/5. Grass attacks gain 1.5x, Bug attacks 2x, Fire attacks 1.5x, and flower moves 1.5x power. Grass weaknesses are annulled; Ingrain healing is quadrupled.',
-			'Eternal Flower reduces attack damage by 16% for the holder and 8% for allies. Multiple holders do not stack.',
+			'Eternal Flower reduces attack damage by 16% for the holder and 8% for allies. Multiple holders do not stack. The holder resists Grass and Poison and has no weaknesses here.',
 			'Starting rain or sun with a Pressure payoff grows the garden once, up to stage 5. Ongoing weather adds no stages.',
-			'Wisteria Maelstrom and Swarm Snare gain an extra 1.5x power, including G-Max attacks based on them.',
+			'Wisteria Maelstrom gains an extra 1.5x power and Swarm Snare gains 1.25x. Both bonuses carry over to G-Max attacks.',
 			'Growth raises Attack and Sp. Atk by 3 stages and advances the garden. Cut, X-Scissor and Breaking Swipe lower it one stage. Ignition starts Burning Terrain. Each turn burning costs one stage until the garden returns at stage 1 or is doused. Auras are rejected.',
 		],
 		onBasePower(basePower, source, target, move) {
@@ -460,11 +463,12 @@ const BattleFieldRules = [
 				move.isMax && (move.id.startsWith('gmax') || source.species.id.includes('gmax'));
 			const signature = gmax ? move.baseMove : move.id;
 			if (signature === 'wisteriamaelstrom' || signature === 'swarmsnare') {
+				const lateBonus = signature === 'swarmsnare' ? 1.25 : 1.5;
 				modifier *= adaptiveCycle.adaptiveFieldMultiplier(
 					this,
 					source,
 					target,
-					4 < 3 ? 1.1 : 4 === 3 ? 1.2 : 1.5
+					4 < 3 ? 1.1 : 4 === 3 ? 1.2 : lateBonus
 				);
 			}
 			if (4 >= 2 && move.id === 'cut') {
@@ -519,9 +523,9 @@ const BattleFieldRules = [
 		name: 'Flower Garden 5',
 		notes: [
 			'Flower Garden stage 5/5. Grass and Bug attacks gain 2x power; Fire attacks 1.5x and flower moves 1.5x. Grass weaknesses are annulled; eligible petal and powder moves hit both foes.',
-			'Eternal Flower reduces attack damage by 20% for the holder and 10% for allies. Multiple holders do not stack.',
+			'Eternal Flower reduces attack damage by 20% for the holder and 10% for allies. Multiple holders do not stack. The holder resists Grass and Poison and has no weaknesses here.',
 			'Starting rain or sun with a Pressure payoff grows the garden once, up to stage 5. Ongoing weather adds no stages.',
-			'Wisteria Maelstrom and Swarm Snare gain an extra 1.5x power, including G-Max attacks based on them.',
+			'Wisteria Maelstrom gains an extra 1.5x power and Swarm Snare gains 1.25x. Both bonuses carry over to G-Max attacks.',
 			'Growth raises Attack and Sp. Atk by 3 stages and advances the garden. Cut, X-Scissor and Breaking Swipe lower it one stage. Ignition starts Burning Terrain. Each turn burning costs one stage until the garden returns at stage 1 or is doused. Auras are rejected.',
 		],
 		onBasePower(basePower, source, target, move) {
@@ -549,11 +553,12 @@ const BattleFieldRules = [
 				move.isMax && (move.id.startsWith('gmax') || source.species.id.includes('gmax'));
 			const signature = gmax ? move.baseMove : move.id;
 			if (signature === 'wisteriamaelstrom' || signature === 'swarmsnare') {
+				const lateBonus = signature === 'swarmsnare' ? 1.25 : 1.5;
 				modifier *= adaptiveCycle.adaptiveFieldMultiplier(
 					this,
 					source,
 					target,
-					5 < 3 ? 1.1 : 5 === 3 ? 1.2 : 1.5
+					5 < 3 ? 1.1 : 5 === 3 ? 1.2 : lateBonus
 				);
 			}
 			if (5 >= 2 && move.id === 'cut') {
@@ -2030,6 +2035,7 @@ const BattleFieldRules = [
 		id: 'holyterrain',
 		name: 'Holy Terrain',
 		notes: [
+			'Ascendance grants +2 Attack and Sp. Atk on entry. Eternal Flower raises both offenses to 1.5x while Holy Field lasts.',
 			'Damaging allied attacks are blocked. Normal attacks are super effective against Ghost/Dark typing. Special Fairy/Normal power is 1.5×; Dragon/Psychic power is 1.2×. Ghost and special Dark power is halved.',
 		],
 		onBasePower(basePower, source, target, move) {

@@ -28,9 +28,12 @@ describe('Flower Garden signature move power previews', () => {
 				return Number(html.match(/Base power: ([\d.]+)/)?.[1]);
 			}
 			battle.pseudoWeather = [['Flower Garden 5', 0, 0]];
-			assert.equal(power(attack, false), 210);
-			assert.equal(power(attack, true), 360);
+			const swarm = attack === 'swarmsnare';
+			assert.equal(power(attack, false), swarm ? 175 : 210);
+			assert.equal(power(attack, true), swarm ? 300 : 360);
 			assert.equal(power(other, true), Dex.moves.get(other).maxMove.basePower * 2);
+			battle.pseudoWeather = [['Flower Garden 4', 0, 0]];
+			assert.equal(power(attack, true), swarm ? 300 : 270);
 			battle.pseudoWeather = [['Flower Garden 1', 0, 0]];
 			assert.equal(power(attack, true), 132);
 			battle.pseudoWeather = [];

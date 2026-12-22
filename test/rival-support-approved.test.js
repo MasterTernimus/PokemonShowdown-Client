@@ -32,7 +32,7 @@ describe('Rival/support approved client',()=>{
  it('keeps separate selected components and passive mechanics',()=>{
   assert(Dex.getAbilityEffects('sirius').has('venamsstrike'));assert(Dex.getAbilityEffects('toxicarmor').has('battlearmor'));assert(!Dex.getAbilityEffects('toxicarmor').has('venomarmor'));assert(!Dex.getAbilityEffects('venomarmor').has('battlearmor'));assert(Dex.getAbilityEffects('venomarmor').has('dualwield')); assert(!Dex.getAbilityEffects('venomarmor').has('poisonheal'));assert(!Dex.getAbilityEffects('scrapbreaker').has('moldbreaker'));
  });
- it('keeps conditional effects out of species base stats',()=>{assert.equal(Dex.species.get('seviper').baseStats.spe,84);assert.equal(Dex.species.get('gothitelle').baseStats.spa,95);});
+ it('keeps conditional effects out of species base stats',()=>{assert.equal(Dex.species.get('seviper').baseStats.spe,79);assert.equal(Dex.species.get('gothitelle').baseStats.spa,95);});
  it('opening type follows passive and first move',()=>{assert(Dex.getOpeningTypeProfile({species:'Reuniclus',ability:'Cellular Concord',moves:['drainpunch']}).includes('Fighting'));});
 });
 

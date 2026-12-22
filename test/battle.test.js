@@ -679,8 +679,8 @@ describe('Team Builder sprites', () => {
 			{hp: 83, atk: 120, def: 117, spa: 70, spd: 105, spe: 100});
 		assert.deepEqual(Dex.species.get('Seviper-Mega').baseStats,
 			{hp: 75, atk: 132, def: 113, spa: 100, spd: 110, spe: 65});
-		assert.deepEqual(seviper.baseStats, {hp: 75, atk: 104, def: 74, spa: 100, spd: 68, spe: 84});
-		assert.equal(seviper.bst, 505);
+		assert.deepEqual(seviper.baseStats, {hp: 75, atk: 104, def: 74, spa: 100, spd: 68, spe: 79});
+		assert.equal(seviper.bst, 500);
 	});
 
 	it('syncs the updated Flapple and Cetitan abilities', () => {

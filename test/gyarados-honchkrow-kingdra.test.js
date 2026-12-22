@@ -11,7 +11,7 @@ describe('Gyarados Honchkrow and Kingdra local approved changes',()=>{
    E: 'Colourless King',
  });});
  for(const[id,passives]of [['gyaradosmega',['shipwreck']],['gyaradosaevian',['ashenwake']],['gyaradosaevianmega',['afterglow']],['murkrow',['infiltrator']]])it(id+' remains unchanged',()=>assert.deepEqual(Dex.species.get(id).passives,passives));
- it('Kingdra displays 570 BST with Damp and Swift Swim passive',()=>{const s=Dex.species.get('kingdra');assert.deepEqual(s.baseStats,{hp:85,atk:105,def:90,spa:105,spd:90,spe:95});assert.equal(s.bst,570);assert.deepEqual(s.abilities,{0:'Damp',1:'Abyss Sniper',H:'Storm Drain'});assert.deepEqual(s.passives,['swiftswim']);});
+ it('Kingdra displays 565 BST with Damp and Swift Swim passive',()=>{const s=Dex.species.get('kingdra');assert.deepEqual(s.baseStats,{hp:85,atk:105,def:90,spa:105,spd:90,spe:90});assert.equal(s.bst,565);assert.deepEqual(s.abilities,{0:'Damp',1:'Abyss Sniper',H:'Storm Drain'});assert.deepEqual(s.passives,['swiftswim']);});
 });
 const fs=require('fs');
 const {BattleTooltips,ModifiableValue}=new Function(fs.readFileSync('play.pokemonshowdown.com/js/battle-tooltips.js','utf8')+'\nreturn {BattleTooltips,ModifiableValue};')();

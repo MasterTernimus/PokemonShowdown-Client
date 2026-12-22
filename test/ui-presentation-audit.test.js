@@ -31,7 +31,7 @@ describe('Bounded presentation audit regressions',()=>{
     assert.equal(Dex.getBankedPressureLabel({ability,bankedPressure:1,...state}), '');
    }
   }
-  assert.equal(Dex.getBankedPressureLabel({ability:'royalsun',bankedPressure:2}), 'High Noon');
+  assert.equal(Dex.getBankedPressureLabel({ability:'royalsun',bankedPressure:2}), '');
  });
  it('ordinary switch buttons expose health without relying on color',()=>{
   const pokemon={ident:'p1: Example',hp:50,maxhp:100,bankedPressure:2,getHPColorClass:()=> 'hpbar-yellow'};

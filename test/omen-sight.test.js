@@ -46,7 +46,7 @@ describe('Omen Sight and concise warning displays', () => {
 			assert(!Dex.hasAbilityEffect(species, 'forewarn'));
 			assert(Dex.hasAbilityEffect(species, 'frisk'));
 			assert(Dex.hasAbilityEffect(species, 'misalignedstars'));
-			assert.equal(species.baseStats.atk, form === 'absolmega' ? 120 : 140);
+			assert.equal(species.baseStats.atk, form === 'absolmega' ? 125 : 140);
 			assert.equal(species.baseStats.spa, form === 'absolmega' ? 160 : 99);
 		}
 	});
