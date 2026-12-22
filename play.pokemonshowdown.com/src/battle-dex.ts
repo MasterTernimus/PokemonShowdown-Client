@@ -66690,7 +66690,7 @@ const CUSTOM_SPECIES: {[id: string]: {base: string, data: AnyObject}} = {
 		data: {
 			name: 'Salazzle-Mega',
 			types: ['Poison', 'Fire'],
-			baseStats: {hp: 68, atk: 74, def: 70, spa: 148, spd: 80, spe: 140},
+			baseStats: {hp: 68, atk: 104, def: 70, spa: 128, spd: 80, spe: 130},
 			abilities: {0: 'Corrosive Burn'},
 			baseSpecies: 'Salazzle',
 			forme: 'Mega',
@@ -113839,11 +113839,11 @@ for (const [id, update] of Object.entries({
 		},
 		"baseStats": {
 			"hp": 68,
-			"atk": 74,
+			"atk": 104,
 			"def": 70,
-			"spa": 148,
+			"spa": 128,
 			"spd": 80,
-			"spe": 140,
+			"spe": 130,
 		},
 		"types": [
 			"Poison",
