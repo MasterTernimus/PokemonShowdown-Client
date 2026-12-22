@@ -1,8 +1,8 @@
 {
-	"sourceHead": "3b1e0a100240d451a0b73bfb15d5be73827b7d41",
-	"base": "cec22f316f03425e96304740a42ae78c5c621bc8",
-	"builtSourceFingerprint": "faa3c068a699f9bc31924f80423f7a20e1e7acc62ad521acf77268f511daaf41",
-	"sourceDataSHA256": "e31be99c49f446efcc946901d72bcbff0eb4dcd72987aba730562bf7a2959d24",
+	"sourceHead": "40b777ae0ee81493a2b0677b854550176a039b8a",
+	"base": "97f1f5aec96aa6385721ecbb27bc0c27f4af7e95",
+	"builtSourceFingerprint": "a41b33a0a9c34a867d12338869d62d7aa70a323eb6e09b4524c6a067df5b86b5",
+	"sourceDataSHA256": "58685a8de71064f483bc60ada2c9014a19822c05e150baec273081ebe71f64b3",
 	"files": [
 		"data/pokedex.ts",
 		"sim/dex-species.ts"
@@ -3574,7 +3574,8 @@
 				"abilities": {
 					"0": "Heat Reservoir",
 					"1": "Twin Cannons",
-					"H": "Maximum Output"
+					"H": "Weak Armor",
+					"S": "Maximum Output"
 				},
 				"baseStats": {
 					"hp": 85,
@@ -6359,8 +6360,9 @@
 				"abilities": {
 					"0": "Soul Fire",
 					"1": "Twin Blades",
-					"H": "Spirit Knight",
-					"S": "Heavenly Restriction"
+					"H": "Weak Armor",
+					"S": "Heavenly Restriction",
+					"E": "Spirit Knight"
 				},
 				"baseStats": {
 					"hp": 75,

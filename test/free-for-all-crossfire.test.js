@@ -88,7 +88,7 @@ describe('FFA protection indicators', () => {
 			assert(Object.values(Dex.species.get(id).abilities).includes('Divine Favor'));
 		}
 		for (const id of ['ceruledge', 'leavanny']) {
-			assert.equal(Dex.species.get(id).abilities[id === 'ceruledge' ? 'H' : 0], 'Spirit Knight');
+			assert.equal(Dex.species.get(id).abilities[id === 'ceruledge' ? 'E' : 0], 'Spirit Knight');
 			assert(!Object.values(Dex.species.get(id).abilities).includes('Divine Favor'));
 		}
 	});

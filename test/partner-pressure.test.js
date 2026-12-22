@@ -307,7 +307,7 @@ describe('Partner Pressure previews and badges', () => {
 		}
 		assert(dex.getAbilityEffects('argentdevotion').has('spiritknight'));
 		assert(dex.getAbilityEffects('auroradomain').has('frozenpromise'));
-		for (const id of ['ceruledge', 'leavanny', 'doublade']) assert.equal(dex.species.get(id).abilities[id === 'doublade' ? '1' : id === 'ceruledge' ? 'H' : '0'], 'Spirit Knight');
+		for (const id of ['ceruledge', 'leavanny', 'doublade']) assert.equal(dex.species.get(id).abilities[id === 'doublade' ? '1' : id === 'ceruledge' ? 'E' : '0'], 'Spirit Knight');
 		for (const id of ['ninetalesalola', 'aurorus', 'frosmoth']) {
 			assert.equal(dex.species.get(id).abilities.S, 'Frozen Promise');
 		}

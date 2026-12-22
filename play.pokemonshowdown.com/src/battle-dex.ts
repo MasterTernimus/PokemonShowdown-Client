@@ -88566,7 +88566,8 @@ for (const [id, update] of Object.entries({
 		"abilities": {
 			"0": "Heat Reservoir",
 			"1": "Twin Cannons",
-			"H": "Maximum Output",
+			"H": "Weak Armor",
+			"S": "Maximum Output",
 		},
 		"baseStats": {
 			"hp": 85,
@@ -91351,8 +91352,9 @@ for (const [id, update] of Object.entries({
 		"abilities": {
 			"0": "Soul Fire",
 			"1": "Twin Blades",
-			"H": "Spirit Knight",
+			"H": "Weak Armor",
 			"S": "Heavenly Restriction",
+			"E": "Spirit Knight",
 		},
 		"baseStats": {
 			"hp": 75,
