@@ -1,10 +1,13 @@
 {
-	"sourceHead": "40b777ae0ee81493a2b0677b854550176a039b8a",
-	"base": "97f1f5aec96aa6385721ecbb27bc0c27f4af7e95",
-	"builtSourceFingerprint": "a41b33a0a9c34a867d12338869d62d7aa70a323eb6e09b4524c6a067df5b86b5",
-	"sourceDataSHA256": "58685a8de71064f483bc60ada2c9014a19822c05e150baec273081ebe71f64b3",
+	"sourceHead": "42f22fbf675c7def93564be4b4179fcf573b57a4",
+	"base": "a75c3c189f8c374113182ebcdcdaa2bf4933834b",
+	"builtSourceFingerprint": "4604e03a3955836ff50389dcfc86efc555eca71441c4dbd5495aed76971b880b",
+	"sourceDataSHA256": "495d0e93db3c6f34280bc85fd4779b3a316f9ec158cde42cb52b8cd0cf557e8f",
 	"files": [
+		"data/learnsets.ts",
 		"data/pokedex.ts",
+		"data/pride-signatures.ts",
+		"data/stat-balance-approved.ts",
 		"sim/dex-species.ts"
 	],
 	"deletedFiles": [],
@@ -1841,8 +1844,8 @@
 				"baseStats": {
 					"hp": 90,
 					"atk": 70,
-					"def": 50,
-					"spa": 100,
+					"def": 60,
+					"spa": 105,
 					"spd": 65,
 					"spe": 145
 				},
@@ -23670,9 +23673,9 @@
 				"baseStats": {
 					"hp": 70,
 					"atk": 105,
-					"def": 60,
+					"def": 70,
 					"spa": 50,
-					"spd": 55,
+					"spd": 65,
 					"spe": 160
 				},
 				"types": [
@@ -24490,9 +24493,9 @@
 					"S": "Merchant of Death"
 				},
 				"baseStats": {
-					"hp": 70,
+					"hp": 80,
 					"atk": 45,
-					"def": 70,
+					"def": 80,
 					"spa": 45,
 					"spd": 90,
 					"spe": 95
@@ -32326,8 +32329,8 @@
 					"E": "Shadow Retainer"
 				},
 				"baseStats": {
-					"hp": 75,
-					"atk": 79,
+					"hp": 90,
+					"atk": 89,
 					"def": 92,
 					"spa": 52,
 					"spd": 86,
@@ -34856,7 +34859,7 @@
 			"toxicroak": {
 				"abilities": {
 					"0": "Adaptability",
-					"1": "Corrosion",
+					"1": "Shadow Retainer",
 					"H": "Great Marsh"
 				},
 				"baseStats": {
@@ -34879,7 +34882,7 @@
 			"toxicroakdeso": {
 				"abilities": {
 					"0": "Adaptability",
-					"1": "Corrosion",
+					"1": "Shadow Retainer",
 					"H": "Great Marsh"
 				},
 				"baseStats": {
@@ -99060,6 +99063,16 @@
 				"move": "shadowpassage"
 			},
 			"spidops:shadowretainer": {
+				"ability": "shadowretainer",
+				"base": "uturn",
+				"move": "shadowpassage"
+			},
+			"toxicroak:shadowretainer": {
+				"ability": "shadowretainer",
+				"base": "uturn",
+				"move": "shadowpassage"
+			},
+			"toxicroakdeso:shadowretainer": {
 				"ability": "shadowretainer",
 				"base": "uturn",
 				"move": "shadowpassage"

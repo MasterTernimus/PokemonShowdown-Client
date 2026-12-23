@@ -20,6 +20,8 @@ describe('Approved event, Relic Armor and Pulse client parity', () => {
     it('shows each non-Mega family option once in its assigned section', () => {
         const roles = new Set([...teamFamilies.values()].flatMap(family => [...family.abilities]));
         const promoted = {
+            toxicroak: {shadowretainer: '1'},
+            toxicroakdeso: {shadowretainer: '1'},
             farfetchd: {hollowhero: '0', azureflash: '1'},
             sandslash: {brokensanctuary: 'H'},
             sandslashalt: {brokensanctuary: 'H'},

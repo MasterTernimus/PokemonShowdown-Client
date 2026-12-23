@@ -86833,8 +86833,8 @@ for (const [id, update] of Object.entries({
 		"baseStats": {
 			"hp": 90,
 			"atk": 70,
-			"def": 50,
-			"spa": 100,
+			"def": 60,
+			"spa": 105,
 			"spd": 65,
 			"spe": 145,
 		},
@@ -108662,9 +108662,9 @@ for (const [id, update] of Object.entries({
 		"baseStats": {
 			"hp": 70,
 			"atk": 105,
-			"def": 60,
+			"def": 70,
 			"spa": 50,
-			"spd": 55,
+			"spd": 65,
 			"spe": 160,
 		},
 		"types": [
@@ -109482,9 +109482,9 @@ for (const [id, update] of Object.entries({
 			"S": "Merchant of Death",
 		},
 		"baseStats": {
-			"hp": 70,
+			"hp": 80,
 			"atk": 45,
-			"def": 70,
+			"def": 80,
 			"spa": 45,
 			"spd": 90,
 			"spe": 95,
@@ -117318,8 +117318,8 @@ for (const [id, update] of Object.entries({
 			"E": "Shadow Retainer",
 		},
 		"baseStats": {
-			"hp": 75,
-			"atk": 79,
+			"hp": 90,
+			"atk": 89,
 			"def": 92,
 			"spa": 52,
 			"spd": 86,
@@ -119848,7 +119848,7 @@ for (const [id, update] of Object.entries({
 	"toxicroak": {
 		"abilities": {
 			"0": "Adaptability",
-			"1": "Corrosion",
+			"1": "Shadow Retainer",
 			"H": "Great Marsh",
 		},
 		"baseStats": {
@@ -119871,7 +119871,7 @@ for (const [id, update] of Object.entries({
 	"toxicroakdeso": {
 		"abilities": {
 			"0": "Adaptability",
-			"1": "Corrosion",
+			"1": "Shadow Retainer",
 			"H": "Great Marsh",
 		},
 		"baseStats": {
@@ -208112,6 +208112,16 @@ const STANCE_MOVE_ROUTES: Record<string, {ability: string, base: string, move: s
 		"move": "shadowpassage",
 	},
 	"spidops:shadowretainer": {
+		"ability": "shadowretainer",
+		"base": "uturn",
+		"move": "shadowpassage",
+	},
+	"toxicroak:shadowretainer": {
+		"ability": "shadowretainer",
+		"base": "uturn",
+		"move": "shadowpassage",
+	},
+	"toxicroakdeso:shadowretainer": {
 		"ability": "shadowretainer",
 		"base": "uturn",
 		"move": "shadowpassage",
