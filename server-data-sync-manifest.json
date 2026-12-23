@@ -1,13 +1,11 @@
 {
-	"sourceHead": "42f22fbf675c7def93564be4b4179fcf573b57a4",
-	"base": "a75c3c189f8c374113182ebcdcdaa2bf4933834b",
-	"builtSourceFingerprint": "4604e03a3955836ff50389dcfc86efc555eca71441c4dbd5495aed76971b880b",
-	"sourceDataSHA256": "495d0e93db3c6f34280bc85fd4779b3a316f9ec158cde42cb52b8cd0cf557e8f",
+	"sourceHead": "91f1dbb654960b9e8ce8ee07365809ab5c43edd8",
+	"base": "5ce59f1b82375b98e987a8fcfccf99b9f5109a27",
+	"builtSourceFingerprint": "0946eeb606c09ed881b724aff74d10c506530760ebe52f3da1aa1f26b21f2f9e",
+	"sourceDataSHA256": "0b17230acb88e06b32f705e9f6483aba8716bbee23fe774017e192b4016d1dd1",
 	"files": [
 		"data/learnsets.ts",
-		"data/pokedex.ts",
 		"data/pride-signatures.ts",
-		"data/stat-balance-approved.ts",
 		"sim/dex-species.ts"
 	],
 	"deletedFiles": [],
@@ -55323,7 +55321,7 @@
 					"adaptivecategory": 1
 				},
 				"desc": "",
-				"shortDesc": "Adaptive slice. Uses the primary type. High critical-hit ratio.",
+				"shortDesc": "Adaptive slice. High crit rate. Primary type, or Flying/Dark by matchup for Ninjask.",
 				"hasSheerForceBoost": false
 			},
 			"babydolleyes": {

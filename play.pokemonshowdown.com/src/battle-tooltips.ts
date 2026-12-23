@@ -252,7 +252,7 @@ class ModifiableValue {
 
 class BattleTooltips {
 	static readonly matchupBeamMoves = new Set([
-		'triattack', 'aurorabeam', 'magnetbomb', 'maximumuzumaki', 'unbounduzumaki',
+		'triattack', 'aurorabeam', 'magnetbomb', 'maximumuzumaki', 'unbounduzumaki', 'azuresever',
 	]);
 	static getTypeAbilityWeakness(type: TypeName, ability: ID, dex: ModdedDex = Dex): number {
 		const effects = Dex.getAbilityEffects(ability, new Set<ID>(), dex);
@@ -2273,7 +2273,8 @@ class BattleTooltips {
 		if (!pokemon) return [moveType, category];
 
 		let pokemonTypes = pokemon.getTypeList(serverPokemon);
-		if (move.id === 'lightfall' || move.id === 'azuresever') moveType = pokemonTypes[0];
+		const ninja = move.id === 'azuresever' && toID(pokemon.speciesForme) === 'ninjask';
+		if (move.id === 'lightfall' || move.id === 'azuresever') moveType = ninja ? 'Flying' : pokemonTypes[0];
 		value.reset();
 		let foe = chosenFoe;
 		if (!foe && BattleTooltips.matchupBeamMoves.has(move.id) && this.battle.gameType !== 'freeforall') {
@@ -2285,7 +2286,9 @@ class BattleTooltips {
 			if (foes.length === 1) foe = foes[0];
 		}
 		if (foe && !foe.fainted) {
-			if (move.id === 'maximumuzumaki' || move.id === 'unbounduzumaki') {
+			if (ninja) {
+				moveType = this.typeMatchupScore('Dark', foe) > this.typeMatchupScore('Flying', foe) ? 'Dark' : 'Flying';
+			} else if (move.id === 'maximumuzumaki' || move.id === 'unbounduzumaki') {
 				moveType = this.typeMatchupScore('Dark', foe) > this.typeMatchupScore('Ghost', foe) ? 'Dark' : 'Ghost';
 			} else if (move.id === 'aurorabeam') {
 				const fairy = this.typeMatchupScore('Fairy', foe);

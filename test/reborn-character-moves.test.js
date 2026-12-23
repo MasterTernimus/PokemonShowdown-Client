@@ -16,6 +16,20 @@ describe('Reborn character move presentation', () => {
 		return {p, own, tips: new BattleTooltips(battle), value: () => new ModifiableValue(battle, p, own)};
 	}
 	afterEach(() => { battle?.destroy(); battle = null; });
+	it('shows Ninjask Azure Sever using Flying on ties and Dark against Psychic', () => {
+		global.BattleTypeChart = require('../play.pokemonshowdown.com/data/typechart').BattleTypeChart;
+		const {tips, value} = setup('Ninjask');
+		const move = Dex.moves.get('azuresever');
+		assert.equal(tips.getMoveType(move, value())[0], 'Dark');
+		for (const types of ['Grass', 'Normal']) {
+			battle.p2.active[0].volatiles.typechange = ['typechange', types];
+			assert.equal(tips.getMoveType(move, value())[0], 'Flying');
+		}
+		for (const [species, type] of [['Ninjask', 'Flying'], ['Scyther', 'Bug']]) {
+			const preview = Dex.getMegaMovePreviews('Night Slash', {species, ability: 'Azure Flash'})[0];
+			assert.equal(preview.move.type, type);
+		}
+	});
 	it('previews the leading Tri Attack beam from the visible foe typing', () => {
 		global.BattleTypeChart = require('../play.pokemonshowdown.com/data/typechart').BattleTypeChart;
 		const {tips, value} = setup();

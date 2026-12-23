@@ -151613,7 +151613,7 @@ Object.assign(CUSTOM_MOVE_UPDATES, {
 			"adaptivecategory": 1,
 		},
 		"desc": "",
-		"shortDesc": "Adaptive slice. Uses the primary type. High critical-hit ratio.",
+		"shortDesc": "Adaptive slice. High crit rate. Primary type, or Flying/Dark by matchup for Ninjask.",
 		"hasSheerForceBoost": false,
 	},
 	"babydolleyes": {
@@ -209854,7 +209854,8 @@ const Dex = new class implements ModdedDex {
 			const category = signature.flags.adaptivecategory ?
 				this.adaptiveSetCategory(signature, set, dex.species.get(set.species)) : signature.category;
 			const label = dex.abilities.get(stance.ability).name + ' → ' + signature.name;
-			const type = ['lightfall', 'azuresever'].includes(signature.id) ?
+			const type = signature.id === 'azuresever' && toID(set.species) === 'ninjask' ? 'Flying' :
+				['lightfall', 'azuresever'].includes(signature.id) ?
 				dex.species.get(set.species).types[0] : signature.type;
 			return [{label, move: {...signature, category, type}}];
 		}
