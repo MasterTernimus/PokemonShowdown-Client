@@ -25,11 +25,26 @@ describe('Reborn character move presentation', () => {
 			battle.p2.active[0].volatiles.typechange = ['typechange', types];
 			assert.equal(tips.getMoveType(move, value())[0], 'Flying');
 		}
-		for (const [species, type] of [['Ninjask', 'Flying'], ['Scyther', 'Bug']]) {
+		for (const [species, type] of [['Ninjask', 'Flying'], ['Scyther', 'Flying']]) {
 			const preview = Dex.getMegaMovePreviews('Night Slash', {species, ability: 'Azure Flash'})[0];
 			assert.equal(preview.move.type, type);
 		}
 	});
+	for (const [name, first, other, target] of [
+		['Farfetchd', 'Flying', 'Fighting', 'Rock'], ['Scyther', 'Flying', 'Dark', 'Psychic'],
+		['Samurott-Hisui', 'Water', 'Fighting', 'Normal'], ['Doublade', 'Ghost', 'Steel', 'Normal'],
+		['Zangoose', 'Normal', 'Fighting', 'Rock'],
+	]) {
+		it('previews both Azure choices for ' + name, () => {
+			global.BattleTypeChart = require('../play.pokemonshowdown.com/data/typechart').BattleTypeChart;
+			const {tips, value} = setup(name);
+			const preview = Dex.getMegaMovePreviews('Night Slash', {species: name, ability: 'Azure Flash'})[0].move;
+			assert.equal(preview.type, first);
+			assert(preview.shortDesc.includes(first + ' or ' + other));
+			battle.p2.active[0].volatiles.typechange = ['typechange', target];
+			assert.equal(tips.getMoveType(Dex.moves.get('azuresever'), value())[0], other);
+		});
+	}
 	it('previews the leading Tri Attack beam from the visible foe typing', () => {
 		global.BattleTypeChart = require('../play.pokemonshowdown.com/data/typechart').BattleTypeChart;
 		const {tips, value} = setup();

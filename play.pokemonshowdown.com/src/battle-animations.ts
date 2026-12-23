@@ -2163,7 +2163,8 @@ function courtBadge(state: Record<string, string>, field = '') {
 	}
 	if (n >= 2) help.push('Marked foes deal 10% less to the Court.');
 	if (n >= 3) help.push('Ignore their defensive boosts.');
-	if (loyalty && n < 4) help.push('Build with marks, guard hits on marks, frostbite, care or a joint attack.');
+	if (loyalty && n < 4) help.push('Hit a mark for +1. Guards earn per target, others share one per turn. ' +
+		'Switch between Court roles for +1 every two turns. Marks, frostbite, care and joint attacks also count.');
 	const next = ['Heal the King by 1/8.', 'Marked foes deal 10% less.', 'Ignore marked foes’ defensive boosts.',
 		'Ready Purge.', courtPurge[state.role]];
 	return pressureBadge('shadow', n === 4 ? '♛' : state.role === 'azure' ? '⚔' : '♟', label, help.join(' '),

@@ -135178,7 +135178,7 @@ Object.assign(CUSTOM_ABILITY_UPDATES, {
 		"name": "Colourless King",
 		"num": 34401,
 		"gen": 9,
-		"desc": "Mark the first foe damaged until it faints. Take 10% less from marked foes. Living allies grant 20% power (Azure), 20% protection (Shadow), status and hail immunity (Frozen), and 1/16 healing each turn (Attendant). All three roles grant Prankster and two marks in doubles. Gain Loyalty for marks, guard hits, frostbite, healing and joint attacks. At four, an ally can spend Purge on a mark. If the whole Court falls after assembling, heal 1/3, cure status and gain Mold Breaker for three turns. On Chess Board always King. Complete Courts start at 2 Loyalty and first Purge traps for a turn.",
+		"desc": "Mark the first foe damaged until it faints. Take 10% less from marked foes. Living allies grant 20% power (Azure), 20% protection (Shadow), status and hail immunity (Frozen), and 1/16 healing each turn (Attendant). All three roles grant Prankster and two marks in doubles. Gain Loyalty for marks, guard hits on marks, frostbite, healing and joint attacks. Other roles share +1 per turn for hitting a mark. Switch between Court roles for +1 every two turns. At four, an ally can spend Purge on a mark. If the whole Court falls after assembling, heal 1/3, cure status and gain Mold Breaker for three turns. On Chess Board always King. Complete Courts start at 2 Loyalty and first Purge traps for a turn.",
 		"shortDesc": "Frisk. Mark foes and inherit perks from living Court allies. Snarl becomes Purge Order.",
 		"rating": 4,
 		"flags": {},
@@ -151613,7 +151613,7 @@ Object.assign(CUSTOM_MOVE_UPDATES, {
 			"adaptivecategory": 1,
 		},
 		"desc": "",
-		"shortDesc": "Adaptive slice. High crit rate. Primary type, or Flying/Dark by matchup for Ninjask.",
+		"shortDesc": "Adaptive slice. High crit rate. Uses the more effective of the user's two Azure types.",
 		"hasSheerForceBoost": false,
 	},
 	"babydolleyes": {
@@ -207381,7 +207381,7 @@ const STONE_MOVE_ROUTES = [
 ];
 // END SERVER WORKING SYNC STONE MOVE ROUTES
 // BEGIN SERVER WORKING SYNC STANCE MOVE ROUTES
-const STANCE_MOVE_ROUTES: Record<string, {ability: string, base: string, move: string, component?: string}> = {
+const STANCE_MOVE_ROUTES: Record<string, {ability: string, base: string, move: string, component?: string, azureTypes?: [TypeName, TypeName]}> = {
 	"samurott": {
 		"ability": "shogunstance",
 		"base": "razorshell",
@@ -208055,36 +208055,64 @@ const STANCE_MOVE_ROUTES: Record<string, {ability: string, base: string, move: s
 		"ability": "azureflash",
 		"base": "nightslash",
 		"move": "azuresever",
+		"azureTypes": [
+			"Flying",
+			"Fighting",
+		],
 	},
 	"scyther:azureflash": {
 		"ability": "azureflash",
 		"base": "nightslash",
 		"move": "azuresever",
+		"azureTypes": [
+			"Flying",
+			"Dark",
+		],
 	},
 	"ninjask:azureflash": {
 		"ability": "azureflash",
 		"base": "nightslash",
 		"move": "azuresever",
+		"azureTypes": [
+			"Flying",
+			"Dark",
+		],
 	},
 	"samurotthisui:azureflash": {
 		"ability": "azureflash",
 		"base": "nightslash",
 		"move": "azuresever",
+		"azureTypes": [
+			"Water",
+			"Fighting",
+		],
 	},
 	"samurotthisuialt:azureflash": {
 		"ability": "azureflash",
 		"base": "nightslash",
 		"move": "azuresever",
+		"azureTypes": [
+			"Water",
+			"Fighting",
+		],
 	},
 	"doublade:azureflash": {
 		"ability": "azureflash",
 		"base": "nightslash",
 		"move": "azuresever",
+		"azureTypes": [
+			"Ghost",
+			"Steel",
+		],
 	},
 	"zangoose:azureflash": {
 		"ability": "azureflash",
 		"base": "nightslash",
 		"move": "azuresever",
+		"azureTypes": [
+			"Normal",
+			"Fighting",
+		],
 	},
 	"greninja:shadowretainer": {
 		"ability": "shadowretainer",
@@ -209854,10 +209882,11 @@ const Dex = new class implements ModdedDex {
 			const category = signature.flags.adaptivecategory ?
 				this.adaptiveSetCategory(signature, set, dex.species.get(set.species)) : signature.category;
 			const label = dex.abilities.get(stance.ability).name + ' → ' + signature.name;
-			const type = signature.id === 'azuresever' && toID(set.species) === 'ninjask' ? 'Flying' :
-				['lightfall', 'azuresever'].includes(signature.id) ?
-				dex.species.get(set.species).types[0] : signature.type;
-			return [{label, move: {...signature, category, type}}];
+			const type = stance.azureTypes?.[0] ||
+				(signature.id === 'lightfall' ? dex.species.get(set.species).types[0] : signature.type);
+			const shortDesc = stance.azureTypes ?
+				'Adaptive slice. High crit rate. ' + stance.azureTypes.join(' or ') + ' by matchup.' : signature.shortDesc;
+			return [{label, move: {...signature, category, type, shortDesc}}];
 		}
 		// Monarch of Ice grants Crown Crash to Mega Empoleon X.
 		const variants = move === 'wavecrash' ? {empoleonmegax: 'crowncrash'} : this.megaMoveConversions[move];

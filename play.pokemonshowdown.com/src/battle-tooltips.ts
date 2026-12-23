@@ -2273,8 +2273,9 @@ class BattleTooltips {
 		if (!pokemon) return [moveType, category];
 
 		let pokemonTypes = pokemon.getTypeList(serverPokemon);
-		const ninja = move.id === 'azuresever' && toID(pokemon.speciesForme) === 'ninjask';
-		if (move.id === 'lightfall' || move.id === 'azuresever') moveType = ninja ? 'Flying' : pokemonTypes[0];
+		const azureTypes = move.id === 'azuresever' ?
+			Dex.getStanceMoveRoute(pokemon.speciesForme, 'Azure Flash')?.azureTypes : undefined;
+		if (move.id === 'lightfall' || move.id === 'azuresever') moveType = azureTypes?.[0] || pokemonTypes[0];
 		value.reset();
 		let foe = chosenFoe;
 		if (!foe && BattleTooltips.matchupBeamMoves.has(move.id) && this.battle.gameType !== 'freeforall') {
@@ -2286,8 +2287,9 @@ class BattleTooltips {
 			if (foes.length === 1) foe = foes[0];
 		}
 		if (foe && !foe.fainted) {
-			if (ninja) {
-				moveType = this.typeMatchupScore('Dark', foe) > this.typeMatchupScore('Flying', foe) ? 'Dark' : 'Flying';
+			if (azureTypes) {
+				const [first, second] = azureTypes;
+				moveType = this.typeMatchupScore(second, foe) > this.typeMatchupScore(first, foe) ? second : first;
 			} else if (move.id === 'maximumuzumaki' || move.id === 'unbounduzumaki') {
 				moveType = this.typeMatchupScore('Dark', foe) > this.typeMatchupScore('Ghost', foe) ? 'Dark' : 'Ghost';
 			} else if (move.id === 'aurorabeam') {

@@ -1,9 +1,11 @@
 {
-	"sourceHead": "91f1dbb654960b9e8ce8ee07365809ab5c43edd8",
-	"base": "5ce59f1b82375b98e987a8fcfccf99b9f5109a27",
-	"builtSourceFingerprint": "0946eeb606c09ed881b724aff74d10c506530760ebe52f3da1aa1f26b21f2f9e",
-	"sourceDataSHA256": "0b17230acb88e06b32f705e9f6483aba8716bbee23fe774017e192b4016d1dd1",
+	"sourceHead": "57aebe849c2abe67b720bb7817df11dfc077af3d",
+	"base": "59ac30244781394c54f87b5f58790a6d422f1743",
+	"builtSourceFingerprint": "621f71064bd7a0e70216af734b252d43ea82e9ad0e1f1e9cdbc5085fc4aaea18",
+	"sourceDataSHA256": "e09116395b9547a9051858fc067b59edbda42a1378c3f5826d15b1fedef65fb4",
 	"files": [
+		"data/colourless-court.ts",
+		"data/court-text.ts",
 		"data/learnsets.ts",
 		"data/pride-signatures.ts",
 		"sim/dex-species.ts"
@@ -40976,7 +40978,7 @@
 				"name": "Colourless King",
 				"num": 34401,
 				"gen": 9,
-				"desc": "Mark the first foe damaged until it faints. Take 10% less from marked foes. Living allies grant 20% power (Azure), 20% protection (Shadow), status and hail immunity (Frozen), and 1/16 healing each turn (Attendant). All three roles grant Prankster and two marks in doubles. Gain Loyalty for marks, guard hits, frostbite, healing and joint attacks. At four, an ally can spend Purge on a mark. If the whole Court falls after assembling, heal 1/3, cure status and gain Mold Breaker for three turns. On Chess Board always King. Complete Courts start at 2 Loyalty and first Purge traps for a turn.",
+				"desc": "Mark the first foe damaged until it faints. Take 10% less from marked foes. Living allies grant 20% power (Azure), 20% protection (Shadow), status and hail immunity (Frozen), and 1/16 healing each turn (Attendant). All three roles grant Prankster and two marks in doubles. Gain Loyalty for marks, guard hits on marks, frostbite, healing and joint attacks. Other roles share +1 per turn for hitting a mark. Switch between Court roles for +1 every two turns. At four, an ally can spend Purge on a mark. If the whole Court falls after assembling, heal 1/3, cure status and gain Mold Breaker for three turns. On Chess Board always King. Complete Courts start at 2 Loyalty and first Purge traps for a turn.",
 				"shortDesc": "Frisk. Mark foes and inherit perks from living Court allies. Snarl becomes Purge Order.",
 				"rating": 4,
 				"flags": {},
@@ -55321,7 +55323,7 @@
 					"adaptivecategory": 1
 				},
 				"desc": "",
-				"shortDesc": "Adaptive slice. High crit rate. Primary type, or Flying/Dark by matchup for Ninjask.",
+				"shortDesc": "Adaptive slice. High crit rate. Uses the more effective of the user's two Azure types.",
 				"hasSheerForceBoost": false
 			},
 			"babydolleyes": {
@@ -99003,37 +99005,65 @@
 			"farfetchd:azureflash": {
 				"ability": "azureflash",
 				"base": "nightslash",
-				"move": "azuresever"
+				"move": "azuresever",
+				"azureTypes": [
+					"Flying",
+					"Fighting"
+				]
 			},
 			"scyther:azureflash": {
 				"ability": "azureflash",
 				"base": "nightslash",
-				"move": "azuresever"
+				"move": "azuresever",
+				"azureTypes": [
+					"Flying",
+					"Dark"
+				]
 			},
 			"ninjask:azureflash": {
 				"ability": "azureflash",
 				"base": "nightslash",
-				"move": "azuresever"
+				"move": "azuresever",
+				"azureTypes": [
+					"Flying",
+					"Dark"
+				]
 			},
 			"samurotthisui:azureflash": {
 				"ability": "azureflash",
 				"base": "nightslash",
-				"move": "azuresever"
+				"move": "azuresever",
+				"azureTypes": [
+					"Water",
+					"Fighting"
+				]
 			},
 			"samurotthisuialt:azureflash": {
 				"ability": "azureflash",
 				"base": "nightslash",
-				"move": "azuresever"
+				"move": "azuresever",
+				"azureTypes": [
+					"Water",
+					"Fighting"
+				]
 			},
 			"doublade:azureflash": {
 				"ability": "azureflash",
 				"base": "nightslash",
-				"move": "azuresever"
+				"move": "azuresever",
+				"azureTypes": [
+					"Ghost",
+					"Steel"
+				]
 			},
 			"zangoose:azureflash": {
 				"ability": "azureflash",
 				"base": "nightslash",
-				"move": "azuresever"
+				"move": "azuresever",
+				"azureTypes": [
+					"Normal",
+					"Fighting"
+				]
 			},
 			"greninja:shadowretainer": {
 				"ability": "shadowretainer",

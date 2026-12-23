@@ -7,7 +7,7 @@ function generated(file) {const context = {exports:{}}; vm.runInNewContext(fs.re
 const raw = generated('learnsets.js').BattleLearnsets;
 const encoded = generated('teambuilder-tables.js').BattleTeambuilderTable.learnsets;
 require('./battle.test');
-const removed = ['chargebeam', 'doubleshock', 'electroball', 'risingvoltage', 'thunderbolt', 'thunderfang'];
+const removed = ['chargebeam', 'doubleshock', 'electroball', 'risingvoltage', 'thunderfang'];
 describe('Revival support and Typhlosion picker pools', () => {
 	it('runtime Dex overlays cannot re-add the deleted Electric pack', () => {
 		for (const id of ['typhlosion', 'typhlosionhisui']) for (const move of removed) assert(!global.BattleTeambuilderTable.learnsets[id][move], id + ': ' + move);
@@ -16,6 +16,9 @@ describe('Revival support and Typhlosion picker pools', () => {
 		assert(!raw[id].learnset.revivalblessing); assert(!encoded[id].revivalblessing);
 	});
 	for (const id of ['typhlosion', 'typhlosionhisui']) it(id + ' removes additions and retains original Electric attacks', () => {
+		for (const pool of [raw[id].learnset, encoded[id], global.BattleTeambuilderTable.learnsets[id]]) {
+			assert.equal(!!pool.thunderbolt, id === 'typhlosion', id + ': Thunderbolt');
+		}
 		for (const move of removed) {assert(!raw[id].learnset[move], id + ': ' + move); assert(!encoded[id][move], id + ': ' + move);}
 		for (const move of ['thunderpunch', 'wildcharge', 'shockwave', 'zapcannon', 'thunder']) {assert(raw[id].learnset[move]); assert(encoded[id][move]);}
 	});

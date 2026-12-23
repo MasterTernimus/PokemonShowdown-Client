@@ -90,7 +90,7 @@ function characterAliases(credit) {
  return [...new Set(names.map(name => name.toLowerCase().replace(/[^a-z0-9]/g, '')).filter(Boolean))];
 }
 const stoneSignatures = require(path.join(server, 'dist/data/stone-signatures')).MegaSignatureDisplayRoutes;
-const {SkillSignatures: pride, StarSignatures, EchoSignatures, VoiceSignatures, CourtSignatures} = require(path.join(server, 'dist/data/pride-signatures'));
+const {SkillSignatures: pride, StarSignatures, EchoSignatures, VoiceSignatures, CourtSignatures, AzureSeverTypes} = require(path.join(server, 'dist/data/pride-signatures'));
 const stars = {...StarSignatures, ...EchoSignatures};
 const signatureMoveIDs = new Set([...Object.values(stoneSignatures), ...Object.values(pride), ...Object.values(stars), ...Object.values(VoiceSignatures)].map(signature => Dex.moves.get(signature.name).id));
 for (const id of [...groups.moves].sort()) {
@@ -150,9 +150,11 @@ snapshot.stanceMoveRoutes = Object.fromEntries([...Object.entries(require(path.j
 // One species may have multiple conversions of the same move, e.g. Electivire's Thunder Punch.
 const pressure = require(path.join(server, 'dist/data/pressure-signatures')).PressureSignatures;
 for (const [species, {ability, base, name}] of [...Object.entries(pressure), ...Object.entries(stars), ...Object.entries(VoiceSignatures), ...Object.entries(CourtSignatures)]) {
-	snapshot.stanceMoveRoutes[species + ':' + ability] = {ability, base, move: Dex.moves.get(name).id};
+	snapshot.stanceMoveRoutes[species + ':' + ability] = {
+		ability, base, move: Dex.moves.get(name).id, azureTypes: ability === 'azureflash' ? AzureSeverTypes[species] : undefined,
+	};
 }
-block('STANCE MOVE ROUTES', 'const Dex = new class', 'const STANCE_MOVE_ROUTES: Record<string, {ability: string, base: string, move: string, component?: string}> = ' + json(snapshot.stanceMoveRoutes) + ';');
+block('STANCE MOVE ROUTES', 'const Dex = new class', 'const STANCE_MOVE_ROUTES: Record<string, {ability: string, base: string, move: string, component?: string, azureTypes?: [TypeName, TypeName]}> = ' + json(snapshot.stanceMoveRoutes) + ';');
 snapshot.learnsetExclusions = require(path.join(server, 'dist/sim/dex-species')).Gen9MoveLearnsetExclusions;
 block('LEARNSET EXCLUSIONS', 'const CUSTOM_LEARNSET_REMOVAL_IDS =', `const SERVER_GEN9_LEARNSET_EXCLUSIONS: {[id: string]: readonly string[]} = ${json(snapshot.learnsetExclusions)};`);
 block('GUARDIAN CONTEXT', 'const CUSTOM_ABILITY_UPDATE_IDS =', `const GUARDIAN_LEGACY_DESCRIPTIONS: {[id: string]: {desc: string; shortDesc: string}} = ${json(require(path.join(server, 'dist/data/base-guardian-reworks')).GuardianLegacyDescriptions)};`);

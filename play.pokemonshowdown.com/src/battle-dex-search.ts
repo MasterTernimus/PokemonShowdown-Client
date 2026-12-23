@@ -1499,6 +1499,9 @@ abstract class BattleTypedSearch<T extends SearchType> {
 		return '' as ID;
 	}
 	protected canLearn(speciesid: ID, moveid: ID) {
+		if (this.dex.gen >= 9 && speciesid === 'espeon' && moveid === 'icywind') {
+			return toID(this.set?.ability) === 'mindfreeze';
+		}
 		if (this.dex.gen >= 9 && speciesid === 'umbreon' && moveid === 'radiantassault') {
 			return toID(this.set?.ability) === 'ascendance';
 		}
@@ -2559,6 +2562,11 @@ class BattleMoveSearch extends BattleTypedSearch<'move'> {
 				}
 				if (valid) moves.push(id);
 			}
+		}
+
+		if (dex.gen >= 9 && species.id === 'espeon' && !isHackmons) {
+			moves = moves.filter(id => id !== 'icywind');
+			if (toID(this.set?.ability) === 'mindfreeze') moves.push('icywind' as ID);
 		}
 
 		const eeveeStarterMoveOrder = [

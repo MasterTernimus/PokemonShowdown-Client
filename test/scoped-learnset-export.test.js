@@ -4,6 +4,18 @@ const {BattleMoveSearch,DexSearch}=new Function(fs.readFileSync('play.pokemonsho
 const raw=require('../play.pokemonshowdown.com/data/learnsets').BattleLearnsets;
 const pairs=[['politoed','boomburst'],['primarina','boomburst'],['kommoo','shellsmash'],['luxray','extremespeed'],['luxraymega','extremespeed'],['scrafty','swordsdance'],['scraftymega','swordsdance'],['feraligatr','aquastep'],['gardevoirmega','darkvoid'],['froslassmega','bleakwindstorm'],['florgeswhite','magicpowder'],['typhlosionhisui','bitterblade'],['aegislashblade','tachyoncutter'],['gengargmax','spectralthief']];
 describe('Scoped Gen9 movepool removal export and ancestor search',()=>{
+ it('keeps new Court pass moves specific to the right forms and abilities', () => {
+  for (const [species, ability, move, expected] of [
+   ['espeon', 'Mind Freeze', 'icywind', true], ['espeon', 'Trace', 'icywind', false],
+   ['furfroupharaoh', 'Fur Coat', 'shadowclaw', true], ['furfrou', 'Fur Coat', 'shadowclaw', false],
+   ['sawsbucksummer', 'Summer Striker', 'temperflare', true], ['sawsbuckwinter', 'Winter Striker', 'temperflare', false],
+  ]) {
+   const search = new BattleMoveSearch('move', 'gen9dragonsden', {species, ability, moves: []});
+   assert.equal(search.canLearn(species, move), expected, species + '/' + ability + ' legality');
+   const rows = search.getBaseResults().filter(r => r[0] === 'move' && r[1] === move);
+   assert.equal(rows.length, Number(expected), species + '/' + ability + ' suggestions');
+  }
+ });
  it('offers the restored Bronzong and Haxorus moves in the field teambuilder', () => {
   const bronzongMoves = [
    'afteryou', 'assurance', 'eerieimpulse', 'icebeam', 'magicalleaf', 'magiccoat', 'magicroom', 'mefirst',
