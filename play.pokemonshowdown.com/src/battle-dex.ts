@@ -76480,7 +76480,7 @@ const CUSTOM_SPECIES_UPDATES: {[id: string]: AnyObject} = {
 	},
 	crobat: {
 		baseStats: {hp: 80, atk: 100, def: 80, spa: 100, spd: 80, spe: 130},
-		abilities: {0: 'Inner Focus', 1: 'Wind Rider', H: 'Winged Wraith'},
+		abilities: {0: 'Gale Wings', 1: 'Wind Rider', H: 'Shadow Retainer'},
 		otherFormes: ['Crobat-Alt'],
 		cosmeticFormes: ['Crobat-Alt'],
 		formeOrder: ['Crobat', 'Crobat-Alt'],
@@ -76488,7 +76488,7 @@ const CUSTOM_SPECIES_UPDATES: {[id: string]: AnyObject} = {
 	crobatalt: {
 		types: ['Poison', 'Flying'],
 		baseStats: {hp: 80, atk: 100, def: 80, spa: 100, spd: 80, spe: 130},
-		abilities: {0: 'Inner Focus', 1: 'Wind Rider', H: 'Winged Wraith'},
+		abilities: {0: 'Gale Wings', 1: 'Wind Rider', H: 'Shadow Retainer'},
 	},
 	corsolaalt: {
 		types: ['Water', 'Rock'],
@@ -78599,8 +78599,8 @@ const CUSTOM_ABILITY_UPDATES: {[id: string]: AnyObject} = {
 	},
 	wingedwraith: {
 		name: 'Winged Wraith',
-		desc: "This Pokemon has Infiltrator and Gale Wings' effects.",
-		shortDesc: 'Infiltrator + Gale Wings.',
+		desc: "This Pokemon has Inner Focus and Infiltrator.",
+		shortDesc: 'Inner Focus + Infiltrator.',
 	},
 	toxicsink: {
 		name: 'Toxic Sink',
@@ -88851,6 +88851,7 @@ for (const [id, update] of Object.entries({
 			"0": "Scrappy",
 			"1": "Noble Armor",
 			"H": "Sturdy",
+			"S": "Frozen Promise",
 		},
 		"baseStats": {
 			"hp": 95,
@@ -89396,6 +89397,7 @@ for (const [id, update] of Object.entries({
 			"0": "Raging Beast",
 			"1": "Floe Hunter",
 			"H": "Swift Swim",
+			"S": "Frozen Promise",
 		},
 		"baseStats": {
 			"hp": 100,
@@ -93294,7 +93296,7 @@ for (const [id, update] of Object.entries({
 		"abilities": {
 			"0": "Gale Wings",
 			"1": "Wind Rider",
-			"H": "Winged Wraith",
+			"H": "Shadow Retainer",
 		},
 		"baseStats": {
 			"hp": 80,
@@ -93309,7 +93311,7 @@ for (const [id, update] of Object.entries({
 			"Flying",
 		],
 		"passives": [
-			"innerfocus",
+			"wingedwraith",
 		],
 		"replaceAbilities": true,
 	},
@@ -93317,7 +93319,7 @@ for (const [id, update] of Object.entries({
 		"abilities": {
 			"0": "Gale Wings",
 			"1": "Wind Rider",
-			"H": "Winged Wraith",
+			"H": "Shadow Retainer",
 		},
 		"baseStats": {
 			"hp": 80,
@@ -93332,7 +93334,7 @@ for (const [id, update] of Object.entries({
 			"Flying",
 		],
 		"passives": [
-			"innerfocus",
+			"wingedwraith",
 		],
 		"replaceAbilities": true,
 	},
@@ -93859,6 +93861,7 @@ for (const [id, update] of Object.entries({
 			"0": "Fallen Star",
 			"1": "Silent Flight",
 			"H": "Canopy Performer",
+			"S": "Shadow Retainer",
 		},
 		"baseStats": {
 			"hp": 83,
@@ -93882,6 +93885,7 @@ for (const [id, update] of Object.entries({
 			"0": "Fallen Star",
 			"1": "Silent Flight",
 			"H": "Canopy Performer",
+			"S": "Shadow Retainer",
 		},
 		"baseStats": {
 			"hp": 83,
@@ -113880,6 +113884,7 @@ for (const [id, update] of Object.entries({
 			"0": "Swift Swim",
 			"1": "Blade Mastery",
 			"H": "Shogun Stance",
+			"S": "Azure Flash",
 		},
 		"baseStats": {
 			"hp": 95,
@@ -113903,6 +113908,7 @@ for (const [id, update] of Object.entries({
 			"0": "Swift Swim",
 			"1": "Blade Mastery",
 			"H": "Shogun Stance",
+			"S": "Azure Flash",
 		},
 		"baseStats": {
 			"hp": 95,
@@ -114741,8 +114747,7 @@ for (const [id, update] of Object.entries({
 		"abilities": {
 			"0": "Technician",
 			"1": "Hyper Cutter",
-			"H": "Swarm",
-			"S": "Azure Flash",
+			"H": "Azure Flash",
 		},
 		"baseStats": {
 			"hp": 70,
@@ -114757,7 +114762,7 @@ for (const [id, update] of Object.entries({
 			"Flying",
 		],
 		"passives": [
-			"steadfast",
+			"swarm",
 		],
 		"replaceAbilities": true,
 	},
@@ -128916,8 +128921,8 @@ const CUSTOM_ABILITY_DISPLAY_COMPONENTS: {[id: string]: string[]} = {
 	"furcoat": [],
 	"galewings": [],
 	"wingedwraith": [
+		"innerfocus",
 		"infiltrator",
-		"merciless",
 	],
 	"galvanize": [],
 	"gluttony": [],
@@ -131363,6 +131368,10 @@ const CUSTOM_SIGNATURE_PASSIVE_REMOVED_COMPONENTS: {[id: string]: readonly strin
 	],
 };
 const CUSTOM_SIGNATURE_PASSIVE_COMPONENTS: {[id: string]: readonly string[]} = {
+	"wingedwraith": [
+		"innerfocus",
+		"infiltrator",
+	],
 	"leekguard": [
 		"sharpness",
 	],
@@ -147837,8 +147846,8 @@ Object.assign(CUSTOM_ABILITY_UPDATES, {
 		"name": "Winged Wraith",
 		"num": 10370,
 		"gen": 9,
-		"desc": "Infiltrator bypasses Substitute and opposing screens, Safeguard and Mist. Merciless makes attacks critical hits against poisoned foes and on its corrosive fields. On Chessboard, its critical-hit rate rises as the target loses HP. Bloodwing Pressure: Flying, Poison or draining attacks build once per foe damaged per move. Switching banks progress. The first heals 1/16 HP. After two charges the next qualifying hit releases the effect. Poison one surviving foe and heal 1/8 HP, or heal 1/4 HP if the foe is already poisoned. Signature move: Crimson Drain.",
-		"shortDesc": "Infiltrator + Merciless. Bloodwing poisons foes and restores HP.",
+		"desc": "Prevents flinching and Intimidate. Moves bypass Substitute, screens, Mist and Safeguard.",
+		"shortDesc": "Inner Focus + Infiltrator. Prevents flinching and Intimidate. Bypasses screens and Substitute.",
 		"rating": 4,
 		"flags": {},
 		"isNonstandard": null,
@@ -148260,7 +148269,7 @@ const CUSTOM_ABILITY_COMPONENT_OVERRIDES: {[id: string]: readonly ID[]} = {
 	aeviandream: ['baddreams' as ID, 'shedskin' as ID, 'toughclaws' as ID],
 	schooling: ['hydrabond' as ID, 'selfrepair' as ID, 'moldbreaker' as ID],
 	seviischooling: ['schooling' as ID, 'hydrabond' as ID, 'selfrepair' as ID, 'moldbreaker' as ID],
-	wingedwraith: ['infiltrator' as ID, 'galewings' as ID],
+	wingedwraith: ['innerfocus' as ID, 'infiltrator' as ID],
 	toxicsink: ['effectspore' as ID, 'stormdrain' as ID, 'invigorate' as ID],
 
 	neurotoxin: ['hydrabond' as ID, 'shedskin' as ID, 'regenerator' as ID],
@@ -154956,30 +154965,6 @@ Object.assign(CUSTOM_MOVE_UPDATES, {
 		},
 		"desc": "Uses the higher of the user's Attack and Sp. Atk. Uses the higher offense. High critical rate. A foe left below half HP cannot heal for 2 turns. Mega Absol Z breaks screens before damage only if its own Ill Omen is pending in that slot.",
 		"shortDesc": "Adaptive. Adaptive. High critical rate. Blocks healing below half HP for 2 turns.",
-		"hasSheerForceBoost": false,
-	},
-	"crimsondrain": {
-		"name": "Crimson Drain",
-		"num": 33377,
-		"type": "Bug",
-		"category": "Physical",
-		"basePower": 90,
-		"accuracy": 100,
-		"critRatio": 1,
-		"pp": 10,
-		"priority": 0,
-		"target": "normal",
-		"flags": {
-			"contact": 1,
-			"protect": 1,
-			"mirror": 1,
-			"heal": 1,
-			"metronome": 1,
-			"adaptivecategory": 1,
-			"megasignature": 1,
-		},
-		"desc": "Uses the higher of the user's Attack and Sp. Atk. Restores HP equal to 75% of the damage dealt.",
-		"shortDesc": "Adaptive. Recovers 75% of damage dealt.",
 		"hasSheerForceBoost": false,
 	},
 	"crosschop": {
@@ -182164,8 +182149,8 @@ Object.assign(CUSTOM_ABILITY_COMPONENT_OVERRIDES, {
 	"windrider": [],
 	"windysurge": [],
 	"wingedwraith": [
+		"innerfocus",
 		"infiltrator",
-		"merciless",
 	],
 	"winterherald": [
 		"snowwarning",
@@ -185483,8 +185468,8 @@ const SERVER_ABILITY_COMPONENTS: {[id: string]: readonly string[]} = {
 	"windrider": [],
 	"windysurge": [],
 	"wingedwraith": [
+		"innerfocus",
 		"infiltrator",
-		"merciless",
 	],
 	"winterherald": [
 		"snowwarning",
@@ -207751,16 +207736,6 @@ const STANCE_MOVE_ROUTES: Record<string, {ability: string, base: string, move: s
 		"base": "earthpower",
 		"move": "crownquake",
 	},
-	"crobat:wingedwraith": {
-		"ability": "wingedwraith",
-		"base": "leechlife",
-		"move": "crimsondrain",
-	},
-	"crobatalt:wingedwraith": {
-		"ability": "wingedwraith",
-		"base": "leechlife",
-		"move": "crimsondrain",
-	},
 	"goodra:gentleembrace": {
 		"ability": "gentleembrace",
 		"base": "dragonpulse",
@@ -208078,6 +208053,24 @@ const STANCE_MOVE_ROUTES: Record<string, {ability: string, base: string, move: s
 			"Dark",
 		],
 	},
+	"samurott:azureflash": {
+		"ability": "azureflash",
+		"base": "nightslash",
+		"move": "azuresever",
+		"azureTypes": [
+			"Fighting",
+			"Dark",
+		],
+	},
+	"samurottalt:azureflash": {
+		"ability": "azureflash",
+		"base": "nightslash",
+		"move": "azuresever",
+		"azureTypes": [
+			"Fighting",
+			"Dark",
+		],
+	},
 	"samurotthisui:azureflash": {
 		"ability": "azureflash",
 		"base": "nightslash",
@@ -208150,6 +208143,26 @@ const STANCE_MOVE_ROUTES: Record<string, {ability: string, base: string, move: s
 		"move": "shadowpassage",
 	},
 	"toxicroakdeso:shadowretainer": {
+		"ability": "shadowretainer",
+		"base": "uturn",
+		"move": "shadowpassage",
+	},
+	"crobat:shadowretainer": {
+		"ability": "shadowretainer",
+		"base": "uturn",
+		"move": "shadowpassage",
+	},
+	"crobatalt:shadowretainer": {
+		"ability": "shadowretainer",
+		"base": "uturn",
+		"move": "shadowpassage",
+	},
+	"decidueye:shadowretainer": {
+		"ability": "shadowretainer",
+		"base": "uturn",
+		"move": "shadowpassage",
+	},
+	"decidueyealt:shadowretainer": {
 		"ability": "shadowretainer",
 		"base": "uturn",
 		"move": "shadowpassage",
@@ -208814,7 +208827,7 @@ const Dex = new class implements ModdedDex {
 			monarchofice: 'Ice Crown', emperorsresolve: 'Tide Crown',
 			deepbore: 'Bedrock', corrosiveburn: 'Fever', crushingvenom: 'Pincer', perfectform: 'Kiai',
 			dynamoheart: 'Dynamo', furnaceheart: 'Furnace', abysssniper: 'Deadeye',
-			patriarchswrath: 'Siege', matriarchsvigil: 'Regency', wingedwraith: 'Bloodwing',
+			patriarchswrath: 'Siege', matriarchsvigil: 'Regency',
 			goldentalons: 'Razor Plume',
 			gentleembrace: 'Dewdrop', shellboundfury: 'Shellguard',
 			plasmaeruption: 'Plasma', razorcurrent: 'Bloodwake', calderacore: 'Caldera', heavenlychorus: 'Chorus',

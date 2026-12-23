@@ -1,13 +1,21 @@
 {
-	"sourceHead": "57aebe849c2abe67b720bb7817df11dfc077af3d",
-	"base": "59ac30244781394c54f87b5f58790a6d422f1743",
-	"builtSourceFingerprint": "621f71064bd7a0e70216af734b252d43ea82e9ad0e1f1e9cdbc5085fc4aaea18",
-	"sourceDataSHA256": "e09116395b9547a9051858fc067b59edbda42a1378c3f5826d15b1fedef65fb4",
+	"sourceHead": "8f6f32cfd93d2cc06ff0131c0d655963ffa6344c",
+	"base": "8072eaeaf1d26efd4a47c022c0e90b56a7247f1f",
+	"builtSourceFingerprint": "a33cf820b4de4e84ace3de4d6feb9f1458a800990209acd9c15bc8c3f3ecc3e7",
+	"sourceDataSHA256": "70ce0c2aec328b765dbc663d867f0a94e88b69f0a61eba0335a6f316653b6ec3",
 	"files": [
-		"data/colourless-court.ts",
-		"data/court-text.ts",
-		"data/learnsets.ts",
+		"data/abilities.ts",
+		"data/ability-components.ts",
+		"data/ability-descriptions.ts",
+		"data/ability-display-summaries.ts",
+		"data/mega-meters.ts",
+		"data/pokedex.ts",
+		"data/pressure-signatures.ts",
 		"data/pride-signatures.ts",
+		"data/short-description-audit.ts",
+		"data/signature-passive-data.ts",
+		"data/species-passives.ts",
+		"data/text/abilities.ts",
 		"sim/dex-species.ts"
 	],
 	"deletedFiles": [],
@@ -71,6 +79,10 @@
 			]
 		},
 		"signaturePassiveComponents": {
+			"wingedwraith": [
+				"innerfocus",
+				"infiltrator"
+			],
 			"leekguard": [
 				"sharpness"
 			],
@@ -3861,7 +3873,8 @@
 				"abilities": {
 					"0": "Scrappy",
 					"1": "Noble Armor",
-					"H": "Sturdy"
+					"H": "Sturdy",
+					"S": "Frozen Promise"
 				},
 				"baseStats": {
 					"hp": 95,
@@ -4406,7 +4419,8 @@
 				"abilities": {
 					"0": "Raging Beast",
 					"1": "Floe Hunter",
-					"H": "Swift Swim"
+					"H": "Swift Swim",
+					"S": "Frozen Promise"
 				},
 				"baseStats": {
 					"hp": 100,
@@ -8305,7 +8319,7 @@
 				"abilities": {
 					"0": "Gale Wings",
 					"1": "Wind Rider",
-					"H": "Winged Wraith"
+					"H": "Shadow Retainer"
 				},
 				"baseStats": {
 					"hp": 80,
@@ -8320,7 +8334,7 @@
 					"Flying"
 				],
 				"passives": [
-					"innerfocus"
+					"wingedwraith"
 				],
 				"replaceAbilities": true
 			},
@@ -8328,7 +8342,7 @@
 				"abilities": {
 					"0": "Gale Wings",
 					"1": "Wind Rider",
-					"H": "Winged Wraith"
+					"H": "Shadow Retainer"
 				},
 				"baseStats": {
 					"hp": 80,
@@ -8343,7 +8357,7 @@
 					"Flying"
 				],
 				"passives": [
-					"innerfocus"
+					"wingedwraith"
 				],
 				"replaceAbilities": true
 			},
@@ -8869,7 +8883,8 @@
 				"abilities": {
 					"0": "Fallen Star",
 					"1": "Silent Flight",
-					"H": "Canopy Performer"
+					"H": "Canopy Performer",
+					"S": "Shadow Retainer"
 				},
 				"baseStats": {
 					"hp": 83,
@@ -8892,7 +8907,8 @@
 				"abilities": {
 					"0": "Fallen Star",
 					"1": "Silent Flight",
-					"H": "Canopy Performer"
+					"H": "Canopy Performer",
+					"S": "Shadow Retainer"
 				},
 				"baseStats": {
 					"hp": 83,
@@ -28890,7 +28906,8 @@
 				"abilities": {
 					"0": "Swift Swim",
 					"1": "Blade Mastery",
-					"H": "Shogun Stance"
+					"H": "Shogun Stance",
+					"S": "Azure Flash"
 				},
 				"baseStats": {
 					"hp": 95,
@@ -28913,7 +28930,8 @@
 				"abilities": {
 					"0": "Swift Swim",
 					"1": "Blade Mastery",
-					"H": "Shogun Stance"
+					"H": "Shogun Stance",
+					"S": "Azure Flash"
 				},
 				"baseStats": {
 					"hp": 95,
@@ -29752,8 +29770,7 @@
 				"abilities": {
 					"0": "Technician",
 					"1": "Hyper Cutter",
-					"H": "Swarm",
-					"S": "Azure Flash"
+					"H": "Azure Flash"
 				},
 				"baseStats": {
 					"hp": 70,
@@ -29768,7 +29785,7 @@
 					"Flying"
 				],
 				"passives": [
-					"steadfast"
+					"swarm"
 				],
 				"replaceAbilities": true
 			},
@@ -53637,8 +53654,8 @@
 				"name": "Winged Wraith",
 				"num": 10370,
 				"gen": 9,
-				"desc": "Infiltrator bypasses Substitute and opposing screens, Safeguard and Mist. Merciless makes attacks critical hits against poisoned foes and on its corrosive fields. On Chessboard, its critical-hit rate rises as the target loses HP. Bloodwing Pressure: Flying, Poison or draining attacks build once per foe damaged per move. Switching banks progress. The first heals 1/16 HP. After two charges the next qualifying hit releases the effect. Poison one surviving foe and heal 1/8 HP, or heal 1/4 HP if the foe is already poisoned. Signature move: Crimson Drain.",
-				"shortDesc": "Infiltrator + Merciless. Bloodwing poisons foes and restores HP.",
+				"desc": "Prevents flinching and Intimidate. Moves bypass Substitute, screens, Mist and Safeguard.",
+				"shortDesc": "Inner Focus + Infiltrator. Prevents flinching and Intimidate. Bypasses screens and Substitute.",
 				"rating": 4,
 				"flags": {},
 				"isNonstandard": null
@@ -58666,30 +58683,6 @@
 				},
 				"desc": "Uses the higher of the user's Attack and Sp. Atk. Uses the higher offense. High critical rate. A foe left below half HP cannot heal for 2 turns. Mega Absol Z breaks screens before damage only if its own Ill Omen is pending in that slot.",
 				"shortDesc": "Adaptive. Adaptive. High critical rate. Blocks healing below half HP for 2 turns.",
-				"hasSheerForceBoost": false
-			},
-			"crimsondrain": {
-				"name": "Crimson Drain",
-				"num": 33377,
-				"type": "Bug",
-				"category": "Physical",
-				"basePower": 90,
-				"accuracy": 100,
-				"critRatio": 1,
-				"pp": 10,
-				"priority": 0,
-				"target": "normal",
-				"flags": {
-					"contact": 1,
-					"protect": 1,
-					"mirror": 1,
-					"heal": 1,
-					"metronome": 1,
-					"adaptivecategory": 1,
-					"megasignature": 1
-				},
-				"desc": "Uses the higher of the user's Attack and Sp. Atk. Restores HP equal to 75% of the damage dealt.",
-				"shortDesc": "Adaptive. Recovers 75% of damage dealt.",
 				"hasSheerForceBoost": false
 			},
 			"crosschop": {
@@ -93496,8 +93489,8 @@
 			"windrider": [],
 			"windysurge": [],
 			"wingedwraith": [
-				"infiltrator",
-				"merciless"
+				"innerfocus",
+				"infiltrator"
 			],
 			"winterherald": [
 				"snowwarning"
@@ -94544,8 +94537,8 @@
 			"furcoat": [],
 			"galewings": [],
 			"wingedwraith": [
-				"infiltrator",
-				"merciless"
+				"innerfocus",
+				"infiltrator"
 			],
 			"galvanize": [],
 			"gluttony": [],
@@ -98702,16 +98695,6 @@
 				"base": "earthpower",
 				"move": "crownquake"
 			},
-			"crobat:wingedwraith": {
-				"ability": "wingedwraith",
-				"base": "leechlife",
-				"move": "crimsondrain"
-			},
-			"crobatalt:wingedwraith": {
-				"ability": "wingedwraith",
-				"base": "leechlife",
-				"move": "crimsondrain"
-			},
 			"goodra:gentleembrace": {
 				"ability": "gentleembrace",
 				"base": "dragonpulse",
@@ -99029,6 +99012,24 @@
 					"Dark"
 				]
 			},
+			"samurott:azureflash": {
+				"ability": "azureflash",
+				"base": "nightslash",
+				"move": "azuresever",
+				"azureTypes": [
+					"Fighting",
+					"Dark"
+				]
+			},
+			"samurottalt:azureflash": {
+				"ability": "azureflash",
+				"base": "nightslash",
+				"move": "azuresever",
+				"azureTypes": [
+					"Fighting",
+					"Dark"
+				]
+			},
 			"samurotthisui:azureflash": {
 				"ability": "azureflash",
 				"base": "nightslash",
@@ -99101,6 +99102,26 @@
 				"move": "shadowpassage"
 			},
 			"toxicroakdeso:shadowretainer": {
+				"ability": "shadowretainer",
+				"base": "uturn",
+				"move": "shadowpassage"
+			},
+			"crobat:shadowretainer": {
+				"ability": "shadowretainer",
+				"base": "uturn",
+				"move": "shadowpassage"
+			},
+			"crobatalt:shadowretainer": {
+				"ability": "shadowretainer",
+				"base": "uturn",
+				"move": "shadowpassage"
+			},
+			"decidueye:shadowretainer": {
+				"ability": "shadowretainer",
+				"base": "uturn",
+				"move": "shadowpassage"
+			},
+			"decidueyealt:shadowretainer": {
 				"ability": "shadowretainer",
 				"base": "uturn",
 				"move": "shadowpassage"

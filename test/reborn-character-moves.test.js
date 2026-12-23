@@ -30,8 +30,17 @@ describe('Reborn character move presentation', () => {
 			assert.equal(preview.move.type, type);
 		}
 	});
+	it('shows Shadow Passage for Crobat and Decidueye and keeps Leech Life unchanged', () => {
+		for (const species of ['Crobat', 'Crobat-Alt', 'Decidueye', 'Decidueye-Alt']) {
+			const set = {species, ability: 'Shadow Retainer'};
+			assert.equal(Dex.getMegaMovePreviews('U-turn', set)[0].move.name, 'Shadow Passage');
+			assert.equal(Dex.getMegaMovePreviews('Leech Life', set).length, 0);
+		}
+		assert(!Dex.moves.get('crimsondrain').exists);
+	});
 	for (const [name, first, other, target] of [
 		['Farfetchd', 'Flying', 'Fighting', 'Rock'], ['Scyther', 'Flying', 'Dark', 'Psychic'],
+		['Samurott', 'Fighting', 'Dark', 'Psychic'],
 		['Samurott-Hisui', 'Water', 'Fighting', 'Normal'], ['Doublade', 'Ghost', 'Steel', 'Normal'],
 		['Zangoose', 'Normal', 'Fighting', 'Rock'],
 	]) {
