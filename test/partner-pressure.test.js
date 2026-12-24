@@ -221,6 +221,10 @@ describe('Partner Pressure previews and badges', () => {
 			if (i === 4) assert.match(tag, /pressure-ready.*survive a lethal hit.*Steal the target/);
 			delete mon.volatiles[key];
 		}
+		const library = sprite.getEffectTag('perfectoutcome', {
+			ability: 'Magic Guard', getSpecies: () => dex.species.get('gothorita'),
+		});
+		assert.match(library, /Lucky Chant/);
 		for (const ability of ['Empty Library', 'Alchemist Sight']) {
 			const help = sprite.getEffectTag('perfectoutcome', {ability});
 			assert.match(help, /Lucky Chant/);

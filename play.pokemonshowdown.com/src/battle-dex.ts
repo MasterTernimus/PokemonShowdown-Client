@@ -66610,7 +66610,7 @@ const CUSTOM_SPECIES: {[id: string]: {base: string, data: AnyObject}} = {
 			forme: 'Mega',
 			types: ['Dragon', 'Steel'],
 			baseStats: {hp: 95, atk: 177, def: 131, spa: 60, spd: 110, spe: 97},
-			abilities: {0: 'Raging Overlord'},
+			abilities: {0: "Hegemon's Will"},
 			battleOnly: 'Haxorus',
 			requiredItem: 'Haxorite',
 			spriteid: 'haxorus-alt',
@@ -76199,7 +76199,7 @@ const CUSTOM_SPECIES_UPDATES: {[id: string]: AnyObject} = {
 	},
 	tyrantrum: {
 		baseStats: {hp: 82, atk: 140, def: 120, spa: 45, spd: 73, spe: 80},
-		abilities: {0: 'Tyrant Stream', 1: 'Relic Armor', H: 'Supreme Overlord'},
+		abilities: {0: 'Tyrant Stream', 1: 'Relic Armor', H: 'Crimson Resolve'},
 		otherFormes: ['Tyrantrum-Mega'],
 		formeOrder: ['Tyrantrum', 'Tyrantrum-Mega'],
 	},
@@ -76951,7 +76951,7 @@ const CUSTOM_SPECIES_UPDATES: {[id: string]: AnyObject} = {
 	},
 	haxorusmega: {
 		baseStats: {hp: 95, atk: 177, def: 131, spa: 60, spd: 110, spe: 97},
-		abilities: {0: 'Raging Overlord'},
+		abilities: {0: "Hegemon's Will"},
 	},
 	golurk: {abilities: {0: 'Iron Fist', 1: 'No Guard', H: 'Self Repair'}},
 	sawsbuck: {
@@ -77273,11 +77273,11 @@ const CUSTOM_SPECIES_UPDATES: {[id: string]: AnyObject} = {
 	},
 	basculegion: {
 		baseStats: {hp: 120, atk: 112, def: 75, spa: 80, spd: 85, spe: 78},
-		abilities: {0: 'Noble Rider', 1: 'Supreme Overlord', H: 'Adaptability'},
+		abilities: {0: 'Noble Rider', 1: 'Crimson Resolve', H: 'Adaptability'},
 	},
 	basculegionf: {
 		baseStats: {hp: 120, atk: 80, def: 75, spa: 112, spd: 85, spe: 78},
-		abilities: {0: 'Noble Rider', 1: 'Supreme Overlord', H: 'Rapid Response'},
+		abilities: {0: 'Noble Rider', 1: 'Crimson Resolve', H: 'Rapid Response'},
 	},
 	breloom: {
 		baseStats: {"hp": 80, "atk": 130, "def": 80, "spa": 60, "spd": 80, "spe": 70},
@@ -77290,7 +77290,7 @@ const CUSTOM_SPECIES_UPDATES: {[id: string]: AnyObject} = {
 	tsareena: {
 		types: ['Grass', 'Fairy'],
 		baseStats: {hp: 72, atk: 128, def: 108, spa: 72, spd: 108, spe: 98},
-		abilities: {0: 'Empress', 1: 'Supreme Overlord', H: 'Imperial Princess'},
+		abilities: {0: 'Empress', 1: 'Crimson Resolve', H: 'Imperial Princess'},
 	},
 	pikachucosplay: {
 		types: ['Electric', 'Ice'],
@@ -77526,7 +77526,7 @@ Object.assign(CUSTOM_SPECIES_UPDATES, {
 	},
 	honchkrow: {
 		baseStats: {hp: 100, atk: 135, def: 72, spa: 71, spd: 72, spe: 90},
-		abilities: {0: 'Pressure', 1: 'Void Command', H: 'Supreme Overlord'},
+		abilities: {0: 'Pressure', 1: 'Void Command', H: 'Crimson Resolve'},
 	},
 	flamigo: {baseStats: {hp: 82, atk: 125, def: 80, spa: 75, spd: 70, spe: 105}},
 	flapple: {
@@ -77786,13 +77786,13 @@ const CUSTOM_ABILITY_UPDATES: {[id: string]: AnyObject} = {
 	},
 	auroradomain: {
 		name: "Aurora Domain",
-		desc: "Snow Warning + Relic Armor + Refrigerate; 5-turn Veil on entry. On faint, sets Fairy Tale and refreshes Aurora Veil for 5 turns. Shows \"The Aurora will persist\".",
-		shortDesc: "Snow Warning + Relic Armor + Refrigerate; 5-turn Veil on entry.",
+		desc: "Ice Body restores HP in hail and can frostbite on contact. Relic Veil + Refrigerate + Frozen Promise. Sets hail and Mist. Electric moves gain STAB and never miss in hail. Fainting grants five turns of Aurora Veil. Frozen Promise: Immune to hail damage. The first damaging enemy hit per entry deals 25% less damage. Later hits from frostbitten foes deal 15% less. Ice and Fairy attacks have at least a 20% frostbite chance. Glaciation gains one charge per foe damaged by these moves, plus one per turn for inflicting frostbite. Switching saves charges. At three, Puck summons five turns of hail once per battle. For three turns or until switching, Ice moves gain 25% power and ignore the Ice type’s resistance, and special attacks deal 20% less damage. Fainting before awakening instead summons hail and lowers all foes’ Speed by 1. Glaciation heals 1/8 at one and guards the next Court hit at two. Court allies crossing half HP grant a charge. The King falling awakens the Beast or extends it by two turns. The awakened Beast protects the Court from hail. Purge inflicts frostbite and fills Glaciation.",
+		shortDesc: "Relic Veil + Refrigerate + Frozen Promise. Fainting grants Aurora Veil.",
 	},
 	tyrantdomain: {
 		name: "Tyrant Domain",
-		desc: "Sand Stream + Relic Armor + Supreme Overlord; Dragon's Den for 5 turns on faint. Shows \"The Tyrant will persist\" when it faints.",
-		shortDesc: "Sand Stream + Relic Armor + Supreme Overlord; Dragon's Den for 5 turns on faint.",
+		desc: "Relic Crown + Crimson Resolve + Strong Jaw. Summons sand, prevents recoil and boosts bites by 50%. In sand, bites or Ancient Power lower Defense once per turn. Holds an existing Dragon’s Den and lowers both defenses of foes on entry there. Once per battle, fainting grants the immediate replacement +1 Attack after hazards.",
+		shortDesc: "Relic Crown + Crimson Resolve + Strong Jaw. Fainting grants its replacement +1 Attack once per battle.",
 	},
 	desertshell: {
 		name: 'Desert Shell',
@@ -78226,8 +78226,8 @@ const CUSTOM_ABILITY_UPDATES: {[id: string]: AnyObject} = {
 	},
 	apexbond: {
 		name: 'Apex Bond',
-		desc: "Battle Bond's shared effects plus Supreme Overlord and Rough Skin. Garchomp-Battle-Bond's Dual Chop never misses and always critically hits.",
-		shortDesc: 'Battle Bond + Supreme Overlord + Rough Skin; Dual Chop never misses and always critical.',
+		desc: "Battle Bond's shared effects plus Crimson Resolve and Rough Skin. Garchomp-Battle-Bond's Dual Chop never misses and always critically hits. Effective fallen count is capped at 5 after Free-for-All doubling, for a maximum 1.5x Crimson Resolve power multiplier.",
+		shortDesc: "Dual Chop cannot miss and always critically hits.",
 	},
 	sacredbond: {
 		name: 'Sacred Bond',
@@ -78345,10 +78345,10 @@ const CUSTOM_ABILITY_UPDATES: {[id: string]: AnyObject} = {
 		desc: "This Ability cannot be suppressed. This Pokemon has Mold Breaker and Battle Armor. Its attacks remove the target's positive stat changes before damage and ignore Reflect, Light Screen, Aurora Veil, and defensive stat boosts. If this Pokemon gets a KO, it damages remaining foes for 60% of the last damage in multi battles, or raises Attack by 1 if there is no valid target or no damage is dealt. Magic Guard users do not take this damage.",
 		shortDesc: "Cannot be suppressed; Mold Breaker + Battle Armor; attacks clear boosts/ignore screens; KO bonus.",
 	},
-	ragingoverlord: {
-		name: "Raging Overlord",
-		desc: "This Ability cannot be suppressed. This Pokemon has Raging Storm and Supreme Overlord's effects.",
-		shortDesc: "Raging Storm + Supreme Overlord.",
+	hegemonswill: {
+		name: "Hegemon's Will",
+		desc: "Raging Storm + Unnerve + Crimson Resolve. Ignores bypassable abilities, screens and defensive stages. Gains one critical-hit stage, halves priority damage and ignores hail damage. KOs deal 60% of the final hit to other foes. Prevents opposing Berry use. Fallen allies grant up to 50% power, Infiltrator at 2 and flinch immunity at 4. Five allied KOs heal 25% HP and clear stat drops once.",
+		shortDesc: "Raging Storm + Unnerve + Crimson Resolve.",
 	},
 	safeharbor: {
 		name: "Safe Harbor",
@@ -79154,8 +79154,8 @@ const CUSTOM_ABILITY_UPDATES: {[id: string]: AnyObject} = {
 	},
 	royalsun: {
 		name: "Royal Sun",
-		desc: "On switch-in, this Pokemon summons Sunny Day for 5 turns and activates Royal Decree's effects. Safeguard protects a side from Royal Decree's switch-in stat reset. Neutralization suppresses the Royal Decree effects while active, but Sunny Day still starts. If Neutralization is active on entry, the stat and screen reset does not happen later when it leaves.",
-		shortDesc: "Drought + Royal Decree; Safeguard blocks the reset; disabled by Neutralization.",
+		desc: "Unnerve blocks opposing Berries and field seeds. Each fainted ally adds 10% move power, up to 50%. Free-for-All counts each twice. At 2, gains Infiltrator. At 4, prevents flinching. Five actual allied faints restore 1/4 HP and clear negative stat stages once per battle.",
+		shortDesc: "Crimson Resolve + Unnerve. Fallen allies boost moves. Foes cannot use Berries or field seeds.",
 	},
 	sandsovereign: {
 		name: "Sand Sovereign",
@@ -79311,10 +79311,10 @@ const CUSTOM_ABILITY_UPDATES: {[id: string]: AnyObject} = {
 		desc: "This Pokemon has Striker, Defiant, and Libero's effects, and its moves cannot miss. Once per switch-in, a KO caused by this Pokemon raises its Speed by 1 stage.",
 		shortDesc: "Moves cannot miss; Striker + Defiant + Libero; first KO gives +1 Speed.",
 	},
-	supremeoverlord: {
-		name: 'Supreme Overlord',
-		desc: 'Each fallen ally adds 10% move damage; free-for-all counts each twice. At 2+ fallen allies it grants Infiltrator; 4+ prevents flinching; 5+ blocks indirect damage and grants +1 Attack and +1 Sp. Atk once on entry or when reaching the threshold. Opposing Pokemon fainting does not change the count. It does not block stat drops.',
-		shortDesc: 'Fallen allies add 10% damage each; 2+ Infiltrator, 4+ Inner Focus.',
+	crimsonresolve: {
+		name: 'Crimson Resolve',
+		desc: "Each fallen ally adds 10% power, up to 50%. Free-for-All counts each twice. At 2, gains Infiltrator. At 4, flinching fails. Five actual allied faints restore 1/4 max HP once per battle and clear negative stat stages.",
+		shortDesc: "+10% power per fallen ally (max 50%). At 2, bypass screens. At 4, block flinching. At 5 allied KOs, heal 25% and clear stat drops once.",
 	},
 	longreach: {
 		name: "Long Reach",
@@ -84435,7 +84435,7 @@ CUSTOM_SPECIES_UPDATES.taurospaldeacombat = {...CUSTOM_SPECIES_UPDATES.taurospal
 	"Bull Rush",                                                                                           1: "Gluttony", H: "Ultra Ego" }};
 CUSTOM_SPECIES_UPDATES.taurospaldeablaze = {...CUSTOM_SPECIES_UPDATES.taurospaldeablaze, abilities: { 0: "Bull Rush", 1: "Gluttony", H: "Fire Mane" }};
 CUSTOM_SPECIES_UPDATES.taurospaldeaaqua = {...CUSTOM_SPECIES_UPDATES.taurospaldeaaqua, abilities: { 0: "Bull Rush", 1: "Gluttony", H: "Thick Fat" }};
-CUSTOM_SPECIES_UPDATES.typhlosionhisui = {...CUSTOM_SPECIES_UPDATES.typhlosionhisui, abilities: { 0: "Blazing Mane", 1: "Soul Fire", H: "Supreme Overlord" }};
+CUSTOM_SPECIES_UPDATES.typhlosionhisui = {...CUSTOM_SPECIES_UPDATES.typhlosionhisui, abilities: { 0: "Blazing Mane", 1: "Soul Fire", H: "Crimson Resolve" }};
 CUSTOM_SPECIES_UPDATES.politoed = {...CUSTOM_SPECIES_UPDATES.politoed, abilities: { 0: "Damp", 1: "Royal Decree", H: "Storm Song", S: "Aevian King" }};
 CUSTOM_SPECIES_UPDATES.espeon = {...CUSTOM_SPECIES_UPDATES.espeon, abilities: { 0: "Trace", 1: "Astral Ward", H: "Psychic Surge", S: "Mind Freeze", E: "Eclipse" }};
 CUSTOM_SPECIES_UPDATES.umbreon = {...CUSTOM_SPECIES_UPDATES.umbreon, abilities: { 0: "Poison Heal", 1:
@@ -86819,7 +86819,7 @@ for (const [id, update] of Object.entries({
 			"???",
 		],
 		"passives": [
-			"misalignedstars",
+			"unnerve",
 		],
 		"replaceAbilities": true,
 	},
@@ -86918,7 +86918,7 @@ for (const [id, update] of Object.entries({
 		"abilities": {
 			"0": "Rock Head",
 			"1": "Dragonize",
-			"H": "Opportunist",
+			"H": "Relic Wing",
 		},
 		"baseStats": {
 			"hp": 80,
@@ -86939,7 +86939,7 @@ for (const [id, update] of Object.entries({
 	},
 	"aerodactylmega": {
 		"abilities": {
-			"0": "Apex Predator",
+			"0": "Relic Apex",
 		},
 		"baseStats": {
 			"hp": 80,
@@ -88366,7 +88366,7 @@ for (const [id, update] of Object.entries({
 		"abilities": {
 			"0": "Defeatist",
 			"1": "Relic Instinct",
-			"H": "Fossil Frenzy",
+			"H": "Relic Fury",
 		},
 		"baseStats": {
 			"hp": 75,
@@ -88410,7 +88410,7 @@ for (const [id, update] of Object.entries({
 	"arctovish": {
 		"abilities": {
 			"0": "Relic Mishap",
-			"1": "Ice Body",
+			"1": "Relic Floe",
 			"H": "Slush Rush",
 		},
 		"baseStats": {
@@ -88426,14 +88426,14 @@ for (const [id, update] of Object.entries({
 			"Ice",
 		],
 		"passives": [
-			"owntempo",
+			"relicarmor",
 		],
 		"replaceAbilities": true,
 	},
 	"arctozolt": {
 		"abilities": {
 			"0": "Relic Mishap",
-			"1": "Static Reserve",
+			"1": "Relic Chill",
 			"H": "Slush Rush",
 		},
 		"baseStats": {
@@ -88449,7 +88449,7 @@ for (const [id, update] of Object.entries({
 			"Ice",
 		],
 		"passives": [
-			"owntempo",
+			"relicarmor",
 		],
 		"replaceAbilities": true,
 	},
@@ -88541,7 +88541,7 @@ for (const [id, update] of Object.entries({
 	},
 	"armaldo": {
 		"abilities": {
-			"0": "Abyssal Claws",
+			"0": "Relic Claw",
 			"1": "Swift Swim",
 			"H": "Primeval Hunt",
 		},
@@ -88784,7 +88784,7 @@ for (const [id, update] of Object.entries({
 		"abilities": {
 			"0": "Refrigerate",
 			"1": "Solid Rock",
-			"H": "Aurora Current",
+			"H": "Relic Veil",
 			"S": "Frozen Promise",
 		},
 		"baseStats": {
@@ -89042,9 +89042,8 @@ for (const [id, update] of Object.entries({
 		"abilities": {
 			"0": "Insomnia",
 			"1": "Infiltrator",
-			"H": "Cursed Doll",
+			"H": "Bloodstained Smile",
 			"S": "Patchwork Heart",
-			"E": "Bloodstained Smile",
 		},
 		"baseStats": {
 			"hp": 75,
@@ -89195,7 +89194,7 @@ for (const [id, update] of Object.entries({
 	"basculegion": {
 		"abilities": {
 			"0": "Noble Rider",
-			"1": "Supreme Overlord",
+			"1": "Crimson Resolve",
 			"H": "Adaptability",
 		},
 		"baseStats": {
@@ -89218,7 +89217,7 @@ for (const [id, update] of Object.entries({
 	"basculegionf": {
 		"abilities": {
 			"0": "Noble Rider",
-			"1": "Supreme Overlord",
+			"1": "Crimson Resolve",
 			"H": "Rapid Response",
 		},
 		"baseStats": {
@@ -89304,7 +89303,7 @@ for (const [id, update] of Object.entries({
 	},
 	"bastiodon": {
 		"abilities": {
-			"0": "Dauntless Shield",
+			"0": "Relic Wall",
 			"1": "Rampart Watch",
 			"H": "Primeval Shield",
 			"S": "Hold the Line",
@@ -91009,7 +91008,7 @@ for (const [id, update] of Object.entries({
 	"carracosta": {
 		"abilities": {
 			"0": "Dredger",
-			"1": "Fossil Ram",
+			"1": "Relic Shell",
 			"H": "Swift Swim",
 		},
 		"baseStats": {
@@ -93098,7 +93097,7 @@ for (const [id, update] of Object.entries({
 	"cradily": {
 		"abilities": {
 			"0": "Storm Drain",
-			"1": "Harvest",
+			"1": "Relic Root",
 			"H": "Primeval Hunger",
 		},
 		"baseStats": {
@@ -94581,7 +94580,7 @@ for (const [id, update] of Object.entries({
 			"???",
 		],
 		"passives": [
-			"misalignedstars",
+			"shielddust",
 		],
 		"replaceAbilities": true,
 	},
@@ -94784,7 +94783,7 @@ for (const [id, update] of Object.entries({
 	"dracovish": {
 		"abilities": {
 			"0": "Relic Mishap",
-			"1": "Strong Jaw",
+			"1": "Relic Fang",
 			"H": "Sand Rush",
 		},
 		"baseStats": {
@@ -94800,14 +94799,14 @@ for (const [id, update] of Object.entries({
 			"Dragon",
 		],
 		"passives": [
-			"hydration",
+			"relicarmor",
 		],
 		"replaceAbilities": true,
 	},
 	"dracozolt": {
 		"abilities": {
 			"0": "Relic Mishap",
-			"1": "Hustle",
+			"1": "Relic Surge",
 			"H": "Sand Rush",
 		},
 		"baseStats": {
@@ -94823,7 +94822,7 @@ for (const [id, update] of Object.entries({
 			"Dragon",
 		],
 		"passives": [
-			"static",
+			"relicarmor",
 		],
 		"replaceAbilities": true,
 	},
@@ -98403,7 +98402,7 @@ for (const [id, update] of Object.entries({
 	"garchomp": {
 		"abilities": {
 			"0": "Grounded Instinct",
-			"1": "Supreme Overlord",
+			"1": "Crimson Resolve",
 			"H": "Void Wrath",
 			"S": "Battle Bond",
 		},
@@ -100002,23 +100001,24 @@ for (const [id, update] of Object.entries({
 	},
 	"gothorita": {
 		"abilities": {
-			"0": "Frisk",
-			"1": "Competitive",
-			"H": "Shadow Tag",
-			"S": "Empty Library",
+			"0": "Competitive",
+			"1": "Shadow Tag",
+			"H": "Magic Guard",
 		},
 		"baseStats": {
-			"hp": 60,
+			"hp": 70,
 			"atk": 45,
-			"def": 70,
-			"spa": 75,
-			"spd": 85,
+			"def": 75,
+			"spa": 95,
+			"spd": 90,
 			"spe": 55,
 		},
 		"types": [
 			"Psychic",
 		],
-		"passives": [],
+		"passives": [
+			"emptylibrary",
+		],
 		"replaceAbilities": true,
 	},
 	"gougingfire": {
@@ -101182,7 +101182,7 @@ for (const [id, update] of Object.entries({
 		"abilities": {
 			"0": "Sharpness",
 			"1": "Raging Storm",
-			"H": "Supreme Overlord",
+			"H": "Crimson Resolve",
 		},
 		"baseStats": {
 			"hp": 95,
@@ -101203,14 +101203,14 @@ for (const [id, update] of Object.entries({
 	},
 	"haxorusmega": {
 		"abilities": {
-			"0": "Raging Overlord",
+			"0": "Hegemon's Will",
 		},
 		"baseStats": {
 			"hp": 95,
-			"atk": 177,
-			"def": 131,
+			"atk": 165,
+			"def": 120,
 			"spa": 60,
-			"spd": 110,
+			"spd": 103,
 			"spe": 97,
 		},
 		"types": [
@@ -101218,7 +101218,7 @@ for (const [id, update] of Object.entries({
 			"Steel",
 		],
 		"passives": [
-			"twinfang",
+			"twincrests",
 		],
 		"replaceAbilities": true,
 	},
@@ -102819,7 +102819,7 @@ for (const [id, update] of Object.entries({
 		"abilities": {
 			"0": "Swift Swim",
 			"1": "Sharpness",
-			"H": "Blood Sickle",
+			"H": "Relic Edge",
 			"S": "Bloodstained Smile",
 		},
 		"baseStats": {
@@ -103095,7 +103095,7 @@ for (const [id, update] of Object.entries({
 			"Steel",
 		],
 		"passives": [
-			"supremeoverlord",
+			"crimsonresolve",
 		],
 		"replaceAbilities": true,
 	},
@@ -109211,7 +109211,7 @@ for (const [id, update] of Object.entries({
 		"abilities": {
 			"0": "Swift Swim",
 			"1": "Mega Launcher",
-			"H": "Grasping Current",
+			"H": "Relic Spiral",
 		},
 		"baseStats": {
 			"hp": 75,
@@ -112520,7 +112520,7 @@ for (const [id, update] of Object.entries({
 	},
 	"rampardos": {
 		"abilities": {
-			"0": "Intrepid Sword",
+			"0": "Relic Impact",
 			"1": "Mold Breaker",
 			"H": "Primeval Skull",
 		},
@@ -112916,7 +112916,7 @@ for (const [id, update] of Object.entries({
 		"abilities": {
 			"0": "Brute Force",
 			"1": "Unaware",
-			"H": "Water Veil",
+			"H": "Relic Scale",
 		},
 		"baseStats": {
 			"hp": 100,
@@ -120183,7 +120183,7 @@ for (const [id, update] of Object.entries({
 	"tsareena": {
 		"abilities": {
 			"0": "Empress",
-			"1": "Supreme Overlord",
+			"1": "Crimson Resolve",
 			"H": "Imperial Princess",
 		},
 		"baseStats": {
@@ -120206,7 +120206,7 @@ for (const [id, update] of Object.entries({
 	"tsareenaalt": {
 		"abilities": {
 			"0": "Empress",
-			"1": "Supreme Overlord",
+			"1": "Crimson Resolve",
 			"H": "Imperial Princess",
 		},
 		"baseStats": {
@@ -120490,9 +120490,9 @@ for (const [id, update] of Object.entries({
 	},
 	"tyrantrum": {
 		"abilities": {
-			"0": "Tyrant Stream",
+			"0": "Relic Crown",
 			"1": "Strong Jaw",
-			"H": "Supreme Overlord",
+			"H": "Crimson Resolve",
 			"S": "Colourless King",
 		},
 		"baseStats": {
@@ -124978,13 +124978,13 @@ Object.assign(CUSTOM_ABILITY_UPDATES, {
 	},
 	tyrantdomain: {
 		name: "Tyrant Domain",
-		desc: "Sand Stream + Relic Armor + Supreme Overlord; Dragon's Den for 5 turns on faint. Shows \"The Tyrant will persist\" when it faints.",
-		shortDesc: "Sand Stream + Relic Armor + Supreme Overlord; Dragon's Den for 5 turns on faint.",
+		desc: "Relic Crown + Crimson Resolve + Strong Jaw. Summons sand, prevents recoil and boosts bites by 50%. In sand, bites or Ancient Power lower Defense once per turn. Holds an existing Dragon’s Den and lowers both defenses of foes on entry there. Once per battle, fainting grants the immediate replacement +1 Attack after hazards.",
+		shortDesc: "Relic Crown + Crimson Resolve + Strong Jaw. Fainting grants its replacement +1 Attack once per battle.",
 	},
 	auroradomain: {
 		name: "Aurora Domain",
-		desc: "Snow Warning + Relic Armor + Refrigerate; 5-turn Veil on entry. On faint, sets Fairy Tale and refreshes Aurora Veil for 5 turns. Shows \"The Aurora will persist\".",
-		shortDesc: "Snow Warning + Relic Armor + Refrigerate; 5-turn Veil on entry.",
+		desc: "Ice Body restores HP in hail and can frostbite on contact. Relic Veil + Refrigerate + Frozen Promise. Sets hail and Mist. Electric moves gain STAB and never miss in hail. Fainting grants five turns of Aurora Veil. Frozen Promise: Immune to hail damage. The first damaging enemy hit per entry deals 25% less damage. Later hits from frostbitten foes deal 15% less. Ice and Fairy attacks have at least a 20% frostbite chance. Glaciation gains one charge per foe damaged by these moves, plus one per turn for inflicting frostbite. Switching saves charges. At three, Puck summons five turns of hail once per battle. For three turns or until switching, Ice moves gain 25% power and ignore the Ice type’s resistance, and special attacks deal 20% less damage. Fainting before awakening instead summons hail and lowers all foes’ Speed by 1. Glaciation heals 1/8 at one and guards the next Court hit at two. Court allies crossing half HP grant a charge. The King falling awakens the Beast or extends it by two turns. The awakened Beast protects the Court from hail. Purge inflicts frostbite and fills Glaciation.",
+		shortDesc: "Relic Veil + Refrigerate + Frozen Promise. Fainting grants Aurora Veil.",
 	},
 	evilsanta: {
 		name: "Evil Santa",
@@ -125041,12 +125041,12 @@ for (const [id, update] of Object.entries<AnyObject>({
 		shortDesc: 'Stamina + Self Sufficient + Merciless; Bug moves have 1.5x power.',
 	},
 	tyrantdomain: {
-		desc: 'Sand Stream + Relic Armor + Supreme Overlord + Self Sufficient; Dragon\'s Den for 5 turns on faint. Shows "The Tyrant will persist" when it faints.',
+		desc: "Relic Crown + Crimson Resolve + Strong Jaw. Summons sand, prevents recoil and boosts bites by 50%. In sand, bites or Ancient Power lower Defense once per turn. Holds an existing Dragon’s Den and lowers both defenses of foes on entry there. Once per battle, fainting grants the immediate replacement +1 Attack after hazards.",
 		shortDesc:
-			"Sand Stream + Relic Armor + Supreme Overlord + Self Sufficient; Dragon's Den on faint.",
+			"Sand Stream + Relic Armor + Crimson Resolve + Self Sufficient; Dragon's Den on faint.",
 	},
 	auroradomain: {
-		desc: 'Snow Warning + Relic Armor + Refrigerate + Self Sufficient; 5-turn Veil on entry. On faint, sets Fairy Tale and refreshes Aurora Veil for 5 turns. Shows "The Aurora will persist".',
+		desc: "Ice Body restores HP in hail and can frostbite on contact. Relic Veil + Refrigerate + Frozen Promise. Sets hail and Mist. Electric moves gain STAB and never miss in hail. Fainting grants five turns of Aurora Veil. Frozen Promise: Immune to hail damage. The first damaging enemy hit per entry deals 25% less damage. Later hits from frostbitten foes deal 15% less. Ice and Fairy attacks have at least a 20% frostbite chance. Glaciation gains one charge per foe damaged by these moves, plus one per turn for inflicting frostbite. Switching saves charges. At three, Puck summons five turns of hail once per battle. For three turns or until switching, Ice moves gain 25% power and ignore the Ice type’s resistance, and special attacks deal 20% less damage. Fainting before awakening instead summons hail and lowers all foes’ Speed by 1. Glaciation heals 1/8 at one and guards the next Court hit at two. Court allies crossing half HP grant a charge. The King falling awakens the Beast or extends it by two turns. The awakened Beast protects the Court from hail. Purge inflicts frostbite and fills Glaciation.",
 		shortDesc:
 			'Snow Warning + Relic Armor + Refrigerate + Self Sufficient; 5-turn Veil on entry.',
 	},
@@ -126247,8 +126247,8 @@ Object.assign(CUSTOM_ABILITY_UPDATES, {
 		"name": "Royal Sun",
 		"num": 10142,
 		"gen": 9,
-		"desc": "Drought + Supreme Overlord + Unnerve + Flame Body. Summons sun for the usual Drought duration. Move power gains 10% per fainted ally; at 2 fallen allies, gains Infiltrator; at 4, flinch immunity; at 5, Magic Guard and a one-time +1 Attack and Special Attack. Opponents cannot eat Berries or use field seeds. Contact has a 30% burn chance, or 60% on Volcanic Field. On Cold Eclipse, lowers opposing Speed by 1 on entry (blocked by Substitute), raises its Defense and Special Defense by 1, and cannot burn through contact.",
-		"shortDesc": "Drought + Supreme Overlord + Unnerve + Flame Body.",
+		"desc": "Unnerve blocks opposing Berries and field seeds. Each fainted ally adds 10% move power, up to 50%. Free-for-All counts each twice. At 2, gains Infiltrator. At 4, prevents flinching. Five actual allied faints restore 1/4 HP and clear negative stat stages once per battle.",
+		"shortDesc": "Crimson Resolve + Unnerve. Fallen allies boost moves. Foes cannot use Berries or field seeds.",
 		"rating": 4.5,
 		"flags": {},
 		"isNonstandard": null,
@@ -126861,8 +126861,8 @@ Object.assign(CUSTOM_ABILITY_UPDATES, {
 		"name": "Apex Bond",
 		"num": 10409,
 		"gen": 9,
-		"desc": "Battle Bond's shared effects plus Supreme Overlord and Rough Skin. Garchomp-Battle-Bond's Dual Chop never misses and always critically hits.",
-		"shortDesc": "Battle Bond + Supreme Overlord + Rough Skin; Dual Chop never misses and always critical.",
+		"desc": "Battle Bond's shared effects plus Crimson Resolve and Rough Skin. Garchomp-Battle-Bond's Dual Chop never misses and always critically hits. Effective fallen count is capped at 5 after Free-for-All doubling, for a maximum 1.5x Crimson Resolve power multiplier.",
+		"shortDesc": "Dual Chop cannot miss and always critically hits.",
 		"rating": 4,
 		"flags": {
 			"failroleplay": 1,
@@ -126961,12 +126961,12 @@ Object.assign(CUSTOM_ABILITY_UPDATES, {
 		},
 		"isNonstandard": null,
 	},
-	"ragingoverlord": {
-		"name": "Raging Overlord",
+	"hegemonswill": {
+		"name": "Hegemon's Will",
 		"num": 10385,
 		"gen": 9,
-		"desc": "This Ability cannot be suppressed. This Pokemon has Raging Storm and Supreme Overlord's effects.",
-		"shortDesc": "Raging Storm + Supreme Overlord.",
+		"desc": "Raging Storm + Unnerve + Crimson Resolve. Ignores bypassable abilities, screens and defensive stages. Gains one critical-hit stage, halves priority damage and ignores hail damage. KOs deal 60% of the final hit to other foes. Prevents opposing Berry use. Fallen allies grant up to 50% power, Infiltrator at 2 and flinch immunity at 4. Five allied KOs heal 25% HP and clear stat drops once.",
+		"shortDesc": "Raging Storm + Unnerve + Crimson Resolve.",
 		"rating": 5,
 		"flags": {
 			"cantsuppress": 1,
@@ -127097,8 +127097,8 @@ Object.assign(CUSTOM_ABILITY_UPDATES, {
 		"name": "Tyrant Domain",
 		"num": 11120,
 		"gen": 9,
-		"desc": "Sand Stream + Relic Armor + Supreme Overlord + Self Sufficient; Dragon's Den for 5 turns on faint. Shows \"The Tyrant will persist\" when it faints.",
-		"shortDesc": "Relic Armor + Supreme Overlord + Self Sufficient + Sand Stream; Dragon's Den on faint.",
+		"desc": "Relic Crown + Crimson Resolve + Strong Jaw. Summons sand, prevents recoil and boosts bites by 50%. In sand, bites or Ancient Power lower Defense once per turn. Holds an existing Dragon’s Den and lowers both defenses of foes on entry there. Once per battle, fainting grants the immediate replacement +1 Attack after hazards.",
+		"shortDesc": "Relic Crown + Crimson Resolve + Strong Jaw. Fainting grants its replacement +1 Attack once per battle.",
 		"rating": 5,
 		"flags": {},
 		"isNonstandard": null,
@@ -127107,8 +127107,8 @@ Object.assign(CUSTOM_ABILITY_UPDATES, {
 		"name": "Aurora Domain",
 		"num": 11121,
 		"gen": 9,
-		"desc": "Snow Warning + Relic Armor + Refrigerate + Self Sufficient. Does not set Aurora Veil on entry; Aurora Veil can still be used manually. On faint, sets Fairy Tale and refreshes Aurora Veil for 5 turns. Shows \"The Aurora will persist\".",
-		"shortDesc": "Relic Armor + Refrigerate + Self Sufficient + Snow Warning; Veil on faint.",
+		"desc": "Ice Body restores HP in hail and can frostbite on contact. Relic Veil + Refrigerate + Frozen Promise. Sets hail and Mist. Electric moves gain STAB and never miss in hail. Fainting grants five turns of Aurora Veil. Frozen Promise: Immune to hail damage. The first damaging enemy hit per entry deals 25% less damage. Later hits from frostbitten foes deal 15% less. Ice and Fairy attacks have at least a 20% frostbite chance. Glaciation gains one charge per foe damaged by these moves, plus one per turn for inflicting frostbite. Switching saves charges. At three, Puck summons five turns of hail once per battle. For three turns or until switching, Ice moves gain 25% power and ignore the Ice type’s resistance, and special attacks deal 20% less damage. Fainting before awakening instead summons hail and lowers all foes’ Speed by 1. Glaciation heals 1/8 at one and guards the next Court hit at two. Court allies crossing half HP grant a charge. The King falling awakens the Beast or extends it by two turns. The awakened Beast protects the Court from hail. Purge inflicts frostbite and fills Glaciation.",
+		"shortDesc": "Relic Veil + Refrigerate + Frozen Promise. Fainting grants Aurora Veil.",
 		"rating": 5,
 		"flags": {},
 		"isNonstandard": null,
@@ -128374,7 +128374,7 @@ const CUSTOM_ABILITY_DISPLAY_COMPONENTS: {[id: string]: string[]} = {
 	],
 	"apexbond": [
 		"battlebond",
-		"supremeoverlord",
+		"crimsonresolve",
 		"roughskin",
 	],
 	"sacredbond": [
@@ -128509,9 +128509,10 @@ const CUSTOM_ABILITY_DISPLAY_COMPONENTS: {[id: string]: string[]} = {
 	"ragingstorm": [
 		"moldbreaker",
 	],
-	"ragingoverlord": [
+	"hegemonswill": [
 		"ragingstorm",
-		"supremeoverlord",
+		"unnerve",
+		"crimsonresolve",
 	],
 	"vanguard": [
 		"intimidate",
@@ -128825,11 +128826,12 @@ const CUSTOM_ABILITY_DISPLAY_COMPONENTS: {[id: string]: string[]} = {
 	],
 	"relicarmor": [],
 	"tyrantdomain": [
-		"tyrantstream",
-		"supremeoverlord",
+		"reliccrown",
+		"crimsonresolve",
+		"strongjaw",
 	],
 	"auroradomain": [
-		"auroracurrent",
+		"relicveil",
 		"refrigerate",
 		"frozenpromise",
 	],
@@ -128840,6 +128842,7 @@ const CUSTOM_ABILITY_DISPLAY_COMPONENTS: {[id: string]: string[]} = {
 	"relicmishap": [
 		"waterabsorb",
 		"voltabsorb",
+		"overcoat",
 	],
 	"windysurge": [],
 	"flamebody": [],
@@ -129262,6 +129265,7 @@ const CUSTOM_ABILITY_DISPLAY_COMPONENTS: {[id: string]: string[]} = {
 	],
 	"cursedarmament": [
 		"misalignedstars",
+		"bloodstainedsmile",
 	],
 	"shedskin": [],
 	"sheerforce": [],
@@ -129350,7 +129354,7 @@ const CUSTOM_ABILITY_DISPLAY_COMPONENTS: {[id: string]: string[]} = {
 	"royaldecree": [],
 	"royalhive": [],
 	"royalsun": [
-		"supremeoverlord",
+		"crimsonresolve",
 		"unnerve",
 	],
 	"tremor": [
@@ -129440,7 +129444,7 @@ const CUSTOM_ABILITY_DISPLAY_COMPONENTS: {[id: string]: string[]} = {
 	"suctioncups": [],
 	"superluck": [],
 	"supersweetsyrup": [],
-	"supremeoverlord": [],
+	"crimsonresolve": [],
 	"surgesurfer": [],
 	"swarm": [],
 	"sweetveil": [],
@@ -130454,9 +130458,7 @@ const CUSTOM_ABILITY_DISPLAY_COMPONENTS: {[id: string]: string[]} = {
 		"shedskin",
 		"strongjaw",
 	],
-	"twinfang": [
-		"rivalry",
-	],
+	"twincrests": [],
 	"mycelialbond": [
 		"dryskin",
 	],
@@ -130894,6 +130896,60 @@ const CUSTOM_ABILITY_DISPLAY_COMPONENTS: {[id: string]: string[]} = {
 		"flashfire",
 	],
 	"dunecarver": [],
+	"relicspiral": [
+		"suctioncups",
+	],
+	"relicedge": [
+		"hypercutter",
+	],
+	"relicwing": [
+		"windrider",
+	],
+	"relicroot": [
+		"harvest",
+	],
+	"relicclaw": [
+		"toughclaws",
+	],
+	"relicscale": [
+		"waterveil",
+	],
+	"relicimpact": [
+		"sturdy",
+	],
+	"relicwall": [
+		"filter",
+	],
+	"relicshell": [
+		"rockhead",
+	],
+	"relicfury": [],
+	"reliccrown": [
+		"sandstream",
+		"rockhead",
+	],
+	"relicveil": [
+		"snowwarning",
+	],
+	"relicsurge": [
+		"voltabsorb",
+	],
+	"relicchill": [
+		"voltabsorb",
+		"icebody",
+	],
+	"relicfang": [
+		"waterabsorb",
+		"strongjaw",
+	],
+	"relicfloe": [
+		"waterabsorb",
+		"icebody",
+	],
+	"relicapex": [
+		"toughclaws",
+		"relicwing",
+	],
 	"tatteredmemory": [
 		"cursedbody",
 		"frisk",
@@ -131613,9 +131669,7 @@ const CUSTOM_SIGNATURE_PASSIVE_COMPONENTS: {[id: string]: readonly string[]} = {
 	"mycelialbond": [
 		"dryskin",
 	],
-	"twinfang": [
-		"rivalry",
-	],
+	"twincrests": [],
 	"mothborn": [
 		"shielddust",
 	],
@@ -132857,8 +132911,8 @@ const CUSTOM_SHARED_PASSIVE_DESCRIPTIONS: {[id: string]: {passive: string; desc:
 	},
 	"royalsun": {
 		"passive": "firemane",
-		"shortDesc": "Supreme Overlord + Unnerve. Fallen allies boost moves. Foes cannot use Berries or field seeds.",
-		"desc": "Unnerve blocks opposing Berries and field seeds. Each fainted ally adds 10% move power, up to 50%. Free-for-All counts each twice. At 2, gains Infiltrator. At 4, prevents flinching. At 5, gains Magic Guard and raises Attack and Sp. Atk once.",
+		"shortDesc": "Crimson Resolve + Unnerve. Fallen allies boost moves. Foes cannot use Berries or field seeds.",
+		"desc": "Unnerve blocks opposing Berries and field seeds. Each fainted ally adds 10% move power, up to 50%. Free-for-All counts each twice. At 2, gains Infiltrator. At 4, prevents flinching. Five actual allied faints restore 1/4 HP and clear negative stat stages once per battle.",
 	},
 	"toxicrenewal": {
 		"passive": "regenerator",
@@ -132965,10 +133019,10 @@ const CUSTOM_SHARED_PASSIVE_DESCRIPTIONS: {[id: string]: {passive: string; desc:
 		"desc": "Whiplash, Venam’s Strike and Bloodstained Smile. Poison Fang becomes Drake Fang. Drake Fang has 85 power, 30% bad poison and 10% flinch. It gets Venam’s Strike’s Steel matchup, drain and Heal Block. Fallen Smile shares 6 Obsession across different roles. Great Fire gives the group +20% damage for 4 turns.",
 		"shortDesc": "Whiplash, Venam’s Strike and Bloodstained Smile. Poison Fang becomes Drake Fang.",
 	},
-	"supremeoverlord": {
+	"crimsonresolve": {
 		"passive": "innerfocus",
-		"shortDesc": "+10% power per fallen ally (max 50%). At 2, gain Infiltrator. At 5, gain both offenses and block indirect damage.",
-		"desc": "Gain 10% move power per fallen ally, up to 50%. In Free-for-All, each faint counts twice. At 2, gain Infiltrator. At 4, flinch protection already applies from the passive. At 5, block indirect damage and raise Attack and Sp. Atk by 1 once.",
+		"shortDesc": "+10% power per fallen ally (max 50%). At 2, gain Infiltrator. At 5 allied KOs, heal 25% and clear stat drops once.",
+		"desc": "Gain 10% move power per fallen ally, up to 50%. In Free-for-All, each faint counts twice. At 2, gain Infiltrator. At 4, flinch protection already applies from the passive. Five actual allied faints restore 1/4 HP and clear negative stat stages once per battle.",
 	},
 	"aevianking": {
 		"passive": "zen",
@@ -133632,7 +133686,7 @@ Object.assign(CUSTOM_ABILITY_UPDATES, {
 		"name": "Apex Bond",
 		"num": 10409,
 		"gen": 9,
-		"desc": "Battle Bond's shared effects plus Supreme Overlord and Rough Skin. Garchomp-Battle-Bond's Dual Chop never misses and always critically hits. Effective fallen count is capped at 5 after Free-for-All doubling, for a maximum 1.5x Supreme Overlord power multiplier.",
+		"desc": "Battle Bond's shared effects plus Crimson Resolve and Rough Skin. Garchomp-Battle-Bond's Dual Chop never misses and always critically hits. Effective fallen count is capped at 5 after Free-for-All doubling, for a maximum 1.5x Crimson Resolve power multiplier.",
 		"shortDesc": "Dual Chop cannot miss and always critically hits.",
 		"rating": 4,
 		"flags": {
@@ -133805,8 +133859,8 @@ Object.assign(CUSTOM_ABILITY_UPDATES, {
 		"name": "Ascendance",
 		"num": 10378,
 		"gen": 9,
-		"desc": "All damaging moves get the same-type attack bonus once, including ??? moves, and bypass type immunities. On Holy Field, its Attack and Special Attack are raised by 2 on entry. Eevee-Starter and Umbreon transform into Divineon on entry; Umbreon uses Umbreon-Perfect's appearance while retaining Umbreon's full movepool.",
-		"shortDesc": "All attacks gain STAB and bypass type immunities. Holy entry gives +2 Attack and Sp. Atk.",
+		"desc": "All damaging moves get the same-type attack bonus once, including ??? moves, and bypass type immunities. On Holy Field, its Attack and Special Attack are raised by 1 on entry. Eevee-Starter and Umbreon transform into Divineon on entry; Umbreon uses Umbreon-Perfect's appearance while retaining Umbreon's full movepool.",
+		"shortDesc": "All attacks gain STAB and bypass type immunities. Holy entry gives +1 Attack and Sp. Atk.",
 		"rating": 5,
 		"flags": {
 			"breakable": 1,
@@ -134035,8 +134089,8 @@ Object.assign(CUSTOM_ABILITY_UPDATES, {
 		"name": "Aurora Domain",
 		"num": 11121,
 		"gen": 9,
-		"desc": "Ice Body restores HP in hail and can frostbite on contact. Aurora Current + Refrigerate. Summons hail and grants Electric STAB. In hail or snow, Electric moves never miss and both defenses rise by 50%. Aurora Current's field entry boosts apply once alongside Relic Armor. Fainting grants or refreshes Aurora Veil for five turns in any weather. Frozen Promise: Immune to hail damage. The first damaging enemy hit per entry deals 25% less damage. Later hits from frostbitten foes deal 15% less. Ice and Fairy attacks have at least a 20% frostbite chance. Glaciation gains one charge per foe damaged by these moves, plus one per turn for inflicting frostbite. Switching saves charges. At three, Puck summons five turns of hail once per battle. For three turns or until switching, Ice moves gain 25% power and ignore the Ice type’s resistance, and special attacks deal 20% less damage. Fainting before awakening instead summons hail and lowers all foes’ Speed by 1. Glaciation heals 1/8 at one and guards the next Court hit at two. Court allies crossing half HP grant a charge. The King falling awakens the Beast or extends it by two turns. The awakened Beast protects the Court from hail. Purge inflicts frostbite and fills Glaciation.",
-		"shortDesc": "Aurora Current + Refrigerate + Frozen Promise. Fainting grants Aurora Veil.",
+		"desc": "Ice Body restores HP in hail and can frostbite on contact. Relic Veil + Refrigerate + Frozen Promise. Sets hail and Mist. Electric moves gain STAB and never miss in hail. Fainting grants five turns of Aurora Veil. Frozen Promise: Immune to hail damage. The first damaging enemy hit per entry deals 25% less damage. Later hits from frostbitten foes deal 15% less. Ice and Fairy attacks have at least a 20% frostbite chance. Glaciation gains one charge per foe damaged by these moves, plus one per turn for inflicting frostbite. Switching saves charges. At three, Puck summons five turns of hail once per battle. For three turns or until switching, Ice moves gain 25% power and ignore the Ice type’s resistance, and special attacks deal 20% less damage. Fainting before awakening instead summons hail and lowers all foes’ Speed by 1. Glaciation heals 1/8 at one and guards the next Court hit at two. Court allies crossing half HP grant a charge. The King falling awakens the Beast or extends it by two turns. The awakened Beast protects the Court from hail. Purge inflicts frostbite and fills Glaciation.",
+		"shortDesc": "Relic Veil + Refrigerate + Frozen Promise. Fainting grants Aurora Veil.",
 		"rating": 5,
 		"flags": {},
 		"isNonstandard": null,
@@ -135535,6 +135589,16 @@ Object.assign(CUSTOM_ABILITY_UPDATES, {
 		"flags": {},
 		"isNonstandard": null,
 	},
+	"crimsonresolve": {
+		"name": "Crimson Resolve",
+		"num": 293,
+		"gen": 9,
+		"desc": "Each fallen ally adds 10% power, up to 50%. Free-for-All counts each twice. At 2, gains Infiltrator. At 4, flinching fails. Five actual allied faints restore 1/4 max HP once per battle and clear negative stat stages.",
+		"shortDesc": "+10% power per fallen ally (max 50%). At 2, bypass screens. At 4, block flinching. At 5 allied KOs, heal 25% and clear stat drops once.",
+		"rating": 4,
+		"flags": {},
+		"isNonstandard": null,
+	},
 	"crimsonscorpion": {
 		"name": "Crimson Scorpion",
 		"num": 34302,
@@ -135737,8 +135801,8 @@ Object.assign(CUSTOM_ABILITY_UPDATES, {
 		"name": "Cursed Armament",
 		"num": 10122,
 		"gen": 9,
-		"desc": "Own non-fixed, non-delayed Ghost and Steel attacks gain 20% power, retaining their physical or special category. Once per turn after a whole attack damages a surviving active foe, steal up to 2 PP from its queued move; a newly entered foe without a queued move instead loses up to 2 PP from one random damaging move. Stealing PP stores one charge. The next eligible attack consumes it on attempt, including a miss, protection or immunity, and gains 40% power instead of 20%. A successful charged attack steals up to 3 PP from the last attempted current move, or the queued move if none was used, plus 1 PP from every other current move. Newly entered foes always use one random damaging move as the charged primary, even with earlier move history. Charged attacks cannot recharge themselves. Both drains share one use per turn and affect one surviving foe; Substitute-only damage and KOs do not qualify. Switching, fainting, suppression or losing the ability clears the charge. Curse has its ordinary local behavior and HP cost. Rechecks incoming foes on every switch-in. On entry and opposing switch-ins, reveals foes' Illusions and a super-effective or OHKO move. Takes 25% less damage from the latest warned move until switching out, excluding OHKO moves. On Psychic Terrain, gains +2 Sp. Atk for each foe with no threat. Includes Anticipation. Opposing attacks deal 10% less damage. Remembers each opposing move that hits the holder for the rest of the battle, including across switches. Once per turn, a repeat attack deals half damage and heals 1/4 max HP if the holder survives. The first repeat of a remembered attack after switching back in heals 1/8 instead. New World reduces repeat damage to 1/3. Starlight Arena increases healing to 1/3, or 1/6 on re-entry. A repeat targeted status move is blocked without healing. Each multihit attack counts as one use. Against Ultra Ego and Ultra Instinct, the holder ignores their matchup damage bonuses, protection and positive stat stages they grant. Ultra ability bypass cannot stop the Stars.",
-		"shortDesc": "Misaligned Stars. Ghost/Steel attacks gain 20% power; stolen PP charges a 40% attack.",
+		"desc": "Own non-fixed, non-delayed Ghost and Steel attacks gain 20% power, retaining their physical or special category. Once per turn after a whole attack damages a surviving active foe, steal up to 2 PP from its queued move; a newly entered foe without a queued move instead loses up to 2 PP from one random damaging move. Stealing PP stores one charge. The next eligible attack consumes it on attempt, including a miss, protection or immunity, and gains 40% power instead of 20%. A successful charged attack steals up to 3 PP from the last attempted current move, or the queued move if none was used, plus 1 PP from every other current move. Newly entered foes always use one random damaging move as the charged primary, even with earlier move history. Charged attacks cannot recharge themselves. Both drains share one use per turn and affect one surviving foe; Substitute-only damage and KOs do not qualify. Switching, fainting, suppression or losing the ability clears the charge. Curse has its ordinary local behavior and HP cost. Rechecks incoming foes on every switch-in. On entry and opposing switch-ins, reveals foes' Illusions and a super-effective or OHKO move. Takes 25% less damage from the latest warned move until switching out, excluding OHKO moves. On Psychic Terrain, gains +2 Sp. Atk for each foe with no threat. Includes Anticipation. Opposing attacks deal 10% less damage. Remembers each opposing move that hits the holder for the rest of the battle, including across switches. Once per turn, a repeat attack deals half damage and heals 1/4 max HP if the holder survives. The first repeat of a remembered attack after switching back in heals 1/8 instead. New World reduces repeat damage to 1/3. Starlight Arena increases healing to 1/3, or 1/6 on re-entry. A repeat targeted status move is blocked without healing. Each multihit attack counts as one use. Against Ultra Ego and Ultra Instinct, the holder ignores their matchup damage bonuses, protection and positive stat stages they grant. Ultra ability bypass cannot stop the Stars. Super Luck. Slices drain ¼ damage, or ⅓ on a critical hit. Night Slash becomes Crimson Carve. Once per battle below ¼ HP, cure status, heal half and guarantee your next slicing crit. Fallen Smile shares 6 Obsession across different roles. Great Fire gives the group +20% damage for 4 turns.",
+		"shortDesc": "Bloodstained Smile + Misaligned Stars. Ghost/Steel hits steal PP to charge the next hit.",
 		"rating": 4.5,
 		"flags": {
 			"breakable": 1,
@@ -138490,6 +138554,18 @@ Object.assign(CUSTOM_ABILITY_UPDATES, {
 		"rating": 0,
 		"flags": {
 			"breakable": 1,
+		},
+		"isNonstandard": null,
+	},
+	"hegemonswill": {
+		"name": "Hegemon's Will",
+		"num": 10385,
+		"gen": 9,
+		"desc": "Raging Storm + Unnerve + Crimson Resolve. Ignores bypassable abilities, screens and defensive stages. Gains one critical-hit stage, halves priority damage and ignores hail damage. KOs deal 60% of the final hit to other foes. Prevents opposing Berry use. Fallen allies grant up to 50% power, Infiltrator at 2 and flinch immunity at 4. Five allied KOs heal 25% HP and clear stat drops once.",
+		"shortDesc": "Raging Storm + Unnerve + Crimson Resolve.",
+		"rating": 4.5,
+		"flags": {
+			"cantsuppress": 1,
 		},
 		"isNonstandard": null,
 	},
@@ -142050,8 +142126,8 @@ Object.assign(CUSTOM_ABILITY_UPDATES, {
 		"name": "Primeval Hunt",
 		"num": 11244,
 		"gen": 9,
-		"desc": "Multi-hit moves use their maximum hit count, gain 1.5x power and check accuracy once. Flinching raises Speed by one stage but still prevents acting. Electric Terrain entry raises Speed by one stage. Ashen Beach accuracy checks succeed unless the target has Unnerve..",
-		"shortDesc": "Skill Link + Steadfast.",
+		"desc": "Multi-hit moves use their maximum hit count, gain 1.5x power and check accuracy once. The last hit lowers the foe’s Defense by one stage. Flinching raises Speed by one stage but still prevents acting. Electric Terrain entry raises Speed by one stage. Ashen Beach accuracy checks succeed unless the target has Unnerve.",
+		"shortDesc": "Skill Link + Steadfast. The last hit of a multihit move lowers Defense by 1.",
 		"rating": 1.5,
 		"flags": {},
 		"isNonstandard": null,
@@ -142565,18 +142641,6 @@ Object.assign(CUSTOM_ABILITY_UPDATES, {
 		},
 		"isNonstandard": null,
 	},
-	"ragingoverlord": {
-		"name": "Raging Overlord",
-		"num": 10385,
-		"gen": 9,
-		"desc": "Moves ignore bypassable opposing abilities. Attacks bypass screens and defensive stat stages and gain +1 critical-hit stage. Takes half damage from priority attacks. Immune to hail damage. Move KOs damage remaining foes by 60% of the last damage dealt. Magic Guard prevents this splash damage. Cannot be suppressed. Each fainted ally adds 10% move damage; in Free-for-All, allies count twice. At 2+ fallen allies it gains Infiltrator; 4+, flinch immunity from Inner Focus; 5+, indirect-damage immunity and a one-time +1 Attack and Sp. Atk. Effective fallen count is capped at 5 after Free-for-All doubling, for a maximum 1.5x Supreme Overlord power multiplier.",
-		"shortDesc": "Moves ignore bypassable opposing abilities.",
-		"rating": 5,
-		"flags": {
-			"cantsuppress": 1,
-		},
-		"isNonstandard": null,
-	},
 	"ragingstorm": {
 		"name": "Raging Storm",
 		"num": 10121,
@@ -142874,11 +142938,23 @@ Object.assign(CUSTOM_ABILITY_UPDATES, {
 		},
 		"isNonstandard": null,
 	},
+	"relicapex": {
+		"name": "Relic Apex",
+		"num": 35626,
+		"gen": 9,
+		"desc": "Tough Claws + Relic Wing. Wind Rider and Tailwind after a Rock or Flying KO.",
+		"shortDesc": "Tough Claws + Relic Wing. Wind Rider and Tailwind after a Rock or Flying KO.",
+		"rating": 4,
+		"flags": {
+			"breakable": 1,
+		},
+		"isNonstandard": null,
+	},
 	"relicarmor": {
 		"name": "Relic Armor",
 		"num": 10134,
 		"gen": 9,
-		"desc": "On entry on Desert, Fairy Tale, Cave, Crystal Cavern, New World or Volcanic, gains +1 Defense and Sp. Def. Only on Rocky, Fairy Tale, Water Surface, Underwater, Murkwater Surface, Midnight Zone, Starlight Arena, New World, Holy, Mountain, Cave, Volcanic, Dragon's Den, Crystal Cavern and Dark Crystal Cavern, Rock typing adds no Fighting, Ground, Steel, Water or Grass weakness. Other type weaknesses, resistances and immunities remain. Auras do not enable this protection. Takes 10% less attack damage; does not prevent critical hits. Immune to sandstorm and hail damage. After a foe lowers its stats, gains +1 Defense and Sp. Def. Lapras-Aevian gains Ice typing in hail or snow and on Icy, Snowy Mountain and Cold Eclipse.",
+		"desc": "On entry on Desert, Fairy Tale, Cave, Crystal Cavern, New World or Volcanic, gains +1 Defense and Sp. Def. Only on Rocky, Fairy Tale, Water Surface, Underwater, Murkwater Surface, Midnight Zone, Starlight Arena, New World, Holy, Mountain, Cave, Volcanic, Dragon's Den, Crystal Cavern and Dark Crystal Cavern, Rock typing adds no Fighting, Ground, Steel, Water or Grass weakness. Other type weaknesses, resistances and immunities remain. Auras do not enable this protection. Takes 10% less attack damage; does not prevent critical hits. Immune to sandstorm and hail damage. After a foe lowers its stats, gains +1 Defense and Sp. Def. As a passive, makes Ancient Power adaptive. Lapras-Aevian gains Ice typing in hail or snow and on Icy, Snowy Mountain and Cold Eclipse.",
 		"shortDesc": "10% less damage; Rock-typing weakness protection on specified fields; defensive boosts.",
 		"rating": 5,
 		"flags": {},
@@ -142888,8 +142964,104 @@ Object.assign(CUSTOM_ABILITY_UPDATES, {
 		"name": "Relic Beam",
 		"num": 10164,
 		"gen": 9,
-		"desc": "Sp. Atk uses the holder’s Defense and Defense stages instead of Sp. Atk and its stages. Named beam moves, pulse moves and bullet moves gain 50% power. Use /relicbeam to see the complete move list.",
-		"shortDesc": "Uses Defense for Sp. Atk; beam, pulse and bullet moves gain 50% power.",
+		"desc": "Sp. Atk uses the holder’s Defense and Defense stages instead of Sp. Atk and its stages. Named beam moves, pulse moves and bullet moves gain 30% power. Screens last 6 turns (8 with Light Clay). Rapid Spin clears Defense and Sp. Def drops on hit. See /relicbeam for the move list.",
+		"shortDesc": "Uses Defense for Sp. Atk; beam, pulse and bullet moves gain 30% power.",
+		"rating": 4,
+		"flags": {
+			"breakable": 1,
+		},
+		"isNonstandard": null,
+	},
+	"relicchill": {
+		"name": "Relic Chill",
+		"num": 35623,
+		"gen": 9,
+		"desc": "Volt Absorb + Ice Body. During hail, damaging Electric attacks lower each foe’s Speed by 1 once per move.",
+		"shortDesc": "Volt Absorb + Ice Body. During hail, damaging Electric attacks lower each foe’s Speed by 1 once per move.",
+		"rating": 4,
+		"flags": {
+			"breakable": 1,
+		},
+		"isNonstandard": null,
+	},
+	"relicclaw": {
+		"name": "Relic Claw",
+		"num": 35614,
+		"gen": 9,
+		"desc": "Tough Claws. Water moves get STAB. Takes half damage from Fire, Water, Ice and Steel attacks.",
+		"shortDesc": "Tough Claws. Water moves get STAB. Takes half damage from Fire, Water, Ice and Steel attacks.",
+		"rating": 4,
+		"flags": {
+			"breakable": 1,
+		},
+		"isNonstandard": null,
+	},
+	"reliccrown": {
+		"name": "Relic Crown",
+		"num": 35620,
+		"gen": 9,
+		"desc": "Sand Stream + Rock Head. In sand, bites and Ancient Power lower Defense by 1 once per turn.",
+		"shortDesc": "Sand Stream + Rock Head. In sand, bites and Ancient Power lower Defense by 1 once per turn.",
+		"rating": 4,
+		"flags": {
+			"breakable": 1,
+		},
+		"isNonstandard": null,
+	},
+	"relicedge": {
+		"name": "Relic Edge",
+		"num": 35611,
+		"gen": 9,
+		"desc": "Hyper Cutter. A slicing hit or Ancient Power heals 1/8 HP once per turn, or 1/4 at half HP or less.",
+		"shortDesc": "Hyper Cutter. A slicing hit or Ancient Power heals 1/8 HP once per turn, or 1/4 at half HP or less.",
+		"rating": 4,
+		"flags": {
+			"breakable": 1,
+		},
+		"isNonstandard": null,
+	},
+	"relicfang": {
+		"name": "Relic Fang",
+		"num": 35624,
+		"gen": 9,
+		"desc": "Water Absorb + Strong Jaw. Biting a foe restores 1/16 HP once per turn.",
+		"shortDesc": "Water Absorb + Strong Jaw. Biting a foe restores 1/16 HP once per turn.",
+		"rating": 4,
+		"flags": {
+			"breakable": 1,
+		},
+		"isNonstandard": null,
+	},
+	"relicfloe": {
+		"name": "Relic Floe",
+		"num": 35625,
+		"gen": 9,
+		"desc": "Water Absorb + Ice Body. Before acting, takes 20% less damage from opposing attacks.",
+		"shortDesc": "Water Absorb + Ice Body. Before acting, takes 20% less damage from opposing attacks.",
+		"rating": 4,
+		"flags": {
+			"breakable": 1,
+		},
+		"isNonstandard": null,
+	},
+	"relicfury": {
+		"name": "Relic Fury",
+		"num": 35619,
+		"gen": 9,
+		"desc": "Once per entry, surviving an opposing attack at half HP or less raises Speed and the higher offense by 1.",
+		"shortDesc": "Once per entry, surviving an opposing attack at half HP or less raises Speed and the higher offense by 1.",
+		"rating": 4,
+		"flags": {
+			"breakable": 1,
+		},
+		"isNonstandard": null,
+	},
+	"relicimpact": {
+		"name": "Relic Impact",
+		"num": 35616,
+		"gen": 9,
+		"desc": "Sturdy. Once per entry, surviving a foe’s hit at half HP or less clears Attack drops and raises Speed by 1.",
+		"shortDesc": "Sturdy. Once per entry, surviving a foe’s hit at half HP or less clears Attack drops and raises Speed by 1.",
 		"rating": 4,
 		"flags": {
 			"breakable": 1,
@@ -142912,8 +143084,104 @@ Object.assign(CUSTOM_ABILITY_UPDATES, {
 		"name": "Relic Mishap",
 		"num": 10358,
 		"gen": 9,
-		"desc": "It takes 0.9x damage from attacks and has Self Sufficient, Water Absorb, and Volt Absorb. It restores 1/16 max HP each turn and is immune to Sandstorm and Hail damage. During Sandstorm, its Special Defense is multiplied by 1.5. During Hail or Snow, its Defense is multiplied by 1.5.",
-		"shortDesc": "0.9x damage; Water/Volt Absorb; Sand +SpD; Hail/Snow +Def.",
+		"desc": "Water and Electric moves restore 1/4 HP instead of hitting. Immune to powder moves, sandstorm and hail damage. Normal field effects of both Absorb abilities apply.",
+		"shortDesc": "Water Absorb + Volt Absorb + Overcoat.",
+		"rating": 4,
+		"flags": {
+			"breakable": 1,
+		},
+		"isNonstandard": null,
+	},
+	"relicroot": {
+		"name": "Relic Root",
+		"num": 35613,
+		"gen": 9,
+		"desc": "Harvest. Ground moves get STAB. Takes half damage from Rock and Poison attacks.",
+		"shortDesc": "Harvest. Ground moves get STAB. Takes half damage from Rock and Poison attacks.",
+		"rating": 4,
+		"flags": {
+			"breakable": 1,
+		},
+		"isNonstandard": null,
+	},
+	"relicscale": {
+		"name": "Relic Scale",
+		"num": 35615,
+		"gen": 9,
+		"desc": "Water Veil. Takes 40% less super-effective damage at full HP. The first such hit each entry heals 1/8 HP.",
+		"shortDesc": "Water Veil. Takes 40% less super-effective damage at full HP. The first such hit each entry heals 1/8 HP.",
+		"rating": 4,
+		"flags": {
+			"breakable": 1,
+		},
+		"isNonstandard": null,
+	},
+	"relicshell": {
+		"name": "Relic Shell",
+		"num": 35618,
+		"gen": 9,
+		"desc": "Rock Head. Recoil attacks and Ancient Power raise Defense by 1 once per turn on hit.",
+		"shortDesc": "Rock Head. Recoil attacks and Ancient Power raise Defense by 1 once per turn on hit.",
+		"rating": 4,
+		"flags": {
+			"breakable": 1,
+		},
+		"isNonstandard": null,
+	},
+	"relicspiral": {
+		"name": "Relic Spiral",
+		"num": 35610,
+		"gen": 9,
+		"desc": "Suction Cups. Once per turn, a Water or Rock hit clears one layer of entry hazards from its side.",
+		"shortDesc": "Suction Cups. Once per turn, a Water or Rock hit clears one layer of entry hazards from its side.",
+		"rating": 4,
+		"flags": {
+			"breakable": 1,
+		},
+		"isNonstandard": null,
+	},
+	"relicsurge": {
+		"name": "Relic Surge",
+		"num": 35622,
+		"gen": 9,
+		"desc": "Volt Absorb. Absorbing an Electric move gives +1 Speed and charges the next Electric attack.",
+		"shortDesc": "Volt Absorb. Absorbing an Electric move gives +1 Speed and charges the next Electric attack.",
+		"rating": 4,
+		"flags": {
+			"breakable": 1,
+		},
+		"isNonstandard": null,
+	},
+	"relicveil": {
+		"name": "Relic Veil",
+		"num": 35621,
+		"gen": 9,
+		"desc": "Summons hail and sets Mist on entry. Electric moves get STAB and never miss in hail.",
+		"shortDesc": "Summons hail and sets Mist on entry. Electric moves get STAB and never miss in hail.",
+		"rating": 4,
+		"flags": {
+			"breakable": 1,
+		},
+		"isNonstandard": null,
+	},
+	"relicwall": {
+		"name": "Relic Wall",
+		"num": 35617,
+		"gen": 9,
+		"desc": "Filter. The first damaging hit from a foe each entry sets Mist and restores 1/16 HP.",
+		"shortDesc": "Filter. The first damaging hit from a foe each entry sets Mist and restores 1/16 HP.",
+		"rating": 4,
+		"flags": {
+			"breakable": 1,
+		},
+		"isNonstandard": null,
+	},
+	"relicwing": {
+		"name": "Relic Wing",
+		"num": 35612,
+		"gen": 9,
+		"desc": "Wind Rider. Knocking out a foe with a Rock or Flying attack sets Tailwind.",
+		"shortDesc": "Wind Rider. Knocking out a foe with a Rock or Flying attack sets Tailwind.",
 		"rating": 4,
 		"flags": {
 			"breakable": 1,
@@ -143465,8 +143733,8 @@ Object.assign(CUSTOM_ABILITY_UPDATES, {
 		"name": "Royal Sun",
 		"num": 10142,
 		"gen": 9,
-		"desc": "Unnerve blocks opposing Berries and field seeds. Each fainted ally adds 10% move power, up to 50%. Free-for-All counts each twice. At 2, gains Infiltrator. At 4, prevents flinching. At 5, gains Magic Guard and raises Attack and Sp. Atk once.",
-		"shortDesc": "Supreme Overlord + Unnerve. Fallen allies boost moves. Foes cannot use Berries or field seeds.",
+		"desc": "Unnerve blocks opposing Berries and field seeds. Each fainted ally adds 10% move power, up to 50%. Free-for-All counts each twice. At 2, gains Infiltrator. At 4, prevents flinching. Five actual allied faints restore 1/4 HP and clear negative stat stages once per battle.",
+		"shortDesc": "Crimson Resolve + Unnerve. Fallen allies boost moves. Foes cannot use Berries or field seeds.",
 		"rating": 4.5,
 		"flags": {},
 		"isNonstandard": null,
@@ -145795,16 +146063,6 @@ Object.assign(CUSTOM_ABILITY_UPDATES, {
 		"flags": {},
 		"isNonstandard": null,
 	},
-	"supremeoverlord": {
-		"name": "Supreme Overlord",
-		"num": 293,
-		"gen": 9,
-		"desc": "Each fainted ally adds 10% move damage; in Free-for-All, allies count twice. At 2+ fallen allies it gains Infiltrator; 4+, flinch immunity from Inner Focus; 5+, indirect-damage immunity and a one-time +1 Attack and Sp. Atk. Effective fallen count is capped at 5 after Free-for-All doubling, for a maximum 1.5x Supreme Overlord power multiplier.",
-		"shortDesc": "10% damage per fallen ally (max 50%); 2+ grants Infiltrator, 4+ Inner Focus.",
-		"rating": 4,
-		"flags": {},
-		"isNonstandard": null,
-	},
 	"surefoot": {
 		"name": "Surefoot",
 		"num": 11288,
@@ -146823,6 +147081,16 @@ Object.assign(CUSTOM_ABILITY_UPDATES, {
 		"flags": {},
 		"isNonstandard": null,
 	},
+	"twincrests": {
+		"name": "Twin Crests",
+		"num": 11486,
+		"gen": 9,
+		"desc": "Sp. Atk uses unboosted Attack, including EVs, IVs and nature, then applies its own stages and modifiers. Eligible single-target contact attacks hit twice. The second hit deals 20% damage, or 30% at half HP or less. No extra secondary effects or retargeting. Does not stack with other extra hits.",
+		"shortDesc": "Sp. Atk copies Attack. Single-target contact moves hit again for 20%, or 30% at half HP or less.",
+		"rating": 5,
+		"flags": {},
+		"isNonstandard": null,
+	},
 	"twindrills": {
 		"name": "Twin Drills",
 		"num": 11890,
@@ -146830,16 +147098,6 @@ Object.assign(CUSTOM_ABILITY_UPDATES, {
 		"desc": "Full local Dual Wield and Power Drill. Eligible single-hit moves hit twice at 60% power each with independent accuracy checks. Drill and horn moves gain 1.5x power, or 2x on Rocky, Mountain, Snowy Mountain, Cave and Volcanic fields, where they bypass protection. Each generated drill/horn hit is therefore 0.9x power normally or 1.2x on those fields, before other modifiers. Native multihit moves retain their normal hit counts and receive only the Power Drill boost. Overlapping active/passive components apply once.",
 		"shortDesc": "Dual Wield + Power Drill; two 60% hits with normal drill/horn boosts.",
 		"rating": 4,
-		"flags": {},
-		"isNonstandard": null,
-	},
-	"twinfang": {
-		"name": "Twin Fang",
-		"num": 11486,
-		"gen": 9,
-		"desc": "Special Attack uses calculated unboosted Attack, including Attack EVs, IVs and nature, then applies its own Special Attack stages and modifiers. Attack stages and Attack-only multipliers are not copied; species base stats remain unchanged. Normally single-hit contact attacks gain a second hit at 30% calculated damage. No stacking with other extra-hit effects, retargeting after KO, recursive hits, extra secondaries or self-stat rolls. Excludes native multihit, spread, fixed/OHKO, Z/Max, delayed, charge/recharge, self-KO and item-consuming/repeating exceptions. Full local Rivalry gives damaging moves 1.2x power against a same-gender or genderless target, with no opposite-gender penalty. Other active allies take 25% less calculated attack damage, including friendly fire; the holder is not protected by its own Rivalry. Separate holders retain normal stacking. Selected-ability suppression disables these added effects.",
-		"shortDesc": "Rivalry; Sp. Atk copies unboosted Attack; eligible contact attacks gain a 30% second hit.",
-		"rating": 5,
 		"flags": {},
 		"isNonstandard": null,
 	},
@@ -146857,8 +147115,8 @@ Object.assign(CUSTOM_ABILITY_UPDATES, {
 		"name": "Tyrant Domain",
 		"num": 11120,
 		"gen": 9,
-		"desc": "Tyrant Stream + Supreme Overlord. Summons sand. Bites gain 50% power. Recoil, crash and explosion moves gain 20% power, and Chessboard gives a separate 20% boost. Prevents ordinary move recoil. Gains power for fallen allies. Holds an existing Dragon’s Den while active; entering it lowers each foe’s Defense and Sp. Def by 1. Once per battle, fainting grants its immediate replacement +1 Attack after entry hazards. A replacement that faints on entry consumes the gift.",
-		"shortDesc": "Tyrant Stream + Supreme Overlord. Fainting grants its replacement +1 Attack once per battle.",
+		"desc": "Relic Crown + Crimson Resolve + Strong Jaw. Summons sand, prevents recoil and boosts bites by 50%. In sand, bites or Ancient Power lower Defense once per turn. Holds an existing Dragon’s Den and lowers both defenses of foes on entry there. Once per battle, fainting grants the immediate replacement +1 Attack after hazards.",
+		"shortDesc": "Relic Crown + Crimson Resolve + Strong Jaw. Fainting grants its replacement +1 Attack once per battle.",
 		"rating": 5,
 		"flags": {},
 		"isNonstandard": null,
@@ -148350,7 +148608,7 @@ const CUSTOM_ABILITY_COMPONENT_OVERRIDES: {[id: string]: readonly ID[]} = {
 	relicmishap: ['selfsufficient' as ID, 'waterabsorb' as ID, 'voltabsorb' as ID],
 
 	apexpredator: ['relicarmor' as ID, 'dragonize' as ID, 'windrider' as ID],
-	tyrantdomain: ['relicarmor' as ID, 'supremeoverlord' as ID, 'selfsufficient' as ID, 'sandstream' as ID],
+	tyrantdomain: ['relicarmor' as ID, 'crimsonresolve' as ID, 'selfsufficient' as ID, 'sandstream' as ID],
 	auroradomain: ['relicarmor' as ID, 'refrigerate' as ID, 'selfsufficient' as ID, 'snowwarning' as ID],
 	apexvenom: ['strongjaw' as ID, 'shedskin' as ID],
 	sirius: ['apexvenom' as ID, 'whiplash' as ID],
@@ -148423,7 +148681,7 @@ const CUSTOM_ABILITY_COMPONENT_OVERRIDES: {[id: string]: readonly ID[]} = {
 
 	reapersgrip: ['unaware' as ID, 'darkaura' as ID, 'selfsufficient' as ID],
 	ragingstorm: ['moldbreaker' as ID, 'battlearmor' as ID],
-	ragingoverlord: ['ragingstorm' as ID, 'supremeoverlord' as ID],
+	hegemonswill: ['ragingstorm' as ID, 'unnerve' as ID, 'crimsonresolve' as ID],
 	pendulumswing: ['insomnia' as ID, 'filter' as ID],
 	fightingfiend: ['vitalspirit' as ID, 'multiscale' as ID],
 	kickfiend: ['striker' as ID, 'violentrush' as ID, 'limber' as ID],
@@ -148602,7 +148860,7 @@ Object.assign(CUSTOM_ABILITY_COMPONENT_OVERRIDES, {
 	"apexbond": [
 		"battlebond",
 		"selfsufficient",
-		"supremeoverlord",
+		"crimsonresolve",
 		"roughskin",
 	],
 	"sacredbond": [
@@ -148727,7 +148985,7 @@ Object.assign(CUSTOM_ABILITY_COMPONENT_OVERRIDES, {
 	],
 	"tyrantdomain": [
 		"relicarmor",
-		"supremeoverlord",
+		"crimsonresolve",
 		"selfsufficient",
 		"sandstream",
 	],
@@ -148962,7 +149220,7 @@ Object.assign(CUSTOM_ABILITY_COMPONENT_OVERRIDES, {
 	],
 	"royalsun": [
 		"drought",
-		"supremeoverlord",
+		"crimsonresolve",
 		"unnerve",
 		"flamebody",
 	],
@@ -149651,9 +149909,9 @@ Object.assign(CUSTOM_ABILITY_COMPONENT_OVERRIDES, {
 		"moldbreaker",
 		"battlearmor",
 	],
-	"ragingoverlord": [
+	"hegemonswill": [
 		"ragingstorm",
-		"supremeoverlord",
+		"crimsonresolve",
 		"moldbreaker",
 		"battlearmor",
 	],
@@ -150217,7 +150475,7 @@ Object.assign(CUSTOM_ABILITY_COMPONENT_OVERRIDES, {
 	eternalflower: ['moldbreaker'],
 	auroradomain: ['refrigerate', 'snowwarning'],
 	duneterror: ['sandstream', 'shedskin', 'sandspit'],
-	tyrantdomain: ['supremeoverlord', 'sandstream'],
+	tyrantdomain: ['crimsonresolve', 'sandstream'],
 	inversion: ['infiltrator'],
 });
 CUSTOM_SIGNATURE_PASSIVE_COMPONENTS.tatteredmemory = ['cursedbody', 'frisk'];
@@ -150845,8 +151103,8 @@ Object.assign(CUSTOM_MOVE_UPDATES, {
 			"mirror": 1,
 			"metronome": 1,
 		},
-		"desc": "Has a 10% chance to raise the user's Attack, Defense, Special Attack, Special Defense, and Speed by 1 stage.",
-		"shortDesc": "10% chance to raise all stats by 1 (not acc/eva).",
+		"desc": "With Relic Armor as a passive, uses the higher staged offense (Special on ties). Has a 10% chance to raise the user's Attack, Defense, Special Attack, Special Defense, and Speed by 1 stage.",
+		"shortDesc": "Adaptive with passive Relic Armor. 10% chance to raise all five stats.",
 		"secondaries": [
 			{
 				"chance": 10,
@@ -179151,7 +179409,7 @@ Object.assign(CUSTOM_ABILITY_COMPONENT_OVERRIDES, {
 	"apexbond": [
 		"battlebond",
 		"selfsufficient",
-		"supremeoverlord",
+		"crimsonresolve",
 		"roughskin",
 	],
 	"apexcleave": [
@@ -179241,7 +179499,7 @@ Object.assign(CUSTOM_ABILITY_COMPONENT_OVERRIDES, {
 		"snowwarning",
 	],
 	"auroradomain": [
-		"auroracurrent",
+		"relicveil",
 		"refrigerate",
 		"frozenpromise",
 	],
@@ -179567,6 +179825,7 @@ Object.assign(CUSTOM_ABILITY_COMPONENT_OVERRIDES, {
 		"infiltrator",
 	],
 	"crescentrend": [],
+	"crimsonresolve": [],
 	"crimsonscorpion": [
 		"sniper",
 		"longreach",
@@ -179610,6 +179869,7 @@ Object.assign(CUSTOM_ABILITY_COMPONENT_OVERRIDES, {
 	],
 	"cursedarmament": [
 		"misalignedstars",
+		"bloodstainedsmile",
 	],
 	"cursedbody": [],
 	"cursedcollection": [
@@ -180215,6 +180475,11 @@ Object.assign(CUSTOM_ABILITY_COMPONENT_OVERRIDES, {
 		"maximumoutput",
 	],
 	"heavymetal": [],
+	"hegemonswill": [
+		"ragingstorm",
+		"unnerve",
+		"crimsonresolve",
+	],
 	"helios": [
 		"drought",
 		"moldbreaker",
@@ -181056,10 +181321,6 @@ Object.assign(CUSTOM_ABILITY_COMPONENT_OVERRIDES, {
 	"ragingheart": [
 		"innerfocus",
 	],
-	"ragingoverlord": [
-		"ragingstorm",
-		"supremeoverlord",
-	],
 	"ragingstorm": [
 		"moldbreaker",
 	],
@@ -181125,12 +181386,67 @@ Object.assign(CUSTOM_ABILITY_COMPONENT_OVERRIDES, {
 		"moldbreaker",
 		"powerdrill",
 	],
+	"relicapex": [
+		"toughclaws",
+		"relicwing",
+	],
 	"relicarmor": [],
 	"relicbeam": [],
+	"relicchill": [
+		"voltabsorb",
+		"icebody",
+	],
+	"relicclaw": [
+		"toughclaws",
+	],
+	"reliccrown": [
+		"sandstream",
+		"rockhead",
+	],
+	"relicedge": [
+		"hypercutter",
+	],
+	"relicfang": [
+		"waterabsorb",
+		"strongjaw",
+	],
+	"relicfloe": [
+		"waterabsorb",
+		"icebody",
+	],
+	"relicfury": [],
+	"relicimpact": [
+		"sturdy",
+	],
 	"relicinstinct": [],
 	"relicmishap": [
 		"waterabsorb",
 		"voltabsorb",
+		"overcoat",
+	],
+	"relicroot": [
+		"harvest",
+	],
+	"relicscale": [
+		"waterveil",
+	],
+	"relicshell": [
+		"rockhead",
+	],
+	"relicspiral": [
+		"suctioncups",
+	],
+	"relicsurge": [
+		"voltabsorb",
+	],
+	"relicveil": [
+		"snowwarning",
+	],
+	"relicwall": [
+		"filter",
+	],
+	"relicwing": [
+		"windrider",
 	],
 	"rememberedflame": [
 		"download",
@@ -181257,7 +181573,7 @@ Object.assign(CUSTOM_ABILITY_COMPONENT_OVERRIDES, {
 		"dragonize",
 	],
 	"royalsun": [
-		"supremeoverlord",
+		"crimsonresolve",
 		"unnerve",
 	],
 	"rubblewake": [],
@@ -181753,7 +182069,6 @@ Object.assign(CUSTOM_ABILITY_COMPONENT_OVERRIDES, {
 	],
 	"superluck": [],
 	"supersweetsyrup": [],
-	"supremeoverlord": [],
 	"surefoot": [],
 	"surgeconduit": [
 		"lightningrod",
@@ -181972,17 +182287,16 @@ Object.assign(CUSTOM_ABILITY_COMPONENT_OVERRIDES, {
 	"twinappetite": [],
 	"twinblades": [],
 	"twincannons": [],
+	"twincrests": [],
 	"twindrills": [
 		"dualwield",
 		"powerdrill",
 	],
-	"twinfang": [
-		"rivalry",
-	],
 	"twinfocus": [],
 	"tyrantdomain": [
-		"tyrantstream",
-		"supremeoverlord",
+		"reliccrown",
+		"crimsonresolve",
+		"strongjaw",
 	],
 	"tyrantstream": [
 		"sandstream",
@@ -182473,7 +182787,7 @@ const SERVER_ABILITY_COMPONENTS: {[id: string]: readonly string[]} = {
 	"apexbond": [
 		"battlebond",
 		"selfsufficient",
-		"supremeoverlord",
+		"crimsonresolve",
 		"roughskin",
 	],
 	"apexcleave": [
@@ -182563,7 +182877,7 @@ const SERVER_ABILITY_COMPONENTS: {[id: string]: readonly string[]} = {
 		"snowwarning",
 	],
 	"auroradomain": [
-		"auroracurrent",
+		"relicveil",
 		"refrigerate",
 		"frozenpromise",
 	],
@@ -182889,6 +183203,7 @@ const SERVER_ABILITY_COMPONENTS: {[id: string]: readonly string[]} = {
 		"infiltrator",
 	],
 	"crescentrend": [],
+	"crimsonresolve": [],
 	"crimsonscorpion": [
 		"sniper",
 		"longreach",
@@ -182932,6 +183247,7 @@ const SERVER_ABILITY_COMPONENTS: {[id: string]: readonly string[]} = {
 	],
 	"cursedarmament": [
 		"misalignedstars",
+		"bloodstainedsmile",
 	],
 	"cursedbody": [],
 	"cursedcollection": [
@@ -183537,6 +183853,11 @@ const SERVER_ABILITY_COMPONENTS: {[id: string]: readonly string[]} = {
 		"maximumoutput",
 	],
 	"heavymetal": [],
+	"hegemonswill": [
+		"ragingstorm",
+		"unnerve",
+		"crimsonresolve",
+	],
 	"helios": [
 		"drought",
 		"moldbreaker",
@@ -184378,10 +184699,6 @@ const SERVER_ABILITY_COMPONENTS: {[id: string]: readonly string[]} = {
 	"ragingheart": [
 		"innerfocus",
 	],
-	"ragingoverlord": [
-		"ragingstorm",
-		"supremeoverlord",
-	],
 	"ragingstorm": [
 		"moldbreaker",
 	],
@@ -184447,12 +184764,67 @@ const SERVER_ABILITY_COMPONENTS: {[id: string]: readonly string[]} = {
 		"moldbreaker",
 		"powerdrill",
 	],
+	"relicapex": [
+		"toughclaws",
+		"relicwing",
+	],
 	"relicarmor": [],
 	"relicbeam": [],
+	"relicchill": [
+		"voltabsorb",
+		"icebody",
+	],
+	"relicclaw": [
+		"toughclaws",
+	],
+	"reliccrown": [
+		"sandstream",
+		"rockhead",
+	],
+	"relicedge": [
+		"hypercutter",
+	],
+	"relicfang": [
+		"waterabsorb",
+		"strongjaw",
+	],
+	"relicfloe": [
+		"waterabsorb",
+		"icebody",
+	],
+	"relicfury": [],
+	"relicimpact": [
+		"sturdy",
+	],
 	"relicinstinct": [],
 	"relicmishap": [
 		"waterabsorb",
 		"voltabsorb",
+		"overcoat",
+	],
+	"relicroot": [
+		"harvest",
+	],
+	"relicscale": [
+		"waterveil",
+	],
+	"relicshell": [
+		"rockhead",
+	],
+	"relicspiral": [
+		"suctioncups",
+	],
+	"relicsurge": [
+		"voltabsorb",
+	],
+	"relicveil": [
+		"snowwarning",
+	],
+	"relicwall": [
+		"filter",
+	],
+	"relicwing": [
+		"windrider",
 	],
 	"rememberedflame": [
 		"download",
@@ -184579,7 +184951,7 @@ const SERVER_ABILITY_COMPONENTS: {[id: string]: readonly string[]} = {
 		"dragonize",
 	],
 	"royalsun": [
-		"supremeoverlord",
+		"crimsonresolve",
 		"unnerve",
 	],
 	"rubblewake": [],
@@ -185075,7 +185447,6 @@ const SERVER_ABILITY_COMPONENTS: {[id: string]: readonly string[]} = {
 	],
 	"superluck": [],
 	"supersweetsyrup": [],
-	"supremeoverlord": [],
 	"surefoot": [],
 	"surgeconduit": [
 		"lightningrod",
@@ -185294,17 +185665,16 @@ const SERVER_ABILITY_COMPONENTS: {[id: string]: readonly string[]} = {
 	"twinappetite": [],
 	"twinblades": [],
 	"twincannons": [],
+	"twincrests": [],
 	"twindrills": [
 		"dualwield",
 		"powerdrill",
 	],
-	"twinfang": [
-		"rivalry",
-	],
 	"twinfocus": [],
 	"tyrantdomain": [
-		"tyrantstream",
-		"supremeoverlord",
+		"reliccrown",
+		"crimsonresolve",
+		"strongjaw",
 	],
 	"tyrantstream": [
 		"sandstream",
@@ -192269,6 +192639,9 @@ const SERVER_GEN9_LEARNSET_EXCLUSIONS: {[id: string]: readonly string[]} = {
 		"seedflare",
 		"freezingglare",
 		"magicpowder",
+		"dazzlinggleam",
+		"lifedew",
+		"teleport",
 	],
 	"solosis": [
 		"naturalgift",
@@ -206198,7 +206571,7 @@ const ABILITY_GUIDES: Record<string, {summary: string, points?: string[]}> = {
 		],
 	},
 	"royalsun": {
-		"summary": "Supreme Overlord + Unnerve. Fallen allies boost moves. Foes cannot use Berries or field seeds.",
+		"summary": "Crimson Resolve + Unnerve. Fallen allies boost moves. Foes cannot use Berries or field seeds.",
 	},
 	"froststalker": {
 		"summary": "Feeding Frenzy adds a 50-power adaptive Dark hit that blocks healing for 3 turns.",
@@ -207395,6 +207768,13 @@ const STONE_MOVE_ROUTES = [
 		"stone": "chandelurite",
 		"base": "willowisp",
 		"move": "capitalablaze",
+	},
+	{
+		"form": "banettemegaz",
+		"species": "banette",
+		"stone": "banettite",
+		"base": "nightslash",
+		"move": "crimsoncarve",
 	},
 	{
 		"form": "sevipermega",
@@ -208792,7 +209172,7 @@ const Dex = new class implements ModdedDex {
 				desc = desc.replace(/^Ice Body [^.]+\. Immune to hail damage\. /, '');
 			}
 			if (ability.id === 'apexbond' && excluded.includes('roughskin')) {
-				desc = desc.replace('Supreme Overlord and Rough Skin.', 'Supreme Overlord.');
+				desc = desc.replace('Crimson Resolve and Rough Skin.', 'Crimson Resolve.');
 			}
 			if (ability.id === 'corrosiveburn' && excluded.includes('oblivious')) {
 				desc = desc.replace(/ Oblivious [^.]+\./, '');
@@ -210183,10 +210563,10 @@ const Dex = new class implements ModdedDex {
 			return Math.floor(neutral * percent / 100);
 		};
 		const ability = species.isMega ? species.abilities[0] : set.ability || species.abilities[0];
-		const twinFang = this.getAbilityEffects(toID(ability)).has('twinfang' as ID) ||
-			species.passives.some(id => this.getPassiveAbilityEffects(toID(id)).has('twinfang' as ID));
+		const twinCrests = this.getAbilityEffects(toID(ability)).has('twincrests' as ID) ||
+			species.passives.some(id => this.getPassiveAbilityEffects(toID(id)).has('twincrests' as ID));
 		const atk = stat('atk');
-		return this.getAdaptiveCategory(move, {atk, def: stat('def'), spa: twinFang ? atk : stat('spa')});
+		return this.getAdaptiveCategory(move, {atk, def: stat('def'), spa: twinCrests ? atk : stat('spa')});
 	}
 
 	getAdaptiveCategory(move: Move, stats: Pick<Species['baseStats'], 'atk' | 'def' | 'spa'>): Move['category'] {
@@ -210198,7 +210578,8 @@ const Dex = new class implements ModdedDex {
 
 	getTeambuilderMoveCategory(move: Move, set: PokemonSet | null | undefined, dex: ModdedDex = this): Move['category'] {
 		if (!set?.species) return move.category;
-		if (move.id === 'razorwind' && dex.species.get(set.species).baseSpecies === 'Absol') {
+		if ((move.id === 'razorwind' && dex.species.get(set.species).baseSpecies === 'Absol') ||
+			(move.id === 'ancientpower' && dex.species.get(set.species).passives.includes('relicarmor'))) {
 			const selected = dex.species.get(set.species);
 			const stone = dex.items.get(set.item || '').megaStone;
 			const mega = typeof stone === 'object' ? stone[selected.name] : stone;
@@ -211737,7 +212118,7 @@ const AUDITED_DESCRIPTION_COMPONENTS: {[id: string]: string[]} = {
 	"apexbond": [
 		"battlebond",
 		"roughskin",
-		"supremeoverlord",
+		"crimsonresolve",
 	],
 	"sacredbond": [
 		"battlebond",
@@ -211882,9 +212263,9 @@ const AUDITED_DESCRIPTION_COMPONENTS: {[id: string]: string[]} = {
 		"battlearmor",
 		"moldbreaker",
 	],
-	"ragingoverlord": [
+	"hegemonswill": [
 		"ragingstorm",
-		"supremeoverlord",
+		"crimsonresolve",
 	],
 
 	"vanguard": [
@@ -212224,7 +212605,7 @@ const AUDITED_DESCRIPTION_COMPONENTS: {[id: string]: string[]} = {
 		"selfsufficient",
 		"relicarmor",
 		"sandstream",
-		"supremeoverlord",
+		"crimsonresolve",
 	],
 	"auroradomain": [
 		"selfsufficient",
@@ -212787,7 +213168,7 @@ const AUDITED_DESCRIPTION_COMPONENTS: {[id: string]: string[]} = {
 	"royalsun": [
 		"drought",
 		"flamebody",
-		"supremeoverlord",
+		"crimsonresolve",
 		"unnerve",
 	],
 	"tremor": [
@@ -212919,7 +213300,7 @@ const AUDITED_DESCRIPTION_COMPONENTS: {[id: string]: string[]} = {
 	"suctioncups": [],
 	"superluck": [],
 	"supersweetsyrup": [],
-	"supremeoverlord": [
+	"crimsonresolve": [
 		"innerfocus",
 	],
 	"surgesurfer": [],

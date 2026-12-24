@@ -955,7 +955,7 @@ describe('Team Builder sprites', () => {
 
 	it('keeps abilities on custom required-item Mega profiles', () => {
 		const expected = {
-			'Haxorus-Mega': 'Raging Overlord',
+			'Haxorus-Mega': "Hegemon's Will",
 			'Emboar-Mega-Reborn': 'Heart of the Furnace',
 			'Roserade-Mega': 'True Devotion',
 			'Cinderace-Mega': 'Perfect Striker',

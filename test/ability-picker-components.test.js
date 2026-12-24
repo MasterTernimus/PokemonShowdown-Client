@@ -46,7 +46,7 @@ describe('Component-first Team Builder ability rows', () => {
    ['chimechomega', 'windchime', 'Levitate', 'Heal Bell'],
    ['drednawgmax', 'warship', 'Strong Jaw', 'Swift Swim'],
    ['gallademega', 'sacrededge', 'Sharpness', 'Divine Favor'],
-   ['garchompbattlebond', 'apexbond', 'Rough Skin', 'Supreme Overlord'],
+   ['garchompbattlebond', 'apexbond', 'Rough Skin', 'Crimson Resolve'],
    ['dewgong', 'frozenpromise', 'Ice Body', 'Glaciation'],
    ['politoed', 'aevianking', 'Water Absorb', 'Guardian Presence'],
    ['salazzlemega', 'corrosiveburn', 'Oblivious', 'Mutable Flesh'],
@@ -66,9 +66,9 @@ describe('Component-first Team Builder ability rows', () => {
    search.engine = {typedSearch: {species: 'greninja'}, dex: Dex};
    assert(visible(Dex.abilities.get('shadowretainer')).includes('Infiltrator'));
    for (const species of ['basculegion', 'basculegionf']) {
-    const details = Dex.getAbilityDisplayDetails(Dex.abilities.get('supremeoverlord'), Dex.species.get(species).passives, species);
+    const details = Dex.getAbilityDisplayDetails(Dex.abilities.get('crimsonresolve'), Dex.species.get(species).passives, species);
     assert.match(details.desc, /At 4, flinch protection already applies/);
-    assert.match(details.desc, /At 5, block indirect damage/);
+    assert.match(details.desc, /Five actual allied faints restore 1\/4 HP and clear negative stat stages once/);
    }
   } finally { delete search.engine; }
  });

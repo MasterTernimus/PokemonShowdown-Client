@@ -500,7 +500,7 @@
     "desc": "Battle Bond's shared effects plus Infiltrator. Ash-Greninja's Water Shuriken hits three times at 30 base power per hit and always critically hits."
   },
   "apexbond": {
-    "desc": "Battle Bond's shared effects plus Supreme Overlord and Rough Skin. Garchomp-Battle-Bond's Dual Chop never misses and always critically hits. Effective fallen count is capped at 5 after Free-for-All doubling, for a maximum 1.5x Supreme Overlord power multiplier; unlocks at 2/4/5 are unchanged.",
+    "desc": "Battle Bond's shared effects plus Crimson Resolve and Rough Skin. Garchomp-Battle-Bond's Dual Chop never misses and always critically hits. Effective fallen count is capped at 5 after Free-for-All doubling, for a maximum 1.5x Crimson Resolve power multiplier.",
     "shortDesc": "Dual Chop cannot miss and always critically hits."
   },
   "sacredbond": {
@@ -771,9 +771,9 @@
     "desc": "Moves ignore bypassable abilities, Substitute, screens and defensive stages and gain one critical-hit stage. Incoming priority attack damage is halved. Immune to hail damage. Move KOs deal 60% of the last hit's damage to other foes. Neutralizing Gas suppresses this ability.",
     "shortDesc": "bypasses screens/defensive stages; priority resistance and KO splash."
   },
-  "ragingoverlord": {
-    "desc": "Moves ignore bypassable opposing abilities. Attacks bypass Substitute, screens and defensive stat stages and gain +1 critical-hit stage. Takes half damage from priority attacks. Immune to hail damage. Move KOs damage remaining foes by 60% of the last damage dealt. Magic Guard prevents this splash damage. Cannot be suppressed. Each fainted ally adds 10% move damage; in Free-for-All, allies count twice. At 2+ fallen allies it gains Infiltrator; 4+, flinch immunity from Inner Focus; 5+, indirect-damage immunity and a one-time +1 Attack and Sp. Atk. It does not block stat drops. Effective fallen count is capped at 5 after Free-for-All doubling, for a maximum 1.5x Supreme Overlord power multiplier; unlocks at 2/4/5 are unchanged.",
-    "shortDesc": "Combines the listed abilities."
+  "hegemonswill": {
+    "desc": "Raging Storm + Unnerve + Crimson Resolve. Ignores bypassable abilities, screens and defensive stages. Gains one critical-hit stage, halves priority damage and ignores hail damage. KOs deal 60% of the final hit to other foes. Prevents opposing Berry use. Fallen allies grant up to 50% power, Infiltrator at 2 and flinch immunity at 4. Five allied KOs heal 25% HP and clear stat drops once.",
+    "shortDesc": "Raging Storm + Unnerve + Crimson Resolve."
   },
   "voltagevolley": {
     "desc": "Its multi-hit moves become special attacks and use its Special Attack.",
@@ -1148,12 +1148,12 @@
     "shortDesc": "10% less damage; Rock-typing weakness protection on specified fields; defensive boosts."
   },
   "tyrantdomain": {
-    "shortDesc": "Sandstorm and fallen-ally power; Dragon's Den on fainting.",
-    "desc": "On entry, summons sandstorm for 5 turns, or 8 with Smooth Rock. Each fainted ally adds 10% move damage; in Free-for-All, allies count twice. At 2+ fallen allies it gains Infiltrator; 4+, flinch immunity; 5+, indirect-damage immunity and a one-time +1 Attack and Sp. Atk. Does not block stat drops. On fainting, creates Dragon's Den for 5 turns. Its effective faint count is capped at 5 after Free-for-All doubling. The fallen-ally power multiplier is capped at 1.5x."
+    "desc": "Relic Crown + Crimson Resolve + Strong Jaw. Summons sand, prevents recoil and boosts bites by 50%. In sand, bites or Ancient Power lower Defense once per turn. Holds an existing Dragon’s Den and lowers both defenses of foes on entry there. Once per battle, fainting grants the immediate replacement +1 Attack after hazards.",
+    "shortDesc": "Relic Crown + Crimson Resolve + Strong Jaw. Fainting grants its replacement +1 Attack once per battle."
   },
   "auroradomain": {
-    "shortDesc": "Hail and stronger Ice moves; field and Veil on fainting.",
-    "desc": "Summons hail on entry. Damaging attacks disable their user on Cold Eclipse, except Max moves, delayed attacks and Struggle; an existing Disable is not replaced. Eligible Normal moves become Ice with 1.2x power, or 1.5x on Icy and Snowy Mountain. Excludes moves with their own type, damaging Z-Moves and Terastallized Tera Blast. On fainting, creates Fairy Tale and sets or refreshes its side's Aurora Veil for 5 turns. Does not set Aurora Veil on entry."
+    "desc": "Ice Body restores HP in hail and can frostbite on contact. Relic Veil + Refrigerate + Frozen Promise. Sets hail and Mist. Electric moves gain STAB and never miss in hail. Fainting grants five turns of Aurora Veil. Frozen Promise: Immune to hail damage. The first damaging enemy hit per entry deals 25% less damage. Later hits from frostbitten foes deal 15% less. Ice and Fairy attacks have at least a 20% frostbite chance. Glaciation gains one charge per foe damaged by these moves, plus one per turn for inflicting frostbite. Switching saves charges. At three, Puck summons five turns of hail once per battle. For three turns or until switching, Ice moves gain 25% power and ignore the Ice type’s resistance, and special attacks deal 20% less damage. Fainting before awakening instead summons hail and lowers all foes’ Speed by 1. Glaciation heals 1/8 at one and guards the next Court hit at two. Court allies crossing half HP grant a charge. The King falling awakens the Beast or extends it by two turns. The awakened Beast protects the Court from hail. Purge inflicts frostbite and fills Glaciation.",
+    "shortDesc": "Relic Veil + Refrigerate + Frozen Promise. Fainting grants Aurora Veil."
   },
   "royalscales": {
     "desc": "Marvel Scale boosts Defense while statused or on supported fields. Oblivious blocks Attract, Captivate, Taunt, and Intimidate's Attack drop. Swift Swim boosts Speed in rain and supported water fields. Its Normal-type moves become Dragon-type moves and have their power multiplied by 1.2. It gains STAB on Dragon-type moves. Heals 1/16 max HP each turn. Immune to sandstorm and hail damage.",
@@ -2296,8 +2296,8 @@
     "shortDesc": "Starts +1 Atk/SpA; status moves swap to +1 Def/SpD and heal 1/16; attacks swap back."
   },
   "royalsun": {
-    "desc": "On entry, summons sun for 5 turns, or 8 with Heat Rock. Each fainted ally adds 10% move damage; in Free-for-All, allies count twice. At 2+ fallen allies it gains Infiltrator; 4+, flinch immunity from Inner Focus; 5+, indirect-damage immunity and a one-time +1 Attack and Sp. Atk. It does not block stat drops. While it is active, it prevents opposing Pokemon from using their Berries. This Ability activates before hazards and other Abilities take effect. Contact attackers have a 30% burn chance, or 60% on Volcanic. On Cold Eclipse, gains +1 Defense and Sp. Def on entry instead and cannot burn through contact. Summons sun for the usual Drought duration. Move power gains 10% per fainted ally; at 2 fallen allies, gains Infiltrator; at 4, flinch immunity; at 5, Magic Guard and a one-time +1 Attack and Special Attack. Opponents cannot eat Berries or use field seeds. Contact has a 30% burn chance, or 60% on Volcanic Field. On Cold Eclipse, lowers opposing Speed by 1 on entry (blocked by Substitute), raises its Defense and Special Defense by 1, and cannot burn through contact. Effective fallen count is capped at 5 after Free-for-All doubling, for a maximum 1.5x Supreme Overlord power multiplier; unlocks at 2/4/5 are unchanged.",
-    "shortDesc": "Summons sun and gains fallen-ally effects up to the five-faint cap."
+    "desc": "Unnerve blocks opposing Berries and field seeds. Each fainted ally adds 10% move power, up to 50%. Free-for-All counts each twice. At 2, gains Infiltrator. At 4, prevents flinching. Five actual allied faints restore 1/4 HP and clear negative stat stages once per battle.",
+    "shortDesc": "Crimson Resolve + Unnerve. Fallen allies boost moves. Foes cannot use Berries or field seeds."
   },
   "tremor": {
     "desc": "Immune to Ground moves. Its Bug-type attacks receive STAB. Damaging sound moves used by it or its allies have 1.5x power; its sound moves use its higher offensive stat, and allies are protected from allied sound moves. In Sandstorm, Desert Terrain, or Ashen Beach Terrain, its Rock-, Ground-, and Steel-type attacks have 1.3x power. It is immune to sandstorm damage.",
@@ -2459,9 +2459,9 @@
     "desc": "On switch-in, this Pokemon lowers the evasiveness of adjacent opposing Pokemon by 1 stage every time it switches in. This Pokemon has Sticky Hold. When this Pokemon is hit by an attack, the attacker is Embargoed for 5 turns.",
     "shortDesc": "On switch-in, lowers adjacent foes' evasiveness 1 stage; attackers are Embargoed for 5 turns."
   },
-  "supremeoverlord": {
-    "desc": "Each fainted ally adds 10% move damage; in Free-for-All, allies count twice. At 2+ fallen allies it gains Infiltrator; 4+, flinch immunity from Inner Focus; 5+, indirect-damage immunity and a one-time +1 Attack and Sp. Atk. It does not block stat drops. Effective fallen count is capped at 5 after Free-for-All doubling, for a maximum 1.5x Supreme Overlord power multiplier; unlocks at 2/4/5 are unchanged.",
-    "shortDesc": "Fallen allies add 10% damage each; 2+ Infiltrator, 4+ Inner Focus. Supreme Overlord caps at 5 effective faints (1.5x power)."
+  "crimsonresolve": {
+    "desc": "Each fallen ally adds 10% power, up to 50%. Free-for-All counts each twice. At 2, gains Infiltrator. At 4, flinching fails. Five actual allied faints restore 1/4 max HP once per battle and clear negative stat stages.",
+    "shortDesc": "+10% power per fallen ally (max 50%). At 2, bypass screens. At 4, block flinching. At 5 allied KOs, heal 25% and clear stat drops once."
   },
   "surgesurfer": {
     "desc": "If Electric Terrain is active, this Pokemon's Speed is doubled.",
@@ -3476,7 +3476,7 @@
     "shortDesc": "Takes 20% less attack damage, or 40% if super effective. Immune to indirect damage."
   },
   "conquerorswill": {
-    "desc": "Supreme Overlord + Unnerve. Move power gains 10% per fallen ally, including an allied side, capped at 5 after Free-for-All doubles the count. At 2 fallen, moves bypass screens and Substitute; at 4, cannot flinch; at 5, gains +1 Attack and Sp. Atk once per entry and immunity to indirect damage. Faints update these effects while active. Opponents cannot eat Berries or use field Seeds. On Cold Eclipse entry, lowers each foe's Speed one stage unless behind Substitute. Kowtow Cleave removes opposing Reflect, Light Screen and Aurora Veil before damage, even through Substitute; protection, a miss or immunity prevents removal. Suppression disables this ability. Effective fallen count is capped at 5 after Free-for-All doubling, for a maximum 1.5x Supreme Overlord power multiplier; unlocks at 2/4/5 are unchanged.",
+    "desc": "Crimson Resolve + Unnerve. Move power gains 10% per fallen ally, including an allied side, capped at 5 after Free-for-All doubles the count. At 2 fallen, moves bypass screens and Substitute; at 4, cannot flinch; at 5, gains +1 Attack and Sp. Atk once per entry and immunity to indirect damage. Faints update these effects while active. Opponents cannot eat Berries or use field Seeds. On Cold Eclipse entry, lowers each foe's Speed one stage unless behind Substitute. Kowtow Cleave removes opposing Reflect, Light Screen and Aurora Veil before damage, even through Substitute; protection, a miss or immunity prevents removal. Suppression disables this ability. Effective fallen count is capped at 5 after Free-for-All doubling, for a maximum 1.5x Crimson Resolve power multiplier; unlocks at 2/4/5 are unchanged.",
     "shortDesc": "Kowtow Cleave breaks opposing screens."
   },
   "nightwatch": {

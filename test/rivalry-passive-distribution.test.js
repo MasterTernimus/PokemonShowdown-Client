@@ -9,7 +9,7 @@ const selected = {
  pyroar: { 0: 'Fire Mane', 1: 'Royal Decree', H: 'Pridecall', S: 'Colourless King' },
  unfezant: {0: 'Unova Wing', 1: 'Aevian Wing'},
  unfezantrejuv: {0: 'Unova Wing', 1: 'Aevian Wing'},
- haxorus: {0: 'Sharpness', 1: 'Raging Storm', H: 'Supreme Overlord'},
+ haxorus: {0: 'Sharpness', 1: 'Raging Storm', H: 'Crimson Resolve'},
 };
 
 describe('Newly approved Rivalry passive distributions', () => {
@@ -31,12 +31,12 @@ describe('Newly approved Rivalry passive distributions', () => {
    assert.deepEqual(preview.species.passives, ['rivalry']);
   });
  }
- it('Mega Haxorus retains Twin Fang and its selected ability', () => {
+ it('Mega Haxorus retains Twin Crests and its selected ability', () => {
   const mega = Dex.species.get('haxorusmega');
-  assert.deepEqual(mega.passives, ['twinfang']);
-  assert.deepEqual(mega.abilities, {0: 'Raging Overlord'});
+  assert.deepEqual(mega.passives, ['twincrests']);
+  assert.deepEqual(mega.abilities, {0: "Hegemon's Will"});
   assert(!mega.passives.includes('rivalry'));
-  assert(Dex.hasAbilityEffect(mega, 'rivalry'));
+  assert(!Dex.hasAbilityEffect(mega, 'rivalry'));
  });
  it('keeps separate battle forms and pre-evolutions outside the new distribution', () => {
   for (const id of ['shinx', 'luxio', 'luxray', 'wurmple', 'silcoon', 'litleo', 'pidove', 'tranquill', 'luxraymega', 'pyroarmega']) assert(!Dex.species.get(id).passives.includes('rivalry'), id);

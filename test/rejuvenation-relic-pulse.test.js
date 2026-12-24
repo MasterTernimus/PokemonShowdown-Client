@@ -32,6 +32,7 @@ describe('Approved event, Relic Armor and Pulse client parity', () => {
             sandslashalola: {frozendevotion: 'H'},
             thievul: {witchbeasttamer: '0', colourlessking: '1'},
             noctowl: {witchscounsel: 'H'},
+            banette: {bloodstainedsmile: 'H'},
             wyrdeer: {limitless: 'H'},
             heatmor: {worldinashes: '1'},
             chandelure: {cursedcollection: 'H'},
@@ -104,7 +105,7 @@ describe('Approved event, Relic Armor and Pulse client parity', () => {
             assert(!/5 turns|5-turn|five turns/.test(a.desc));
         });
     it('contains settled fossil replacements and Uproot as a Venusaur move', () => {
-        assert.equal(Dex.species.get('armaldo').abilities[0], 'Abyssal Claws');
+        assert.equal(Dex.species.get('armaldo').abilities[0], 'Relic Claw');
         assert.equal(Dex.species.get('carracosta').abilities[0], 'Dredger');
         assert.equal(Dex.species.get('venusaur').abilities.S,undefined);
         assert(Dex.moves.get('uproot').exists);

@@ -4,6 +4,16 @@ const {BattleMoveSearch,DexSearch}=new Function(fs.readFileSync('play.pokemonsho
 const raw=require('../play.pokemonshowdown.com/data/learnsets').BattleLearnsets;
 const pairs=[['politoed','boomburst'],['primarina','boomburst'],['kommoo','shellsmash'],['luxray','extremespeed'],['luxraymega','extremespeed'],['scrafty','swordsdance'],['scraftymega','swordsdance'],['feraligatr','aquastep'],['gardevoirmega','darkvoid'],['froslassmega','bleakwindstorm'],['florgeswhite','magicpowder'],['typhlosionhisui','bitterblade'],['aegislashblade','tachyoncutter'],['gengargmax','spectralthief']];
 describe('Scoped Gen9 movepool removal export and ancestor search',()=>{
+ it('shows the new Empty Library support options only on Gothorita', () => {
+  for (const [species, ability] of [['gothorita', 'Magic Guard'], ['gothitelle', 'Frisk']]) {
+   const search = new BattleMoveSearch('move', 'gen9dragonsden', {species, ability, moves: []});
+   const rows = search.getBaseResults();
+   for (const move of ['dazzlinggleam', 'lifedew', 'teleport']) {
+    assert.equal(search.canLearn(species, move), species === 'gothorita', species + '/' + move);
+    assert.equal(rows.some(r => r[0] === 'move' && r[1] === move), species === 'gothorita');
+   }
+  }
+ });
  it('keeps new Court pass moves specific to the right forms and abilities', () => {
   for (const [species, ability, move, expected] of [
    ['espeon', 'Mind Freeze', 'icywind', true], ['espeon', 'Trace', 'icywind', false],

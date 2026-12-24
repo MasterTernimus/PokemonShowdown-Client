@@ -49,14 +49,14 @@ const beforeFinalApprovedEffects=exports.effects;
 exports.effects=(id,original)=>{const added={heatcoil:['longreach','keeneye','superluck'],empress:['longreach','keeneye','superluck'],inversion:['infiltrator'],ironmountain:['hypercutter']};return [...new Set([...beforeFinalApprovedEffects(id,original),...(added[id]||[])])].sort();};
 
 // Latest approved Kingambit passive split, Knight entry healing and 30% timing power.
-before.kingambit=['supremeoverlord'];
+before.kingambit=['crimsonresolve'];
 const priorKingKnightEffects=exports.effects;
 exports.effects=(id,original)=>id==='conquerorswill'?['conquerorswill','unnerve']:id==='knightsguard'?[...new Set([...priorKingKnightEffects(id,original),'swornduty'])].sort():priorKingKnightEffects(id,original);
 exports.description=(id,key,text)=>{
  if((id==='ultrainstinct'||id==='burningspirit')&&key==='desc')return text.replace('Attacks have 1.5x power against an opposing target','Attacks have 1.3x power against an opposing target');
  if(id==='ultrainstinct'&&key==='shortDesc')return text.replace('; timing power,','; 30% timing power,');
  if(id==='knightsguard')return key==='shortDesc'?'Entry heals adjacent allies 1/4 HP (1/3 Fairy Tale); once per entry intercepts an ally attack, takes 25% less and gains +1 Atk if hit.':'On entry, heals each adjacent ally by 1/4 max HP, or 1/3 on Fairy Tale. '+text;
- if(id==='conquerorswill'&&key==='desc')return "Full local Unnerve prevents opposing Pokemon from eating Berries or using field Seeds. On Cold Eclipse entry, lowers each foe's Speed one stage unless behind Substitute. Kowtow Cleave removes opposing Reflect, Light Screen and Aurora Veil before damage, even through Substitute; protection, a miss or immunity prevents removal. Suppression disables these active effects. Supreme Overlord is Kingambit's separate species passive.";
+ if(id==='conquerorswill'&&key==='desc')return "Full local Unnerve prevents opposing Pokemon from eating Berries or using field Seeds. On Cold Eclipse entry, lowers each foe's Speed one stage unless behind Substitute. Kowtow Cleave removes opposing Reflect, Light Screen and Aurora Veil before damage, even through Substitute; protection, a miss or immunity prevents removal. Suppression disables these active effects. Crimson Resolve is Kingambit's separate species passive.";
  return text;
 };
 

@@ -28,7 +28,7 @@ describe('Pokemon picker view filters',()=>{
  });
  it('finds expanded event rosters including members with a second family choice',()=>{
   for(const [family, roster] of [
-   ['Hollow Paradise','pyukumuku spidops farfetchd orbeetle corsola shiinotic solrock'],
+   ['Hollow Paradise','pyukumuku spidops farfetchd orbeetle corsola shiinotic solrock gothorita'],
    ['Fallen Smile','kricketune lurantis raticate linoone pachirisu rapidashgalar lunatone swoobat delibird'],
    ['Colourless Court','farfetchd spidops delibird dewgong'],
   ]){

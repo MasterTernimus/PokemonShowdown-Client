@@ -365,7 +365,7 @@ const teamFamilies = new Map([
 		name: 'Fallen Smile',
 		abilities: new Set(['falsememories', 'divineintervention', 'predestinedend', 'astralwitchcraft',
 			'merchantofdeath', 'worldinashes', 'soulcremation', 'hellfireeclipse', 'bloodstainedsmile',
-			'sirius', 'omenedge', 'witchbeasttamer', 'froststalker']),
+			'sirius', 'omenedge', 'cursedarmament', 'witchbeasttamer', 'froststalker']),
 	}],
 	['hollowparadise', {
 		name: 'Hollow Paradise',
@@ -764,7 +764,8 @@ class DexSearch {
 				} else {
 					const species = this.dex.species.get(id);
 					if (!species.exists || isHiddenTeamBuilderSpecies(id)) continue;
-					if (!Object.values(species.abilities).some(a => names.has(toID(a)) || family.abilities.has(toID(a)))) continue;
+					const choices = [...Object.values(species.abilities), ...(species.passives || [])];
+					if (!choices.some(a => names.has(toID(a)) || family.abilities.has(toID(a)))) continue;
 				}
 				const row: SearchRow = [abilities ? 'ability' : 'pokemon', id as ID];
 				if (!this.typedSearch || this.typedSearch.filter(row, this.filters || [])) rows.push(row);

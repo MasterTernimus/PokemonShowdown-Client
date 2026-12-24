@@ -1,5 +1,5 @@
 const assert=require('assert').strict;require('./battle.test');
-describe('Raging Storm without armor metadata',()=>{for(const id of ['ragingstorm','ragingoverlord','unleashedego'])it(id+' removes inherited Battle Armor descriptions',()=>{const a=Dex.abilities.get(id);assert(!/Battle Armor|armor protection|20% less attack damage/.test(a.desc));assert(!/armor/i.test(a.shortDesc));if(id==='unleashedego'){assert(!Dex.getAbilityEffects(id).has('ragingstorm'));assert(a.desc.includes('Riptide'));return;}assert(/priority.*halved|half damage from priority/i.test(a.desc));assert(/60%/.test(a.desc));});});
+describe('Raging Storm without armor metadata',()=>{for(const id of ['ragingstorm','hegemonswill','unleashedego'])it(id+' removes inherited Battle Armor descriptions',()=>{const a=Dex.abilities.get(id);assert(!/Battle Armor|armor protection|20% less attack damage/.test(a.desc));assert(!/armor/i.test(a.shortDesc));if(id==='unleashedego'){assert(!Dex.getAbilityEffects(id).has('ragingstorm'));assert(a.desc.includes('Riptide'));return;}assert(/priority.*halved|half damage from priority|halves priority damage/i.test(a.desc));assert(/60%/.test(a.desc));});});
 
 describe('Raging Storm under Neutralizing Gas', () => {
  it('shows suppression with Chople Berry and restores the ability when Gas leaves', () => {

@@ -7,5 +7,5 @@ describe('Six approved ability revision metadata',()=>{
   assert(effects.has('magician'));
   assert(effects.has('prankster'));
  });
- it('preserves confirmed Battle Bond event slots',()=>{for(const id of ['greninja','garchomp']){assert.equal(Dex.species.get(id).abilities.S,'Battle Bond');assert.notEqual(Dex.species.get(id).abilities.H,'Battle Bond');}assert.equal(Dex.species.get('garchomp').abilities[1],'Supreme Overlord');assert.equal(Dex.species.get('greninja').abilities[1],'Protean');});
+ it('preserves confirmed Battle Bond event slots',()=>{for(const id of ['greninja','garchomp']){assert.equal(Dex.species.get(id).abilities.S,'Battle Bond');assert.notEqual(Dex.species.get(id).abilities.H,'Battle Bond');}assert.equal(Dex.species.get('garchomp').abilities[1],'Crimson Resolve');assert.equal(Dex.species.get('greninja').abilities[1],'Protean');});
 });

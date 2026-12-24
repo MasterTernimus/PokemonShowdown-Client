@@ -9,6 +9,18 @@ describe('Adaptive category client parity', () => {
   p = battle.p1.active[0]; own = {speciesForme: 'Mew', ability: 'No Ability', baseAbility: 'No Ability', item: '', hp: 100, maxhp: 100, level: 100, status: '', stats: {atk: 100, def: 100, spa: 100, spd: 100, spe: 100}}; tips = new BattleTooltips(battle);
  });
  afterEach(() => battle.destroy());
+ it('updates Ancient Power after stat changes and checks the holder rather than the selected ability', () => {
+  const move = Dex.moves.get('ancientpower');
+  const category = () => tips.getMoveType(move, new ModifiableValue(battle, p, own))[1];
+  own.stats.atk = 150;
+  own.ability = 'Relic Armor';
+  assert.equal(category(), 'Special');
+  own.ability = 'Relic Impact';
+  own.speciesForme = p.speciesForme = 'Rampardos';
+  assert.equal(category(), 'Physical');
+  p.boosts.spa = 2;
+  assert.equal(category(), 'Special');
+ });
  it('shows only normal Tailwind Speed and real Sky Tyrant stat stages', () => {
   own.ability = own.baseAbility = 'Sky Tyrant';
   const check = (stat, spe) => assert.deepEqual(tips.calculateModifiedStats(p, own),

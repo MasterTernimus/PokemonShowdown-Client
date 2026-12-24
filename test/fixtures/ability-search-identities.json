@@ -625,11 +625,9 @@
   "apexbond": [
     "apexbond",
     "battlebond",
-    "filter",
-    "innerfocus",
+    "crimsonresolve",
     "roughskin",
-    "selfsufficient",
-    "supremeoverlord"
+    "selfsufficient"
   ],
   "sacredbond": [
     "battlebond",
@@ -907,13 +905,12 @@
     "moldbreaker",
     "ragingstorm"
   ],
-  "ragingoverlord": [
-    "battlearmor",
-    "innerfocus",
+  "hegemonswill": [
+    "crimsonresolve",
+    "hegemonswill",
     "moldbreaker",
-    "ragingoverlord",
     "ragingstorm",
-    "supremeoverlord"
+    "unnerve"
   ],
   "voltagevolley": [
     "voltagevolley"
@@ -1394,9 +1391,11 @@
     "selfsufficient"
   ],
   "tyrantdomain": [
-    "innerfocus",
+    "crimsonresolve",
+    "reliccrown",
+    "rockhead",
     "sandstream",
-    "supremeoverlord",
+    "strongjaw",
     "tyrantdomain"
   ],
   "auroradomain": [
@@ -2497,11 +2496,8 @@
     "royalhive"
   ],
   "royalsun": [
-    "drought",
-    "flamebody",
-    "innerfocus",
+    "crimsonresolve",
     "royalsun",
-    "supremeoverlord",
     "unnerve"
   ],
   "tremor": [
@@ -2692,9 +2688,8 @@
     "stickyhold",
     "supersweetsyrup"
   ],
-  "supremeoverlord": [
-    "innerfocus",
-    "supremeoverlord"
+  "crimsonresolve": [
+    "crimsonresolve"
   ],
   "surgesurfer": [
     "surgesurfer"
@@ -3698,7 +3693,7 @@
   "conquerorswill": [
     "conquerorswill",
     "innerfocus",
-    "supremeoverlord",
+    "crimsonresolve",
     "unnerve"
   ],
   "nightwatch": [
@@ -4013,5 +4008,8 @@
   "grandstrategy": [
     "moldbreaker",
     "grandstrategy"
+  ],
+  "twincrests": [
+    "twincrests"
   ]
 }

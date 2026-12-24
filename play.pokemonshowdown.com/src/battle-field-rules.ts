@@ -2035,7 +2035,7 @@ const BattleFieldRules = [
 		id: 'holyterrain',
 		name: 'Holy Terrain',
 		notes: [
-			'Ascendance grants +2 Attack and Sp. Atk on entry. Eternal Flower raises both offenses to 1.5x while Holy Field lasts.',
+			'Ascendance grants +1 Attack and Sp. Atk on entry. Eternal Flower raises both offenses to 1.5x while Holy Field lasts.',
 			'Damaging allied attacks are blocked. Normal attacks are super effective against Ghost/Dark typing. Special Fairy/Normal power is 1.5×; Dragon/Psychic power is 1.2×. Ghost and special Dark power is halved.',
 		],
 		onBasePower(basePower, source, target, move) {

@@ -91,6 +91,8 @@ class ModifiableValue {
 					'plushwhiplash',
 					'tidalpoise',
 					'abyssalclaws',
+					'relicclaw',
+					'tyrantdomain',
 					'antlioninstinct',
 					'tidalvoice',
 					'apexvenom',
@@ -125,7 +127,7 @@ class ModifiableValue {
 					'Dragonize',
 					'unboundblaze',
 				].includes(abilityName) ||
-				(activeId === 'apexpredator' && abilityName === 'Tough Claws') ||
+				(['apexpredator', 'relicapex'].includes(activeId) && abilityName === 'Tough Claws') ||
 				(activeId === 'rupturedheaven' && abilityName === 'Sharpness') ||
 				(activeId === 'shadowcurrent' && abilityName === 'Technician') ||
 				(['wintersmalice', 'auroradomain'].includes(activeId) && abilityName === 'Refrigerate')) &&
@@ -1620,7 +1622,7 @@ class BattleTooltips {
 				if (statName === 'spd') sourceStatName = 'spa';
 			}
 			if (statName === 'spa' && new ModifiableValue(this.battle, clientPokemon!, serverPokemon).tryAbility(
-				'Twin Fang')) sourceStatName = physicalSwap ? 'def' : 'atk';
+				'Twin Crests')) sourceStatName = physicalSwap ? 'def' : 'atk';
 			stats[statName] = serverPokemon.stats[sourceStatName];
 			if (statStagesOnly === 'mega-signature' && (statName === 'atk' || statName === 'spa') &&
 				new ModifiableValue(this.battle, clientPokemon!, serverPokemon).tryAbility('Protocol ZGR')) {
@@ -2472,7 +2474,8 @@ class BattleTooltips {
 			category = stats.atk >= stats.spa ? 'Physical' : 'Special';
 		}
 		const adaptive = !forMaxMove && !move.isZ && !move.isMax && (move.flags.adaptivecategory ||
-			(move.id === 'razorwind' && pokemon.getSpecies(serverPokemon).baseSpecies === 'Absol'));
+			(move.id === 'razorwind' && pokemon.getSpecies(serverPokemon).baseSpecies === 'Absol') ||
+			(move.id === 'ancientpower' && pokemon.getSpecies(serverPokemon).passives.includes('relicarmor')));
 		const specialTie = adaptive || [
 			'swift', 'venamskiss', 'firepledge', 'waterpledge', 'grasspledge',
 			'photongeyser', 'lightthatburnsthesky', 'radiantassault', 'roaroftime', 'spacialrend',
@@ -2525,8 +2528,9 @@ class BattleTooltips {
 		if (move.id === 'dynamicpunch' && has('highnoon')) return 'High Noon';
 		if (this.battle.hasPseudoWeather('Midnight Zone Terrain') && has('illuminate')) return 'Illuminate';
 		if (this.battle.hasPseudoWeather('Fairy Tale Terrain') && has('fairyaura')) return 'Fairy Aura';
-		if (move.type === 'Electric' && ['hail', 'snow'].includes(value.effectiveWeather()) && has('auroracurrent')) {
-			return 'Aurora Current';
+		if (move.type === 'Electric' && ['hail', 'snow'].includes(value.effectiveWeather())) {
+			if (has('relicveil')) return 'Relic Veil';
+			if (has('auroracurrent')) return 'Aurora Current';
 		}
 		// Precision and other target-dependent guarantees are explained by the move's canonical description.
 		return '';
@@ -2689,7 +2693,8 @@ class BattleTooltips {
 		const modifiedStats = this.calculateModifiedStats(pokemon, serverPokemon);
 
 		// Adaptive signatures select category from staged stats before field previews.
-		if (move.flags.adaptivecategory || (move.id === 'razorwind' && pokemon.getSpecies(serverPokemon).baseSpecies === 'Absol') || ['swift',
+		if (move.flags.adaptivecategory || (move.id === 'razorwind' && pokemon.getSpecies(serverPokemon).baseSpecies === 'Absol') ||
+			(move.id === 'ancientpower' && pokemon.getSpecies(serverPokemon).passives.includes('relicarmor')) || ['swift',
 			'kaboom', 'corrosivestrike', 'feverpitch', 'spectralscream', 'barbedweb', 'bunrakubeatdown', 'lastrespects', 'sheercold', 'queensgambit', 'winddance', 'timeblade', 'crestcleave', 'swarmsnare',
 			'wisteriamaelstrom', 'airstreamassault', 'dragonrend', 'sirenswrath', 'blacktestament', 'shockdoctrine', 'coldshoulder', 'solarpledge', 'lunarpledge', 'rebelanthem', 'laurellash'].includes(move.id) || (move.id === 'aurasphere' && value.tryAbility('Aura Sight'))) {
 			const staged = this.calculateModifiedStats(
@@ -3122,7 +3127,7 @@ class BattleTooltips {
 		}
 		for (let i = 1; i <= 5 && i <= pokemon.side.faintCounter; i++) {
 			if (pokemon.volatiles[`fallen${i}`]) {
-				value.abilityModify(1 + 0.1 * i, "Supreme Overlord");
+				value.abilityModify(1 + 0.1 * i, "Crimson Resolve");
 			}
 		}
 		if (target && move.category !== 'Status' &&

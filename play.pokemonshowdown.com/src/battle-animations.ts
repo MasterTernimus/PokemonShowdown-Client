@@ -2061,7 +2061,9 @@ function familyField(pokemon?: Pokemon) {
 const sanctuaryGuardHelp = 'Guarded. Take 25% less from the next opposing attack within 2 turns.';
 function revisionBadge(stage: number, pokemon?: Pokemon) {
 	const active = pokemon?.volatiles;
-	const ability = toID(pokemon?.ability);
+	const selected = toID(pokemon?.ability);
+	const ability = revisionPerks[selected] ? selected :
+		(pokemon?.getSpecies?.().passives || []).find(id => revisionPerks[id]) || selected;
 	const greed = ability === 'tomeofavarice' && pokemon?.getSpecies().id === 'sableyemega';
 	const payoff = 'your next damaging hit bypasses abilities and screens, gains 25% power and heals ' +
 		(ability === 'brokensanctuary' ? '1/4' : '1/8') + ' HP.';
