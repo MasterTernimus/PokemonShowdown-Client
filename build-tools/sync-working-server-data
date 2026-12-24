@@ -154,7 +154,7 @@ for (const [species, {ability, base, name}] of [...Object.entries(pressure), ...
 		ability, base, move: Dex.moves.get(name).id, azureTypes: ability === 'azureflash' ? AzureSeverTypes[species] : undefined,
 	};
 }
-block('STANCE MOVE ROUTES', 'const Dex = new class', 'const STANCE_MOVE_ROUTES: Record<string, {ability: string, base: string, move: string, component?: string, azureTypes?: [TypeName, TypeName]}> = ' + json(snapshot.stanceMoveRoutes) + ';');
+block('STANCE MOVE ROUTES', 'const Dex = new class', 'const STANCE_MOVE_ROUTES: Record<string, {\n\tability: string, base: string, move: string, component?: string, azureTypes?: [TypeName, TypeName],\n}> = ' + json(snapshot.stanceMoveRoutes) + ';');
 snapshot.learnsetExclusions = require(path.join(server, 'dist/sim/dex-species')).Gen9MoveLearnsetExclusions;
 block('LEARNSET EXCLUSIONS', 'const CUSTOM_LEARNSET_REMOVAL_IDS =', `const SERVER_GEN9_LEARNSET_EXCLUSIONS: {[id: string]: readonly string[]} = ${json(snapshot.learnsetExclusions)};`);
 block('GUARDIAN CONTEXT', 'const CUSTOM_ABILITY_UPDATE_IDS =', `const GUARDIAN_LEGACY_DESCRIPTIONS: {[id: string]: {desc: string; shortDesc: string}} = ${json(require(path.join(server, 'dist/data/base-guardian-reworks')).GuardianLegacyDescriptions)};`);

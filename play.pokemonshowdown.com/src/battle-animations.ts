@@ -2136,12 +2136,16 @@ function courtBadge(state: Record<string, string>, field = '') {
 		const final = state.final === '1';
 		const title = final ? 'Final Mercy' : 'Last Colour';
 		const details = ['Wind attacks bypass screens and Substitute.'];
-		if (live.includes('king')) details.push('Heal 1/16 each turn. Severing Gale has 100 power against marks. ' +
-			'Wind hits lower a marked foe’s stronger offense once per turn.');
+		if (live.includes('king')) {
+			details.push('Heal 1/16 each turn. Severing Gale has 100 power against marks. ' +
+				'Wind hits lower a marked foe’s stronger offense once per turn.');
+		}
 		if (loyalty) details.push('Loyalty ' + n + '/4. Leaves Purge for allies.');
 		if (state.shield === '1') details.push('The next hit against the Court deals 25% less damage.');
-		if (extra) details.push('Next damaging wind gains ' + extra + '% power' +
-			(final ? ' and ignores defensive boosts.' : '.'));
+		if (extra) {
+			details.push('Next damaging wind gains ' + extra + '% power' +
+				(final ? ' and ignores defensive boosts.' : '.'));
+		}
 		return pressureBadge('shadow', '✦', title + (extra ? ' +' + extra + '%' : ''), details.join(' '), !!extra);
 	}
 	const shield = state.shield === '1';
@@ -2181,8 +2185,10 @@ function courtBadge(state: Record<string, string>, field = '') {
 	}
 	if (n >= 2) help.push('Marked foes deal 10% less to the Court.');
 	if (n >= 3) help.push('Ignore their defensive boosts.');
-	if (loyalty && n < 4) help.push('Hit a mark for +1. Guards earn per target, others share one per turn. ' +
-		'Switch between Court roles for +1 every two turns. Marks, frostbite, care and joint attacks also count.');
+	if (loyalty && n < 4) {
+		help.push('Hit a mark for +1. Guards earn per target, others share one per turn. ' +
+			'Switch between Court roles for +1 every two turns. Marks, frostbite, care and joint attacks also count.');
+	}
 	const next = ['Heal the King by 1/8.', 'Marked foes deal 10% less.', 'Ignore marked foes’ defensive boosts.',
 		'Ready Purge.', courtPurge[state.role]];
 	return pressureBadge('shadow', n === 4 ? '♛' : state.role === 'azure' ? '⚔' : '♟', label + (relay && loyalty ? ' +1' : ''), help.join(' '),

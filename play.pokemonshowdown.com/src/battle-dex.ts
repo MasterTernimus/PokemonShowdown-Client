@@ -207427,7 +207427,9 @@ const STONE_MOVE_ROUTES = [
 ];
 // END SERVER WORKING SYNC STONE MOVE ROUTES
 // BEGIN SERVER WORKING SYNC STANCE MOVE ROUTES
-const STANCE_MOVE_ROUTES: Record<string, {ability: string, base: string, move: string, component?: string, azureTypes?: [TypeName, TypeName]}> = {
+const STANCE_MOVE_ROUTES: Record<string, {
+	ability: string, base: string, move: string, component?: string, azureTypes?: [TypeName, TypeName],
+}> = {
 	"samurott": {
 		"ability": "shogunstance",
 		"base": "razorshell",
