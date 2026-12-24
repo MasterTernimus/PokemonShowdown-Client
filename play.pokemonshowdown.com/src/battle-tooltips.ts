@@ -3127,7 +3127,7 @@ class BattleTooltips {
 		}
 		for (let i = 1; i <= 5 && i <= pokemon.side.faintCounter; i++) {
 			if (pokemon.volatiles[`fallen${i}`]) {
-				value.abilityModify(1 + 0.1 * i, "Crimson Resolve");
+				value.abilityModify(1 + 0.1 * i, "Supreme Overlord");
 			}
 		}
 		if (target && move.category !== 'Status' &&

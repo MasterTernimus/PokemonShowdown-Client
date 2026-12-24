@@ -32,7 +32,7 @@ describe('Wraith Procession, Infernal Parade and Moon Veil client parity', () =>
 		for (const [id, label] of [['enviousshadow', 'Envy'], ['voidcraft', 'Knell'], ['wraithprocession', 'Lantern']]) {
 			assert.equal(Dex.getBankedPressureLabel({ability: id, bankedPressure: 2}), label + ' ready');
 		}
-		assert(!Dex.getAbilityEffects('wraithprocession').has('crimsonresolve'));
+		assert(!Dex.getAbilityEffects('wraithprocession').has('supremeoverlord'));
 	});
 	it('removes Friend Guard from Moon Veil without removing its other components', () => {
 		const effects = Dex.getAbilityEffects('moonveil');

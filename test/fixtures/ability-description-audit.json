@@ -500,7 +500,7 @@
     "desc": "Battle Bond's shared effects plus Infiltrator. Ash-Greninja's Water Shuriken hits three times at 30 base power per hit and always critically hits."
   },
   "apexbond": {
-    "desc": "Battle Bond's shared effects plus Crimson Resolve and Rough Skin. Garchomp-Battle-Bond's Dual Chop never misses and always critically hits. Effective fallen count is capped at 5 after Free-for-All doubling, for a maximum 1.5x Crimson Resolve power multiplier.",
+    "desc": "Battle Bond's shared effects plus Supreme Overlord and Rough Skin. Garchomp-Battle-Bond's Dual Chop never misses and always critically hits. Effective fallen count is capped at 5 after Free-for-All doubling, for a maximum 1.5x Supreme Overlord power multiplier.",
     "shortDesc": "Dual Chop cannot miss and always critically hits."
   },
   "sacredbond": {
@@ -772,8 +772,8 @@
     "shortDesc": "bypasses screens/defensive stages; priority resistance and KO splash."
   },
   "hegemonswill": {
-    "desc": "Raging Storm + Unnerve + Crimson Resolve. Ignores bypassable abilities, screens and defensive stages. Gains one critical-hit stage, halves priority damage and ignores hail damage. KOs deal 60% of the final hit to other foes. Prevents opposing Berry use. Fallen allies grant up to 50% power, Infiltrator at 2 and flinch immunity at 4. Five allied KOs heal 25% HP and clear stat drops once.",
-    "shortDesc": "Raging Storm + Unnerve + Crimson Resolve."
+    "desc": "Raging Storm + Unnerve + Supreme Overlord. Ignores bypassable abilities, screens and defensive stages. Gains one critical-hit stage, halves priority damage and ignores hail damage. KOs deal 60% of the final hit to other foes. Prevents opposing Berry use. Fallen allies grant up to 50% power, Infiltrator at 2 and flinch immunity at 4. Five allied KOs heal 25% HP once.",
+    "shortDesc": "Raging Storm + Unnerve + Supreme Overlord."
   },
   "voltagevolley": {
     "desc": "Its multi-hit moves become special attacks and use its Special Attack.",
@@ -1148,8 +1148,8 @@
     "shortDesc": "10% less damage; Rock-typing weakness protection on specified fields; defensive boosts."
   },
   "tyrantdomain": {
-    "desc": "Relic Crown + Crimson Resolve + Strong Jaw. Summons sand, prevents recoil and boosts bites by 50%. In sand, bites or Ancient Power lower Defense once per turn. Holds an existing Dragon’s Den and lowers both defenses of foes on entry there. Once per battle, fainting grants the immediate replacement +1 Attack after hazards.",
-    "shortDesc": "Relic Crown + Crimson Resolve + Strong Jaw. Fainting grants its replacement +1 Attack once per battle."
+    "desc": "Relic Crown + Supreme Overlord + Strong Jaw. Summons sand, prevents recoil and boosts bites by 50%. In sand, bites or Ancient Power lower Defense once per turn. Holds an existing Dragon’s Den and lowers both defenses of foes on entry there. Once per battle, fainting grants the immediate replacement +1 Attack after hazards.",
+    "shortDesc": "Relic Crown + Supreme Overlord + Strong Jaw. Fainting grants its replacement +1 Attack once per battle."
   },
   "auroradomain": {
     "desc": "Ice Body restores HP in hail and can frostbite on contact. Relic Veil + Refrigerate + Frozen Promise. Sets hail and Mist. Electric moves gain STAB and never miss in hail. Fainting grants five turns of Aurora Veil. Frozen Promise: Immune to hail damage. The first damaging enemy hit per entry deals 25% less damage. Later hits from frostbitten foes deal 15% less. Ice and Fairy attacks have at least a 20% frostbite chance. Glaciation gains one charge per foe damaged by these moves, plus one per turn for inflicting frostbite. Switching saves charges. At three, Puck summons five turns of hail once per battle. For three turns or until switching, Ice moves gain 25% power and ignore the Ice type’s resistance, and special attacks deal 20% less damage. Fainting before awakening instead summons hail and lowers all foes’ Speed by 1. Glaciation heals 1/8 at one and guards the next Court hit at two. Court allies crossing half HP grant a charge. The King falling awakens the Beast or extends it by two turns. The awakened Beast protects the Court from hail. Purge inflicts frostbite and fills Glaciation.",
@@ -2296,8 +2296,8 @@
     "shortDesc": "Starts +1 Atk/SpA; status moves swap to +1 Def/SpD and heal 1/16; attacks swap back."
   },
   "royalsun": {
-    "desc": "Unnerve blocks opposing Berries and field seeds. Each fainted ally adds 10% move power, up to 50%. Free-for-All counts each twice. At 2, gains Infiltrator. At 4, prevents flinching. Five actual allied faints restore 1/4 HP and clear negative stat stages once per battle.",
-    "shortDesc": "Crimson Resolve + Unnerve. Fallen allies boost moves. Foes cannot use Berries or field seeds."
+    "desc": "Unnerve blocks opposing Berries and field seeds. Each fainted ally adds 10% move power, up to 50%. Free-for-All counts each twice. At 2, gains Infiltrator. At 4, prevents flinching. Five actual allied faints restore 1/4 HP once per battle.",
+    "shortDesc": "Supreme Overlord + Unnerve. Fallen allies boost moves. Foes cannot use Berries or field seeds."
   },
   "tremor": {
     "desc": "Immune to Ground moves. Its Bug-type attacks receive STAB. Damaging sound moves used by it or its allies have 1.5x power; its sound moves use its higher offensive stat, and allies are protected from allied sound moves. In Sandstorm, Desert Terrain, or Ashen Beach Terrain, its Rock-, Ground-, and Steel-type attacks have 1.3x power. It is immune to sandstorm damage.",
@@ -2459,9 +2459,9 @@
     "desc": "On switch-in, this Pokemon lowers the evasiveness of adjacent opposing Pokemon by 1 stage every time it switches in. This Pokemon has Sticky Hold. When this Pokemon is hit by an attack, the attacker is Embargoed for 5 turns.",
     "shortDesc": "On switch-in, lowers adjacent foes' evasiveness 1 stage; attackers are Embargoed for 5 turns."
   },
-  "crimsonresolve": {
-    "desc": "Each fallen ally adds 10% power, up to 50%. Free-for-All counts each twice. At 2, gains Infiltrator. At 4, flinching fails. Five actual allied faints restore 1/4 max HP once per battle and clear negative stat stages.",
-    "shortDesc": "+10% power per fallen ally (max 50%). At 2, bypass screens. At 4, block flinching. At 5 allied KOs, heal 25% and clear stat drops once."
+  "supremeoverlord": {
+    "desc": "Each fallen ally adds 10% power, up to 50%. Free-for-All counts each twice. At 2, gains Infiltrator. At 4, flinching fails. Five actual allied faints restore 1/4 max HP once per battle.",
+    "shortDesc": "+10% power per fallen ally (max 50%). At 2, bypass screens. At 4, block flinching. At 5 allied KOs, heal 25% once."
   },
   "surgesurfer": {
     "desc": "If Electric Terrain is active, this Pokemon's Speed is doubled.",
@@ -3476,7 +3476,7 @@
     "shortDesc": "Takes 20% less attack damage, or 40% if super effective. Immune to indirect damage."
   },
   "conquerorswill": {
-    "desc": "Crimson Resolve + Unnerve. Move power gains 10% per fallen ally, including an allied side, capped at 5 after Free-for-All doubles the count. At 2 fallen, moves bypass screens and Substitute; at 4, cannot flinch; at 5, gains +1 Attack and Sp. Atk once per entry and immunity to indirect damage. Faints update these effects while active. Opponents cannot eat Berries or use field Seeds. On Cold Eclipse entry, lowers each foe's Speed one stage unless behind Substitute. Kowtow Cleave removes opposing Reflect, Light Screen and Aurora Veil before damage, even through Substitute; protection, a miss or immunity prevents removal. Suppression disables this ability. Effective fallen count is capped at 5 after Free-for-All doubling, for a maximum 1.5x Crimson Resolve power multiplier; unlocks at 2/4/5 are unchanged.",
+    "desc": "Supreme Overlord + Unnerve. Move power gains 10% per fallen ally, including an allied side, capped at 5 after Free-for-All doubles the count. At 2 fallen, moves bypass screens and Substitute; at 4, cannot flinch; at 5, gains +1 Attack and Sp. Atk once per entry and immunity to indirect damage. Faints update these effects while active. Opponents cannot eat Berries or use field Seeds. On Cold Eclipse entry, lowers each foe's Speed one stage unless behind Substitute. Kowtow Cleave removes opposing Reflect, Light Screen and Aurora Veil before damage, even through Substitute; protection, a miss or immunity prevents removal. Suppression disables this ability. Effective fallen count is capped at 5 after Free-for-All doubling, for a maximum 1.5x Supreme Overlord power multiplier; unlocks at 2/4/5 are unchanged.",
     "shortDesc": "Kowtow Cleave breaks opposing screens."
   },
   "nightwatch": {

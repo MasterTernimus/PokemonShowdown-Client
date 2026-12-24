@@ -20,7 +20,7 @@ describe('Approved Gale Bloom and Twin Crests component metadata', () => {
  it('regular Haxorus displays Rivalry while Mega retains Twin Crests without Rivalry', () => {
   const regular=Dex.species.get('haxorus'), mega=Dex.species.get('haxorusmega');
   assert.deepEqual(regular.passives,['rivalry']);assert.deepEqual(mega.passives,['twincrests']);
-  assert.deepEqual(regular.abilities,{0:'Sharpness',1:'Raging Storm',H:'Crimson Resolve'});assert.deepEqual(mega.abilities,{0:"Hegemon's Will"});
+  assert.deepEqual(regular.abilities,{0:'Sharpness',1:'Raging Storm',H:'Supreme Overlord'});assert.deepEqual(mega.abilities,{0:"Hegemon's Will"});
   assert.deepEqual([...Dex.getAbilityEffects(regular.passives[0])].sort(),['rivalry']);
   assert.deepEqual([...Dex.getAbilityEffects(mega.passives[0])].sort(),['twincrests']);
   assert(Dex.getAbilityDisplayDetails(Dex.abilities.get(mega.passives[0]),[],mega.id).desc.includes('30% at half HP'));

@@ -1,8 +1,8 @@
 {
-	"sourceHead": "19844416041b5ce4f8bc790c980334cc61a93233",
+	"sourceHead": "b330e0457a1f67d0a940305038934d10ea4b4f50",
 	"base": "7051fabd7b6f5b94ae0bac29ca056c4ad0597298",
-	"builtSourceFingerprint": "8bbf5515510ba2e60f88a32ccc6d5fd2b802cdaeae4a4437a5df9b0d0430dc42",
-	"sourceDataSHA256": "2deb84394f1db4ae004222b1318d20da29b20c1b4979bb55cd4954c725ea4e3c",
+	"builtSourceFingerprint": "450114b71c5971d60af0e852fb730737cbcaaa0b7c78aa1a3dffce4790e39c99",
+	"sourceDataSHA256": "c8b62b0515804e3936e23ed5e20cd2975163224dcb9e21330c29354293830a0b",
 	"files": [
 		"data/abilities.ts",
 		"data/ability-components.ts",
@@ -18,7 +18,6 @@
 		"data/field-guide-reviewed-reference-data.ts",
 		"data/field-guide.ts",
 		"data/field-setter-reductions.ts",
-		"data/final-passive-migrations.ts",
 		"data/fossil-text.ts",
 		"data/learnsets.ts",
 		"data/moves.ts",
@@ -32,7 +31,6 @@
 		"data/rival-support-descriptions.ts",
 		"data/rulesets.ts",
 		"data/selected-mega-simplification-data.ts",
-		"data/selected-mega-simplifications.ts",
 		"data/short-description-audit.ts",
 		"data/species-passives.ts",
 		"data/spirit-contracts.ts",
@@ -1567,8 +1565,8 @@
 			},
 			"royalsun": {
 				"passive": "firemane",
-				"shortDesc": "Crimson Resolve + Unnerve. Fallen allies boost moves. Foes cannot use Berries or field seeds.",
-				"desc": "Unnerve blocks opposing Berries and field seeds. Each fainted ally adds 10% move power, up to 50%. Free-for-All counts each twice. At 2, gains Infiltrator. At 4, prevents flinching. Five actual allied faints restore 1/4 HP and clear negative stat stages once per battle."
+				"shortDesc": "Supreme Overlord + Unnerve. Fallen allies boost moves. Foes cannot use Berries or field seeds.",
+				"desc": "Unnerve blocks opposing Berries and field seeds. Each fainted ally adds 10% move power, up to 50%. Free-for-All counts each twice. At 2, gains Infiltrator. At 4, prevents flinching. Five actual allied faints restore 1/4 HP once per battle."
 			},
 			"toxicrenewal": {
 				"passive": "regenerator",
@@ -1675,10 +1673,10 @@
 				"desc": "Whiplash, Venam’s Strike and Bloodstained Smile. Poison Fang becomes Drake Fang. Drake Fang has 85 power, 30% bad poison and 10% flinch. It gets Venam’s Strike’s Steel matchup, drain and Heal Block. Fallen Smile shares 6 Obsession across different roles. Great Fire gives the group +20% damage for 4 turns.",
 				"shortDesc": "Whiplash, Venam’s Strike and Bloodstained Smile. Poison Fang becomes Drake Fang."
 			},
-			"crimsonresolve": {
+			"supremeoverlord": {
 				"passive": "innerfocus",
-				"shortDesc": "+10% power per fallen ally (max 50%). At 2, gain Infiltrator. At 5 allied KOs, heal 25% and clear stat drops once.",
-				"desc": "Gain 10% move power per fallen ally, up to 50%. In Free-for-All, each faint counts twice. At 2, gain Infiltrator. At 4, flinch protection already applies from the passive. Five actual allied faints restore 1/4 HP and clear negative stat stages once per battle."
+				"shortDesc": "+10% power per fallen ally (max 50%). At 2, gain Infiltrator. At 5 allied KOs, heal 25% once.",
+				"desc": "Gain 10% move power per fallen ally, up to 50%. In Free-for-All, each faint counts twice. At 2, gain Infiltrator. At 4, flinch protection already applies from the passive. Five actual allied faints restore 1/4 HP once per battle."
 			},
 			"aevianking": {
 				"passive": "zen",
@@ -4247,7 +4245,7 @@
 			"basculegion": {
 				"abilities": {
 					"0": "Noble Rider",
-					"1": "Crimson Resolve",
+					"1": "Supreme Overlord",
 					"H": "Adaptability"
 				},
 				"baseStats": {
@@ -4270,7 +4268,7 @@
 			"basculegionf": {
 				"abilities": {
 					"0": "Noble Rider",
-					"1": "Crimson Resolve",
+					"1": "Supreme Overlord",
 					"H": "Rapid Response"
 				},
 				"baseStats": {
@@ -13455,7 +13453,7 @@
 			"garchomp": {
 				"abilities": {
 					"0": "Grounded Instinct",
-					"1": "Crimson Resolve",
+					"1": "Supreme Overlord",
 					"H": "Void Wrath",
 					"S": "Battle Bond"
 				},
@@ -16235,7 +16233,7 @@
 				"abilities": {
 					"0": "Sharpness",
 					"1": "Raging Storm",
-					"H": "Crimson Resolve"
+					"H": "Supreme Overlord"
 				},
 				"baseStats": {
 					"hp": 95,
@@ -18148,7 +18146,7 @@
 					"Steel"
 				],
 				"passives": [
-					"crimsonresolve"
+					"supremeoverlord"
 				],
 				"replaceAbilities": true
 			},
@@ -35236,7 +35234,7 @@
 			"tsareena": {
 				"abilities": {
 					"0": "Empress",
-					"1": "Crimson Resolve",
+					"1": "Supreme Overlord",
 					"H": "Imperial Princess"
 				},
 				"baseStats": {
@@ -35259,7 +35257,7 @@
 			"tsareenaalt": {
 				"abilities": {
 					"0": "Empress",
-					"1": "Crimson Resolve",
+					"1": "Supreme Overlord",
 					"H": "Imperial Princess"
 				},
 				"baseStats": {
@@ -35545,7 +35543,7 @@
 				"abilities": {
 					"0": "Relic Crown",
 					"1": "Strong Jaw",
-					"H": "Crimson Resolve",
+					"H": "Supreme Overlord",
 					"S": "Colourless King"
 				},
 				"baseStats": {
@@ -39457,7 +39455,7 @@
 				"name": "Apex Bond",
 				"num": 10409,
 				"gen": 9,
-				"desc": "Battle Bond's shared effects plus Crimson Resolve and Rough Skin. Garchomp-Battle-Bond's Dual Chop never misses and always critically hits. Effective fallen count is capped at 5 after Free-for-All doubling, for a maximum 1.5x Crimson Resolve power multiplier.",
+				"desc": "Battle Bond's shared effects plus Supreme Overlord and Rough Skin. Garchomp-Battle-Bond's Dual Chop never misses and always critically hits. Effective fallen count is capped at 5 after Free-for-All doubling, for a maximum 1.5x Supreme Overlord power multiplier.",
 				"shortDesc": "Dual Chop cannot miss and always critically hits.",
 				"rating": 4,
 				"flags": {
@@ -41356,16 +41354,6 @@
 				"gen": 9,
 				"desc": "Damaging Flying attacks, including Aerilate conversions, ignore Reflect, Light Screen and Aurora Veil damage reduction and make no contact. When a hit breaks a Substitute, damage exceeding its remaining HP carries into the target as part of the same hit. Damage is calculated once; secondary effects and hit reactions occur once. Subsequent multihits continue normally. Protect, immunities, survival effects, recoil and drain still apply.",
 				"shortDesc": "Flying attacks: no contact, ignore screens; excess Substitute damage reaches its owner.",
-				"rating": 4,
-				"flags": {},
-				"isNonstandard": null
-			},
-			"crimsonresolve": {
-				"name": "Crimson Resolve",
-				"num": 293,
-				"gen": 9,
-				"desc": "Each fallen ally adds 10% power, up to 50%. Free-for-All counts each twice. At 2, gains Infiltrator. At 4, flinching fails. Five actual allied faints restore 1/4 max HP once per battle and clear negative stat stages.",
-				"shortDesc": "+10% power per fallen ally (max 50%). At 2, bypass screens. At 4, block flinching. At 5 allied KOs, heal 25% and clear stat drops once.",
 				"rating": 4,
 				"flags": {},
 				"isNonstandard": null
@@ -44332,8 +44320,8 @@
 				"name": "Hegemon's Will",
 				"num": 10385,
 				"gen": 9,
-				"desc": "Raging Storm + Unnerve + Crimson Resolve. Ignores bypassable abilities, screens and defensive stages. Gains one critical-hit stage, halves priority damage and ignores hail damage. KOs deal 60% of the final hit to other foes. Prevents opposing Berry use. Fallen allies grant up to 50% power, Infiltrator at 2 and flinch immunity at 4. Five allied KOs heal 25% HP and clear stat drops once.",
-				"shortDesc": "Raging Storm + Unnerve + Crimson Resolve.",
+				"desc": "Raging Storm + Unnerve + Supreme Overlord. Ignores bypassable abilities, screens and defensive stages. Gains one critical-hit stage, halves priority damage and ignores hail damage. KOs deal 60% of the final hit to other foes. Prevents opposing Berry use. Fallen allies grant up to 50% power, Infiltrator at 2 and flinch immunity at 4. Five allied KOs heal 25% HP once.",
+				"shortDesc": "Raging Storm + Unnerve + Supreme Overlord.",
 				"rating": 4.5,
 				"flags": {
 					"cantsuppress": 1
@@ -49504,8 +49492,8 @@
 				"name": "Royal Sun",
 				"num": 10142,
 				"gen": 9,
-				"desc": "Unnerve blocks opposing Berries and field seeds. Each fainted ally adds 10% move power, up to 50%. Free-for-All counts each twice. At 2, gains Infiltrator. At 4, prevents flinching. Five actual allied faints restore 1/4 HP and clear negative stat stages once per battle.",
-				"shortDesc": "Crimson Resolve + Unnerve. Fallen allies boost moves. Foes cannot use Berries or field seeds.",
+				"desc": "Unnerve blocks opposing Berries and field seeds. Each fainted ally adds 10% move power, up to 50%. Free-for-All counts each twice. At 2, gains Infiltrator. At 4, prevents flinching. Five actual allied faints restore 1/4 HP once per battle.",
+				"shortDesc": "Supreme Overlord + Unnerve. Fallen allies boost moves. Foes cannot use Berries or field seeds.",
 				"rating": 4.5,
 				"flags": {},
 				"isNonstandard": null
@@ -51834,6 +51822,16 @@
 				"flags": {},
 				"isNonstandard": null
 			},
+			"supremeoverlord": {
+				"name": "Supreme Overlord",
+				"num": 293,
+				"gen": 9,
+				"desc": "Each fallen ally adds 10% power, up to 50%. Free-for-All counts each twice. At 2, gains Infiltrator. At 4, flinching fails. Five actual allied faints restore 1/4 max HP once per battle.",
+				"shortDesc": "+10% power per fallen ally (max 50%). At 2, bypass screens. At 4, block flinching. At 5 allied KOs, heal 25% once.",
+				"rating": 4,
+				"flags": {},
+				"isNonstandard": null
+			},
 			"surefoot": {
 				"name": "Surefoot",
 				"num": 11288,
@@ -52886,8 +52884,8 @@
 				"name": "Tyrant Domain",
 				"num": 11120,
 				"gen": 9,
-				"desc": "Relic Crown + Crimson Resolve + Strong Jaw. Summons sand, prevents recoil and boosts bites by 50%. In sand, bites or Ancient Power lower Defense once per turn. Holds an existing Dragon’s Den and lowers both defenses of foes on entry there. Once per battle, fainting grants the immediate replacement +1 Attack after hazards.",
-				"shortDesc": "Relic Crown + Crimson Resolve + Strong Jaw. Fainting grants its replacement +1 Attack once per battle.",
+				"desc": "Relic Crown + Supreme Overlord + Strong Jaw. Summons sand, prevents recoil and boosts bites by 50%. In sand, bites or Ancient Power lower Defense once per turn. Holds an existing Dragon’s Den and lowers both defenses of foes on entry there. Once per battle, fainting grants the immediate replacement +1 Attack after hazards.",
+				"shortDesc": "Relic Crown + Supreme Overlord + Strong Jaw. Fainting grants its replacement +1 Attack once per battle.",
 				"rating": 5,
 				"flags": {},
 				"isNonstandard": null
@@ -90712,7 +90710,7 @@
 			"apexbond": [
 				"battlebond",
 				"selfsufficient",
-				"crimsonresolve",
+				"supremeoverlord",
 				"roughskin"
 			],
 			"apexcleave": [
@@ -91128,7 +91126,6 @@
 				"infiltrator"
 			],
 			"crescentrend": [],
-			"crimsonresolve": [],
 			"crimsonscorpion": [
 				"sniper",
 				"longreach"
@@ -91781,7 +91778,7 @@
 			"hegemonswill": [
 				"ragingstorm",
 				"unnerve",
-				"crimsonresolve"
+				"supremeoverlord"
 			],
 			"helios": [
 				"drought",
@@ -92876,7 +92873,7 @@
 				"dragonize"
 			],
 			"royalsun": [
-				"crimsonresolve",
+				"supremeoverlord",
 				"unnerve"
 			],
 			"rubblewake": [],
@@ -93372,6 +93369,7 @@
 			],
 			"superluck": [],
 			"supersweetsyrup": [],
+			"supremeoverlord": [],
 			"surefoot": [],
 			"surgeconduit": [
 				"lightningrod",
@@ -93598,7 +93596,7 @@
 			"twinfocus": [],
 			"tyrantdomain": [
 				"reliccrown",
-				"crimsonresolve",
+				"supremeoverlord",
 				"strongjaw"
 			],
 			"tyrantstream": [
@@ -94325,7 +94323,7 @@
 			],
 			"apexbond": [
 				"battlebond",
-				"crimsonresolve",
+				"supremeoverlord",
 				"roughskin"
 			],
 			"sacredbond": [
@@ -94463,7 +94461,7 @@
 			"hegemonswill": [
 				"ragingstorm",
 				"unnerve",
-				"crimsonresolve"
+				"supremeoverlord"
 			],
 			"vanguard": [
 				"intimidate"
@@ -94778,7 +94776,7 @@
 			"relicarmor": [],
 			"tyrantdomain": [
 				"reliccrown",
-				"crimsonresolve",
+				"supremeoverlord",
 				"strongjaw"
 			],
 			"auroradomain": [
@@ -95305,7 +95303,7 @@
 			"royaldecree": [],
 			"royalhive": [],
 			"royalsun": [
-				"crimsonresolve",
+				"supremeoverlord",
 				"unnerve"
 			],
 			"tremor": [
@@ -95395,7 +95393,7 @@
 			"suctioncups": [],
 			"superluck": [],
 			"supersweetsyrup": [],
-			"crimsonresolve": [],
+			"supremeoverlord": [],
 			"surgesurfer": [],
 			"swarm": [],
 			"sweetveil": [],
@@ -97594,7 +97592,7 @@
 				]
 			},
 			"royalsun": {
-				"summary": "Crimson Resolve + Unnerve. Fallen allies boost moves. Foes cannot use Berries or field seeds."
+				"summary": "Supreme Overlord + Unnerve. Fallen allies boost moves. Foes cannot use Berries or field seeds."
 			},
 			"froststalker": {
 				"summary": "Feeding Frenzy adds a 50-power adaptive Dark hit that blocks healing for 3 turns.",

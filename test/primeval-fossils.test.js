@@ -89,7 +89,7 @@ describe('Fossil and Mega ability changes', () => {
 	const {Dex} = loadDex();
 	for (const [id, name, effects] of [
 		['aerodactylmega', 'Relic Apex', ['relicwing', 'windrider', 'toughclaws']],
-		['tyrantrummega', 'Tyrant Domain', ['reliccrown', 'strongjaw', 'crimsonresolve', 'rockhead']],
+		['tyrantrummega', 'Tyrant Domain', ['reliccrown', 'strongjaw', 'supremeoverlord', 'rockhead']],
 		['aurorusmega', 'Aurora Domain', ['relicveil', 'frozenpromise', 'refrigerate']],
 		['haxorusmega', "Hegemon's Will", ['ragingstorm', 'unnerve']],
 	]) {
@@ -99,16 +99,16 @@ describe('Fossil and Mega ability changes', () => {
 			const active = Dex.getAbilityEffects(Dex.abilities.get(name).id);
 			for (const effect of effects) assert(active.has(effect), effect);
 			if (id === 'haxorusmega') {
-				assert(active.has('crimsonresolve'));
+				assert(active.has('supremeoverlord'));
 				assert.equal(species.baseStats.atk, 165);
 				assert.equal(species.bst, 640);
 			}
 		});
 	}
 	it('shows the last-ally reset and both Haxorus effects without old stat rewards', () => {
-		assert.match(Dex.abilities.get('crimsonresolve').desc, /clear negative stat stages/);
-		assert.doesNotMatch(Dex.abilities.get('crimsonresolve').desc, /indirect damage|\+1 Attack/);
-		assert.match(Dex.abilities.get('hegemonswill').shortDesc, /Raging Storm .*Unnerve .*Crimson Resolve/);
+		assert.match(Dex.abilities.get('supremeoverlord').desc, /restore 1\/4 max HP once/);
+		assert.doesNotMatch(Dex.abilities.get('supremeoverlord').desc, /clear negative|indirect damage|\+1 Attack/);
+		assert.match(Dex.abilities.get('hegemonswill').shortDesc, /Raging Storm .*Unnerve .*Supreme Overlord/);
 		assert(!Dex.getAbilityEffects('twincrests').has('rivalry'));
 	});
 	it('preserves the two Primeval choices alongside their new Relic options', () => {
