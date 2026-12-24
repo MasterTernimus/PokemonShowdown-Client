@@ -1,11 +1,13 @@
 {
-	"sourceHead": "7051fabd7b6f5b94ae0bac29ca056c4ad0597298",
-	"base": "b0bc3ee0c52d147d3cc137df11bc5433d3f73e46",
-	"builtSourceFingerprint": "1a237d31c018bf5b8c2365f840a2ab14f8e01ef2aa204e19b6719f18c725a90d",
-	"sourceDataSHA256": "933cb5cdf4f69569737e4b4e4ac177afc99848e86fd17d078cf92eb4b5a757cf",
+	"sourceHead": "680fd5ad2bcf1dc7a9e91a8e17c97cfb5f1263aa",
+	"base": "7051fabd7b6f5b94ae0bac29ca056c4ad0597298",
+	"builtSourceFingerprint": "1286f4cc83ff6124f6568e34b2eeb2786e8055b51558b2b48f88ee639daed2bc",
+	"sourceDataSHA256": "e2e1ea9f85f433f56dcb881123273f4ef09e26b51d274bb6898244376f6de45c",
 	"files": [
-		"data/passive-ability-cleanup.ts",
+		"data/moves.ts",
 		"data/pokedex.ts",
+		"data/species-passives.ts",
+		"data/text/moves.ts",
 		"sim/dex-species.ts"
 	],
 	"deletedFiles": [],
@@ -37401,7 +37403,7 @@
 			},
 			"weezing": {
 				"abilities": {
-					"0": "Sticky Hold",
+					"0": "Aftermath",
 					"1": "Neutralizing Gas",
 					"H": "Flare Boost"
 				},
@@ -37417,13 +37419,13 @@
 					"Poison"
 				],
 				"passives": [
-					"levitate"
+					"elevate"
 				],
 				"replaceAbilities": true
 			},
 			"weezinggalar": {
 				"abilities": {
-					"0": "Sticky Hold",
+					"0": "Aftermath",
 					"1": "Neutralizing Gas",
 					"H": "Misty Surge"
 				},
@@ -37440,7 +37442,7 @@
 					"Fairy"
 				],
 				"passives": [
-					"levitate"
+					"elevate"
 				],
 				"replaceAbilities": true
 			},
@@ -55277,8 +55279,8 @@
 					"mirror": 1,
 					"metronome": 1
 				},
-				"desc": "Usually moves after other attacks (-4 priority). Power doubles from 80 to 160 if the target already damaged the user this turn. Has a higher chance for a critical hit. During Gravity, its power is boosted by 30%.",
-				"shortDesc": "80 BP; 160 if target hurt user this turn. High crit.",
+				"desc": "Usually moves after other attacks (-4 priority). Power rises from 80 to 120 if the target already damaged the user this turn. Has a higher chance for a critical hit. During Gravity, its power is boosted by 30%.",
+				"shortDesc": "80 BP, or 120 if the target hurt the user this turn. High crit.",
 				"hasSheerForceBoost": false
 			},
 			"axekick": {
@@ -59347,8 +59349,8 @@
 					"protect": 1,
 					"mirror": 1
 				},
-				"desc": "Usually moves after other attacks (-4 priority). Power doubles from 80 to 160 if the target already damaged the user this turn. Has a higher chance for a critical hit.",
-				"shortDesc": "80 BP; 160 if target hurt user this turn. High crit.",
+				"desc": "Usually moves after other attacks (-4 priority). Power rises from 80 to 120 if the target already damaged the user this turn. Has a higher chance for a critical hit.",
+				"shortDesc": "80 BP, or 120 if the target hurt the user this turn. High crit.",
 				"hasSheerForceBoost": false
 			},
 			"desertsmark": {
@@ -71282,8 +71284,8 @@
 					"mirror": 1,
 					"metronome": 1
 				},
-				"desc": "Usually moves after other attacks (-4 priority). Power doubles from 80 to 160 if the target already damaged the user this turn. Has a higher chance for a critical hit.",
-				"shortDesc": "80 BP; 160 if target hurt user this turn. High crit.",
+				"desc": "Usually moves after other attacks (-4 priority). Power rises from 80 to 120 if the target already damaged the user this turn. Has a higher chance for a critical hit.",
+				"shortDesc": "80 BP, or 120 if the target hurt the user this turn. High crit.",
 				"hasSheerForceBoost": false
 			},
 			"payday": {
@@ -73973,8 +73975,8 @@
 					"mirror": 1,
 					"metronome": 1
 				},
-				"desc": "Usually moves after other attacks (-4 priority). Power doubles from 80 to 160 if the target already damaged the user this turn. Has a higher chance for a critical hit.",
-				"shortDesc": "80 BP; 160 if target hurt user this turn. High crit.",
+				"desc": "Usually moves after other attacks (-4 priority). Power rises from 80 to 120 if the target already damaged the user this turn. Has a higher chance for a critical hit.",
+				"shortDesc": "80 BP, or 120 if the target hurt the user this turn. High crit.",
 				"hasSheerForceBoost": false
 			},
 			"reversal": {

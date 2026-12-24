@@ -25,6 +25,14 @@ describe('Primeval fossil pair and Payback client data', () => {
 		assert(!Dex.getAbilityEffects('primevalshield').has('magicguard'));
 	});
 	it('matches Deluge stats and descriptions while preserving Payback as Dark', () => {
+		for (const name of ['Deluge', 'Revenge', 'Avalanche', 'Payback']) {
+			const move = Dex.moves.get(name);
+			assert.equal(move.basePower, 80);
+			assert.equal(move.priority, -4);
+			assert.equal(move.critRatio, 2);
+			assert.match(move.shortDesc, /120 if the target hurt/);
+			assert.match(move.desc, /80 to 120/);
+		}
 		const move = Dex.moves.get('Payback'), deluge = Dex.moves.get('Deluge');
 		for (const key of ['basePower', 'accuracy', 'priority', 'pp', 'category', 'critRatio']) assert.equal(move[key], deluge[key], key);
 		assert.equal(move.type, 'Dark'); assert.equal(move.basePower, 80); assert.equal(move.priority, -4);

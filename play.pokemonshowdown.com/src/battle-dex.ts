@@ -122378,7 +122378,7 @@ for (const [id, update] of Object.entries({
 	},
 	"weezing": {
 		"abilities": {
-			"0": "Sticky Hold",
+			"0": "Aftermath",
 			"1": "Neutralizing Gas",
 			"H": "Flare Boost",
 		},
@@ -122394,13 +122394,13 @@ for (const [id, update] of Object.entries({
 			"Poison",
 		],
 		"passives": [
-			"levitate",
+			"elevate",
 		],
 		"replaceAbilities": true,
 	},
 	"weezinggalar": {
 		"abilities": {
-			"0": "Sticky Hold",
+			"0": "Aftermath",
 			"1": "Neutralizing Gas",
 			"H": "Misty Surge",
 		},
@@ -122417,7 +122417,7 @@ for (const [id, update] of Object.entries({
 			"Fairy",
 		],
 		"passives": [
-			"levitate",
+			"elevate",
 		],
 		"replaceAbilities": true,
 	},
@@ -151572,8 +151572,8 @@ Object.assign(CUSTOM_MOVE_UPDATES, {
 			"mirror": 1,
 			"metronome": 1,
 		},
-		"desc": "Usually moves after other attacks (-4 priority). Power doubles from 80 to 160 if the target already damaged the user this turn. Has a higher chance for a critical hit. During Gravity, its power is boosted by 30%.",
-		"shortDesc": "80 BP; 160 if target hurt user this turn. High crit.",
+		"desc": "Usually moves after other attacks (-4 priority). Power rises from 80 to 120 if the target already damaged the user this turn. Has a higher chance for a critical hit. During Gravity, its power is boosted by 30%.",
+		"shortDesc": "80 BP, or 120 if the target hurt the user this turn. High crit.",
 		"hasSheerForceBoost": false,
 	},
 	"axekick": {
@@ -155642,8 +155642,8 @@ Object.assign(CUSTOM_MOVE_UPDATES, {
 			"protect": 1,
 			"mirror": 1,
 		},
-		"desc": "Usually moves after other attacks (-4 priority). Power doubles from 80 to 160 if the target already damaged the user this turn. Has a higher chance for a critical hit.",
-		"shortDesc": "80 BP; 160 if target hurt user this turn. High crit.",
+		"desc": "Usually moves after other attacks (-4 priority). Power rises from 80 to 120 if the target already damaged the user this turn. Has a higher chance for a critical hit.",
+		"shortDesc": "80 BP, or 120 if the target hurt the user this turn. High crit.",
 		"hasSheerForceBoost": false,
 	},
 	"desertsmark": {
@@ -167577,8 +167577,8 @@ Object.assign(CUSTOM_MOVE_UPDATES, {
 			"mirror": 1,
 			"metronome": 1,
 		},
-		"desc": "Usually moves after other attacks (-4 priority). Power doubles from 80 to 160 if the target already damaged the user this turn. Has a higher chance for a critical hit.",
-		"shortDesc": "80 BP; 160 if target hurt user this turn. High crit.",
+		"desc": "Usually moves after other attacks (-4 priority). Power rises from 80 to 120 if the target already damaged the user this turn. Has a higher chance for a critical hit.",
+		"shortDesc": "80 BP, or 120 if the target hurt the user this turn. High crit.",
 		"hasSheerForceBoost": false,
 	},
 	"payday": {
@@ -170268,8 +170268,8 @@ Object.assign(CUSTOM_MOVE_UPDATES, {
 			"mirror": 1,
 			"metronome": 1,
 		},
-		"desc": "Usually moves after other attacks (-4 priority). Power doubles from 80 to 160 if the target already damaged the user this turn. Has a higher chance for a critical hit.",
-		"shortDesc": "80 BP; 160 if target hurt user this turn. High crit.",
+		"desc": "Usually moves after other attacks (-4 priority). Power rises from 80 to 120 if the target already damaged the user this turn. Has a higher chance for a critical hit.",
+		"shortDesc": "80 BP, or 120 if the target hurt the user this turn. High crit.",
 		"hasSheerForceBoost": false,
 	},
 	"reversal": {

@@ -26,13 +26,24 @@ describe('Species passive ability search', () => {
   const ids = Object.entries(require('../server-data-sync-manifest.json').snapshot.species)
    .filter(([, s]) => s.passives.includes('levitate')).map(([id]) => id);
   const approved = require('./fixtures/regional-passives-approved.json');
-  const expected = [...Object.entries(approved.previousPassives).filter(([, p]) => p.includes('levitate')).map(([id]) => id), ...approved.groups.levitate, 'latias','latiasmega','latios','latiosmega','probopass','froslass','flygonmega','flygonmegaz','claydolmega','chimechomega','chimechomegay','belliboltmega','dragapultgmax','yanmega','garchompmegaz','glalieaevian','glalieaevianmega','froslassaevian','delphoxmega','hydreigonmega'].filter(id => !['butterfree','glaliemega','probopass','dusknoir','eelektross'].includes(id));
+  const expected = [...Object.entries(approved.previousPassives).filter(([, p]) => p.includes('levitate')).map(([id]) => id), ...approved.groups.levitate, 'latias','latiasmega','latios','latiosmega','probopass','froslass','flygonmega','flygonmegaz','claydolmega','chimechomega','chimechomegay','belliboltmega','dragapultgmax','yanmega','garchompmegaz','glalieaevian','glalieaevianmega','froslassaevian','delphoxmega','hydreigonmega'].filter(id => !['butterfree','glaliemega','probopass','dusknoir','eelektross','weezing','weezinggalar'].includes(id));
   assert.deepEqual(ids.sort(), expected.sort());
   for (const id of [...ids, 'uxie', 'mesprit', 'azelf']) {
    assert(filter(id, 'Levitate'), id);
    assert.equal(rows.filter(r => r[0] === 'pokemon' && r[1] === id).length, 1, id);
   }
   assert(!Dex.hasAbility(Dex.species.get('hydreigon'), 'Levitate'));assert(filter('hydreigon','Levitate'));assert.equal(rows.filter(r=>r[0]==='pokemon'&&r[1]==='hydreigon').length,1);
+ });
+ it('finds both Weezing forms by passive Elevate and selectable Aftermath', () => {
+  for (const id of ['weezing', 'weezinggalar']) {
+   const species = Dex.species.get(id);
+   assert(!Dex.hasAbility(species, 'Elevate'));
+   assert(Dex.hasAbility(species, 'Aftermath'));
+   for (const ability of ['elevate', 'aftermath', 'levitate']) {
+    assert(filter(id, ability), id + ' ' + ability);
+    assert.equal(instant(ability).filter(r => r[0] === 'pokemon' && r[1] === id).length, 1);
+   }
+  }
  });
  it('finds another passive without requiring a selectable ability slot', () => {
   assert(filter('eevee', 'runaway'));
