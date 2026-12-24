@@ -45,6 +45,17 @@ describe('Mega Meowstic support and offense', () => {
 });
 
 describe('Raging Flame and Flare Step', () => {
+ it('displays the revised Electrode stats and utility choices without Brute Force', () => {
+  for (const [id, ability, hidden] of [
+   ['electrode', 'Galvanize', 'Flame Body'],
+   ['electrodehisui', 'Chlorophyll', 'Overcoat'],
+  ]) {
+   const species = Dex.species.get(id);
+   assert.equal(species.baseStats.spa, 100);
+   assert.equal(species.baseStats.spe, 150);
+   assert.deepEqual(species.abilities, {0: 'Noble Conduit', 1: ability, H: hidden});
+  }
+ });
  it('shows the retained effects on Torterra and both Electrodes', () => {
   for (const [name, kept, lost] of [
    ['Terra Legacy', ['hospitality', 'unaware'], 'proficient'],

@@ -1,12 +1,13 @@
 {
-	"sourceHead": "703987c5e39aa463b1138021a419cda6e2ed7fb2",
+	"sourceHead": "1f60c0be9bb1d3125ec829fdfa8211d8a640f99d",
 	"base": "7051fabd7b6f5b94ae0bac29ca056c4ad0597298",
-	"builtSourceFingerprint": "c277e482ef2f9d3a6b39cfcfbe4ba44ed6935a0de0cd223cda031f6806c523a4",
-	"sourceDataSHA256": "d079c40abb236ec3a93d730efc16b2094ae6bdd159055393c2ffc30ef6bc4410",
+	"builtSourceFingerprint": "3bc2075f31774f1737905845c97919334853190dccc5e6847aebe6fa56c13456",
+	"sourceDataSHA256": "e6ee70457c00fd746e5f7ebe633bf98a5cc9174c591c1c4b3b2fd1625a5bd2d6",
 	"files": [
 		"data/learnsets.ts",
 		"data/moves.ts",
 		"data/pokedex.ts",
+		"data/rulesets.ts",
 		"data/species-passives.ts",
 		"data/text/moves.ts",
 		"sim/dex-species.ts"
@@ -11101,13 +11102,13 @@
 				"abilities": {
 					"0": "Noble Conduit",
 					"1": "Galvanize",
-					"H": "Brute Force"
+					"H": "Flame Body"
 				},
 				"baseStats": {
 					"hp": 60,
 					"atk": 50,
 					"def": 75,
-					"spa": 110,
+					"spa": 100,
 					"spd": 75,
 					"spe": 150
 				},
@@ -11124,13 +11125,13 @@
 				"abilities": {
 					"0": "Noble Conduit",
 					"1": "Chlorophyll",
-					"H": "Brute Force"
+					"H": "Overcoat"
 				},
 				"baseStats": {
 					"hp": 60,
 					"atk": 50,
 					"def": 75,
-					"spa": 110,
+					"spa": 100,
 					"spd": 75,
 					"spe": 150
 				},

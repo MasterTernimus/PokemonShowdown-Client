@@ -96075,13 +96075,13 @@ for (const [id, update] of Object.entries({
 		"abilities": {
 			"0": "Noble Conduit",
 			"1": "Galvanize",
-			"H": "Brute Force",
+			"H": "Flame Body",
 		},
 		"baseStats": {
 			"hp": 60,
 			"atk": 50,
 			"def": 75,
-			"spa": 110,
+			"spa": 100,
 			"spd": 75,
 			"spe": 150,
 		},
@@ -96098,13 +96098,13 @@ for (const [id, update] of Object.entries({
 		"abilities": {
 			"0": "Noble Conduit",
 			"1": "Chlorophyll",
-			"H": "Brute Force",
+			"H": "Overcoat",
 		},
 		"baseStats": {
 			"hp": 60,
 			"atk": 50,
 			"def": 75,
-			"spa": 110,
+			"spa": 100,
 			"spd": 75,
 			"spe": 150,
 		},
