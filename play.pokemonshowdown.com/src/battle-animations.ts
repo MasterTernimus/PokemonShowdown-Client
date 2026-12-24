@@ -2149,8 +2149,9 @@ function courtBadge(state: Record<string, string>, field = '') {
 		return pressureBadge('shadow', '♛', 'Last King',
 			'Colourless End has 105 power and ignores screens and defensive boosts.', true);
 	}
+	const relay = state.relay === '1';
 	const label = loyalty ? (n === 4 ? 'Purge ready' : 'Loyalty ' + n + '/4') :
-		state.role === 'azure' ? sword : 'Ice guard';
+		relay ? 'Split Second' : state.role === 'azure' ? sword : 'Ice guard';
 	const help = [];
 	if (field === 'chessboardterrain') {
 		help.push('King overrides other roles. Full Court starts at 2 Loyalty. First Purge traps.');
@@ -2158,6 +2159,11 @@ function courtBadge(state: Record<string, string>, field = '') {
 		if (state.role === 'attendant') help.push('Saving the King costs 1/8 HP.');
 		if (state.role === 'azure') help.push('First slice against a mark adds extra Loyalty.');
 		if (state.role === 'shadow') help.push('Shadow Passage protects replacements from hazards.');
+	}
+	if (relay) {
+		const signature = state.role === 'azure' ? 'Azure Sever' : 'Shadow Passage';
+		help.push('Split Second grants +1 priority on the next ' + signature +
+			' from the turn after the partner hits. Once per battle. Survives switching.');
 	}
 	if (shield) help.push('The next hit against the Court deals 25% less damage.');
 	if (state.role === 'azure') {
@@ -2179,8 +2185,8 @@ function courtBadge(state: Record<string, string>, field = '') {
 		'Switch between Court roles for +1 every two turns. Marks, frostbite, care and joint attacks also count.');
 	const next = ['Heal the King by 1/8.', 'Marked foes deal 10% less.', 'Ignore marked foes’ defensive boosts.',
 		'Ready Purge.', courtPurge[state.role]];
-	return pressureBadge('shadow', n === 4 ? '♛' : state.role === 'azure' ? '⚔' : '♟', label, help.join(' '),
-		n === 4 || shield, loyalty ? next[n] : '');
+	return pressureBadge('shadow', n === 4 ? '♛' : state.role === 'azure' ? '⚔' : '♟', label + (relay && loyalty ? ' +1' : ''), help.join(' '),
+		n === 4 || shield || relay, loyalty ? next[n] : '');
 }
 
 const smileSave = 'At 5/6, survive one lethal hit at 1 HP. Shared across the team.';

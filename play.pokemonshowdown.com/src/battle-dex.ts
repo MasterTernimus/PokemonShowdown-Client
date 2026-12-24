@@ -115174,7 +115174,9 @@ for (const [id, update] of Object.entries({
 	},
 	"shedinja": {
 		"abilities": {
-			"0": "Wonder Guard",
+			"0": "Shadow Retainer",
+			"1": "Frisk",
+			"H": "Husk Echo",
 		},
 		"baseStats": {
 			"hp": 1,
@@ -115189,7 +115191,7 @@ for (const [id, update] of Object.entries({
 			"Ghost",
 		],
 		"passives": [
-			"shielddust",
+			"wonderguard",
 		],
 		"replaceAbilities": true,
 	},
@@ -128637,6 +128639,7 @@ const CUSTOM_ABILITY_DISPLAY_COMPONENTS: {[id: string]: string[]} = {
 	"voidvoice": [
 		"queenlymajesty",
 		"voidveil",
+		"lastcolour",
 	],
 	"memoryleak": [],
 	"defragment": [],
@@ -131277,6 +131280,7 @@ const CUSTOM_ABILITY_DISPLAY_COMPONENTS: {[id: string]: string[]} = {
 		"sniper",
 		"longreach",
 	],
+	"huskecho": [],
 	"lastcolour": [],
 	"colourlessking": [
 		"frisk",
@@ -134052,7 +134056,7 @@ Object.assign(CUSTOM_ABILITY_UPDATES, {
 		"name": "Azure Flash",
 		"num": 34402,
 		"gen": 9,
-		"desc": "Murasame bypasses Substitute and screens. Masayume always hits and ignores defensive boosts. Switch swords after a successful slice. The next slice against the King’s attacker gains priority. Gain one crit stage against foes disabled by Shadow Retainer. Purge combines both swords and guarantees a crit. Chess Board grants extra Loyalty for the first slice on a mark.",
+		"desc": "Murasame bypasses Substitute and screens. Masayume always hits and ignores defensive boosts. Switch swords after a successful slice. The next slice against the King’s attacker gains priority. Gain one crit stage against foes disabled by Shadow Retainer. Purge combines both swords and guarantees a crit. Chess Board grants extra Loyalty for the first slice on a mark. Split Second: Azure Flash Ninjask and Shadow Retainer Shedinja each prime the other on a hit. From the following turn, the partner’s next signature has +1 priority once per battle.",
 		"shortDesc": "Sharpness. Alternate slicing perks. Night Slash becomes Azure Sever.",
 		"rating": 4,
 		"flags": {},
@@ -138715,6 +138719,16 @@ Object.assign(CUSTOM_ABILITY_UPDATES, {
 			"failskillswap": 1,
 			"notransform": 1,
 		},
+		"isNonstandard": null,
+	},
+	"huskecho": {
+		"name": "Husk Echo",
+		"num": 34406,
+		"gen": 9,
+		"desc": "After Wonder Guard blocks a foe, voluntarily switching out heals the incoming ally by 1/8 of its max HP, or 1/4 for Ninjask. Multiple blocks do not stack.",
+		"shortDesc": "After Wonder Guard blocks a foe, switch out to heal the replacement by 1/8, or 1/4 for Ninjask.",
+		"rating": 2,
+		"flags": {},
 		"isNonstandard": null,
 	},
 	"hustle": {
@@ -144016,7 +144030,7 @@ Object.assign(CUSTOM_ABILITY_UPDATES, {
 		"name": "Shadow Retainer",
 		"num": 34403,
 		"gen": 9,
-		"desc": "Once per entry, disable the last attack of a foe that hurt an ally for two turns on hit. A damaging pivot shields the replacement from 25% of its next hit. Enter after Azure Flash hit to heal 1/8. Purge clears a marked foe’s positive stages and disables its last attack. Chess Board pivots block hazards. Bewitched Woods extends Disable one turn.",
+		"desc": "Once per entry, disable the last attack of a foe that hurt an ally for two turns on hit. A damaging pivot shields the replacement from 25% of its next hit. Enter after Azure Flash hit to heal 1/8. Purge clears a marked foe’s positive stages and disables its last attack. Chess Board pivots block hazards. Bewitched Woods extends Disable one turn. Split Second: Azure Flash Ninjask and Shadow Retainer Shedinja each prime the other on a hit. From the following turn, the partner’s next signature has +1 priority once per battle.",
 		"shortDesc": "Infiltrator. First hit deals 25% less. U-turn becomes Shadow Passage.",
 		"rating": 4,
 		"flags": {},
@@ -180253,6 +180267,7 @@ Object.assign(CUSTOM_ABILITY_COMPONENT_OVERRIDES, {
 	],
 	"hugepower": [],
 	"hungerswitch": [],
+	"huskecho": [],
 	"hustle": [],
 	"hydrabond": [],
 	"hydraflight": [
@@ -183574,6 +183589,7 @@ const SERVER_ABILITY_COMPONENTS: {[id: string]: readonly string[]} = {
 	],
 	"hugepower": [],
 	"hungerswitch": [],
+	"huskecho": [],
 	"hustle": [],
 	"hydrabond": [],
 	"hydraflight": [
@@ -208234,6 +208250,11 @@ const STANCE_MOVE_ROUTES: Record<string, {ability: string, base: string, move: s
 		"move": "shadowpassage",
 	},
 	"decidueyealt:shadowretainer": {
+		"ability": "shadowretainer",
+		"base": "uturn",
+		"move": "shadowpassage",
+	},
+	"shedinja:shadowretainer": {
 		"ability": "shadowretainer",
 		"base": "uturn",
 		"move": "shadowpassage",

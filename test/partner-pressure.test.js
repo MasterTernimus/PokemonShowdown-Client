@@ -50,6 +50,18 @@ describe('Partner Pressure previews and badges', () => {
 			}
 		} finally { b.destroy(); }
 	});
+	it('keeps Wonder Guard separate from the selected ability on Shedinja', () => {
+		const b = new Battle({debug: true, log: ['|init|battle', '|gen|9', '|switch|p1a: Shedinja|Shedinja, L100|1/1',
+			'|switch|p2a: Mew|Mew, L100|100/100', '|-immune|p1a: Shedinja|[from] ability: Wonder Guard',
+		]});
+		try {
+			const p = b.p1.active[0];
+			assert(!p.ability);
+			p.rememberAbility('Husk Echo');
+			b.activateAbility(p, 'Wonder Guard');
+			assert.equal(p.ability, 'Husk Echo');
+		} finally { b.destroy(); }
+	});
 	it('updates one Court badge with live bonuses, sword stance and role-specific Purge', () => {
 		const b = new Battle({debug: true, log: ['|init|battle', '|gen|9', '|switch|p1a: Thievul|Thievul, L100|100/100',
 			'|switch|p2a: Mew|Mew, L100|100/100',
@@ -67,6 +79,13 @@ describe('Partner Pressure previews and badges', () => {
 			assert.equal(tag().match(/<button/g).length, 1);
 			delete state.mercy;
 			delete state.final;
+			Object.assign(state, {live: 'azure,shadow', role: 'shadow', relay: '1'});
+			assert.match(tag(), /Split Second.*priority.*Shadow Passage/);
+			Object.assign(state, {live: 'azure,shadow,king', role: 'azure'});
+			assert.match(tag(), /Loyalty 2\/4.*priority.*Azure Sever/);
+			assert.equal(tag().match(/<button/g).length, 1);
+			state.live = 'king,ice,shadow,attendant';
+			delete state.relay;
 			for (const [role, description] of Object.entries({
 				king: /ally must hit/, ice: /inflict frostbite/, azure: /both swords/, shadow: /disable/, attendant: /1\/4/,
 			})) {

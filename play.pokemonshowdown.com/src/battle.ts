@@ -1802,6 +1802,8 @@ export class Battle {
 			effectOrName = effectOrName.name;
 		}
 		if (!quiet) this.scene.abilityActivateAnim(pokemon, effectOrName);
+		// An immunity reveals the shell’s passive, never its selected ability.
+		if (!isNotBase && effectOrName === 'Wonder Guard' && pokemon.getSpecies().id === 'shedinja') return;
 		pokemon.rememberAbility(effectOrName, isNotBase);
 	}
 

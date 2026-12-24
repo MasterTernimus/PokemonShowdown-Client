@@ -1,19 +1,17 @@
 {
-	"sourceHead": "5083cb81efeea5dd1d0319c95e7358ea05b9856a",
-	"base": "8f6f32cfd93d2cc06ff0131c0d655963ffa6344c",
-	"builtSourceFingerprint": "afe23e81075e4e0a9a71f99c0beed819fb757ebc0ea4bc56b6a80b2846880527",
-	"sourceDataSHA256": "e7c595e47418ffdd2ba571617da49abb5cffbc63c646c80199b4e2c11d6ae4af",
+	"sourceHead": "b0bc3ee0c52d147d3cc137df11bc5433d3f73e46",
+	"base": "5083cb81efeea5dd1d0319c95e7358ea05b9856a",
+	"builtSourceFingerprint": "9261143da46d258143ebff57d6aca738821d8602f82195f53ec5abb6979add70",
+	"sourceDataSHA256": "556d1febe6be1fe22d45927dfc1e78d90f0397873e6ef1a6064465f501f86a19",
 	"files": [
-		"data/ability-components.ts",
-		"data/ability-readability.ts",
+		"data/abilities.ts",
+		"data/ability-display.ts",
 		"data/colourless-court.ts",
 		"data/court-text.ts",
+		"data/learnsets.ts",
 		"data/pokedex.ts",
 		"data/pride-signatures.ts",
-		"data/spirit-contracts.ts",
-		"data/technique-abilities.ts",
-		"data/technique-signatures.ts",
-		"data/text/abilities.ts",
+		"data/species-passives.ts",
 		"sim/dex-species.ts"
 	],
 	"deletedFiles": [],
@@ -30195,7 +30193,9 @@
 			},
 			"shedinja": {
 				"abilities": {
-					"0": "Wonder Guard"
+					"0": "Shadow Retainer",
+					"1": "Frisk",
+					"H": "Husk Echo"
 				},
 				"baseStats": {
 					"hp": 1,
@@ -30210,7 +30210,7 @@
 					"Ghost"
 				],
 				"passives": [
-					"shielddust"
+					"wonderguard"
 				],
 				"replaceAbilities": true
 			},
@@ -39857,7 +39857,7 @@
 				"name": "Azure Flash",
 				"num": 34402,
 				"gen": 9,
-				"desc": "Murasame bypasses Substitute and screens. Masayume always hits and ignores defensive boosts. Switch swords after a successful slice. The next slice against the King’s attacker gains priority. Gain one crit stage against foes disabled by Shadow Retainer. Purge combines both swords and guarantees a crit. Chess Board grants extra Loyalty for the first slice on a mark.",
+				"desc": "Murasame bypasses Substitute and screens. Masayume always hits and ignores defensive boosts. Switch swords after a successful slice. The next slice against the King’s attacker gains priority. Gain one crit stage against foes disabled by Shadow Retainer. Purge combines both swords and guarantees a crit. Chess Board grants extra Loyalty for the first slice on a mark. Split Second: Azure Flash Ninjask and Shadow Retainer Shedinja each prime the other on a hit. From the following turn, the partner’s next signature has +1 priority once per battle.",
 				"shortDesc": "Sharpness. Alternate slicing perks. Night Slash becomes Azure Sever.",
 				"rating": 4,
 				"flags": {},
@@ -44520,6 +44520,16 @@
 					"failskillswap": 1,
 					"notransform": 1
 				},
+				"isNonstandard": null
+			},
+			"huskecho": {
+				"name": "Husk Echo",
+				"num": 34406,
+				"gen": 9,
+				"desc": "After Wonder Guard blocks a foe, voluntarily switching out heals the incoming ally by 1/8 of its max HP, or 1/4 for Ninjask. Multiple blocks do not stack.",
+				"shortDesc": "After Wonder Guard blocks a foe, switch out to heal the replacement by 1/8, or 1/4 for Ninjask.",
+				"rating": 2,
+				"flags": {},
 				"isNonstandard": null
 			},
 			"hustle": {
@@ -49821,7 +49831,7 @@
 				"name": "Shadow Retainer",
 				"num": 34403,
 				"gen": 9,
-				"desc": "Once per entry, disable the last attack of a foe that hurt an ally for two turns on hit. A damaging pivot shields the replacement from 25% of its next hit. Enter after Azure Flash hit to heal 1/8. Purge clears a marked foe’s positive stages and disables its last attack. Chess Board pivots block hazards. Bewitched Woods extends Disable one turn.",
+				"desc": "Once per entry, disable the last attack of a foe that hurt an ally for two turns on hit. A damaging pivot shields the replacement from 25% of its next hit. Enter after Azure Flash hit to heal 1/8. Purge clears a marked foe’s positive stages and disables its last attack. Chess Board pivots block hazards. Bewitched Woods extends Disable one turn. Split Second: Azure Flash Ninjask and Shadow Retainer Shedinja each prime the other on a hit. From the following turn, the partner’s next signature has +1 priority once per battle.",
 				"shortDesc": "Infiltrator. First hit deals 25% less. U-turn becomes Shadow Passage.",
 				"rating": 4,
 				"flags": {},
@@ -91590,6 +91600,7 @@
 			],
 			"hugepower": [],
 			"hungerswitch": [],
+			"huskecho": [],
 			"hustle": [],
 			"hydrabond": [],
 			"hydraflight": [
@@ -94284,7 +94295,8 @@
 			],
 			"voidvoice": [
 				"queenlymajesty",
-				"voidveil"
+				"voidveil",
+				"lastcolour"
 			],
 			"memoryleak": [],
 			"defragment": [],
@@ -96925,6 +96937,7 @@
 				"sniper",
 				"longreach"
 			],
+			"huskecho": [],
 			"lastcolour": [],
 			"colourlessking": [
 				"frisk"
@@ -99189,6 +99202,11 @@
 				"move": "shadowpassage"
 			},
 			"decidueyealt:shadowretainer": {
+				"ability": "shadowretainer",
+				"base": "uturn",
+				"move": "shadowpassage"
+			},
+			"shedinja:shadowretainer": {
 				"ability": "shadowretainer",
 				"base": "uturn",
 				"move": "shadowpassage"

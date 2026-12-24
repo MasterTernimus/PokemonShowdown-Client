@@ -35,6 +35,7 @@ describe('Approved event, Relic Armor and Pulse client parity', () => {
             wyrdeer: {limitless: 'H'},
             heatmor: {worldinashes: '1'},
             chandelure: {cursedcollection: 'H'},
+            shedinja: {shadowretainer: '0'},
             honchkrow: {finalcut: '0', colourlessking: 'H'},
             gardevoir: {lastcolour: '1'}, gardevoirvoid: {lastcolour: '1'}, florges: {lastcolour: '1'}, florgesreborn: {lastcolour: '1'},
             sylveon: {lastcolour: 'H'}, whimsicott: {lastcolour: 'H'},
