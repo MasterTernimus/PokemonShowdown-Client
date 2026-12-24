@@ -1621,8 +1621,6 @@ class BattleTooltips {
 				if (statName === 'spa') sourceStatName = 'spd';
 				if (statName === 'spd') sourceStatName = 'spa';
 			}
-			if (statName === 'spa' && new ModifiableValue(this.battle, clientPokemon!, serverPokemon).tryAbility(
-				'Twin Crests')) sourceStatName = physicalSwap ? 'def' : 'atk';
 			stats[statName] = serverPokemon.stats[sourceStatName];
 			if (statStagesOnly === 'mega-signature' && (statName === 'atk' || statName === 'spa') &&
 				new ModifiableValue(this.battle, clientPokemon!, serverPokemon).tryAbility('Protocol ZGR')) {

@@ -37,8 +37,8 @@ describe('Rival/support approved client',()=>{
 });
 
 describe('Twin Crests battle stats',()=>{
- it('copies raw Attack before independent Special Attack stages under suppression',()=>{
+ it('uses independent Special Attack stages under suppression',()=>{
   const b=new Battle({debug:true,log:['|init|battle','|gen|9','|gametype|singles','|switch|p1a: Haxorus|Haxorus, L100|100/100','|switch|p2a: Mew|Mew, L100|100/100']});
-  try{const p=b.p1.active[0],own={speciesForme:'Haxorus',ability:'No Ability',baseAbility:'No Ability',passives:['twincrests'],item:'',hp:331,maxhp:331,level:100,status:'',stats:{atk:330,def:216,spa:136,spd:218,spe:230}};p.boosts.atk=2;p.boosts.spa=-1;p.volatiles.gastroacid=['gastroacid'];const stats=new BattleTooltips(b).calculateModifiedStats(p,own);assert.equal(stats.spa,220);assert.equal(own.stats.spa,136);}finally{b.destroy();}
+  try{const p=b.p1.active[0],own={speciesForme:'Haxorus',ability:'No Ability',baseAbility:'No Ability',passives:['twincrests'],item:'',hp:331,maxhp:331,level:100,status:'',stats:{atk:330,def:216,spa:136,spd:218,spe:230}};p.boosts.atk=2;p.boosts.spa=-1;p.volatiles.gastroacid=['gastroacid'];const stats=new BattleTooltips(b).calculateModifiedStats(p,own);assert.equal(stats.spa,90);assert.equal(own.stats.spa,136);}finally{b.destroy();}
  });
 });

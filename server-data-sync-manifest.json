@@ -1,8 +1,8 @@
 {
-	"sourceHead": "b330e0457a1f67d0a940305038934d10ea4b4f50",
+	"sourceHead": "78ae11b5213d2c035bf562b6dd1f456ab4db0212",
 	"base": "7051fabd7b6f5b94ae0bac29ca056c4ad0597298",
-	"builtSourceFingerprint": "450114b71c5971d60af0e852fb730737cbcaaa0b7c78aa1a3dffce4790e39c99",
-	"sourceDataSHA256": "c8b62b0515804e3936e23ed5e20cd2975163224dcb9e21330c29354293830a0b",
+	"builtSourceFingerprint": "ee9921f5e656d752cc70c01edb07ecd977f4ebb732d517580cd8b21b0353a3ec",
+	"sourceDataSHA256": "85aa4f91919cb69d885e11a89c96aad04007029a0f1dd2788676417e9621ae03",
 	"files": [
 		"data/abilities.ts",
 		"data/ability-components.ts",
@@ -34,6 +34,7 @@
 		"data/short-description-audit.ts",
 		"data/species-passives.ts",
 		"data/spirit-contracts.ts",
+		"data/stat-balance-approved.ts",
 		"data/text/abilities.ts",
 		"data/text/moves.ts",
 		"sim/dex-species.ts"
@@ -16258,9 +16259,9 @@
 				},
 				"baseStats": {
 					"hp": 95,
-					"atk": 165,
+					"atk": 160,
 					"def": 120,
-					"spa": 60,
+					"spa": 95,
 					"spd": 103,
 					"spe": 97
 				},
@@ -18568,11 +18569,11 @@
 				},
 				"baseStats": {
 					"hp": 85,
-					"atk": 105,
+					"atk": 110,
 					"def": 75,
 					"spa": 80,
 					"spd": 75,
-					"spe": 75
+					"spe": 85
 				},
 				"types": [
 					"Bug"
@@ -19174,24 +19175,25 @@
 			},
 			"leavanny": {
 				"abilities": {
-					"0": "Spirit Knight",
-					"1": "Chlorophyll",
-					"H": "Sharpness"
+					"0": "Flower Veil",
+					"1": "Triage",
+					"H": "Sharpness",
+					"S": "Spirit Knight"
 				},
 				"baseStats": {
-					"hp": 75,
-					"atk": 103,
-					"def": 80,
+					"hp": 80,
+					"atk": 110,
+					"def": 85,
 					"spa": 70,
 					"spd": 80,
-					"spe": 92
+					"spe": 100
 				},
 				"types": [
 					"Bug",
 					"Grass"
 				],
 				"passives": [
-					"flowerveil"
+					"chlorophyll"
 				],
 				"replaceAbilities": true
 			},
@@ -35677,11 +35679,11 @@
 				},
 				"baseStats": {
 					"hp": 83,
-					"atk": 115,
+					"atk": 40,
 					"def": 85,
-					"spa": 84,
-					"spd": 63,
-					"spe": 95
+					"spa": 125,
+					"spd": 95,
+					"spe": 107
 				},
 				"types": [
 					"Normal",
@@ -35699,11 +35701,11 @@
 				},
 				"baseStats": {
 					"hp": 83,
-					"atk": 120,
+					"atk": 125,
 					"def": 100,
 					"spa": 40,
 					"spd": 80,
-					"spe": 102
+					"spe": 107
 				},
 				"types": [
 					"Rock",
@@ -52854,8 +52856,8 @@
 				"name": "Twin Crests",
 				"num": 11486,
 				"gen": 9,
-				"desc": "Sp. Atk uses unboosted Attack, including EVs, IVs and nature, then applies its own stages and modifiers. Eligible single-target contact attacks hit twice. The second hit deals 20% damage, or 30% at half HP or less. No extra secondary effects or retargeting. Does not stack with other extra hits.",
-				"shortDesc": "Sp. Atk copies Attack. Single-target contact moves hit again for 20%, or 30% at half HP or less.",
+				"desc": "Eligible single-target contact attacks hit twice. The second hit deals 20% damage, or 30% at half HP or less. No extra secondary effects or retargeting. Does not stack with other extra hits.",
+				"shortDesc": "Eligible single-target contact moves hit again for 20% damage, or 30% at half HP or less.",
 				"rating": 5,
 				"flags": {},
 				"isNonstandard": null

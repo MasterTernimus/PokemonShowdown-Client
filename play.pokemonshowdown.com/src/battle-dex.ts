@@ -66609,7 +66609,7 @@ const CUSTOM_SPECIES: {[id: string]: {base: string, data: AnyObject}} = {
 			baseSpecies: 'Haxorus',
 			forme: 'Mega',
 			types: ['Dragon', 'Steel'],
-			baseStats: {hp: 95, atk: 177, def: 131, spa: 60, spd: 110, spe: 97},
+			baseStats: {hp: 95, atk: 160, def: 120, spa: 95, spd: 103, spe: 97},
 			abilities: {0: "Hegemon's Will"},
 			battleOnly: 'Haxorus',
 			requiredItem: 'Haxorite',
@@ -76018,7 +76018,7 @@ Object.assign(CUSTOM_SPECIES, {
 			forme: 'Rejuv',
 			spriteid: 'unfezant-rejuv',
 			types: ['Rock', 'Fighting'],
-			baseStats: {hp: 90, atk: 125, def: 105, spa: 40, spd: 80, spe: 107},
+			baseStats: {hp: 83, atk: 125, def: 100, spa: 40, spd: 80, spe: 107},
 			abilities: {0: 'Unova Wing', 1: 'Aevian Wing'},
 			battleOnly: 'Unfezant',
 			requiredAbility: 'Aevian Wing',
@@ -76950,7 +76950,7 @@ const CUSTOM_SPECIES_UPDATES: {[id: string]: AnyObject} = {
 		formeOrder: ['Haxorus', 'Haxorus-Mega'],
 	},
 	haxorusmega: {
-		baseStats: {hp: 95, atk: 177, def: 131, spa: 60, spd: 110, spe: 97},
+		baseStats: {hp: 95, atk: 160, def: 120, spa: 95, spd: 103, spe: 97},
 		abilities: {0: "Hegemon's Will"},
 	},
 	golurk: {abilities: {0: 'Iron Fist', 1: 'No Guard', H: 'Self Repair'}},
@@ -77431,14 +77431,14 @@ const CUSTOM_SPECIES_UPDATES: {[id: string]: AnyObject} = {
 	},
 	unfezant: {
 		types: ['Normal', 'Flying'],
-		baseStats: {hp: 90, atk: 40, def: 105, spa: 125, spd: 80, spe: 107},
+		baseStats: {hp: 83, atk: 40, def: 85, spa: 125, spd: 95, spe: 107},
 		abilities: {0: 'Unova Wing', 1: 'Aevian Wing'},
 		otherFormes: ['Unfezant-Rejuv'],
 		formeOrder: ['Unfezant', 'Unfezant-Rejuv'],
 	},
 	unfezantrejuv: {
 		types: ['Rock', 'Fighting'],
-		baseStats: {hp: 90, atk: 125, def: 105, spa: 40, spd: 80, spe: 107},
+		baseStats: {hp: 83, atk: 125, def: 100, spa: 40, spd: 80, spe: 107},
 		abilities: {0: 'Unova Wing', 1: 'Aevian Wing'},
 	},
 	musharna: {
@@ -101207,9 +101207,9 @@ for (const [id, update] of Object.entries({
 		},
 		"baseStats": {
 			"hp": 95,
-			"atk": 165,
+			"atk": 160,
 			"def": 120,
-			"spa": 60,
+			"spa": 95,
 			"spd": 103,
 			"spe": 97,
 		},
@@ -103517,11 +103517,11 @@ for (const [id, update] of Object.entries({
 		},
 		"baseStats": {
 			"hp": 85,
-			"atk": 105,
+			"atk": 110,
 			"def": 75,
 			"spa": 80,
 			"spd": 75,
-			"spe": 75,
+			"spe": 85,
 		},
 		"types": [
 			"Bug",
@@ -104123,24 +104123,25 @@ for (const [id, update] of Object.entries({
 	},
 	"leavanny": {
 		"abilities": {
-			"0": "Spirit Knight",
-			"1": "Chlorophyll",
+			"0": "Flower Veil",
+			"1": "Triage",
 			"H": "Sharpness",
+			"S": "Spirit Knight",
 		},
 		"baseStats": {
-			"hp": 75,
-			"atk": 103,
-			"def": 80,
+			"hp": 80,
+			"atk": 110,
+			"def": 85,
 			"spa": 70,
 			"spd": 80,
-			"spe": 92,
+			"spe": 100,
 		},
 		"types": [
 			"Bug",
 			"Grass",
 		],
 		"passives": [
-			"flowerveil",
+			"chlorophyll",
 		],
 		"replaceAbilities": true,
 	},
@@ -120626,11 +120627,11 @@ for (const [id, update] of Object.entries({
 		},
 		"baseStats": {
 			"hp": 83,
-			"atk": 115,
+			"atk": 40,
 			"def": 85,
-			"spa": 84,
-			"spd": 63,
-			"spe": 95,
+			"spa": 125,
+			"spd": 95,
+			"spe": 107,
 		},
 		"types": [
 			"Normal",
@@ -120648,11 +120649,11 @@ for (const [id, update] of Object.entries({
 		},
 		"baseStats": {
 			"hp": 83,
-			"atk": 120,
+			"atk": 125,
 			"def": 100,
 			"spa": 40,
 			"spd": 80,
-			"spe": 102,
+			"spe": 107,
 		},
 		"types": [
 			"Rock",
@@ -147085,8 +147086,8 @@ Object.assign(CUSTOM_ABILITY_UPDATES, {
 		"name": "Twin Crests",
 		"num": 11486,
 		"gen": 9,
-		"desc": "Sp. Atk uses unboosted Attack, including EVs, IVs and nature, then applies its own stages and modifiers. Eligible single-target contact attacks hit twice. The second hit deals 20% damage, or 30% at half HP or less. No extra secondary effects or retargeting. Does not stack with other extra hits.",
-		"shortDesc": "Sp. Atk copies Attack. Single-target contact moves hit again for 20%, or 30% at half HP or less.",
+		"desc": "Eligible single-target contact attacks hit twice. The second hit deals 20% damage, or 30% at half HP or less. No extra secondary effects or retargeting. Does not stack with other extra hits.",
+		"shortDesc": "Eligible single-target contact moves hit again for 20% damage, or 30% at half HP or less.",
 		"rating": 5,
 		"flags": {},
 		"isNonstandard": null,
@@ -210562,11 +210563,7 @@ const Dex = new class implements ModdedDex {
 			const percent = nature?.plus === id ? 110 : nature?.minus === id ? 90 : 100;
 			return Math.floor(neutral * percent / 100);
 		};
-		const ability = species.isMega ? species.abilities[0] : set.ability || species.abilities[0];
-		const twinCrests = this.getAbilityEffects(toID(ability)).has('twincrests' as ID) ||
-			species.passives.some(id => this.getPassiveAbilityEffects(toID(id)).has('twincrests' as ID));
-		const atk = stat('atk');
-		return this.getAdaptiveCategory(move, {atk, def: stat('def'), spa: twinCrests ? atk : stat('spa')});
+		return this.getAdaptiveCategory(move, {atk: stat('atk'), def: stat('def'), spa: stat('spa')});
 	}
 
 	getAdaptiveCategory(move: Move, stats: Pick<Species['baseStats'], 'atk' | 'def' | 'spa'>): Move['category'] {

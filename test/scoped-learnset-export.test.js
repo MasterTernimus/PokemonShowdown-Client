@@ -4,6 +4,16 @@ const {BattleMoveSearch,DexSearch}=new Function(fs.readFileSync('play.pokemonsho
 const raw=require('../play.pokemonshowdown.com/data/learnsets').BattleLearnsets;
 const pairs=[['politoed','boomburst'],['primarina','boomburst'],['kommoo','shellsmash'],['luxray','extremespeed'],['luxraymega','extremespeed'],['scrafty','swordsdance'],['scraftymega','swordsdance'],['feraligatr','aquastep'],['gardevoirmega','darkvoid'],['froslassmega','bleakwindstorm'],['florgeswhite','magicpowder'],['typhlosionhisui','bitterblade'],['aegislashblade','tachyoncutter'],['gengargmax','spectralthief']];
 describe('Scoped Gen9 movepool removal export and ancestor search',()=>{
+ it('shows both Unfezant builds with their Wing ability', () => {
+  for (const [ability, picks] of [
+   ['Unova Wing', ['razorwind', 'weatherball', 'triattack', 'aircutter']],
+   ['Aevian Wing', ['headsmash', 'accelerock', 'closecombat', 'uturn']],
+  ]) {
+   const search = new BattleMoveSearch('move', 'gen9dragonsden', {species: 'Unfezant', ability, moves: []});
+   const moves = new Set(search.getBaseResults().filter(row => row[0] === 'move').map(row => row[1]));
+   for (const move of picks) assert(moves.has(move), ability + '/' + move);
+  }
+ });
  it('shows the new Empty Library support options only on Gothorita', () => {
   for (const [species, ability] of [['gothorita', 'Magic Guard'], ['gothitelle', 'Frisk']]) {
    const search = new BattleMoveSearch('move', 'gen9dragonsden', {species, ability, moves: []});

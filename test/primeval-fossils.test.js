@@ -100,8 +100,9 @@ describe('Fossil and Mega ability changes', () => {
 			for (const effect of effects) assert(active.has(effect), effect);
 			if (id === 'haxorusmega') {
 				assert(active.has('supremeoverlord'));
-				assert.equal(species.baseStats.atk, 165);
-				assert.equal(species.bst, 640);
+				assert.equal(species.baseStats.atk, 160);
+				assert.equal(species.baseStats.spa, 95);
+				assert.equal(species.bst, 670);
 			}
 		});
 	}
