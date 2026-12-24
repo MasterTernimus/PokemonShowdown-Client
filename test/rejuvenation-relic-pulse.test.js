@@ -35,7 +35,9 @@ describe('Approved event, Relic Armor and Pulse client parity', () => {
             wyrdeer: {limitless: 'H'},
             heatmor: {worldinashes: '1'},
             chandelure: {cursedcollection: 'H'},
-            honchkrow: {finalcut: '0'},
+            honchkrow: {finalcut: '0', colourlessking: 'H'},
+            gardevoir: {lastcolour: '1'}, gardevoirvoid: {lastcolour: '1'}, florges: {lastcolour: '1'}, florgesreborn: {lastcolour: '1'},
+            sylveon: {lastcolour: 'H'}, whimsicott: {lastcolour: 'H'},
             froslass: {frozenpromise: '1', cursedcollection: 'H'},
         };
         for (const id of Object.keys(BattlePokedex)) {

@@ -2130,7 +2130,20 @@ function courtBadge(state: Record<string, string>, field = '') {
 	const live = String(state.live || '').split(',');
 	const n = Math.max(0, Math.min(4, Math.floor(Number(state.points) || 0)));
 	const sword = state.sword === 'Masayume' ? 'Masayume' : 'Murasame';
-	const loyalty = live.includes('king') && live.some(r => r !== 'king');
+	const loyalty = live.includes('king') && live.some(r => r !== 'king' && r !== 'captive');
+	if (state.role === 'captive') {
+		const extra = Number(state.mercy) || 0;
+		const final = state.final === '1';
+		const title = final ? 'Final Mercy' : 'Last Colour';
+		const details = ['Wind attacks bypass screens and Substitute.'];
+		if (live.includes('king')) details.push('Heal 1/16 each turn. Severing Gale has 100 power against marks. ' +
+			'Wind hits lower a marked foe’s stronger offense once per turn.');
+		if (loyalty) details.push('Loyalty ' + n + '/4. Leaves Purge for allies.');
+		if (state.shield === '1') details.push('The next hit against the Court deals 25% less damage.');
+		if (extra) details.push('Next damaging wind gains ' + extra + '% power' +
+			(final ? ' and ignores defensive boosts.' : '.'));
+		return pressureBadge('shadow', '✦', title + (extra ? ' +' + extra + '%' : ''), details.join(' '), !!extra);
+	}
 	const shield = state.shield === '1';
 	if (state.last === '1') {
 		return pressureBadge('shadow', '♛', 'Last King',

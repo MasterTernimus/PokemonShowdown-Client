@@ -128,7 +128,7 @@ describe('Teambuilder Mega move hints', () => {
 			assert.equal(Dex.getStoneMoveOptions(set).length, 0);
 			set.item = species.startsWith('Gallade') ? 'Galladite' : 'Gardevoirite';
 			const options = Array.from(Dex.getStoneMoveOptions(set), option => option.move.id);
-			assert.deepEqual(options, species.startsWith('Gallade') ? ['saberparry'] : ['guardsong', 'veilslash', 'voidvolley', 'thinicebreaker']);
+			assert.deepEqual(options, species.startsWith('Gallade') ? ['saberparry'] : ['guardsong', 'veilslash', 'voidvolley', 'severinggale']);
 			assert.deepEqual(set.moves, ['Protect']);
 		}
 	});

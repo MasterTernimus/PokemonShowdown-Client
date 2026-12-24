@@ -7,7 +7,7 @@ describe('Pressure and performer previews', () => {
 		['Flareon', 'Furnace Heart', 'Flamethrower', 'Furnace Jet', 'Physical'],
 		['Xatu', 'Predestined End', 'Future Sight', 'Written Fate', 'Special'],
 		['Clawitzer', 'Maximum Output', 'Focus Blast', 'Granite Blast', 'Special'],
-		...['Xatu', 'Sigilyph', 'Gardevoir', 'Gardevoir-Void', 'Starmie', 'Noctowl', 'Drifblim'].map(species =>
+		...['Xatu', 'Sigilyph', 'Starmie', 'Noctowl', 'Drifblim'].map(species =>
 			[species, 'Sky Fold', 'Psychic', 'Thin Ice Breaker', 'Special']),
 		['Raichu', 'Thunder God', 'Thunder Punch', 'Lightning Rend', 'Physical'],
 		['Toxtricity', 'Thunder God', 'Thunder Punch', 'Lightning Rend', 'Physical'],
@@ -27,10 +27,10 @@ describe('Pressure and performer previews', () => {
 			assert.equal(Dex.getStoneMoveOptions(set).filter(row => row.move.id === 'graniteblast').length, 1);
 		}
 	});
-	it('lists Thin Ice Breaker once alongside Gardevoirite signatures even when Sky Fold is selected', () => {
-		const set = {species: 'Gardevoir', ability: 'Sky Fold', item: 'Gardevoirite'};
+	it('lists Severing Gale once alongside Gardevoirite signatures with Last Colour', () => {
+		const set = {species: 'Gardevoir', ability: 'Last Colour', item: 'Gardevoirite'};
 		const rows = Array.from(Dex.getStoneMoveOptions(set), option => option.move.id);
-		assert.deepEqual(rows, ['guardsong', 'veilslash', 'voidvolley', 'thinicebreaker']);
+		assert.deepEqual(rows, ['guardsong', 'veilslash', 'voidvolley', 'severinggale']);
 	});
 	it('keeps both Clawitzerite upgrades available', () => {
 		const set = {species: 'Clawitzer', ability: 'Maximum Output', item: 'Clawitzerite'};

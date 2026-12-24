@@ -62,6 +62,11 @@ describe('Partner Pressure previews and badges', () => {
 			assert.equal(tag().match(/<button/g).length, 1);
 			assert.match(tag(), /Loyalty 2\/4.*reduces damage by 20%.*status and hail.*1\/16.*Prankster/);
 			const state = p.volatiles.colourlesscourt[1];
+			Object.assign(state, {role: 'captive', mercy: '70', final: '1'});
+			assert.match(tag(), /Final Mercy \+70%.*ignores defensive boosts/);
+			assert.equal(tag().match(/<button/g).length, 1);
+			delete state.mercy;
+			delete state.final;
 			for (const [role, description] of Object.entries({
 				king: /ally must hit/, ice: /inflict frostbite/, azure: /both swords/, shadow: /disable/, attendant: /1\/4/,
 			})) {

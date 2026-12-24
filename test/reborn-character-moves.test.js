@@ -30,6 +30,15 @@ describe('Reborn character move presentation', () => {
 			assert.equal(preview.move.type, type);
 		}
 	});
+	it('previews both categories for Last Colour while keeping the wind flag', () => {
+		const set = {species: 'Whimsicott', ability: 'Last Colour'};
+		const preview = spread => Dex.getMegaMovePreviews('Fairy Wind', {...set, ...spread})[0].move;
+		const special = preview({});
+		assert.equal(special.id, 'severinggale');
+		assert.equal(special.category, 'Special');
+		assert(special.flags.adaptivecategory && special.flags.wind);
+		assert.equal(preview({evs: {atk: 252}, ivs: {spa: 0}, nature: 'Adamant'}).category, 'Physical');
+	});
 	it('shows Shadow Passage for Crobat and Decidueye and keeps Leech Life unchanged', () => {
 		for (const species of ['Crobat', 'Crobat-Alt', 'Decidueye', 'Decidueye-Alt']) {
 			const set = {species, ability: 'Shadow Retainer'};

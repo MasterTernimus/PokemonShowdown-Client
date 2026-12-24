@@ -353,7 +353,7 @@ const teamFamilies = new Map([
 	['colourlesscourt', {
 		name: 'Colourless Court',
 		abilities: new Set(['colourlessking', 'azureflash', 'shadowretainer', 'loyalattendant',
-			'uncheckedassault', 'mourningsnow', 'frozenpromise', 'auroradomain']),
+			'uncheckedassault', 'mourningsnow', 'frozenpromise', 'auroradomain', 'lastcolour', 'argentdevotion', 'voidvoice']),
 	}],
 	['shatteredstardom', {
 		name: 'Shattered Stardom', abilities: new Set(['perfectidol', 'finalcut']),

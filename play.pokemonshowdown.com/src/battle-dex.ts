@@ -97525,7 +97525,7 @@ for (const [id, update] of Object.entries({
 	"florges": {
 		"abilities": {
 			"0": "Reborn Flower",
-			"1": "Sworn Duty",
+			"1": "Last Colour",
 			"H": "Symbiosis",
 		},
 		"baseStats": {
@@ -97547,7 +97547,7 @@ for (const [id, update] of Object.entries({
 	"florgesreborn": {
 		"abilities": {
 			"0": "Reborn Flower",
-			"1": "Sworn Duty",
+			"1": "Last Colour",
 			"H": "Symbiosis",
 		},
 		"baseStats": {
@@ -98489,7 +98489,7 @@ for (const [id, update] of Object.entries({
 	"gardevoir": {
 		"abilities": {
 			"0": "Trace",
-			"1": "Sky Fold",
+			"1": "Last Colour",
 			"H": "Void Veil",
 		},
 		"baseStats": {
@@ -101553,9 +101553,8 @@ for (const [id, update] of Object.entries({
 		"abilities": {
 			"0": "Final Cut",
 			"1": "Void Command",
-			"H": "Insomnia",
+			"H": "Colourless King",
 			"S": "Witchbeast Tamer",
-			"E": "Colourless King",
 		},
 		"baseStats": {
 			"hp": 100,
@@ -118418,7 +118417,7 @@ for (const [id, update] of Object.entries({
 		"abilities": {
 			"0": "Competitive",
 			"1": "Soothing Presence",
-			"H": "Natural Cure",
+			"H": "Last Colour",
 		},
 		"baseStats": {
 			"hp": 95,
@@ -122425,7 +122424,7 @@ for (const [id, update] of Object.entries({
 		"abilities": {
 			"0": "Prankster",
 			"1": "Wind Power",
-			"H": "Chlorophyll",
+			"H": "Last Colour",
 		},
 		"baseStats": {
 			"hp": 60,
@@ -129034,7 +129033,7 @@ const CUSTOM_ABILITY_DISPLAY_COMPONENTS: {[id: string]: string[]} = {
 	"armorize": [],
 	"argentdevotion": [
 		"spiritknight",
-		"skyfold",
+		"lastcolour",
 	],
 	"ironfist": [],
 	"justified": [],
@@ -131278,6 +131277,7 @@ const CUSTOM_ABILITY_DISPLAY_COMPONENTS: {[id: string]: string[]} = {
 		"sniper",
 		"longreach",
 	],
+	"lastcolour": [],
 	"colourlessking": [
 		"frisk",
 	],
@@ -133734,8 +133734,8 @@ Object.assign(CUSTOM_ABILITY_UPDATES, {
 		"name": "Argent Devotion",
 		"num": 10199,
 		"gen": 9,
-		"desc": "Includes Inner Focus. Once per entry, damaging a foe with a slicing move guards through the following turn. The next physical contact hit from a foe deals 30% less damage. Through the following turn, the next Veil Slash against that attacker ignores positive defensive stages. Mega Evolution puts Slash in the fourth move slot. Sky Fold: Includes Wind Power. The first single-target non-contact opposing attack deals 40% less damage. The next attack ignores screens and positive defensive stages. After two turns, a Flying or Psychic hit restores the guard. Psychic becomes Thin Ice Breaker, using the lower defense and breaking screens at 110 power instead of 90 when empowered. Spirit Knight: Inner Focus. Slicing attacks gain 20% power. Spirit Harmony adds two spirits for the first damaging attack against a foe and each change of attack type. Repeats and switches keep progress. At two, heal 1/16 HP. At four, clear Attack and Sp. Atk drops. At six, Rainbow Sword empowers the next successful slice. It gains 50% power instead, ignores positive defensive stages and uses the best type among its own and the last two charged types, keeping original STAB. Then the cycle resets.",
-		"shortDesc": "Spirit Knight + Sky Fold. First slicing hit readies a 30% contact parry and Veil Slash riposte.",
+		"desc": "Includes Inner Focus. Once per entry, damaging a foe with a slicing move guards through the following turn. The next physical contact hit from a foe deals 30% less damage. Through the following turn, the next Veil Slash against that attacker ignores positive defensive stages. Mega Evolution puts Slash in the fourth move slot. Spirit Knight: Inner Focus. Slicing attacks gain 20% power. Spirit Harmony adds two spirits for the first damaging attack against a foe and each change of attack type. Repeats and switches keep progress. At two, heal 1/16 HP. At four, clear Attack and Sp. Atk drops. At six, Rainbow Sword empowers the next successful slice. It gains 50% power instead, ignores positive defensive stages and uses the best type among its own and the last two charged types, keeping original STAB. Then the cycle resets. Last Colour: Fairy Wind becomes Severing Gale. Damaging winds bypass screens and Substitute. After an ally faints, the next wind hit gains 30% power. This does not stack. With a living King, heal 1/16 HP each turn. Once per turn, a wind hit on a marked foe lowers its higher offense by 1. When the last King falls, that wind hit also ignores defensive boosts and gains 10% power per remaining Loyalty. Optional Court member. Does not spend Purge or fill a required role.",
+		"shortDesc": "Spirit Knight + Last Colour. First slicing hit readies a 30% contact parry and Veil Slash riposte.",
 		"rating": 4.5,
 		"flags": {
 			"breakable": 1,
@@ -139453,6 +139453,16 @@ Object.assign(CUSTOM_ABILITY_UPDATES, {
 		"gen": 9,
 		"desc": "Swarm. Once per entry after surviving a whole opposing attack that deals HP damage, creates a free Substitute with floor(max HP/4) HP if at half HP or below. An existing Substitute preserves the allowance.",
 		"shortDesc": "Swarm; once/entry, surviving a hit at half HP creates a free Substitute.",
+		"rating": 4,
+		"flags": {},
+		"isNonstandard": null,
+	},
+	"lastcolour": {
+		"name": "Last Colour",
+		"num": 34405,
+		"gen": 9,
+		"desc": "Fairy Wind becomes Severing Gale. Damaging winds bypass screens and Substitute. After an ally faints, the next wind hit gains 30% power. This does not stack. With a living King, heal 1/16 HP each turn. Once per turn, a wind hit on a marked foe lowers its higher offense by 1. When the last King falls, that wind hit also ignores defensive boosts and gains 10% power per remaining Loyalty. Optional Court member. Does not spend Purge or fill a required role.",
+		"shortDesc": "Wind attacks pierce screens and Substitute. After an ally falls, the next gains 30% power.",
 		"rating": 4,
 		"flags": {},
 		"isNonstandard": null,
@@ -147552,8 +147562,8 @@ Object.assign(CUSTOM_ABILITY_UPDATES, {
 		"name": "Void Voice",
 		"num": 10113,
 		"gen": 9,
-		"desc": "Blocks opposing priority moves aimed at the holder or its allies. Damaging moves deal 1.5× damage on Fairy Tale or on Chessboard unless the holder is the Queen. Void Veil grants Levitate and Telepathy, doubles Speed in Psychic Terrain or Psychic Aura, and allows beneficial field effects while airborne. Gravity does not ground the holder or disable its airborne moves. Devotion Pressure: Fairy or Psychic attacks build once per foe damaged per move. Switching banks progress. The first heals 1/16 HP. After two charges the next qualifying hit releases the effect. Heal the user and active allies by 1/8 max HP and set Safeguard for 3 turns.",
-		"shortDesc": "Queenly Majesty + Void Veil. Devotion heals allies and sets Safeguard.",
+		"desc": "Queenly Majesty + Void Veil. Deals 1.5x damage on Fairy Tale and on Chess Board unless the Queen. Devotion charges per foe hit by Fairy or Psychic attacks. First hit heals 1/16 HP. After two charges, the next hit heals active allies and the user by 1/8 and sets Safeguard for three turns. Switching saves charges. Last Colour: Fairy Wind becomes Severing Gale. Damaging winds bypass screens and Substitute. After an ally faints, the next wind hit gains 30% power. This does not stack. With a living King, heal 1/16 HP each turn. Once per turn, a wind hit on a marked foe lowers its higher offense by 1. When the last King falls, that wind hit also ignores defensive boosts and gains 10% power per remaining Loyalty. Optional Court member. Does not spend Purge or fill a required role.",
+		"shortDesc": "Void Veil + priority protection + Last Colour. Fairy and Psychic hits build Devotion.",
 		"rating": 5,
 		"flags": {
 			"breakable": 1,
@@ -171582,6 +171592,28 @@ Object.assign(CUSTOM_MOVE_UPDATES, {
 		"shortDesc": "Uses higher Atk/SpA; halves defense; user faints.",
 		"hasSheerForceBoost": false,
 	},
+	"severinggale": {
+		"name": "Severing Gale",
+		"num": 34406,
+		"type": "Fairy",
+		"category": "Special",
+		"basePower": 80,
+		"accuracy": 100,
+		"critRatio": 1,
+		"pp": 30,
+		"priority": 0,
+		"target": "normal",
+		"flags": {
+			"protect": 1,
+			"mirror": 1,
+			"metronome": 1,
+			"wind": 1,
+			"adaptivecategory": 1,
+		},
+		"desc": "",
+		"shortDesc": "Adaptive wind attack. 100 power against a foe marked by the King.",
+		"hasSheerForceBoost": false,
+	},
 	"shadowball": {
 		"name": "Shadow Ball",
 		"num": 247,
@@ -179126,7 +179158,7 @@ Object.assign(CUSTOM_ABILITY_COMPONENT_OVERRIDES, {
 	"arenatrap": [],
 	"argentdevotion": [
 		"spiritknight",
-		"skyfold",
+		"lastcolour",
 	],
 	"armoredshell": [
 		"heatproof",
@@ -180369,6 +180401,7 @@ Object.assign(CUSTOM_ABILITY_COMPONENT_OVERRIDES, {
 	"lastbrood": [
 		"swarm",
 	],
+	"lastcolour": [],
 	"lastfirework": [],
 	"lastingpromise": [
 		"friendguard",
@@ -182103,6 +182136,7 @@ Object.assign(CUSTOM_ABILITY_COMPONENT_OVERRIDES, {
 		"queenlymajesty",
 		"voidveil",
 		"telepathy",
+		"lastcolour",
 	],
 	"voidwrath": [
 		"moldbreaker",
@@ -182445,7 +182479,7 @@ const SERVER_ABILITY_COMPONENTS: {[id: string]: readonly string[]} = {
 	"arenatrap": [],
 	"argentdevotion": [
 		"spiritknight",
-		"skyfold",
+		"lastcolour",
 	],
 	"armoredshell": [
 		"heatproof",
@@ -183688,6 +183722,7 @@ const SERVER_ABILITY_COMPONENTS: {[id: string]: readonly string[]} = {
 	"lastbrood": [
 		"swarm",
 	],
+	"lastcolour": [],
 	"lastfirework": [],
 	"lastingpromise": [
 		"friendguard",
@@ -185422,6 +185457,7 @@ const SERVER_ABILITY_COMPONENTS: {[id: string]: readonly string[]} = {
 		"queenlymajesty",
 		"voidveil",
 		"telepathy",
+		"lastcolour",
 	],
 	"voidwrath": [
 		"moldbreaker",
@@ -207461,16 +207497,6 @@ const STANCE_MOVE_ROUTES: Record<string, {ability: string, base: string, move: s
 		"base": "psychic",
 		"move": "thinicebreaker",
 	},
-	"gardevoir": {
-		"ability": "skyfold",
-		"base": "psychic",
-		"move": "thinicebreaker",
-	},
-	"gardevoirvoid": {
-		"ability": "skyfold",
-		"base": "psychic",
-		"move": "thinicebreaker",
-	},
 	"drifblim": {
 		"ability": "skyfold",
 		"base": "psychic",
@@ -207975,6 +208001,51 @@ const STANCE_MOVE_ROUTES: Record<string, {ability: string, base: string, move: s
 		"ability": "crimsonscorpion",
 		"base": "pinmissile",
 		"move": "hellssnipe",
+	},
+	"gardevoir:lastcolour": {
+		"ability": "lastcolour",
+		"base": "fairywind",
+		"move": "severinggale",
+	},
+	"gardevoirvoid:lastcolour": {
+		"ability": "lastcolour",
+		"base": "fairywind",
+		"move": "severinggale",
+	},
+	"whimsicott:lastcolour": {
+		"ability": "lastcolour",
+		"base": "fairywind",
+		"move": "severinggale",
+	},
+	"florges:lastcolour": {
+		"ability": "lastcolour",
+		"base": "fairywind",
+		"move": "severinggale",
+	},
+	"florgesreborn:lastcolour": {
+		"ability": "lastcolour",
+		"base": "fairywind",
+		"move": "severinggale",
+	},
+	"sylveon:lastcolour": {
+		"ability": "lastcolour",
+		"base": "fairywind",
+		"move": "severinggale",
+	},
+	"gardevoirmega:voidvoice": {
+		"ability": "voidvoice",
+		"base": "fairywind",
+		"move": "severinggale",
+	},
+	"gardevoirmegaalt:voidvoice": {
+		"ability": "voidvoice",
+		"base": "fairywind",
+		"move": "severinggale",
+	},
+	"gardevoirmegaz:argentdevotion": {
+		"ability": "argentdevotion",
+		"base": "fairywind",
+		"move": "severinggale",
 	},
 	"tyrantrum:colourlessking": {
 		"ability": "colourlessking",
@@ -209842,9 +209913,8 @@ const Dex = new class implements ModdedDex {
 		hypervoice: {gardevoirmega: 'guardsong', gardevoirmegaalt: 'guardsong'},
 		slash: {gardevoirmegaz: 'veilslash'},
 		swift: {gardevoirvoidmega: 'voidvolley'},
-		psychic: {
-			gardevoirmega: 'thinicebreaker', gardevoirmegaalt: 'thinicebreaker',
-			gardevoirmegaz: 'thinicebreaker', gardevoirvoidmega: 'thinicebreaker',
+		fairywind: {
+			gardevoirmega: 'severinggale', gardevoirmegaalt: 'severinggale', gardevoirmegaz: 'severinggale',
 		},
 		airslash: {pidgeotmega: 'galeslice'},
 		bulletpunch: {scizormega: 'pincerjab'},

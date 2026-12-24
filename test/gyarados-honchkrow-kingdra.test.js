@@ -6,9 +6,8 @@ describe('Gyarados Honchkrow and Kingdra local approved changes',()=>{
  it('Honchkrow keeps Moxie and has Final Cut by default',()=>{const s=Dex.species.get('honchkrow');assert.deepEqual(s.passives,['moxie']);assert.deepEqual(s.abilities,{
    0: 'Final Cut',
    1: 'Void Command',
-   H: 'Insomnia',
+   H: 'Colourless King',
    S: 'Witchbeast Tamer',
-   E: 'Colourless King',
  });});
  for(const[id,passives]of [['gyaradosmega',['shipwreck']],['gyaradosaevian',['ashenwake']],['gyaradosaevianmega',['afterglow']],['murkrow',['infiltrator']]])it(id+' remains unchanged',()=>assert.deepEqual(Dex.species.get(id).passives,passives));
  it('Kingdra displays 565 BST with Damp and Swift Swim passive',()=>{const s=Dex.species.get('kingdra');assert.deepEqual(s.baseStats,{hp:85,atk:105,def:90,spa:105,spd:90,spe:90});assert.equal(s.bst,565);assert.deepEqual(s.abilities,{0:'Damp',1:'Abyss Sniper',H:'Storm Drain'});assert.deepEqual(s.passives,['swiftswim']);});
