@@ -1,9 +1,10 @@
 {
-	"sourceHead": "680fd5ad2bcf1dc7a9e91a8e17c97cfb5f1263aa",
+	"sourceHead": "703987c5e39aa463b1138021a419cda6e2ed7fb2",
 	"base": "7051fabd7b6f5b94ae0bac29ca056c4ad0597298",
-	"builtSourceFingerprint": "1286f4cc83ff6124f6568e34b2eeb2786e8055b51558b2b48f88ee639daed2bc",
-	"sourceDataSHA256": "e2e1ea9f85f433f56dcb881123273f4ef09e26b51d274bb6898244376f6de45c",
+	"builtSourceFingerprint": "c277e482ef2f9d3a6b39cfcfbe4ba44ed6935a0de0cd223cda031f6806c523a4",
+	"sourceDataSHA256": "d079c40abb236ec3a93d730efc16b2094ae6bdd159055393c2ffc30ef6bc4410",
 	"files": [
+		"data/learnsets.ts",
 		"data/moves.ts",
 		"data/pokedex.ts",
 		"data/species-passives.ts",
