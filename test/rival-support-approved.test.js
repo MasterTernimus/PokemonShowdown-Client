@@ -42,3 +42,24 @@ describe('Twin Crests battle stats',()=>{
   try{const p=b.p1.active[0],own={speciesForme:'Haxorus',ability:'No Ability',baseAbility:'No Ability',passives:['twincrests'],item:'',hp:331,maxhp:331,level:100,status:'',stats:{atk:330,def:216,spa:136,spd:218,spe:230}};p.boosts.atk=2;p.boosts.spa=-1;p.volatiles.gastroacid=['gastroacid'];const stats=new BattleTooltips(b).calculateModifiedStats(p,own);assert.equal(stats.spa,90);assert.equal(own.stats.spa,136);}finally{b.destroy();}
  });
 });
+
+it('displays passive Chlorophyll once alongside Swarm for Leavanny', () => {
+ const battle = new Battle({debug:true,log:['|init|battle','|gen|9','|gametype|singles',
+  '|switch|p1a: Leavanny|Leavanny, L100|100/100','|switch|p2a: Mew|Mew, L100|100/100']});
+ try {
+  const p = battle.p1.active[0], species = Dex.species.get('Leavanny');
+  assert.deepEqual(species.passives, ['swarm', 'chlorophyll']);
+  assert.deepEqual(species.abilities, {0:'Spirit Knight',1:'Triage',H:'Sharpness'});
+  const own = {speciesForme:'Leavanny', ability:'Triage', baseAbility:'Triage',
+   passives:species.passives, item:'', hp:301, maxhp:301, level:100, status:'',
+   stats:{atk:256,def:206,spa:176,spd:196,spe:236}};
+  const speed = () => new BattleTooltips(battle).calculateModifiedStats(p,own).spe;
+  assert.equal(speed(),236);
+  battle.weather='sunnyday';
+  assert.equal(speed(),472);
+  battle.pseudoWeather=[['Flower Garden 4',0,0]];
+  assert.equal(speed(),472);
+  battle.weather='';
+  assert.equal(speed(),472);
+ } finally { battle.destroy(); }
+});

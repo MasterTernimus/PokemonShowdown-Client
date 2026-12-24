@@ -1769,9 +1769,6 @@ class BattleTooltips {
 			}
 			if (item !== 'utilityumbrella') {
 				if (weather === 'sunnyday' || weather === 'desolateland') {
-					if (ability === 'chlorophyll') {
-						speedModifiers.push(2);
-					}
 					if (ability === 'solarpower' && !this.battle.pseudoWeather.some(([field]) => this.battle.getTerrainId(field) === 'coldeclipseterrain')) {
 						stats.atk = Math.floor(stats.atk * 1.5);
 						stats.spa = Math.floor(stats.spa * 1.5);
@@ -1783,9 +1780,10 @@ class BattleTooltips {
 			}
 		}
 		if (this.swiftSwimSpeedBoost(ability, weather, item)) speedModifiers.push(2);
-		if (ability === 'chlorophyll' && (this.battle.hasPseudoWeather('Flower Garden 4') ||
-			this.battle.hasPseudoWeather('Flower Garden 5')) &&
-			!(item !== 'utilityumbrella' && ['sunnyday', 'desolateland'].includes(weather))) speedModifiers.push(2);
+		if (passiveStats.tryAbility('Chlorophyll') && (
+			(item !== 'utilityumbrella' && ['sunnyday', 'desolateland'].includes(weather)) ||
+			this.battle.hasPseudoWeather('Flower Garden 4') || this.battle.hasPseudoWeather('Flower Garden 5')
+		)) speedModifiers.push(2);
 		// Evaluate the recipient's weather: a partner's personal sunlight does not spread.
 		if ((item !== 'utilityumbrella' && ['sunnyday', 'desolateland'].includes(weather)) ||
 			[1, 2, 3, 4, 5].some(stage => this.battle.hasPseudoWeather(`Flower Garden ${stage}`))) {

@@ -104123,10 +104123,9 @@ for (const [id, update] of Object.entries({
 	},
 	"leavanny": {
 		"abilities": {
-			"0": "Flower Veil",
+			"0": "Spirit Knight",
 			"1": "Triage",
 			"H": "Sharpness",
-			"S": "Spirit Knight",
 		},
 		"baseStats": {
 			"hp": 80,
@@ -104141,6 +104140,7 @@ for (const [id, update] of Object.entries({
 			"Grass",
 		],
 		"passives": [
+			"swarm",
 			"chlorophyll",
 		],
 		"replaceAbilities": true,

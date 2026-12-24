@@ -1,8 +1,8 @@
 {
-	"sourceHead": "78ae11b5213d2c035bf562b6dd1f456ab4db0212",
+	"sourceHead": "9a6e401a2d30c7bd6b60b563bf73a82ef56bfd83",
 	"base": "7051fabd7b6f5b94ae0bac29ca056c4ad0597298",
-	"builtSourceFingerprint": "ee9921f5e656d752cc70c01edb07ecd977f4ebb732d517580cd8b21b0353a3ec",
-	"sourceDataSHA256": "85aa4f91919cb69d885e11a89c96aad04007029a0f1dd2788676417e9621ae03",
+	"builtSourceFingerprint": "01ae90857f9c24a2f5b156f820467057c9ecdd0eb5f39a1ba638d54aa5d13cbc",
+	"sourceDataSHA256": "caacac0a341001c800b9b2d8dd2f57dbb3a2e92b725b303827f0da20821f9d4a",
 	"files": [
 		"data/abilities.ts",
 		"data/ability-components.ts",
@@ -19175,10 +19175,9 @@
 			},
 			"leavanny": {
 				"abilities": {
-					"0": "Flower Veil",
+					"0": "Spirit Knight",
 					"1": "Triage",
-					"H": "Sharpness",
-					"S": "Spirit Knight"
+					"H": "Sharpness"
 				},
 				"baseStats": {
 					"hp": 80,
@@ -19193,6 +19192,7 @@
 					"Grass"
 				],
 				"passives": [
+					"swarm",
 					"chlorophyll"
 				],
 				"replaceAbilities": true
