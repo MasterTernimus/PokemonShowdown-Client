@@ -6,8 +6,7 @@ describe("Conqueror's Will client parity", () => {
   assert.deepEqual(Dex.species.get('kingambit').abilities, {
     0: 'Defiant',
     1: "Conqueror's Will",
-    H: 'Inner Focus',
-    S: 'Colourless King',
+    H: 'Colourless King',
   });
   assert.deepEqual(Dex.species.get('kingambit').passives, ['supremeoverlord']);
   assert.deepEqual([...Dex.getAbilityEffects('conquerorswill')].sort(), ['conquerorswill','unnerve']);

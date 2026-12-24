@@ -103080,8 +103080,7 @@ for (const [id, update] of Object.entries({
 		"abilities": {
 			"0": "Defiant",
 			"1": "Conqueror's Will",
-			"H": "Inner Focus",
-			"S": "Colourless King",
+			"H": "Colourless King",
 		},
 		"baseStats": {
 			"hp": 105,
@@ -122379,7 +122378,7 @@ for (const [id, update] of Object.entries({
 	},
 	"weezing": {
 		"abilities": {
-			"0": "Elevate",
+			"0": "Sticky Hold",
 			"1": "Neutralizing Gas",
 			"H": "Flare Boost",
 		},
@@ -122401,7 +122400,7 @@ for (const [id, update] of Object.entries({
 	},
 	"weezinggalar": {
 		"abilities": {
-			"0": "Elevate",
+			"0": "Sticky Hold",
 			"1": "Neutralizing Gas",
 			"H": "Misty Surge",
 		},
@@ -132523,7 +132522,7 @@ const CUSTOM_SHARED_PASSIVE_DESCRIPTIONS: {[id: string]: {passive: string; desc:
 	},
 	"smolderingshroud": {
 		"passive": "whitesmoke",
-		"desc": "The first foe-caused stat-drop event prevented each entry raises Special Attack by 1. Shares White Smoke protection and Volcanic/Dragon's Den entry boosts with its passive without doubling them.",
+		"desc": "Once per entry, the first opposing stat drop prevented raises Sp. Atk by 1. Field entry boosts apply once.",
 		"shortDesc": "First blocked opposing stat drop each entry raises Sp. Atk by 1.",
 	},
 	"silksights": {
@@ -132663,7 +132662,7 @@ const CUSTOM_SHARED_PASSIVE_DESCRIPTIONS: {[id: string]: {passive: string; desc:
 	},
 	"sacrededge": {
 		"passive": "sharpness",
-		"desc": "Divine Favor and Dual Wield. Entry heals adjacent allies by 1/4 HP or 1/3 on Fairy Tale. Sharpness supplies the slicing multiplier.",
+		"desc": "Divine Favor and Dual Wield. Entry heals adjacent allies by 1/4 HP or 1/3 on Fairy Tale.",
 		"shortDesc": "Divine Favor + Dual Wield. Heals adjacent allies on entry.",
 	},
 	"neurotoxin": {
@@ -132724,7 +132723,7 @@ const CUSTOM_SHARED_PASSIVE_DESCRIPTIONS: {[id: string]: {passive: string; desc:
 	"windchime": {
 		"passive": "levitate",
 		"shortDesc": "Armorize. Sound or Steel hits charge a free Heal Bell.",
-		"desc": "Eligible Normal moves become Steel with 1.2x power, or 1.5x on Factory, Short-Circuit, Fairy Tale, Dragon's Den, Starlight Arena, New World and Holy Field. Levitate grants Ground immunity unless grounded. Peal Pressure: Sound or Steel attacks build once per foe damaged per move. Switching banks progress. The first heals 1/16 HP. After two charges the next qualifying hit releases the effect. Ring Heal Bell to cure party status, set Safeguard and heal 1/8 HP (1/4 if the user is cured).",
+		"desc": "Eligible Normal moves become Steel with 1.2x power, or 1.5x on Factory, Short-Circuit, Fairy Tale, Dragon's Den, Starlight Arena, New World and Holy Field. Peal Pressure: Sound or Steel attacks build once per foe damaged per move. Switching banks progress. The first heals 1/16 HP. After two charges the next qualifying hit releases the effect. Ring Heal Bell to cure party status, set Safeguard and heal 1/8 HP (1/4 if the user is cured).",
 	},
 	"astralengine": {
 		"passive": "levitate",
@@ -132888,8 +132887,8 @@ const CUSTOM_SHARED_PASSIVE_DESCRIPTIONS: {[id: string]: {passive: string; desc:
 	},
 	"warship": {
 		"passive": "strongjaw",
-		"shortDesc": "Swift Swim + Solid Rock + Strong Jaw.",
-		"desc": "Doubles Speed in rain or on Water Surface, Murkwater Surface, Underwater and Midnight Zone. Takes 10% less attack damage, or 32.5% less from super-effective attacks. Biting moves have 1.5x power.",
+		"shortDesc": "Swift Swim + Solid Rock.",
+		"desc": "Doubles Speed in rain or on Water Surface, Murkwater Surface, Underwater and Midnight Zone. Takes 10% less attack damage, or 32.5% less from super-effective attacks.",
 	},
 	"furnaceengine": {
 		"passive": "flamebody",
@@ -132965,6 +132964,16 @@ const CUSTOM_SHARED_PASSIVE_DESCRIPTIONS: {[id: string]: {passive: string; desc:
 		"passive": "rivalmalice",
 		"desc": "Whiplash, Venam’s Strike and Bloodstained Smile. Poison Fang becomes Drake Fang. Drake Fang has 85 power, 30% bad poison and 10% flinch. It gets Venam’s Strike’s Steel matchup, drain and Heal Block. Fallen Smile shares 6 Obsession across different roles. Great Fire gives the group +20% damage for 4 turns.",
 		"shortDesc": "Whiplash, Venam’s Strike and Bloodstained Smile. Poison Fang becomes Drake Fang.",
+	},
+	"supremeoverlord": {
+		"passive": "innerfocus",
+		"shortDesc": "+10% power per fallen ally (max 50%). At 2, gain Infiltrator. At 5, gain both offenses and block indirect damage.",
+		"desc": "Gain 10% move power per fallen ally, up to 50%. In Free-for-All, each faint counts twice. At 2, gain Infiltrator. At 4, flinch protection already applies from the passive. At 5, block indirect damage and raise Attack and Sp. Atk by 1 once.",
+	},
+	"aevianking": {
+		"passive": "zen",
+		"shortDesc": "Turns Politoed into Politoed-Rejuv. Guardian Presence protects and powers up allies.",
+		"desc": "Transforms into Politoed-Rejuv on entry, keeping sound and Water protection. Allies take 25% less attack damage and their moves gain 30% power, or 50% on Haunted, Bewitched Woods, Holy and Psychic fields.",
 	},
 };
 // END SERVER WORKING SYNC PASSIVE COMPONENT EXCLUSIONS
@@ -206097,7 +206106,7 @@ const ABILITY_GUIDES: Record<string, {summary: string, points?: string[]}> = {
 		"summary": "Adapts to a weakness. Fire and Poison hits build Fever. Fire punishes poisoned foes.",
 		"points": [
 			"Survive a super-effective attack to heal ¼ HP and halve later damage of that type until switching.",
-			"After two charges, Fever badly poisons a healthy foe. Against a poisoned foe it blocks healing and restores ⅙ HP.",
+			"After two charges, Fever badly poisons a healthy foe. Against a poisoned foe it blocks healing and restores ⅛ HP.",
 		],
 	},
 	"goldentalons": {
@@ -206111,7 +206120,7 @@ const ABILITY_GUIDES: Record<string, {summary: string, points?: string[]}> = {
 		"summary": "Takes 25% less on the first hit. Ice and Fairy attacks build Glaciation.",
 		"points": [
 			"Ice and Fairy attacks have at least a 20% frostbite chance. Each foe hit gives a charge. Frostbite adds one extra per turn.",
-			"At three charges, summon snow once per battle. For 3 turns, Ice attacks gain 25% power and special hits deal 20% less to you.",
+			"At three charges, summon hail once per battle. For 3 turns, Ice attacks gain 25% power and special hits deal 20% less to you.",
 		],
 	},
 	"spiritknight": {
@@ -208762,14 +208771,32 @@ const Dex = new class implements ModdedDex {
 		const scoped = CUSTOM_SHARED_PASSIVE_DESCRIPTIONS[ability.id];
 		if (ability.id === 'stormsovereign' && toID(species) !== 'pidgeotmega') return ability;
 		const guide = this.getAbilityGuide(ability);
-		if (guide) {
-			// Keep species-specific exclusions. Corrosive Burn's older override omits Fever and Mutable Flesh.
-			const desc = scoped && passives.includes(scoped.passive) && ability.id !== 'corrosiveburn' ?
-				scoped.desc : ability.desc;
-			return {...ability, shortDesc: guide.summary, desc};
+		const contextual = scoped && passives.includes(scoped.passive) ? scoped : undefined;
+		if (!contextual && !guide && !passives.length) return ability;
+		// The guide is shared. Only trim effects already supplied on this particular set.
+		let shortDesc = guide?.summary || contextual?.shortDesc || ability.shortDesc;
+		let desc = (guide && ability.id === 'corrosiveburn' ? ability.desc : contextual?.desc) || ability.desc;
+		if (passives.length) {
+			const excluded = this.getAbilityComponentExclusions(ability.id, passives, species);
+			for (const id of excluded) {
+				const name = this.abilities.get(id).name;
+				if (!name) continue;
+				for (const prefix of [name + '. ', name + ' + ']) {
+					if (shortDesc.startsWith(prefix)) shortDesc = shortDesc.slice(prefix.length);
+					if (desc.startsWith(prefix)) desc = desc.slice(prefix.length);
+				}
+			}
+			if (ability.id === 'frozenpromise' && excluded.includes('icebody')) {
+				desc = desc.replace(/^Ice Body [^.]+\. Immune to hail damage\. /, '');
+			}
+			if (ability.id === 'apexbond' && excluded.includes('roughskin')) {
+				desc = desc.replace('Supreme Overlord and Rough Skin.', 'Supreme Overlord.');
+			}
+			if (ability.id === 'corrosiveburn' && excluded.includes('oblivious')) {
+				desc = desc.replace(/ Oblivious [^.]+\./, '');
+			}
 		}
-		return scoped && passives.includes(scoped.passive) ?
-			{...ability, desc: scoped.desc, shortDesc: scoped.shortDesc} : ability;
+		return {...ability, shortDesc, desc};
 	}
 
 	hasAbilityEffect(species: Species, ability: string) {

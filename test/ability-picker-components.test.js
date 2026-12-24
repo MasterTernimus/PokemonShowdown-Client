@@ -33,6 +33,45 @@ describe('Component-first Team Builder ability rows', () => {
   assert(visible(Dex.abilities.get('thundergod')).includes('1.5× power'));
   assert.equal(Dex.getAbilityGuide({...artillery, desc: 'Different mechanics'}), undefined);
  });
+ it('lists passive perks once and preserves the selected ability’s other effects', () => {
+  const pairs = [
+   ['crobat', 'shadowretainer', 'Infiltrator', 'Shadow Passage'],
+   ['crobatalt', 'shadowretainer', 'Infiltrator', 'Shadow Passage'],
+   ['chandelure', 'worldinashes', 'Infiltrator', 'Great Fire'],
+   ['electivire', 'thundergod', 'Static', 'Electric'],
+   ['pawmot', 'thundergod', 'Static', 'Electric'],
+   ['farfetchd', 'azureflash', 'Sharpness', 'Azure Sever'],
+   ['vanilluxe', 'frozendevotion', 'Ice Body', 'Revisions'],
+   ['noivern', 'echofiend', 'Soundproof', 'sound'],
+   ['chimechomega', 'windchime', 'Levitate', 'Heal Bell'],
+   ['drednawgmax', 'warship', 'Strong Jaw', 'Swift Swim'],
+   ['gallademega', 'sacrededge', 'Sharpness', 'Divine Favor'],
+   ['garchompbattlebond', 'apexbond', 'Rough Skin', 'Supreme Overlord'],
+   ['dewgong', 'frozenpromise', 'Ice Body', 'Glaciation'],
+   ['politoed', 'aevianking', 'Water Absorb', 'Guardian Presence'],
+   ['salazzlemega', 'corrosiveburn', 'Oblivious', 'Mutable Flesh'],
+   ['weavilemega', 'froststalker', 'Stakeout', 'Feeding Frenzy'],
+   ['torkoal', 'smolderingshroud', 'White Smoke', 'Sp. Atk'],
+  ];
+  try {
+   for (const [species, id, shared, perk] of pairs) {
+    const ability = Dex.abilities.get(id);
+    const original = ability.desc;
+    search.engine = {typedSearch: {species}, dex: Dex};
+    const row = search.renderAbilityRow(ability, 0, 0);
+    assert(!row.includes(shared), species + ' repeats ' + shared);
+    assert(row.includes(perk), species + ' missing ' + perk);
+    assert.equal(Dex.getAbilityDisplayDetails(ability).desc, original, id);
+   }
+   search.engine = {typedSearch: {species: 'greninja'}, dex: Dex};
+   assert(visible(Dex.abilities.get('shadowretainer')).includes('Infiltrator'));
+   for (const species of ['basculegion', 'basculegionf']) {
+    const details = Dex.getAbilityDisplayDetails(Dex.abilities.get('supremeoverlord'), Dex.species.get(species).passives, species);
+    assert.match(details.desc, /At 4, flinch protection already applies/);
+    assert.match(details.desc, /At 5, block indirect damage/);
+   }
+  } finally { delete search.engine; }
+ });
  it('shows named components before the extra effect for Void Crossing', () => {
   const html=visible(Dex.abilities.get('voidcrossing'));
   assert(html.includes('class="result abilityresult"'));

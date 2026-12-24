@@ -1,17 +1,11 @@
 {
-	"sourceHead": "b0bc3ee0c52d147d3cc137df11bc5433d3f73e46",
-	"base": "5083cb81efeea5dd1d0319c95e7358ea05b9856a",
-	"builtSourceFingerprint": "9261143da46d258143ebff57d6aca738821d8602f82195f53ec5abb6979add70",
-	"sourceDataSHA256": "556d1febe6be1fe22d45927dfc1e78d90f0397873e6ef1a6064465f501f86a19",
+	"sourceHead": "7051fabd7b6f5b94ae0bac29ca056c4ad0597298",
+	"base": "b0bc3ee0c52d147d3cc137df11bc5433d3f73e46",
+	"builtSourceFingerprint": "1a237d31c018bf5b8c2365f840a2ab14f8e01ef2aa204e19b6719f18c725a90d",
+	"sourceDataSHA256": "933cb5cdf4f69569737e4b4e4ac177afc99848e86fd17d078cf92eb4b5a757cf",
 	"files": [
-		"data/abilities.ts",
-		"data/ability-display.ts",
-		"data/colourless-court.ts",
-		"data/court-text.ts",
-		"data/learnsets.ts",
+		"data/passive-ability-cleanup.ts",
 		"data/pokedex.ts",
-		"data/pride-signatures.ts",
-		"data/species-passives.ts",
 		"sim/dex-species.ts"
 	],
 	"deletedFiles": [],
@@ -1208,7 +1202,7 @@
 			},
 			"smolderingshroud": {
 				"passive": "whitesmoke",
-				"desc": "The first foe-caused stat-drop event prevented each entry raises Special Attack by 1. Shares White Smoke protection and Volcanic/Dragon's Den entry boosts with its passive without doubling them.",
+				"desc": "Once per entry, the first opposing stat drop prevented raises Sp. Atk by 1. Field entry boosts apply once.",
 				"shortDesc": "First blocked opposing stat drop each entry raises Sp. Atk by 1."
 			},
 			"silksights": {
@@ -1348,7 +1342,7 @@
 			},
 			"sacrededge": {
 				"passive": "sharpness",
-				"desc": "Divine Favor and Dual Wield. Entry heals adjacent allies by 1/4 HP or 1/3 on Fairy Tale. Sharpness supplies the slicing multiplier.",
+				"desc": "Divine Favor and Dual Wield. Entry heals adjacent allies by 1/4 HP or 1/3 on Fairy Tale.",
 				"shortDesc": "Divine Favor + Dual Wield. Heals adjacent allies on entry."
 			},
 			"neurotoxin": {
@@ -1409,7 +1403,7 @@
 			"windchime": {
 				"passive": "levitate",
 				"shortDesc": "Armorize. Sound or Steel hits charge a free Heal Bell.",
-				"desc": "Eligible Normal moves become Steel with 1.2x power, or 1.5x on Factory, Short-Circuit, Fairy Tale, Dragon's Den, Starlight Arena, New World and Holy Field. Levitate grants Ground immunity unless grounded. Peal Pressure: Sound or Steel attacks build once per foe damaged per move. Switching banks progress. The first heals 1/16 HP. After two charges the next qualifying hit releases the effect. Ring Heal Bell to cure party status, set Safeguard and heal 1/8 HP (1/4 if the user is cured)."
+				"desc": "Eligible Normal moves become Steel with 1.2x power, or 1.5x on Factory, Short-Circuit, Fairy Tale, Dragon's Den, Starlight Arena, New World and Holy Field. Peal Pressure: Sound or Steel attacks build once per foe damaged per move. Switching banks progress. The first heals 1/16 HP. After two charges the next qualifying hit releases the effect. Ring Heal Bell to cure party status, set Safeguard and heal 1/8 HP (1/4 if the user is cured)."
 			},
 			"astralengine": {
 				"passive": "levitate",
@@ -1573,8 +1567,8 @@
 			},
 			"warship": {
 				"passive": "strongjaw",
-				"shortDesc": "Swift Swim + Solid Rock + Strong Jaw.",
-				"desc": "Doubles Speed in rain or on Water Surface, Murkwater Surface, Underwater and Midnight Zone. Takes 10% less attack damage, or 32.5% less from super-effective attacks. Biting moves have 1.5x power."
+				"shortDesc": "Swift Swim + Solid Rock.",
+				"desc": "Doubles Speed in rain or on Water Surface, Murkwater Surface, Underwater and Midnight Zone. Takes 10% less attack damage, or 32.5% less from super-effective attacks."
 			},
 			"furnaceengine": {
 				"passive": "flamebody",
@@ -1650,6 +1644,16 @@
 				"passive": "rivalmalice",
 				"desc": "Whiplash, Venam’s Strike and Bloodstained Smile. Poison Fang becomes Drake Fang. Drake Fang has 85 power, 30% bad poison and 10% flinch. It gets Venam’s Strike’s Steel matchup, drain and Heal Block. Fallen Smile shares 6 Obsession across different roles. Great Fire gives the group +20% damage for 4 turns.",
 				"shortDesc": "Whiplash, Venam’s Strike and Bloodstained Smile. Poison Fang becomes Drake Fang."
+			},
+			"supremeoverlord": {
+				"passive": "innerfocus",
+				"shortDesc": "+10% power per fallen ally (max 50%). At 2, gain Infiltrator. At 5, gain both offenses and block indirect damage.",
+				"desc": "Gain 10% move power per fallen ally, up to 50%. In Free-for-All, each faint counts twice. At 2, gain Infiltrator. At 4, flinch protection already applies from the passive. At 5, block indirect damage and raise Attack and Sp. Atk by 1 once."
+			},
+			"aevianking": {
+				"passive": "zen",
+				"shortDesc": "Turns Politoed into Politoed-Rejuv. Guardian Presence protects and powers up allies.",
+				"desc": "Transforms into Politoed-Rejuv on entry, keeping sound and Water protection. Allies take 25% less attack damage and their moves gain 30% power, or 50% on Haunted, Bewitched Woods, Holy and Psychic fields."
 			}
 		},
 		"sharedPassiveAdditions": {
@@ -18099,8 +18103,7 @@
 				"abilities": {
 					"0": "Defiant",
 					"1": "Conqueror's Will",
-					"H": "Inner Focus",
-					"S": "Colourless King"
+					"H": "Colourless King"
 				},
 				"baseStats": {
 					"hp": 105,
@@ -37398,7 +37401,7 @@
 			},
 			"weezing": {
 				"abilities": {
-					"0": "Elevate",
+					"0": "Sticky Hold",
 					"1": "Neutralizing Gas",
 					"H": "Flare Boost"
 				},
@@ -37420,7 +37423,7 @@
 			},
 			"weezinggalar": {
 				"abilities": {
-					"0": "Elevate",
+					"0": "Sticky Hold",
 					"1": "Neutralizing Gas",
 					"H": "Misty Surge"
 				},
@@ -97153,7 +97156,7 @@
 				"summary": "Adapts to a weakness. Fire and Poison hits build Fever. Fire punishes poisoned foes.",
 				"points": [
 					"Survive a super-effective attack to heal ¼ HP and halve later damage of that type until switching.",
-					"After two charges, Fever badly poisons a healthy foe. Against a poisoned foe it blocks healing and restores ⅙ HP."
+					"After two charges, Fever badly poisons a healthy foe. Against a poisoned foe it blocks healing and restores ⅛ HP."
 				]
 			},
 			"goldentalons": {
@@ -97167,7 +97170,7 @@
 				"summary": "Takes 25% less on the first hit. Ice and Fairy attacks build Glaciation.",
 				"points": [
 					"Ice and Fairy attacks have at least a 20% frostbite chance. Each foe hit gives a charge. Frostbite adds one extra per turn.",
-					"At three charges, summon snow once per battle. For 3 turns, Ice attacks gain 25% power and special hits deal 20% less to you."
+					"At three charges, summon hail once per battle. For 3 turns, Ice attacks gain 25% power and special hits deal 20% less to you."
 				]
 			},
 			"spiritknight": {
