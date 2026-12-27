@@ -7,7 +7,7 @@ describe('Approved event, Relic Armor and Pulse client parity', () => {
         it(id + ' learns its migrated signature without a selectable event duplicate', () => {
             // Removed signature slots may now hold a separately approved event ability.
             const replacement = {chandelure: 'World in Ashes', seviper: 'Bloodstained Smile', electivire: 'Thunder God', mismagius: 'Rift Herald', alakazam: 'Aevian Discipline', delphox: 'Predestined End', meowsticf: 'Empty Library'}[id];
-            assert.equal(Dex.species.get(id).abilities[({meowsticf: 'S', delphox: 'S', electivire: '1'})[id] || slot], replacement);
+            assert.equal(Dex.species.get(id).abilities[({meowsticf: 'S', delphox: 'S', electivire: '1', chandelure: '1'})[id] || slot], replacement);
             const move = Dex.moves.get(ability);
             assert(move.exists, ability);
             assert(move.desc, ability);
@@ -35,7 +35,46 @@ describe('Approved event, Relic Armor and Pulse client parity', () => {
             banette: {bloodstainedsmile: 'H'},
             wyrdeer: {limitless: 'H'},
             heatmor: {worldinashes: '1'},
-            chandelure: {cursedcollection: 'H'},
+            ninetalesalola: {frozendevotion: '1'},
+            persian: {merchantofdeath: '0'},
+            alakazam: {limitless: '0'},
+            xatu: {predestinedend: '0'},
+            espeon: {emptylibrary: '1'},
+            slowkinggalar: {cursedcollection: '0'},
+            mightyena: {colourlessking: 'H'},
+            delcatty: {falsememories: 'H'},
+            zangoose: {azureflash: '0'},
+            bronzong: {limitless: '1'},
+            spiritomb: {cursedcollection: '1'}, spiritombalt: {cursedcollection: '1'},
+            drapion: {crimsonscorpion: '1'},
+            weavile: {witchbeasttamer: 'H'},
+            beheeyem: {predestinedend: '0'},
+            chandelure: {cursedcollection: 'H', worldinashes: '1'},
+            greninja: {shadowretainer: 'H'},
+            gourgeist: {worldinashes: 'H'},
+            spidops: {shadowretainer: '1'},
+            alakazamalt: {limitless: '0'},
+            mightyenagrim: {colourlessking: 'H'},
+            mightyenadeso: {colourlessking: 'H'},
+            gourgeistsmall: {worldinashes: 'H'},
+            gourgeistlarge: {worldinashes: 'H'},
+            gourgeistsuper: {worldinashes: 'H'},
+            dusknoir: {cursedcollection: '0'}, dusknoiralt: {cursedcollection: '0'},
+            furret: {loyalattendant: 'H'},
+            ursaring: {brokensanctuary: '1'},
+            grumpig: {emptylibrary: 'H'},
+            claydol: {limitless: 'H'},
+            trevenant: {cursedcollection: '1'},
+            palossand: {cursedcollection: '1'},
+            greedent: {merchantofdeath: 'H'},
+            lokix: {shadowretainer: '1'},
+            mimikyu: {patchworkheart: '0'},
+            linoone: {merchantofdeath: '0'},
+            shiftry: {merchantofdeath: '1'},
+            gothitelle: {predestinedend: 'H'},
+            skuntank: {loyalattendant: 'H'},
+            delibird: {merchantofdeath: 'H'},
+            mimikyubusted: {patchworkheart: '0'},
             shedinja: {shadowretainer: '0'},
             kingambit: {colourlessking: 'H'},
             honchkrow: {finalcut: '0', colourlessking: 'H'},
@@ -75,7 +114,7 @@ describe('Approved event, Relic Armor and Pulse client parity', () => {
         assert(events > 0);
         assert(rows.slice(0, events).some(r => r[1] === 'cursedcollection'));
         assert(!rows.slice(events).some(r => r[1] === 'cursedcollection'));
-        assert(rows.slice(events).some(r => r[1] === 'worldinashes'));
+        assert(rows.slice(0, events).some(r => r[1] === 'worldinashes'));
         assert(rows.slice(events).some(r => r[1] === 'soulfire'));
         assert(!rows.slice(0, events).some(r => r[1] === 'soulfire'));
         assert(!rows.some(r => r[1] === 'spectralscream'));

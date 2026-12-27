@@ -827,6 +827,9 @@ class BattleTooltips {
 				move = {...move, basePower: 55 + n * 15};
 			}
 			if (move.id === 'lightfall' && pokemon.volatiles.sublight) move = {...move, basePower: 105};
+			if (move.id === 'roadroller' && (pokemon.volatiles.clockready || pokemon.volatiles.clockstopped)) {
+				move = {...move, basePower: 130};
+			}
 		}
 		if (move.id === 'wavecrash' && (!isZOrMax || isZOrMax === 'move') &&
 			new ModifiableValue(this.battle, pokemon, serverPokemon).tryAbility('Monarch of Ice')) {
@@ -3034,9 +3037,7 @@ class BattleTooltips {
 			if (this.battle.hasPseudoWeather('Chessboard Terrain')) multiplier *= 1.2;
 			if (multiplier !== 1) value.powerAbilityModify(multiplier, 'Tyrant Stream');
 		}
-		if (move.multihit && toID(serverPokemon.speciesForme) === 'ambipom' && value.tryAbility('Skill Link')) {
-			value.abilityModify(1.5, 'Skill Link');
-		} else if (value.value <= value.technicianThreshold()) {
+		if (value.value <= value.technicianThreshold()) {
 			value.abilityModify(1.5, "Technician");
 		}
 		if ((move.flags as any).kick) value.abilityModify(1.1, 'Tripwire Kick');

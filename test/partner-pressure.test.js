@@ -7,6 +7,16 @@ const sprite = new Function('$', 'window', fs.readFileSync('play.pokemonshowdown
 const dex = require('./helpers/isolated-dex.cjs')().Dex;
 
 describe('Partner Pressure previews and badges', () => {
+	it('shows the shared clock and both signature moves', () => {
+		for (const [id, text] of [['clockone', '1/3'], ['clocktwo', '2/3'], ['clockready', 'Ready'], ['clockstopped', 'Stopped']]) {
+			const tag = sprite.getEffectTag(id, {volatiles: {[id]: [id]}});
+			assert(tag.includes(text) && tag.includes('◷'), tag);
+		}
+		assert.equal(dex.species.get('Dusknoir').abilities.H, 'The World');
+		assert.equal(dex.moves.get('starbarrage').type, 'Bug');
+		assert.equal(dex.moves.get('roadroller').type, 'Ghost');
+		assert.equal(dex.moves.get('roadroller').basePower, 100);
+	});
 	it('combines overlapping meters without losing either tooltip or changing single badges', () => {
 		const book = sprite.getEffectTag('borrowedvoices', {volatiles: {
 			borrowedvoices: ['borrowedvoices', {role: 'patchworkheart', pages: '2'}],
@@ -34,9 +44,9 @@ describe('Partner Pressure previews and badges', () => {
 			const data = p.volatiles.technique[1];
 			assert.match(tag(), /Curses 3\/4.*15%/);
 			data.paired = '1';
-			assert.match(tag(), /First curse heals only the collector by 1\/16.*Limitless charges and shields add 1 curse/);
+			assert.match(tag(), /At 2 or more, take 15% less.*Limitless charges and shields add 1 curse/);
 			assert.doesNotMatch(dex.abilities.get('cursedcollection').desc, /shared healing/);
-			assert.match(dex.abilities.get('cursedcollection').desc, /first curse in each cycle/i);
+			assert.doesNotMatch(dex.abilities.get('cursedcollection').desc, /first curse in each cycle/i);
 			data.cap = '3';
 			assert.match(tag(), /Uzumaki.*Night Parade/);
 			data.joint = '1';
@@ -72,9 +82,9 @@ describe('Partner Pressure previews and badges', () => {
 			const p = b.p1.active[0];
 			const tag = () => sprite.getEffectTag('colourlesscourt', p);
 			assert.equal(tag().match(/<button/g).length, 1);
-			assert.match(tag(), /Loyalty 2\/4.*reduces damage by 20%.*status and hail.*1\/16.*Prankster/);
+			assert.match(tag(), /Loyalty 2\/4.*reduces damage by 15%.*status and hail.*1\/16.*Prankster/);
 			const state = p.volatiles.colourlesscourt[1];
-			Object.assign(state, {role: 'captive', mercy: '70', final: '1'});
+			Object.assign(state, {role: 'captive', mercy: '70', final: '1', live: 'captive,shadow'});
 			assert.match(tag(), /Final Mercy \+70%.*ignores defensive boosts/);
 			assert.equal(tag().match(/<button/g).length, 1);
 			delete state.mercy;
@@ -87,7 +97,7 @@ describe('Partner Pressure previews and badges', () => {
 			state.live = 'king,ice,shadow,attendant';
 			delete state.relay;
 			for (const [role, description] of Object.entries({
-				king: /ally must hit/, ice: /inflict frostbite/, azure: /both swords/, shadow: /disable/, attendant: /1\/4/,
+				king: /clear its positive/, ice: /inflict frostbite/, azure: /both swords/, shadow: /disable/, attendant: /1\/4/,
 			})) {
 				Object.assign(state, {points: '4', role, sword: 'Masayume'});
 				assert.match(tag(), /Purge ready/);
@@ -101,37 +111,38 @@ describe('Partner Pressure previews and badges', () => {
 	it('updates one Fallen Smile badge through buildup, both fires and Last Smile', () => {
 		const battle = new Battle({debug: true, log: ['|init|battle', '|gen|9', '|switch|p1a: Houndoom|Houndoom, L100|100/100',
 			'|switch|p2a: Mew|Mew, L100|100/100',
-			'|-start|p1a: Houndoom|Fallen Smile|[silent]|[count] 2|[role] pride|[trio] 1|[full] 1|[rekindle] -1',
-			'|-start|p1a: Houndoom|Fallen Smile|[silent]|[count] 5|[role] pride|[trio] 1|[full] 1|[guard] 1|[rekindle] -1',
+			'|-start|p1a: Houndoom|Fallen Smile|[silent]|[count] 2|[role] pride|[full] 1',
+			'|-start|p1a: Houndoom|Fallen Smile|[silent]|[count] 3|[role] pride|[full] 1|[wishused] 0',
 		]});
 		try {
 			const p = battle.p1.active[0];
 			const tag = () => sprite.getEffectTag('fallensmile', p);
 			assert.equal(tag().match(/<button/g).length, 1);
-			assert.match(tag(), /Switch roles after a hit \(\+1\).*same foe this turn or next \(\+1\).*Each once per turn/);
-			assert.match(tag(), /Obsession 5\/6.*4 turns.*1 HP.*Trio bonus.*All six roles/);
+			assert.match(tag(), /First hit per member.*same foe this turn or next.*loss adds 2/);
+			assert.match(tag(), /Obsession 3\/4.*All six roles.*5 turns/);
 			const state = p.volatiles.fallensmile[1];
-			for (const count of ['3', '4']) {
+			for (const count of ['2', '3']) {
 				Object.assign(state, {count, guard: '0'});
-				assert.match(tag(), /Next .*At 5\/6.*1 HP/);
+				assert.match(tag(), /Next .*defensive|Next .*defenses|Next .*Ignite/);
 				assert.doesNotMatch(tag(), /drain/i);
 			}
 			assert.doesNotMatch(dex.abilities.get('worldinashes').desc, /4: drain/i);
-			Object.assign(state, {turns: '4', count: '6', spent: '1', guard: '0', roles: 'pride,tamer'});
+			Object.assign(state, {turns: '4', count: '4', spent: '1', guard: '0', roles: 'pride,tamer'});
 			assert.match(tag(), /Great Fire · 4.*30% burn chance.*All foes Hunted/);
 			assert.doesNotMatch(tag(), /1 HP|crit stage|drain/i);
-			Object.assign(state, {turns: '0', count: '0', rekindle: '2'});
-			assert.match(tag(), /Rekindle 2\/3.*final 2-turn fire/);
+			Object.assign(state, {turns: '0', count: '1', wishused: '1'});
+			assert.match(tag(), /Obsession 1\/4.*Last Wish spent/);
 			Object.assign(state, {turns: '2', rekindle: '3', last: '1'});
 			assert.match(tag(), /Great Fire · 2.*Last Smile/);
 			state.turns = '0';
-			assert.match(tag(), /Last Smile.*cannot restart/);
+			assert.match(tag(), /Last Smile triggered/);
 			state.last = '0';
-			assert.equal(tag(), '');
+			assert.match(tag(), /Obsession 1\/4/);
 			state.critwish = '1';
 			assert.match(tag(), /Last Wish.*critical hit/);
+			state.critwish = '0';
 			state.powerwish = '1';
-			assert.match(tag(), /critical hit.*30% more damage/);
+			assert.match(tag(), /Last Wish.*30% more damage/);
 		} finally {
 			battle.destroy();
 		}
@@ -146,7 +157,7 @@ describe('Partner Pressure previews and badges', () => {
 			const p = battle.p1.active[0];
 			const tag = sprite.getEffectTag('borrowedvoices', p);
 			assert.equal(tag.match(/<button/g).length, 1);
-			assert.match(tag, /pressure-ready.*Last companion.*Water Gun.*Take 10% less at half HP.*Speed/);
+			assert.match(tag, /pressure-ready.*Last companion.*Water Gun/);
 			assert.doesNotMatch(tag, /physical damage/);
 			const scorpion = {volatiles: {borrowedvoices: ['borrowedvoices', {role: 'crimsonscorpion', quick: '1', pages: '3'}]}};
 			const shot = sprite.getEffectTag('borrowedvoices', scorpion);
@@ -159,10 +170,10 @@ describe('Partner Pressure previews and badges', () => {
 	it('explains empty and partial books and clears priority when spent', () => {
 		const state = {role: 'crimsonscorpion', pages: '0', quick: '0'};
 		const tag = () => sprite.getEffectTag('borrowedvoices', {volatiles: {borrowedvoices: ['borrowedvoices', state]}});
-		assert.match(tag(), /0\/3.*Each faint adds a page.*Inheritance gives no extra pages/);
+		assert.match(tag(), /0\/3.*Each faint adds a page.*Record an attack/);
 		state.pages = '2';
 		state.quick = '1';
-		assert.match(tag(), /Drain 1\/16.*10% less.*Only the best.*\+1 2\/3/);
+		assert.match(tag(), /10% less.*Only the strongest.*\+1 2\/3/);
 		state.quick = '0';
 		assert.doesNotMatch(tag(), /\+1|priority|five times/);
 	});
@@ -183,13 +194,13 @@ describe('Partner Pressure previews and badges', () => {
 			b.destroy();
 		}
 	});
-	it('separates the recorded move, borrowed ability, spent pages and lasting memories', () => {
+	it('keeps move and borrowed ability without obsolete stat memories', () => {
 		const state = {role: 'patchworkheart', pages: '0', stored: 'dragonhammer', origin: 'machamp',
 			echoes: 'spa,atk,hp', talent: 'swarm', until: '11'};
 		const tag = sprite.getEffectTag('borrowedvoices', {side: {battle: {gameType: 'doubles'}},
 			volatiles: {borrowedvoices: ['borrowedvoices', state]}});
 		assert.match(tag, /data-tooltip="voices".*Pages 0\/3.*Dragon Hammer from Machamp.*Swarm through turn 11/);
-		assert.match(tag, /Memories kept.*special damage.*physical damage.*Take 10% less at half HP.*same foe/);
+		assert.doesNotMatch(tag, /Memories kept|physical damage|special damage/);
 		assert.match(tag, /second partner gets \+1 crit stage/);
 		assert.doesNotMatch(tag, /pressure-ready/);
 	});
@@ -215,8 +226,8 @@ describe('Partner Pressure previews and badges', () => {
 			assert(tag.includes((i + 1) + '/5'));
 			assert.match(tag, /Guarded.*20%.*drains 2 PP/);
 			assert.doesNotMatch(tag, /Heal 1\/16 each turn|30% power|heals 1\/4 HP/);
-			if (i >= 2) assert.match(tag, /Foes cannot lower your stats/);
-			if (i >= 3) assert.match(tag, /25% power.*heals 1\/8 HP.*Keep two Revisions/);
+			if (i >= 2) assert.match(tag, /block opposing stat drops/);
+			assert.match(tag, /25% power.*heal ¼.*Keep two Revisions/);
 			if (i === 3) assert.match(tag, /Greed Gospel/);
 			if (i === 4) assert.match(tag, /pressure-ready.*survive a lethal hit.*Steal the target/);
 			delete mon.volatiles[key];
@@ -228,9 +239,9 @@ describe('Partner Pressure previews and badges', () => {
 		for (const ability of ['Empty Library', 'Alchemist Sight']) {
 			const help = sprite.getEffectTag('perfectoutcome', {ability});
 			assert.match(help, /Lucky Chant/);
-			assert.match(help, /every other family member by 1\/8 HP/);
+			assert.match(help, /Active members heal ¼/);
 			assert.doesNotMatch(help, /1\/4 HP/);
-			assert.match(help, /Foes cannot lower your stats.*25% power/);
+			assert.match(help, /block opposing stat drops.*25% power/);
 			assert.match(dex.abilities.get(ability).desc, /Hollow Paradise/);
 		}
 		assert.doesNotMatch(dex.abilities.get('hollowhero').desc, /recover 1\/8 HP/);
@@ -240,7 +251,7 @@ describe('Partner Pressure previews and badges', () => {
 		const shield = {ability: 'Broken Sanctuary', volatiles: {sanctuaryguard: [], paradiseguard: [], perfectoutcome: []}};
 		const tag = Object.keys(shield.volatiles).map(id => sprite.getEffectTag(id, shield)).join('');
 		assert.equal(tag.match(/<button/g).length, 1);
-		assert.match(tag, /Guarded.*25% less.*heals 1\/4 HP.*Mist/);
+		assert.match(tag, /Guarded.*25% less.*heal ¼.*Mist/);
 		assert.doesNotMatch(tag, /20% less|heals 1\/8 HP/);
 		assert.match(sprite.getEffectTag('sanctuaryguard', {volatiles: {sanctuaryguard: []}}), /25% less/);
 		assert.match(sprite.getEffectTag('blessing1'), /boosted foe/);

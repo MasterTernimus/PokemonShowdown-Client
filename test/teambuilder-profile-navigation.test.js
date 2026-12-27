@@ -45,5 +45,11 @@ describe('Profile-aware Pokemon selection',()=>{
   assert.deepEqual(calls,['undo','stats','focus','scroll']);
   calls.length=0;room.curChartName='move4';room.chartSet('Moonblast',false);
   assert.deepEqual(calls,[], 'blur must not open or scroll EVs');
+  room.returnToPokemonEditor = automatic => {assert.equal(automatic,true);calls.push('return');};
+  room.chartSet('Psychic',true);
+  assert.deepEqual(calls,['undo','return'], 'replacing move four stays in the editor');
+  calls.length=0;
+  room.chartSet('Psychic',true);
+  assert.deepEqual(calls,['return'], 'reselecting move four stays in the editor');
  });
 });

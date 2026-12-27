@@ -625,9 +625,8 @@ describe('Team Builder sprites', () => {
 		assert.deepEqual(Dex.species.get('Greninja').abilities, {
 			0: 'Guardian Tide',
 			1: 'Protean',
-			H: 'Swift Swim',
+			H: 'Shadow Retainer',
 			S: 'Battle Bond',
-			E: 'Shadow Retainer',
 		});
 		assert.deepEqual(Dex.species.get('Delphox').abilities, {
 			0: 'Guardian Flame',

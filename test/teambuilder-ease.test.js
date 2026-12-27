@@ -132,6 +132,11 @@ describe('Teambuilder focus and scroll', () => {
   const {room, calls} = scrollHarness(); room.returnToPokemonEditor();
   assert.deepEqual(calls, [['focus', {preventScroll: true}]]);
  });
+ it('leaves a partially visible editor in place after a selection', () => {
+  const {room, calls} = scrollHarness({top: -10, bottom: 600});
+  room.returnToPokemonEditor(true);
+  assert.deepEqual(calls, [['focus', {preventScroll: true}]]);
+ });
  it('reveals the editor card when returning from the picker', () => {
   const {room, calls} = scrollHarness({top: -100, bottom: -70}); room.returnToPokemonEditor();
   assert.deepEqual(calls, [['focus', {preventScroll: true}], ['scroll', {block: 'start', behavior: 'auto'}]]);
@@ -147,6 +152,8 @@ describe('Teambuilder focus and scroll', () => {
   const end = source.indexOf('proto.events', start);
   new Function('proto', source.slice(start, end).trim().replace(/var $/, ''))(room);
   room.blur(); scroll = 0; room.focus(); assert.equal(scroll, 450);
+  scroll = 100; room.focus(); assert.equal(scroll, 100);
+  room.blur();
   room.curSet = {}; scroll = 0; room.focus(); assert.equal(scroll, 0);
  });
 });

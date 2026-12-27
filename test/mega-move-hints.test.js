@@ -138,7 +138,7 @@ describe('Teambuilder Mega move hints', () => {
 		for (const [species, item, expected] of [
 			['Garchomp', 'Garchompite', ['Fault Cleave', 'Sonic Lance']],
 			['Garchomp', 'Garchompite Z', ['Sonic Lance']],
-			['Banette', 'Banettite', ['Hex Stitch', 'Puppet Snare']],
+			['Banette', 'Banettite', ['Crimson Carve', 'Hex Stitch', 'Puppet Snare']],
 			['Sharpedo', 'Sharpedonite', ['Razor Bite', 'Torpedo Jet']],
 			['Meganium', 'Meganiumite', ['Flare Cannon', 'Mega Sol Cannon']],
 			['Torterra', 'Torterranite', ['Fault Rush', 'Strata Cannon']],

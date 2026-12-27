@@ -3,7 +3,7 @@ const assert=require('assert').strict;
 const {Dex}=require('./helpers/isolated-dex.cjs')();
 describe('November roster client data',()=>{
  it('shows the approved passive swaps',()=>{
-  const passives={magneton:'hydrabond',kingdra:'swiftswim',honchkrow:'moxie',drapion:'poisontouch',toxicroak:'misalignedstars',conkeldurr:'rockypayload',maushold:'friendguard',mausholdfour:'friendguard',dachsbun:'wellbakedbody',starmie:'starlens',revavroom:'overcoat',farigiraf:'armortail',greattusk:'protosynthesis',ironbundle:'quarkdrive'};
+  const passives={magneton:'hydrabond',kingdra:'swiftswim',honchkrow:'superluck',drapion:'poisontouch',toxicroak:'misalignedstars',conkeldurr:'rockypayload',maushold:'friendguard',mausholdfour:'friendguard',dachsbun:'wellbakedbody',starmie:'starlens',revavroom:'overcoat',farigiraf:'armortail',greattusk:'protosynthesis',ironbundle:'quarkdrive'};
   for(const[id,passive]of Object.entries(passives))assert.deepEqual(Array.from(Dex.species.get(id).passives),[passive],id);
  });
  it('shows the grouped Eeveelution choices and Flame Body',()=>{
@@ -20,7 +20,7 @@ describe('November roster client data',()=>{
     assert.equal(Dex.species.get(id).abilities[0], 'Adaptability');
     assert.equal(Dex.species.get(id).abilities.H, 'Great Marsh');
   }
-  assert.match(Dex.abilities.get('freshplumage').shortDesc,/accuracy/);
+  assert.match(Dex.abilities.get('freshplumage').shortDesc,/Wind Rider/);
   assert.match(Dex.abilities.get('burningquake').shortDesc,/critical-hit.*burns a foe/);
   assert.match(Dex.abilities.get('burningquake').desc,/Only a successful burn/);
   assert(!/20%|KOs boost/.test(Dex.abilities.get('voidcommand').shortDesc));

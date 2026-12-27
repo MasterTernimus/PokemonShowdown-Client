@@ -15,6 +15,17 @@ function escapeHandler(app, phone = true) {
  return new Function('app', 'window', 'return ' + method('mobileBuilderEscape'))(app, {matchMedia:() => ({matches:phone})});
 }
 describe('Phone teambuilder navigation', () => {
+ it('only resets phone scroll when opening a new picker', () => {
+  const open = new Function('window', 'return ' + method('mobileBuilderView'))({matchMedia:()=>({matches:true})});
+  let active=false, scroll=150;
+  const room = {$el:{scrollTop(value){scroll=value;}},$(selector) {
+   if (selector === '.mobile-picker-open') return {length:Number(active)};
+   return {length:1,toggleClass(name,value){active=value;},show(){},attr(){}};
+  }};
+  open.call(room,true);assert.equal(scroll,0);
+  scroll=240;open.call(room,true);assert.equal(scroll,240);
+  open.call(room,false);open.call(room,true);assert.equal(scroll,0);
+ });
  it('focuses the card on phone return so the same field can receive focus on the next tap', () => {
   for (const phone of [true, false]) {
    let focused;

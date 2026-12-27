@@ -14,7 +14,28 @@ describe("Predator and Raptor's Grip", () => {
   }
   assert.doesNotMatch(display.desc, /Contrary|Reverses stat/i);
  });
- it('explains the Ambipom exception to Technician', () => {
-  assert.match(Dex.abilities.get('technician').desc, /Ambipom.*does not stack with Skill Link/);
+ it('removes the obsolete Ambipom exception from Technician', () => {
+  assert.doesNotMatch(Dex.abilities.get('technician').desc, /Ambipom|Skill Link/);
+ });
+ for (const [species, ability, base, id, power, category] of [
+  ['Aipom', 'Sticky Fingers', 'covet', 'snatchanddash', 65, 'Physical'],
+  ['Ambipom', 'Whiplash', 'doublehit', 'sleightofhand', 40, 'Physical'],
+  ['Ambipom', 'Technician', 'doublehit', 'sleightofhand', 40, 'Physical'],
+  ['Ambipom', 'Scrappy', 'doublehit', 'sleightofhand', 40, 'Physical'],
+  ['Poliwrath', 'Clinch', 'submission', 'breakerthrow', 95, 'Physical'],
+  ['Politoed', 'Storm Song', 'icywind', 'frostsquall', 70, 'Special'],
+ ]) {
+  it(species + ' previews ' + id + ' with ' + ability, () => {
+   const [preview] = Dex.getMegaMovePreviews(base, {species, ability});
+   assert.equal(preview.move.id, id);
+   assert.equal(preview.move.basePower, power);
+   assert.equal(preview.move.category, category);
+   assert(preview.move.shortDesc);
+  });
+ }
+ it('keeps ordinary moves for other abilities', () => {
+  for (const [species, ability, base] of [['Aipom','Pickup','covet'], ['Poliwrath','Swift Swim','submission'], ['Politoed','Drizzle','icywind']]) {
+   assert.equal(Dex.getMegaMovePreviews(base, {species, ability}).length, 0);
+  }
  });
 });

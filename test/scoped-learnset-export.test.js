@@ -15,7 +15,7 @@ describe('Scoped Gen9 movepool removal export and ancestor search',()=>{
   }
  });
  it('shows the new Empty Library support options only on Gothorita', () => {
-  for (const [species, ability] of [['gothorita', 'Magic Guard'], ['gothitelle', 'Frisk']]) {
+  for (const [species, ability] of [['gothorita', 'Magic Guard'], ['gothitelle', 'Predestined End']]) {
    const search = new BattleMoveSearch('move', 'gen9dragonsden', {species, ability, moves: []});
    const rows = search.getBaseResults();
    for (const move of ['dazzlinggleam', 'lifedew', 'teleport']) {

@@ -1966,11 +1966,7 @@ class BattleAbilitySearch extends BattleTypedSearch<'ability'> {
 		const eventAbilitySlots = ['S', 'E', 'F', 'G'] as const;
 		const eventAbilities = eventAbilitySlots
 			.map(slot => species.abilities[slot])
-			.filter((ability): ability is string => !!ability && !(species.id === 'veluza' && toID(ability) === 'unburden'));
-		if (species.id === 'veluza' && species.abilities['E'] === 'Unburden') {
-			abilitySet.push(['header', "Additional Ability"]);
-			abilitySet.push(['ability', toID('Unburden')]);
-		}
+			.filter((ability): ability is string => !!ability);
 		if (eventAbilities.length) {
 			abilitySet.push(['header', "Special Event Abilities"]);
 			for (const ability of eventAbilities) {

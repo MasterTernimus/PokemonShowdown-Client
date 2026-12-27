@@ -90,7 +90,8 @@ function characterAliases(credit) {
  return [...new Set(names.map(name => name.toLowerCase().replace(/[^a-z0-9]/g, '')).filter(Boolean))];
 }
 const stoneSignatures = require(path.join(server, 'dist/data/stone-signatures')).MegaSignatureDisplayRoutes;
-const {SkillSignatures: pride, StarSignatures, EchoSignatures, VoiceSignatures, CourtSignatures, AzureSeverTypes} = require(path.join(server, 'dist/data/pride-signatures'));
+const {SkillSignatures, FixedSignatures, StarSignatures, EchoSignatures, VoiceSignatures, CourtSignatures, AzureSeverTypes} = require(path.join(server, 'dist/data/pride-signatures'));
+const pride = {...SkillSignatures, ...FixedSignatures};
 const stars = {...StarSignatures, ...EchoSignatures};
 const signatureMoveIDs = new Set([...Object.values(stoneSignatures), ...Object.values(pride), ...Object.values(stars), ...Object.values(VoiceSignatures)].map(signature => Dex.moves.get(signature.name).id));
 for (const id of [...groups.moves].sort()) {

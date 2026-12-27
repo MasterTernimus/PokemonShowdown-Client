@@ -20,10 +20,9 @@ describe('Omen Sight and concise warning displays', () => {
 		}
 		assert(Dex.abilities.get('omensight').desc.includes("each foe's warned moves"));
 	});
-	it('shows Misaligned Stars on both event evolutions and the revised Absol components', () => {
-		for (const species of ['Abysseon', 'Divineon']) {
-			assert.deepEqual([...Dex.species.get(species).passives], ['misalignedstars']);
-		}
+	it('keeps the event evolutions’ individual passives separate from Absol’s Omen Sight', () => {
+		assert.deepEqual([...Dex.species.get('Abysseon').passives], ['unnerve']);
+		assert.deepEqual([...Dex.species.get('Divineon').passives], ['shielddust']);
 		assert(Dex.getAbilityEffects('omensight').has('misalignedstars'));
 		const edge = Dex.getAbilityEffects('omenedge');
 		assert(edge.has('disastercall') && edge.has('bloodstainedsmile') && !edge.has('sharpness'));

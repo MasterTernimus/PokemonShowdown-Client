@@ -2,7 +2,7 @@
 const assert=require('assert').strict;
 require('./battle.test');
 describe('Thematic passive UI and protocol',()=>{
- it('keeps Levitate and original stats alongside later approved ability changes',()=>{
+ it('keeps Levitate alongside reviewed stats and ability changes',()=>{
   const reviewed = require('./fixtures/mega-approval-overlays');
   for (const [id, before] of Object.entries(require('./fixtures/thematic-selected-slots.json'))) {
    const species = Dex.species.get(id);
@@ -10,7 +10,7 @@ describe('Thematic passive UI and protocol',()=>{
    if (['rotomheat', 'rotomwash', 'rotomfrost', 'rotommow', 'rotomfan'].includes(id)) expected[0] = 'Eject';
    if (id === 'rotomfan') delete expected.S;
    assert.deepEqual(species.abilities, expected, id);
-   assert.deepEqual(species.baseStats, before.baseStats, id);
+   assert.deepEqual(species.baseStats, id === 'claydol' ? {...before.baseStats, hp: 75} : before.baseStats, id);
    assert.deepEqual(species.passives, ['levitate'], id);
   }
  });

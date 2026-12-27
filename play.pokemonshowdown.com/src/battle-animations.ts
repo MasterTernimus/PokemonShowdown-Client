@@ -1980,10 +1980,6 @@ function pressureBadge(
 		'"><b aria-hidden="true">' + icon + '</b>' + (iconOnly ? '' : ' ' + escape(label)) + '</button> ';
 }
 
-const voiceMemories: Record<string, string> = {
-	hp: 'Take 10% less at half HP or below', atk: '+15% physical damage', spa: '+15% special damage',
-	def: 'Take 15% less physical damage', spd: 'Take 15% less special damage', spe: '+20% Speed',
-};
 function voiceBadge(state: Record<string, string>, doubles: boolean, world = false) {
 	const heart = state.role === 'patchworkheart';
 	const alone = state.alone === state.role;
@@ -1993,7 +1989,7 @@ function voiceBadge(state: Record<string, string>, doubles: boolean, world = fal
 	const label = (quick ? '+1 ' : '') + (pages < 0 ? 'Priority' : ready ? 'Ready' : pages + '/3');
 	const lines: string[][] = [];
 	if (world && pages >= 0) {
-		lines.push(['New World', 'Four Memories. First faint adds two pages. First Reconstruction keeps one.']);
+		lines.push(['New World', 'First faint adds two pages. First Reconstruction keeps one.']);
 		lines.push(['Partner', heart ? 'Pick between two recorded attacks with Mimic.' :
 			'With a living Heart, ignore the Speed penalty. Charged Hell’s Snipe ignores defensive boosts.']);
 	}
@@ -2003,15 +1999,15 @@ function voiceBadge(state: Record<string, string>, doubles: boolean, world = fal
 			'Repeated attacks deal 20% less.']);
 	}
 	if (pages >= 0) {
-		const now = ['Each faint adds a page. Inheritance gives no extra pages.', 'Drain 1/16 of damage.',
-			'Drain 1/16 of damage and take 10% less.', 'Take 10% less. Reconstruction replaces drain.'];
+		const now = ['Each faint adds a page.', 'Remember the last eligible attack on a faint.',
+			'Take 10% less damage.', 'Take 10% less. Reconstruction is ready.'];
 		lines.push(['Pages ' + pages + '/3', now[pages]]);
 		if (ready) {
 			lines.push(['Reconstruction', 'Next hit spends 3 pages and heals you by 1/8 HP. ' + (heart ?
 				'+25% power, steal boosts and borrow the target’s ability for 3 turns.' :
-				'Hell’s Snipe hits five times. Other attacks get +25% power and an extra shot.')]);
+				'Hell’s Snipe hits five times. Other attacks get an extra 30 BP shot.')]);
 		} else {
-			const next = ['Drain 1/16 of damage.', 'Take 10% less.', 'Reconstruction on your next hit.'];
+			const next = ['Record an attack.', 'Take 10% less.', 'Reconstruction on your next hit.'];
 			lines.push(['Next', next[pages]]);
 		}
 	}
@@ -2025,11 +2021,7 @@ function voiceBadge(state: Record<string, string>, doubles: boolean, world = fal
 		const talent = Dex.abilities.get(toID(state.talent)).name;
 		lines.push(['Borrowed ability', talent + (until ? ' through turn ' + until : '')]);
 	}
-	const echoes = (state.echoes || '').split(',').map(key => voiceMemories[key]).filter(Boolean);
-	if (echoes.length) lines.push(['Memories kept', echoes.join(' · ')]);
-	if (pages >= 2 || echoes.some(text => text.startsWith('Take'))) {
-		lines.push(['Guard', 'Only the best page, Memory or repeat reduction applies.']);
-	}
+	if (pages >= 2) lines.push(['Guard', 'Only the strongest reduction from pages or repeats applies.']);
 	if (doubles && pages >= 0 && !alone) {
 		lines.push(['Together', 'Hit the same foe this turn. The second partner gets +1 crit stage.']);
 	}
@@ -2049,8 +2041,8 @@ const revisionPerks: Record<string, string> = {
 	endlesspursuit: 'Survive one lethal hit per battle.',
 	hollowhero: 'Clear drops and raise the higher offense.',
 	frozendevotion: 'Set Aurora Veil for four turns.',
-	emptylibrary: 'Set Lucky Chant and heal every other family member by 1/8 HP.',
-	alchemistsight: 'Set Lucky Chant and heal every other family member by 1/8 HP.',
+	emptylibrary: 'Set Lucky Chant.',
+	alchemistsight: 'Set Lucky Chant.',
 	brokensanctuary: 'Clear hazards and set Mist for 5 turns. You and your ally take 25% less from the next attack within 2 turns.',
 	witchscounsel: 'Set Safeguard, cure the family and clear active allies’ drops.',
 };
@@ -2065,10 +2057,7 @@ function revisionBadge(stage: number, pokemon?: Pokemon) {
 	const ability = revisionPerks[selected] ? selected :
 		(pokemon?.getSpecies?.().passives || []).find(id => revisionPerks[id]) || selected;
 	const greed = ability === 'tomeofavarice' && pokemon?.getSpecies().id === 'sableyemega';
-	const payoff = 'your next damaging hit bypasses abilities and screens, gains 25% power and heals ' +
-		(ability === 'brokensanctuary' ? '1/4' : '1/8') + ' HP.';
-	const benefits = ['Attacks cannot miss.', 'Take 10% less damage.', 'Ignore defensive boosts.',
-		'Foes cannot lower your stats.'];
+	const payoff = 'your hit gains 25% power through screens and defensive boosts. Active members heal ¼ and clear drops.';
 	const extra = [];
 	if (active?.sanctuaryguard) extra.push(sanctuaryGuardHelp);
 	else if (active?.paradiseguard) extra.push('Guarded. Take 20% less from the next attack.');
@@ -2077,34 +2066,25 @@ function revisionBadge(stage: number, pokemon?: Pokemon) {
 	if (greed && stage === 4) extra.push('Greed Gospel can already spend these Revisions.');
 	if (greed && stage === 5) extra.push('Can spend all five to survive a lethal hit once per battle.');
 	const ready = stage === 5;
-	const next = ready ? 'Perfect Outcome' : 'Next — ' + (benefits[stage] || 'Perfect Outcome');
-	const help = ['Hollow Paradise shares Revisions. A fallen member adds one.', ...benefits.slice(0, stage), ...extra];
+	const next = ready ? 'Perfect Outcome' : stage < 3 ? 'At 3 — guard the family.' : 'At 5 — Perfect Outcome.';
+	const help = ['Hollow Paradise shares Revisions. A fallen member adds one.',
+		'At 3, take 10% less damage and block opposing stat drops.', ...extra];
 	const field = familyField(pokemon);
 	if (field === 'newworldterrain') help.push('First payoff here clears drops and keeps three instead.');
 	if (field === 'starlightarenaterrain') help.push('Swap paths to clear one drop. First weakness hit earns one extra.');
-	if (ready || stage === 4) {
-		help.push((ready ? 'At full charge, ' : 'At 5/5, ') + payoff, 'Keep two Revisions.', revisionPerks[ability] || '');
-	}
+	help.push((ready ? 'At full charge, ' : 'At 5/5, ') + payoff, 'Keep two Revisions.', revisionPerks[ability] || '');
 	const icon = active?.sanctuaryguard || active?.paradiseguard ? '⬟' : active?.forbiddenknowledgeready ? '◈' : '✎';
 	return pressureBadge('mind', icon, stage + '/5', help.join(' ').trim(), ready, next);
 }
-const smileTriggers: Record<string, string> = {
-	pride: 'Damage or burn foes. Each foe hit counts once per move.',
-	smile: 'Land a critical hit or hit a foe below half HP.',
-	tamer: 'Mark a foe or damage a Hunted foe.',
-	merchant: 'Deliver Oil or have an ally use it.',
-	healer: 'Heal or cure a family member.',
-	oracle: 'Predict a repeat or land Written Fate.',
-};
 const smileInheritance: Record<string, string> = {
 	pride: '30% burn chance', smile: '+1 crit stage', tamer: 'All foes Hunted',
 	merchant: 'First hit on each oiled foe +25%', healer: 'Recover 1/8 each turn', oracle: 'Repeats deal 30% less',
 };
 const courtPurge: Record<string, string> = {
-	king: 'An ally must hit a marked foe to spend Purge.',
+	king: 'Hit a mark to clear its positive stat changes.',
 	azure: 'Your next slice against a marked foe uses both swords and always crits.',
-	shadow: 'Hit a marked foe to clear its boosts and disable its last attack.',
-	ice: 'Hit a marked foe to inflict frostbite and fill Glaciation.',
+	shadow: 'Hit a marked foe to disable its last attack.',
+	ice: 'Hit a marked foe to inflict frostbite.',
 	attendant: 'Hit a marked foe to heal every surviving Court member by 1/4.',
 };
 function techniqueBadge(state: Record<string, string>) {
@@ -2113,7 +2093,7 @@ function techniqueBadge(state: Record<string, string>) {
 		const ready = state.count === state.cap;
 		const label = ready ? (joint ? 'Unbound' : 'Uzumaki') : 'Curses ' + state.count + '/' + state.cap;
 		const help = 'Faints and Disables add 1 curse. Direct KOs add 2. ' +
-			'First curse heals only the collector by 1/16. At 2, take 15% less. At 3, gain 20% Ghost/Dark power.' +
+			'At 2 or more, take 15% less damage.' +
 			(state.cap === '3' ? ' Night Parade lowers the cap to 3.' : '') +
 			(state.paired === '1' ? ' Limitless charges and shields add 1 curse.' : '');
 		return pressureBadge('mind', '◉', label, help, ready, 'Shadow Ball or Dark Pulse at full charge. ' +
@@ -2132,7 +2112,7 @@ function courtBadge(state: Record<string, string>, field = '') {
 	const live = String(state.live || '').split(',');
 	const n = Math.max(0, Math.min(4, Math.floor(Number(state.points) || 0)));
 	const sword = state.sword === 'Masayume' ? 'Masayume' : 'Murasame';
-	const loyalty = live.includes('king') && live.some(r => r !== 'king' && r !== 'captive');
+	const loyalty = live.includes('king') && live.some(r => r !== 'king');
 	if (state.role === 'captive') {
 		const extra = Number(state.mercy) || 0;
 		const final = state.final === '1';
@@ -2142,13 +2122,15 @@ function courtBadge(state: Record<string, string>, field = '') {
 			details.push('Heal 1/16 each turn. Severing Gale has 100 power against marks. ' +
 				'Wind hits lower a marked foe’s stronger offense once per turn.');
 		}
-		if (loyalty) details.push('Loyalty ' + n + '/4. Leaves Purge for allies.');
+		if (loyalty) details.push('Loyalty ' + n + '/4. Purge lowers both offenses by 1 on a marked foe.');
 		if (state.shield === '1') details.push('The next hit against the Court deals 25% less damage.');
 		if (extra) {
 			details.push('Next damaging wind gains ' + extra + '% power' +
 				(final ? ' and ignores defensive boosts.' : '.'));
 		}
-		return pressureBadge('shadow', '✦', title + (extra ? ' +' + extra + '%' : ''), details.join(' '), !!extra);
+		if (live.includes('king')) details.push('When the King falls, one Last Colour user heals ¼ and raises its higher offense.');
+		return pressureBadge('shadow', '✦', title + (loyalty ? ' ' + n + '/4' : extra ? ' +' + extra + '%' : ''),
+			details.join(' '), !!extra || n === 4);
 	}
 	const shield = state.shield === '1';
 	if (state.last === '1') {
@@ -2163,7 +2145,6 @@ function courtBadge(state: Record<string, string>, field = '') {
 		help.push('King overrides other roles. Full Court starts at 2 Loyalty. First Purge traps.');
 		if (state.role === 'ice') help.push('First Ice hit on a mark lowers Speed.');
 		if (state.role === 'attendant') help.push('Saving the King costs 1/8 HP.');
-		if (state.role === 'azure') help.push('First slice against a mark adds extra Loyalty.');
 		if (state.role === 'shadow') help.push('Shadow Passage protects replacements from hazards.');
 	}
 	if (relay) {
@@ -2177,10 +2158,11 @@ function courtBadge(state: Record<string, string>, field = '') {
 			'Murasame — your next slice bypasses screens and Substitute.');
 	}
 	if (state.role === 'king') {
-		if (live.includes('azure')) help.push('Azure Flash grants 20% power.');
-		if (live.includes('shadow')) help.push('Shadow Retainer reduces damage by 20%.');
+		if (live.includes('azure')) help.push('Azure Flash grants 15% power.');
+		if (live.includes('shadow')) help.push('Shadow Retainer reduces damage by 15%.');
 		if (live.includes('ice')) help.push('Immune to status and hail.');
-		if (live.includes('attendant')) help.push('Heal 1/16 each turn.');
+		if (live.includes('attendant')) help.push('Heal 1/16 each turn. Once, the Attendant cuts a lethal hit by 25%.');
+		if (live.includes('captive')) help.push('Last Colour blocks opposing Attack and Sp. Atk drops.');
 		if (live.includes('ice') && live.includes('attendant') && (live.includes('azure') || live.includes('shadow'))) {
 			help.push('Full Court grants Prankster.');
 		}
@@ -2188,8 +2170,8 @@ function courtBadge(state: Record<string, string>, field = '') {
 	if (n >= 2) help.push('Marked foes deal 10% less to the Court.');
 	if (n >= 3) help.push('Ignore their defensive boosts.');
 	if (loyalty && n < 4) {
-		help.push('Hit a mark for +1. Guards earn per target, others share one per turn. ' +
-			'Switch between Court roles for +1 every two turns. Marks, frostbite, care and joint attacks also count.');
+		help.push('New mark +1. Hit a mark for +1 per member each turn. Protect or heal an ally for +1 per turn. ' +
+			'A guard falling on a switch from the King earns 2.');
 	}
 	const next = ['Heal the King by 1/8.', 'Marked foes deal 10% less.', 'Ignore marked foes’ defensive boosts.',
 		'Ready Purge.', courtPurge[state.role]];
@@ -2197,45 +2179,33 @@ function courtBadge(state: Record<string, string>, field = '') {
 		n === 4 || shield || relay, loyalty ? next[n] : '');
 }
 
-const smileSave = 'At 5/6, survive one lethal hit at 1 HP. Shared across the team.';
-const smileNext = [
-	'Heal every member by 1/8.', 'Take 10% less from marked foes.', 'Ignore positive defenses on marked foes.',
-	smileSave, smileSave, 'Ignite The Great Fire for 4 turns.',
-];
+const smileNext = ['Heal all members by ⅛.', 'Take 10% less from marked foes.',
+	'Ignore marked foes’ defensive boosts.', 'Ignite The Great Fire.'];
 function smileBadge(state: Record<string, string>) {
-	const n = Math.max(0, Math.min(6, Math.floor(Number(state.count) || 0)));
-	const turns = Math.max(0, Math.min(5, Math.floor(Number(state.turns) || 0)));
-	const extra = Number(state.rekindle);
-	const rekindling = !turns && extra >= 0 && extra < 3;
+	const n = Math.max(0, Math.min(4, Math.floor(Number(state.count) || 0)));
+	const turns = Math.max(0, Math.floor(Number(state.turns) || 0));
 	const last = state.last === '1';
-	const guard = state.guard === '1';
-	const spent = state.spent === '1';
 	const wish = state.critwish === '1' || state.powerwish === '1';
-	if (spent && !turns && !rekindling && !guard && !last && !wish) return '';
-	const label = turns ? 'Great Fire · ' + turns : rekindling ? 'Rekindle ' + extra + '/3' :
-		last ? 'Last Smile' : spent ? (guard ? 'Hold on' : 'Last Wish') : 'Obsession ' + n + '/6';
-	const lines: string[] = [];
-	if (!turns && !spent) lines.push('Ignites Forest, Grassy, Superheated and Garden 3+ unless protected.');
+	const label = turns ? 'Great Fire · ' + turns + 'T' : 'Obsession ' + n + '/4';
+	const lines = [state.wishused === '1' ? 'Last Wish spent.' : 'One Last Wish per team when a role is lost.'];
+	if (!turns) lines.push('Ignites Forest, Grassy, Superheated and Garden 3+ unless protected.');
 	if (state.critwish === '1') lines.push('Last Wish: the next family hit is a critical hit.');
 	if (state.powerwish === '1') lines.push('Last Wish: the next family hit deals 30% more damage.');
 	if (last) lines.push('Last Smile triggered. Cured status, healed half and raised the higher offense.');
-	if (guard) lines.push('One shared save left. Survive a lethal attack at 1 HP.');
 	if (turns) {
 		lines.push('Family hits deal 20% more. Foes lose 1/16 each turn. Burned foes lose 1/8 and cannot heal. Hunted foes cannot boost.');
 		lines.push((state.roles || '').split(',').filter(key => Object.prototype.hasOwnProperty.call(smileInheritance, key))
 			.map(key => smileInheritance[key]).join(' · '));
-	} else if (!spent || rekindling) {
-		lines.push(smileTriggers[state.role] || '', 'Switch roles after a hit (+1). Two roles hit the same foe this turn or next (+1). Each once per turn. A loss gives +2.');
-		if (state.trio === '1') lines.push('Trio bonus. Burn or critically hit a Hunted foe for +1 once per turn.');
 	} else {
-		lines.push('The Great Fire has ended. It cannot restart.');
+		lines.push('First hit per member each turn +1. Another role hitting the same foe this turn or next adds 1 per turn. A loss adds 2.');
 	}
-	if (state.full === '1' && extra < 0) lines.push('All six roles. After the fire, earn 3 more charges to ignite it once more for 2 turns.');
+	lines.push(state.full === '1' ? 'All six roles. Fire lasts 5 turns, then restart at 1/4.' :
+		'At 4, gain 20% damage for 4 turns. Rebuild when the fire ends.');
 	if (n >= 2) {
 		lines.push('Burned, Hunted or oiled foes deal 10% less.' + (n >= 3 ? ' Ignore their defensive boosts.' : ''));
 	}
-	return pressureBadge('forge', wish ? '&#10022;' : turns ? '♨' : '♦', label, lines.join(' '), !!turns || guard || wish,
-		rekindling ? 'At 3 — one final 2-turn fire.' : !spent && n < 6 ? 'Next — ' + smileNext[n] : 'Fallen Smile');
+	return pressureBadge('forge', wish ? '&#10022;' : turns ? '♨' : '♦', label, lines.join(' '), !!turns || wish,
+		!turns && n < 4 ? 'Next — ' + smileNext[n] : 'Fallen Smile');
 }
 
 const greatFireHelp = 'For 3 turns, Fallen Smile deals 20% more. Burned foes cannot heal. Hunted foes cannot boost. ' +
@@ -2590,14 +2560,14 @@ export class PokemonSprite extends Sprite {
 		shrineready: pressureBadge('forge', '✦', 'Shrine ready', pressurePayoffs.shrineready, true),
 		constructioncharge: pressureBadge('steel', '⬡', 'Forge 1/2',
 			'Armor blocks critical hits and cuts damage by 20%.', false,
-			'Hit one more foe to shed armor and turn Flash Cannon into Perfect Sphere.'),
+			'Hit one more foe to turn Flash Cannon into Perfect Sphere. Armor stays active until you fire.'),
 		sphereready: pressureBadge('steel', '●', 'Sphere',
-			'Armor shed. Flash Cannon is now a 110 BP adaptive attack that ignores screens and defensive boosts. Armor returns after one full turn following use.', true),
+			'120 BP adaptive. Bypasses screens and defensive boosts. A hit restores 1/8 HP. Damage reduction pauses through the next turn. Critical hits stay blocked.', true),
 		killingintent: pressureBadge('plasma', '✧', 'Intent 1/2',
-			'Switching keeps the mark. Sublight gives the next attack +1 priority and 30% more power.', false,
-			'Hit the marked foe again to ready Sublight.'),
+			'Switching keeps the mark.', false,
+			'Hit the marked foe again to pierce it for 1/12 max HP and ready Sublight.'),
 		sublight: pressureBadge('plasma', '✦', 'Sublight',
-			'Next attack gains +1 priority and 30% power. Lightfall starts at 105 BP. A hit costs 1/8 HP once. Two turns to recharge.', true),
+			'Next non-Z, non-Max attack gets +1 priority and 30% more power. Lightfall starts at 105 BP. A hit costs 1/8 HP once. Two turns to recharge.', true),
 		orbitshiftcharge: pressureBadge('mind', '◉', 'Orbit Shift 1/2',
 			pressurePayoffs.orbitshiftready, false, 'Land another Ground or Psychic attack to get ready.'),
 		orbitshiftready: pressureBadge('mind', '◉', 'Orbit Shift ready', pressurePayoffs.orbitshiftready, true),
@@ -2724,6 +2694,10 @@ export class PokemonSprite extends Sprite {
 		sanctuaryguard: pressureBadge('mind', '\u2b1f', 'Guard', sanctuaryGuardHelp),
 		paradiseguard: pressureBadge('mind', '⬟', 'Guard', 'Take 20% less from the next opposing attack.'),
 		frostguard: pressureBadge('tide', '❄', 'Guard', 'Frozen Devotion cuts damage from the next opposing attack by 25%.'),
+		clockone: pressureBadge('mind', '◷', '1/3', 'Both sides share time. Land two more Star Platinum punches or The World attacks.', false, 'Time'),
+		clocktwo: pressureBadge('mind', '◷', '2/3', 'One more Star Platinum punch or The World attack readies Stopped Time for both sides.', false, 'Time'),
+		clockready: pressureBadge('mind', '◷', 'Ready', 'After charging, a Star Platinum punch or The World attack opens Stopped Time for both sides. +2 priority. Ignores priority blockers, redirection and defensive boosts. Half damage through Protect.', true, 'Time'),
+		clockstopped: pressureBadge('mind', '◷', 'Stopped', 'Both sides get +2 priority on qualifying moves. Ignores priority blockers, redirection and defensive boosts. Half damage through Protect.', true, 'Time'),
 		boundone: pressureBadge('mind', '◇', '1/3', 'Two more hits trigger Full Bond. Each foe counts once per move.', false, 'Bond'),
 		boundtwo: pressureBadge('mind', '◇', '2/3', 'One more damaging hit triggers Full Bond and restores 1/4 HP.', false, 'Bond'),
 		fullbond: pressureBadge('mind', '◆', 'Full Bond', 'For three turns, take 20% less attack damage. Copied moves gain 20% power. Pure Love drains 25% of damage dealt.', true),
@@ -2768,7 +2742,7 @@ export class PokemonSprite extends Sprite {
 		crossfirebrace: pressureBadge('steel', '⬟', 'Braced',
 			'Quick Guard is ready. After one opponent hits this Pokémon, other players deal 60% less damage this turn.'),
 		rearguard: pressureBadge('steel', '⬟', 'Rear Guard',
-			'Covering a wounded teammate. The first attack is weakened; the second FFA attacker loses status, flinches and stat drops this turn.'),
+			'Covering a wounded teammate. The first attack deals 30% less damage. The second FFA attacker loses status, flinches and stat drops this turn.'),
 		crossfireguard40: pressureBadge('steel', '⬟', 'Crossfire −40%',
 			'This attacker deals 40% less damage to this Pokémon under Crossfire Guard.'),
 		crossfireguard50: pressureBadge('steel', '⬟', 'Crossfire −50%',

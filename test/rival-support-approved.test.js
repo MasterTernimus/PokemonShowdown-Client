@@ -48,7 +48,10 @@ it('displays passive Chlorophyll once alongside Swarm for Leavanny', () => {
   '|switch|p1a: Leavanny|Leavanny, L100|100/100','|switch|p2a: Mew|Mew, L100|100/100']});
  try {
   const p = battle.p1.active[0], species = Dex.species.get('Leavanny');
-  assert.deepEqual(species.passives, ['swarm', 'chlorophyll']);
+  assert.deepEqual(species.passives, ['sunweaver']);
+  assert.equal(Dex.abilities.get('sunweaver').name, 'Sunweaver');
+  const effects = Dex.getPassiveAbilityEffects('sunweaver');
+  assert(effects.has('swarm') && effects.has('chlorophyll'));
   assert.deepEqual(species.abilities, {0:'Spirit Knight',1:'Triage',H:'Sharpness'});
   const own = {speciesForme:'Leavanny', ability:'Triage', baseAbility:'Triage',
    passives:species.passives, item:'', hp:301, maxhp:301, level:100, status:'',

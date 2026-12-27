@@ -2089,7 +2089,9 @@ const BattleFieldRules = [
 				this.add('-message', 'Legendary power accelerated the attack!');
 				modifier *= adaptiveCycle.adaptiveFieldMultiplier(this, source, target, 1.5);
 			}
+			const calledJudgment = move.id === 'judgment' && move.sourceEffect === 'naturepower';
 			if (
+				!calledJudgment &&
 				(move.type === 'Fairy' || move.type === 'Normal') &&
 				(move.category === 'Special' || move.signatureLearnedCategory === 'Special')
 			) {
@@ -2100,7 +2102,7 @@ const BattleFieldRules = [
 					adaptiveCycle.adaptiveFieldMultiplier(this, source, target, 1.5)
 				);
 			}
-			if (move.type === 'Dragon' || move.type === 'Psychic') {
+			if (!calledJudgment && (move.type === 'Dragon' || move.type === 'Psychic')) {
 				this.add('-message', 'The legendary energy resonated with the attack!');
 				modifier *= adaptiveCycle.adaptiveFieldMultiplier(this, source, target, 1.2);
 			}
@@ -2775,9 +2777,14 @@ const BattleFieldRules = [
 				this.add('-message', 'The ethereal energy strengthened the attack!');
 				modifier *= adaptiveCycle.adaptiveFieldMultiplier(this, source, target, 1.5);
 			}
-			if (strongBoost.includes(move.id)) {
+			if (strongBoost.includes(move.id) || move.id === 'lightfall') {
 				this.add('-message', 'The light shone through the infinite darkness!');
-				modifier *= adaptiveCycle.adaptiveFieldMultiplier(this, source, target, 2);
+				modifier *= adaptiveCycle.adaptiveFieldMultiplier(
+					this,
+					source,
+					target,
+					move.name === 'Lightfall' ? 1.5 : 2
+				);
 			}
 			if (move.id === 'doomdesire' || move.id === 'nostraswish') {
 				this.add('-message', 'A star came crashing down on ' + target.name);
@@ -3245,9 +3252,14 @@ const BattleFieldRules = [
 					this.add('-message', 'Starlight surged through the attack!');
 					modifier *= adaptiveCycle.adaptiveFieldMultiplier(this, source, target, 1.5);
 				}
-				if (strongBoost.includes(move.id)) {
+				if (strongBoost.includes(move.id) || move.id === 'lightfall') {
 					this.add('-message', 'The astral energy boosted the attack!');
-					modifier *= adaptiveCycle.adaptiveFieldMultiplier(this, source, target, 2);
+					modifier *= adaptiveCycle.adaptiveFieldMultiplier(
+						this,
+						source,
+						target,
+						move.name === 'Lightfall' ? 1.5 : 2
+					);
 				}
 				return this.chainModify(modifier);
 			}
@@ -8569,6 +8581,15 @@ const BattleFieldMoveRules = {
 			}
 		},
 		base: {secondaries: [{chance: 10, boosts: {spd: -1}}], critRatio: 1},
+		uncertain: false,
+	},
+	frostsquall: {
+		onModifyMove(move, source, target) {
+			if (target && this.field.isTerrain('coldeclipseterrain')) {
+				move.accuracy = true;
+			}
+		},
+		base: {secondaries: [{chance: 100, boosts: {spe: -1}}], critRatio: 1},
 		uncertain: false,
 	},
 };

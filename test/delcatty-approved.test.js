@@ -10,9 +10,8 @@ describe('Explicit Delcatty redesign data and selection',()=>{
   assert.deepEqual(s.abilities,{
     0: 'Prankster',
     1: 'Fluffy',
-    H: 'Normalize',
-    S: 'False Memories',
-    E: 'Perfect Idol',
+    H: 'False Memories',
+    S: 'Perfect Idol',
   });assert.deepEqual(s.passives,['moonlitprowl']);assert(Dex.hasAbilityEffect(s,'infiltrator'));assert(Dex.hasAbilityEffect(s,'limber'));
  });
  for(const move of additions)it(move+' appears once and is selectable',()=>{

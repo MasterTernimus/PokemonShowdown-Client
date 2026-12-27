@@ -57,7 +57,7 @@ describe('Composite description client parity', () => {
   assert.deepEqual(Dex.species.get('volcarona').abilities, {"0":"Cinder Scales","1":"Shield Dust","H":"Dawn Herald"});
   const monkey = Dex.species.get('ambipom');
   assert.deepEqual(monkey.abilities, {0:'Whiplash', 1:'Technician', H:'Scrappy'});
-  assert.deepEqual(monkey.passives, ['skilllink']);
+  assert.deepEqual(monkey.passives, ['twintails']);
   const cow = Dex.species.get('miltank');
   assert.deepEqual(cow.abilities, {0:'Holy Cow', 1:'Scrappy', H:'Stamina'});
   assert.deepEqual(cow.passives, ['sapsipper']);

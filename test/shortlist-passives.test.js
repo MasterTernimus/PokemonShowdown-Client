@@ -3,11 +3,11 @@ const assert = require('assert').strict, fs = require('fs'), vm = require('vm');
 require('./battle.test');
 const BattleAbilitySearch = new Function(fs.readFileSync('play.pokemonshowdown.com/js/battle-dex-search.js', 'utf8') + '\nreturn BattleAbilitySearch;')();
 describe('Approved shortlist and Burning Rage presentation', () => {
- it('shows Unburden as an additional Veluza option without moving Swift Swim or event Aevian Rocket', () => {
+ it('shows Unburden in Veluza’s second slot and Aevian Rocket as its only event', () => {
   const rows = BattleAbilitySearch.prototype.getBaseResults.call({dex: Dex, species: 'veluza', format: 'gen9nofieldsinglesgame'});
   const options = rows.filter(row=>row[0]==='ability').map(row=>row[1]);
-  assert.deepEqual(options,['moldbreaker','swiftswim','sharpness','unburden','aevianrocket']);
-  assert(rows.some(row=>row[0]==='header'&&row[1]==='Additional Ability'));
+  assert.deepEqual(options,['moldbreaker','unburden','sharpness','aevianrocket']);
+  assert(!rows.some(row=>row[0]==='header'&&row[1]==='Additional Ability'));
   const special=rows.findIndex(row=>row[0]==='header'&&row[1]==='Special Event Abilities');
   assert(rows.findIndex(row=>row[1]==='unburden')<special);
   assert(rows.findIndex(row=>row[1]==='aevianrocket')>special);

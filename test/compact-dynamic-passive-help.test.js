@@ -13,7 +13,7 @@ describe('Dynamic passive help stays outside compact Moves', () => {
  for (const [species, ability, move, passive, type] of [
   ['Reuniclus', 'Cellular Concord', 'Drain Punch', 'adaptivecell', 'Fighting'],
   ['Reuniclus', 'Cellular Concord', 'Psychic', 'adaptivecell', 'Psychic'],
-  ['Gothitelle', 'Frisk', 'Dark Pulse', 'eclipsevision', 'Dark'],
+  ['Gothitelle', 'Predestined End', 'Dark Pulse', 'eclipsevision', 'Dark'],
  ]) it(species + '/' + move + ' keeps one contextual note in passive help', () => {
   const html = render.call({curTeam: {dex: Dex, gen: 9}, currentFormPreview: () => null}, {species, ability, moves: [move]}, 0);
   assert(html.includes('data-passive-id="' + passive + '"'));

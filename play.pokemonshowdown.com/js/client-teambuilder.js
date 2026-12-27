@@ -3672,7 +3672,7 @@
 					this.$('input[name=move1]').val(this.curSet.moves[0] || '');
 				}
 				this.updatePokemonSprite();
-				if (selectNext) this.$(this.$('input[name=ability]').length ? 'input[name=ability]' : 'input[name=move1]').select();
+				if (selectNext) this.focusChartInput(this.$('input[name=ability]').length ? 'ability' : 'move1', true);
 				break;
 			case 'ability':
 				var previousSpecies = this.curSet.species;
@@ -5432,7 +5432,9 @@
 			this.selectionUndo = {team: team, index: index, before: before, after: T.clone(this.curSetList[index])}; this.showSelectionUndo();
 		}
 		if (next && this.curSet && this.curSet.species) {
-			if (field === 'move4' && this.curSet.moves && this.curSet.moves[3]) {
+			// Only advance to EVs when completing a new moveset, never while revising one.
+			if (field === 'move4' && before && !(before.moves && before.moves[3]) &&
+				this.curSet.moves && this.curSet.moves.filter(Boolean).length === 4) {
 				this.stats();
 				var form = this.$('.statform')[0];
 				if (form) {
@@ -5440,7 +5442,7 @@
 					form.focus({preventScroll: true});
 					form.scrollIntoView({block: 'start', behavior: 'auto'});
 				}
-			} else if (/^(pokemon|move[1-4])$/.test(field)) this.returnToPokemonEditor();
+			} else if (/^(pokemon|move[1-4])$/.test(field)) this.returnToPokemonEditor(true);
 		}
 		return result;
 	};
@@ -5479,6 +5481,7 @@
 		if (this.editorScrollContext && view.every(function (value, index) {
 			return value === this.editorScrollContext[index];
 		}, this)) this.$el.scrollTop(this.editorScroll);
+		this.editorScrollContext = null;
 		return result;
 	};
 	proto.events['input .current-team-search'] = 'filterCurrentTeam';
@@ -5680,7 +5683,7 @@ function renderStarterPassives(species) {
 		input.focus({preventScroll: true});
 		if (select) input.select();
 	};
-	proto.returnToPokemonEditor = function () {
+	proto.returnToPokemonEditor = function (automatic) {
 		var input = this.curChartName && this.$('input[name=' + this.curChartName + ']')[0];
 		var editor = this.$('.teamchartbox.individual')[0] || input;
 		if (!editor) return;
@@ -5691,8 +5694,10 @@ function renderStarterPassives(species) {
 		} else if (input) {
 			input.focus({preventScroll: true});
 		}
+		// A selection is not a request to scroll a partially visible editor to the top.
 		var bounds = editor.getBoundingClientRect();
 		var viewport = this.el.getBoundingClientRect();
+		if (automatic === true && bounds.bottom > viewport.top && bounds.top < viewport.bottom) return;
 		// An explicit Back action reveals an off-screen field using the smallest scroll.
 		if (bounds.top < viewport.top || bounds.bottom > viewport.bottom) {
 			editor.scrollIntoView({block: 'start', behavior: 'auto'});
@@ -5770,7 +5775,6 @@ function renderStarterPassives(species) {
 			var result = original.apply(this, arguments);
 			if (stats) { this.curChartType = 'stats'; this.updateStatForm(); }
 			this.el.scrollTop = top; this.el.scrollLeft = left;
-			var el = this.el; requestAnimationFrame(function () { el.scrollTop = top; el.scrollLeft = left; });
 			return result;
 		};
 	});
@@ -6124,8 +6128,17 @@ function renderStarterPassives(species) {
 	var p = window.TeambuilderRoom.prototype;
 	p.mobileBuilderView = function (open) {
 		if (!(window.matchMedia && window.matchMedia('(max-width:639px)').matches)) return;
+		var entering = open && !this.$('.mobile-picker-open').length;
 		this.$('.editing-set').toggleClass('mobile-picker-open', open);
-		if (open) {if (!this.$('.teambuilder-results .picker-return-bar').length) this.$('.teambuilder-results').prepend('<div class="picker-return-bar"><button type="button" class="button" name="returnToPokemonEditor">Back to Pokémon</button></div>'); this.$('.picker-return-bar').show(); this.$('.teambuilder-results').attr('aria-label', 'Edit ' + (this.curChartType || 'Pokémon')); this.$el.scrollTop(0); var search = this.$('.picker-search-input')[0]; if (search && this.curChartType in this.searchChartTypes) search.focus({preventScroll: true});}
+		if (!open) return;
+		if (!this.$('.teambuilder-results .picker-return-bar').length) {
+			this.$('.teambuilder-results').prepend('<div class="picker-return-bar"><button type="button" class="button" name="returnToPokemonEditor">Back to Pokémon</button></div>');
+		}
+		this.$('.picker-return-bar').show();
+		this.$('.teambuilder-results').attr('aria-label', 'Edit ' + (this.curChartType || 'Pokémon'));
+		if (entering) this.$el.scrollTop(0);
+		var search = this.$('.picker-search-input')[0];
+		if (search && this.curChartType in this.searchChartTypes) search.focus({preventScroll: true});
 	};
 	['chartFocus', 'stats', 'details'].forEach(function (name) {
 		var original = p[name];

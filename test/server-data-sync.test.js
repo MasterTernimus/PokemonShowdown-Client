@@ -27,19 +27,29 @@ describe('Server data synchronization', () => {
 			let dex;
 			before(() => { dex = loadDex(bundled); });
 
+			it('shows 10 base PP for Quicksilver Spear and keeps Illuminate separate from Sublight', () => {
+				assert.equal(dex.moves.get('quicksilverspear').pp, 10);
+				assert(!dex.getAbilityEffects('radiantmalice').has('illuminate'));
+				assert(!dex.abilities.get('radiantmalice').desc.includes('Illuminate'));
+				assert(dex.abilities.get('radiantmalice').desc.includes('Sublight'));
+				assert.match(dex.abilities.get('radiantmalice').desc, /light spear for 1\/12/);
+				assert.doesNotMatch(dex.abilities.get('radiantmalice').desc, /Speed/);
+			});
+
 			it('previews Greed IF and copy signatures only with the matching ability', () => {
 				for (const [species, ability, base, signature] of [
 					['Marowak', 'Unconditional Love', 'Mimic', 'purelove'],
 					['Marowak-Alola', 'Unconditional Love', 'Mimic', 'purelove'],
 					['Clefable', 'Endless Pursuit', 'Counter', 'returntozero'],
 					['Ledian', 'Star Platinum', 'Comet Punch', 'starbarrage'],
+					['Dusknoir', 'The World', 'Mega Punch', 'roadroller'],
 					['Spinda', 'Drunken Master', 'Dizzy Punch', 'stumblingfist'],
 				]) {
 					assert.equal(dex.getMegaMovePreview(base, {species, ability})?.move.id, signature);
 					assert(!dex.getMegaMovePreview(base, {species, ability: 'No Ability'}));
 				}
 				assert(dex.getAbilityEffects('alchemistsight').has('emptylibrary'));
-				assert.equal(dex.species.get('Espeon').abilities.F, 'Empty Library');
+				assert.equal(dex.species.get('Espeon').abilities[1], 'Empty Library');
 				assert.equal(dex.species.get('Kecleon').abilities[1], 'Adaptive Cycle');
 				for (const species of ['Bisharp', 'Kecleon']) {
 					assert(!Object.values(dex.species.get(species).abilities).includes('Unconditional Love'));
@@ -142,7 +152,7 @@ describe('Server data synchronization', () => {
 
 			it('syncs mixed Poliwrath, Reservoir and Royal Scales components', () => {
 				const p = dex.species.get('Poliwrath');
-				assert.deepEqual(JSON.parse(JSON.stringify(p.abilities)), {0: 'Reservoir', 1: 'Knuckle Tide', H: 'Crosscurrent', S: 'Aevian Ascendance'});
+				assert.deepEqual(JSON.parse(JSON.stringify(p.abilities)), {0: 'Clinch', 1: 'Iron Fist', H: 'Swift Swim', S: 'Aevian Ascendance'});
 				assert.equal(p.baseStats.atk, 95);
 				assert.equal(p.baseStats.spa, 87);
 				assert.equal(p.bst, 540);

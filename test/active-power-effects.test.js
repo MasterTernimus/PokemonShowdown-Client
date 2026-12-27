@@ -19,15 +19,15 @@ describe('Active aura and team power displays', () => {
 			stats: {atk: 100, def: 100, spa: 100, spd: 100, spe: 100}};
 		tips = new BattleTooltips(battle);
 	});
-	it('shows a single boost for Ambipom with Skill Link and Technician', () => {
+	it('shows only Technician power on Ambipom with Twin Tails', () => {
 		own.speciesForme = 'Ambipom';
-		own.passives = ['skilllink'];
+		own.passives = ['twintails'];
 		own.ability = own.baseAbility = 'Technician';
 		for (const id of ['tailslap', 'machpunch']) {
 			const move = Dex.moves.get(id);
 			const power = tips.getMoveBasePower(move, move.type, new ModifiableValue(battle, p, own), q);
 			assert.equal(power.value, move.basePower * 1.5);
-			assert.match(String(power), id === 'tailslap' ? /Skill Link/ : /Technician/);
+			assert.match(String(power), /Technician/);
 		}
 	});
 	it('shows Lantern Wake at 70/90 power and doubles the correct value against status', () => {

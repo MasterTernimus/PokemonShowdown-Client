@@ -3,9 +3,9 @@ const assert=require('assert').strict;require('./battle.test');
 describe('Gyarados Honchkrow and Kingdra local approved changes',()=>{
  it('Gyarados selectable slots and passive are exact',()=>{const s=Dex.species.get('gyarados');assert.deepEqual(s.abilities,{0:'Unbridled Wrath',1:'Intimidate',H:'Moxie'});assert.deepEqual(s.passives,['stormcall']);});
  it('Wrath exposes both primitive passive components and deduplicates selected Includes',()=>{for(const id of ['sheerforce','innerfocus']){assert(Dex.getPassiveAbilityEffects('unbridledwrath').has(id));assert(Dex.getAbilityComponentExclusions('unbridledwrath',['unbridledwrath']).includes(id));}assert.doesNotMatch(Dex.abilities.get('unbridledwrath').desc,/Intimidate is supplied separately/);});
- it('Honchkrow keeps Moxie and has Final Cut by default',()=>{const s=Dex.species.get('honchkrow');assert.deepEqual(s.passives,['moxie']);assert.deepEqual(s.abilities,{
+ it('Honchkrow keeps Moxie and has Final Cut by default',()=>{const s=Dex.species.get('honchkrow');assert.deepEqual(s.passives,['superluck']);assert.deepEqual(s.abilities,{
    0: 'Final Cut',
-   1: 'Void Command',
+   1: 'Moxie',
    H: 'Colourless King',
    S: 'Witchbeast Tamer',
  });});

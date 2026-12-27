@@ -87003,31 +87003,32 @@ for (const [id, update] of Object.entries({
 	},
 	"aipom": {
 		"abilities": {
-			"0": "Run Away",
-			"1": "Pickup",
-			"H": "Skill Link",
+			"0": "Pickup",
+			"1": "Prankster",
+			"H": "Sticky Fingers",
 		},
 		"baseStats": {
-			"hp": 55,
-			"atk": 70,
-			"def": 55,
+			"hp": 65,
+			"atk": 80,
+			"def": 60,
 			"spa": 40,
-			"spd": 55,
-			"spe": 85,
+			"spd": 60,
+			"spe": 100,
 		},
 		"types": [
 			"Normal",
 		],
-		"passives": [],
+		"passives": [
+			"runaway",
+		],
 		"replaceAbilities": true,
 	},
 	"alakazam": {
 		"abilities": {
-			"0": "Synchronize",
+			"0": "Limitless",
 			"1": "Grandmaster",
 			"H": "Magic Guard",
 			"S": "Aevian Discipline",
-			"E": "Limitless",
 		},
 		"baseStats": {
 			"hp": 80,
@@ -87047,11 +87048,10 @@ for (const [id, update] of Object.entries({
 	},
 	"alakazamalt": {
 		"abilities": {
-			"0": "Synchronize",
+			"0": "Limitless",
 			"1": "Grandmaster",
 			"H": "Magic Guard",
 			"S": "Aevian Discipline",
-			"E": "Limitless",
 		},
 		"baseStats": {
 			"hp": 80,
@@ -87443,9 +87443,9 @@ for (const [id, update] of Object.entries({
 		"baseStats": {
 			"hp": 75,
 			"atk": 105,
-			"def": 70,
-			"spa": 90,
-			"spd": 70,
+			"def": 75,
+			"spa": 75,
+			"spd": 80,
 			"spe": 115,
 		},
 		"types": [
@@ -87453,7 +87453,7 @@ for (const [id, update] of Object.entries({
 			"Fighting",
 		],
 		"passives": [
-			"skilllink",
+			"twintails",
 		],
 		"replaceAbilities": true,
 	},
@@ -89484,11 +89484,10 @@ for (const [id, update] of Object.entries({
 	},
 	"beheeyem": {
 		"abilities": {
-			"0": "Synchronize",
+			"0": "Predestined End",
 			"1": "Neutralization",
 			"H": "Memory Leak",
 			"S": "Mirror Chamber",
-			"E": "Predestined End",
 		},
 		"baseStats": {
 			"hp": 85,
@@ -90303,10 +90302,9 @@ for (const [id, update] of Object.entries({
 	"bronzong": {
 		"abilities": {
 			"0": "Elevate",
-			"1": "Heavy Metal",
+			"1": "Limitless",
 			"H": "Misaligned Stars",
 			"S": "Reflector",
-			"E": "Limitless",
 		},
 		"baseStats": {
 			"hp": 67,
@@ -91420,10 +91418,9 @@ for (const [id, update] of Object.entries({
 	"chandelure": {
 		"abilities": {
 			"0": "Soul Siphon",
-			"1": "Flame Body",
+			"1": "World in Ashes",
 			"H": "Cursed Collection",
 			"S": "Soul Fire",
-			"E": "World in Ashes",
 		},
 		"baseStats": {
 			"hp": 80,
@@ -92343,11 +92340,10 @@ for (const [id, update] of Object.entries({
 		"abilities": {
 			"0": "Misaligned Stars",
 			"1": "Relic Beam",
-			"H": "Clear Body",
-			"S": "Limitless",
+			"H": "Limitless",
 		},
 		"baseStats": {
-			"hp": 60,
+			"hp": 75,
 			"atk": 70,
 			"def": 105,
 			"spa": 70,
@@ -94082,9 +94078,8 @@ for (const [id, update] of Object.entries({
 		"abilities": {
 			"0": "Prankster",
 			"1": "Fluffy",
-			"H": "Normalize",
-			"S": "False Memories",
-			"E": "Perfect Idol",
+			"H": "False Memories",
+			"S": "Perfect Idol",
 		},
 		"baseStats": {
 			"hp": 90,
@@ -94107,9 +94102,8 @@ for (const [id, update] of Object.entries({
 		"abilities": {
 			"0": "Prankster",
 			"1": "Evil Santa",
-			"H": "Hustle",
-			"S": "Merchant of Death",
-			"E": "Frozen Promise",
+			"H": "Merchant of Death",
+			"S": "Frozen Promise",
 		},
 		"baseStats": {
 			"hp": 70,
@@ -95072,17 +95066,16 @@ for (const [id, update] of Object.entries({
 	"drapion": {
 		"abilities": {
 			"0": "Battle Armor",
-			"1": "Unnerve",
+			"1": "Crimson Scorpion",
 			"H": "Crushing Venom",
 			"S": "Aevian Toxin",
-			"E": "Crimson Scorpion",
 		},
 		"baseStats": {
 			"hp": 80,
-			"atk": 105,
+			"atk": 110,
 			"def": 115,
 			"spa": 60,
-			"spd": 75,
+			"spd": 85,
 			"spe": 95,
 		},
 		"types": [
@@ -95638,10 +95631,9 @@ for (const [id, update] of Object.entries({
 	},
 	"dusknoir": {
 		"abilities": {
-			"0": "Requiem",
+			"0": "Cursed Collection",
 			"1": "Misaligned Stars",
-			"H": "Frisk",
-			"S": "Cursed Collection",
+			"H": "The World",
 		},
 		"baseStats": {
 			"hp": 58,
@@ -96532,9 +96524,9 @@ for (const [id, update] of Object.entries({
 	},
 	"escavalier": {
 		"abilities": {
-			"0": "Dual Wield",
+			"0": "Tough Claws",
 			"1": "Divine Favor",
-			"H": "Ruined Sky",
+			"H": "Lanceguard",
 			"S": "Hollow Hero",
 		},
 		"baseStats": {
@@ -96579,11 +96571,10 @@ for (const [id, update] of Object.entries({
 	"espeon": {
 		"abilities": {
 			"0": "Trace",
-			"1": "Synchronize",
+			"1": "Empty Library",
 			"H": "Psychic Surge",
 			"S": "Mind Freeze",
 			"E": "Eclipse",
-			"F": "Empty Library",
 		},
 		"baseStats": {
 			"hp": 65,
@@ -98181,8 +98172,7 @@ for (const [id, update] of Object.entries({
 		"abilities": {
 			"0": "Spring Fur",
 			"1": "Simple",
-			"H": "Frisk",
-			"S": "Loyal Attendant",
+			"H": "Loyal Attendant",
 		},
 		"baseStats": {
 			"hp": 90,
@@ -98321,7 +98311,7 @@ for (const [id, update] of Object.entries({
 			"hp": 70,
 			"atk": 77,
 			"def": 60,
-			"spa": 97,
+			"spa": 105,
 			"spd": 60,
 			"spe": 108,
 		},
@@ -99980,8 +99970,7 @@ for (const [id, update] of Object.entries({
 		"abilities": {
 			"0": "Shadow Tag",
 			"1": "Temporal Shift",
-			"H": "Frisk",
-			"S": "Predestined End",
+			"H": "Predestined End",
 		},
 		"baseStats": {
 			"hp": 75,
@@ -100048,9 +100037,8 @@ for (const [id, update] of Object.entries({
 		"abilities": {
 			"0": "Frisk",
 			"1": "Harvest",
-			"H": "Flare Boost",
+			"H": "World in Ashes",
 			"S": "Soul Fire",
-			"E": "World in Ashes",
 		},
 		"baseStats": {
 			"hp": 85,
@@ -100073,9 +100061,8 @@ for (const [id, update] of Object.entries({
 		"abilities": {
 			"0": "Frisk",
 			"1": "Harvest",
-			"H": "Flare Boost",
+			"H": "World in Ashes",
 			"S": "Soul Fire",
-			"E": "World in Ashes",
 		},
 		"baseStats": {
 			"hp": 75,
@@ -100098,9 +100085,8 @@ for (const [id, update] of Object.entries({
 		"abilities": {
 			"0": "Frisk",
 			"1": "Harvest",
-			"H": "Flare Boost",
+			"H": "World in Ashes",
 			"S": "Soul Fire",
-			"E": "World in Ashes",
 		},
 		"baseStats": {
 			"hp": 55,
@@ -100123,9 +100109,8 @@ for (const [id, update] of Object.entries({
 		"abilities": {
 			"0": "Frisk",
 			"1": "Harvest",
-			"H": "Flare Boost",
+			"H": "World in Ashes",
 			"S": "Soul Fire",
-			"E": "World in Ashes",
 		},
 		"baseStats": {
 			"hp": 85,
@@ -100148,7 +100133,7 @@ for (const [id, update] of Object.entries({
 		"abilities": {
 			"0": "Unburden",
 			"1": "Toxic Signature",
-			"H": "Sticky Hold",
+			"H": "Corrosion",
 		},
 		"baseStats": {
 			"hp": 63,
@@ -100347,8 +100332,7 @@ for (const [id, update] of Object.entries({
 		"abilities": {
 			"0": "Cheek Pouch",
 			"1": "Accumulation",
-			"H": "Pickup",
-			"S": "Merchant of Death",
+			"H": "Merchant of Death",
 		},
 		"baseStats": {
 			"hp": 120,
@@ -100370,9 +100354,8 @@ for (const [id, update] of Object.entries({
 		"abilities": {
 			"0": "Guardian Tide",
 			"1": "Protean",
-			"H": "Swift Swim",
+			"H": "Shadow Retainer",
 			"S": "Battle Bond",
-			"E": "Shadow Retainer",
 		},
 		"baseStats": {
 			"hp": 72,
@@ -100752,8 +100735,7 @@ for (const [id, update] of Object.entries({
 		"abilities": {
 			"0": "Own Tempo",
 			"1": "Magic Bounce",
-			"H": "Gluttony",
-			"S": "Empty Library",
+			"H": "Empty Library",
 		},
 		"baseStats": {
 			"hp": 97,
@@ -101552,7 +101534,7 @@ for (const [id, update] of Object.entries({
 	"honchkrow": {
 		"abilities": {
 			"0": "Final Cut",
-			"1": "Void Command",
+			"1": "Moxie",
 			"H": "Colourless King",
 			"S": "Witchbeast Tamer",
 		},
@@ -101569,7 +101551,7 @@ for (const [id, update] of Object.entries({
 			"Flying",
 		],
 		"passives": [
-			"moxie",
+			"superluck",
 		],
 		"replaceAbilities": true,
 	},
@@ -104140,8 +104122,7 @@ for (const [id, update] of Object.entries({
 			"Grass",
 		],
 		"passives": [
-			"swarm",
-			"chlorophyll",
+			"sunweaver",
 		],
 		"replaceAbilities": true,
 	},
@@ -104421,10 +104402,9 @@ for (const [id, update] of Object.entries({
 	},
 	"linoone": {
 		"abilities": {
-			"0": "Pickup",
+			"0": "Merchant of Death",
 			"1": "Scrappy",
 			"H": "Quick Feet",
-			"S": "Merchant of Death",
 		},
 		"baseStats": {
 			"hp": 78,
@@ -104527,9 +104507,8 @@ for (const [id, update] of Object.entries({
 	"lokix": {
 		"abilities": {
 			"0": "Swarm Drive",
-			"1": "Unnerve",
+			"1": "Shadow Retainer",
 			"H": "Tinted Lens",
-			"S": "Shadow Retainer",
 		},
 		"baseStats": {
 			"hp": 71,
@@ -104774,10 +104753,10 @@ for (const [id, update] of Object.entries({
 			"H": "Drizzle",
 		},
 		"baseStats": {
-			"hp": 86,
+			"hp": 96,
 			"atk": 69,
 			"def": 78,
-			"spa": 84,
+			"spa": 94,
 			"spd": 86,
 			"spe": 91,
 		},
@@ -104797,10 +104776,10 @@ for (const [id, update] of Object.entries({
 			"H": "Drizzle",
 		},
 		"baseStats": {
-			"hp": 86,
+			"hp": 96,
 			"atk": 69,
 			"def": 78,
-			"spa": 84,
+			"spa": 94,
 			"spd": 86,
 			"spe": 91,
 		},
@@ -105250,9 +105229,9 @@ for (const [id, update] of Object.entries({
 	},
 	"magcargo": {
 		"abilities": {
-			"0": "Flame Body",
+			"0": "Dry Skin",
 			"1": "Weak Armor",
-			"H": "Evaporate",
+			"H": "Obsidian Shell",
 		},
 		"baseStats": {
 			"hp": 90,
@@ -105267,7 +105246,7 @@ for (const [id, update] of Object.entries({
 			"Rock",
 		],
 		"passives": [
-			"heatproof",
+			"evaporate",
 		],
 		"replaceAbilities": true,
 	},
@@ -105756,7 +105735,7 @@ for (const [id, update] of Object.entries({
 		"baseStats": {
 			"hp": 85,
 			"atk": 70,
-			"def": 73,
+			"def": 85,
 			"spa": 92,
 			"spd": 140,
 			"spe": 70,
@@ -105795,7 +105774,7 @@ for (const [id, update] of Object.entries({
 		"abilities": {
 			"0": "Chlorophyll",
 			"1": "Iron Barbs",
-			"H": "Storm Drain",
+			"H": "Solar Power",
 		},
 		"baseStats": {
 			"hp": 75,
@@ -105803,7 +105782,7 @@ for (const [id, update] of Object.entries({
 			"def": 77,
 			"spa": 106,
 			"spd": 77,
-			"spe": 60,
+			"spe": 75,
 		},
 		"types": [
 			"Grass",
@@ -106015,7 +105994,7 @@ for (const [id, update] of Object.entries({
 			"def": 72,
 			"spa": 104,
 			"spd": 89,
-			"spe": 87,
+			"spe": 95,
 		},
 		"types": [
 			"Bug",
@@ -106841,9 +106820,8 @@ for (const [id, update] of Object.entries({
 		"abilities": {
 			"0": "Intimidate",
 			"1": "Black Fang",
-			"H": "Quick Feet",
+			"H": "Colourless King",
 			"S": "Final Cut",
-			"E": "Colourless King",
 		},
 		"baseStats": {
 			"hp": 85,
@@ -106866,9 +106844,8 @@ for (const [id, update] of Object.entries({
 		"abilities": {
 			"0": "Intimidate",
 			"1": "Black Fang",
-			"H": "Quick Feet",
+			"H": "Colourless King",
 			"S": "Final Cut",
-			"E": "Colourless King",
 		},
 		"baseStats": {
 			"hp": 85,
@@ -106891,9 +106868,8 @@ for (const [id, update] of Object.entries({
 		"abilities": {
 			"0": "Intimidate",
 			"1": "Black Fang",
-			"H": "Quick Feet",
+			"H": "Colourless King",
 			"S": "Final Cut",
-			"E": "Colourless King",
 		},
 		"baseStats": {
 			"hp": 85,
@@ -107111,10 +107087,9 @@ for (const [id, update] of Object.entries({
 	},
 	"mimikyu": {
 		"abilities": {
-			"0": "Unnerve",
+			"0": "Patchwork Heart",
 			"1": "Misaligned Stars",
 			"H": "Unconditional Love",
-			"S": "Patchwork Heart",
 		},
 		"baseStats": {
 			"hp": 55,
@@ -107135,10 +107110,9 @@ for (const [id, update] of Object.entries({
 	},
 	"mimikyubusted": {
 		"abilities": {
-			"0": "Unnerve",
+			"0": "Patchwork Heart",
 			"1": "Misaligned Stars",
 			"H": "Unconditional Love",
-			"S": "Patchwork Heart",
 		},
 		"baseStats": {
 			"hp": 55,
@@ -107851,7 +107825,7 @@ for (const [id, update] of Object.entries({
 			"def": 88,
 			"spa": 110,
 			"spd": 105,
-			"spe": 70,
+			"spe": 80,
 		},
 		"types": [
 			"Ice",
@@ -107904,9 +107878,8 @@ for (const [id, update] of Object.entries({
 	"mudsdale": {
 		"abilities": {
 			"0": "Unyielding",
-			"1": "Own Tempo",
+			"1": "Mold Breaker",
 			"H": "Surefoot",
-			"S": "Broken Sanctuary",
 		},
 		"baseStats": {
 			"hp": 110,
@@ -108585,10 +108558,9 @@ for (const [id, update] of Object.entries({
 	"ninetalesalola": {
 		"abilities": {
 			"0": "Competitive",
-			"1": "Clear Body",
+			"1": "Frozen Devotion",
 			"H": "Snow Warning",
 			"S": "Frozen Promise",
-			"E": "Frozen Devotion",
 		},
 		"baseStats": {
 			"hp": 73,
@@ -109610,9 +109582,8 @@ for (const [id, update] of Object.entries({
 	"palossand": {
 		"abilities": {
 			"0": "Sand Spit",
-			"1": "Sand Force",
+			"1": "Cursed Collection",
 			"H": "Perish Body",
-			"S": "Cursed Collection",
 		},
 		"baseStats": {
 			"hp": 100,
@@ -110119,11 +110090,10 @@ for (const [id, update] of Object.entries({
 	},
 	"persian": {
 		"abilities": {
-			"0": "Unnerve",
+			"0": "Merchant of Death",
 			"1": "Adaptability",
 			"H": "Gilded Grace",
-			"S": "Merchant of Death",
-			"E": "Final Cut",
+			"S": "Final Cut",
 		},
 		"baseStats": {
 			"hp": 75,
@@ -111338,9 +111308,9 @@ for (const [id, update] of Object.entries({
 	},
 	"politoed": {
 		"abilities": {
-			"0": "Damp",
+			"0": "Storm Song",
 			"1": "Royal Decree",
-			"H": "Storm Song",
+			"H": "Drizzle",
 			"S": "Aevian King",
 		},
 		"baseStats": {
@@ -111422,9 +111392,9 @@ for (const [id, update] of Object.entries({
 	},
 	"poliwrath": {
 		"abilities": {
-			"0": "Reservoir",
-			"1": "Knuckle Tide",
-			"H": "Crosscurrent",
+			"0": "Clinch",
+			"1": "Iron Fist",
+			"H": "Swift Swim",
 			"S": "Aevian Ascendance",
 		},
 		"baseStats": {
@@ -111440,7 +111410,7 @@ for (const [id, update] of Object.entries({
 			"Fighting",
 		],
 		"passives": [
-			"tirelessmuscle",
+			"reservoir",
 		],
 		"replaceAbilities": true,
 	},
@@ -115320,9 +115290,8 @@ for (const [id, update] of Object.entries({
 	"shiftry": {
 		"abilities": {
 			"0": "Chlorophyll",
-			"1": "Pickpocket",
+			"1": "Merchant of Death",
 			"H": "Gale Revel",
-			"S": "Merchant of Death",
 		},
 		"baseStats": {
 			"hp": 90,
@@ -116367,8 +116336,7 @@ for (const [id, update] of Object.entries({
 		"abilities": {
 			"0": "Aftermath",
 			"1": "Corrosion",
-			"H": "Unnerve",
-			"S": "Loyal Attendant",
+			"H": "Loyal Attendant",
 		},
 		"baseStats": {
 			"hp": 105,
@@ -116606,11 +116574,10 @@ for (const [id, update] of Object.entries({
 	},
 	"slowkinggalar": {
 		"abilities": {
-			"0": "Oblivious",
+			"0": "Cursed Collection",
 			"1": "Cloud Nine",
 			"H": "Regenerator",
-			"S": "Cursed Collection",
-			"E": "Witch's Counsel",
+			"S": "Witch's Counsel",
 		},
 		"baseStats": {
 			"hp": 95,
@@ -117318,10 +117285,9 @@ for (const [id, update] of Object.entries({
 	"spidops": {
 		"abilities": {
 			"0": "Insomnia",
-			"1": "Frisk",
+			"1": "Shadow Retainer",
 			"H": "Stakeout",
 			"S": "Endless Pursuit",
-			"E": "Shadow Retainer",
 		},
 		"baseStats": {
 			"hp": 90,
@@ -117385,10 +117351,9 @@ for (const [id, update] of Object.entries({
 	"spiritomb": {
 		"abilities": {
 			"0": "Keystone Seal",
-			"1": "Unnerve",
+			"1": "Cursed Collection",
 			"H": "Infiltrator",
-			"S": "Cursed Collection",
-			"E": "Endless Pursuit",
+			"S": "Endless Pursuit",
 		},
 		"baseStats": {
 			"hp": 75,
@@ -118824,7 +118789,7 @@ for (const [id, update] of Object.entries({
 	},
 	"tauros": {
 		"abilities": {
-			"0": "Intimidate",
+			"0": "Stampede",
 			"1": "Hot Streak",
 			"H": "Brute Force",
 		},
@@ -120094,9 +120059,8 @@ for (const [id, update] of Object.entries({
 	"trevenant": {
 		"abilities": {
 			"0": "Harvest",
-			"1": "Frisk",
+			"1": "Cursed Collection",
 			"H": "Grassy Surge",
-			"S": "Cursed Collection",
 		},
 		"baseStats": {
 			"hp": 95,
@@ -120733,9 +120697,8 @@ for (const [id, update] of Object.entries({
 	"ursaring": {
 		"abilities": {
 			"0": "Savage Resolve",
-			"1": "Unnerve",
+			"1": "Broken Sanctuary",
 			"H": "Intimidate",
-			"S": "Broken Sanctuary",
 		},
 		"baseStats": {
 			"hp": 100,
@@ -120968,10 +120931,9 @@ for (const [id, update] of Object.entries({
 	"veluza": {
 		"abilities": {
 			"0": "Mold Breaker",
-			"1": "Swift Swim",
+			"1": "Unburden",
 			"H": "Sharpness",
 			"S": "Aevian Rocket",
-			"E": "Unburden",
 		},
 		"baseStats": {
 			"hp": 90,
@@ -122295,9 +122257,8 @@ for (const [id, update] of Object.entries({
 		"abilities": {
 			"0": "Cold Open",
 			"1": "Infiltrator",
-			"H": "Pickpocket",
+			"H": "Witchbeast Tamer",
 			"S": "Bad Seeds",
-			"E": "Witchbeast Tamer",
 		},
 		"baseStats": {
 			"hp": 85,
@@ -122960,11 +122921,10 @@ for (const [id, update] of Object.entries({
 	},
 	"xatu": {
 		"abilities": {
-			"0": "Synchronize",
+			"0": "Predestined End",
 			"1": "Tinted Lens",
 			"H": "Sky Fold",
-			"S": "Predestined End",
-			"E": "Limitless",
+			"S": "Limitless",
 		},
 		"baseStats": {
 			"hp": 65,
@@ -123271,11 +123231,10 @@ for (const [id, update] of Object.entries({
 	},
 	"zangoose": {
 		"abilities": {
-			"0": "Quick Feet",
+			"0": "Azure Flash",
 			"1": "Toxic Boost",
 			"H": "Scrappy",
 			"S": "Cornered Instinct",
-			"E": "Azure Flash",
 		},
 		"baseStats": {
 			"hp": 83,
@@ -128116,8 +128075,16 @@ const CUSTOM_ABILITY_DISPLAY_COMPONENTS: {[id: string]: string[]} = {
 		"waterabsorb",
 		"soundproof",
 	],
+	"stickyfingers": [
+		"pickpocket",
+	],
+	"twintails": [],
+	"clinch": [
+		"innerfocus",
+	],
+	"obsidianshell": [],
 	"stormsong": [
-		"drizzle",
+		"damp",
 		"liquidvoice",
 	],
 	"astralward": [],
@@ -128925,6 +128892,10 @@ const CUSTOM_ABILITY_DISPLAY_COMPONENTS: {[id: string]: string[]} = {
 	"fullmetalbody": [],
 	"furcoat": [],
 	"galewings": [],
+	"sunweaver": [
+		"swarm",
+		"chlorophyll",
+	],
 	"wingedwraith": [
 		"innerfocus",
 		"infiltrator",
@@ -129962,6 +129933,7 @@ const CUSTOM_ABILITY_DISPLAY_COMPONENTS: {[id: string]: string[]} = {
 	"dreadwake": [],
 	"dynamoheart": [
 		"vitalspirit",
+		"voltabsorb",
 	],
 	"furnaceheart": [
 		"vitalspirit",
@@ -130166,9 +130138,12 @@ const CUSTOM_ABILITY_DISPLAY_COMPONENTS: {[id: string]: string[]} = {
 		"gluttony",
 		"cudchew",
 	],
-	"invisiblewall": [],
+	"invisiblewall": [
+		"soundproof",
+	],
 	"sentinelfist": [
 		"ironfist",
+		"sturdy",
 	],
 	"pursuitwake": [
 		"infiltrator",
@@ -131286,9 +131261,7 @@ const CUSTOM_ABILITY_DISPLAY_COMPONENTS: {[id: string]: string[]} = {
 	"perfectconstruction": [
 		"battlearmor",
 	],
-	"radiantmalice": [
-		"illuminate",
-	],
+	"radiantmalice": [],
 	"perfectidol": [
 		"dazzling",
 		"wonderskin",
@@ -131319,6 +131292,7 @@ const CUSTOM_ABILITY_DISPLAY_COMPONENTS: {[id: string]: string[]} = {
 		"infiltrator",
 	],
 	"starplatinum": [],
+	"theworld": [],
 	"drunkenmaster": [
 		"scrappy",
 	],
@@ -131365,6 +131339,10 @@ const CUSTOM_ABILITY_DISPLAY_COMPONENTS: {[id: string]: string[]} = {
 	],
 	"guidingbeacon": [
 		"oblivious",
+	],
+	"stampede": [
+		"intimidate",
+		"scrappy",
 	],
 };
 // END SERVER WORKING SYNC DISPLAY COMPONENTS
@@ -131428,6 +131406,14 @@ const CUSTOM_SIGNATURE_PASSIVE_REMOVED_COMPONENTS: {[id: string]: readonly strin
 	],
 };
 const CUSTOM_SIGNATURE_PASSIVE_COMPONENTS: {[id: string]: readonly string[]} = {
+	"reservoir": [
+		"waterabsorb",
+		"gluttony",
+	],
+	"sunweaver": [
+		"swarm",
+		"chlorophyll",
+	],
 	"wingedwraith": [
 		"innerfocus",
 		"infiltrator",
@@ -131719,9 +131705,6 @@ const CUSTOM_ABILITY_COMPONENT_EXCLUSIONS: {[id: string]: readonly string[]} = {
 	],
 	"baitedbloom": [
 		"stickyhold",
-	],
-	"invisiblewall": [
-		"soundproof",
 	],
 	"nobledance": [
 		"owntempo",
@@ -132813,7 +132796,7 @@ const CUSTOM_SHARED_PASSIVE_DESCRIPTIONS: {[id: string]: {passive: string; desc:
 	"froststalker": {
 		"passive": "stakeout",
 		"shortDesc": "Stakeout + Sharpness + Refrigerate + Witchbeast Tamer. Feeding Frenzy blocks healing.",
-		"desc": "Stakeout + Sharpness + Refrigerate + Witchbeast Tamer. Feeding Frenzy blocks healing. Hunt one foe for +20% damage dealt and −20% taken. After 2 charges, add a 50-power Dark hit. This extra hit blocks healing for 3 turns. Fallen Smile shares 6 Obsession across different roles. Great Fire gives the group +20% damage for 4 turns.",
+		"desc": "Stakeout + Sharpness + Refrigerate + Witchbeast Tamer. Feeding Frenzy blocks healing. Hunt one foe for +20% damage dealt and −20% taken. After 2 charges, add a 50-power Dark hit. This extra hit blocks healing for 3 turns. Fallen Smile • 2 roles share 4 Obsession. Hits and follow-ups build Great Fire (+20% damage for 4 turns).",
 	},
 	"reapersgrip": {
 		"passive": "unaware",
@@ -132838,7 +132821,7 @@ const CUSTOM_SHARED_PASSIVE_DESCRIPTIONS: {[id: string]: {passive: string; desc:
 	"soulcremation": {
 		"passive": "infiltrator",
 		"shortDesc": "Soul Siphon + Flame Body + World in Ashes.",
-		"desc": "Soul Siphon + Flame Body + World in Ashes. Absorb Fire. Contact has a 30% burn chance. Fire and Ghost hits drain ⅓ of damage, capped at ⅙ HP per turn, and block healing. Ghost hits lower burned foes’ Sp. Def once per turn. Fallen Smile shares 6 Obsession across different roles. Great Fire gives the group +20% damage for 4 turns.",
+		"desc": "Soul Siphon + Flame Body + World in Ashes. Absorb Fire. Contact has a 30% burn chance. Fire and Ghost hits drain ⅓ of damage, capped at ⅙ HP per turn, and block healing. Ghost hits lower burned foes’ Sp. Def once per turn. Fallen Smile • 2 roles share 4 Obsession. Hits and follow-ups build Great Fire (+20% damage for 4 turns).",
 	},
 	"phantomfist": {
 		"passive": "noguard",
@@ -133017,7 +133000,7 @@ const CUSTOM_SHARED_PASSIVE_DESCRIPTIONS: {[id: string]: {passive: string; desc:
 	},
 	"sirius": {
 		"passive": "rivalmalice",
-		"desc": "Whiplash, Venam’s Strike and Bloodstained Smile. Poison Fang becomes Drake Fang. Drake Fang has 85 power, 30% bad poison and 10% flinch. It gets Venam’s Strike’s Steel matchup, drain and Heal Block. Fallen Smile shares 6 Obsession across different roles. Great Fire gives the group +20% damage for 4 turns.",
+		"desc": "Whiplash, Venam’s Strike and Bloodstained Smile. Poison Fang becomes Drake Fang. Drake Fang has 85 power, 30% bad poison and 10% flinch. It gets Venam’s Strike’s Steel matchup, drain and Heal Block. Fallen Smile • 2 roles share 4 Obsession. Hits and follow-ups build Great Fire (+20% damage for 4 turns).",
 		"shortDesc": "Whiplash, Venam’s Strike and Bloodstained Smile. Poison Fang becomes Drake Fang.",
 	},
 	"supremeoverlord": {
@@ -133802,7 +133785,7 @@ Object.assign(CUSTOM_ABILITY_UPDATES, {
 		"name": "Argent Devotion",
 		"num": 10199,
 		"gen": 9,
-		"desc": "Includes Inner Focus. Once per entry, damaging a foe with a slicing move guards through the following turn. The next physical contact hit from a foe deals 30% less damage. Through the following turn, the next Veil Slash against that attacker ignores positive defensive stages. Mega Evolution puts Slash in the fourth move slot. Spirit Knight: Inner Focus. Slicing attacks gain 20% power. Spirit Harmony adds two spirits for the first damaging attack against a foe and each change of attack type. Repeats and switches keep progress. At two, heal 1/16 HP. At four, clear Attack and Sp. Atk drops. At six, Rainbow Sword empowers the next successful slice. It gains 50% power instead, ignores positive defensive stages and uses the best type among its own and the last two charged types, keeping original STAB. Then the cycle resets. Last Colour: Fairy Wind becomes Severing Gale. Damaging winds bypass screens and Substitute. After an ally faints, the next wind hit gains 30% power. This does not stack. With a living King, heal 1/16 HP each turn. Once per turn, a wind hit on a marked foe lowers its higher offense by 1. When the last King falls, that wind hit also ignores defensive boosts and gains 10% power per remaining Loyalty. Optional Court member. Does not spend Purge or fill a required role.",
+		"desc": "Includes Inner Focus. Once per entry, damaging a foe with a slicing move guards through the following turn. The next physical contact hit from a foe deals 30% less damage. Through the following turn, the next Veil Slash against that attacker ignores positive defensive stages. Mega Evolution puts Slash in the fourth move slot. Spirit Knight: Inner Focus. Slicing attacks gain 20% power. Spirit Harmony adds two spirits for the first damaging attack against a foe and each change of attack type. Repeats and switches keep progress. At two, heal 1/16 HP. At four, clear Attack and Sp. Atk drops. At six, Rainbow Sword empowers the next successful slice. It gains 50% power instead, ignores positive defensive stages and uses the best type among its own and the last two charged types, keeping original STAB. Then the cycle resets. Last Colour: Fairy Wind becomes Severing Gale. Damaging winds bypass screens and Substitute. After an ally faints, the next wind hit gains 30% power. This does not stack. With a living King, heal 1/16 HP each turn. Once per turn, a wind hit on a marked foe lowers its higher offense by 1. When the last King falls, that wind hit also ignores defensive boosts and gains 10% power per remaining Loyalty. When the King falls, one Last Colour user heals ¼ and gains +1 to its higher offense. Purge lowers both enemy offenses by 1.",
 		"shortDesc": "Spirit Knight + Last Colour. First slicing hit readies a 30% contact parry and Veil Slash riposte.",
 		"rating": 4.5,
 		"flags": {
@@ -133984,7 +133967,7 @@ Object.assign(CUSTOM_ABILITY_UPDATES, {
 		"name": "Aegis Flame",
 		"num": 10034,
 		"gen": 9,
-		"desc": "Magic Guard + Predestined End. Status and Hexfire drops build Hex Pressure. Two hits on afflicted foes or Hexfire drops prime a 30% boost to your next special Fire, Psychic or Ghost attack. A charged Hexfire drops the higher offense by 2. Fallen Smile shares 6 Obsession across different roles. Great Fire gives the group +20% damage for 4 turns.",
+		"desc": "Magic Guard + Predestined End. Status and Hexfire drops build Hex Pressure. Two hits on afflicted foes or Hexfire drops prime a 30% boost to your next special Fire, Psychic or Ghost attack. A charged Hexfire drops the higher offense by 2. Fallen Smile • 2 roles share 4 Obsession. Hits and follow-ups build Great Fire (+20% damage for 4 turns).",
 		"shortDesc": "Magic Guard + Predestined End. Status and Hexfire drops build Hex Pressure.",
 		"rating": 5,
 		"flags": {
@@ -134090,8 +134073,8 @@ Object.assign(CUSTOM_ABILITY_UPDATES, {
 		"name": "Aurora Domain",
 		"num": 11121,
 		"gen": 9,
-		"desc": "Ice Body restores HP in hail and can frostbite on contact. Relic Veil + Refrigerate + Frozen Promise. Sets hail and Mist. Electric moves gain STAB and never miss in hail. Fainting grants five turns of Aurora Veil. Frozen Promise: Immune to hail damage. The first damaging enemy hit per entry deals 25% less damage. Later hits from frostbitten foes deal 15% less. Ice and Fairy attacks have at least a 20% frostbite chance. Glaciation gains one charge per foe damaged by these moves, plus one per turn for inflicting frostbite. Switching saves charges. At three, Puck summons five turns of hail once per battle. For three turns or until switching, Ice moves gain 25% power and ignore the Ice type’s resistance, and special attacks deal 20% less damage. Fainting before awakening instead summons hail and lowers all foes’ Speed by 1. Glaciation heals 1/8 at one and guards the next Court hit at two. Court allies crossing half HP grant a charge. The King falling awakens the Beast or extends it by two turns. The awakened Beast protects the Court from hail. Purge inflicts frostbite and fills Glaciation.",
-		"shortDesc": "Relic Veil + Refrigerate + Frozen Promise. Fainting grants Aurora Veil.",
+		"desc": "Relic Veil + Refrigerate + Frozen Promise. Sets hail and Mist. Electric moves get STAB and never miss in hail. Frozen Promise cuts the first hit per entry by 25%. Ice and Fairy hits and frostbite build Glaciation. At three charges, Puck summons five turns of hail once per battle. For three turns or until switching, Ice moves get 25% more power and bypass Ice resistance, and incoming special damage falls 20%. Fainting before awakening instead summons hail and lowers opposing Speed by 1.",
+		"shortDesc": "Relic Veil + Refrigerate + Frozen Promise.",
 		"rating": 5,
 		"flags": {},
 		"isNonstandard": null,
@@ -134120,7 +134103,7 @@ Object.assign(CUSTOM_ABILITY_UPDATES, {
 		"name": "Azure Flash",
 		"num": 34402,
 		"gen": 9,
-		"desc": "Murasame bypasses Substitute and screens. Masayume always hits and ignores defensive boosts. Switch swords after a successful slice. The next slice against the King’s attacker gains priority. Gain one crit stage against foes disabled by Shadow Retainer. Purge combines both swords and guarantees a crit. Chess Board grants extra Loyalty for the first slice on a mark. Split Second: Azure Flash Ninjask and Shadow Retainer Shedinja each prime the other on a hit. From the following turn, the partner’s next signature has +1 priority once per battle.",
+		"desc": "Murasame bypasses Substitute and screens. Masayume always hits and ignores defensive boosts. Switch swords after a successful slice. The next slice against the King’s attacker gains priority. Gain one crit stage against foes disabled by Shadow Retainer. Purge combines both swords and guarantees a crit. Split Second: Azure Flash Ninjask and Shadow Retainer Shedinja each prime the other on a hit. From the following turn, the partner’s next signature has +1 priority once per battle.",
 		"shortDesc": "Sharpness. Alternate slicing perks. Night Slash becomes Azure Sever.",
 		"rating": 4,
 		"flags": {},
@@ -134525,7 +134508,7 @@ Object.assign(CUSTOM_ABILITY_UPDATES, {
 		"name": "Bloodstained Smile",
 		"num": 33985,
 		"gen": 9,
-		"desc": "Super Luck. Slices drain ¼ damage, or ⅓ on a critical hit. Night Slash becomes Crimson Carve. Once per battle below ¼ HP, cure status, heal half and guarantee your next slicing crit. Fallen Smile shares 6 Obsession across different roles. Great Fire gives the group +20% damage for 4 turns.",
+		"desc": "Super Luck. Slices drain ¼ damage, or ⅓ on a critical hit. Night Slash becomes Crimson Carve. Once per battle below ¼ HP, cure status, heal half and guarantee your next slicing crit. Fallen Smile • 2 roles share 4 Obsession. Hits and follow-ups build Great Fire (+20% damage for 4 turns).",
 		"shortDesc": "Super Luck. Slices drain ¼ damage, or ⅓ on a critical hit.",
 		"rating": 4,
 		"flags": {},
@@ -134643,7 +134626,7 @@ Object.assign(CUSTOM_ABILITY_UPDATES, {
 		"name": "Broken Sanctuary",
 		"num": 34212,
 		"gen": 9,
-		"desc": "Battle Armor. Below half HP, take 20% less physical damage. +1 Revision on entering hazards. Contact or dropping below half earns 1 per turn, 2 for a blocked crit. At 5 Hollow Paradise Revisions, hit 25% harder through abilities and screens, heal ¼, clear hazards and set Mist. Active allies and user take 25% less from the next attack within 2 turns.",
+		"desc": "Battle Armor. Below half HP, take 20% less physical damage. +1 Revision on entering hazards. Contact or dropping below half earns 1 per turn, 2 for a blocked crit. At 5 Hollow Paradise Revisions, hit 25% harder through screens and defensive boosts, clear hazards and set Mist. Active allies and user take 25% less from the next attack within 2 turns.",
 		"shortDesc": "Battle Armor. Below half HP, take 20% less physical damage.",
 		"rating": 4,
 		"flags": {
@@ -134709,8 +134692,8 @@ Object.assign(CUSTOM_ABILITY_UPDATES, {
 		"name": "Buried Coil",
 		"num": 11302,
 		"gen": 9,
-		"desc": "Sand Spit summons sandstorm when hit by an attack. Once per entry, successfully using Coil clears its confusion and negative accuracy stages, preserving positive accuracy.",
-		"shortDesc": "First successful Coil each entry clears confusion and negative accuracy.",
+		"desc": "Sand Spit. First successful Coil each entry heals 1/8 HP and clears confusion and accuracy drops.",
+		"shortDesc": "Sand Spit. First successful Coil each entry heals 1/8 HP and clears confusion and accuracy drops.",
 		"rating": 4,
 		"flags": {},
 		"isNonstandard": null,
@@ -135123,6 +135106,16 @@ Object.assign(CUSTOM_ABILITY_UPDATES, {
 		},
 		"isNonstandard": null,
 	},
+	"clinch": {
+		"name": "Clinch",
+		"num": 36243,
+		"gen": 9,
+		"desc": "Inner Focus. Submission becomes Breaker Throw, a 95 BP Fighting move that clears positive Defense stages before hitting. No recoil.",
+		"shortDesc": "Inner Focus. Submission becomes Breaker Throw.",
+		"rating": 3,
+		"flags": {},
+		"isNonstandard": null,
+	},
 	"cloakweave": {
 		"name": "Cloak Weave",
 		"num": 34201,
@@ -135255,7 +135248,7 @@ Object.assign(CUSTOM_ABILITY_UPDATES, {
 		"name": "Colourless King",
 		"num": 34401,
 		"gen": 9,
-		"desc": "Mark the first foe damaged until it faints. Take 10% less from marked foes. Living allies grant 20% power (Azure), 20% protection (Shadow), status and hail immunity (Frozen), and 1/16 healing each turn (Attendant). All three roles grant Prankster and two marks in doubles. Gain Loyalty for marks, guard hits on marks, frostbite, healing and joint attacks. Other roles share +1 per turn for hitting a mark. Switch between Court roles for +1 every two turns. At four, an ally can spend Purge on a mark. If the whole Court falls after assembling, heal 1/3, cure status and gain Mold Breaker for three turns. On Chess Board always King. Complete Courts start at 2 Loyalty and first Purge traps for a turn.",
+		"desc": "Mark the first foe damaged until it faints. Take 10% less from marked foes. Living allies grant 15% power (Azure), 15% protection (Shadow), status and hail immunity (Frozen), and 1/16 healing each turn (Attendant). Last Colour protects both offenses. All three roles grant Prankster and two marks in doubles. Gain Loyalty for marks, hits on marks (once per member each turn) and supporting a teammate (once per turn). A guard falling on a switch from the King adds 2. At 4, strike a marked foe to Purge. The King clears its positive boosts. If the whole Court falls after assembling, heal 1/3, cure status and gain Mold Breaker for three turns. On Chess Board always King. Complete Courts start at 2 Loyalty and first Purge traps for a turn.",
 		"shortDesc": "Frisk. Mark foes and inherit perks from living Court allies. Snarl becomes Purge Order.",
 		"rating": 4,
 		"flags": {},
@@ -135594,7 +135587,7 @@ Object.assign(CUSTOM_ABILITY_UPDATES, {
 		"name": "Crimson Scorpion",
 		"num": 34302,
 		"gen": 9,
-		"desc": "Sniper and Long Reach. Bug and Poison STAB. Once per entry, an ally dropping below half HP primes +1 priority on your next attack. Halve one lethal hit on your Heart partner per entry. In New World, a living Heart prevents grounded Speed loss. Crit items do not stack with the partner bonus. Pin Missile becomes Hell’s Snipe. Reconstruction fires five shots instead of three or adds a 30 BP shot to other attacks. After the last Heart falls, inherit its protection against repeated attacks. Bring both to share a book. Each faint adds a page, even while benched. At 1, drain 1/16 of damage. At 2, also take 10% less attack damage. At 3, the next hit spends all pages and heals the user by 1/8 instead of draining. It gains 25% power except for Hell’s Snipe. Keep three different Memories based on fallen Pokémon’s highest base stats. HP cuts damage by 10% at half HP or less. Speed gives +20%. Atk or SpA adds 15% damage and Def or SpD cuts 15% in that category. Only the strongest book, Memory or repeat reduction applies. In doubles, hit the same foe for +1 crit stage on the second partner’s attack. Losing the last partner grants inheritance and the usual pages. New World stores four Memories and two attacks. First faint gives two pages and first Reconstruction keeps one.",
+		"desc": "Sniper and Long Reach. Bug and Poison STAB. Once per entry, an ally dropping below half HP primes +1 priority on your next attack. Halve one lethal hit on your Heart partner per entry. In New World, a living Heart prevents grounded Speed loss. Crit items do not stack with the partner bonus. Pin Missile becomes Hell’s Snipe. Reconstruction fires five shots instead of three or adds a 30 BP shot to other attacks. After the last Heart falls, inherit its protection against repeated attacks. Bring both. Each faint adds a page and records its last eligible attack. At 2, take 10% less damage. At 3, spend the book on hit and heal ⅛ HP. Recorded moves stay. In doubles, follow up on the same foe for +1 crit stage. New World keeps two attacks, adds a bonus first page and refunds one on first use.",
 		"shortDesc": "Sniper + Long Reach. Bug and Poison STAB. Pin Missile becomes Hell’s Snipe.",
 		"rating": 4,
 		"flags": {},
@@ -135792,7 +135785,7 @@ Object.assign(CUSTOM_ABILITY_UPDATES, {
 		"name": "Cursed Armament",
 		"num": 10122,
 		"gen": 9,
-		"desc": "Own non-fixed, non-delayed Ghost and Steel attacks gain 20% power, retaining their physical or special category. Once per turn after a whole attack damages a surviving active foe, steal up to 2 PP from its queued move; a newly entered foe without a queued move instead loses up to 2 PP from one random damaging move. Stealing PP stores one charge. The next eligible attack consumes it on attempt, including a miss, protection or immunity, and gains 40% power instead of 20%. A successful charged attack steals up to 3 PP from the last attempted current move, or the queued move if none was used, plus 1 PP from every other current move. Newly entered foes always use one random damaging move as the charged primary, even with earlier move history. Charged attacks cannot recharge themselves. Both drains share one use per turn and affect one surviving foe; Substitute-only damage and KOs do not qualify. Switching, fainting, suppression or losing the ability clears the charge. Curse has its ordinary local behavior and HP cost. Rechecks incoming foes on every switch-in. On entry and opposing switch-ins, reveals foes' Illusions and a super-effective or OHKO move. Takes 25% less damage from the latest warned move until switching out, excluding OHKO moves. On Psychic Terrain, gains +2 Sp. Atk for each foe with no threat. Includes Anticipation. Opposing attacks deal 10% less damage. Remembers each opposing move that hits the holder for the rest of the battle, including across switches. Once per turn, a repeat attack deals half damage and heals 1/4 max HP if the holder survives. The first repeat of a remembered attack after switching back in heals 1/8 instead. New World reduces repeat damage to 1/3. Starlight Arena increases healing to 1/3, or 1/6 on re-entry. A repeat targeted status move is blocked without healing. Each multihit attack counts as one use. Against Ultra Ego and Ultra Instinct, the holder ignores their matchup damage bonuses, protection and positive stat stages they grant. Ultra ability bypass cannot stop the Stars. Super Luck. Slices drain ¼ damage, or ⅓ on a critical hit. Night Slash becomes Crimson Carve. Once per battle below ¼ HP, cure status, heal half and guarantee your next slicing crit. Fallen Smile shares 6 Obsession across different roles. Great Fire gives the group +20% damage for 4 turns.",
+		"desc": "Bloodstained Smile + Misaligned Stars. Ghost/Steel hits gain 20%. Once per turn, steal 2 PP from a surviving foe’s queued, last or entry attack. The next gets 40% instead and drains 3 PP there and 1 elsewhere. Switching loses the charge. Fallen Smile • 2 roles share 4 Obsession. Hits and follow-ups build Great Fire (+20% damage for 4 turns).",
 		"shortDesc": "Bloodstained Smile + Misaligned Stars. Ghost/Steel hits steal PP to charge the next hit.",
 		"rating": 4.5,
 		"flags": {
@@ -135814,7 +135807,7 @@ Object.assign(CUSTOM_ABILITY_UPDATES, {
 		"name": "Cursed Collection",
 		"num": 34503,
 		"gen": 9,
-		"desc": "Cursed Body. Faints and successful Disables add one curse. Direct KOs add two. The first curse in each cycle heals the collector by 1/16 HP. At two, take 15% less damage. At three, Ghost and Dark moves gain 20% power unless Mourning Vessel is boosted. At four, Shadow Ball or Dark Pulse becomes Maximum Uzumaki. Limitless charges and shields also add curses. When both are ready, the pair can use one joint finisher per battle.",
+		"desc": "Cursed Body. Faints and successful Disables add one curse. Direct KOs add two. At two or more, take 15% less damage. At four, Shadow Ball or Dark Pulse becomes Maximum Uzumaki. Limitless charges and shields also add curses. When both are ready, the pair can use one joint finisher per battle.",
 		"shortDesc": "Cursed Body. Faints and disables build four curses for Maximum Uzumaki.",
 		"rating": 4,
 		"flags": {},
@@ -135844,7 +135837,7 @@ Object.assign(CUSTOM_ABILITY_UPDATES, {
 		"name": "Cursed Marionette",
 		"num": 10104,
 		"gen": 9,
-		"desc": "Once per entry per foe, a successful status move curses that foe. This Curse deals 1/8 max HP each turn. Attacks deal 1.3x damage to cursed foes. On entry and opposing switch-ins, reveals foes' Illusions and a super-effective or OHKO move. Takes 25% less damage from the latest warned move until switching out, excluding OHKO moves. On Psychic Terrain, gains +2 Sp. Atk for each foe with no threat. Includes Anticipation. Opposing attacks deal 10% less damage. Remembers each opposing move that hits the holder for the rest of the battle, including across switches. Once per turn, a repeat attack deals half damage and heals 1/4 max HP if the holder survives. The first repeat of a remembered attack after switching back in heals 1/8 instead. New World reduces repeat damage to 1/3. Starlight Arena increases healing to 1/3, or 1/6 on re-entry. A repeat targeted status move is blocked without healing. Each multihit attack counts as one use. Against Ultra Ego and Ultra Instinct, the holder ignores their matchup damage bonuses, protection and positive stat stages they grant. Ultra ability bypass cannot stop the Stars. Grudge Pressure: Ghost or Normal attacks build once per foe damaged per move. Switching banks progress. The first heals 1/16 HP. After two charges the next qualifying hit releases the effect. A cursed foe fills both charges. Curse the foe or disable its last move if already cursed. Patchwork Heart: Remember attacks that hit you or your active Crimson Scorpion partner. Repeats deal 20% less to you and 10% less to them. Mimic becomes Stolen Identity, copying the latest eligible attack recorded on a faint. Reconstruction steals boosts and borrows the target’s ability for three turns. If the last Scorpion falls, inherit Sniper and Long Reach. Bring both to share a book. Each faint adds a page, even while benched. At 1, drain 1/16 of damage. At 2, also take 10% less attack damage. At 3, the next hit spends all pages and heals the user by 1/8 instead of draining. It gains 25% power except for Hell’s Snipe. Keep three different Memories based on fallen Pokémon’s highest base stats. HP cuts damage by 10% at half HP or less. Speed gives +20%. Atk or SpA adds 15% damage and Def or SpD cuts 15% in that category. Only the strongest book, Memory or repeat reduction applies. In doubles, hit the same foe for +1 crit stage on the second partner’s attack. Losing the last partner grants inheritance and the usual pages. New World stores four Memories and two attacks. First faint gives two pages and first Reconstruction keeps one.",
+		"desc": "Once per entry per foe, a successful status move curses that foe. This Curse deals 1/8 max HP each turn. Attacks deal 1.3x damage to cursed foes. On entry and opposing switch-ins, reveals foes' Illusions and a super-effective or OHKO move. Takes 25% less damage from the latest warned move until switching out, excluding OHKO moves. On Psychic Terrain, gains +2 Sp. Atk for each foe with no threat. Includes Anticipation. Opposing attacks deal 10% less damage. Remembers each opposing move that hits the holder for the rest of the battle, including across switches. Once per turn, a repeat attack deals half damage and heals 1/4 max HP if the holder survives. The first repeat of a remembered attack after switching back in heals 1/8 instead. New World reduces repeat damage to 1/3. Starlight Arena increases healing to 1/3, or 1/6 on re-entry. A repeat targeted status move is blocked without healing. Each multihit attack counts as one use. Against Ultra Ego and Ultra Instinct, the holder ignores their matchup damage bonuses, protection and positive stat stages they grant. Ultra ability bypass cannot stop the Stars. Grudge Pressure: Ghost or Normal attacks build once per foe damaged per move. Switching banks progress. The first heals 1/16 HP. After two charges the next qualifying hit releases the effect. A cursed foe fills both charges. Curse the foe or disable its last move if already cursed. Patchwork Heart: Remember attacks that hit you or your active Crimson Scorpion partner. Repeats deal 20% less to you and 10% less to them. Mimic becomes Stolen Identity, copying the latest eligible attack recorded on a faint. Reconstruction hits 25% harder, steals boosts and borrows the target’s ability for three turns. If the last Scorpion falls, inherit Sniper and Long Reach. Bring both. Each faint adds a page and records its last eligible attack. At 2, take 10% less damage. At 3, spend the book on hit and heal ⅛ HP. Recorded moves stay. In doubles, follow up on the same foe for +1 crit stage. New World keeps two attacks, adds a bonus first page and refunds one on first use.",
 		"shortDesc": "Patchwork Heart + Misaligned Stars. Curses foes and deals 30% more to them.",
 		"rating": 4,
 		"flags": {},
@@ -136263,7 +136256,7 @@ Object.assign(CUSTOM_ABILITY_UPDATES, {
 		"name": "Divine Intervention",
 		"num": 10120,
 		"gen": 9,
-		"desc": "Vital Signs + False Salvation + Regenerator + False Memories. Boosts healing by 30%. Once per teammate, surviving a foe’s hit at half HP or less cures status and restores ¼ HP. Fallen Smile shares 6 Obsession across different roles. Great Fire gives the group +20% damage for 4 turns.",
+		"desc": "Vital Signs + False Salvation + Regenerator + False Memories. Boosts healing by 30%. Once per teammate, surviving a foe’s hit at half HP or less cures status and restores ¼ HP. Fallen Smile • 2 roles share 4 Obsession. Hits and follow-ups build Great Fire (+20% damage for 4 turns).",
 		"shortDesc": "Vital Signs + False Salvation + Regenerator + False Memories.",
 		"rating": 5,
 		"flags": {
@@ -136653,8 +136646,8 @@ Object.assign(CUSTOM_ABILITY_UPDATES, {
 		"name": "Dynamo Heart",
 		"num": 10597,
 		"gen": 9,
-		"desc": "Includes Vital Spirit: prevents and cures sleep, blocks Yawn, and gives Fighting attacks 1.3x Attack or Sp. Atk. Once per switch-in, the first damaging Electric hit against a foe raises the higher of its current Attack and Sp. Atk by 1 stage. A tie raises Attack. Dynamo Pressure: Electric or Fighting attacks build once per foe damaged per move. Switching banks progress. The first heals 1/16 HP. After two charges the next qualifying hit releases the effect. Paralyze one surviving foe and set Light Screen for 3 turns. Signature move: Voltage Fist.",
-		"shortDesc": "Vital Spirit and an Electric opening boost. Dynamo charges paralysis and Light Screen.",
+		"desc": "Vital Spirit. Absorbs Electric moves for 1/8 HP. First Electric hit per entry raises higher offense. Dynamo Pressure builds per foe hit by Electric or Fighting moves. The first charge heals 1/16 HP. After two, the next hit paralyzes one surviving foe and sets Light Screen for 3 turns. Switching keeps charges. Thunder Punch becomes Voltage Fist.",
+		"shortDesc": "Vital Spirit. Absorbs Electric moves for 1/8 HP. First Electric hit per entry raises higher offense.",
 		"rating": 1.5,
 		"flags": {
 			"breakable": 1,
@@ -136930,7 +136923,7 @@ Object.assign(CUSTOM_ABILITY_UPDATES, {
 		"name": "Empty Library",
 		"num": 34211,
 		"gen": 9,
-		"desc": "Telepathy. Absorb one Psychic or Ghost attack per entry for ¼ HP and 2 Revisions. Absorbing shields a partner on another path. Your first Psychic or Ghost hit heals the weakest teammate in the family by ⅛. Perfect Outcome heals all other members and sets Lucky Chant. Hollow Paradise shares Revisions. At 5, hit 25% harder through abilities and screens and heal ⅛ HP.",
+		"desc": "Telepathy. Absorb one Psychic or Ghost attack per entry for ¼ HP and 2 Revisions. Absorbing shields a partner on another path. Your first Psychic or Ghost hit heals the weakest teammate in the family by ⅛. Perfect Outcome sets Lucky Chant. Hollow Paradise • 3 blocks drops and cuts damage 10%. At 5, +25% through screens and Defense boosts. Active members heal ¼ and clear drops.",
 		"shortDesc": "Telepathy. Absorb one Psychic or Ghost attack per entry for ¼ HP and 2 Revisions.",
 		"rating": 4,
 		"flags": {
@@ -136962,7 +136955,7 @@ Object.assign(CUSTOM_ABILITY_UPDATES, {
 		"name": "Endless Pursuit",
 		"num": 34208,
 		"gen": 9,
-		"desc": "Includes Misaligned Stars against repeated attacks. Sturdy saves and successful counters earn 2 Revisions. Counter becomes Return to Zero for 1.5× the last foe’s total damage this turn. Mirror Coat returns twice the last hit. Perfect Outcome grants one extra survival per battle. Hollow Paradise shares Revisions. At 5, hit 25% harder through abilities and screens and heal ⅛ HP.",
+		"desc": "Includes Misaligned Stars against repeated attacks. Sturdy saves and counters give 2 Revisions. Counter returns 1.5× the last foe’s damage this turn. Mirror Coat returns twice the last hit. Perfect Outcome saves you once. Hollow Paradise • 3 blocks drops and cuts damage 10%. At 5, +25% through screens and Defense boosts. Active members heal ¼ and clear drops.",
 		"shortDesc": "Misaligned Stars + Sturdy. A Sturdy save grants two Revisions. Upgrades counters.",
 		"rating": 4,
 		"flags": {},
@@ -137185,7 +137178,7 @@ Object.assign(CUSTOM_ABILITY_UPDATES, {
 		"name": "False Memories",
 		"num": 34204,
 		"gen": 9,
-		"desc": "Natural Cure + Water STAB. A fallen teammate triggers recovery. Heal Pulse becomes Mercy’s Debt. Heals give ⅛ more below half HP. Once per battle, a fallen member cures you and restores ¼ HP. The next switch-in heals ⅛. Fallen Smile shares 6 Obsession across different roles. Great Fire gives the group +20% damage for 4 turns.",
+		"desc": "Natural Cure + Water STAB. A fallen teammate triggers recovery. Heal Pulse becomes Mercy’s Debt. Heals give ⅛ more below half HP. Once per battle, a fallen member cures you and restores ¼ HP. The next switch-in heals ⅛. Fallen Smile • 2 roles share 4 Obsession. Hits and follow-ups build Great Fire (+20% damage for 4 turns).",
 		"shortDesc": "Natural Cure + Water STAB. A fallen teammate triggers recovery.",
 		"rating": 4,
 		"flags": {},
@@ -137575,8 +137568,8 @@ Object.assign(CUSTOM_ABILITY_UPDATES, {
 		"name": "Fresh Plumage",
 		"num": 11256,
 		"gen": 9,
-		"desc": "Local Natural Cure cures status on switching and heals 1/8 max HP only when curing status; Bewitched Woods has its end-turn cure. Prevents accuracy drops caused by opponents. Self-inflicted and allied accuracy drops still apply.",
-		"shortDesc": "Natural Cure; prevents opposing accuracy drops.",
+		"desc": "Natural Cure + Wind Rider. Switching out cures status. Absorbs wind moves and gains Attack from them or Tailwind.",
+		"shortDesc": "Natural Cure + Wind Rider.",
 		"rating": 2.5,
 		"flags": {},
 		"isNonstandard": null,
@@ -137653,7 +137646,7 @@ Object.assign(CUSTOM_ABILITY_UPDATES, {
 		"name": "Frost Stalker",
 		"num": 11096,
 		"gen": 9,
-		"desc": "Stakeout + Sharpness + Refrigerate + Witchbeast Tamer. Feeding Frenzy blocks healing. Hunt one foe for +20% damage dealt and −20% taken. After 2 charges, add a 50-power Dark hit. This extra hit blocks healing for 3 turns. Fallen Smile shares 6 Obsession across different roles. Great Fire gives the group +20% damage for 4 turns.",
+		"desc": "Stakeout + Sharpness + Refrigerate + Witchbeast Tamer. Feeding Frenzy blocks healing. Hunt one foe for +20% damage dealt and −20% taken. After 2 charges, add a 50-power Dark hit. This extra hit blocks healing for 3 turns. Fallen Smile • 2 roles share 4 Obsession. Hits and follow-ups build Great Fire (+20% damage for 4 turns).",
 		"shortDesc": "Stakeout + Sharpness + Refrigerate + Witchbeast Tamer. Feeding Frenzy blocks healing.",
 		"rating": 5,
 		"flags": {},
@@ -137663,7 +137656,7 @@ Object.assign(CUSTOM_ABILITY_UPDATES, {
 		"name": "Frozen Devotion",
 		"num": 34210,
 		"gen": 9,
-		"desc": "Ice Body. Your first Ice hit weakens the foe and shields you. Once per entry, lower the foe’s higher offense and take 25% less from the next hit. Ice hits and hail recovery can earn Revisions. Perfect Outcome sets Aurora Veil for 4 turns. Hollow Paradise shares Revisions. At 5, hit 25% harder through abilities and screens and heal ⅛ HP.",
+		"desc": "Ice Body. Your first Ice hit weakens the foe and shields you. Once per entry, lower the foe’s higher offense and take 25% less from the next hit. Ice hits and hail recovery can earn Revisions. Perfect Outcome sets Aurora Veil for 4 turns. Hollow Paradise • 3 blocks drops and cuts damage 10%. At 5, +25% through screens and Defense boosts. Active members heal ¼ and clear drops.",
 		"shortDesc": "Ice Body. Your first Ice hit weakens the foe and shields you.",
 		"rating": 4,
 		"flags": {},
@@ -137693,7 +137686,7 @@ Object.assign(CUSTOM_ABILITY_UPDATES, {
 		"name": "Frozen Promise",
 		"num": 33996,
 		"gen": 9,
-		"desc": "Ice Body restores HP in hail and can frostbite on contact. Immune to hail damage. The first damaging enemy hit per entry deals 25% less damage. Later hits from frostbitten foes deal 15% less. Ice and Fairy attacks have at least a 20% frostbite chance. Glaciation gains one charge per foe damaged by these moves, plus one per turn for inflicting frostbite. Switching saves charges. At three, Puck summons five turns of hail once per battle. For three turns or until switching, Ice moves gain 25% power and ignore the Ice type’s resistance, and special attacks deal 20% less damage. Fainting before awakening instead summons hail and lowers all foes’ Speed by 1. Glaciation heals 1/8 at one and guards the next Court hit at two. Court allies crossing half HP grant a charge. The King falling awakens the Beast or extends it by two turns. The awakened Beast protects the Court from hail. Purge inflicts frostbite and fills Glaciation.",
+		"desc": "Ice Body restores HP in hail and can frostbite on contact. Immune to hail damage. The first damaging enemy hit per entry deals 25% less damage. Later hits from frostbitten foes deal 15% less. Ice and Fairy attacks have at least a 20% frostbite chance. Glaciation gains one charge per foe damaged by these moves, plus one per turn for inflicting frostbite. Switching saves charges. At three, Puck summons five turns of hail once per battle. For three turns or until switching, Ice moves gain 25% power and ignore the Ice type’s resistance, and special attacks deal 20% less damage. Fainting before awakening instead summons hail and lowers all foes’ Speed by 1. Glaciation heals 1/8 at one and guards the next Court hit at two. Court allies crossing half HP grant a charge. The King falling awakens the Beast or extends it by two turns. The awakened Beast protects the Court from hail. Purge inflicts frostbite.",
 		"shortDesc": "Ice Body. First hit deals 25% less. Ice and Fairy hits build toward hail.",
 		"rating": 4,
 		"flags": {
@@ -137879,8 +137872,8 @@ Object.assign(CUSTOM_ABILITY_UPDATES, {
 		"name": "Gentle Giant",
 		"num": 11280,
 		"gen": 9,
-		"desc": "Cloud Nine suppresses weather effects and has its Rainbow Field random stat boost. Once per entry, gains one Sp. Atk stage when an adjacent ally survives an opposing attack that takes it from above half HP to half HP or less. No trigger from self-damage, allied attacks, indirect damage, or a KO. Normal boost rules apply.",
-		"shortDesc": "Once per entry, +1 Sp. Atk when an adjacent ally survives a foe hit crossing half HP.",
+		"desc": "Cloud Nine. Once per entry, a hit on a partner can give +1 Sp. Atk. The partner must survive an enemy hit while protected by this Pokémon’s Friend Guard or drop from above half HP to half or less.",
+		"shortDesc": "Cloud Nine. Once per entry, a hit on a partner can give +1 Sp. Atk.",
 		"rating": 4,
 		"flags": {},
 		"isNonstandard": null,
@@ -138574,8 +138567,8 @@ Object.assign(CUSTOM_ABILITY_UPDATES, {
 		"name": "Hellfire Eclipse",
 		"num": 10100,
 		"gen": 9,
-		"desc": "Agony Flame + World in Ashes. Sun speeds up Obsession. Fire and Dark hits block healing for 2 turns and can burn. Sun gives 1 extra Obsession on your first hit each turn. Void also gets this on New World. Fallen Smile shares 6 Obsession across different roles. Great Fire gives the group +20% damage for 4 turns.",
-		"shortDesc": "Agony Flame + World in Ashes. Sun speeds up Obsession.",
+		"desc": "Agony Flame + World in Ashes. Sun speeds up solo Obsession. Fire and Dark hits block healing for 2 turns and can burn. Solo, sun gives 1 extra Obsession on your first hit each turn. Void also gets this on New World. Fallen Smile • 2 roles share 4 Obsession. Hits and follow-ups build Great Fire (+20% damage for 4 turns).",
+		"shortDesc": "Agony Flame + World in Ashes. Sun speeds up solo Obsession.",
 		"rating": 4.5,
 		"flags": {},
 		"isNonstandard": null,
@@ -138712,7 +138705,7 @@ Object.assign(CUSTOM_ABILITY_UPDATES, {
 		"name": "Hollow Hero",
 		"num": 34209,
 		"gen": 9,
-		"desc": "Inner Focus. Once per entry after taking a direct hit, hit a foe to clear Attack and Sp. Atk drops and earn 1 Revision. Each fallen Hollow Paradise ally grants +1 priority for one attack with the same effect. Perfect Outcome clears all drops and raises your higher offense. Hollow Paradise shares Revisions. At 5, hit 25% harder through abilities and screens and heal ⅛ HP.",
+		"desc": "Inner Focus. Once per entry, strike back to clear offensive drops and earn 1 Revision. Each lost member grants one such hit at +1 priority. Perfect Outcome clears all drops and raises your higher offense. Hollow Paradise • 3 blocks drops and cuts damage 10%. At 5, +25% through screens and Defense boosts. Active members heal ¼ and clear drops.",
 		"shortDesc": "Inner Focus. Strike back to clear offensive drops. Fallen Hollow Paradise allies grant priority.",
 		"rating": 4,
 		"flags": {
@@ -139215,8 +139208,8 @@ Object.assign(CUSTOM_ABILITY_UPDATES, {
 		"name": "Invisible Wall",
 		"num": 11277,
 		"gen": 9,
-		"desc": "Once per entry, when its Wide Guard actually blocks an opposing damaging attack, sets five-turn Safeguard on its own side. Using Wide Guard without blocking an attack gives no reward.",
-		"shortDesc": "Its first Wide Guard block each entry sets five-turn Safeguard.",
+		"desc": "Soundproof. The first Reflect or Light Screen set each entry also gives 5 turns of Safeguard.",
+		"shortDesc": "Soundproof. The first Reflect or Light Screen set each entry also gives 5 turns of Safeguard.",
 		"rating": 4,
 		"flags": {
 			"breakable": 1,
@@ -139315,7 +139308,7 @@ Object.assign(CUSTOM_ABILITY_UPDATES, {
 		"name": "Iron Vise",
 		"num": 10283,
 		"gen": 9,
-		"desc": "Contact moves gain 30%. The first opposing hit per entry deals 25% less and lowers Attack by 1. Battle Armor while building. Gain one charge per foe damaged per move. At two, shed the armor and turn Flash Cannon into Perfect Sphere. After firing, spend one full turn without armor or charges. Switching banks progress.",
+		"desc": "Contact moves gain 30%. The first opposing hit per entry deals 25% less and lowers Attack by 1. Blocks critical hits. Takes 20% less attack damage while charging or ready. Gain one charge per foe damaged per move. At two, Flash Cannon becomes Perfect Sphere and heals 1/8 max HP on hit. After firing, damage reduction and charging pause through the next turn. Switching keeps charges.",
 		"shortDesc": "Tough Claws + Decoy Pincers + Perfect Construction.",
 		"rating": 4.5,
 		"flags": {},
@@ -139551,7 +139544,7 @@ Object.assign(CUSTOM_ABILITY_UPDATES, {
 		"name": "Last Colour",
 		"num": 34405,
 		"gen": 9,
-		"desc": "Fairy Wind becomes Severing Gale. Damaging winds bypass screens and Substitute. After an ally faints, the next wind hit gains 30% power. This does not stack. With a living King, heal 1/16 HP each turn. Once per turn, a wind hit on a marked foe lowers its higher offense by 1. When the last King falls, that wind hit also ignores defensive boosts and gains 10% power per remaining Loyalty. Optional Court member. Does not spend Purge or fill a required role.",
+		"desc": "Fairy Wind becomes Severing Gale. Damaging winds bypass screens and Substitute. After an ally faints, the next wind hit gains 30% power. This does not stack. With a living King, heal 1/16 HP each turn. Once per turn, a wind hit on a marked foe lowers its higher offense by 1. When the last King falls, that wind hit also ignores defensive boosts and gains 10% power per remaining Loyalty. When the King falls, one Last Colour user heals ¼ and gains +1 to its higher offense. Purge lowers both enemy offenses by 1.",
 		"shortDesc": "Wind attacks pierce screens and Substitute. After an ally falls, the next gains 30% power.",
 		"rating": 4,
 		"flags": {},
@@ -139857,8 +139850,8 @@ Object.assign(CUSTOM_ABILITY_UPDATES, {
 		"name": "Live Net",
 		"num": 10549,
 		"gen": 9,
-		"desc": "Has Unnerve. While the user is active, its Sticky Web also deals 1/16 max HP of Electric damage to grounded entrants, respecting Boots and hazard or Electric immunity. Once per entry, a Bug attack that damages a foe whose Speed stage was already negative can Disable its last move through the following turn. Only a successful Disable spends the use.",
-		"shortDesc": "Unnerve and electrified Sticky Web. A Bug hit can Disable a slowed foe once per entry.",
+		"desc": "Unnerve. Electrifies Sticky Web and ignores hazards while the opposing Web is up. Once per entry, a Bug hit on an already slowed foe can Disable its last move. Web deals 1/16 Electric damage to vulnerable entrants.",
+		"shortDesc": "Unnerve. Electrifies Sticky Web and ignores hazards while the opposing Web is up.",
 		"rating": 1,
 		"flags": {},
 		"isNonstandard": null,
@@ -139980,8 +139973,8 @@ Object.assign(CUSTOM_ABILITY_UPDATES, {
 		"name": "Loyal Attendant",
 		"num": 34404,
 		"gen": 9,
-		"desc": "Below half HP, gain one Speed stage and 20% contact power once per entry. Once per battle, pay 1/4 HP to leave the King at 1 HP against a lethal attack, even from the bench. Heal a Court member to gain Loyalty. Purge heals all surviving members by 1/4. Chess Board halves the rescue cost. In Bewitched Woods the heal clears drops.",
-		"shortDesc": "Natural Cure. Heal replacements by 1/8. Can save the King once. Fake Out becomes Fierce Devotion.",
+		"desc": "Below half HP, gain one Speed stage and 20% contact power once per entry. Once per battle, pay 1/4 HP to reduce a lethal hit on the King by 25%, even from the bench. The King can still faint. Heal a Court member to gain Loyalty. Purge heals all surviving members by 1/4. Chess Board halves the rescue cost. In Bewitched Woods the heal clears drops.",
+		"shortDesc": "Natural Cure. Heal replacements by 1/8. Guards the King once. Fake Out becomes Fierce Devotion.",
 		"rating": 4,
 		"flags": {},
 		"isNonstandard": null,
@@ -140348,7 +140341,7 @@ Object.assign(CUSTOM_ABILITY_UPDATES, {
 		"name": "Merchant of Death",
 		"num": 33987,
 		"gen": 9,
-		"desc": "Frisk. Mark a foe for an ally to hit 25% harder and heal ⅛ HP. Once per entry, oil the first foe that survives your hit. A teammate can cash in the mark once before the foe switches. Fallen Smile shares 6 Obsession across different roles. Great Fire gives the group +20% damage for 4 turns.",
+		"desc": "Frisk. Mark a foe for an ally to hit 25% harder and heal ⅛ HP. Once per entry, oil the first foe that survives your hit. A teammate can cash in the mark once before the foe switches. Fallen Smile • 2 roles share 4 Obsession. Hits and follow-ups build Great Fire (+20% damage for 4 turns).",
 		"shortDesc": "Frisk. Mark a foe for an ally to hit 25% harder and heal ⅛ HP.",
 		"rating": 3.5,
 		"flags": {},
@@ -140398,8 +140391,8 @@ Object.assign(CUSTOM_ABILITY_UPDATES, {
 		"name": "Mimecraft",
 		"num": 10436,
 		"gen": 9,
-		"desc": "Technician boosts attacks of 60 power or less by 50%. Reflect and Light Screen gain +1 priority. Once per switch-in, the first one it successfully sets heals its lowest-HP active ally by 1/8 of that ally's max HP.",
-		"shortDesc": "Technician. Priority screens heal the weakest ally once per entry.",
+		"desc": "Technician boosts attacks of 60 power or less by 50%. Reflect and Light Screen gain +1 priority. Once per switch-in, the first successful screen heals the active ally with the lowest HP percentage by 1/8. If no ally is hurt, the user heals instead.",
+		"shortDesc": "Technician. Priority screens heal a hurt ally or the user once per entry.",
 		"rating": 3.5,
 		"flags": {},
 		"isNonstandard": null,
@@ -140772,7 +140765,7 @@ Object.assign(CUSTOM_ABILITY_UPDATES, {
 		"name": "Mourning Snow",
 		"num": 10116,
 		"gen": 9,
-		"desc": "Sets eight turns of hail. Aurora Veil lasts eight turns. Attacks have a 30% frostbite chance before hail modifiers. Disables eligible attacks. On faint, curses foes for two end-of-turn ticks of 1/8 max HP each. In Free-for-All only, when another Pokemon faints, heal 1/8 or 1/4 for Ice, hail or Curse. Ice Body restores HP in hail and can frostbite on contact. Immune to hail damage. The first damaging enemy hit per entry deals 25% less damage. Later hits from frostbitten foes deal 15% less. Ice and Fairy attacks have at least a 20% frostbite chance. Glaciation gains one charge per foe damaged by these moves, plus one per turn for inflicting frostbite. Switching saves charges. At three, Puck summons five turns of hail once per battle. For three turns or until switching, Ice moves gain 25% power and ignore the Ice type’s resistance, and special attacks deal 20% less damage. Fainting before awakening instead summons hail and lowers all foes’ Speed by 1. Glaciation heals 1/8 at one and guards the next Court hit at two. Court allies crossing half HP grant a charge. The King falling awakens the Beast or extends it by two turns. The awakened Beast protects the Court from hail. Purge inflicts frostbite and fills Glaciation.",
+		"desc": "Sets eight turns of hail. Aurora Veil lasts eight turns. Attacks have a 30% frostbite chance before hail modifiers. Disables eligible attacks. On faint, curses foes for two end-of-turn ticks of 1/8 max HP each. In Free-for-All only, when another Pokemon faints, heal 1/8 or 1/4 for Ice, hail or Curse. Ice Body restores HP in hail and can frostbite on contact. Immune to hail damage. The first damaging enemy hit per entry deals 25% less damage. Later hits from frostbitten foes deal 15% less. Ice and Fairy attacks have at least a 20% frostbite chance. Glaciation gains one charge per foe damaged by these moves, plus one per turn for inflicting frostbite. Switching saves charges. At three, Puck summons five turns of hail once per battle. For three turns or until switching, Ice moves gain 25% power and ignore the Ice type’s resistance, and special attacks deal 20% less damage. Fainting before awakening instead summons hail and lowers all foes’ Speed by 1. Glaciation heals 1/8 at one and guards the next Court hit at two. Court allies crossing half HP grant a charge. The King falling awakens the Beast or extends it by two turns. The awakened Beast protects the Court from hail. Purge inflicts frostbite.",
 		"shortDesc": "Frozen Promise + Misaligned Stars. Hail, frostbite, Disable and FFA KO healing.",
 		"rating": 4.5,
 		"flags": {
@@ -141184,12 +141177,24 @@ Object.assign(CUSTOM_ABILITY_UPDATES, {
 		},
 		"isNonstandard": null,
 	},
+	"obsidianshell": {
+		"name": "Obsidian Shell",
+		"num": 36244,
+		"gen": 9,
+		"desc": "Each time this Pokémon enters battle, the first damaging Ground hit from a foe deals half damage.",
+		"shortDesc": "Halves the first Ground hit from a foe each entry.",
+		"rating": 3,
+		"flags": {
+			"breakable": 1,
+		},
+		"isNonstandard": null,
+	},
 	"oceanicwings": {
 		"name": "Oceanic Wings",
 		"num": 10221,
 		"gen": 9,
-		"desc": "Absorbs other Pokemon's Water moves, healing 1/4 max HP instead of being hit. Cures major status at turn end in effective rain or on Water Surface, Underwater and Midnight Zone. Allies take 25% less attack damage; this does not protect the holder.",
-		"shortDesc": "Cures status each turn in rain or water fields; Allies take 25% less attack damage.",
+		"desc": "Water Absorb + Hydration + Friend Guard. First Water absorption per entry sets 3-turn Tailwind. Does not extend an existing Tailwind.",
+		"shortDesc": "Water Absorb + Hydration + Friend Guard. First Water absorption per entry sets 3-turn Tailwind.",
 		"rating": 4,
 		"flags": {
 			"breakable": 1,
@@ -141200,8 +141205,8 @@ Object.assign(CUSTOM_ABILITY_UPDATES, {
 		"name": "Ocean Lullaby",
 		"num": 11252,
 		"gen": 9,
-		"desc": "Full local Shell Armor + Ice Body. Once per turn, damaging a foe with a sound move or successfully using a status sound move heals itself and active allies by 1/16 maximum HP and clears their confusion. Failed songs give no healing.",
-		"shortDesc": "Shell Armor + Ice Body. Successful sound moves heal and soothe its side once per turn.",
+		"desc": "Shell Armor + Ice Body. Sound moves heal allies by 1/16. Self-heal only in hail. Once per turn, a sound hit on an opponent or successful sound status move also clears confusion on the active team.",
+		"shortDesc": "Shell Armor + Ice Body. Sound moves heal allies by 1/16. Self-heal only in hail.",
 		"rating": 4,
 		"flags": {},
 		"isNonstandard": null,
@@ -141220,7 +141225,7 @@ Object.assign(CUSTOM_ABILITY_UPDATES, {
 		"name": "Omen Edge",
 		"num": 10102,
 		"gen": 9,
-		"desc": "Disaster Call + Bloodstained Smile. Razor Wind, bites and slices build Ill Omen. Target the lower defense. After 2 qualifying hits, the next one applies Embargo for two turns and queues a 60-power Steel attack. Fainting strengthens pending omens. Fallen Smile shares 6 Obsession across different roles. Great Fire gives the group +20% damage for 4 turns.",
+		"desc": "Disaster Call + Bloodstained Smile. Razor Wind, bites and slices build Ill Omen. Target the lower defense. After 2 qualifying hits, the next one applies Embargo for two turns and queues a 60-power Steel attack. Fainting strengthens pending omens. Fallen Smile • 2 roles share 4 Obsession. Hits and follow-ups build Great Fire (+20% damage for 4 turns).",
 		"shortDesc": "Disaster Call + Bloodstained Smile. Razor Wind, bites and slices build Ill Omen.",
 		"rating": 4,
 		"flags": {
@@ -141262,8 +141267,8 @@ Object.assign(CUSTOM_ABILITY_UPDATES, {
 		"name": "Open Cage",
 		"num": 12010,
 		"gen": 9,
-		"desc": "After a damaging sound move hits an opponent, clears binding, Taunt, Encore, Disable and Torment from the user and adjacent allies. They can escape trapping effects through the end of the following turn. The escape effect ends on switching.",
-		"shortDesc": "Sound attacks free self and nearby allies from move restrictions and trapping.",
+		"desc": "Immune to Taunt and Encore. After a damaging sound move hits an opponent, clears binding, Taunt, Encore, Disable and Torment from the user and adjacent allies. They can escape trapping effects through the end of the following turn. The escape effect ends on switching.",
+		"shortDesc": "Immune to Taunt and Encore. Sound hits free the user and nearby allies from traps and restrictions.",
 		"rating": 3,
 		"flags": {},
 		"isNonstandard": null,
@@ -141478,7 +141483,7 @@ Object.assign(CUSTOM_ABILITY_UPDATES, {
 		"name": "Patchwork Heart",
 		"num": 34301,
 		"gen": 9,
-		"desc": "Remember attacks that hit you or your active Crimson Scorpion partner. Repeats deal 20% less to you and 10% less to them. Mimic becomes Stolen Identity, copying the latest eligible attack recorded on a faint. Reconstruction steals boosts and borrows the target’s ability for three turns. If the last Scorpion falls, inherit Sniper and Long Reach. Bring both to share a book. Each faint adds a page, even while benched. At 1, drain 1/16 of damage. At 2, also take 10% less attack damage. At 3, the next hit spends all pages and heals the user by 1/8 instead of draining. It gains 25% power except for Hell’s Snipe. Keep three different Memories based on fallen Pokémon’s highest base stats. HP cuts damage by 10% at half HP or less. Speed gives +20%. Atk or SpA adds 15% damage and Def or SpD cuts 15% in that category. Only the strongest book, Memory or repeat reduction applies. In doubles, hit the same foe for +1 crit stage on the second partner’s attack. Losing the last partner grants inheritance and the usual pages. New World stores four Memories and two attacks. First faint gives two pages and first Reconstruction keeps one.",
+		"desc": "Remember attacks that hit you or your active Crimson Scorpion partner. Repeats deal 20% less to you and 10% less to them. Mimic becomes Stolen Identity, copying the latest eligible attack recorded on a faint. Reconstruction hits 25% harder, steals boosts and borrows the target’s ability for three turns. If the last Scorpion falls, inherit Sniper and Long Reach. Bring both. Each faint adds a page and records its last eligible attack. At 2, take 10% less damage. At 3, spend the book on hit and heal ⅛ HP. Recorded moves stay. In doubles, follow up on the same foe for +1 crit stage. New World keeps two attacks, adds a bonus first page and refunds one on first use.",
 		"shortDesc": "Repeated attacks deal 20% less. Mimic copies a fallen Pokémon’s attack.",
 		"rating": 4,
 		"flags": {},
@@ -141584,8 +141589,8 @@ Object.assign(CUSTOM_ABILITY_UPDATES, {
 		"name": "Perfect Construction",
 		"num": 34202,
 		"gen": 9,
-		"desc": "Battle Armor while building. Gain one charge per foe damaged per move. At two, shed the armor and turn Flash Cannon into Perfect Sphere. After firing, spend one full turn without armor or charges. Switching banks progress.",
-		"shortDesc": "Armor blocks crits and cuts damage by 20%. Two hits turn Flash Cannon into Perfect Sphere.",
+		"desc": "Blocks critical hits. Takes 20% less attack damage while charging or ready. Gain one charge per foe damaged per move. At two, Flash Cannon becomes Perfect Sphere and heals 1/8 max HP on hit. After firing, damage reduction and charging pause through the next turn. Switching keeps charges.",
+		"shortDesc": "Battle Armor. Takes 20% less damage until firing Perfect Sphere. A hit restores 1/8 HP.",
 		"rating": 4,
 		"flags": {
 			"breakable": 1,
@@ -142025,7 +142030,7 @@ Object.assign(CUSTOM_ABILITY_UPDATES, {
 		"name": "Predestined End",
 		"num": 34205,
 		"gen": 9,
-		"desc": "Magician. Take 30% less from a repeated attack once per foe per entry. After that repeat, your next neutral hit on that foe is super effective. Future Sight becomes Written Fate. Fallen Smile shares 6 Obsession across different roles. Great Fire gives the group +20% damage for 4 turns.",
+		"desc": "Magician. Take 30% less from a repeated attack once per foe per entry. After that repeat, your next neutral hit on that foe is super effective. Future Sight becomes Written Fate. Fallen Smile • 2 roles share 4 Obsession. Hits and follow-ups build Great Fire (+20% damage for 4 turns).",
 		"shortDesc": "Magician. Take 30% less from a repeated attack once per foe per entry.",
 		"rating": 4,
 		"flags": {},
@@ -142580,8 +142585,8 @@ Object.assign(CUSTOM_ABILITY_UPDATES, {
 		"name": "Radiant Malice",
 		"num": 34203,
 		"gen": 9,
-		"desc": "Illuminate. Mark the first foe hit. Ignore its Speed boosts when racing it. Two hits on that foe ready Sublight. The next attack gains +1 priority and 30% power, then costs 1/8 HP on a hit. Two-turn cooldown. Switching keeps progress. Swift becomes Lightfall.",
-		"shortDesc": "Illuminate. Hit the same foe twice to give the next attack +1 priority and 30% power.",
+		"desc": "Mark the first foe damaged. A second attack on it fires a light spear for 1/12 of its max HP and readies Sublight. The next non-Z, non-Max attack gains +1 priority and 30% power, costing 1/8 max HP on hit. Two-turn cooldown. Switching keeps progress. Swift becomes Lightfall.",
+		"shortDesc": "Hit a foe twice to pierce it for 1/12 HP. Your next attack gains +1 priority and 30% power.",
 		"rating": 4,
 		"flags": {},
 		"isNonstandard": null,
@@ -142738,7 +142743,7 @@ Object.assign(CUSTOM_ABILITY_UPDATES, {
 		"name": "Rampart Watch",
 		"num": -4506,
 		"gen": 0,
-		"desc": "Includes Stalwart and Rear Guard. Ignores redirection and Substitute. A manual switch for a teammate at half HP or less weakens the first attack by 15%. The second FFA attacker also loses status, flinch and stat-drop secondary effects that turn.",
+		"desc": "Includes Stalwart and Rear Guard. Ignores redirection and Substitute. A manual switch for a teammate at half HP or less weakens the first attack by 30%. The second FFA attacker also loses status, flinch and stat-drop secondary effects that turn.",
 		"shortDesc": "Stalwart + Rear Guard.",
 		"rating": 3.5,
 		"flags": {},
@@ -142790,7 +142795,7 @@ Object.assign(CUSTOM_ABILITY_UPDATES, {
 		"name": "Reaper's Grip",
 		"num": 10357,
 		"gen": 9,
-		"desc": "Includes Anticipation. Opposing attacks deal 10% less damage. Remembers each opposing move that hits the holder for the rest of the battle, including across switches. Once per turn, a repeat attack deals half damage and heals 1/4 max HP if the holder survives. The first repeat of a remembered attack after switching back in heals 1/8 instead. New World reduces repeat damage to 1/3. Starlight Arena increases healing to 1/3, or 1/6 on re-entry. A repeat targeted status move is blocked without healing. Each multihit attack counts as one use. Against Ultra Ego and Ultra Instinct, the holder ignores their matchup damage bonuses, protection and positive stat stages they grant. Ultra ability bypass cannot stop the Stars. Entry creates 5-turn Haunted Aura: all Ghost attacks gain 20% power. Its Ghost attacks heal 25% of opposing HP damage dealt. A direct Ghost KO while it survives and Haunted Aura remains attempts to convert the field to Haunted for 5 turns, consuming the Aura only on success. Respects field locks; cannot extend existing Haunted. Later entries can create the Aura again, but ability restarts cannot. Suppression stops new triggers and holder benefits; an existing Aura persists. Cursed Body. Faints and successful Disables add one curse. Direct KOs add two. The first curse in each cycle heals the collector by 1/16 HP. At two, take 15% less damage. At three, Ghost and Dark moves gain 20% power unless Mourning Vessel is boosted. At four, Shadow Ball or Dark Pulse becomes Maximum Uzumaki. Limitless charges and shields also add curses. When both are ready, the pair can use one joint finisher per battle.",
+		"desc": "Includes Anticipation. Opposing attacks deal 10% less damage. Remembers each opposing move that hits the holder for the rest of the battle, including across switches. Once per turn, a repeat attack deals half damage and heals 1/4 max HP if the holder survives. The first repeat of a remembered attack after switching back in heals 1/8 instead. New World reduces repeat damage to 1/3. Starlight Arena increases healing to 1/3, or 1/6 on re-entry. A repeat targeted status move is blocked without healing. Each multihit attack counts as one use. Against Ultra Ego and Ultra Instinct, the holder ignores their matchup damage bonuses, protection and positive stat stages they grant. Ultra ability bypass cannot stop the Stars. Entry creates 5-turn Haunted Aura: all Ghost attacks gain 20% power. Its Ghost attacks heal 25% of opposing HP damage dealt. A direct Ghost KO while it survives and Haunted Aura remains attempts to convert the field to Haunted for 5 turns, consuming the Aura only on success. Respects field locks; cannot extend existing Haunted. Later entries can create the Aura again, but ability restarts cannot. Suppression stops new triggers and holder benefits; an existing Aura persists. Cursed Body. Faints and successful Disables add one curse. Direct KOs add two. At two or more, take 15% less damage. At four, Shadow Ball or Dark Pulse becomes Maximum Uzumaki. Limitless charges and shields also add curses. When both are ready, the pair can use one joint finisher per battle.",
 		"shortDesc": "Misaligned Stars + Cursed Collection. Haunted Aura. Ghost hits drain 25%.",
 		"rating": 5,
 		"flags": {},
@@ -142800,8 +142805,8 @@ Object.assign(CUSTOM_ABILITY_UPDATES, {
 		"name": "Rear Guard",
 		"num": -4504,
 		"gen": 0,
-		"desc": "When manually switched in for a teammate at half HP or less, takes 15% less damage from the first opposing attack that turn, across all its hits. In an FFA, also blocks status, flinch and stat-drop secondary effects from the second player to damage it that turn.",
-		"shortDesc": "Switch in for a teammate at half HP or less to weaken the first attack by 15%.",
+		"desc": "When manually switched in for a teammate at half HP or less, takes 30% less damage from the first opposing attack that turn, across all its hits. In an FFA, also blocks status, flinch and stat-drop secondary effects from the second player to damage it that turn.",
+		"shortDesc": "Switch in for a teammate at half HP or less to weaken the first attack by 30%.",
 		"rating": 2.5,
 		"flags": {},
 		"isNonstandard": null,
@@ -142869,8 +142874,8 @@ Object.assign(CUSTOM_ABILITY_UPDATES, {
 		"name": "Reflector",
 		"num": 10303,
 		"gen": 9,
-		"desc": "On entry, copies the active foe's types and adds them to its typing. Matching attacks deal half damage unless it is immune. Reflect Type refreshes the copied types. If this Ability is suppressed, its Rejuv form reverts to the normal species until it switches out, even if suppression ends earlier.",
-		"shortDesc": "Copies foe types; adds them to its typing; matching attacks deal 0.5x unless immune.",
+		"desc": "Becomes Bronzong-Rejuv. Takes half damage from types the foes had on entry. Checks both foes in doubles. Reflect Type replaces the protected types. The user stays Steel.",
+		"shortDesc": "Becomes Bronzong-Rejuv. Takes half damage from types the foes had on entry.",
 		"rating": 3,
 		"flags": {
 			"breakable": 1,
@@ -142955,8 +142960,8 @@ Object.assign(CUSTOM_ABILITY_UPDATES, {
 		"name": "Relic Beam",
 		"num": 10164,
 		"gen": 9,
-		"desc": "Sp. Atk uses the holder’s Defense and Defense stages instead of Sp. Atk and its stages. Named beam moves, pulse moves and bullet moves gain 30% power. Screens last 6 turns (8 with Light Clay). Rapid Spin clears Defense and Sp. Def drops on hit. See /relicbeam for the move list.",
-		"shortDesc": "Uses Defense for Sp. Atk; beam, pulse and bullet moves gain 30% power.",
+		"desc": "Beams, pulses and bullets gain 30% power. Special ones use unboosted Defense for Sp. Atk. Other special moves use Sp. Atk. Screens last 6 turns (8 with Light Clay). Rapid Spin clears Defense and Sp. Def drops on hit. See /relicbeam for the list.",
+		"shortDesc": "Beams, pulses and bullets gain 30% power. Special ones use unboosted Defense for Sp. Atk.",
 		"rating": 4,
 		"flags": {
 			"breakable": 1,
@@ -142968,7 +142973,7 @@ Object.assign(CUSTOM_ABILITY_UPDATES, {
 		"num": 35623,
 		"gen": 9,
 		"desc": "Volt Absorb + Ice Body. During hail, damaging Electric attacks lower each foe’s Speed by 1 once per move.",
-		"shortDesc": "Volt Absorb + Ice Body. During hail, damaging Electric attacks lower each foe’s Speed by 1 once per move.",
+		"shortDesc": "Volt Absorb + Ice Body. In hail, Electric hits lower each foe’s Speed by 1 once per move.",
 		"rating": 4,
 		"flags": {
 			"breakable": 1,
@@ -143040,7 +143045,7 @@ Object.assign(CUSTOM_ABILITY_UPDATES, {
 		"num": 35619,
 		"gen": 9,
 		"desc": "Once per entry, surviving an opposing attack at half HP or less raises Speed and the higher offense by 1.",
-		"shortDesc": "Once per entry, surviving an opposing attack at half HP or less raises Speed and the higher offense by 1.",
+		"shortDesc": "Once per entry, survive a foe’s hit at half HP or less for +1 Speed and +1 to the higher offense.",
 		"rating": 4,
 		"flags": {
 			"breakable": 1,
@@ -143052,7 +143057,7 @@ Object.assign(CUSTOM_ABILITY_UPDATES, {
 		"num": 35616,
 		"gen": 9,
 		"desc": "Sturdy. Once per entry, surviving a foe’s hit at half HP or less clears Attack drops and raises Speed by 1.",
-		"shortDesc": "Sturdy. Once per entry, surviving a foe’s hit at half HP or less clears Attack drops and raises Speed by 1.",
+		"shortDesc": "Sturdy. Once per entry, surviving a hit at ≤50% HP clears Attack drops and gives +1 Speed.",
 		"rating": 4,
 		"flags": {
 			"breakable": 1,
@@ -143100,7 +143105,7 @@ Object.assign(CUSTOM_ABILITY_UPDATES, {
 		"num": 35615,
 		"gen": 9,
 		"desc": "Water Veil. Takes 40% less super-effective damage at full HP. The first such hit each entry heals 1/8 HP.",
-		"shortDesc": "Water Veil. Takes 40% less super-effective damage at full HP. The first such hit each entry heals 1/8 HP.",
+		"shortDesc": "Water Veil. At full HP, super-effective hits deal 40% less. First such hit per entry heals 1/8 HP.",
 		"rating": 4,
 		"flags": {
 			"breakable": 1,
@@ -143216,7 +143221,7 @@ Object.assign(CUSTOM_ABILITY_UPDATES, {
 		"num": 11233,
 		"gen": 9,
 		"desc": "Absorbs other Pokemon's Water moves, healing 1/4 max HP instead of being hit. Heals 1/16 max HP each turn on Underwater, grounded on Water Surface, or grounded and Poison-type on Murkwater Surface. Berries normally eaten at 1/4 HP activate at 1/2 HP instead.",
-		"shortDesc": "Water-field healing; Low-HP Berries activate at half HP; halves incoming Fire attacking stats.",
+		"shortDesc": "Absorbs Water. Low-HP Berries activate at half HP.",
 		"rating": 4,
 		"flags": {
 			"breakable": 1,
@@ -143447,8 +143452,8 @@ Object.assign(CUSTOM_ABILITY_UPDATES, {
 		"name": "Riot Stance",
 		"num": 11306,
 		"gen": 9,
-		"desc": "Defiant. Once per entry, successfully blocking an opposing damaging attack with Obstruct stores one charge. Its next damaging Dark move gains +1 priority and consumes the charge when actually attempted, not during priority previews. Switching clears the charge; subsequent blocks cannot rearm it that entry. Sucker Punch still requires its usual success condition.",
-		"shortDesc": "First damaging Obstruct block each entry grants +1 priority to its next damaging Dark move.",
+		"desc": "Defiant. First damaging Obstruct block heals 1/8 HP and readies a priority Dark attack. Once per entry, block a damaging move from a foe to give the next damaging Dark move +1 priority.",
+		"shortDesc": "Defiant. First damaging Obstruct block heals 1/8 HP and readies a priority Dark attack.",
 		"rating": 4,
 		"flags": {},
 		"isNonstandard": null,
@@ -143965,8 +143970,8 @@ Object.assign(CUSTOM_ABILITY_UPDATES, {
 		"name": "Scale Shelter",
 		"num": 11292,
 		"gen": 9,
-		"desc": "Full local Overcoat prevents powder moves, Rage Powder redirection, Effect Spore, sandstorm damage and hail damage. Opposing Pokemon cannot lower its accuracy. Self and ally accuracy changes remain possible. With Sticky Web known, the first enemy attack before setting it deals 25% less. Setting a fresh web heals 1/8 HP once per entry.",
-		"shortDesc": "Overcoat. Blocks accuracy drops. First hit before Sticky Web deals 25% less. Setting it heals 1/8.",
+		"desc": "Overcoat. Ignores entry hazards. Foes cannot lower its accuracy. If it knows Sticky Web, the first hit before setting Web deals 25% less. Setting Web heals 1/8 HP once per entry.",
+		"shortDesc": "Overcoat. Ignores entry hazards. Foes cannot lower its accuracy.",
 		"rating": 4,
 		"flags": {
 			"breakable": 1,
@@ -144192,8 +144197,8 @@ Object.assign(CUSTOM_ABILITY_UPDATES, {
 		"name": "Sentinel Fist",
 		"num": 11278,
 		"gen": 9,
-		"desc": "Iron Fist gives punching moves 1.4x power. Once per entry, when its Wide Guard actually blocks an opposing damaging attack, restores 1/8 max HP under normal healing restrictions. No reward for using Wide Guard without blocking an attack.",
-		"shortDesc": "Its first Wide Guard block each entry heals 1/8 max HP.",
+		"desc": "Iron Fist + Sturdy. Boosts punches. Survives a lethal hit from full HP at 1 HP and blocks one-hit KO moves.",
+		"shortDesc": "Iron Fist + Sturdy.",
 		"rating": 4,
 		"flags": {},
 		"isNonstandard": null,
@@ -144298,7 +144303,7 @@ Object.assign(CUSTOM_ABILITY_UPDATES, {
 		"name": "Shadow Retainer",
 		"num": 34403,
 		"gen": 9,
-		"desc": "Once per entry, disable the last attack of a foe that hurt an ally for two turns on hit. A damaging pivot shields the replacement from 25% of its next hit. Enter after Azure Flash hit to heal 1/8. Purge clears a marked foe’s positive stages and disables its last attack. Chess Board pivots block hazards. Bewitched Woods extends Disable one turn. Split Second: Azure Flash Ninjask and Shadow Retainer Shedinja each prime the other on a hit. From the following turn, the partner’s next signature has +1 priority once per battle.",
+		"desc": "Once per entry, disable the last attack of a foe that hurt an ally for two turns on hit. A damaging pivot shields the replacement from 25% of its next hit. Enter after Azure Flash hit to heal 1/8. Purge disables the marked foe’s last attack. Chess Board pivots block hazards. Bewitched Woods extends Disable one turn. Split Second: Azure Flash Ninjask and Shadow Retainer Shedinja each prime the other on a hit. From the following turn, the partner’s next signature has +1 priority once per battle.",
 		"shortDesc": "Infiltrator. First hit deals 25% less. U-turn becomes Shadow Passage.",
 		"rating": 4,
 		"flags": {},
@@ -144661,7 +144666,7 @@ Object.assign(CUSTOM_ABILITY_UPDATES, {
 		"name": "Silken Decoy",
 		"num": 10381,
 		"gen": 9,
-		"desc": "Mega Ariados spins a persistent cocoon, renewed when another Pokemon faints. It blocks status moves and status conditions while intact, and absorbs one damaging move including all its hits and secondary effects. Full local Swarm and Self Sufficient exactly once: restores 1/16 base max HP each turn and prevents sandstorm and hail damage. Crimson Scorpion: Sniper and Long Reach. Bug and Poison STAB. Once per entry, an ally dropping below half HP primes +1 priority on your next attack. Halve one lethal hit on your Heart partner per entry. In New World, a living Heart prevents grounded Speed loss. Crit items do not stack with the partner bonus. Pin Missile becomes Hell’s Snipe. Reconstruction fires five shots instead of three or adds a 30 BP shot to other attacks. After the last Heart falls, inherit its protection against repeated attacks. Bring both to share a book. Each faint adds a page, even while benched. At 1, drain 1/16 of damage. At 2, also take 10% less attack damage. At 3, the next hit spends all pages and heals the user by 1/8 instead of draining. It gains 25% power except for Hell’s Snipe. Keep three different Memories based on fallen Pokémon’s highest base stats. HP cuts damage by 10% at half HP or less. Speed gives +20%. Atk or SpA adds 15% damage and Def or SpD cuts 15% in that category. Only the strongest book, Memory or repeat reduction applies. In doubles, hit the same foe for +1 crit stage on the second partner’s attack. Losing the last partner grants inheritance and the usual pages. New World stores four Memories and two attacks. First faint gives two pages and first Reconstruction keeps one.",
+		"desc": "Mega Ariados spins a persistent cocoon, renewed when another Pokemon faints. It blocks status moves and status conditions while intact, and absorbs one damaging move including all its hits and secondary effects. Full local Swarm and Self Sufficient exactly once: restores 1/16 base max HP each turn and prevents sandstorm and hail damage. Crimson Scorpion: Sniper and Long Reach. Bug and Poison STAB. Once per entry, an ally dropping below half HP primes +1 priority on your next attack. Halve one lethal hit on your Heart partner per entry. In New World, a living Heart prevents grounded Speed loss. Crit items do not stack with the partner bonus. Pin Missile becomes Hell’s Snipe. Reconstruction fires five shots instead of three or adds a 30 BP shot to other attacks. After the last Heart falls, inherit its protection against repeated attacks. Bring both. Each faint adds a page and records its last eligible attack. At 2, take 10% less damage. At 3, spend the book on hit and heal ⅛ HP. Recorded moves stay. In doubles, follow up on the same foe for +1 crit stage. New World keeps two attacks, adds a bonus first page and refunds one on first use.",
 		"shortDesc": "Crimson Scorpion + Swarm + Self Sufficient. Other faints renew the cocoon.",
 		"rating": 4,
 		"flags": {
@@ -144767,7 +144772,7 @@ Object.assign(CUSTOM_ABILITY_UPDATES, {
 		"name": "Sirius",
 		"num": 10404,
 		"gen": 9,
-		"desc": "Whiplash, Venam’s Strike and Bloodstained Smile. Poison Fang becomes Drake Fang. Drake Fang has 85 power, 30% bad poison and 10% flinch. It gets Venam’s Strike’s Steel matchup, drain and Heal Block. Fallen Smile shares 6 Obsession across different roles. Great Fire gives the group +20% damage for 4 turns.",
+		"desc": "Whiplash, Venam’s Strike and Bloodstained Smile. Poison Fang becomes Drake Fang. Drake Fang has 85 power, 30% bad poison and 10% flinch. It gets Venam’s Strike’s Steel matchup, drain and Heal Block. Fallen Smile • 2 roles share 4 Obsession. Hits and follow-ups build Great Fire (+20% damage for 4 turns).",
 		"shortDesc": "Whiplash, Venam’s Strike and Bloodstained Smile. Poison Fang becomes Drake Fang.",
 		"rating": 5,
 		"flags": {
@@ -145151,7 +145156,7 @@ Object.assign(CUSTOM_ABILITY_UPDATES, {
 		"name": "Soul Cremation",
 		"num": 11259,
 		"gen": 9,
-		"desc": "Soul Siphon + Flame Body + World in Ashes. Absorb Fire. Contact has a 30% burn chance. Fire and Ghost hits drain ⅓ of damage, capped at ⅙ HP per turn, and block healing. Ghost hits lower burned foes’ Sp. Def once per turn. Fallen Smile shares 6 Obsession across different roles. Great Fire gives the group +20% damage for 4 turns.",
+		"desc": "Soul Siphon + Flame Body + World in Ashes. Absorb Fire. Contact has a 30% burn chance. Fire and Ghost hits drain ⅓ of damage, capped at ⅙ HP per turn, and block healing. Ghost hits lower burned foes’ Sp. Def once per turn. Fallen Smile • 2 roles share 4 Obsession. Hits and follow-ups build Great Fire (+20% damage for 4 turns).",
 		"shortDesc": "Soul Siphon + Flame Body + World in Ashes.",
 		"rating": 5,
 		"flags": {
@@ -145173,8 +145178,8 @@ Object.assign(CUSTOM_ABILITY_UPDATES, {
 		"name": "Soul Fire",
 		"num": 10008,
 		"gen": 9,
-		"desc": "It draws in Fire- and Ghost-type moves to itself and is immune to Fire-type moves, Ghost-type moves, Will-O-Wisp, and damaging weather conditions, raising Attack and Special Attack by 1 stage when hit by them. Its Fire- and Ghost-type moves bypass type immunities, cannot hit Normal-type Pokemon with Ghost-type attacks, and are resisted by Steel- and Dark-type Pokemon. Burns caused by its Fire- and Ghost-type moves or Will-O-Wisp bypass burn immunities, Misty Terrain, and Mist. Fire- and Ghost-type moves from this Ability deal 4x damage to opposing Soul Fire users.",
-		"shortDesc": "Draws in and absorbs Fire/Ghost; burns bypass immunities; attacks ignore most resists.",
+		"desc": "Absorbs Fire and Ghost. On certain fields, Fire or Ghost hits raise higher offense once a turn. Haunted, Burning, Volcanic and Bewitched Woods grant the hit bonus. Draws in Fire and Ghost moves. Absorbing them or Will-O-Wisp grants +1 Attack and Sp. Atk. Ignores weather damage. Its burns bypass immunity and mist. Fire and Ghost attacks bypass type immunities, are resisted by Steel and Dark, and deal 4x damage to other Soul Fire users.",
+		"shortDesc": "Absorbs Fire and Ghost. On certain fields, Fire or Ghost hits raise higher offense once a turn.",
 		"rating": 4,
 		"flags": {
 			"breakable": 1,
@@ -145487,6 +145492,16 @@ Object.assign(CUSTOM_ABILITY_UPDATES, {
 		"flags": {},
 		"isNonstandard": null,
 	},
+	"stampede": {
+		"name": "Stampede",
+		"num": 36245,
+		"gen": 9,
+		"desc": "Intimidate + Scrappy. Lowers opposing Attack on entry. Normal and Fighting moves hit Ghosts. Blocks Intimidate.",
+		"shortDesc": "Intimidate + Scrappy.",
+		"rating": 4,
+		"flags": {},
+		"isNonstandard": null,
+	},
 	"stancechange": {
 		"name": "Stance Change",
 		"num": 176,
@@ -145528,8 +145543,8 @@ Object.assign(CUSTOM_ABILITY_UPDATES, {
 		"name": "Star Platinum",
 		"num": 34215,
 		"gen": 9,
-		"desc": "Base Ledian uses Sp. Def instead of Attack for physical punches if higher. After three successful punching moves, the next punch gets +1 priority. Comet Punch becomes Star Barrage.",
-		"shortDesc": "Punches use higher Sp. Def on base Ledian. Every fourth landed punch gets +1 priority.",
+		"desc": "Ledian’s physical punches use Sp. Def if higher. Comet Punch becomes Bug-type Star Barrage. Each successful punch move adds one shared charge. At three charges, the next eligible attack after this turn opens Stopped Time for one turn. On both sides, Star Platinum punches and The World attacks gain +2 priority, ignore priority blockers, redirection and defensive boosts, and deal half damage through Protect. Excludes Z and Max Moves.",
+		"shortDesc": "Punches use higher Sp. Def on Ledian. Three shared charges unlock Stopped Time.",
 		"rating": 4,
 		"flags": {},
 		"isNonstandard": null,
@@ -145657,6 +145672,16 @@ Object.assign(CUSTOM_ABILITY_UPDATES, {
 		"desc": "Its attacks without a chance to make the target flinch gain a 10% chance to make the target flinch.",
 		"shortDesc": "Its attacks without a chance to flinch gain a 10% chance to flinch.",
 		"rating": 0.5,
+		"flags": {},
+		"isNonstandard": null,
+	},
+	"stickyfingers": {
+		"name": "Sticky Fingers",
+		"num": 36241,
+		"gen": 9,
+		"desc": "Pickpocket. Removing an item with Knock Off heals 1/8 HP. Covet becomes Snatch and Dash, a 65 BP pivot that steals if empty-handed.",
+		"shortDesc": "Pickpocket. Knock Off heals on removal. Covet becomes Snatch and Dash.",
+		"rating": 3,
 		"flags": {},
 		"isNonstandard": null,
 	},
@@ -145846,8 +145871,8 @@ Object.assign(CUSTOM_ABILITY_UPDATES, {
 		"name": "Storm Song",
 		"num": 11144,
 		"gen": 9,
-		"desc": "Sound moves become Water-type, or Ice-type on Icy Field, and have 1.2x power. On entry, summons rain for 5 turns, or 8 with Damp Rock.",
-		"shortDesc": "Sound moves become Water-type, or Ice-type on Icy Field, and have 1.2x power.",
+		"desc": "Damp blocks explosions and halves incoming Fire attacking stats. Liquid Voice boosts sound moves by 20% and makes them Water (Ice on Icy Field). Icy Wind becomes Frost Squall, a 70 BP Ice wind that lowers both foes’ Speed.",
+		"shortDesc": "Damp + Liquid Voice. Icy Wind becomes Frost Squall.",
 		"rating": 4,
 		"flags": {},
 		"isNonstandard": null,
@@ -146034,6 +146059,16 @@ Object.assign(CUSTOM_ABILITY_UPDATES, {
 		"flags": {},
 		"isNonstandard": null,
 	},
+	"sunweaver": {
+		"name": "Sunweaver",
+		"num": 35631,
+		"gen": 9,
+		"desc": "Swarm boosts Bug attacks by 50% at 1/3 HP or less and retains its field bonuses. Chlorophyll doubles Speed in sunlight or Flower Garden stages 4-5. These Speed bonuses do not stack.",
+		"shortDesc": "Swarm + Chlorophyll. Boosts Bug attacks at low HP. Doubles Speed in sun or Flower Garden stages 4-5.",
+		"rating": 4,
+		"flags": {},
+		"isNonstandard": null,
+	},
 	"superluck": {
 		"name": "Super Luck",
 		"num": 105,
@@ -146059,7 +146094,7 @@ Object.assign(CUSTOM_ABILITY_UPDATES, {
 		"num": 293,
 		"gen": 9,
 		"desc": "Each fallen ally adds 10% power, up to 50%. Free-for-All counts each twice. At 2, gains Infiltrator. At 4, flinching fails. Five actual allied faints restore 1/4 max HP once per battle.",
-		"shortDesc": "+10% power per fallen ally (max 50%). At 2, bypass screens. At 4, block flinching. At 5 allied KOs, heal 25% once.",
+		"shortDesc": "+10% power per fallen ally (max 50%). At 2 ignore screens, 4 block flinches, 5 heal 25% once.",
 		"rating": 4,
 		"flags": {},
 		"isNonstandard": null,
@@ -146128,8 +146163,8 @@ Object.assign(CUSTOM_ABILITY_UPDATES, {
 		"name": "Swarm Drive",
 		"num": 10424,
 		"gen": 9,
-		"desc": "When it has 1/3 or less of its max HP, rounded down, its offensive stat is multiplied by 1.5 while using a Bug-type attack. Once per switch-in, knocking out a foe with a Bug-type move that does not switch the user out raises its Speed by one stage. U-turn and other pivot moves cannot trigger the Speed boost.",
-		"shortDesc": "First non-pivot Bug-move KO each switch-in raises Speed by 1.",
+		"desc": "Swarm. First non-pivot Bug hit leaving a foe at half HP or less grants +1 Speed per entry.",
+		"shortDesc": "Swarm. First non-pivot Bug hit leaving a foe at half HP or less grants +1 Speed per entry.",
 		"rating": 4,
 		"flags": {},
 		"isNonstandard": null,
@@ -146298,8 +146333,8 @@ Object.assign(CUSTOM_ABILITY_UPDATES, {
 		"name": "Tap Tempo",
 		"num": 11476,
 		"gen": 9,
-		"desc": "Own Tempo. Once per entry, after the first Ice or Psychic attack that damages a foe, lower one surviving target's Speed by one stage. Hits on allies and Substitutes do not count.",
-		"shortDesc": "Own Tempo. First Ice or Psychic hit per entry lowers one foe’s Speed by 1.",
+		"desc": "Own Tempo. Cannot flinch. First Ice or Psychic hit per entry slows one foe by 1.",
+		"shortDesc": "Own Tempo. Cannot flinch. First Ice or Psychic hit per entry slows one foe by 1.",
 		"rating": 4,
 		"flags": {
 			"breakable": 1,
@@ -146332,7 +146367,7 @@ Object.assign(CUSTOM_ABILITY_UPDATES, {
 		"name": "Technician",
 		"num": 101,
 		"gen": 4,
-		"desc": "Moves up to 60 power (80 on Factory) gain 1.5x power. On Ambipom this does not stack with Skill Link.",
+		"desc": "Moves up to 60 power (80 on Factory) gain 1.5x power.",
 		"shortDesc": "1.5x power for moves at 60 power or less (80 on Factory).",
 		"rating": 3.5,
 		"flags": {},
@@ -146513,6 +146548,16 @@ Object.assign(CUSTOM_ABILITY_UPDATES, {
 		"flags": {
 			"breakable": 1,
 		},
+		"isNonstandard": null,
+	},
+	"theworld": {
+		"name": "The World",
+		"num": 34220,
+		"gen": 9,
+		"desc": "Punches heal 1/8 of damage dealt. Mega Punch becomes Road Roller. Damage a foe to add one shared charge per move. At three charges, the next eligible attack after this turn opens Stopped Time for one turn. On both sides, Star Platinum punches and The World attacks gain +2 priority, ignore priority blockers, redirection and defensive boosts, and deal half damage through Protect. Excludes Z and Max Moves.",
+		"shortDesc": "Punches drain 1/8. Damaging attacks build Stopped Time with Star Platinum.",
+		"rating": 4,
+		"flags": {},
 		"isNonstandard": null,
 	},
 	"thickfat": {
@@ -147112,12 +147157,22 @@ Object.assign(CUSTOM_ABILITY_UPDATES, {
 		"flags": {},
 		"isNonstandard": null,
 	},
+	"twintails": {
+		"name": "Twin Tails",
+		"num": 36242,
+		"gen": 9,
+		"desc": "2–5 hit moves roll at least 3 hits. Sleight of Hand hits twice at 40 BP. The first hit breaks Reflect and Light Screen. The second knocks off the held item.",
+		"shortDesc": "2–5 hit moves hit at least 3 times. Double Hit becomes Sleight of Hand.",
+		"rating": 3,
+		"flags": {},
+		"isNonstandard": null,
+	},
 	"tyrantdomain": {
 		"name": "Tyrant Domain",
 		"num": 11120,
 		"gen": 9,
 		"desc": "Relic Crown + Supreme Overlord + Strong Jaw. Summons sand, prevents recoil and boosts bites by 50%. In sand, bites or Ancient Power lower Defense once per turn. Holds an existing Dragon’s Den and lowers both defenses of foes on entry there. Once per battle, fainting grants the immediate replacement +1 Attack after hazards.",
-		"shortDesc": "Relic Crown + Supreme Overlord + Strong Jaw. Fainting grants its replacement +1 Attack once per battle.",
+		"shortDesc": "Relic Crown + Supreme Overlord + Strong Jaw. Once per battle, fainting gives the next ally +1 Atk.",
 		"rating": 5,
 		"flags": {},
 		"isNonstandard": null,
@@ -147248,7 +147303,7 @@ Object.assign(CUSTOM_ABILITY_UPDATES, {
 		"name": "Unchecked Assault",
 		"num": 10112,
 		"gen": 9,
-		"desc": "Vital Spirit + Limber + Natural Cure. Heal replacements by 1/8. Below half HP gain one Speed stage per entry. Can sacrifice 1/4 HP to save the King once. Purge heals the Court by 1/4.",
+		"desc": "Vital Spirit + Limber + Natural Cure. Heal replacements by 1/8. Below half HP gain one Speed stage per entry. Once, pay 1/4 HP to cut a lethal hit on the King by 25%. Purge heals the Court by 1/4.",
 		"shortDesc": "Vital Spirit + Limber + Loyal Attendant. Fake Out becomes Fierce Devotion.",
 		"rating": 4.5,
 		"flags": {
@@ -147477,7 +147532,7 @@ Object.assign(CUSTOM_ABILITY_UPDATES, {
 		"name": "Venom Bastion",
 		"num": 10117,
 		"gen": 9,
-		"desc": "Stamina raises Defense by 1 and heals 1/16 max HP on the first damaging enemy hit each turn. Bug moves receive STAB, without changing typing or stacking with Bug STAB. Once per entry, Poison/Steel HP damage to an already-poisoned surviving foe blocks healing through the next turn. Only a newly applied Heal Block spends the use. Crimson Scorpion: Sniper and Long Reach. Bug and Poison STAB. Once per entry, an ally dropping below half HP primes +1 priority on your next attack. Halve one lethal hit on your Heart partner per entry. In New World, a living Heart prevents grounded Speed loss. Crit items do not stack with the partner bonus. Pin Missile becomes Hell’s Snipe. Reconstruction fires five shots instead of three or adds a 30 BP shot to other attacks. After the last Heart falls, inherit its protection against repeated attacks. Bring both to share a book. Each faint adds a page, even while benched. At 1, drain 1/16 of damage. At 2, also take 10% less attack damage. At 3, the next hit spends all pages and heals the user by 1/8 instead of draining. It gains 25% power except for Hell’s Snipe. Keep three different Memories based on fallen Pokémon’s highest base stats. HP cuts damage by 10% at half HP or less. Speed gives +20%. Atk or SpA adds 15% damage and Def or SpD cuts 15% in that category. Only the strongest book, Memory or repeat reduction applies. In doubles, hit the same foe for +1 crit stage on the second partner’s attack. Losing the last partner grants inheritance and the usual pages. New World stores four Memories and two attacks. First faint gives two pages and first Reconstruction keeps one.",
+		"desc": "Stamina raises Defense by 1 and heals 1/16 max HP on the first damaging enemy hit each turn. Bug moves receive STAB, without changing typing or stacking with Bug STAB. Once per entry, Poison/Steel HP damage to an already-poisoned surviving foe blocks healing through the next turn. Only a newly applied Heal Block spends the use. Crimson Scorpion: Sniper and Long Reach. Bug and Poison STAB. Once per entry, an ally dropping below half HP primes +1 priority on your next attack. Halve one lethal hit on your Heart partner per entry. In New World, a living Heart prevents grounded Speed loss. Crit items do not stack with the partner bonus. Pin Missile becomes Hell’s Snipe. Reconstruction fires five shots instead of three or adds a 30 BP shot to other attacks. After the last Heart falls, inherit its protection against repeated attacks. Bring both. Each faint adds a page and records its last eligible attack. At 2, take 10% less damage. At 3, spend the book on hit and heal ⅛ HP. Recorded moves stay. In doubles, follow up on the same foe for +1 crit stage. New World keeps two attacks, adds a bonus first page and refunds one on first use.",
 		"shortDesc": "Crimson Scorpion + Stamina. Poison or Steel hits can block a poisoned foe’s healing.",
 		"rating": 4,
 		"flags": {},
@@ -147844,7 +147899,7 @@ Object.assign(CUSTOM_ABILITY_UPDATES, {
 		"name": "Void Voice",
 		"num": 10113,
 		"gen": 9,
-		"desc": "Queenly Majesty + Void Veil. Deals 1.5x damage on Fairy Tale and on Chess Board unless the Queen. Devotion charges per foe hit by Fairy or Psychic attacks. First hit heals 1/16 HP. After two charges, the next hit heals active allies and the user by 1/8 and sets Safeguard for three turns. Switching saves charges. Last Colour: Fairy Wind becomes Severing Gale. Damaging winds bypass screens and Substitute. After an ally faints, the next wind hit gains 30% power. This does not stack. With a living King, heal 1/16 HP each turn. Once per turn, a wind hit on a marked foe lowers its higher offense by 1. When the last King falls, that wind hit also ignores defensive boosts and gains 10% power per remaining Loyalty. Optional Court member. Does not spend Purge or fill a required role.",
+		"desc": "Queenly Majesty + Void Veil. Deals 1.5x damage on Fairy Tale and on Chess Board unless the Queen. Devotion charges per foe hit by Fairy or Psychic attacks. First hit heals 1/16 HP. After two charges, the next hit heals active allies and the user by 1/8 and sets Safeguard for three turns. Switching saves charges. Last Colour: Fairy Wind becomes Severing Gale. Damaging winds bypass screens and Substitute. After an ally faints, the next wind hit gains 30% power. This does not stack. With a living King, heal 1/16 HP each turn. Once per turn, a wind hit on a marked foe lowers its higher offense by 1. When the last King falls, that wind hit also ignores defensive boosts and gains 10% power per remaining Loyalty. When the King falls, one Last Colour user heals ¼ and gains +1 to its higher offense. Purge lowers both enemy offenses by 1.",
 		"shortDesc": "Void Veil + priority protection + Last Colour. Fairy and Psychic hits build Devotion.",
 		"rating": 5,
 		"flags": {
@@ -148224,7 +148279,7 @@ Object.assign(CUSTOM_ABILITY_UPDATES, {
 		"name": "Witchbeast Tamer",
 		"num": 33986,
 		"gen": 9,
-		"desc": "Unnerve. Deal 20% more to your quarry and take 20% less from it. Hunt the first foe that survives a hit. KO it to clear drops and heal ¼ HP once per entry. Beat Up becomes Witchbeast Parade. At 2 charges, your next attack adds a 50-power Dark hit. Fallen Smile shares 6 Obsession across different roles. Great Fire gives the group +20% damage for 4 turns.",
+		"desc": "Unnerve. Deal 20% more to your quarry and take 20% less from it. Hunt the first foe that survives a hit. KO it to clear drops and heal ¼ HP once per entry. Beat Up becomes Witchbeast Parade. At 2 charges, your next attack adds a 50-power Dark hit. Fallen Smile • 2 roles share 4 Obsession. Hits and follow-ups build Great Fire (+20% damage for 4 turns).",
 		"shortDesc": "Unnerve. Hunts one foe for 20% more damage dealt and 20% less taken.",
 		"rating": 4,
 		"flags": {},
@@ -148234,7 +148289,7 @@ Object.assign(CUSTOM_ABILITY_UPDATES, {
 		"name": "Witch's Counsel",
 		"num": 34213,
 		"gen": 9,
-		"desc": "Forewarn. Survive the predicted move to heal the family by ⅛ HP. Revealing the move earns a Revision. Surviving it earns another once per entry. Perfect Outcome cures the family, clears active allies’ stat drops and sets Safeguard. Hollow Paradise shares Revisions. At 5, hit 25% harder through abilities and screens and heal ⅛ HP.",
+		"desc": "Forewarn. Survive the predicted move to heal the family by ⅛ HP. Revealing the move earns a Revision. Surviving it earns another once per entry. Perfect Outcome cures the family, clears active allies’ stat drops and sets Safeguard. Hollow Paradise • 3 blocks drops and cuts damage 10%. At 5, +25% through screens and Defense boosts. Active members heal ¼ and clear drops.",
 		"shortDesc": "Forewarn. Survive the predicted move to heal the family by ⅛ HP.",
 		"rating": 4,
 		"flags": {},
@@ -148334,7 +148389,7 @@ Object.assign(CUSTOM_ABILITY_UPDATES, {
 		"name": "World in Ashes",
 		"num": 33984,
 		"gen": 9,
-		"desc": "Infiltrator. Hits and burns build Obsession. Will-O-Wisp becomes Capital Ablaze. Solo, 3 charges start Great Fire for 3 turns. Fire attacks gain STAB and 30% power. Foes take chip damage. You lose 1/16 HP per turn. Fallen Smile shares 6 Obsession across different roles. Great Fire gives the group +20% damage for 4 turns.",
+		"desc": "Infiltrator. Will-O-Wisp becomes Capital Ablaze. Solo hits and burns build Obsession. Solo, 3 charges start Great Fire for 3 turns. Fire attacks gain STAB and 30% power. Foes take chip damage. You lose 1/16 HP per turn. Fallen Smile • 2 roles share 4 Obsession. Hits and follow-ups build Great Fire (+20% damage for 4 turns).",
 		"shortDesc": "Infiltrator. Hits and burns build Obsession. Will-O-Wisp becomes Capital Ablaze.",
 		"rating": 4,
 		"flags": {},
@@ -153202,6 +153257,26 @@ Object.assign(CUSTOM_MOVE_UPDATES, {
 		},
 		"desc": "If the target lost HP, the user takes recoil damage equal to 33% the HP lost by the target, rounded half up, but not less than 1 HP.",
 		"shortDesc": "Has 33% recoil.",
+		"hasSheerForceBoost": false,
+	},
+	"breakerthrow": {
+		"name": "Breaker Throw",
+		"num": 34409,
+		"type": "Fighting",
+		"category": "Physical",
+		"basePower": 95,
+		"accuracy": 100,
+		"critRatio": 1,
+		"pp": 20,
+		"priority": 0,
+		"target": "normal",
+		"flags": {
+			"contact": 1,
+			"protect": 1,
+			"mirror": 1,
+		},
+		"desc": "",
+		"shortDesc": "Clears positive Defense stages before damage. No recoil.",
 		"hasSheerForceBoost": false,
 	},
 	"breakingswipe": {
@@ -159523,6 +159598,34 @@ Object.assign(CUSTOM_MOVE_UPDATES, {
 			{
 				"chance": 10,
 				"volatileStatus": "flinch",
+			},
+		],
+		"hasSheerForceBoost": false,
+	},
+	"frostsquall": {
+		"name": "Frost Squall",
+		"num": 34410,
+		"type": "Ice",
+		"category": "Special",
+		"basePower": 70,
+		"accuracy": 100,
+		"critRatio": 1,
+		"pp": 15,
+		"priority": 0,
+		"target": "allAdjacentFoes",
+		"flags": {
+			"wind": 1,
+			"protect": 1,
+			"mirror": 1,
+		},
+		"desc": "",
+		"shortDesc": "Hits both foes and lowers their Speed by 1. Wind move.",
+		"secondaries": [
+			{
+				"chance": 100,
+				"boosts": {
+					"spe": -1,
+				},
 			},
 		],
 		"hasSheerForceBoost": false,
@@ -167910,7 +168013,7 @@ Object.assign(CUSTOM_MOVE_UPDATES, {
 		"num": 34201,
 		"type": "Steel",
 		"category": "Special",
-		"basePower": 110,
+		"basePower": 120,
 		"accuracy": true,
 		"critRatio": 1,
 		"pp": 10,
@@ -167923,7 +168026,7 @@ Object.assign(CUSTOM_MOVE_UPDATES, {
 			"bullet": 1,
 		},
 		"desc": "",
-		"shortDesc": "Two charges. Adaptive. Ignores screens and positive defenses.",
+		"shortDesc": "Adaptive. Ignores screens and defensive boosts. Heals 1/8 HP on hit.",
 		"hasSheerForceBoost": false,
 	},
 	"perishsong": {
@@ -169814,7 +169917,7 @@ Object.assign(CUSTOM_MOVE_UPDATES, {
 		"basePower": 75,
 		"accuracy": 100,
 		"critRatio": 1,
-		"pp": 16,
+		"pp": 10,
 		"priority": 0,
 		"target": "normal",
 		"flags": {
@@ -170682,6 +170785,28 @@ Object.assign(CUSTOM_MOVE_UPDATES, {
 		},
 		"desc": "If the current terrain is Electric Terrain and the target is grounded, this move's power is doubled.",
 		"shortDesc": "2x power if target is grounded in Electric Terrain.",
+		"hasSheerForceBoost": false,
+	},
+	"roadroller": {
+		"name": "Road Roller",
+		"num": 34212,
+		"type": "Ghost",
+		"category": "Physical",
+		"basePower": 100,
+		"accuracy": 100,
+		"critRatio": 1,
+		"pp": 20,
+		"priority": 0,
+		"target": "normal",
+		"flags": {
+			"contact": 1,
+			"protect": 1,
+			"mirror": 1,
+			"punch": 1,
+			"adaptivecategory": 1,
+		},
+		"desc": "",
+		"shortDesc": "Adaptive. In Stopped Time, 130 BP and lowers Defense by 1.",
 		"hasSheerForceBoost": false,
 	},
 	"roar": {
@@ -173062,6 +173187,28 @@ Object.assign(CUSTOM_MOVE_UPDATES, {
 		"shortDesc": "User must be asleep. Uses another known move.",
 		"hasSheerForceBoost": false,
 	},
+	"sleightofhand": {
+		"name": "Sleight of Hand",
+		"num": 34408,
+		"type": "Normal",
+		"category": "Physical",
+		"basePower": 40,
+		"accuracy": 100,
+		"critRatio": 1,
+		"pp": 10,
+		"priority": 0,
+		"target": "normal",
+		"flags": {
+			"tail": 1,
+			"contact": 1,
+			"protect": 1,
+			"mirror": 1,
+		},
+		"desc": "",
+		"shortDesc": "Hits twice. First breaks Reflect and Light Screen. Second removes the item.",
+		"hasSheerForceBoost": false,
+		"multihit": 2,
+	},
 	"sludge": {
 		"name": "Sludge",
 		"num": 124,
@@ -173343,6 +173490,29 @@ Object.assign(CUSTOM_MOVE_UPDATES, {
 		},
 		"desc": "If another Pokemon uses certain non-damaging moves this turn, the user steals that move to use itself. If multiple Pokemon use one of those moves this turn, the applicable moves are all stolen by the first Pokemon in turn order that used this move this turn. This effect is ignored while the user is under the effect of Sky Drop.",
 		"shortDesc": "User steals certain support moves to use itself.",
+		"hasSheerForceBoost": false,
+	},
+	"snatchanddash": {
+		"name": "Snatch and Dash",
+		"num": 34407,
+		"type": "Normal",
+		"category": "Physical",
+		"basePower": 65,
+		"accuracy": 100,
+		"critRatio": 1,
+		"pp": 25,
+		"priority": 0,
+		"target": "normal",
+		"flags": {
+			"contact": 1,
+			"protect": 1,
+			"mirror": 1,
+			"failmefirst": 1,
+			"noassist": 1,
+			"failcopycat": 1,
+		},
+		"desc": "",
+		"shortDesc": "Steals if empty-handed, then switches out on hit.",
 		"hasSheerForceBoost": false,
 	},
 	"snipeshot": {
@@ -174399,7 +174569,7 @@ Object.assign(CUSTOM_MOVE_UPDATES, {
 	"starbarrage": {
 		"name": "Star Barrage",
 		"num": 34210,
-		"type": "Normal",
+		"type": "Bug",
 		"category": "Physical",
 		"basePower": 30,
 		"accuracy": 100,
@@ -174414,7 +174584,7 @@ Object.assign(CUSTOM_MOVE_UPDATES, {
 			"punch": 1,
 		},
 		"desc": "",
-		"shortDesc": "Three punches. Uses Sp. Def if higher than Attack.",
+		"shortDesc": "Three Bug punches. Uses Sp. Def if higher. Adds one shared charge.",
 		"hasSheerForceBoost": false,
 		"multihit": 3,
 	},
@@ -178846,8 +179016,8 @@ Object.assign(CUSTOM_MOVE_UPDATES, {
 			"mirror": 1,
 			"adaptivecategory": 1,
 		},
-		"desc": "Uses the higher offense. Hits three times at 30 power, or 35 against an already Hunted foe. The third hit lowers the higher attack stat by 1.",
-		"shortDesc": "Adaptive. 3 hits, 35 power each vs Hunted. Last hit lowers higher offense.",
+		"desc": "Uses the higher offense. Hits three times at 30 power. The third hit lowers the higher attack stat by 1.",
+		"shortDesc": "Adaptive. 3 hits at 30 power each. Last hit lowers higher offense.",
 		"hasSheerForceBoost": false,
 		"multihit": 3,
 	},
@@ -179733,6 +179903,9 @@ Object.assign(CUSTOM_ABILITY_COMPONENT_OVERRIDES, {
 	"clearbellecho": [],
 	"clearbody": [],
 	"climatereserve": [],
+	"clinch": [
+		"innerfocus",
+	],
 	"cloakweave": [
 		"overcoat",
 	],
@@ -180058,6 +180231,7 @@ Object.assign(CUSTOM_ABILITY_COMPONENT_OVERRIDES, {
 	"duskpoise": [],
 	"dynamoheart": [
 		"vitalspirit",
+		"voltabsorb",
 	],
 	"earlybird": [],
 	"eartheater": [],
@@ -180606,7 +180780,9 @@ Object.assign(CUSTOM_ABILITY_COMPONENT_OVERRIDES, {
 		"infiltrator",
 	],
 	"invigorate": [],
-	"invisiblewall": [],
+	"invisiblewall": [
+		"soundproof",
+	],
 	"ironbarbs": [],
 	"ironclamp": [
 		"battlearmor",
@@ -181012,7 +181188,12 @@ Object.assign(CUSTOM_ABILITY_COMPONENT_OVERRIDES, {
 		"elevate",
 	],
 	"oblivious": [],
-	"oceanicwings": [],
+	"obsidianshell": [],
+	"oceanicwings": [
+		"waterabsorb",
+		"hydration",
+		"friendguard",
+	],
 	"oceanlullaby": [
 		"shellarmor",
 		"icebody",
@@ -181303,9 +181484,7 @@ Object.assign(CUSTOM_ABILITY_COMPONENT_OVERRIDES, {
 		"rockhead",
 		"flashfire",
 	],
-	"radiantmalice": [
-		"illuminate",
-	],
+	"radiantmalice": [],
 	"ragingbeast": [
 		"guts",
 		"moldbreaker",
@@ -181674,6 +181853,7 @@ Object.assign(CUSTOM_ABILITY_COMPONENT_OVERRIDES, {
 	"selfsufficient": [],
 	"sentinelfist": [
 		"ironfist",
+		"sturdy",
 	],
 	"serenegrace": [],
 	"serratedscales": [
@@ -181951,6 +182131,10 @@ Object.assign(CUSTOM_ABILITY_COMPONENT_OVERRIDES, {
 	"stall": [],
 	"stalwart": [],
 	"stamina": [],
+	"stampede": [
+		"intimidate",
+		"scrappy",
+	],
 	"stancechange": [],
 	"starboxer": [],
 	"starlens": [
@@ -181976,6 +182160,9 @@ Object.assign(CUSTOM_ABILITY_COMPONENT_OVERRIDES, {
 	"steelworker": [],
 	"steelyspirit": [],
 	"stench": [],
+	"stickyfingers": [
+		"pickpocket",
+	],
 	"stickyhold": [],
 	"stillmind": [
 		"anticipation",
@@ -182020,7 +182207,7 @@ Object.assign(CUSTOM_ABILITY_COMPONENT_OVERRIDES, {
 	"stormpower": [],
 	"stormscales": [],
 	"stormsong": [
-		"drizzle",
+		"damp",
 		"liquidvoice",
 	],
 	"stormsovereign": [
@@ -182066,6 +182253,10 @@ Object.assign(CUSTOM_ABILITY_COMPONENT_OVERRIDES, {
 	"sunsovereign": [
 		"infernaldominion",
 		"whitesmoke",
+	],
+	"sunweaver": [
+		"swarm",
+		"chlorophyll",
 	],
 	"superluck": [],
 	"supersweetsyrup": [],
@@ -182158,6 +182349,7 @@ Object.assign(CUSTOM_ABILITY_COMPONENT_OVERRIDES, {
 		"guarddog",
 	],
 	"thermalexchange": [],
+	"theworld": [],
 	"thickfat": [],
 	"thorntempered": [],
 	"threadshelter": [],
@@ -182294,6 +182486,7 @@ Object.assign(CUSTOM_ABILITY_COMPONENT_OVERRIDES, {
 		"powerdrill",
 	],
 	"twinfocus": [],
+	"twintails": [],
 	"tyrantdomain": [
 		"reliccrown",
 		"supremeoverlord",
@@ -183111,6 +183304,9 @@ const SERVER_ABILITY_COMPONENTS: {[id: string]: readonly string[]} = {
 	"clearbellecho": [],
 	"clearbody": [],
 	"climatereserve": [],
+	"clinch": [
+		"innerfocus",
+	],
 	"cloakweave": [
 		"overcoat",
 	],
@@ -183436,6 +183632,7 @@ const SERVER_ABILITY_COMPONENTS: {[id: string]: readonly string[]} = {
 	"duskpoise": [],
 	"dynamoheart": [
 		"vitalspirit",
+		"voltabsorb",
 	],
 	"earlybird": [],
 	"eartheater": [],
@@ -183984,7 +184181,9 @@ const SERVER_ABILITY_COMPONENTS: {[id: string]: readonly string[]} = {
 		"infiltrator",
 	],
 	"invigorate": [],
-	"invisiblewall": [],
+	"invisiblewall": [
+		"soundproof",
+	],
 	"ironbarbs": [],
 	"ironclamp": [
 		"battlearmor",
@@ -184390,7 +184589,12 @@ const SERVER_ABILITY_COMPONENTS: {[id: string]: readonly string[]} = {
 		"elevate",
 	],
 	"oblivious": [],
-	"oceanicwings": [],
+	"obsidianshell": [],
+	"oceanicwings": [
+		"waterabsorb",
+		"hydration",
+		"friendguard",
+	],
 	"oceanlullaby": [
 		"shellarmor",
 		"icebody",
@@ -184681,9 +184885,7 @@ const SERVER_ABILITY_COMPONENTS: {[id: string]: readonly string[]} = {
 		"rockhead",
 		"flashfire",
 	],
-	"radiantmalice": [
-		"illuminate",
-	],
+	"radiantmalice": [],
 	"ragingbeast": [
 		"guts",
 		"moldbreaker",
@@ -185052,6 +185254,7 @@ const SERVER_ABILITY_COMPONENTS: {[id: string]: readonly string[]} = {
 	"selfsufficient": [],
 	"sentinelfist": [
 		"ironfist",
+		"sturdy",
 	],
 	"serenegrace": [],
 	"serratedscales": [
@@ -185329,6 +185532,10 @@ const SERVER_ABILITY_COMPONENTS: {[id: string]: readonly string[]} = {
 	"stall": [],
 	"stalwart": [],
 	"stamina": [],
+	"stampede": [
+		"intimidate",
+		"scrappy",
+	],
 	"stancechange": [],
 	"starboxer": [],
 	"starlens": [
@@ -185354,6 +185561,9 @@ const SERVER_ABILITY_COMPONENTS: {[id: string]: readonly string[]} = {
 	"steelworker": [],
 	"steelyspirit": [],
 	"stench": [],
+	"stickyfingers": [
+		"pickpocket",
+	],
 	"stickyhold": [],
 	"stillmind": [
 		"anticipation",
@@ -185398,7 +185608,7 @@ const SERVER_ABILITY_COMPONENTS: {[id: string]: readonly string[]} = {
 	"stormpower": [],
 	"stormscales": [],
 	"stormsong": [
-		"drizzle",
+		"damp",
 		"liquidvoice",
 	],
 	"stormsovereign": [
@@ -185444,6 +185654,10 @@ const SERVER_ABILITY_COMPONENTS: {[id: string]: readonly string[]} = {
 	"sunsovereign": [
 		"infernaldominion",
 		"whitesmoke",
+	],
+	"sunweaver": [
+		"swarm",
+		"chlorophyll",
 	],
 	"superluck": [],
 	"supersweetsyrup": [],
@@ -185536,6 +185750,7 @@ const SERVER_ABILITY_COMPONENTS: {[id: string]: readonly string[]} = {
 		"guarddog",
 	],
 	"thermalexchange": [],
+	"theworld": [],
 	"thickfat": [],
 	"thorntempered": [],
 	"threadshelter": [],
@@ -185672,6 +185887,7 @@ const SERVER_ABILITY_COMPONENTS: {[id: string]: readonly string[]} = {
 		"powerdrill",
 	],
 	"twinfocus": [],
+	"twintails": [],
 	"tyrantdomain": [
 		"reliccrown",
 		"supremeoverlord",
@@ -189487,17 +189703,7 @@ const SERVER_GEN9_LEARNSET_EXCLUSIONS: {[id: string]: readonly string[]} = {
 		"naturalgift",
 		"seedflare",
 	],
-	"lumineon": [
-		"moonblast",
-		"naturalgift",
-		"seedflare",
-	],
 	"chitwo": [
-		"moonblast",
-		"naturalgift",
-		"seedflare",
-	],
-	"lumineonalt": [
 		"moonblast",
 		"naturalgift",
 		"seedflare",
@@ -191832,6 +192038,8 @@ const SERVER_GEN9_LEARNSET_EXCLUSIONS: {[id: string]: readonly string[]} = {
 	"ambipom": [
 		"naturalgift",
 		"seedflare",
+		"beatup",
+		"cometpunch",
 		"gigadrain",
 		"solarblade",
 		"victorydance",
@@ -191995,7 +192203,15 @@ const SERVER_GEN9_LEARNSET_EXCLUSIONS: {[id: string]: readonly string[]} = {
 		"naturalgift",
 		"seedflare",
 	],
+	"lumineon": [
+		"naturalgift",
+		"seedflare",
+	],
 	"lumineonrift": [
+		"naturalgift",
+		"seedflare",
+	],
+	"lumineonalt": [
 		"naturalgift",
 		"seedflare",
 	],
@@ -206296,18 +206512,36 @@ const ABILITY_FORM_PREVIEWS: {[species: string]: {[ability: string]: string}} = 
 
 // BEGIN SERVER WORKING SYNC ABILITY GUIDES
 const ABILITY_GUIDES: Record<string, {summary: string, points?: string[]}> = {
+	"tyrantdomain": {
+		"summary": "Relic Crown + Supreme Overlord + Strong Jaw. Once, fainting grants the replacement +1 Attack.",
+	},
+	"supremeoverlord": {
+		"summary": "+10% power per loss (max 50%). Bypass screens at 2, block flinches at 4, heal 25% once at 5.",
+	},
+	"relicscale": {
+		"summary": "Water Veil. At full HP take 40% less super-effective damage. First such hit heals ⅛ per entry.",
+	},
+	"relicimpact": {
+		"summary": "Sturdy. Survive at half HP or less to clear Attack drops and gain +1 Speed once per entry.",
+	},
+	"relicfury": {
+		"summary": "Once per entry, survive at half HP or less for +1 Speed and +1 to your higher offense.",
+	},
+	"relicchill": {
+		"summary": "Volt Absorb + Ice Body. In hail, Electric hits lower Speed once per target per move.",
+	},
 	"patchworkheart": {
 		"summary": "Repeated attacks deal 20% less. Pair with Crimson Scorpion to copy attacks with Mimic.",
 		"points": [
-			"Each faint adds 1 page. Drain 1/16 of damage at 1. Take 10% less at 2. At 3, spend all pages to heal 1/8 HP instead of draining.",
+			"Each faint adds 1 page. Take 10% less at 2. At 3, spend all pages on hit to heal 1/8 HP.",
 			"Mimic uses the last eligible attack of a fallen Pokémon. Reconstruction steals boosts and borrows the target’s ability for 3 turns.",
-			"Memories stay. Only the strongest damage reduction applies. Hit the same foe for +1 crit stage on the second attack in doubles.",
+			"Recorded moves stay. Only the strongest damage reduction applies. Hit the same foe for +1 crit stage on the second attack in doubles.",
 		],
 	},
 	"crimsonscorpion": {
 		"summary": "Sniper + Long Reach. Bug and Poison STAB. Pair with Patchwork Heart to power up Pin Missile.",
 		"points": [
-			"Each faint adds 1 page. Drain 1/16 of damage at 1. Take 10% less at 2. At 3, spend all pages to heal 1/8 HP instead of draining.",
+			"Each faint adds 1 page. Take 10% less at 2. At 3, spend all pages on hit to heal 1/8 HP.",
 			"Pin Missile becomes Hell’s Snipe. Reconstruction gives it 5 hits instead of 3, or adds a follow-up to other attacks.",
 			"Hit the same foe as your partner in doubles for +1 crit stage on the second attack.",
 		],
@@ -206315,32 +206549,32 @@ const ABILITY_GUIDES: Record<string, {summary: string, points?: string[]}> = {
 	"worldinashes": {
 		"summary": "Infiltrator. Hits and burns charge Great Fire. Will-O-Wisp becomes Capital Ablaze.",
 		"points": [
-			"♦ Two roles share Obsession. At 5, survive one KO. At 6, gain 20% damage for 4 turns.",
-			"Switch roles after a hit (+1). Two roles hit the same foe this turn or next (+1). Each once per turn. A loss gives +2.",
-			"Each foe hit and each burn adds one. Ignite for 3 turns at 3 solo charges or 4 turns at 6 shared charges.",
-			"Six roles can rekindle the fire for 2 turns. Earn 3 more charges after it ends.",
+			"♦ Two roles share Obsession. At 4, gain 20% damage for 4 turns.",
+			"Each member’s first hit per turn adds 1. Follow up on the same foe for 1 more per turn. A loss adds 2. Last Wish triggers once per team. After Great Fire, rebuild from zero or one with all six roles.",
+			"Solo, each hit or burn adds one. At 3, ignite for 3 turns. With other roles, 4 points ignite for 4 turns.",
+			"All six roles grant 5 turns and restart at 1. Last Smile remains separate from Last Wish.",
 		],
 	},
 	"bloodstainedsmile": {
-		"summary": "Super Luck. Slices heal. Crits and hits on foes below half HP build Obsession.",
+		"summary": "Super Luck. Slices heal. Hits build shared Obsession.",
 		"points": [
-			"♦ Two roles share Obsession. At 5, survive one KO. At 6, gain 20% damage for 4 turns.",
-			"Switch roles after a hit (+1). Two roles hit the same foe this turn or next (+1). Each once per turn. A loss gives +2.",
+			"♦ Two roles share Obsession. At 4, gain 20% damage for 4 turns.",
+			"Each member’s first hit per turn adds 1. Follow up on the same foe for 1 more per turn. A loss adds 2. Last Wish triggers once per team. After Great Fire, rebuild from zero or one with all six roles.",
 		],
 	},
 	"witchbeasttamer": {
 		"summary": "Unnerve. Hunt one foe to deal 20% more and take 20% less against it.",
 		"points": [
-			"♦ Two roles share Obsession. At 5, survive one KO. At 6, gain 20% damage for 4 turns.",
-			"Switch roles after a hit (+1). Two roles hit the same foe this turn or next (+1). Each once per turn. A loss gives +2.",
+			"♦ Two roles share Obsession. At 4, gain 20% damage for 4 turns.",
+			"Each member’s first hit per turn adds 1. Follow up on the same foe for 1 more per turn. A loss adds 2. Last Wish triggers once per team. After Great Fire, rebuild from zero or one with all six roles.",
 			"Mark or hit your quarry for +1. Defeat it to heal ¼ HP and clear stat drops once per entry.",
 		],
 	},
 	"merchantofdeath": {
-		"summary": "Frisk. Oil empowers an ally’s next hit. Delivering and spending Oil build Obsession.",
+		"summary": "Frisk. Oil empowers an ally’s next hit. Hits build shared Obsession.",
 		"points": [
-			"♦ Two roles share Obsession. At 5, survive one KO. At 6, gain 20% damage for 4 turns.",
-			"Switch roles after a hit (+1). Two roles hit the same foe this turn or next (+1). Each once per turn. A loss gives +2.",
+			"♦ Two roles share Obsession. At 4, gain 20% damage for 4 turns.",
+			"Each member’s first hit per turn adds 1. Follow up on the same foe for 1 more per turn. A loss adds 2. Last Wish triggers once per team. After Great Fire, rebuild from zero or one with all six roles.",
 		],
 	},
 	"perfectconstruction": {
@@ -206361,7 +206595,7 @@ const ABILITY_GUIDES: Record<string, {summary: string, points?: string[]}> = {
 		"summary": "Overcoat. Bug attacks gain 20% power. Weather changes the cloak at turn end.",
 	},
 	"radiantmalice": {
-		"summary": "Illuminate. Hit the same foe twice to give the next attack +1 priority and 30% power.",
+		"summary": "Your mark can’t lower your Speed. Hit it twice for +1 priority and 30% more power on your next hit.",
 		"points": [
 			"✧ Intent → ✦ Sublight. Swift becomes Lightfall. A boosted hit costs ⅛ HP once.",
 			"Lightfall uses your primary type. 85 BP normally, 105 during Sublight. Wait two turns to charge again.",
@@ -206370,16 +206604,16 @@ const ABILITY_GUIDES: Record<string, {summary: string, points?: string[]}> = {
 	"falsememories": {
 		"summary": "Natural Cure, Water STAB and a one-time team heal when a Fallen Smile ally faints.",
 		"points": [
-			"♦ Two roles share Obsession. At 5, survive one KO. At 6, gain 20% damage for 4 turns.",
-			"Switch roles after a hit (+1). Two roles hit the same foe this turn or next (+1). Each once per turn. A loss gives +2.",
+			"♦ Two roles share Obsession. At 4, gain 20% damage for 4 turns.",
+			"Each member’s first hit per turn adds 1. Follow up on the same foe for 1 more per turn. A loss adds 2. Last Wish triggers once per team. After Great Fire, rebuild from zero or one with all six roles.",
 			"Heal Pulse becomes Mercy’s Debt. Heal an ally by half or drain ⅛ from a foe and block healing for three turns.",
 		],
 	},
 	"predestinedend": {
 		"summary": "Magician. Once per foe per entry, a repeated attack deals 30% less and primes a counter.",
 		"points": [
-			"♦ Two roles share Obsession. At 5, survive one KO. At 6, gain 20% damage for 4 turns.",
-			"Switch roles after a hit (+1). Two roles hit the same foe this turn or next (+1). Each once per turn. A loss gives +2.",
+			"♦ Two roles share Obsession. At 4, gain 20% damage for 4 turns.",
+			"Each member’s first hit per turn adds 1. Follow up on the same foe for 1 more per turn. A loss adds 2. Last Wish triggers once per team. After Great Fire, rebuild from zero or one with all six roles.",
 			"Your next neutral hit is super effective. Written Fate bypasses screens and Substitute on burned foes.",
 		],
 	},
@@ -206546,15 +206780,15 @@ const ABILITY_GUIDES: Record<string, {summary: string, points?: string[]}> = {
 	"tomeofavarice": {
 		"summary": "Records hits, drains PP and heals from ally Revisions. Greed Gospel spends at four.",
 		"points": [
-			"At 5 Revisions, hit 25% harder through abilities and screens, heal ⅛ HP and keep 2 Revisions.",
+			"At 3, take 10% less and block drops. At 5, hit 25% harder through screens and defense boosts. Active members heal ¼ and clear drops. Keep 2 Revisions.",
 			"Perfect Outcome steals boosts. Mega Sableye can use Greed Gospel at four.",
 		],
 	},
 	"emptylibrary": {
 		"summary": "Absorb Psychic or Ghost to guard a partner. Hit with either to heal a teammate.",
 		"points": [
-			"At 5 Revisions, hit 25% harder through abilities and screens, heal ⅛ HP and keep 2 Revisions.",
-			"Perfect Outcome sets Lucky Chant and heals every other family member by 1/8 HP.",
+			"At 3, take 10% less and block drops. At 5, hit 25% harder through screens and defense boosts. Active members heal ¼ and clear drops. Keep 2 Revisions.",
+			"Perfect Outcome sets Lucky Chant.",
 		],
 	},
 	"truehydra": {
@@ -206577,22 +206811,22 @@ const ABILITY_GUIDES: Record<string, {summary: string, points?: string[]}> = {
 	"froststalker": {
 		"summary": "Feeding Frenzy adds a 50-power adaptive Dark hit that blocks healing for 3 turns.",
 		"points": [
-			"♦ Two roles share Obsession. At 5, survive one KO. At 6, gain 20% damage for 4 turns.",
+			"♦ Two roles share Obsession. At 4, gain 20% damage for 4 turns.",
 			"Each foe damaged adds one charge per move. Build two charges. The next damaging move triggers Feeding Frenzy.",
 		],
 	},
 	"hellfireeclipse": {
-		"summary": "Sun speeds up Obsession. Great Fire starts at 3 solo charges or 6 shared charges.",
+		"summary": "Sun speeds up solo Obsession. Great Fire starts at 3 solo charges or 4 shared charges.",
 		"points": [
-			"♦ Two roles share Obsession. At 5, survive one KO. At 6, gain 20% damage for 4 turns.",
-			"Three solo charges or six shared charges ignite The Great Fire.",
-			"Get one extra charge per turn on a hit in sun. Void Mega also gets this bonus on New World.",
+			"♦ Two roles share Obsession. At 4, gain 20% damage for 4 turns.",
+			"Three solo charges or four shared charges ignite The Great Fire.",
+			"Solo, earn one extra charge per turn on a hit in sun. Void Mega also gets this bonus on New World.",
 		],
 	},
 	"soulcremation": {
-		"summary": "Fire and Ghost hits drain HP and block healing. Burns build Obsession.",
+		"summary": "Fire and Ghost hits drain HP and block healing. Solo burns build Obsession.",
 		"points": [
-			"♦ Two roles share Obsession. At 5, survive one KO. At 6, gain 20% damage for 4 turns.",
+			"♦ Two roles share Obsession. At 4, gain 20% damage for 4 turns.",
 		],
 	},
 	"voidcraft": {
@@ -206632,11 +206866,11 @@ const ABILITY_GUIDES: Record<string, {summary: string, points?: string[]}> = {
 		"summary": "Land one physical and one special hit to charge a 1.5× attack that pierces defenses.",
 	},
 	"cursedcollection": {
-		"summary": "Cursed Body. Collect four curses for Maximum Uzumaki. The first heals you by 1/16 HP.",
+		"summary": "Cursed Body. Collect four curses for Maximum Uzumaki. At two, take 15% less damage.",
 		"points": [
 			"Curses 0/4 → Uzumaki. With both partners ready, choose one joint finisher.",
 			"Faints and successful Disables add one curse. Direct KOs add two. Limitless charges and shields add one.",
-			"At two, take 15% less damage. At three, Ghost and Dark moves gain 20% power unless Mourning Vessel is boosted.",
+			"At two, take 15% less damage.",
 			"At four, Shadow Ball or Dark Pulse becomes Maximum Uzumaki. Unbound Uzumaki and Hollow Purple share one use.",
 		],
 	},
@@ -208160,6 +208394,26 @@ const STANCE_MOVE_ROUTES: Record<string, {
 		"base": "swift",
 		"move": "lightfall",
 	},
+	"aipom": {
+		"ability": "stickyfingers",
+		"base": "covet",
+		"move": "snatchanddash",
+	},
+	"ambipom": {
+		"ability": "twintails",
+		"base": "doublehit",
+		"move": "sleightofhand",
+	},
+	"poliwrath": {
+		"ability": "clinch",
+		"base": "submission",
+		"move": "breakerthrow",
+	},
+	"politoed": {
+		"ability": "stormsong",
+		"base": "icywind",
+		"move": "frostsquall",
+	},
 	"nidoking:patriarchswrath": {
 		"ability": "patriarchswrath",
 		"base": "poisonjab",
@@ -208329,6 +208583,11 @@ const STANCE_MOVE_ROUTES: Record<string, {
 		"ability": "starplatinum",
 		"base": "cometpunch",
 		"move": "starbarrage",
+	},
+	"dusknoir:theworld": {
+		"ability": "theworld",
+		"base": "megapunch",
+		"move": "roadroller",
 	},
 	"spinda:drunkenmaster": {
 		"ability": "drunkenmaster",

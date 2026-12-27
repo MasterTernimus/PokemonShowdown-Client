@@ -4,9 +4,8 @@ describe('Mudsdale and Rhydon current setup',()=>{
  it('shows exact passive and selected slots',()=>{
   assert.deepEqual(Dex.species.get('mudsdale').abilities,{
     0: 'Unyielding',
-    1: 'Own Tempo',
+    1: 'Mold Breaker',
     H: 'Surefoot',
-    S: 'Broken Sanctuary',
   });
   assert.deepEqual(Dex.species.get('mudsdale').passives,['stamina']);
   assert.deepEqual(Dex.species.get('rhydon').abilities,{0:'Grand Strategy',1:'Lightning Rod',H:'Brute Force'});
