@@ -1566,6 +1566,7 @@ class Species implements Effect {
 		if (this.name === 'Gardevoir-Void-Mega') this.spriteid = 'gardevoirvoid-mega' as ID;
 		else if (this.name === 'Garchomp-Battle-Bond') this.spriteid = 'garchomp-battlebond' as ID;
 		else if (this.name === 'Garchomp-Mega-Z') this.spriteid = 'garchomp-megaz' as ID;
+		else if (this.name === 'Umbreon-Perfect') this.spriteid = 'umbreon-perfect' as ID;
 		else if (this.name === 'Gardevoir-Mega-Z') this.spriteid = 'gardevoir-megaz' as ID;
 		else if (this.name === 'Flygon-Mega-Z') this.spriteid = 'flygon-megaz' as ID;
 		else if (this.name === 'Houndoom-Void') this.spriteid = 'houndoom-void' as ID;

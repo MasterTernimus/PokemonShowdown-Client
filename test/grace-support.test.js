@@ -26,6 +26,17 @@ describe('Grace support descriptions', () => {
 		assert(ability.desc.includes('one charge turn per switch-in'));
 		assert(!ability.desc.includes('60%'));
 	});
+	it('shows the current Encore Aria kit and both Primarina choices', () => {
+		const effects = Dex.getAbilityEffects('encorearia');
+		assert(effects.has('liquidvoice') && effects.has('soundproof'));
+		assert(!effects.has('serenegrace'));
+		const ability = Dex.abilities.get('encorearia');
+		assert.match(ability.desc, /15%/);
+		assert.doesNotMatch(ability.desc + ability.shortDesc, /Serene Grace|Safeguard|30%/);
+		for (const id of ['primarina', 'primarinaalt']) {
+			assert.deepEqual(Object.values(Dex.species.get(id).abilities), ['Encore Aria', 'Marvel Scale', "Idol's Legacy"]);
+		}
+	});
 	it('removes inherited charging claims from composite descriptions', () => {
 		for (const id of ['falsedevotion', 'truedevotion', 'encorearia']) {
 			assert(!/removes charge|Skips move charge|up to 60%/i.test(Dex.abilities.get(id).desc), id);

@@ -1921,8 +1921,7 @@ const pressurePayoffs = {
 	threefoldruinready: 'Next Dark or Dragon hit — Threefold Ruin removes Reflect, Light Screen and Aurora Veil after damage and Taunts one surviving foe for 2 turns.',
 	riptideready: 'The next Water or Dark hit lowers one foe’s Attack and Sp. Atk by 1 stage.',
 	cosmicspinready: 'Next Water or Psychic hit — Cosmic Spin clears entry hazards on your side and raises Speed by 1 stage.',
-	forbiddenknowledgeready: 'Next Dark or Ghost hit — Forbidden Knowledge drains 2 PP from each recorded move the foe knows. Stays ready until it drains PP.',
-	limitlessready: 'Convergence boosts the next attack by 50% and ignores screens, resistances and positive defensive stages.',
+	limitlessready: 'Next hit deals 1.5× and ignores screens, resistances and positive defensive stages. Misses and blocks keep the charge.',
 	shrineready: 'The next attack deals 50% more damage and bypasses accuracy, Substitute and positive defensive stages.',
 	orbitshiftready: 'Next Ground or Psychic hit — Set Light Screen for 3 turns and remove hazards from your side.',
 	salvoready: 'Next Pulse or bullet hit — Lower the foe’s higher attacking stat by one stage and heal 1/8 HP.',
@@ -2044,7 +2043,7 @@ const revisionPerks: Record<string, string> = {
 	emptylibrary: 'Set Lucky Chant.',
 	alchemistsight: 'Set Lucky Chant.',
 	brokensanctuary: 'Clear hazards and set Mist for 5 turns. You and your ally take 25% less from the next attack within 2 turns.',
-	witchscounsel: 'Set Safeguard, cure the family and clear active allies’ drops.',
+	witchscounsel: 'Set Safeguard and cure family status.',
 };
 function familyField(pokemon?: Pokemon) {
 	const battle = pokemon?.side?.battle;
@@ -2061,8 +2060,8 @@ function revisionBadge(stage: number, pokemon?: Pokemon) {
 	const extra = [];
 	if (active?.sanctuaryguard) extra.push(sanctuaryGuardHelp);
 	else if (active?.paradiseguard) extra.push('Guarded. Take 20% less from the next attack.');
-	if (active?.forbiddenknowledgeready) extra.push(pressurePayoffs.forbiddenknowledgeready);
-	else if (active?.forbiddenknowledgecharge) extra.push('Knowledge 1/2. Record a new attack to charge the PP drain.');
+	if (active?.revisiontoll) extra.push('PP +1 ready. The next opposing attack on a member costs 1 extra PP for the whole move. Does not stack with Pressure.');
+	if (greed) extra.push('Greed Gospel drains 2 PP per recorded move once per entry.');
 	if (greed && stage === 4) extra.push('Greed Gospel can already spend these Revisions.');
 	if (greed && stage === 5) extra.push('Can spend all five to survive a lethal hit once per battle.');
 	const ready = stage === 5;
@@ -2072,9 +2071,10 @@ function revisionBadge(stage: number, pokemon?: Pokemon) {
 	const field = familyField(pokemon);
 	if (field === 'newworldterrain') help.push('First payoff here clears drops and keeps three instead.');
 	if (field === 'starlightarenaterrain') help.push('Swap paths to clear one drop. First weakness hit earns one extra.');
-	help.push((ready ? 'At full charge, ' : 'At 5/5, ') + payoff, 'Keep two Revisions.', revisionPerks[ability] || '');
-	const icon = active?.sanctuaryguard || active?.paradiseguard ? '⬟' : active?.forbiddenknowledgeready ? '◈' : '✎';
-	return pressureBadge('mind', icon, stage + '/5', help.join(' ').trim(), ready, next);
+	help.push((ready ? 'At full charge, ' : 'At 5/5, ') + payoff, 'Keep two Revisions. Arm one extra PP cost for the next enemy attack on a member.', revisionPerks[ability] || '');
+	const icon = active?.sanctuaryguard || active?.paradiseguard ? '⬟' : '✎';
+	const label = ready ? 'Perfect Outcome' : (stage >= 3 ? 'Guard ' : 'Revisions ') + stage + '/5';
+	return pressureBadge('mind', icon, label + (active?.revisiontoll ? ' · PP+1' : ''), help.join(' ').trim(), ready, next);
 }
 const smileInheritance: Record<string, string> = {
 	pride: '30% burn chance', smile: '+1 crit stage', tamer: 'All foes Hunted',
@@ -2094,7 +2094,6 @@ function techniqueBadge(state: Record<string, string>) {
 		const label = ready ? (joint ? 'Unbound' : 'Uzumaki') : 'Curses ' + state.count + '/' + state.cap;
 		const help = 'Faints and Disables add 1 curse. Direct KOs add 2. ' +
 			'At 2 or more, take 15% less damage.' +
-			(state.cap === '3' ? ' Night Parade lowers the cap to 3.' : '') +
 			(state.paired === '1' ? ' Limitless charges and shields add 1 curse.' : '');
 		return pressureBadge('mind', '◉', label, help, ready, 'Shadow Ball or Dark Pulse at full charge. ' +
 			(joint ? '165 BP, drains 25%, bypasses abilities and restores Infinity. Shares one use with Hollow Purple.' :
@@ -2103,9 +2102,9 @@ function techniqueBadge(state: Record<string, string>) {
 	const shield = state.shield !== '1' ? 'Infinity spent. ' : state.paired === '1' ?
 		'Infinity cuts one hit by 60% and can shield a partner from a lethal attack. ' : 'Infinity halves one attack. ';
 	return pressureBadge('mind', '∞', joint ? 'Hollow Purple' : 'Limitless',
-		shield + (state.honoured === '1' ? 'Honoured One grants 10% Speed. ' : '') +
-		(joint ? 'Next attack deals 1.75×, pierces Substitute and clears screens. Shares one use with Unbound.' :
-			'Land physical and special hits for a 1.5× attack.'), joint || state.shield === '1', '', true);
+		shield + (state.honoured === '1' ? 'Partner bonus used. ' : '') +
+		(joint ? 'Next hit deals 1.75×, pierces Substitute and clears screens. Shares one use with Unbound.' :
+			'Land physical and special hits for a 1.5× hit. Misses and blocks keep the charge.'), joint || state.shield === '1', '', true);
 }
 
 function courtBadge(state: Record<string, string>, field = '') {
@@ -2544,10 +2543,6 @@ export class PokemonSprite extends Sprite {
 		cosmicspincharge: pressureBadge('plasma', '✧', 'Spin 1/2',
 			pressurePayoffs.cosmicspinready, false, 'Land another Water or Psychic hit to finish charging.'),
 		cosmicspinready: pressureBadge('plasma', '✧', 'Spin ready', pressurePayoffs.cosmicspinready, true),
-		forbiddenknowledgecharge: pressureBadge('shadow', '◈', 'Knowledge 1/2',
-			pressurePayoffs.forbiddenknowledgeready, false, 'Take damage from a new opposing move to finish charging.'),
-		forbiddenknowledgeready: pressureBadge('shadow', '◈', 'Knowledge ready',
-			pressurePayoffs.forbiddenknowledgeready, true),
 		// Partial charges are hidden by default. Mega Metagross has a single shared icon.
 		limitlessphysical: null,
 		limitlessspecial: null,
@@ -2702,6 +2697,7 @@ export class PokemonSprite extends Sprite {
 		boundtwo: pressureBadge('mind', '◇', '2/3', 'One more damaging hit triggers Full Bond and restores 1/4 HP.', false, 'Bond'),
 		fullbond: pressureBadge('mind', '◆', 'Full Bond', 'For three turns, take 20% less attack damage. Copied moves gain 20% power. Pure Love drains 25% of damage dealt.', true),
 		kingsmark: pressureBadge('mind', '♚', 'Curse', 'Lose 1/16 HP per turn for three turns. Hex doubles against you. Switching clears the curse.'),
+		// Earlier replays used individual marks. Current stars are timed side conditions.
 		whitestar: pressureBadge('tide', '☆', 'White Star',
 			'For 3 turns, the next attack deals 35% less and heals its target by 1/8 HP. Both stars together cover the whole side. ' +
 			'Delcatty also cures status. With Final Cut, a spent White Star turns black.'),
@@ -3808,7 +3804,15 @@ export class PokemonSprite extends Sprite {
 			status += '<span class="' + (healing ? 'good' : 'bad') + '" title="' + BattleLog.escapeHTML(title) +
 				'">' + (healing ? '&#9825; ' : '&#10022; ') + label + '&nbsp;' + turns + '</span> ';
 		}
-		if (pokemon.adaptation) {
+		if (pokemon.adaptation?.version === 2) {
+			const memory = pokemon.adaptation;
+			const points = Math.max(0, ...Object.values(memory.opponents).map(foe => foe.points));
+			if (points && memory.active) {
+				status += '<span class="good has-tooltip" tabindex="0" data-tooltip="pokemon|' + pokemon.side.n + '|' +
+					pokemon.side.pokemon.indexOf(pokemon) + '"><span aria-hidden="true">&#8635;</span> ' +
+					(points === 3 ? 'Adapted' : 'Cycle ' + points + '/3') + '</span> ';
+			}
+		} else if (pokemon.adaptation) {
 			const count = Object.values(pokemon.adaptation.types || {}).filter(x => x.stage >= 3).length +
 				Object.values(pokemon.adaptation.opponents || {}).filter(x => x.complete).length;
 			status += '<span class="' + (pokemon.adaptation.active ? 'good' : 'neutral') +
@@ -3922,9 +3926,14 @@ export class PokemonSprite extends Sprite {
 		}
 		const stage = revisionStages.indexOf(id) + 1;
 		if (stage) return revisionBadge(stage, pokemon);
+		if (id === 'forbiddenknowledgecharge' || id === 'forbiddenknowledgeready') return '';
+		if (id === 'revisiontoll') {
+			if (revisionStages.some(key => pokemon?.volatiles?.[key])) return '';
+			return pressureBadge('mind', '✎', 'PP+1', 'The next enemy attack on a member costs 1 extra PP. Does not stack with Pressure.');
+		}
 		if (pokemon?.volatiles?.sanctuaryguard && (id === 'paradiseguard' || id === 'frostguard')) return '';
 		if (pokemon?.volatiles &&
-			['sanctuaryguard', 'paradiseguard', 'forbiddenknowledgecharge', 'forbiddenknowledgeready'].includes(id) &&
+			['sanctuaryguard', 'paradiseguard'].includes(id) &&
 			revisionStages.some(key => pokemon.volatiles[key])) return '';
 		if ((id === 'limitlessphysical' || id === 'limitlessspecial') && pokemon?.getSpecies().id === 'metagrossmega') {
 			return pressureBadge('mind', '∞', 'Limitless', 'Charging. Infinity is not active yet.', false, '', true);

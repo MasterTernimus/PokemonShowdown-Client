@@ -18,7 +18,7 @@ const rows = [
  ['Eevee-Starter','Ascendance','Divineon'], ['Eevee-Starter','Sinister Blaze','Abysseon'],
  ['Eevee-Starter-Alt','Mind Freeze','Auroreon'], ['Eevee-Starter-Alt','Eclipse','Soluneon'],
  ['Espeon','Mind Freeze','Auroreon'], ['Espeon','Eclipse','Soluneon'],
- ['Umbreon','Eclipse','Soluneon'], ['Umbreon','Ascendance','Divineon'],
+ ['Umbreon','Eclipse','Soluneon'],
  ['Glaceon','Mind Freeze','Auroreon'],
 ];
 describe('Ability-based Team Builder stat and sprite refresh', () => {

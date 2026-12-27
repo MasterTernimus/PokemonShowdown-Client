@@ -128,12 +128,7 @@ function strongWindAttack(battle, source, target, move) {
 	if (!named && !specialFlying) {
 		return 1;
 	}
-	const boost = adaptiveCycle.adaptiveFieldMultiplier(
-		battle,
-		source,
-		target,
-		named && specialFlying ? 2.25 : 1.5
-	);
+	const boost = named && specialFlying ? 2.25 : 1.5;
 	if (boost > 1) {
 		battle.add(
 			'-message',
@@ -171,43 +166,23 @@ const BattleFieldRules = [
 		onBasePower(basePower, source, target, move) {
 			let modifier = 1;
 			if (move.type === 'Grass') {
-				modifier *= adaptiveCycle.adaptiveFieldMultiplier(
-					this,
-					source,
-					target,
-					[1, 1, 1.1, 1.3, 1.5, 2][1]
-				);
+				modifier *= [1, 1, 1.1, 1.3, 1.5, 2][1];
 			}
 			if (move.type === 'Bug') {
-				modifier *= adaptiveCycle.adaptiveFieldMultiplier(
-					this,
-					source,
-					target,
-					[1, 1, 1, 1.5, 2, 2][1]
-				);
+				modifier *= [1, 1, 1, 1.5, 2, 2][1];
 			}
 			if (move.type === 'Fire' && 1 >= 3) {
-				modifier *= adaptiveCycle.adaptiveFieldMultiplier(this, source, target, 1.5);
+				modifier *= 1.5;
 			}
 			const gmax =
 				move.isMax && (move.id.startsWith('gmax') || source.species.id.includes('gmax'));
 			const signature = gmax ? move.baseMove : move.id;
 			if (signature === 'wisteriamaelstrom' || signature === 'swarmsnare') {
 				const lateBonus = signature === 'swarmsnare' ? 1.25 : 1.5;
-				modifier *= adaptiveCycle.adaptiveFieldMultiplier(
-					this,
-					source,
-					target,
-					1 < 3 ? 1.1 : 1 === 3 ? 1.2 : lateBonus
-				);
+				modifier *= 1 < 3 ? 1.1 : 1 === 3 ? 1.2 : lateBonus;
 			}
 			if (1 >= 2 && move.id === 'cut') {
-				modifier *= adaptiveCycle.adaptiveFieldMultiplier(
-					this,
-					source,
-					target,
-					target.hasType('Grass') ? 2 : 1.5
-				);
+				modifier *= target.hasType('Grass') ? 2 : 1.5;
 			}
 			if (
 				1 >= 3 &&
@@ -219,12 +194,7 @@ const BattleFieldRules = [
 					'springtidestorm',
 				].includes(move.id)
 			) {
-				modifier *= adaptiveCycle.adaptiveFieldMultiplier(
-					this,
-					source,
-					target,
-					1 === 3 ? 1.2 : 1.5
-				);
+				modifier *= 1 === 3 ? 1.2 : 1.5;
 			}
 			return this.chainModify(modifier);
 		},
@@ -261,43 +231,23 @@ const BattleFieldRules = [
 		onBasePower(basePower, source, target, move) {
 			let modifier = 1;
 			if (move.type === 'Grass') {
-				modifier *= adaptiveCycle.adaptiveFieldMultiplier(
-					this,
-					source,
-					target,
-					[1, 1, 1.1, 1.3, 1.5, 2][2]
-				);
+				modifier *= [1, 1, 1.1, 1.3, 1.5, 2][2];
 			}
 			if (move.type === 'Bug') {
-				modifier *= adaptiveCycle.adaptiveFieldMultiplier(
-					this,
-					source,
-					target,
-					[1, 1, 1, 1.5, 2, 2][2]
-				);
+				modifier *= [1, 1, 1, 1.5, 2, 2][2];
 			}
 			if (move.type === 'Fire' && 2 >= 3) {
-				modifier *= adaptiveCycle.adaptiveFieldMultiplier(this, source, target, 1.5);
+				modifier *= 1.5;
 			}
 			const gmax =
 				move.isMax && (move.id.startsWith('gmax') || source.species.id.includes('gmax'));
 			const signature = gmax ? move.baseMove : move.id;
 			if (signature === 'wisteriamaelstrom' || signature === 'swarmsnare') {
 				const lateBonus = signature === 'swarmsnare' ? 1.25 : 1.5;
-				modifier *= adaptiveCycle.adaptiveFieldMultiplier(
-					this,
-					source,
-					target,
-					2 < 3 ? 1.1 : 2 === 3 ? 1.2 : lateBonus
-				);
+				modifier *= 2 < 3 ? 1.1 : 2 === 3 ? 1.2 : lateBonus;
 			}
 			if (2 >= 2 && move.id === 'cut') {
-				modifier *= adaptiveCycle.adaptiveFieldMultiplier(
-					this,
-					source,
-					target,
-					target.hasType('Grass') ? 2 : 1.5
-				);
+				modifier *= target.hasType('Grass') ? 2 : 1.5;
 			}
 			if (
 				2 >= 3 &&
@@ -309,12 +259,7 @@ const BattleFieldRules = [
 					'springtidestorm',
 				].includes(move.id)
 			) {
-				modifier *= adaptiveCycle.adaptiveFieldMultiplier(
-					this,
-					source,
-					target,
-					2 === 3 ? 1.2 : 1.5
-				);
+				modifier *= 2 === 3 ? 1.2 : 1.5;
 			}
 			return this.chainModify(modifier);
 		},
@@ -351,43 +296,23 @@ const BattleFieldRules = [
 		onBasePower(basePower, source, target, move) {
 			let modifier = 1;
 			if (move.type === 'Grass') {
-				modifier *= adaptiveCycle.adaptiveFieldMultiplier(
-					this,
-					source,
-					target,
-					[1, 1, 1.1, 1.3, 1.5, 2][3]
-				);
+				modifier *= [1, 1, 1.1, 1.3, 1.5, 2][3];
 			}
 			if (move.type === 'Bug') {
-				modifier *= adaptiveCycle.adaptiveFieldMultiplier(
-					this,
-					source,
-					target,
-					[1, 1, 1, 1.5, 2, 2][3]
-				);
+				modifier *= [1, 1, 1, 1.5, 2, 2][3];
 			}
 			if (move.type === 'Fire' && 3 >= 3) {
-				modifier *= adaptiveCycle.adaptiveFieldMultiplier(this, source, target, 1.5);
+				modifier *= 1.5;
 			}
 			const gmax =
 				move.isMax && (move.id.startsWith('gmax') || source.species.id.includes('gmax'));
 			const signature = gmax ? move.baseMove : move.id;
 			if (signature === 'wisteriamaelstrom' || signature === 'swarmsnare') {
 				const lateBonus = signature === 'swarmsnare' ? 1.25 : 1.5;
-				modifier *= adaptiveCycle.adaptiveFieldMultiplier(
-					this,
-					source,
-					target,
-					3 < 3 ? 1.1 : 3 === 3 ? 1.2 : lateBonus
-				);
+				modifier *= 3 < 3 ? 1.1 : 3 === 3 ? 1.2 : lateBonus;
 			}
 			if (3 >= 2 && move.id === 'cut') {
-				modifier *= adaptiveCycle.adaptiveFieldMultiplier(
-					this,
-					source,
-					target,
-					target.hasType('Grass') ? 2 : 1.5
-				);
+				modifier *= target.hasType('Grass') ? 2 : 1.5;
 			}
 			if (
 				3 >= 3 &&
@@ -399,12 +324,7 @@ const BattleFieldRules = [
 					'springtidestorm',
 				].includes(move.id)
 			) {
-				modifier *= adaptiveCycle.adaptiveFieldMultiplier(
-					this,
-					source,
-					target,
-					3 === 3 ? 1.2 : 1.5
-				);
+				modifier *= 3 === 3 ? 1.2 : 1.5;
 			}
 			return this.chainModify(modifier);
 		},
@@ -441,43 +361,23 @@ const BattleFieldRules = [
 		onBasePower(basePower, source, target, move) {
 			let modifier = 1;
 			if (move.type === 'Grass') {
-				modifier *= adaptiveCycle.adaptiveFieldMultiplier(
-					this,
-					source,
-					target,
-					[1, 1, 1.1, 1.3, 1.5, 2][4]
-				);
+				modifier *= [1, 1, 1.1, 1.3, 1.5, 2][4];
 			}
 			if (move.type === 'Bug') {
-				modifier *= adaptiveCycle.adaptiveFieldMultiplier(
-					this,
-					source,
-					target,
-					[1, 1, 1, 1.5, 2, 2][4]
-				);
+				modifier *= [1, 1, 1, 1.5, 2, 2][4];
 			}
 			if (move.type === 'Fire' && 4 >= 3) {
-				modifier *= adaptiveCycle.adaptiveFieldMultiplier(this, source, target, 1.5);
+				modifier *= 1.5;
 			}
 			const gmax =
 				move.isMax && (move.id.startsWith('gmax') || source.species.id.includes('gmax'));
 			const signature = gmax ? move.baseMove : move.id;
 			if (signature === 'wisteriamaelstrom' || signature === 'swarmsnare') {
 				const lateBonus = signature === 'swarmsnare' ? 1.25 : 1.5;
-				modifier *= adaptiveCycle.adaptiveFieldMultiplier(
-					this,
-					source,
-					target,
-					4 < 3 ? 1.1 : 4 === 3 ? 1.2 : lateBonus
-				);
+				modifier *= 4 < 3 ? 1.1 : 4 === 3 ? 1.2 : lateBonus;
 			}
 			if (4 >= 2 && move.id === 'cut') {
-				modifier *= adaptiveCycle.adaptiveFieldMultiplier(
-					this,
-					source,
-					target,
-					target.hasType('Grass') ? 2 : 1.5
-				);
+				modifier *= target.hasType('Grass') ? 2 : 1.5;
 			}
 			if (
 				4 >= 3 &&
@@ -489,12 +389,7 @@ const BattleFieldRules = [
 					'springtidestorm',
 				].includes(move.id)
 			) {
-				modifier *= adaptiveCycle.adaptiveFieldMultiplier(
-					this,
-					source,
-					target,
-					4 === 3 ? 1.2 : 1.5
-				);
+				modifier *= 4 === 3 ? 1.2 : 1.5;
 			}
 			return this.chainModify(modifier);
 		},
@@ -531,43 +426,23 @@ const BattleFieldRules = [
 		onBasePower(basePower, source, target, move) {
 			let modifier = 1;
 			if (move.type === 'Grass') {
-				modifier *= adaptiveCycle.adaptiveFieldMultiplier(
-					this,
-					source,
-					target,
-					[1, 1, 1.1, 1.3, 1.5, 2][5]
-				);
+				modifier *= [1, 1, 1.1, 1.3, 1.5, 2][5];
 			}
 			if (move.type === 'Bug') {
-				modifier *= adaptiveCycle.adaptiveFieldMultiplier(
-					this,
-					source,
-					target,
-					[1, 1, 1, 1.5, 2, 2][5]
-				);
+				modifier *= [1, 1, 1, 1.5, 2, 2][5];
 			}
 			if (move.type === 'Fire' && 5 >= 3) {
-				modifier *= adaptiveCycle.adaptiveFieldMultiplier(this, source, target, 1.5);
+				modifier *= 1.5;
 			}
 			const gmax =
 				move.isMax && (move.id.startsWith('gmax') || source.species.id.includes('gmax'));
 			const signature = gmax ? move.baseMove : move.id;
 			if (signature === 'wisteriamaelstrom' || signature === 'swarmsnare') {
 				const lateBonus = signature === 'swarmsnare' ? 1.25 : 1.5;
-				modifier *= adaptiveCycle.adaptiveFieldMultiplier(
-					this,
-					source,
-					target,
-					5 < 3 ? 1.1 : 5 === 3 ? 1.2 : lateBonus
-				);
+				modifier *= 5 < 3 ? 1.1 : 5 === 3 ? 1.2 : lateBonus;
 			}
 			if (5 >= 2 && move.id === 'cut') {
-				modifier *= adaptiveCycle.adaptiveFieldMultiplier(
-					this,
-					source,
-					target,
-					target.hasType('Grass') ? 2 : 1.5
-				);
+				modifier *= target.hasType('Grass') ? 2 : 1.5;
 			}
 			if (
 				5 >= 3 &&
@@ -579,12 +454,7 @@ const BattleFieldRules = [
 					'springtidestorm',
 				].includes(move.id)
 			) {
-				modifier *= adaptiveCycle.adaptiveFieldMultiplier(
-					this,
-					source,
-					target,
-					5 === 3 ? 1.2 : 1.5
-				);
+				modifier *= 5 === 3 ? 1.2 : 1.5;
 			}
 			return this.chainModify(modifier);
 		},
@@ -629,16 +499,16 @@ const BattleFieldRules = [
 			const boost = ['psychic'];
 			let modifier = 1;
 			if (uberboost.includes(move.id)) {
-				modifier *= adaptiveCycle.adaptiveFieldMultiplier(this, source, target, 2);
+				modifier *= 2;
 			}
 			if (megaboost.includes(move.id)) {
-				modifier *= adaptiveCycle.adaptiveFieldMultiplier(this, source, target, 1.5);
+				modifier *= 1.5;
 			}
 			if (miniboost.includes(move.id)) {
-				modifier *= adaptiveCycle.adaptiveFieldMultiplier(this, source, target, 1.3);
+				modifier *= 1.3;
 			}
 			if (boost.includes(move.id)) {
-				modifier *= adaptiveCycle.adaptiveFieldMultiplier(this, source, target, 1.2);
+				modifier *= 1.2;
 			}
 			return this.chainModify(modifier);
 		},
@@ -682,31 +552,31 @@ const BattleFieldRules = [
 				'flash',
 			];
 			if (move.type === 'Fairy') {
-				modifier *= adaptiveCycle.adaptiveFieldMultiplier(this, source, target, 1.5);
+				modifier *= 1.5;
 				this.add('-message', "The fairy aura amplified the attack's power!");
 			}
 			if (move.type === 'Grass') {
-				modifier *= adaptiveCycle.adaptiveFieldMultiplier(this, source, target, 1.5);
+				modifier *= 1.5;
 				this.add('-message', 'Flourish!');
 			}
 			if (move.type === 'Dark') {
-				modifier *= adaptiveCycle.adaptiveFieldMultiplier(this, source, target, 1.3);
+				modifier *= 1.3;
 				this.add('-message', "The dark aura amplified the attack's power!");
 			}
 			if (boostMoves.includes(move.id)) {
-				modifier *= adaptiveCycle.adaptiveFieldMultiplier(this, source, target, 1.5);
+				modifier *= 1.5;
 				this.add('-message', 'Mystical aura amplified the attack!');
 			}
 			if (weakerboostMoves.includes(move.id)) {
-				modifier *= adaptiveCycle.adaptiveFieldMultiplier(this, source, target, 1.4);
+				modifier *= 1.4;
 				this.add('-message', 'Magic aura amplified the attack!');
 			}
 			if (weakBoost.includes(move.id)) {
-				modifier *= adaptiveCycle.adaptiveFieldMultiplier(this, source, target, 1.2);
+				modifier *= 1.2;
 				this.add('-message', 'The forest is cursed with nightfall!');
 			}
 			if (blessedMoves.includes(move.id)) {
-				modifier *= adaptiveCycle.adaptiveFieldMultiplier(this, source, target, 1.3);
+				modifier *= 1.3;
 				this.add('-message', 'The evil spirits have been exorcised!');
 			}
 			return this.chainModify(modifier);
@@ -734,16 +604,16 @@ const BattleFieldRules = [
 				'vinewhip',
 			];
 			if (move.id === 'payday' || move.id === 'makeitrain') {
-				modifier *= adaptiveCycle.adaptiveFieldMultiplier(this, source, target, 2);
+				modifier *= 2;
 			}
 			if (move.flags.sound || move.id === 'drumbeating') {
-				modifier *= adaptiveCycle.adaptiveFieldMultiplier(this, source, target, 1.5);
+				modifier *= 1.5;
 			}
 			if (boost.includes(move.id)) {
-				modifier *= adaptiveCycle.adaptiveFieldMultiplier(this, source, target, 1.5);
+				modifier *= 1.5;
 			}
 			if (move.id === 'skittersmack' || move.id === 'bodypress' || move.id === 'tripleaxel') {
-				modifier *= adaptiveCycle.adaptiveFieldMultiplier(this, source, target, 1.2);
+				modifier *= 1.2;
 			}
 			return this.chainModify(modifier);
 		},
@@ -816,25 +686,25 @@ const BattleFieldRules = [
 			const smogfireMoves = ['smog', 'clearsmog'];
 			let modifier = 1;
 			if (move.type === 'Fire' && source.isGrounded()) {
-				modifier *= adaptiveCycle.adaptiveFieldMultiplier(this, source, target, 1.5);
+				modifier *= 1.5;
 			}
 			if (move.id === 'infernalparade') {
-				modifier *= adaptiveCycle.adaptiveFieldMultiplier(this, source, target, 1.5);
+				modifier *= 1.5;
 			}
 			if (move.type === 'Grass' && target.isGrounded()) {
-				modifier *= adaptiveCycle.adaptiveFieldMultiplier(this, source, target, 0.5);
+				modifier *= 0.5;
 			}
 			if (move.type === 'Ice') {
-				modifier *= adaptiveCycle.adaptiveFieldMultiplier(this, source, target, 0.5);
+				modifier *= 0.5;
 			}
 			if (rockfireMoves.includes(move.id)) {
-				modifier *= adaptiveCycle.adaptiveFieldMultiplier(this, source, target, 2);
+				modifier *= 2;
 			}
 			if (smogfireMoves.includes(move.id)) {
-				modifier *= adaptiveCycle.adaptiveFieldMultiplier(this, source, target, 1.5);
+				modifier *= 1.5;
 			}
 			if (terrainEndMoves.includes(move.id)) {
-				modifier *= adaptiveCycle.adaptiveFieldMultiplier(this, source, target, 1.3);
+				modifier *= 1.3;
 			}
 			return this.chainModify(modifier);
 		},
@@ -881,22 +751,22 @@ const BattleFieldRules = [
 			const uberDragon = ['devastatingdrake', 'dracometeor', 'coreenforcer'];
 			if (move.id === 'rocktomb') {
 				this.add('message', '...Piled on!');
-				modifier *= adaptiveCycle.adaptiveFieldMultiplier(this, source, target, 1.5);
+				modifier *= 1.5;
 			}
 			if (move.type === 'Rock') {
 				this.add('-message', 'The cavern strengthened the attack!');
-				modifier *= adaptiveCycle.adaptiveFieldMultiplier(this, source, target, 1.5);
+				modifier *= 1.5;
 			}
 			if (move.flags.sound) {
 				this.add('-message', 'Echo-Echo-Echo');
-				modifier *= adaptiveCycle.adaptiveFieldMultiplier(this, source, target, 1.5);
+				modifier *= 1.5;
 			}
 			if (move.type === 'Flying' && !move.flags.contact) {
 				this.add('-message', 'The cave choked out the air!');
-				modifier *= adaptiveCycle.adaptiveFieldMultiplier(this, source, target, 0.5);
+				modifier *= 0.5;
 			}
 			if (cavern.includes(move.id)) {
-				modifier *= adaptiveCycle.adaptiveFieldMultiplier(this, source, target, 1.3);
+				modifier *= 1.3;
 			}
 			if (
 				(move.id !== 'magmadrift' || !this.field.moveTransitionBlocked(source, move)) &&
@@ -904,20 +774,20 @@ const BattleFieldRules = [
 					(burning.includes(move.id) &&
 						this.field.terrainState.terrainChanges?.get('volcanicterrain') === 1))
 			) {
-				modifier *= adaptiveCycle.adaptiveFieldMultiplier(this, source, target, 1.3);
+				modifier *= 1.3;
 			}
 			if (move.isMax && (move.type === 'Dragon' || move.type === 'Fire')) {
-				modifier *= adaptiveCycle.adaptiveFieldMultiplier(this, source, target, 1.3);
+				modifier *= 1.3;
 			}
 			if (
 				dragonMove.includes(move.id) ||
 				(uberDragon.includes(move.id) &&
 					this.field.terrainState.terrainChanges?.get('dragonsdenterrain') === 1)
 			) {
-				modifier *= adaptiveCycle.adaptiveFieldMultiplier(this, source, target, 1.3);
+				modifier *= 1.3;
 			}
 			if (icy.includes(move.id)) {
-				modifier *= adaptiveCycle.adaptiveFieldMultiplier(this, source, target, 1.3);
+				modifier *= 1.3;
 			}
 			return this.chainModify(modifier);
 		},
@@ -960,7 +830,7 @@ const BattleFieldRules = [
 			const smartAbilities = ['adaptability', 'synchronize', 'anticipation', 'telepathy'];
 			const breakMoves = ['stompingtantrum', 'tectonicrage'];
 			if (move.id === 'barrage') {
-				modifier *= adaptiveCycle.adaptiveFieldMultiplier(this, source, target, 2);
+				modifier *= 2;
 			}
 			if (chessMoves.includes(move.id)) {
 				if (
@@ -969,7 +839,7 @@ const BattleFieldRules = [
 					(move.id === 'queensgambit' && target.hasAbilityOrPassive('gorillatactics'))
 				) {
 					this.add('-message', 'The complicated move made the pokemon cross-eyed!');
-					modifier *= adaptiveCycle.adaptiveFieldMultiplier(this, source, target, 2);
+					modifier *= 2;
 				}
 				if (
 					target.hasAbilityOrPassive(smartAbilities) ||
@@ -979,31 +849,31 @@ const BattleFieldRules = [
 						'-message',
 						'The complicated move was easily analyzed by the pokemon!'
 					);
-					modifier *= adaptiveCycle.adaptiveFieldMultiplier(this, source, target, 0.5);
+					modifier *= 0.5;
 				}
 				this.add('-message', 'The chess piece slammed forward!');
-				modifier *= adaptiveCycle.adaptiveFieldMultiplier(this, source, target, 1.5);
+				modifier *= 1.5;
 			}
 			if (boost.includes(move.id)) {
 				this.add('-message', 'En Passant!');
-				modifier *= adaptiveCycle.adaptiveFieldMultiplier(this, source, target, 1.5);
+				modifier *= 1.5;
 			}
 			if (source.Role === 'Queen') {
 				this.add('-message', 'The Queen is dominating the board!');
-				modifier *= adaptiveCycle.adaptiveFieldMultiplier(this, source, target, 1.5);
+				modifier *= 1.5;
 			}
 			if (source.Role === 'Knight') {
 				if (target.Role === 'Queen') {
 					this.add('-message', 'An unblockable attack on the Queen!');
-					modifier *= adaptiveCycle.adaptiveFieldMultiplier(this, source, target, 3);
+					modifier *= 3;
 				}
 				if (move.target === 'allAdjacentFoes') {
 					this.add('-message', 'The knight forked the opponents!');
-					modifier *= adaptiveCycle.adaptiveFieldMultiplier(this, source, target, 1.25);
+					modifier *= 1.25;
 				}
 			}
 			if (breakMoves.includes(move.id)) {
-				modifier *= adaptiveCycle.adaptiveFieldMultiplier(this, source, target, 1.3);
+				modifier *= 1.3;
 			}
 			return this.chainModify(modifier);
 		},
@@ -1049,13 +919,13 @@ const BattleFieldRules = [
 			let modifier = 1;
 			const types = move.types || [move.type];
 			if (types.includes('Ice')) {
-				modifier *= adaptiveCycle.adaptiveFieldMultiplier(this, source, target, 1.2);
+				modifier *= 1.2;
 			}
 			if (types.includes('Dragon')) {
-				modifier *= adaptiveCycle.adaptiveFieldMultiplier(this, source, target, 2);
+				modifier *= 2;
 			}
 			if (types.includes('Dark')) {
-				modifier *= adaptiveCycle.adaptiveFieldMultiplier(this, source, target, 1.5);
+				modifier *= 1.5;
 			}
 			if (
 				[
@@ -1071,10 +941,10 @@ const BattleFieldRules = [
 					'bittermalice',
 				].includes(move.id)
 			) {
-				modifier *= adaptiveCycle.adaptiveFieldMultiplier(this, source, target, 1.5);
+				modifier *= 1.5;
 			}
 			if (['hyperspacehole', 'hyperspacefury'].includes(move.id)) {
-				modifier *= adaptiveCycle.adaptiveFieldMultiplier(this, source, target, 1.2);
+				modifier *= 1.2;
 			}
 			return this.chainModify(modifier);
 		},
@@ -1133,13 +1003,13 @@ const BattleFieldRules = [
 			let modifier = 1;
 			const types = move.types || [move.type];
 			if (types.includes('Dark')) {
-				modifier *= adaptiveCycle.adaptiveFieldMultiplier(this, source, target, 1.5);
+				modifier *= 1.5;
 			}
 			if (types.includes('Ghost')) {
-				modifier *= adaptiveCycle.adaptiveFieldMultiplier(this, source, target, 1.2);
+				modifier *= 1.2;
 			}
 			if (types.includes('Fairy')) {
-				modifier *= adaptiveCycle.adaptiveFieldMultiplier(this, source, target, 0.5);
+				modifier *= 0.5;
 			}
 			if (
 				[
@@ -1153,7 +1023,7 @@ const BattleFieldRules = [
 					'eternabeam',
 				].includes(move.id)
 			) {
-				modifier *= adaptiveCycle.adaptiveFieldMultiplier(this, source, target, 1.5);
+				modifier *= 1.5;
 			}
 			return this.chainModify(modifier);
 		},
@@ -1198,26 +1068,26 @@ const BattleFieldRules = [
 				['judgment', 'originpulse'].includes(move.id) &&
 				!this.field.moveTransitionBlocked(source, move)
 			) {
-				modifier *= adaptiveCycle.adaptiveFieldMultiplier(this, source, target, 1.3);
+				modifier *= 1.3;
 			}
 			const types = move.types || [move.type];
 			if (types.includes('Fire')) {
-				modifier *= adaptiveCycle.adaptiveFieldMultiplier(this, source, target, 1.5);
+				modifier *= 1.5;
 			}
 			if (types.includes('Dragon')) {
-				modifier *= adaptiveCycle.adaptiveFieldMultiplier(this, source, target, 2);
+				modifier *= 2;
 			}
 			if (types.includes('Dark')) {
-				modifier *= adaptiveCycle.adaptiveFieldMultiplier(this, source, target, 1.5);
+				modifier *= 1.5;
 			}
 			if (types.includes('Water')) {
-				modifier *= adaptiveCycle.adaptiveFieldMultiplier(this, source, target, 0.5);
+				modifier *= 0.5;
 			}
 			if (types.includes('Ice')) {
-				modifier *= adaptiveCycle.adaptiveFieldMultiplier(this, source, target, 0.5);
+				modifier *= 0.5;
 			}
 			if (types.includes('Fairy') && move.id !== 'spiritbreak') {
-				modifier *= adaptiveCycle.adaptiveFieldMultiplier(this, source, target, 0.5);
+				modifier *= 0.5;
 			}
 			if (
 				[
@@ -1230,10 +1100,10 @@ const BattleFieldRules = [
 					'ragingfury',
 				].includes(move.id)
 			) {
-				modifier *= adaptiveCycle.adaptiveFieldMultiplier(this, source, target, 1.5);
+				modifier *= 1.5;
 			}
 			if (['punishment', 'smog', 'dreameater'].includes(move.id)) {
-				modifier *= adaptiveCycle.adaptiveFieldMultiplier(this, source, target, 2);
+				modifier *= 2;
 			}
 			return this.chainModify(modifier);
 		},
@@ -1302,23 +1172,23 @@ const BattleFieldRules = [
 				'infernooverdrive',
 			];
 			if (move.type === 'Fire') {
-				modifier *= adaptiveCycle.adaptiveFieldMultiplier(this, source, target, 1.5);
+				modifier *= 1.5;
 			}
 			if (poisonedMoves.includes(move.id)) {
-				modifier *= adaptiveCycle.adaptiveFieldMultiplier(this, source, target, 1.5);
+				modifier *= 1.5;
 			}
 			if (smogMoves.includes(move.id)) {
-				modifier *= adaptiveCycle.adaptiveFieldMultiplier(this, source, target, 1.5);
+				modifier *= 1.5;
 			}
 			if (
 				terrainEndMoves.includes(move.id) ||
 				igniteMoves.includes(move.id) ||
 				(move.isMax && move.type === 'Fire')
 			) {
-				modifier *= adaptiveCycle.adaptiveFieldMultiplier(this, source, target, 1.3);
+				modifier *= 1.3;
 			}
 			if (move.id === 'seedflare') {
-				modifier *= adaptiveCycle.adaptiveFieldMultiplier(this, source, target, 1.3);
+				modifier *= 1.3;
 			}
 			return this.chainModify(modifier);
 		},
@@ -1359,13 +1229,13 @@ const BattleFieldRules = [
 				'appleacid',
 			];
 			if (superStrong.includes(move.id)) {
-				modifier *= adaptiveCycle.adaptiveFieldMultiplier(this, source, target, 2);
+				modifier *= 2;
 			}
 			if (poisonedMoves.includes(move.id)) {
-				modifier *= adaptiveCycle.adaptiveFieldMultiplier(this, source, target, 1.5);
+				modifier *= 1.5;
 			}
 			if (move.id === 'seedflare') {
-				modifier *= adaptiveCycle.adaptiveFieldMultiplier(this, source, target, 1.3);
+				modifier *= 1.3;
 			}
 			return this.chainModify(modifier);
 		},
@@ -1427,32 +1297,32 @@ const BattleFieldRules = [
 			const dark = ['darkpulse', 'darkvoid', 'nightdaze', 'lightthatburnsthesky'];
 			if (move.type === 'Rock') {
 				this.add('-message', 'The crystals charged the attack!');
-				modifier *= adaptiveCycle.adaptiveFieldMultiplier(this, source, target, 1.5);
+				modifier *= 1.5;
 			}
 			if (move.type === 'Dragon') {
 				this.add('-message', 'The crystal energy strengthened the attack!');
-				modifier *= adaptiveCycle.adaptiveFieldMultiplier(this, source, target, 1.5);
+				modifier *= 1.5;
 			}
 			if (crystalBoost.includes(move.id)) {
 				this.add('-message', 'The crystals strengthened the attack!');
-				modifier *= adaptiveCycle.adaptiveFieldMultiplier(this, source, target, 1.5);
+				modifier *= 1.5;
 			}
 			if (boost.includes(move.id)) {
 				this.add('-message', "The crystals' light strengthened the attack!");
-				modifier *= adaptiveCycle.adaptiveFieldMultiplier(this, source, target, 1.5);
+				modifier *= 1.5;
 			}
 			if (weakboost.includes(move.id)) {
-				modifier *= adaptiveCycle.adaptiveFieldMultiplier(this, source, target, 1.3);
+				modifier *= 1.3;
 			}
 			if (
 				terrainbreak.includes(move.id) &&
 				(this.field.terrainState.terrainChanges?.get('caveterrain') === 1 ||
 					move.id === 'tectonicrage')
 			) {
-				modifier *= adaptiveCycle.adaptiveFieldMultiplier(this, source, target, 1.3);
+				modifier *= 1.3;
 			}
 			if (dark.includes(move.id) && this.field.weather !== 'sunnyday') {
-				modifier *= adaptiveCycle.adaptiveFieldMultiplier(this, source, target, 1.3);
+				modifier *= 1.3;
 			}
 			return this.chainModify(modifier);
 		},
@@ -1513,20 +1383,20 @@ const BattleFieldRules = [
 			const terrainbreak = ['bulldoze', 'earthquake', 'fissure', 'magnitude', 'tectonicrage'];
 			if (superboost.includes(move.id)) {
 				this.add('-message', 'The field super charged the attack');
-				modifier *= adaptiveCycle.adaptiveFieldMultiplier(this, source, target, 2);
+				modifier *= 2;
 			}
 			if (boost.includes(move.id)) {
 				this.add('-message', 'The field strengthened the attack!');
-				modifier *= adaptiveCycle.adaptiveFieldMultiplier(this, source, target, 1.5);
+				modifier *= 1.5;
 			}
 			if (move.id === 'lightthatburnsthesky') {
-				modifier *= adaptiveCycle.adaptiveFieldMultiplier(this, source, target, 0.5);
+				modifier *= 0.5;
 			}
 			if (
 				terrainbreak.includes(move.id) &&
 				this.field.terrainState.terrainChanges?.get('caveterrain') === 1
 			) {
-				modifier *= adaptiveCycle.adaptiveFieldMultiplier(this, source, target, 1.3);
+				modifier *= 1.3;
 			}
 			return this.chainModify(modifier);
 		},
@@ -1561,18 +1431,18 @@ const BattleFieldRules = [
 			const boneBoost = ['bonemerang', 'boneclub', 'bonerush', 'shadowbone'];
 			if (move.type === 'Water' && source.isGrounded() && !steamMoves.includes(move.id)) {
 				this.add('-message', 'The intense desert heat blunted the attack!');
-				modifier *= adaptiveCycle.adaptiveFieldMultiplier(this, source, target, 0.5);
+				modifier *= 0.5;
 			}
 			if (move.type === 'Electric' && target.isGrounded()) {
 				this.add('-message', 'The floating sand particles partially grounded the attack!');
-				modifier *= adaptiveCycle.adaptiveFieldMultiplier(this, source, target, 0.5);
+				modifier *= 0.5;
 			}
 			if (sandified.includes(move.id)) {
 				this.add('-message', 'The harsh desert heat augmented the attack!');
-				modifier *= adaptiveCycle.adaptiveFieldMultiplier(this, source, target, 1.5);
+				modifier *= 1.5;
 			}
 			if (boneBoost.includes(move.id)) {
-				modifier *= adaptiveCycle.adaptiveFieldMultiplier(this, source, target, 1.5);
+				modifier *= 1.5;
 				this.add('-message', 'The lifeless desert strengthened the attack!');
 			}
 			return this.chainModify(modifier);
@@ -1627,24 +1497,24 @@ const BattleFieldRules = [
 			const current = this.field.terrainState.terrainChanges?.get('caveterrain') ?? 0;
 			if (move.type === 'Dragon' || move.type === 'Fire') {
 				this.add('-message', 'The ambient dragon fire boosted the attack!');
-				modifier *= adaptiveCycle.adaptiveFieldMultiplier(this, source, target, 1.5);
+				modifier *= 1.5;
 			}
 			if (move.type === 'Ice' || move.type === 'Water') {
 				this.add('-message', "The lava's heat softened the attack...");
-				modifier *= adaptiveCycle.adaptiveFieldMultiplier(this, source, target, 0.5);
+				modifier *= 0.5;
 			}
 			if (boost.includes(move.id)) {
-				modifier *= adaptiveCycle.adaptiveFieldMultiplier(this, source, target, 1.5);
+				modifier *= 1.5;
 			}
 			if (uberboost.includes(move.id)) {
 				this.add('-message', 'The draconic energy boosted the attack!');
-				modifier *= adaptiveCycle.adaptiveFieldMultiplier(this, source, target, 2);
+				modifier *= 2;
 			}
 			if (
 				['mistball', 'sparklingaria'].includes(move.id) ||
 				(change > 0 && current + change >= 2)
 			) {
-				modifier *= adaptiveCycle.adaptiveFieldMultiplier(this, source, target, 1.3);
+				modifier *= 1.3;
 			}
 			const moveMessages = /* @__PURE__ */ new Map([
 				['megakick', 'Trial of the Dragon!!!'],
@@ -1723,21 +1593,21 @@ const BattleFieldRules = [
 			];
 			const boost = ['superumdmove', 'steamroller', 'technoblast'];
 			if (move.type === 'Electric') {
-				modifier *= adaptiveCycle.adaptiveFieldMultiplier(this, source, target, 1.2);
+				modifier *= 1.2;
 			}
 			if (uberboost.includes(move.id)) {
 				this.add('-message', 'ATTACK SEQUENCE INITIATE.');
-				modifier *= adaptiveCycle.adaptiveFieldMultiplier(this, source, target, 2);
+				modifier *= 2;
 			}
 			if (boost.includes(move.id)) {
 				this.add('-message', 'The factory machinery powered up the attack!');
-				modifier *= adaptiveCycle.adaptiveFieldMultiplier(this, source, target, 1.5);
+				modifier *= 1.5;
 			}
 			if (
 				quakemoves.includes(move.id) ||
 				(move.id === 'superumdmove' && move.category === 'Physical')
 			) {
-				modifier *= adaptiveCycle.adaptiveFieldMultiplier(this, source, target, 1.3);
+				modifier *= 1.3;
 			}
 			return this.chainModify(modifier);
 		},
@@ -1783,29 +1653,29 @@ const BattleFieldRules = [
 					'-message',
 					'The draconic energy was strengthened by the dead princesses on the field!'
 				);
-				modifier *= adaptiveCycle.adaptiveFieldMultiplier(this, source, target, 2);
+				modifier *= 2;
 			}
 			if (move.type === 'Fairy') {
 				this.add(
 					'-message',
 					'The fairy energy was strengthened by the dead dragons on the field!'
 				);
-				modifier *= adaptiveCycle.adaptiveFieldMultiplier(this, source, target, 1.5);
+				modifier *= 1.5;
 			}
 			if (move.type === 'Steel') {
 				this.add(
 					'-message',
 					'The steel energy was strengthened by the dead knights on the field!'
 				);
-				modifier *= adaptiveCycle.adaptiveFieldMultiplier(this, source, target, 1.5);
+				modifier *= 1.5;
 			}
 			if (strengthenedMoves.includes(move.id)) {
 				this.add('-message', 'The move was strengthened by the terrain!');
-				modifier *= adaptiveCycle.adaptiveFieldMultiplier(this, source, target, 1.5);
+				modifier *= 1.5;
 			}
 			if (move.id === 'drainingkiss' || move.id === 'mistball') {
 				this.add('-message', 'The move was strengthened by the terrain!');
-				modifier *= adaptiveCycle.adaptiveFieldMultiplier(this, source, target, 2);
+				modifier *= 2;
 			}
 			return this.chainModify(modifier);
 		},
@@ -1867,51 +1737,47 @@ const BattleFieldRules = [
 			];
 			const nerfed = ['muddywater', 'surf'];
 			if (move.type === 'Grass') {
-				modifier *= adaptiveCycle.adaptiveFieldMultiplier(this, source, target, 1.5);
+				modifier *= 1.5;
 			}
 			if (move.type === 'Bug') {
-				modifier *= signatureCategoryPower.categoryPower(
-					move,
-					'Special',
-					adaptiveCycle.adaptiveFieldMultiplier(this, source, target, 1.5)
-				);
+				modifier *= signatureCategoryPower.categoryPower(move, 'Special', 1.5);
 			}
 			if (boosted.includes(move.id)) {
 				this.add('-message', 'The forest stirred with the rhythm of the attack!');
-				modifier *= adaptiveCycle.adaptiveFieldMultiplier(this, source, target, 1.5);
+				modifier *= 1.5;
 			}
 			if (move.isMax && move.type === 'Water') {
-				modifier *= adaptiveCycle.adaptiveFieldMultiplier(this, source, target, 1.3);
+				modifier *= 1.3;
 			}
 			if (nerfed.includes(move.id)) {
 				this.add('-message', 'The tangled roots broke the force of the flood!');
-				modifier *= adaptiveCycle.adaptiveFieldMultiplier(this, source, target, 0.5);
+				modifier *= 0.5;
 				const marshCounter = move.id === 'surf' ? 1 : 2;
 				const currentCounter =
 					this.field.terrainState.terrainChanges?.get('swampterrain') ?? 0;
 				if (currentCounter + marshCounter >= 3) {
-					modifier *= adaptiveCycle.adaptiveFieldMultiplier(this, source, target, 1.3);
+					modifier *= 1.3;
 				}
 			}
 			if (move.id === 'cut') {
 				this.add('-message', 'A tree slammed down!');
-				modifier *= adaptiveCycle.adaptiveFieldMultiplier(this, source, target, 2);
+				modifier *= 2;
 			}
 			if (cutMoves.includes(move.id)) {
-				modifier *= adaptiveCycle.adaptiveFieldMultiplier(this, source, target, 1.5);
+				modifier *= 1.5;
 			}
 			if (igniteMoves.includes(move.id) || (move.isMax && move.type === 'Fire')) {
-				modifier *= adaptiveCycle.adaptiveFieldMultiplier(this, source, target, 1.3);
+				modifier *= 1.3;
 			}
 			if (
 				hauntedMoves.includes(move.id) ||
 				(move.id === 'curse' && source.types.includes('Ghost'))
 			) {
-				modifier *= adaptiveCycle.adaptiveFieldMultiplier(this, source, target, 1.3);
+				modifier *= 1.3;
 			}
 			if (move.id === 'gravapple') {
 				this.add('-message', 'The apple did not fall far from the tree.');
-				modifier *= adaptiveCycle.adaptiveFieldMultiplier(this, source, target, 1.5);
+				modifier *= 1.5;
 			}
 			return this.chainModify(modifier);
 		},
@@ -2009,22 +1875,22 @@ const BattleFieldRules = [
 				'flash',
 			];
 			if (move.type === 'Ghost') {
-				modifier *= adaptiveCycle.adaptiveFieldMultiplier(this, source, target, 1.5);
+				modifier *= 1.5;
 				this.add('-message', 'The evil aura powered up the attack!');
 			}
 			if (wispMoves.includes(move.id)) {
-				modifier *= adaptiveCycle.adaptiveFieldMultiplier(this, source, target, 1.5);
+				modifier *= 1.5;
 				this.add('-message', "Will-o'-wisps joined the attack...");
 			}
 			if (booMoves.includes(move.id)) {
-				modifier *= adaptiveCycle.adaptiveFieldMultiplier(this, source, target, 1.5);
+				modifier *= 1.5;
 				this.add('-message', 'Boo!');
 			}
 			if (blessedMoves.includes(move.id)) {
-				modifier *= adaptiveCycle.adaptiveFieldMultiplier(this, source, target, 1.3);
+				modifier *= 1.3;
 			}
 			if (move.id === 'shadowbone') {
-				modifier *= adaptiveCycle.adaptiveFieldMultiplier(this, source, target, 1.2);
+				modifier *= 1.2;
 				this.add('-message', 'Spooky scary skeletons!');
 			}
 			return this.chainModify(modifier);
@@ -2087,7 +1953,7 @@ const BattleFieldRules = [
 			];
 			if (move.id === 'radiantassault') {
 				this.add('-message', 'Legendary power accelerated the attack!');
-				modifier *= adaptiveCycle.adaptiveFieldMultiplier(this, source, target, 1.5);
+				modifier *= 1.5;
 			}
 			const calledJudgment = move.id === 'judgment' && move.sourceEffect === 'naturepower';
 			if (
@@ -2096,19 +1962,15 @@ const BattleFieldRules = [
 				(move.category === 'Special' || move.signatureLearnedCategory === 'Special')
 			) {
 				this.add('-message', 'The holy energy resonated with the attack!');
-				modifier *= signatureCategoryPower.categoryPower(
-					move,
-					'Special',
-					adaptiveCycle.adaptiveFieldMultiplier(this, source, target, 1.5)
-				);
+				modifier *= signatureCategoryPower.categoryPower(move, 'Special', 1.5);
 			}
 			if (!calledJudgment && (move.type === 'Dragon' || move.type === 'Psychic')) {
 				this.add('-message', 'The legendary energy resonated with the attack!');
-				modifier *= adaptiveCycle.adaptiveFieldMultiplier(this, source, target, 1.2);
+				modifier *= 1.2;
 			}
 			if (move.type === 'Ghost' || (move.category === 'Special' && move.type === 'Dark')) {
 				this.add('-message', 'The attack was cleansed...');
-				modifier *= adaptiveCycle.adaptiveFieldMultiplier(this, source, target, 0.5);
+				modifier *= 0.5;
 			}
 			if (strongBoost.includes(move.id)) {
 				if (move.id === 'extremespeed') {
@@ -2116,17 +1978,17 @@ const BattleFieldRules = [
 				} else {
 					this.add('-message', 'The holy energy resonated with the attack!');
 				}
-				modifier *= adaptiveCycle.adaptiveFieldMultiplier(this, source, target, 1.5);
+				modifier *= 1.5;
 			}
 			if (
 				hauntedMoves.includes(move.id) ||
 				(move.id === 'curse' && source.types.includes('Ghost'))
 			) {
-				modifier *= adaptiveCycle.adaptiveFieldMultiplier(this, source, target, 1.3);
+				modifier *= 1.3;
 			}
 			if (boost.includes(move.id)) {
 				this.add('-message', 'Legendary power accelerated the attack!');
-				modifier *= adaptiveCycle.adaptiveFieldMultiplier(this, source, target, 1.3);
+				modifier *= 1.3;
 			}
 			return this.chainModify(modifier);
 		},
@@ -2172,30 +2034,30 @@ const BattleFieldRules = [
 				0;
 			if (move.type === 'Ice') {
 				this.add('-message', 'The cold strengthened the attack!');
-				modifier *= adaptiveCycle.adaptiveFieldMultiplier(this, source, target, 1.5);
+				modifier *= 1.5;
 			}
 			if (move.type === 'Fire') {
 				this.add('-message', 'The cold softened the attack...');
-				modifier *= adaptiveCycle.adaptiveFieldMultiplier(this, source, target, 0.5);
+				modifier *= 0.5;
 			}
 			if (hotWaterMoves.includes(move.id)) {
 				this.add('-message', 'The cold softened the attack...');
-				modifier *= adaptiveCycle.adaptiveFieldMultiplier(this, source, target, 0.5);
+				modifier *= 0.5;
 				if (hotWaterCount === 1) {
-					modifier *= adaptiveCycle.adaptiveFieldMultiplier(this, source, target, 1.3);
+					modifier *= 1.3;
 				}
 			}
 			if (move.id === 'snipeshot') {
 				this.add('-message', 'The cold air crystallized the missile');
-				modifier *= adaptiveCycle.adaptiveFieldMultiplier(this, source, target, 1.2);
+				modifier *= 1.2;
 			}
 			if (move.id === 'bittermalice') {
 				this.add('-message', 'The cold strengthened the attack!');
-				modifier *= adaptiveCycle.adaptiveFieldMultiplier(this, source, target, 1.5);
+				modifier *= 1.5;
 			}
 			if (move.id === 'chillingwater') {
 				this.add('-message', 'The freezing air boosted the attack!');
-				modifier *= adaptiveCycle.adaptiveFieldMultiplier(this, source, target, 2);
+				modifier *= 2;
 			}
 			const underlyingTerrain =
 				this.field.terrainState.underlyingTerrain ||
@@ -2207,7 +2069,7 @@ const BattleFieldRules = [
 					(underlyingTerrain && quakeMoves.includes(move.id)) ||
 					(move.isMax && move.type === 'Fire'))
 			) {
-				modifier *= adaptiveCycle.adaptiveFieldMultiplier(this, source, target, 1.3);
+				modifier *= 1.3;
 			}
 			return this.chainModify(modifier);
 		},
@@ -2303,18 +2165,18 @@ const BattleFieldRules = [
 			}
 			if (isevasion && evasionshredder.includes(move.id)) {
 				this.add('-message', "The enemy's increased evasion concentrated the attack!");
-				modifier *= adaptiveCycle.adaptiveFieldMultiplier(this, source, target, 2);
+				modifier *= 2;
 			}
 			if (move.id === 'mirrorshot') {
 				this.add('-message', 'The mirrors strengthened the attack!');
-				modifier *= adaptiveCycle.adaptiveFieldMultiplier(this, source, target, 2);
+				modifier *= 2;
 			}
 			if (minievasionshredder.includes(move.id)) {
 				this.add('-message', 'The reflected light was blinding!');
-				modifier *= adaptiveCycle.adaptiveFieldMultiplier(this, source, target, 1.5);
+				modifier *= 1.5;
 			}
 			if (mirrorbreak.includes(move.id)) {
-				modifier *= adaptiveCycle.adaptiveFieldMultiplier(this, source, target, 1.3);
+				modifier *= 1.3;
 			}
 			return this.chainModify(modifier);
 		},
@@ -2361,7 +2223,7 @@ const BattleFieldRules = [
 			let modifier = 1;
 			if (move.type === 'Flying') {
 				this.add('-message', 'The open air strengthened the attack!');
-				modifier *= adaptiveCycle.adaptiveFieldMultiplier(this, source, target, 1.5);
+				modifier *= 1.5;
 			}
 			const boosted = [
 				'icywind',
@@ -2391,11 +2253,11 @@ const BattleFieldRules = [
 					? 1.3
 					: 1;
 			if (power > 1) {
-				modifier *= adaptiveCycle.adaptiveFieldMultiplier(this, source, target, power);
+				modifier *= power;
 				this.add('-message', 'The open skies strengthened the attack!');
 			}
 			if (source.hasAbilityOrPassive('longreach')) {
-				modifier *= adaptiveCycle.adaptiveFieldMultiplier(this, source, target, 1.5);
+				modifier *= 1.5;
 			}
 			modifier *= strongWindAttack(this, source, target, move);
 			const finishDescent =
@@ -2405,7 +2267,7 @@ const BattleFieldRules = [
 				(finishDescent || mountainDestination(move.id, 'skyterrain')) &&
 				!this.field.moveTransitionBlocked(source, move)
 			) {
-				modifier *= adaptiveCycle.adaptiveFieldMultiplier(this, source, target, 1.3);
+				modifier *= 1.3;
 			}
 			return this.chainModify(modifier);
 		},
@@ -2441,7 +2303,7 @@ const BattleFieldRules = [
 			let modifier = 1;
 			const boost = (amount, text) => {
 				this.add('-message', text);
-				modifier *= adaptiveCycle.adaptiveFieldMultiplier(this, source, target, amount);
+				modifier *= amount;
 			};
 			const hotWater = ['scald', 'steameruption', 'hydrosteam'].includes(move.id);
 			if (move.type === 'Fire') {
@@ -2499,17 +2361,17 @@ const BattleFieldRules = [
 					'oceanicoperetta',
 				].includes(move.id)
 			) {
-				modifier *= adaptiveCycle.adaptiveFieldMultiplier(this, source, target, 0.5);
+				modifier *= 0.5;
 			}
 			modifier *= strongWindAttack(this, source, target, move);
 			if (source.hasAbilityOrPassive('longreach')) {
-				modifier *= adaptiveCycle.adaptiveFieldMultiplier(this, source, target, 1.5);
+				modifier *= 1.5;
 			}
 			if (
 				mountainDestination(move.id, 'volcanictopterrain') &&
 				!this.field.moveTransitionBlocked(source, move)
 			) {
-				modifier *= adaptiveCycle.adaptiveFieldMultiplier(this, source, target, 1.3);
+				modifier *= 1.3;
 			}
 			return this.chainModify(modifier);
 		},
@@ -2528,7 +2390,7 @@ const BattleFieldRules = [
 			let modifier = 1;
 			const boost = message => {
 				this.add('-message', message);
-				modifier *= adaptiveCycle.adaptiveFieldMultiplier(this, source, target, 1.5);
+				modifier *= 1.5;
 			};
 			if (move.type === 'Rock') {
 				boost('The mountain strengthened the attack!');
@@ -2558,10 +2420,10 @@ const BattleFieldRules = [
 			}
 			modifier *= strongWindAttack(this, source, target, move);
 			if (source.hasAbilityOrPassive('longreach')) {
-				modifier *= adaptiveCycle.adaptiveFieldMultiplier(this, source, target, 1.5);
+				modifier *= 1.5;
 			}
 			if (mountainDestination(move.id) && !this.field.moveTransitionBlocked(source, move)) {
-				modifier *= adaptiveCycle.adaptiveFieldMultiplier(this, source, target, 1.3);
+				modifier *= 1.3;
 			}
 			return this.chainModify(modifier);
 		},
@@ -2591,21 +2453,16 @@ const BattleFieldRules = [
 			if (move.type === 'Water') {
 				this.add('-message', 'The water move was aided by the poison!');
 				this.add('-message', 'The toxic water strengthened the attack!');
-				modifier *= adaptiveCycle.adaptiveFieldMultiplier(this, source, target, 1.5);
+				modifier *= 1.5;
 			}
 			if (move.type === 'Poison') {
 				this.add('-message', 'The poison in the move was supercharged!');
 				this.add('-message', 'The toxic water strengthened the attack!');
-				modifier *= adaptiveCycle.adaptiveFieldMultiplier(this, source, target, 1.5);
+				modifier *= 1.5;
 			}
 			if (move.type === 'Electric' && target.isGrounded()) {
 				this.add('-message', 'The toxic water conducted the attack!');
-				modifier *= adaptiveCycle.adaptiveFieldMultiplier(
-					this,
-					source,
-					target,
-					5325 / 4096
-				);
+				modifier *= 5325 / 4096;
 			}
 			if (strengthenedMoves.includes(move.id)) {
 				if (move.id === 'wavecrash') {
@@ -2615,15 +2472,10 @@ const BattleFieldRules = [
 				} else {
 					this.add('-message', 'The toxic water strengthened the attack!');
 				}
-				modifier *= adaptiveCycle.adaptiveFieldMultiplier(this, source, target, 1.5);
+				modifier *= 1.5;
 			}
 			if (change.includes(move.id)) {
-				modifier *= adaptiveCycle.adaptiveFieldMultiplier(
-					this,
-					source,
-					target,
-					5325 / 4096
-				);
+				modifier *= 5325 / 4096;
 			}
 			return this.chainModify(modifier);
 		},
@@ -2771,31 +2623,26 @@ const BattleFieldRules = [
 			const weakNerf = ['bulldoze', 'earthquake', 'magnitude'];
 			if (move.id === 'radiantassault') {
 				this.add('-message', 'The light shone through the infinite darkness!');
-				modifier *= adaptiveCycle.adaptiveFieldMultiplier(this, source, target, 1.5);
+				modifier *= 1.5;
 			}
 			if (boost.includes(move.id)) {
 				this.add('-message', 'The ethereal energy strengthened the attack!');
-				modifier *= adaptiveCycle.adaptiveFieldMultiplier(this, source, target, 1.5);
+				modifier *= 1.5;
 			}
 			if (strongBoost.includes(move.id) || move.id === 'lightfall') {
 				this.add('-message', 'The light shone through the infinite darkness!');
-				modifier *= adaptiveCycle.adaptiveFieldMultiplier(
-					this,
-					source,
-					target,
-					move.name === 'Lightfall' ? 1.5 : 2
-				);
+				modifier *= move.name === 'Lightfall' ? 1.5 : 2;
 			}
 			if (move.id === 'doomdesire' || move.id === 'nostraswish') {
 				this.add('-message', 'A star came crashing down on ' + target.name);
-				modifier *= adaptiveCycle.adaptiveFieldMultiplier(this, source, target, 4);
+				modifier *= 4;
 			}
 			if (weakNerf.includes(move.id)) {
 				this.add('-message', 'The unformed land diffused the attack...');
-				modifier *= adaptiveCycle.adaptiveFieldMultiplier(this, source, target, 0.25);
+				modifier *= 0.25;
 			}
 			if (move.type === 'Dark') {
-				modifier *= adaptiveCycle.adaptiveFieldMultiplier(this, source, target, 1.5);
+				modifier *= 1.5;
 				this.add('-message', 'Infinity boosted the attack!');
 			}
 			return this.chainModify(modifier);
@@ -2842,22 +2689,18 @@ const BattleFieldRules = [
 			];
 			const weakenedMoves = ['darkpulse', 'nightdaze', 'neverendingnightmare', 'shadowball'];
 			if (move.type === 'Normal') {
-				modifier *= signatureCategoryPower.categoryPower(
-					move,
-					'Special',
-					adaptiveCycle.adaptiveFieldMultiplier(this, source, target, 1.5)
-				);
+				modifier *= signatureCategoryPower.categoryPower(move, 'Special', 1.5);
 			}
 			if (strengthenedMoves.includes(move.id)) {
 				this.add('-message', 'The terrain strengthened the attack!');
-				modifier *= adaptiveCycle.adaptiveFieldMultiplier(this, source, target, 1.5);
+				modifier *= 1.5;
 			}
 			if (weakenedMoves.includes(move.id)) {
 				this.add('-message', ' The terrain weakened the attack!');
-				modifier *= adaptiveCycle.adaptiveFieldMultiplier(this, source, target, 0.5);
+				modifier *= 0.5;
 			}
 			if (move.id === 'lightthatburnsthesky') {
-				modifier *= adaptiveCycle.adaptiveFieldMultiplier(this, source, target, 1.3);
+				modifier *= 1.3;
 			}
 			return this.chainModify(modifier);
 		},
@@ -2925,15 +2768,15 @@ const BattleFieldRules = [
 			];
 			if (move.type === 'Rock') {
 				this.add('-message', 'The field strengthened the attack!');
-				modifier *= adaptiveCycle.adaptiveFieldMultiplier(this, source, target, 1.5);
+				modifier *= 1.5;
 			}
 			if (move.id === 'rocksmash') {
 				this.add('-message', 'The shattered rocks struck with crushing force!');
-				modifier *= adaptiveCycle.adaptiveFieldMultiplier(this, source, target, 2);
+				modifier *= 2;
 			}
 			if (rockymoves.includes(move.id)) {
 				this.add('-message', 'The rocks strengthened the attack!');
-				modifier *= adaptiveCycle.adaptiveFieldMultiplier(this, source, target, 1.5);
+				modifier *= 1.5;
 			}
 			return this.chainModify(modifier);
 		},
@@ -2992,33 +2835,28 @@ const BattleFieldRules = [
 				'risingvoltage',
 			];
 			if (move.id === 'steelbeam') {
-				modifier *= adaptiveCycle.adaptiveFieldMultiplier(this, source, target, 1.666666);
+				modifier *= 1.666666;
 			}
 			if (electrified.includes(move.id)) {
-				modifier *= adaptiveCycle.adaptiveFieldMultiplier(this, source, target, 1.5);
+				modifier *= 1.5;
 			}
 			if (boosted.includes(move.id)) {
-				modifier *= adaptiveCycle.adaptiveFieldMultiplier(this, source, target, 1.5);
+				modifier *= 1.5;
 			}
 			if (shadow.includes(move.id)) {
-				modifier *= adaptiveCycle.adaptiveFieldMultiplier(this, source, target, 1.3);
+				modifier *= 1.3;
 			}
 			if (nerfed.includes(move.id)) {
-				modifier *= adaptiveCycle.adaptiveFieldMultiplier(this, source, target, 0.5);
+				modifier *= 0.5;
 			}
 			if (
 				fieldchange.includes(move.id) ||
 				(move.id === 'superumdmove' && move.category === 'Special')
 			) {
-				modifier *= adaptiveCycle.adaptiveFieldMultiplier(this, source, target, 1.3);
+				modifier *= 1.3;
 			}
 			if (move.type === 'Electric') {
-				modifier *= adaptiveCycle.adaptiveFieldMultiplier(
-					this,
-					source,
-					target,
-					multiplier[this.ShortCircuitCounter]
-				);
+				modifier *= multiplier[this.ShortCircuitCounter];
 				this.add('-message', text[this.ShortCircuitCounter]);
 				this.ShortCircuitCounter += 1;
 				this.ShortCircuitCounter %= 5;
@@ -3058,7 +2896,7 @@ const BattleFieldRules = [
 			let modifier = 1;
 			const boost = (amount, text) => {
 				this.add('-message', text);
-				modifier *= adaptiveCycle.adaptiveFieldMultiplier(this, source, target, amount);
+				modifier *= amount;
 			};
 			if (move.type === 'Ice' || move.type === 'Rock') {
 				boost(1.5, 'The snowy mountain strengthened the attack!');
@@ -3098,7 +2936,7 @@ const BattleFieldRules = [
 			}
 			modifier *= strongWindAttack(this, source, target, move);
 			if (source.hasAbilityOrPassive('longreach')) {
-				modifier *= adaptiveCycle.adaptiveFieldMultiplier(this, source, target, 1.5);
+				modifier *= 1.5;
 			}
 			if (
 				mountainDestination(
@@ -3108,7 +2946,7 @@ const BattleFieldRules = [
 				) &&
 				!this.field.moveTransitionBlocked(source, move)
 			) {
-				modifier *= adaptiveCycle.adaptiveFieldMultiplier(this, source, target, 1.3);
+				modifier *= 1.3;
 			}
 			return this.chainModify(modifier);
 		},
@@ -3124,19 +2962,19 @@ const BattleFieldRules = [
 			let modifier = 1;
 			const types = move.types || [move.type];
 			if (types.includes('Ice')) {
-				modifier *= adaptiveCycle.adaptiveFieldMultiplier(this, source, target, 1.5);
+				modifier *= 1.5;
 			}
 			if (types.includes('Fire')) {
-				modifier *= adaptiveCycle.adaptiveFieldMultiplier(this, source, target, 0.5);
+				modifier *= 0.5;
 			}
 			if (['powdersnow', 'chillingwater'].includes(move.id)) {
-				modifier *= adaptiveCycle.adaptiveFieldMultiplier(this, source, target, 2);
+				modifier *= 2;
 			}
 			if (['bleakwindstorm', 'razorwind', 'avalanche', 'icywind'].includes(move.id)) {
-				modifier *= adaptiveCycle.adaptiveFieldMultiplier(this, source, target, 1.5);
+				modifier *= 1.5;
 			}
 			if (['scald', 'steameruption', 'hydrosteam'].includes(move.id)) {
-				modifier *= adaptiveCycle.adaptiveFieldMultiplier(this, source, target, 0.5);
+				modifier *= 0.5;
 			}
 			return this.chainModify(modifier);
 		},
@@ -3233,33 +3071,23 @@ const BattleFieldRules = [
 			if (this.field.weather === '') {
 				if (move.type === 'Dark' || move.type === 'Psychic') {
 					this.add('-message', 'The field strengthened the attack!');
-					modifier *= adaptiveCycle.adaptiveFieldMultiplier(this, source, target, 1.5);
+					modifier *= 1.5;
 				}
 				if (move.type === 'Fairy') {
 					this.add('-message', 'Starlight supercharged the attack!');
-					modifier *= adaptiveCycle.adaptiveFieldMultiplier(
-						this,
-						source,
-						target,
-						move.id === 'nostraswish' ? 2 : 1.3
-					);
+					modifier *= move.id === 'nostraswish' ? 2 : 1.3;
 				}
 				if (move.id === 'doomdesire') {
 					this.add('-message', 'A star came crashing down!');
-					modifier *= adaptiveCycle.adaptiveFieldMultiplier(this, source, target, 4);
+					modifier *= 4;
 				}
 				if (boost.includes(move.id)) {
 					this.add('-message', 'Starlight surged through the attack!');
-					modifier *= adaptiveCycle.adaptiveFieldMultiplier(this, source, target, 1.5);
+					modifier *= 1.5;
 				}
 				if (strongBoost.includes(move.id) || move.id === 'lightfall') {
 					this.add('-message', 'The astral energy boosted the attack!');
-					modifier *= adaptiveCycle.adaptiveFieldMultiplier(
-						this,
-						source,
-						target,
-						move.name === 'Lightfall' ? 1.5 : 2
-					);
+					modifier *= move.name === 'Lightfall' ? 1.5 : 2;
 				}
 				return this.chainModify(modifier);
 			}
@@ -3304,23 +3132,23 @@ const BattleFieldRules = [
 			const freeze = ['blizzard', 'glaciate', 'subzeroslammer'];
 			if (move.type === 'Fire') {
 				this.add('-message', 'The attack was super-heated!');
-				modifier *= adaptiveCycle.adaptiveFieldMultiplier(this, source, target, 1.1);
+				modifier *= 1.1;
 			}
 			if (move.type === 'Ice') {
 				this.add('-message', 'The extreme heat softened the attack...');
-				modifier *= adaptiveCycle.adaptiveFieldMultiplier(this, source, target, 0.5);
+				modifier *= 0.5;
 			}
 			if (move.type === 'Water' && !(scald.includes(move.id) || steam.includes(move.id))) {
 				this.add('-message', 'The extreme heat softened the attack...');
-				modifier *= adaptiveCycle.adaptiveFieldMultiplier(this, source, target, 0.9);
+				modifier *= 0.9;
 			}
 			if (scald.includes(move.id)) {
 				this.add('-message', 'The field super-heated the attack!');
-				modifier *= adaptiveCycle.adaptiveFieldMultiplier(this, source, target, 1.5);
+				modifier *= 1.5;
 			}
 			if (steam.includes(move.id)) {
 				this.add('-message', 'Steam shot up from the field!');
-				modifier *= adaptiveCycle.adaptiveFieldMultiplier(this, source, target, 0.5625);
+				modifier *= 0.5625;
 			}
 			if (
 				igniteMoves.includes(move.id) ||
@@ -3330,7 +3158,7 @@ const BattleFieldRules = [
 				igniteMoves.includes(move.id)
 					? this.add('-message', 'The field combusted!')
 					: this.add('-message', 'The field cooled off!');
-				modifier *= adaptiveCycle.adaptiveFieldMultiplier(this, source, target, 1.3);
+				modifier *= 1.3;
 			}
 			return this.chainModify(modifier);
 		},
@@ -3372,38 +3200,38 @@ const BattleFieldRules = [
 				'infernooverdrive',
 			];
 			if (move.type === 'Poison' && target.isGrounded()) {
-				modifier *= adaptiveCycle.adaptiveFieldMultiplier(this, source, target, 1.5);
+				modifier *= 1.5;
 			}
 			if (move.type === 'Bug') {
 				this.add('-message', 'Bugs are swarming everywhere!');
-				modifier *= adaptiveCycle.adaptiveFieldMultiplier(this, source, target, 1.3);
+				modifier *= 1.3;
 			}
 			if (move.type === 'Grass') {
 				this.add('-message', 'Thick mangroves line the area!');
-				modifier *= adaptiveCycle.adaptiveFieldMultiplier(this, source, target, 1.3);
+				modifier *= 1.3;
 			}
 			if (move.type === 'Water') {
 				this.add('-message', 'The dampness strengthened the attack!');
-				modifier *= adaptiveCycle.adaptiveFieldMultiplier(this, source, target, 1.3);
+				modifier *= 1.3;
 			}
 			if (move.type === 'Fire') {
 				this.add('-message', 'The dampness weakened the flame...');
-				modifier *= adaptiveCycle.adaptiveFieldMultiplier(this, source, target, 0.8);
+				modifier *= 0.8;
 			}
 			if (strengthenedMoves.includes(move.id)) {
 				this.add('-message', 'The murk strengthened the attack!');
-				modifier *= adaptiveCycle.adaptiveFieldMultiplier(this, source, target, 1.5);
+				modifier *= 1.5;
 			}
 			if (weakenedMoves.includes(move.id)) {
 				this.add('-message', 'The attack dissipated in the soggy ground...');
-				modifier *= adaptiveCycle.adaptiveFieldMultiplier(this, source, target, 0.25);
+				modifier *= 0.25;
 			}
 			if (igniteMoves.includes(move.id) || (move.isMax && move.type === 'Fire')) {
 				const revertCounter = move.id === 'infernooverdrive' ? 2 : 1;
 				const currentCounter =
 					this.field.terrainState.terrainChanges?.get('revertTerrain') ?? 0;
 				if (currentCounter + revertCounter >= 3) {
-					modifier *= adaptiveCycle.adaptiveFieldMultiplier(this, source, target, 1.3);
+					modifier *= 1.3;
 				}
 			}
 			return this.chainModify(modifier);
@@ -3456,24 +3284,19 @@ const BattleFieldRules = [
 				Electric: 'The water super-conducted the attack!',
 			};
 			if (messages[move.type]) {
-				modifier *= adaptiveCycle.adaptiveFieldMultiplier(
-					this,
-					source,
-					target,
-					move.type === 'Electric' ? 1.2 : 1.5
-				);
+				modifier *= move.type === 'Electric' ? 1.2 : 1.5;
 				this.add('-message', messages[move.type]);
 			}
 			if (move.midnightGround || move.type === 'Ground') {
-				modifier *= adaptiveCycle.adaptiveFieldMultiplier(this, source, target, 1.2);
+				modifier *= 1.2;
 				this.add('-message', 'The trenches strengthened the attack.');
 			}
 			if (move.id === 'waterpulse') {
-				modifier *= adaptiveCycle.adaptiveFieldMultiplier(this, source, target, 1.5);
+				modifier *= 1.5;
 				this.add('-message', 'Jet-streamed!');
 			}
 			if (['anchorshot', 'dragondarts'].includes(move.id)) {
-				modifier *= adaptiveCycle.adaptiveFieldMultiplier(this, source, target, 2);
+				modifier *= 2;
 				this.add('-message', 'From the depths!');
 			}
 			if (
@@ -3488,7 +3311,7 @@ const BattleFieldRules = [
 					'shadowbone',
 				].includes(move.id)
 			) {
-				modifier *= adaptiveCycle.adaptiveFieldMultiplier(this, source, target, 1.2);
+				modifier *= 1.2;
 				this.add('-message', 'The lightless abyss boosted the attack.');
 			}
 			if (
@@ -3505,7 +3328,7 @@ const BattleFieldRules = [
 					'menacingmoonrazemaelstrom',
 				].includes(move.id)
 			) {
-				modifier *= adaptiveCycle.adaptiveFieldMultiplier(this, source, target, 0.5);
+				modifier *= 0.5;
 				this.add('-message', 'The light disappeared in the dark...');
 			}
 			if (
@@ -3513,7 +3336,7 @@ const BattleFieldRules = [
 				!source.hasType('Water') &&
 				!source.hasAbilityOrPassive(['steelworker', 'schooling', 'swiftswim'])
 			) {
-				modifier *= adaptiveCycle.adaptiveFieldMultiplier(this, source, target, 0.33);
+				modifier *= 0.33;
 			}
 			return this.chainModify(modifier);
 		},
@@ -3607,20 +3430,20 @@ const BattleFieldRules = [
 			}
 			if (move.type === 'Electric') {
 				this.add('-message', 'The water super-conducted the attack!');
-				modifier *= adaptiveCycle.adaptiveFieldMultiplier(this, source, target, 2);
+				modifier *= 2;
 			}
 			if (move.id === 'anchorshot' || move.id === 'dragondarts') {
 				this.add('-message', 'From the depths!!');
-				modifier *= adaptiveCycle.adaptiveFieldMultiplier(this, source, target, 2);
+				modifier *= 2;
 			}
 			if (move.id === 'tripledive') {
-				modifier *= adaptiveCycle.adaptiveFieldMultiplier(this, source, target, 1.5);
+				modifier *= 1.5;
 			}
 			if (move.id === 'waterpulse') {
-				modifier *= adaptiveCycle.adaptiveFieldMultiplier(this, source, target, 1.5);
+				modifier *= 1.5;
 			}
 			if (move.type === 'Water') {
-				modifier *= adaptiveCycle.adaptiveFieldMultiplier(this, source, target, 1.5);
+				modifier *= 1.5;
 			}
 			if (
 				move.category === 'Physical' &&
@@ -3631,17 +3454,17 @@ const BattleFieldRules = [
 				!source.hasAbilityOrPassive('schooling') &&
 				!source.hasAbilityOrPassive('swiftswim')
 			) {
-				modifier *= adaptiveCycle.adaptiveFieldMultiplier(this, source, target, 0.5);
+				modifier *= 0.5;
 			}
 			if (source.hasAbilityOrPassive('propellertail') && move.priority > 0) {
-				modifier *= adaptiveCycle.adaptiveFieldMultiplier(this, source, target, 1.5);
+				modifier *= 1.5;
 			}
 			if (
 				change.includes(move.id) ||
 				(this.field.terrainState.terrainChanges?.get('sludgewave') === 1 &&
 					move.id === 'sludgewave')
 			) {
-				modifier *= adaptiveCycle.adaptiveFieldMultiplier(this, source, target, 1.3);
+				modifier *= 1.3;
 			}
 			return this.chainModify(modifier);
 		},
@@ -3689,7 +3512,7 @@ const BattleFieldRules = [
 			let modifier = 1;
 			if (move.id === 'etherealtempest') {
 				this.add('-message', 'The volcanic air strengthened the attack!');
-				modifier *= adaptiveCycle.adaptiveFieldMultiplier(this, source, target, 1.5);
+				modifier *= 1.5;
 			}
 			const caveMoves = [
 				'sandtomb',
@@ -3722,41 +3545,41 @@ const BattleFieldRules = [
 			const uberDragon = ['devastatingdrake', 'dracometeor', 'coreenforcer'];
 			if (source.isGrounded() && move.type === 'Fire') {
 				this.add('-message', 'The blaze amplified the attack!');
-				modifier *= adaptiveCycle.adaptiveFieldMultiplier(this, source, target, 1.5);
+				modifier *= 1.5;
 			}
 			if ((target.isGrounded() && move.type === 'Grass') || move.type === 'Ice') {
 				this.add('-message', 'The blaze softened the attack...');
-				modifier *= adaptiveCycle.adaptiveFieldMultiplier(this, source, target, 0.5);
+				modifier *= 0.5;
 			}
 			if (move.type === 'Water') {
 				this.add('-message', 'The attack evaporated!');
-				modifier *= adaptiveCycle.adaptiveFieldMultiplier(this, source, target, 0.75);
+				modifier *= 0.75;
 			}
 			if (['clearsmog', 'smog'].includes(move.id)) {
 				this.add('-message', 'The flames spread from the attack!');
-				modifier *= adaptiveCycle.adaptiveFieldMultiplier(this, source, target, 2);
+				modifier *= 2;
 			}
 			if (['rockslide', 'smackdown', 'thousandarrows'].includes(move.id)) {
 				this.add('-message', `${target.name} was knocked into the flames!`);
-				modifier *= adaptiveCycle.adaptiveFieldMultiplier(this, source, target, 1.5);
+				modifier *= 1.5;
 			}
 			if (move.id === 'infernalparade') {
 				this.add('-message', 'The flames spread from the attack!');
-				modifier *= adaptiveCycle.adaptiveFieldMultiplier(this, source, target, 1.5);
+				modifier *= 1.5;
 			}
 			if (
 				caveZMoves.includes(move.id) ||
 				(caveMoves.includes(move.id) &&
 					this.field.terrainState.terrainChanges?.get('caveterrain') === 1)
 			) {
-				modifier *= adaptiveCycle.adaptiveFieldMultiplier(this, source, target, 1.3);
+				modifier *= 1.3;
 			}
 			if (
 				dragonMove.includes(move.id) ||
 				(uberDragon.includes(move.id) &&
 					this.field.terrainState.terrainChanges?.get('dragonsdenterrain') === 1)
 			) {
-				modifier *= adaptiveCycle.adaptiveFieldMultiplier(this, source, target, 1.3);
+				modifier *= 1.3;
 			}
 			return this.chainModify(modifier);
 		},
@@ -3783,19 +3606,19 @@ const BattleFieldRules = [
 			const weak = ['bulldoze', 'earthquake', 'magnitude'];
 			if (boost.includes(move.id)) {
 				this.add('-message', 'The waste joined the attack!');
-				modifier *= adaptiveCycle.adaptiveFieldMultiplier(this, source, pokemon, 1.5);
+				modifier *= 1.5;
 			}
 			if (miniboost.includes(move.id)) {
 				this.add('-message', 'The waste did it for the vine!');
-				modifier *= adaptiveCycle.adaptiveFieldMultiplier(this, source, pokemon, 1.2);
+				modifier *= 1.2;
 			}
 			if (weak.includes(move.id)) {
 				this.add('-message', 'Wibble-wibble wobble-wobb...');
-				modifier *= adaptiveCycle.adaptiveFieldMultiplier(this, source, pokemon, 0.25);
+				modifier *= 0.25;
 			}
 			if (move.id === 'spitup') {
 				this.add('-message', 'BLEAAARGGGGH!');
-				modifier *= adaptiveCycle.adaptiveFieldMultiplier(this, source, pokemon, 2);
+				modifier *= 2;
 			}
 			return this.chainModify(modifier);
 		},
@@ -3844,52 +3667,47 @@ const BattleFieldRules = [
 				'hydrovortex',
 			];
 			if (move.id === 'tripledive') {
-				modifier *= adaptiveCycle.adaptiveFieldMultiplier(this, source, target, 1.5);
+				modifier *= 1.5;
 			}
 			if (move.type === 'Water') {
 				this.add('-message', 'The water strengthened the attack!');
-				modifier *= adaptiveCycle.adaptiveFieldMultiplier(this, source, target, 1.5);
+				modifier *= 1.5;
 			}
 			if (move.id === 'anchorshot' || move.id === 'dragondarts') {
 				this.add('-message', 'From the depths!!');
-				modifier *= adaptiveCycle.adaptiveFieldMultiplier(this, source, target, 2);
+				modifier *= 2;
 			}
 			if (strengthenedMoves.includes(move.id)) {
 				this.add('-message', 'The attack rode the current!');
-				modifier *= adaptiveCycle.adaptiveFieldMultiplier(this, source, target, 1.5);
+				modifier *= 1.5;
 			}
 			if (individualBoostedMoves.includes(move.id)) {
 				if (!strengthenedMoves.includes(move.id)) {
 					this.add('-message', 'The attack rode the current!');
 				}
-				modifier *= adaptiveCycle.adaptiveFieldMultiplier(this, source, target, 1.2);
+				modifier *= 1.2;
 			}
 			if (target.isGrounded() && move.type === 'Electric') {
 				this.add('-message', 'The water conducted the attack!');
-				modifier *= adaptiveCycle.adaptiveFieldMultiplier(this, source, target, 1.5);
+				modifier *= 1.5;
 			}
 			if (target.isGrounded() && move.type === 'Fire') {
 				this.add('-message', 'The water deluged the attack...');
-				modifier *= adaptiveCycle.adaptiveFieldMultiplier(this, source, target, 0.5);
+				modifier *= 0.5;
 			}
 			if (move.id === 'wavecrash') {
 				this.add('-message', 'The attack rode the current!');
-				modifier *= adaptiveCycle.adaptiveFieldMultiplier(this, source, target, 2);
+				modifier *= 2;
 			}
 			if (source.hasAbilityOrPassive('propellertail') && move.priority > 0) {
-				modifier *= adaptiveCycle.adaptiveFieldMultiplier(this, source, target, 1.5);
+				modifier *= 1.5;
 			}
 			if (
 				change.includes(move.id) ||
 				(this.field.terrainState.terrainChanges?.get('sludgewave') === 1 &&
 					move.id === 'sludgewave')
 			) {
-				modifier *= adaptiveCycle.adaptiveFieldMultiplier(
-					this,
-					source,
-					target,
-					5325 / 4096
-				);
+				modifier *= 5325 / 4096;
 			}
 			return this.chainModify(modifier);
 		},
@@ -3930,13 +3748,13 @@ const BattleFieldRules = [
 				attacker.canBenefitFromTerrain() &&
 				!attacker.isSemiInvulnerable()
 			) {
-				modifier *= adaptiveCycle.adaptiveFieldMultiplier(this, attacker, defender, 1.5);
+				modifier *= 1.5;
 			}
 			if (move.id === 'magnetbomb') {
-				modifier *= adaptiveCycle.adaptiveFieldMultiplier(this, attacker, defender, 2);
+				modifier *= 2;
 			}
 			if (electrified.includes(move.id)) {
-				modifier *= adaptiveCycle.adaptiveFieldMultiplier(this, attacker, defender, 1.5);
+				modifier *= 1.5;
 			}
 			return this.chainModify(modifier);
 		},
@@ -3990,18 +3808,18 @@ const BattleFieldRules = [
 			let modifier = 1;
 			if (weakenedMoves.includes(move.id)) {
 				this.debug('move weakened by grassy terrain');
-				modifier *= adaptiveCycle.adaptiveFieldMultiplier(this, attacker, defender, 0.5);
+				modifier *= 0.5;
 			}
 			if (move.type === 'Grass' && attacker.canBenefitFromTerrain()) {
 				this.debug('grassy terrain boost');
-				modifier *= adaptiveCycle.adaptiveFieldMultiplier(this, attacker, defender, 1.5);
+				modifier *= 1.5;
 			}
 			if (move.type === 'Fire' && defender.isGrounded()) {
 				this.debug('grassy terrain boost');
-				modifier *= adaptiveCycle.adaptiveFieldMultiplier(this, attacker, defender, 1.5);
+				modifier *= 1.5;
 			}
 			if (windyMoves.includes(move.id)) {
-				modifier *= adaptiveCycle.adaptiveFieldMultiplier(this, attacker, defender, 1.5);
+				modifier *= 1.5;
 				this.add('-message', 'The wind picked up strength from the field!');
 			}
 			if (
@@ -4010,22 +3828,17 @@ const BattleFieldRules = [
 					!this.field.pseudoWeather['watersport']) ||
 				(move.isMax && move.type === 'Fire')
 			) {
-				modifier *= adaptiveCycle.adaptiveFieldMultiplier(this, attacker, defender, 1.3);
+				modifier *= 1.3;
 			}
 			if (move.id === 'sludgewave' || move.id === 'aciddownpour') {
-				modifier *= adaptiveCycle.adaptiveFieldMultiplier(this, attacker, defender, 1.3);
+				modifier *= 1.3;
 			}
 			if (move.id === 'muddywater' || move.id === 'surf') {
 				const marshCounter = move.id === 'muddywater' ? 2 : 1;
 				const currentCounter =
 					this.field.terrainState.terrainChanges?.get('swampterrain') ?? 0;
 				if (currentCounter + marshCounter >= 3) {
-					modifier *= adaptiveCycle.adaptiveFieldMultiplier(
-						this,
-						attacker,
-						defender,
-						1.3
-					);
+					modifier *= 1.3;
 				}
 			}
 			return this.chainModify(modifier);
@@ -4077,30 +3890,30 @@ const BattleFieldRules = [
 			if (move.type === 'Dragon') {
 				this.debug('misty terrain weaken');
 				this.add('-message', 'The draconic energy was leeched by the terrain!');
-				modifier *= adaptiveCycle.adaptiveFieldMultiplier(this, attacker, defender, 0.5);
+				modifier *= 0.5;
 			}
 			if (move.type === 'Fairy') {
 				this.add('-message', 'The mist buoyed the fairy type move!');
-				modifier *= adaptiveCycle.adaptiveFieldMultiplier(this, attacker, defender, 1.5);
+				modifier *= 1.5;
 			}
 			if (weakMoves.includes(move.id)) {
-				modifier *= adaptiveCycle.adaptiveFieldMultiplier(this, attacker, defender, 0.5);
+				modifier *= 0.5;
 			}
 			if (strMoves.includes(move.id)) {
-				modifier *= adaptiveCycle.adaptiveFieldMultiplier(this, attacker, defender, 1.5);
+				modifier *= 1.5;
 			}
 			if (move.id === 'mistyexplosion') {
-				modifier *= adaptiveCycle.adaptiveFieldMultiplier(this, attacker, defender, 2);
+				modifier *= 2;
 			}
 			if (
 				(corrosiveMoves.includes(move.id) &&
 					this.field.terrainState.terrainChanges?.get('corrosivemistterrain') === 1) ||
 				move.id === 'aciddownpour'
 			) {
-				modifier *= adaptiveCycle.adaptiveFieldMultiplier(this, attacker, defender, 1.3);
+				modifier *= 1.3;
 			}
 			if (windyMoves.includes(move.id)) {
-				modifier *= adaptiveCycle.adaptiveFieldMultiplier(this, attacker, defender, 1.3);
+				modifier *= 1.3;
 			}
 			return this.chainModify(modifier);
 		},
@@ -4135,11 +3948,11 @@ const BattleFieldRules = [
 				!attacker.isSemiInvulnerable()
 			) {
 				this.debug('psychic terrain boost');
-				modifier *= adaptiveCycle.adaptiveFieldMultiplier(this, attacker, defender, 1.5);
+				modifier *= 1.5;
 			}
 			if (strengthenedMoves.includes(move.id)) {
 				this.debug('psychic terrain boost');
-				modifier *= adaptiveCycle.adaptiveFieldMultiplier(this, attacker, defender, 1.5);
+				modifier *= 1.5;
 			}
 			return this.chainModify(modifier);
 		},
@@ -4190,9 +4003,6 @@ const BattleFieldMoveRules = {
 	},
 	acrobatics: {
 		basePowerCallback(pokemon, target, move) {
-			if (pokemon.item && adaptiveCycle.adaptiveEnvironment(target, 'fields')) {
-				return move.basePower;
-			}
 			if (!pokemon.item || this.field.isTerrain('bigtopterrain')) {
 				this.debug('BP doubled for no item');
 				return move.basePower * 2;
@@ -4257,12 +4067,6 @@ const BattleFieldMoveRules = {
 	},
 	barbbarrage: {
 		onBasePower(basePower, pokemon, target) {
-			if (
-				adaptiveCycle.adaptiveEnvironment(target, 'fields') &&
-				!(target.status || target.hasAbilityOrPassive('comatose'))
-			) {
-				return;
-			}
 			if (
 				target.status ||
 				target.hasAbilityOrPassive('comatose') ||
@@ -4641,12 +4445,6 @@ const BattleFieldMoveRules = {
 			}
 		},
 		onBasePower(basePower, source, target) {
-			if (
-				adaptiveCycle.adaptiveEnvironment(target, 'fields') &&
-				!this.field.isAura('psychicterrain')
-			) {
-				return;
-			}
 			if (this.field.isTerrainOrAura('psychicterrain') && source.canBenefitFromTerrain()) {
 				this.debug('terrain buff');
 				return this.chainModify(1.5);
@@ -4677,9 +4475,6 @@ const BattleFieldMoveRules = {
 	},
 	firepledge: {
 		onBasePower(basePower, source, target) {
-			if (adaptiveCycle.adaptiveEnvironment(target, 'fields')) {
-				return;
-			}
 			if (
 				this.field.terrainState.terrainChanges?.get('waterpledge') === 1 ||
 				this.field.terrainState.terrainChanges?.get('grasspledge') === 1
@@ -4741,9 +4536,6 @@ const BattleFieldMoveRules = {
 	},
 	grasspledge: {
 		onBasePower(basePower, source, target) {
-			if (adaptiveCycle.adaptiveEnvironment(target, 'fields')) {
-				return;
-			}
 			if (
 				this.field.terrainState.terrainChanges?.get('waterpledge') === 1 ||
 				this.field.terrainState.terrainChanges?.get('firepledge') === 1
@@ -4885,13 +4677,6 @@ const BattleFieldMoveRules = {
 			if (this.field.isTerrain('skyterrain')) {
 				move.accuracy = true;
 			}
-			if (
-				typeof move.accuracy === 'number' &&
-				move.accuracy < 70 &&
-				adaptiveCycle.adaptiveEnvironment(pokemon, 'weather')
-			) {
-				move.accuracy = 70;
-			}
 		},
 		base: {secondaries: [{chance: 30, volatileStatus: 'confusion'}], critRatio: 1},
 		uncertain: false,
@@ -4916,14 +4701,6 @@ const BattleFieldMoveRules = {
 	},
 	infernalparade: {
 		basePowerCallback(pokemon, target, move) {
-			if (
-				adaptiveCycle.adaptiveEnvironment(target, 'fields') &&
-				!target.status &&
-				!target.hasAbilityOrPassive('comatose') &&
-				!pokemon.hasAbility('sinisterblaze')
-			) {
-				return move.basePower;
-			}
 			if (
 				target.status ||
 				target.hasAbilityOrPassive('comatose') ||
@@ -4959,9 +4736,6 @@ const BattleFieldMoveRules = {
 	},
 	irontail: {
 		onBasePower(basePower, source, target) {
-			if (adaptiveCycle.adaptiveEnvironment(target, 'fields')) {
-				return;
-			}
 			if (this.field.isTerrain('electricterrain')) {
 				return this.chainModify(1.5);
 			}
@@ -5031,9 +4805,6 @@ const BattleFieldMoveRules = {
 	},
 	lightthatburnsthesky: {
 		onBasePower(basePower, source, target) {
-			if (adaptiveCycle.adaptiveEnvironment(target, 'fields')) {
-				return;
-			}
 			if (
 				this.field.isTerrain('holyterrain') ||
 				this.field.isTerrain('starlightarenaterrain')
@@ -5104,12 +4875,6 @@ const BattleFieldMoveRules = {
 	},
 	mistyexplosion: {
 		onBasePower(basePower, source, target) {
-			if (
-				adaptiveCycle.adaptiveEnvironment(target, 'fields') &&
-				!this.field.isAura('mistyterrain')
-			) {
-				return;
-			}
 			if (
 				(this.field.isTerrain(['mistyterrain', 'corrosivemistterrain']) ||
 					this.field.isAura('mistyterrain')) &&
@@ -5287,9 +5052,6 @@ const BattleFieldMoveRules = {
 	},
 	powertrip: {
 		basePowerCallback(pokemon, target, move) {
-			if (adaptiveCycle.adaptiveEnvironment(target, 'fields')) {
-				return move.basePower + 20 * pokemon.positiveBoosts();
-			}
 			let modifier = 1;
 			if (this.field.isTerrain('coldeclipseterrain')) {
 				modifier = 2;
@@ -5303,12 +5065,6 @@ const BattleFieldMoveRules = {
 	},
 	psyblade: {
 		onBasePower(basePower, source, target) {
-			if (
-				adaptiveCycle.adaptiveEnvironment(target, 'fields') &&
-				!this.field.isAura('electricterrain')
-			) {
-				return;
-			}
 			if (this.field.isTerrainOrAura('electricterrain')) {
 				this.debug('psyblade electric terrain boost');
 				return this.chainModify(1.5);
@@ -5365,12 +5121,6 @@ const BattleFieldMoveRules = {
 	},
 	risingvoltage: {
 		basePowerCallback(source, target, move) {
-			if (
-				adaptiveCycle.adaptiveEnvironment(target, 'fields') &&
-				!this.field.isAura('electricterrain')
-			) {
-				return move.basePower;
-			}
 			if (this.field.isTerrainOrAura('electricterrain') && target.isGrounded()) {
 				if (!source.isAlly(target)) {
 					this.hint(`${move.name}'s BP doubled on grounded target.`);
@@ -5935,9 +5685,6 @@ const BattleFieldMoveRules = {
 	},
 	tectonicrage: {
 		onBasePower(basePower, source, target) {
-			if (adaptiveCycle.adaptiveEnvironment(target, 'fields')) {
-				return;
-			}
 			if (this.field.isTerrain('electricterrain')) {
 				return this.chainModify(5325 / 4096);
 			}
@@ -6049,9 +5796,6 @@ const BattleFieldMoveRules = {
 			move.type = newType !== void 0 ? newType : 'Normal';
 		},
 		onBasePower(basePower, source, target) {
-			if (adaptiveCycle.adaptiveEnvironment(target, 'fields')) {
-				return;
-			}
 			if (
 				!this.field.getAura() &&
 				this.field.isTerrain([
@@ -6094,13 +5838,6 @@ const BattleFieldMoveRules = {
 			) {
 				move.accuracy = true;
 			}
-			if (
-				typeof move.accuracy === 'number' &&
-				move.accuracy < 70 &&
-				adaptiveCycle.adaptiveEnvironment(pokemon, 'weather')
-			) {
-				move.accuracy = 70;
-			}
 		},
 		base: {secondaries: [{chance: 30, status: 'par'}], critRatio: 1},
 		uncertain: false,
@@ -6125,12 +5862,6 @@ const BattleFieldMoveRules = {
 	},
 	venoshock: {
 		onBasePower(basePower, pokemon, target) {
-			if (
-				adaptiveCycle.adaptiveEnvironment(target, 'fields') &&
-				!['psn', 'tox'].includes(target.status)
-			) {
-				return;
-			}
 			if (
 				target.status === 'psn' ||
 				target.status === 'tox' ||
@@ -6171,9 +5902,6 @@ const BattleFieldMoveRules = {
 	},
 	waterpledge: {
 		onBasePower(basePower, source, target) {
-			if (adaptiveCycle.adaptiveEnvironment(target, 'fields')) {
-				return;
-			}
 			if (
 				this.field.terrainState.terrainChanges?.get('grasspledge') === 1 ||
 				this.field.terrainState.terrainChanges?.get('firepledge') === 1
@@ -6291,9 +6019,6 @@ const BattleFieldMoveRules = {
 	},
 	steelystrike: {
 		onBasePower(basePower, source, target) {
-			if (adaptiveCycle.adaptiveEnvironment(target, 'fields')) {
-				return;
-			}
 			if (this.field.isTerrain('fairytaleterrain')) {
 				this.add('-message', 'The blade cuts true!');
 				return this.chainModify(1.5);
@@ -6309,9 +6034,6 @@ const BattleFieldMoveRules = {
 			}
 		},
 		onBasePower(basePower, source, target) {
-			if (adaptiveCycle.adaptiveEnvironment(target, 'fields')) {
-				return;
-			}
 			if (this.field.isTerrain('forestterrain')) {
 				return this.chainModify(1.5);
 			}
@@ -6434,9 +6156,7 @@ const BattleFieldMoveRules = {
 		},
 		onBasePower(bp, source, target) {
 			if (this.field.isTerrain('desertterrain')) {
-				return this.chainModify(
-					adaptiveCycle.adaptiveFieldMultiplier(this, source, target, 1.5)
-				);
+				return this.chainModify(1.5);
 			}
 		},
 		base: {critRatio: 1},
@@ -6523,9 +6243,7 @@ const BattleFieldMoveRules = {
 		},
 		onBasePower(bp, source, target) {
 			if (this.field.isTerrain('corrosiveterrain')) {
-				return this.chainModify(
-					adaptiveCycle.adaptiveFieldMultiplier(this, source, target, 1.5)
-				);
+				return this.chainModify(1.5);
 			}
 		},
 		base: {volatileStatus: 'corrosivestrike', critRatio: 1},
@@ -6694,9 +6412,7 @@ const BattleFieldMoveRules = {
 		},
 		onBasePower(bp, source, target) {
 			if (this.field.isTerrainOrAura('rainbowterrain')) {
-				return this.chainModify(
-					adaptiveCycle.adaptiveFieldMultiplier(this, source, target, 1.5)
-				);
+				return this.chainModify(1.5);
 			}
 		},
 		base: {critRatio: 1},
@@ -6716,9 +6432,7 @@ const BattleFieldMoveRules = {
 	chistrike: {
 		onBasePower(bp, source, target) {
 			if (this.field.isTerrain('ashenbeachterrain')) {
-				return this.chainModify(
-					adaptiveCycle.adaptiveFieldMultiplier(this, source, target, 1.3)
-				);
+				return this.chainModify(1.3);
 			}
 		},
 		base: {critRatio: 1},
@@ -6805,9 +6519,7 @@ const BattleFieldMoveRules = {
 		},
 		onBasePower(bp, source, target) {
 			if (this.field.isTerrain('wastelandterrain')) {
-				return this.chainModify(
-					adaptiveCycle.adaptiveFieldMultiplier(this, source, target, 1.5)
-				);
+				return this.chainModify(1.5);
 			}
 		},
 		base: {secondaries: [{chance: 30}], critRatio: 1},
@@ -7067,9 +6779,7 @@ const BattleFieldMoveRules = {
 		},
 		onBasePower(bp, source, target) {
 			if (this.field.isTerrain('darkcrystalcavernterrain')) {
-				return this.chainModify(
-					adaptiveCycle.adaptiveFieldMultiplier(this, source, target, 1.5)
-				);
+				return this.chainModify(1.5);
 			}
 		},
 		base: {critRatio: 1},
@@ -7320,9 +7030,7 @@ const BattleFieldMoveRules = {
 		},
 		onBasePower(basePower, source, target) {
 			if (this.field.isTerrain('glitchterrain')) {
-				return this.chainModify(
-					adaptiveCycle.adaptiveFieldMultiplier(this, source, target, 1.3)
-				);
+				return this.chainModify(1.3);
 			}
 		},
 		base: {critRatio: 1},
@@ -8439,9 +8147,6 @@ const BattleFieldMoveRules = {
 			}
 		},
 		onBasePower(basePower, source, target) {
-			if (adaptiveCycle.adaptiveEnvironment(target, 'fields')) {
-				return;
-			}
 			if (this.field.isTerrain('electricterrain')) {
 				return this.chainModify(1.5);
 			}
@@ -8455,14 +8160,6 @@ const BattleFieldMoveRules = {
 	},
 	lanternwake: {
 		basePowerCallback(pokemon, target, move) {
-			if (
-				adaptiveCycle.adaptiveEnvironment(target, 'fields') &&
-				!target.status &&
-				!target.hasAbilityOrPassive('comatose') &&
-				!pokemon.hasAbility('sinisterblaze')
-			) {
-				return move.basePower;
-			}
 			if (
 				target.status ||
 				target.hasAbilityOrPassive('comatose') ||
@@ -8557,9 +8254,7 @@ const BattleFieldMoveRules = {
 		},
 		onBasePower(bp, source, target) {
 			if (this.field.isTerrain('ashenbeachterrain')) {
-				return this.chainModify(
-					adaptiveCycle.adaptiveFieldMultiplier(this, source, target, 1.3)
-				);
+				return this.chainModify(1.3);
 			}
 		},
 		base: {critRatio: 1},
@@ -8951,9 +8646,6 @@ const BattleAuraRules = {
 };
 const BattleAuraMethods = {
 	baseAuraTypeBoost(move, source, target) {
-		if (adaptiveCycle.adaptiveEnvironment(target, 'fields')) {
-			return 1;
-		}
 		const type = move.type;
 		if (
 			type === 'Ice' &&
@@ -9067,7 +8759,7 @@ const BattleAuraMethods = {
 		) {
 			multiplier = 1;
 		}
-		if (this.isAura('frozenaura') && !adaptiveCycle.adaptiveEnvironment(target, 'fields')) {
+		if (this.isAura('frozenaura')) {
 			let shared = 1;
 			if (
 				['icyterrain', 'snowymountainterrain', 'coldeclipseterrain'].includes(
@@ -9133,9 +8825,8 @@ const BattleAuraMethods = {
 				continue;
 			}
 			if (this.isAura('riftaura') && type === 'Fairy') {
-				const basePenalty = adaptiveCycle.adaptiveEnvironment(source, 'fields')
-					? 1
-					: this.terrain === 'rifteclipseterrain'
+				const basePenalty =
+					this.terrain === 'rifteclipseterrain'
 						? 0.5
 						: this.terrain === 'infernaleclipseterrain' && move.id !== 'spiritbreak'
 							? 0.5

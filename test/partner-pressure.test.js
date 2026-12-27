@@ -7,6 +7,39 @@ const sprite = new Function('$', 'window', fs.readFileSync('play.pokemonshowdown
 const dex = require('./helpers/isolated-dex.cjs')().Dex;
 
 describe('Partner Pressure previews and badges', () => {
+	it('previews passive Bug Buzz and the selected Scorpion path', () => {
+		for (const ability of ['Recharge Relay', 'Speed Boost', 'Analytic']) {
+			const preview = dex.getMegaMovePreview('Bug Buzz', {species: 'Vikavolt', ability});
+			assert.equal(preview.move.name, 'Resonance Cannon');
+			assert.equal(preview.move.basePower, 105);
+			assert(preview.move.flags.sound);
+		}
+		for (const id of ['scolipedemega', 'scolipedemegaazzy']) {
+			const form = dex.species.get(id);
+			assert.equal(dex.getFormAbility(form, 'Speed Boost'), 'Venom Bastion');
+			assert.equal(dex.getFormAbility(form, 'Barbed Charge'), 'Venom Bastion');
+			assert.equal(dex.getFormAbility(form, 'Crimson Scorpion'), 'Crimson Bastion');
+			assert(!dex.getStanceMoveRoute(id, 'Venom Bastion'));
+			assert.equal(dex.getStanceMoveRoute(id, 'Crimson Bastion').move, 'hellssnipe');
+		}
+	});
+	it('shows the revised support kits and the Unova Zen Mode category', () => {
+		assert.deepEqual(Array.from(dex.species.get('charjabug').passives), ['powercell']);
+		assert.equal(dex.species.get('vikavolt').abilities.H, 'Analytic');
+		assert.equal(dex.species.get('darmanitangalar').abilities[1], 'Ice Body');
+		assert.match(dex.abilities.get('hovercannon').desc, /Bug and Electric/);
+		assert.match(dex.abilities.get('emptylibrary').desc, /your ally or solo user/);
+		assert.match(dex.abilities.get('tomeofavarice').desc, /once per entry/);
+		for (const [species, ability, move, category] of [
+			['Darmanitan', 'Zen Mode', 'psychic', 'Physical'],
+			['Darmanitan-Zen', 'Zen Mode', 'firepunch', 'Special'],
+			['Darmanitan', 'Sheer Force', 'psychic', 'Special'],
+			['Darmanitan-Galar', 'Zen Mode', 'fireblast', 'Special'],
+		]) {
+			assert.equal(dex.getTeambuilderMoveCategory(dex.moves.get(move), {species, ability}), category);
+		}
+	});
+
 	it('shows the shared clock and both signature moves', () => {
 		for (const [id, text] of [['clockone', '1/3'], ['clocktwo', '2/3'], ['clockready', 'Ready'], ['clockstopped', 'Stopped']]) {
 			const tag = sprite.getEffectTag(id, {volatiles: {[id]: [id]}});
@@ -47,8 +80,9 @@ describe('Partner Pressure previews and badges', () => {
 			assert.match(tag(), /At 2 or more, take 15% less.*Limitless charges and shields add 1 curse/);
 			assert.doesNotMatch(dex.abilities.get('cursedcollection').desc, /shared healing/);
 			assert.doesNotMatch(dex.abilities.get('cursedcollection').desc, /first curse in each cycle/i);
-			data.cap = '3';
-			assert.match(tag(), /Uzumaki.*Night Parade/);
+			data.count = '4';
+			assert.match(tag(), /Uzumaki.*145 BP/);
+			assert.doesNotMatch(tag(), /Night Parade/);
 			data.joint = '1';
 			assert.match(tag(), /Unbound.*165 BP.*drains 25%.*restores Infinity/);
 			Object.assign(data, {kind: 'infinity', shield: '1'});
@@ -218,12 +252,14 @@ describe('Partner Pressure previews and badges', () => {
 	});
 	it('combines guard, knowledge and progression into one accessible family meter', () => {
 		const mon = {ability: 'Tome of Avarice', getSpecies: () => ({id: 'sableyemega'}),
-			volatiles: {paradiseguard: [], forbiddenknowledgeready: []}};
+			volatiles: {paradiseguard: [], revisiontoll: []}};
 		for (const [i, key] of ['revisionone', 'revisiontwo', 'revisionthree', 'revisionfour', 'perfectoutcome'].entries()) {
 			mon.volatiles[key] = [];
 			const tag = Object.keys(mon.volatiles).map(id => sprite.getEffectTag(id, mon)).join('');
 			assert.equal(tag.match(/<button/g).length, 1);
-			assert(tag.includes((i + 1) + '/5'));
+			assert(tag.includes(i === 4 ? 'Perfect Outcome' : (i + 1) + '/5'));
+			assert.match(tag, /PP\+1/);
+			assert.match(tag, /Does not stack with Pressure/);
 			assert.match(tag, /Guarded.*20%.*drains 2 PP/);
 			assert.doesNotMatch(tag, /Heal 1\/16 each turn|30% power|heals 1\/4 HP/);
 			if (i >= 2) assert.match(tag, /block opposing stat drops/);
@@ -311,12 +347,14 @@ describe('Partner Pressure previews and badges', () => {
 		}
 		assert.match(dex.abilities.get('corrosiveburn').desc, /Fever Pressure/);
 	});
-	it('publishes Razor Plume and the new Special Event choices with their full effects', () => {
+	it('publishes Razor Plume and the updated roster choices with their full effects', () => {
+		assert.match(dex.abilities.get('mutableflesh').desc, /1\/4.*half damage/);
+		assert.equal(dex.species.get('zoroark').abilities.H, 'Shadow Retainer');
 		assert.match(dex.abilities.get('goldentalons').desc, /Razor Plume Pressure.*Spikes/);
 		for (const [ability, users, effect] of [
 			['Memory Feast', ['guzzlord'], /disable.*1\/5/i],
 			['Shared Anguish', ['annihilape', 'wobbuffet'], /40%.*1\/8/],
-			['Mutable Flesh', ['zoroark'], /1\/4.*half damage/],
+			['Blackened Resolve', ['zoroark'], /Black Star/i],
 		]) {
 			for (const user of users) assert.equal(dex.species.get(user).abilities[{guzzlord: '0', annihilape: '0', wobbuffet: 'H', zoroark: '1'}[user]], ability);
 			assert.match(dex.abilities.get(ability).desc, effect);
@@ -383,6 +421,10 @@ describe('Partner Pressure previews and badges', () => {
 		['Electivire', 'Dynamo Heart', 'Thunder Punch', 'voltagefist', 80],
 		['Wigglytuff', 'Perfect Idol', 'Alluring Voice', 'starlitlie', 90],
 		['Altaria', 'Perfect Idol', 'Alluring Voice', 'starlitlie', 90],
+		...['Primarina', 'Meowstic-F', 'Indeedee-F', 'Bellossom', 'Oricorio', 'Oricorio-Pom-Pom', "Oricorio-Pa'u", 'Oricorio-Sensu']
+			.map(species => [species, "Idol's Legacy", 'Dazzling Gleam', 'risingstar', 85]),
+		...['Slowking', 'Meowstic', 'Indeedee', 'Inteleon', 'Zoroark']
+			.map(species => [species, 'Blackened Resolve', 'Psychic', 'deadreckoning', 90]),
 		['Spidops', 'Endless Pursuit', 'Counter', 'returntozero', 0],
 		['Spidops', 'Shadow Retainer', 'U-turn', 'shadowpassage', 80],
 		['Pyukumuku', 'Endless Pursuit', 'Counter', 'returntozero', 0],
@@ -485,5 +527,22 @@ describe('Partner Pressure previews and badges', () => {
 		} finally {
 			battle.destroy();
 		}
+	});
+});
+
+describe('Hollow Purple attack buttons', () => {
+	const source = fs.readFileSync('play.pokemonshowdown.com/js/client-battle.js', 'utf8');
+	const start = source.indexOf("var moveOrigin = '';");
+	const end = source.indexOf("if (move.id === 'naturepower')", start);
+	const marker = new Function('previewPokemon', 'move', 'moveData', 'currentlyDynamaxed',
+		source.slice(start, end) + 'return moveOrigin;');
+	it('shows the shared finisher on selectable attacks only', () => {
+		const p = {volatiles: {technique: ['technique', {kind: 'infinity', joint: '1'}]}};
+		const move = {category: 'Physical'};
+		assert.match(marker(p, move, {}, false), /Hollow Purple/);
+		assert.equal(marker(p, {category: 'Status'}, {}, false), '');
+		assert.equal(marker(p, move, {disabled: true}, false), '');
+		p.volatiles.technique[1].joint = '0';
+		assert.equal(marker(p, move, {}, false), '');
 	});
 });

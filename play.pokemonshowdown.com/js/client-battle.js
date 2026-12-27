@@ -833,6 +833,11 @@
 					if (name.substr(0, 12) === 'Hidden Power') name = 'Hidden Power';
 					var moveType = this.tooltips.getMoveType(move, typeValueTracker)[0];
 					var moveOrigin = '';
+					var technique = typeof previewPokemon !== 'undefined' && previewPokemon && previewPokemon.volatiles && previewPokemon.volatiles.technique;
+					if (technique && technique[1] && technique[1].kind === 'infinity' && technique[1].joint === '1' &&
+						move.category !== 'Status' && !currentlyDynamaxed && !moveData.disabled) {
+						moveOrigin = '<small class="technique-origin" title="1.75× power, bypasses Substitute and breaks screens">Hollow Purple</small>';
+					}
 					if (move.id === 'naturepower') {
 						var calledMove = BattleTooltips.getNaturePowerMove(this.battle);
 						name = BattleLog.escapeHTML(calledMove.name);
@@ -1946,13 +1951,23 @@ BattleRoom.prototype.showPassives = function (pos) {
 		});
 		var sideHTML = sides.map(function (side) {
 			var conditions = side.sideConditions || {}, ids = Object.keys(conditions);
-			var priority = ['reflect', 'lightscreen', 'auroraveil', 'tailwind', 'arenitewall', 'atlantiswall'];
+			var priority = ['whitestar', 'blackstar', 'reflect', 'lightscreen', 'auroraveil', 'tailwind', 'arenitewall', 'atlantiswall'];
 			ids.sort(function (a, b) {return (priority.includes(a) ? priority.indexOf(a) : 100) - (priority.includes(b) ? priority.indexOf(b) : 100);});
 			if (ids.length) hasSideEffects = true;
 			var label = this.side ? side.sideid === this.side ? 'Your side' : sides.length === 2 ? 'Opponent' : side.name || side.sideid : side.name || (side.isFar ? 'Far side' : 'Near side');
 			var chips = ids.map(function (id) {
 				var state = conditions[id], name = state[0] + (state[1] > 1 ? ' ×' + state[1] : '');
-				return chip('side', name, duration(battle, state[2], state[3], false), '', id);
+				var timer = duration(battle, state[2], state[3], false);
+				if (id === 'whitestar' || id === 'blackstar') {
+					var creator = side.starSources && side.starSources[id];
+					var hint = (id === 'whitestar' ? 'Next attack against a family member deals 25% less damage.' :
+						'Next attack by a family member gains 25% power.') +
+						(creator ? ' Created by ' + creator + '.' : '') + ' A different member heals ⅛ HP on use.';
+					return '<span class="battle-layer side-layer star-layer" data-effect="' + id + '" title="' + escape(hint) + '">' +
+						'<b>' + escape(name) + '</b><span class="effect-turns">' + escape(timer) +
+						'</span><span class="star-help">' + escape(hint) + '</span></span>';
+				}
+				return chip('side', name, timer, '', id);
 			}).join('');
 			return '<div class="battle-effects-side" data-side="' + escape(side.sideid) + '"><strong>' + escape(label) + '</strong><div class="battle-effects-list">' + (chips || '<span class="battle-effects-empty">None</span>') + '</div></div>';
 		}, this).join('');
@@ -1980,7 +1995,8 @@ BattleRoom.prototype.showPassives = function (pos) {
 		var roomPriority = {trickroom: 2, wonderroom: 1};
 		function priority(element) {return $(element).hasClass('field-layer') ? 3 : roomPriority[$(element).attr('data-effect')] || 0;}
 		shared.sort(function (a, b) {return priority(b) - priority(a);});
-		var visible = shared.slice(0, 3), extra = shared.length - visible.length;
+		var stars = holder.find('.battle-effects-side .star-layer');
+		var visible = shared.slice(0, stars.length ? (stars.length > 2 ? 1 : 2) : 3), extra = shared.length - visible.length;
 		visible.sort(function (a, b) {return shared.indexOf(a) - shared.indexOf(b);});
 		var entries = visible.map(function (element) {
 			var node = $(element), name = node.find('b').text(), time = node.find('.effect-turns').text();
@@ -1990,6 +2006,19 @@ BattleRoom.prototype.showPassives = function (pos) {
 			var action = node.hasClass('field-layer') ? 'name="toggleFieldPreview" value="' + escape(node.val()) + '" aria-expanded="' + node.attr('aria-expanded') + '"' : 'name="showBattleEffectsDetails"';
 			return '<button type="button" ' + action + ' data-effect="' + escape(node.attr('data-effect')) + '" class="compact-effect-line" title="' + escape(title) + '" aria-label="' + escape(title) + '"><span>' + escape(name) + '</span>' + (compactTime ? '<small>' + escape(compactTime) + '</small>' : '') + (wonder ? '<em>Def ↔ SpD</em>' : '') + '</button>';
 		}).join('');
+		if (stars.length) {
+			entries += '<div class="compact-star-row">' + stars.map(function () {
+				var node = $(this), label = node.closest('.battle-effects-side').children('strong').first().text();
+				var isWhite = node.attr('data-effect') === 'whitestar';
+				var timer = node.find('.effect-turns').text();
+				var title = label + ' · ' + node.find('b').text() + ' · ' + timer + '. ' + node.attr('title');
+				return '<button type="button" name="showBattleEffectsDetails" class="compact-star" data-effect="' +
+					(isWhite ? 'whitestar' : 'blackstar') + '" aria-label="' + escape(title) + '" title="' + escape(title) + '">' +
+					escape(label === 'Your side' ? 'You' : label === 'Opponent' ? 'Foe' : node.closest('.battle-effects-side').attr('data-side')) + ' ' + (isWhite ? '☆' : '★') +
+					' ' + escape(timer.replace(/ turns?$/, '')) + '</button>';
+			}).get().join('') + '</div>';
+		}
+		sideEffects = sideEffects.filter(function (element) {return !$(element).hasClass('star-layer');});
 		if (sideEffects.length || extra) {
 			var titles = holder.find('.battle-layer').map(function () {var node = $(this), side = node.closest('.battle-effects-side').children('strong').first().text(); return (side ? side + ': ' : '') + node.find('b').text() + ', ' + node.find('.effect-turns').text();}).get().join('; ');
 			entries += '<button type="button" name="showBattleEffectsDetails" class="compact-effect-more" title="' + escape(titles) + '" aria-label="Show all public effects and side conditions: ' + escape(titles) + '">' + (extra ? 'More effects' : 'Side effects') + ' (' + (extra + sideEffects.length) + ')</button>';

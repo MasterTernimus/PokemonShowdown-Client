@@ -24,19 +24,31 @@ describe('Adaptive Cycle client', () => {
   assert(!text.includes('Tackle')); assert(text.includes('1/2')); assert(text.includes('2/3'));
   assert(!text.includes('<script>')); assert(text.includes('&lt;script&gt;'));
  });
+ it('shows the two remembered types and each foe separately without legacy effects', () => {
+  const current = {version: 2, active: true, activeTypes: ['Fire', 'Ice'], opponents: {
+   1: {label:'p2a: Mew', points:2}, 2: {label:'p2b: <Mewtwo>', points:3}
+  }};
+  battle = new Battle({debug:true, log:['|init|battle','|gen|9','|gametype|singles',
+   '|switch|p1a: Kecleon|Kecleon, L100|100/100','|-adaptation|p1a: Kecleon|' + JSON.stringify(current)]});
+  battle.seekTurn(Infinity);
+  const text = new BattleTooltips(battle).renderAdaptation(battle.p1.active[0].adaptation);
+  assert(text.includes('25% less damage from Fire and Ice'));
+  assert(text.includes('2/3') && text.includes('Ready') && text.includes('20% more'));
+  assert(!text.includes('<Mewtwo>') && !text.includes('4×'));
+ });
  it('offers Adaptive Cycle in its selected slots and Recover for both Stunfisks', () => {
   for (const id of ['kecleon', 'stunfisk', 'stunfiskgalar']) {
    assert.equal(Dex.species.get(id).abilities[id === 'kecleon' ? '1' : id === 'stunfisk' ? '0' : 'H'], 'Adaptive Cycle');
-   assert(Dex.abilities.get('adaptivecycle').desc.includes('Cannot be suppressed'));
+   assert(Dex.abilities.get('adaptivecycle').desc.includes('25% less damage'));
   }
   for (const id of ['stunfisk', 'stunfiskgalar']) assert(require('../play.pokemonshowdown.com/data/teambuilder-tables').BattleTeambuilderTable.learnsets[id].recover);
  });
- it('keeps Adaptive Cycle effective under Gas and removes only learned field Speed penalties', () => {
+ it('honours Gas and only applies old field adaptation to legacy replays', () => {
   battle = new Battle({debug: true, log: ['|init|battle', '|gen|9', '|gametype|singles',
    '|switch|p1a: Kecleon|Kecleon, L100|100/100', '|switch|p2a: Mew|Mew, L100|100/100',
    '|-ability|p1a: Kecleon|Adaptive Cycle', '|-ability|p2a: Mew|Neutralizing Gas']});
   battle.seekTurn(Infinity); const p = battle.p1.active[0];
-  assert.equal(p.effectiveAbility(), 'Adaptive Cycle');
+  assert.equal(p.effectiveAbility(), '');
   const own = {speciesForme: 'Kecleon', ability: 'Adaptive Cycle', item: '', level: 100, hp: 100, maxhp: 100,
    stats: {atk: 100, def: 100, spa: 100, spd: 100, spe: 100}};
   battle.pseudoWeather = [['Underwater Terrain', 0, 0]];

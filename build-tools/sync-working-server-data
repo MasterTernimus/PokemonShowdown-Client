@@ -145,7 +145,7 @@ snapshot.stoneMoveRoutes = [
 block('STONE MOVE ROUTES', 'const Dex = new class', 'const STONE_MOVE_ROUTES = ' + json(snapshot.stoneMoveRoutes) + ';');
 snapshot.stanceMoveRoutes = Object.fromEntries([...Object.entries(require(path.join(server, 'dist/data/form-signatures')).FormSignatures), ...Object.entries(pride)]
 	.filter(([form, route]) => (route === pride[form] && !Dex.species.get(form).isMega) ||
-		['shogunstance', 'wraithprocession', 'encorearia', 'ringmaster', 'canopyarcher', 'maximumoutput', 'skyfold', 'thundergod'].includes(route.ability))
+		['shogunstance', 'wraithprocession', 'hovercannon', 'encorearia', 'ringmaster', 'canopyarcher', 'maximumoutput', 'skyfold', 'thundergod'].includes(route.ability))
 	.map(([species, route]) => [pride[species] && route !== pride[species] ? species + ':' + route.ability : species,
 		{ability: route.ability, base: route.base, move: Dex.moves.get(route.name).id, component: route.component}]));
 // One species may have multiple conversions of the same move, e.g. Electivire's Thunder Punch.

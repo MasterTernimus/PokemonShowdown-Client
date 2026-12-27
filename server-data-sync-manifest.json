@@ -1,69 +1,81 @@
 {
-	"sourceHead": "8db7b83511369da8ce6c3db6b9823b0903512b3f",
-	"base": "7051fabd7b6f5b94ae0bac29ca056c4ad0597298",
-	"builtSourceFingerprint": "9f0248cc25bb72b2bead60a59974015cc30f9545a5d731c5abf29fd3fb24b0a0",
-	"sourceDataSHA256": "f6bcdba0a5ec955a7fcd919e2600d6baf46dfbf29c58b96c9352aab0c637c9a5",
+	"sourceHead": "4e7e6c19da2995f422b212c8e27414bc3ff7d6cc",
+	"base": "11aef1e8a44a61f7721a0bf67f5483345c2c7f49",
+	"builtSourceFingerprint": "7505db850ad4edba5f5ff88e5837139b5109523bd32d6f7ccc87c9281294e006",
+	"sourceDataSHA256": "434213d9ef9eacc69b802d9e07f2f861e6075639505d23f0397ee04d62e54456",
 	"files": [
 		"data/abilities.ts",
 		"data/ability-components.ts",
 		"data/ability-descriptions.ts",
 		"data/ability-display-summaries.ts",
 		"data/ability-prose-audit.ts",
-		"data/ability-readability.ts",
-		"data/absorption.ts",
 		"data/aliases.ts",
-		"data/approved-movepool-cuts.ts",
+		"data/alola-signatures.ts",
+		"data/approved-ability-reworks.ts",
+		"data/approved-signatures.ts",
 		"data/audit-cleanup-approved.ts",
-		"data/banked-pressure.ts",
+		"data/audit-reworks-approved.ts",
 		"data/battle-review-text.ts",
 		"data/borrowed-voices.ts",
-		"data/colourless-court.ts",
-		"data/conditions.ts",
-		"data/construction-light.ts",
-		"data/court-text.ts",
-		"data/current-ability-description-cleanup.ts",
-		"data/echo-abilities.ts",
+		"data/combat-sequences.ts",
+		"data/concise-ability-descriptions.ts",
+		"data/draft-support.ts",
+		"data/eclipse-fields.ts",
+		"data/empoleon-megas.ts",
 		"data/fairy-eclipse-approved.ts",
-		"data/family-links.ts",
+		"data/field-guide-reference-details.ts",
 		"data/field-guide-reviewed-reference-data.ts",
-		"data/field-guide.ts",
+		"data/field-message-triggers.ts",
 		"data/field-setter-reductions.ts",
+		"data/field-specialists.ts",
 		"data/form-balance-text.ts",
-		"data/fossil-text.ts",
-		"data/lapras-rework.ts",
+		"data/form-signatures.ts",
+		"data/insect-abilities.ts",
+		"data/items.ts",
 		"data/learnsets.ts",
+		"data/mega-charge-perks.ts",
+		"data/mega-meters.ts",
+		"data/midnight-zone.ts",
+		"data/mirrored-techniques.ts",
 		"data/moves.ts",
-		"data/nov16-movepool-removals.ts",
-		"data/nov18-roster.ts",
-		"data/open-cage.ts",
+		"data/nov16-balance-descriptions.ts",
 		"data/passive-ability-cleanup.ts",
 		"data/pokedex.ts",
-		"data/pride-if.ts",
 		"data/pride-signatures.ts",
-		"data/relic-abilities.ts",
+		"data/primarina-approved.ts",
+		"data/public-field-guide.ts",
+		"data/raging-crowns-approved.ts",
+		"data/reborn-character-moves.ts",
 		"data/revisions.ts",
-		"data/rival-support-approved.ts",
-		"data/rival-support-descriptions.ts",
+		"data/roster-expansion-text.ts",
 		"data/roster-expansion-wave2.ts",
-		"data/rulesets.ts",
+		"data/roster-expansion.ts",
 		"data/selected-mega-simplification-data.ts",
+		"data/selected-mega-simplifications.ts",
 		"data/short-description-audit.ts",
 		"data/signature-passive-data.ts",
+		"data/signature-pressure.ts",
+		"data/snowy-field.ts",
 		"data/species-passives.ts",
-		"data/spirit-contracts.ts",
-		"data/stat-balance-approved.ts",
+		"data/stone-signatures.ts",
+		"data/technique-abilities.ts",
 		"data/technique-families.ts",
 		"data/terrains.ts",
 		"data/text/abilities.ts",
+		"data/text/items.ts",
 		"data/text/moves.ts",
+		"data/twin-stars.ts",
+		"data/world-axis.ts",
+		"data/yang-signature-moves-a.ts",
+		"data/yang-signature-moves-b.ts",
 		"sim/dex-species.ts"
 	],
 	"deletedFiles": [],
 	"snapshot": {
 		"signaturePassiveDescriptions": {
 			"rechargerelay": {
-				"shortDesc": "Volt Switch heals the incoming teammate by 1/8 max HP.",
-				"desc": "Switching with Volt Switch heals the incoming teammate by 1/8 of its base maximum HP."
+				"shortDesc": "Volt Switch or U-turn heals the incoming teammate by 1/4 max HP.",
+				"desc": "Switching with Volt Switch or U-turn heals the incoming teammate by 1/4 of its base maximum HP."
 			},
 			"undertow": {
 				"shortDesc": "Water attacks gain Smack Down's grounding effect.",
@@ -119,6 +131,20 @@
 			]
 		},
 		"signaturePassiveComponents": {
+			"hovercannon": [
+				"levitate"
+			],
+			"powercell": [
+				"battery"
+			],
+			"ruinjaw": [
+				"strongjaw",
+				"eartheater"
+			],
+			"venombrood": [
+				"swarm",
+				"poisonpoint"
+			],
 			"reservoir": [
 				"waterabsorb",
 				"gluttony"
@@ -197,10 +223,7 @@
 			"freeflight": [
 				"moxie"
 			],
-			"cactuschorus": [
-				"waterabsorb",
-				"sandrush"
-			],
+			"cactuschorus": [],
 			"naturalrecovery": [
 				"naturalcure",
 				"regenerator"
@@ -844,6 +867,12 @@
 			]
 		},
 		"sharedPassiveComponents": {
+			"finalcut": [
+				"superluck"
+			],
+			"idolslegacy": [
+				"owntempo"
+			],
 			"thundergod": [
 				"static"
 			],
@@ -1295,8 +1324,8 @@
 			},
 			"rechargerelay": {
 				"passive": "battery",
-				"desc": "Switching with Volt Switch restores 1/8 of the incoming teammate's max HP.",
-				"shortDesc": "Switching with Volt Switch restores 1/8 of the incoming teammate's max HP."
+				"desc": "Switching with Volt Switch or U-turn restores 1/4 of the incoming teammate's max HP.",
+				"shortDesc": "Switching with Volt Switch or U-turn restores 1/4 of the incoming teammate's max HP."
 			},
 			"toxicspines": {
 				"passive": "merciless",
@@ -1375,8 +1404,8 @@
 			},
 			"coldlogic": {
 				"passive": "toughclaws",
-				"desc": "Forewarn reveals a strongest opposing move and removes foe Illusions on entry. Takes 20% less move damage, or 25% less from the revealed move until switching out; these reductions do not stack, and OHKO moves are excluded from learned-move protection. A successful reveal on Psychic Terrain grants +2 Sp. Atk. Opponents cannot lower its accuracy stages. An opposing move that knocks it out triggers Aftermath even without contact: the attacker loses 1/4 max HP, or 1/2 on Corrosive Mist. Damp prevents this, and indirect-damage protection applies. Rechecks incoming foes on every switch-in. Prevents other Pokemon's accuracy drops and ignores evasion boosts. Reveals opposing Illusions on activation. Mirror Arena entry gives +1 accuracy and Laser Focus. Includes Keen Eye. Land a physical and a special attack in either order to charge the next attack: 1.5× damage, ignoring positive defensive stages, type resistances and screens. Weaknesses and immunities still apply. Each move grants one charge. The charged attack consumes both charges even on a miss or block and earns no charge. Charges persist through switching.",
-				"shortDesc": "Forewarn + Aftermath + Convergence; accuracy-drop protection and noncontact KO retaliation."
+				"desc": "Forewarn reveals a strongest opposing move and removes foe Illusions on entry. Takes 20% less move damage, or 25% less from the revealed move until switching out; these reductions do not stack, and OHKO moves are excluded from learned-move protection. A successful reveal on Psychic Terrain grants +2 Sp. Atk. Opponents cannot lower its accuracy stages. Rechecks incoming foes on every switch-in. Prevents other Pokemon's accuracy drops and ignores evasion boosts. Reveals opposing Illusions on activation. Mirror Arena entry gives +1 accuracy and Laser Focus. Includes Keen Eye. Land a physical and a special attack in either order to charge the next attack: 1.5× damage, ignoring positive defensive stages, type resistances and screens. Weaknesses and immunities still apply. Each move grants one charge. The charged attack consumes both charges even on a miss or block and earns no charge. Charges persist through switching.",
+				"shortDesc": "Tough Claws + Forewarn + Limitless."
 			},
 			"uncheckedassault": {
 				"passive": "scrappy",
@@ -4184,7 +4213,7 @@
 				"abilities": {
 					"0": "Tough Claws",
 					"1": "Sniper",
-					"H": "Pickpocket"
+					"H": "Riptide Grip"
 				},
 				"baseStats": {
 					"hp": 72,
@@ -4199,13 +4228,13 @@
 					"Water"
 				],
 				"passives": [
-					"suctioncups"
+					"solidrock"
 				],
 				"replaceAbilities": true
 			},
 			"barbaraclemega": {
 				"abilities": {
-					"0": "Divine Mockery"
+					"0": "Sevenfold Grip"
 				},
 				"baseStats": {
 					"hp": 72,
@@ -4649,7 +4678,7 @@
 			"bellossom": {
 				"abilities": {
 					"0": "Chlorophyll",
-					"1": "Natural Cure",
+					"1": "Idol's Legacy",
 					"H": "Dancer"
 				},
 				"baseStats": {
@@ -5778,9 +5807,9 @@
 			},
 			"cacturne": {
 				"abilities": {
-					"0": "Desert Vigil",
+					"0": "Oasis Thorns",
 					"1": "Solar Rush",
-					"H": "Storm Drain"
+					"H": "Infiltrator"
 				},
 				"baseStats": {
 					"hp": 73,
@@ -5801,9 +5830,9 @@
 			},
 			"cacturnealt": {
 				"abilities": {
-					"0": "Desert Vigil",
+					"0": "Oasis Thorns",
 					"1": "Solar Rush",
-					"H": "Storm Drain"
+					"H": "Infiltrator"
 				},
 				"baseStats": {
 					"hp": 73,
@@ -6730,7 +6759,9 @@
 			},
 			"charjabug": {
 				"abilities": {
-					"0": "Battery"
+					"0": "Shield Dust",
+					"1": "Lightning Rod",
+					"H": "Static"
 				},
 				"baseStats": {
 					"hp": 57,
@@ -6744,7 +6775,9 @@
 					"Bug",
 					"Electric"
 				],
-				"passives": [],
+				"passives": [
+					"powercell"
+				],
 				"replaceAbilities": true
 			},
 			"charmander": {
@@ -8802,13 +8835,14 @@
 					"Fire"
 				],
 				"passives": [
-					"owntempo"
+					"vitalspirit"
 				],
 				"replaceAbilities": true
 			},
 			"darmanitangalar": {
 				"abilities": {
 					"0": "Gorilla Tactics",
+					"1": "Ice Body",
 					"H": "Zen Mode"
 				},
 				"baseStats": {
@@ -8823,7 +8857,7 @@
 					"Ice"
 				],
 				"passives": [
-					"owntempo"
+					"vitalspirit"
 				],
 				"replaceAbilities": true
 			},
@@ -8844,7 +8878,7 @@
 					"Fire"
 				],
 				"passives": [
-					"owntempo"
+					"vitalspirit"
 				],
 				"replaceAbilities": true
 			},
@@ -8865,7 +8899,7 @@
 					"Psychic"
 				],
 				"passives": [
-					"owntempo"
+					"vitalspirit"
 				],
 				"replaceAbilities": true
 			},
@@ -9898,7 +9932,7 @@
 			},
 			"dragalge": {
 				"abilities": {
-					"0": "Poison Point",
+					"0": "Swift Swim",
 					"1": "Blackwater Venom",
 					"H": "Adaptability"
 				},
@@ -11640,7 +11674,7 @@
 					"Psychic"
 				],
 				"passives": [
-					"keeneye"
+					"frisk"
 				],
 				"replaceAbilities": true
 			},
@@ -13225,7 +13259,8 @@
 			"furfroustar": {
 				"abilities": {
 					"0": "Lightning Rod",
-					"1": "Volt Absorb"
+					"1": "Volt Absorb",
+					"H": "Fur Coat"
 				},
 				"baseStats": {
 					"hp": 75,
@@ -16499,7 +16534,7 @@
 			"hippowdon": {
 				"abilities": {
 					"0": "Sand Stream",
-					"1": "Ruin Jaw",
+					"1": "Dune Keeper",
 					"H": "Accumulation"
 				},
 				"baseStats": {
@@ -16514,7 +16549,7 @@
 					"Ground"
 				],
 				"passives": [
-					"overcoat"
+					"ruinjaw"
 				],
 				"replaceAbilities": true
 			},
@@ -17161,7 +17196,7 @@
 			"indeedee": {
 				"abilities": {
 					"0": "Neutralization",
-					"1": "Friend Guard",
+					"1": "Blackened Resolve",
 					"H": "Psychic Surge",
 					"S": "Loyal Attendant"
 				},
@@ -17178,14 +17213,14 @@
 					"Normal"
 				],
 				"passives": [
-					"sweetveil"
+					"friendguard"
 				],
 				"replaceAbilities": true
 			},
 			"indeedeef": {
 				"abilities": {
 					"0": "Telepathy",
-					"1": "Friend Guard",
+					"1": "Idol's Legacy",
 					"H": "Psychic Surge",
 					"S": "False Memories"
 				},
@@ -17202,7 +17237,7 @@
 					"Normal"
 				],
 				"passives": [
-					"sweetveil"
+					"friendguard"
 				],
 				"replaceAbilities": true
 			},
@@ -17275,7 +17310,7 @@
 			},
 			"inteleon": {
 				"abilities": {
-					"0": "Infiltrator",
+					"0": "Blackened Resolve",
 					"1": "Rising Marksman",
 					"H": "Calculated Shot"
 				},
@@ -18026,7 +18061,7 @@
 				"abilities": {
 					"0": "Shed Skin",
 					"1": "Adaptive Cycle",
-					"H": "Mimicry"
+					"H": "Protean"
 				},
 				"baseStats": {
 					"hp": 85,
@@ -18040,7 +18075,7 @@
 					"Normal"
 				],
 				"passives": [
-					"protean"
+					"stickyhold"
 				],
 				"replaceAbilities": true
 			},
@@ -20848,9 +20883,9 @@
 			},
 			"maractus": {
 				"abilities": {
-					"0": "Chlorophyll",
-					"1": "Iron Barbs",
-					"H": "Solar Power"
+					"0": "Solar Rush",
+					"1": "Oasis Thorns",
+					"H": "Infiltrator"
 				},
 				"baseStats": {
 					"hp": 75,
@@ -21061,8 +21096,8 @@
 			"masquerain": {
 				"abilities": {
 					"0": "Frightful Wings",
-					"1": "Scale Shelter",
-					"H": "Storm Drain"
+					"1": "Magic Guard",
+					"H": "Silk Spinner"
 				},
 				"baseStats": {
 					"hp": 78,
@@ -21451,7 +21486,7 @@
 			"meowstic": {
 				"abilities": {
 					"0": "Symbiosis",
-					"1": "Infiltrator",
+					"1": "Blackened Resolve",
 					"H": "Prankster"
 				},
 				"baseStats": {
@@ -21475,7 +21510,7 @@
 				"abilities": {
 					"0": "Prankster",
 					"1": "Infiltrator",
-					"H": "Competitive",
+					"H": "Idol's Legacy",
 					"S": "Empty Library"
 				},
 				"baseStats": {
@@ -24373,7 +24408,7 @@
 				"abilities": {
 					"0": "Dancer",
 					"1": "Opportunist",
-					"H": "Costar"
+					"H": "Idol's Legacy"
 				},
 				"baseStats": {
 					"hp": 79,
@@ -24396,7 +24431,7 @@
 				"abilities": {
 					"0": "Dancer",
 					"1": "Opportunist",
-					"H": "Costar"
+					"H": "Idol's Legacy"
 				},
 				"baseStats": {
 					"hp": 79,
@@ -24419,7 +24454,7 @@
 				"abilities": {
 					"0": "Dancer",
 					"1": "Opportunist",
-					"H": "Costar"
+					"H": "Idol's Legacy"
 				},
 				"baseStats": {
 					"hp": 79,
@@ -24442,7 +24477,7 @@
 				"abilities": {
 					"0": "Dancer",
 					"1": "Opportunist",
-					"H": "Costar"
+					"H": "Idol's Legacy"
 				},
 				"baseStats": {
 					"hp": 79,
@@ -26745,7 +26780,7 @@
 				"abilities": {
 					"0": "Encore Aria",
 					"1": "Marvel Scale",
-					"H": "Tidal Performer"
+					"H": "Idol's Legacy"
 				},
 				"baseStats": {
 					"hp": 80,
@@ -26768,7 +26803,7 @@
 				"abilities": {
 					"0": "Encore Aria",
 					"1": "Marvel Scale",
-					"H": "Tidal Performer"
+					"H": "Idol's Legacy"
 				},
 				"baseStats": {
 					"hp": 80,
@@ -29528,10 +29563,9 @@
 			},
 			"scolipede": {
 				"abilities": {
-					"0": "Venom Spurs",
-					"1": "Swarm",
-					"H": "Speed Boost",
-					"S": "Crimson Scorpion"
+					"0": "Crimson Scorpion",
+					"1": "Speed Boost",
+					"H": "Barbed Charge"
 				},
 				"baseStats": {
 					"hp": 83,
@@ -29546,16 +29580,15 @@
 					"Poison"
 				],
 				"passives": [
-					"merciless"
+					"venombrood"
 				],
 				"replaceAbilities": true
 			},
 			"scolipedeazzy": {
 				"abilities": {
-					"0": "Venom Spurs",
-					"1": "Swarm",
-					"H": "Speed Boost",
-					"S": "Crimson Scorpion"
+					"0": "Crimson Scorpion",
+					"1": "Speed Boost",
+					"H": "Barbed Charge"
 				},
 				"baseStats": {
 					"hp": 83,
@@ -29570,7 +29603,7 @@
 					"Poison"
 				],
 				"passives": [
-					"merciless"
+					"venombrood"
 				],
 				"replaceAbilities": true
 			},
@@ -31628,7 +31661,7 @@
 			"slowking": {
 				"abilities": {
 					"0": "Neutralization",
-					"1": "Measured Counsel",
+					"1": "Blackened Resolve",
 					"H": "Regenerator"
 				},
 				"baseStats": {
@@ -31644,7 +31677,7 @@
 					"Psychic"
 				],
 				"passives": [
-					"analytic"
+					"measuredcounsel"
 				],
 				"replaceAbilities": true
 			},
@@ -33309,8 +33342,8 @@
 			"swellow": {
 				"abilities": {
 					"0": "Guts",
-					"1": "Aerilate",
-					"H": "Slipstream Dive"
+					"1": "Scrappy",
+					"H": "Competitive"
 				},
 				"baseStats": {
 					"hp": 70,
@@ -33325,7 +33358,7 @@
 					"Flying"
 				],
 				"passives": [
-					"scrappy"
+					"innerfocus"
 				],
 				"replaceAbilities": true
 			},
@@ -35619,8 +35652,7 @@
 					"0": "Dark Aura",
 					"1": "Lunar Ward",
 					"H": "Defiant",
-					"S": "Eclipse",
-					"G": "Ascendance"
+					"S": "Eclipse"
 				},
 				"baseStats": {
 					"hp": 95,
@@ -35640,24 +35672,23 @@
 			},
 			"umbreonperfect": {
 				"abilities": {
-					"0": "Dark Aura",
-					"1": "Moonlight Vigil",
-					"H": "Defiant",
-					"S": "Eclipse",
-					"G": "Ascendance"
+					"0": "Eclipse Mirror"
 				},
 				"baseStats": {
 					"hp": 95,
 					"atk": 65,
-					"def": 110,
-					"spa": 60,
-					"spd": 130,
-					"spe": 65
+					"def": 145,
+					"spa": 95,
+					"spd": 150,
+					"spe": 75
 				},
 				"types": [
-					"Dark"
+					"Dark",
+					"Ghost"
 				],
-				"passives": [],
+				"passives": [
+					"innerfocus"
+				],
 				"replaceAbilities": true
 			},
 			"unfezant": {
@@ -36354,9 +36385,9 @@
 			},
 			"vikavolt": {
 				"abilities": {
-					"0": "Hover Cannon",
+					"0": "Recharge Relay",
 					"1": "Speed Boost",
-					"H": "Swarm"
+					"H": "Analytic"
 				},
 				"baseStats": {
 					"hp": 77,
@@ -36371,7 +36402,7 @@
 					"Electric"
 				],
 				"passives": [
-					"rechargerelay"
+					"hovercannon"
 				],
 				"replaceAbilities": true
 			},
@@ -38572,9 +38603,8 @@
 			"zoroark": {
 				"abilities": {
 					"0": "Perfect Illusion",
-					"1": "Mutable Flesh",
-					"H": "Unnerve",
-					"S": "Shadow Retainer"
+					"1": "Blackened Resolve",
+					"H": "Shadow Retainer"
 				},
 				"baseStats": {
 					"hp": 55,
@@ -38975,8 +39005,8 @@
 				"name": "Adaptive Cycle",
 				"num": 11260,
 				"gen": 9,
-				"desc": "Z-Moves grant no type or opponent analysis progress and cannot trigger countertyping. Cannot be suppressed by Neutralizing Gas, Gastro Acid or similar effects. Battle-long individual memory pauses while inactive or replaced. After surviving a whole opposing move, its type joins two active memories (oldest archived): active end turns grant 20/35/50% damage reduction. Observed opposing actions grant 1 analysis point per turn (2 with shared typing); 4 points unlock 50% incoming reduction, 1.5x outgoing damage, known harmful move/secondary immunity, interaction-specific negation of that individual's entire ability (including composites) and resistant countertyping. Damaging attacks from that foe are at least resisted; attacks against it bypass type immunities and are at least super effective. Stronger natural effectiveness is retained; completed defender adaptation wins if both have analyzed each other. Fixed-damage and OHKO moves retain their normal damage rules. Type/opponent reductions use the stronger only. Learns each foe's bypass or encountered defensive reduction at turn end. Two observed boosted turns counter positive combat/accuracy stages, not Speed. Status and named chip causes complete in two active end turns, curing/removing the learned condition. Each full field/weather completes in three: ignores personal penalties and incoming direct damage bonuses, retaining benefits, Auras and shared transformations. See the Adapted display for observed progress.",
-				"shortDesc": "Learns to resist attacks and battlefield effects. Z-Moves grant no adaptation progress.",
+				"desc": "Remembers the last two distinct attack types survived and takes 25% less damage from them. After surviving three attacks from the same foe, deals 20% more damage to it and changes type to resist its next attacks when possible. Counts each move once. Memory survives switching. Z-Moves cannot teach or trigger a type change.",
+				"shortDesc": "Takes 25% less from its last two types hit. Survive 3 attacks from a foe to adapt to it.",
 				"rating": 5,
 				"flags": {
 					"breakable": 1
@@ -39252,7 +39282,7 @@
 				"name": "Alchemist Sight",
 				"num": 34171,
 				"gen": 9,
-				"desc": "An opposing stat drop raises Sp. Atk by 2. On Chessboard, Competitive instead increases move power as HP falls. Attacks have +1 critical-hit stage. Empty Library absorbs a Psychic or Ghost attack once per entry for ¼ HP and 2 Hollow Paradise Revisions. Perfect Outcome sets Lucky Chant and heals other members by ⅛ HP.",
+				"desc": "Competitive + Super Luck + Empty Library. Absorb Psychic or Ghost once per entry for ¼ HP and 2 Revisions. First Psychic or Ghost hit heals your ally or solo user ⅛. Perfect Outcome sets Lucky Chant. Hollow Paradise • 3 blocks drops and cuts damage 10%. At 5, +25% through screens and defense boosts. Active members heal ¼ and clear drops. Next enemy attack on a member costs +1 PP once.",
 				"shortDesc": "Competitive, Super Luck and Empty Library. Shares Revisions.",
 				"rating": 4,
 				"flags": {},
@@ -39613,7 +39643,7 @@
 				"name": "Ascendance",
 				"num": 10378,
 				"gen": 9,
-				"desc": "All damaging moves get the same-type attack bonus once, including ??? moves, and bypass type immunities. On Holy Field, its Attack and Special Attack are raised by 1 on entry. Eevee-Starter and Umbreon transform into Divineon on entry; Umbreon uses Umbreon-Perfect's appearance while retaining Umbreon's full movepool.",
+				"desc": "All damaging moves get the same-type attack bonus once, including ??? moves, and bypass type immunities. On Holy Field, its Attack and Special Attack are raised by 1 on entry. Eevee-Starter transforms into Divineon on entry.",
 				"shortDesc": "All attacks gain STAB and bypass type immunities. Holy entry gives +1 Attack and Sp. Atk.",
 				"rating": 5,
 				"flags": {
@@ -39843,7 +39873,7 @@
 				"name": "Aurora Domain",
 				"num": 11121,
 				"gen": 9,
-				"desc": "Relic Veil + Refrigerate + Frozen Promise. Sets hail and Mist. Electric moves get STAB and never miss in hail. Frozen Promise cuts the first hit per entry by 25%. Ice and Fairy hits and frostbite build Glaciation. At three charges, Puck summons five turns of hail once per battle. For three turns or until switching, Ice moves get 25% more power and bypass Ice resistance, and incoming special damage falls 20%. Fainting before awakening instead summons hail and lowers opposing Speed by 1.",
+				"desc": "Relic Veil + Refrigerate + Frozen Promise. Sets hail and Mist. Electric moves never miss in hail. Frozen Promise cuts the first hit per entry by 25%. Ice and Fairy hits and frostbite build Glaciation. At three charges, Puck summons five turns of hail once per battle. For three turns or until switching, Ice moves get 25% more power and bypass Ice resistance, and incoming special damage falls 20%. Fainting before awakening instead summons hail and lowers opposing Speed by 1.",
 				"shortDesc": "Relic Veil + Refrigerate + Frozen Promise.",
 				"rating": 5,
 				"flags": {},
@@ -39954,6 +39984,16 @@
 				"desc": "No competitive use.",
 				"shortDesc": "No competitive use.",
 				"rating": 0,
+				"flags": {},
+				"isNonstandard": null
+			},
+			"barbedcharge": {
+				"name": "Barbed Charge",
+				"num": 35634,
+				"gen": 9,
+				"desc": "Bug attacks get STAB and a 30% poison chance. Once per entry, a Poison or Steel hit on an already poisoned foe blocks healing for two turns.",
+				"shortDesc": "Bug STAB and 30% poison. Poison or Steel hits can stop healing.",
+				"rating": 4,
 				"flags": {},
 				"isNonstandard": null
 			},
@@ -40133,6 +40173,16 @@
 				"desc": "Once per entry, damaging a poisoned foe with Malignant Chain disables its last successful move for two turns. Checks after poison is applied.",
 				"shortDesc": "Once per entry, Malignant Chain disables a poisoned foe’s last successful move for 2 turns.",
 				"rating": 2,
+				"flags": {},
+				"isNonstandard": null
+			},
+			"blackenedresolve": {
+				"name": "Blackened Resolve",
+				"num": 34282,
+				"gen": 9,
+				"desc": "Inner Focus + Frisk. Create Black Star when directly hit by a foe on the turn you switch in or when replacing a fainted ally. Psychic becomes Dead Reckoning. Black Star boosts attack power by 25%. Both stars last 3 turns, survive switches and are spent on one attack by a Shattered Stardom member. Using a teammate’s star heals the user by 1/8 HP. Stars do not stack or flip automatically.",
+				"shortDesc": "Inner Focus + Frisk. Black Star on switching into an attack or replacing a fallen ally.",
+				"rating": 4,
 				"flags": {},
 				"isNonstandard": null
 			},
@@ -40396,7 +40446,7 @@
 				"name": "Broken Sanctuary",
 				"num": 34212,
 				"gen": 9,
-				"desc": "Battle Armor. Below half HP, take 20% less physical damage. +1 Revision on entering hazards. Contact or dropping below half earns 1 per turn, 2 for a blocked crit. At 5 Hollow Paradise Revisions, hit 25% harder through screens and defensive boosts, clear hazards and set Mist. Active allies and user take 25% less from the next attack within 2 turns.",
+				"desc": "Battle Armor. Below half HP, take 20% less physical damage. Hazards on entry or physical hits earn 1, blocked crits 2. Perfect Outcome clears hazards, sets Mist and guards each ally once for 25%. Hollow Paradise • 3 blocks drops and cuts damage 10%. At 5, +25% through screens and defense boosts. Active members heal ¼ and clear drops. Next enemy attack on a member costs +1 PP once.",
 				"shortDesc": "Battle Armor. Below half HP, take 20% less physical damage.",
 				"rating": 4,
 				"flags": {
@@ -40558,12 +40608,10 @@
 				"name": "Cactus Chorus",
 				"num": 11295,
 				"gen": 9,
-				"desc": "Absorbs Water moves for 1/4 max HP and has Water Absorb's field healing. Doubles Speed in sandstorm, Desert and Ashen Beach; prevents sandstorm damage.",
-				"shortDesc": "Water Absorb + Sand Rush.",
-				"rating": 4,
-				"flags": {
-					"breakable": 1
-				},
+				"desc": "Your damaging Normal sound moves become Grass, including Hyper Voice.",
+				"shortDesc": "Normal sound attacks become Grass.",
+				"rating": 3,
+				"flags": {},
 				"isNonstandard": null
 			},
 			"calculatedshot": {
@@ -40966,8 +41014,8 @@
 				"name": "Cold Logic",
 				"num": 10128,
 				"gen": 9,
-				"desc": "Forewarn reveals a strongest opposing move and removes foe Illusions on entry. Takes 20% less move damage, or 25% less from the revealed move until switching out; these reductions do not stack, and OHKO moves are excluded from learned-move protection. A successful reveal on Psychic Terrain grants +2 Sp. Atk. Opponents cannot lower its accuracy stages. An opposing move that knocks it out triggers Aftermath even without contact: the attacker loses 1/4 max HP, or 1/2 on Corrosive Mist. Damp prevents this, and indirect-damage protection applies. Rechecks incoming foes on every switch-in. Prevents other Pokemon's accuracy drops and ignores evasion boosts. Reveals opposing Illusions on activation. Mirror Arena entry gives +1 accuracy and Laser Focus. Limitless includes Convergence. Includes Keen Eye. Land a physical and a special attack in either order to charge the next attack: 1.5× damage, ignoring positive defensive stages, type resistances and screens. Weaknesses and immunities still apply. Each move grants one charge. The charged attack consumes both charges even on a miss or block and earns no charge. Charges persist through switching. While fully charged, Infinity halves one opposing attack, including all hits. Switching does not restore the shield. With Cursed Collection it blocks 60% and can cover a lethal hit on that ally. Both full unlock one shared finisher. A fallen collector grants a full charge, a cure, 1/4 HP and 10% Speed.",
-				"shortDesc": "Forewarn + Aftermath + Limitless. At full charge, Infinity halves one incoming attack.",
+				"desc": "Forewarn reveals a strongest opposing move and removes foe Illusions on entry. Takes 20% less move damage, or 25% less from the revealed move until switching out; these reductions do not stack, and OHKO moves are excluded from learned-move protection. A successful reveal on Psychic Terrain grants +2 Sp. Atk. Opponents cannot lower its accuracy stages. Rechecks incoming foes on every switch-in. Prevents other Pokemon's accuracy drops and ignores evasion boosts. Reveals opposing Illusions on activation. Mirror Arena entry gives +1 accuracy and Laser Focus. Limitless includes Convergence. Keen Eye. Land a physical and a special hit in either order. Your next hit deals 1.5× damage and ignores resistances, screens and positive defensive stages. Misses, blocks and switching preserve charges. At full charge, Infinity halves one attack. With Cursed Collection it blocks 60% and can cover a lethal hit on that ally. Both full unlock one shared finisher. The first loss of a collector fully charges you, cures status and restores 1/4 HP.",
+				"shortDesc": "Tough Claws + Forewarn + Limitless. At full charge, Infinity halves one incoming attack.",
 				"rating": 4.5,
 				"flags": {},
 				"isNonstandard": null
@@ -41353,6 +41401,16 @@
 				"flags": {},
 				"isNonstandard": null
 			},
+			"crimsonbastion": {
+				"name": "Crimson Bastion",
+				"num": 35635,
+				"gen": 9,
+				"desc": "Stamina + Barbed Charge + Crimson Scorpion. Bug STAB and 30% poison. Once per entry, a Poison or Steel hit on a poisoned foe blocks healing for two turns. Crimson Scorpion: Sniper and Long Reach. Bug and Poison STAB. Once per entry, an ally dropping below half HP primes +1 priority on your next attack. Halve one lethal hit on your Heart partner per entry. In New World, a living Heart prevents grounded Speed loss. Crit items do not stack with the partner bonus. Pin Missile becomes Hell’s Snipe. Reconstruction fires five shots instead of three or adds a 30 BP shot to other attacks. After the last Heart falls, inherit its protection against repeated attacks. Bring both. Each faint adds a page and records its last eligible attack. At 2, take 10% less damage. At 3, spend the book on hit and heal ⅛ HP. Recorded moves stay. In doubles, follow up on the same foe for +1 crit stage. New World keeps two attacks, adds a bonus first page and refunds one on first use.",
+				"shortDesc": "Venom Bastion + Crimson Scorpion.",
+				"rating": 4,
+				"flags": {},
+				"isNonstandard": null
+			},
 			"crimsonscorpion": {
 				"name": "Crimson Scorpion",
 				"num": 34302,
@@ -41577,7 +41635,7 @@
 				"name": "Cursed Collection",
 				"num": 34503,
 				"gen": 9,
-				"desc": "Cursed Body. Faints and successful Disables add one curse. Direct KOs add two. At two or more, take 15% less damage. At four, Shadow Ball or Dark Pulse becomes Maximum Uzumaki. Limitless charges and shields also add curses. When both are ready, the pair can use one joint finisher per battle.",
+				"desc": "Cursed Body. Faints and successful Disables add one curse. Direct KOs add two. At two or more, take 15% less damage. At four, Shadow Ball or Dark Pulse becomes Maximum Uzumaki. Limitless charges and shields also add curses. Both ready unlock one shared finisher. The first loss of a Limitless partner fills all four curses, cures status and restores 1/4 HP.",
 				"shortDesc": "Cursed Body. Faints and disables build four curses for Maximum Uzumaki.",
 				"rating": 4,
 				"flags": {},
@@ -42034,18 +42092,6 @@
 				},
 				"isNonstandard": null
 			},
-			"divinemockery": {
-				"name": "Divine Mockery",
-				"num": 10147,
-				"gen": 9,
-				"desc": "Full local Hydra Bond, Mold Breaker and extra Water STAB.",
-				"shortDesc": "Water STAB.",
-				"rating": 5,
-				"flags": {
-					"breakable": 1
-				},
-				"isNonstandard": null
-			},
 			"doomwarning": {
 				"name": "Doom Warning",
 				"num": 10115,
@@ -42368,6 +42414,16 @@
 				"flags": {},
 				"isNonstandard": null
 			},
+			"dunekeeper": {
+				"name": "Dune Keeper",
+				"num": 36247,
+				"gen": 9,
+				"desc": "Once per entry, damaging a foe with a Ground move clears Stealth Rock, Spikes, Toxic Spikes, Sticky Web and G-Max Steelsurge from your side.",
+				"shortDesc": "The first Ground hit each entry clears hazards on your side.",
+				"rating": 4,
+				"flags": {},
+				"isNonstandard": null
+			},
 			"duneterror": {
 				"name": "Dune Terror",
 				"num": 10057,
@@ -42480,6 +42536,18 @@
 				"flags": {
 					"breakable": 1,
 					"cantsuppress": 1
+				},
+				"isNonstandard": null
+			},
+			"eclipsemirror": {
+				"name": "Eclipse Mirror",
+				"num": 36250,
+				"gen": 9,
+				"desc": "Magic Bounce reflects eligible status moves and hazards. Each reflection clears your negative Defense and Sp. Def stages. Mega Umbreon upgrades Baddy Bad to Midnight Reflection.",
+				"shortDesc": "Magic Bounce. Reflecting a move clears your Defense and Sp. Def drops.",
+				"rating": 4,
+				"flags": {
+					"breakable": 1
 				},
 				"isNonstandard": null
 			},
@@ -42693,7 +42761,7 @@
 				"name": "Empty Library",
 				"num": 34211,
 				"gen": 9,
-				"desc": "Telepathy. Absorb one Psychic or Ghost attack per entry for ¼ HP and 2 Revisions. Absorbing shields a partner on another path. Your first Psychic or Ghost hit heals the weakest teammate in the family by ⅛. Perfect Outcome sets Lucky Chant. Hollow Paradise • 3 blocks drops and cuts damage 10%. At 5, +25% through screens and Defense boosts. Active members heal ¼ and clear drops.",
+				"desc": "Telepathy. Once per entry, absorb Psychic or Ghost for ¼ HP, 2 Revisions and a partner guard. First Psychic or Ghost hit heals your ally or solo user ⅛. Perfect Outcome sets Lucky Chant. Hollow Paradise • 3 blocks drops and cuts damage 10%. At 5, +25% through screens and defense boosts. Active members heal ¼ and clear drops. Next enemy attack on a member costs +1 PP once.",
 				"shortDesc": "Telepathy. Absorb one Psychic or Ghost attack per entry for ¼ HP and 2 Revisions.",
 				"rating": 4,
 				"flags": {
@@ -42705,10 +42773,12 @@
 				"name": "Encore Aria",
 				"num": 10471,
 				"gen": 9,
-				"desc": "Serene Grace doubles secondary-effect chances, including chance-based self effects. Primarina turns Sparkling Aria into Tide Aria. This adaptive 95-power sound move hits only adjacent foes, cures their burns and has a 30% chance to lower Sp. Atk after Serene Grace.",
-				"shortDesc": "Serene Grace. Primarina turns Sparkling Aria into Tide Aria, which spares allies.",
-				"rating": 3.5,
-				"flags": {},
+				"desc": "Sound moves gain 20% power and become Water, or Ice on Icy Field. Blocks incoming sound moves. Primarina turns Sparkling Aria into Tide Aria, an adaptive 95 BP attack that hits adjacent foes, cures their burns and has a 15% chance to lower Sp. Atk.",
+				"shortDesc": "Liquid Voice + Soundproof. Sparkling Aria becomes Tide Aria.",
+				"rating": 2,
+				"flags": {
+					"breakable": 1
+				},
 				"isNonstandard": null
 			},
 			"endlessgullet": {
@@ -42725,7 +42795,7 @@
 				"name": "Endless Pursuit",
 				"num": 34208,
 				"gen": 9,
-				"desc": "Includes Misaligned Stars against repeated attacks. Sturdy saves and counters give 2 Revisions. Counter returns 1.5× the last foe’s damage this turn. Mirror Coat returns twice the last hit. Perfect Outcome saves you once. Hollow Paradise • 3 blocks drops and cuts damage 10%. At 5, +25% through screens and Defense boosts. Active members heal ¼ and clear drops.",
+				"desc": "Includes Misaligned Stars against repeated attacks. Sturdy saves and counters earn 2 Revisions. Counter returns 1.5× damage and Mirror Coat 2×. Perfect Outcome grants one extra survival per battle. Hollow Paradise • 3 blocks drops and cuts damage 10%. At 5, +25% through screens and defense boosts. Active members heal ¼ and clear drops. Next enemy attack on a member costs +1 PP once.",
 				"shortDesc": "Misaligned Stars + Sturdy. A Sturdy save grants two Revisions. Upgrades counters.",
 				"rating": 4,
 				"flags": {},
@@ -42895,8 +42965,8 @@
 				"name": "Fairy Ring",
 				"num": 11470,
 				"gen": 9,
-				"desc": "Special Defense is multiplied by 1.3. Recovery from draining moves, Strength Sap, Leech Seed, Ingrain and Aqua Ring is multiplied by 1.3, stacking once with Big Root. Each turn, each major-statused opposing Pokemon loses 1/16 max HP and it drains the actual HP lost with its recovery bonus. Magic Guard prevents the residual loss; Liquid Ooze reverses draining recovery. Heal Block prevents recovery, not opposing residual damage. On genuine entry, applies ordinary Spotlight to one living adjacent ally until the end of the turn; does not repeat Illuminate's Spotlight.",
-				"shortDesc": "Sp. Def 1.3x; draining healing 1.3x; drains statused foes; entry Spotlights an ally.",
+				"desc": "Special Defense is multiplied by 1.3. Recovery from draining moves, Strength Sap, Leech Seed, Ingrain and Aqua Ring is multiplied by 1.3, stacking once with Big Root. Once per turn, drains 1/16 max HP from the first statused foe that can take damage. Healing uses actual HP lost with the recovery bonus. Magic Guard prevents the residual loss; Liquid Ooze reverses draining recovery. Heal Block prevents recovery, not opposing residual damage. On genuine entry, applies ordinary Spotlight to one living adjacent ally until the end of the turn; does not repeat Illuminate's Spotlight.",
+				"shortDesc": "Sp. Def 1.3x; draining healing 1.3x; drains one statused foe; entry Spotlights an ally.",
 				"rating": 4,
 				"flags": {},
 				"isNonstandard": null
@@ -43026,8 +43096,8 @@
 				"name": "Final Cut",
 				"num": 34207,
 				"gen": 9,
-				"desc": "Infiltrator. Once per foe per entry, mark foes that damage you directly, raise stats or KO an ally. For 3 turns, your next attack on that foe ignores defensive boosts, gains 35% power and heals you and a Perfect Idol partner by 1/8 HP each. Once per entry, spending a Black Star gives that foe a White Star if your partner is alive, even on the bench. Spent White Stars can mark again. Dark Pulse becomes Curtain Fall.",
-				"shortDesc": "Infiltrator. Mark foes that hit you, boost or KO an ally. Strike for +35% through boosts and heal.",
+				"desc": "Infiltrator + Super Luck. Once per entry, a foe raising a stat or directly damaging you creates Black Star. Dark Pulse becomes Curtain Fall. Black Star boosts attack power by 25%. Both stars last 3 turns, survive switches and are spent on one attack by a Shattered Stardom member. Using a teammate’s star heals the user by 1/8 HP. Stars do not stack or flip automatically.",
+				"shortDesc": "Infiltrator + Super Luck. First foe boost or hit taken per entry creates Black Star.",
 				"rating": 4,
 				"flags": {},
 				"isNonstandard": null
@@ -43360,8 +43430,8 @@
 				"name": "Frightful Wings",
 				"num": 11213,
 				"gen": 9,
-				"desc": "On entry lowers adjacent foes Attack by 1 stage under normal Intimidate rules. Full Own Tempo prevents and cures confusion and blocks Intimidate Attack drops.",
-				"shortDesc": "Intimidate + Own Tempo.",
+				"desc": "Lowers adjacent foes’ Attack on entry. Draws in Water moves and absorbs them to raise Attack and Sp. Atk by 1.",
+				"shortDesc": "Intimidate + Storm Drain.",
 				"rating": 4,
 				"flags": {},
 				"isNonstandard": null
@@ -43426,7 +43496,7 @@
 				"name": "Frozen Devotion",
 				"num": 34210,
 				"gen": 9,
-				"desc": "Ice Body. Your first Ice hit weakens the foe and shields you. Once per entry, lower the foe’s higher offense and take 25% less from the next hit. Ice hits and hail recovery can earn Revisions. Perfect Outcome sets Aurora Veil for 4 turns. Hollow Paradise • 3 blocks drops and cuts damage 10%. At 5, +25% through screens and Defense boosts. Active members heal ¼ and clear drops.",
+				"desc": "Ice Body. First Ice hit per entry lowers the higher offense and guards the next hit by 25%. Revisions build once per turn from that hit or hail healing. Perfect Outcome sets 4-turn Aurora Veil. Hollow Paradise • 3 blocks drops and cuts damage 10%. At 5, +25% through screens and defense boosts. Active members heal ¼ and clear drops. Next enemy attack on a member costs +1 PP once.",
 				"shortDesc": "Ice Body. Your first Ice hit weakens the foe and shields you.",
 				"rating": 4,
 				"flags": {},
@@ -44292,7 +44362,7 @@
 				"num": 10383,
 				"gen": 9,
 				"desc": "Reveals opposing Illusions on entry. Damaging pulse and bullet moves have 1.75x power (2x with Full Output) and hit all foes in Doubles and Free-for-All. In Free-for-All, the designated primary target takes full damage and other foes take half their otherwise-calculated damage; protection or immunity of the primary does not promote another target. If no valid primary is supplied, the first active foe in side order is selected. Positive opposing pulse/bullet HP damage breaks that side's Reflect, Light Screen, Aurora Veil, Atlantis Wall and Arenite Wall. Starts Neutral with no defensive contribution. At the end of a turn without executing a damaging move, becomes Loaded: +1 effective Defense and Sp. Def stage. Any damaging move reaching execution becomes Fired before hit resolution: -1 effective Defense and Sp. Def stage, including misses, protection and immunity. Each state replaces the previous state and never stacks. Ordinary boosts remain separate; effective stages stay within -6 to +6. Status moves, charging, recharge and inability to act count as idle turns. Switching, Haze, Clear Smog, defensive stage replacement and ability replacement clear the state to Neutral. Simple and Contrary do not alter these contributions. Suppression pauses the contribution and prevents loading; an existing state still becomes Fired when attacking. No screen removal on Substitute-only damage or failed hits. Salvo Pressure: Pulse or bullet attacks build once per foe damaged per move. Switching banks progress. The first heals 1/16 HP. After two charges the next qualifying hit releases the effect. Lower the foe’s higher attacking stat by one stage and heal 1/8 HP. Counter Battery: Once per entry, surviving a super-effective hit from a foe immediately grants Loaded and readies Full Output, even during cooldown. Neither effect stacks. Includes Maximum Output and Inner Focus. The two power bonuses do not stack. Focus Blast becomes Granite Blast.",
-				"shortDesc": "Pulse and bullet moves gain 1.75x power, or 2x with Full Output. Includes Counter Battery.",
+				"shortDesc": "Takes 10% less damage. Pulses and bullets get 1.75x, or 2x at Full Output. Counter Battery.",
 				"rating": 5,
 				"flags": {
 					"breakable": 1
@@ -44475,7 +44545,7 @@
 				"name": "Hollow Hero",
 				"num": 34209,
 				"gen": 9,
-				"desc": "Inner Focus. Once per entry, strike back to clear offensive drops and earn 1 Revision. Each lost member grants one such hit at +1 priority. Perfect Outcome clears all drops and raises your higher offense. Hollow Paradise • 3 blocks drops and cuts damage 10%. At 5, +25% through screens and Defense boosts. Active members heal ¼ and clear drops.",
+				"desc": "Inner Focus. Strike back once per entry to clear offensive drops and earn 1 Revision. Each fallen member grants one +1 priority attack. Perfect Outcome raises your higher offense. Hollow Paradise • 3 blocks drops and cuts damage 10%. At 5, +25% through screens and defense boosts. Active members heal ¼ and clear drops. Next enemy attack on a member costs +1 PP once.",
 				"shortDesc": "Inner Focus. Strike back to clear offensive drops. Fallen Hollow Paradise allies grant priority.",
 				"rating": 4,
 				"flags": {
@@ -44527,8 +44597,8 @@
 				"name": "Hover Cannon",
 				"num": 10519,
 				"gen": 9,
-				"desc": "Airborne: immune to Ground attacks, Spikes, Toxic Spikes, Sticky Web and Arena Trap unless grounded. Thousand Arrows can still hit. Above half HP, damaging Electric moves cannot miss or be redirected. Type and ability immunities still apply.",
-				"shortDesc": "Above half HP, Electric attacks cannot miss or be redirected.",
+				"desc": "Airborne: immune to Ground attacks, Spikes, Toxic Spikes, Sticky Web and Arena Trap unless grounded. Thousand Arrows can still hit. Above half HP, damaging Bug and Electric moves cannot miss or be redirected. Vikavolt upgrades Bug Buzz to Resonance Cannon. Type and ability immunities still apply.",
+				"shortDesc": "Above half HP, Bug and Electric attacks never miss or redirect. Bug Buzz → Resonance Cannon.",
 				"rating": 4,
 				"flags": {},
 				"isNonstandard": null
@@ -44741,6 +44811,18 @@
 				},
 				"isNonstandard": null
 			},
+			"idolslegacy": {
+				"name": "Idol's Legacy",
+				"num": 34281,
+				"gen": 9,
+				"desc": "Competitive + Own Tempo. Create White Star on the first super-effective hit against a foe per entry and when replacing a fainted ally. Dazzling Gleam becomes Rising Star. White Star reduces incoming damage by 25%. Both stars last 3 turns, survive switches and are spent on one attack by a Shattered Stardom member. Using a teammate’s star heals the user by 1/8 HP. Stars do not stack or flip automatically.",
+				"shortDesc": "Competitive + Own Tempo. White Star on first super-effective hit or replacing a fallen ally.",
+				"rating": 4,
+				"flags": {
+					"breakable": 1
+				},
+				"isNonstandard": null
+			},
 			"ilexshrine": {
 				"name": "Ilex Shrine",
 				"num": 32706,
@@ -44914,7 +44996,7 @@
 				"name": "Insight",
 				"num": 11979,
 				"gen": 9,
-				"desc": "Prevents other Pokemon's accuracy drops and ignores evasion boosts. Reveals opposing Illusions on activation. Mirror Arena entry gives +1 accuracy and Laser Focus. Limitless includes Convergence. Includes Keen Eye. Land a physical and a special attack in either order to charge the next attack: 1.5× damage, ignoring positive defensive stages, type resistances and screens. Weaknesses and immunities still apply. Each move grants one charge. The charged attack consumes both charges even on a miss or block and earns no charge. Charges persist through switching. While fully charged, Infinity halves one opposing attack, including all hits. Switching does not restore the shield. With Cursed Collection it blocks 60% and can cover a lethal hit on that ally. Both full unlock one shared finisher. A fallen collector grants a full charge, a cure, 1/4 HP and 10% Speed. Inner Focus prevents flinching and Intimidate's Attack drop. Attacks gain 1.2x power against foes still queued to move or that switched in this turn. The first opposing attack to damage its HP each turn deals 30% less damage across all hits. After an attack damages a foe's HP, the user heals 1/16 max HP once per turn. On Ashen Beach, New World, Starlight Arena and Cold Eclipse, the reduction rises to 35% and healing rises to 1/8. The per-turn limits carry through switching, changing form or ability, and Transform. Ultra Ego cannot bypass active Ultra Instinct, including as part of another ability. Against Ultra Ego, the protected move deals 40% less damage and ignores the attacker's positive Attack or Sp. Atk stages. Ultra Ego ignores its own negative Attack or Sp. Atk stages against Ultra Instinct. Bewitched Woods, Haunted and Holy Field disable Ultra Instinct.",
+				"desc": "Prevents other Pokemon's accuracy drops and ignores evasion boosts. Reveals opposing Illusions on activation. Mirror Arena entry gives +1 accuracy and Laser Focus. Limitless includes Convergence. Keen Eye. Land a physical and a special hit in either order. Your next hit deals 1.5× damage and ignores resistances, screens and positive defensive stages. Misses, blocks and switching preserve charges. At full charge, Infinity halves one attack. With Cursed Collection it blocks 60% and can cover a lethal hit on that ally. Both full unlock one shared finisher. The first loss of a collector fully charges you, cures status and restores 1/4 HP. Inner Focus prevents flinching and Intimidate's Attack drop. Attacks gain 1.2x power against foes still queued to move or that switched in this turn. The first opposing attack to damage its HP each turn deals 30% less damage across all hits. After an attack damages a foe's HP, the user heals 1/16 max HP once per turn. On Ashen Beach, New World, Starlight Arena and Cold Eclipse, the reduction rises to 35% and healing rises to 1/8. The per-turn limits carry through switching, changing form or ability, and Transform. Ultra Ego cannot bypass active Ultra Instinct, including as part of another ability. Against Ultra Ego, the protected move deals 40% less damage and ignores the attacker's positive Attack or Sp. Atk stages. Ultra Ego ignores its own negative Attack or Sp. Atk stages against Ultra Instinct. Bewitched Woods, Haunted and Holy Field disable Ultra Instinct.",
 				"shortDesc": "Limitless + Ultra Instinct. At full charge, Infinity halves one incoming attack.",
 				"rating": 4,
 				"flags": {},
@@ -45540,7 +45622,7 @@
 				"name": "Limitless",
 				"num": 33994,
 				"gen": 9,
-				"desc": "Includes Keen Eye. Land a physical and a special attack in either order to charge the next attack: 1.5× damage, ignoring positive defensive stages, type resistances and screens. Weaknesses and immunities still apply. Each move grants one charge. The charged attack consumes both charges even on a miss or block and earns no charge. Charges persist through switching. While fully charged, Infinity halves one opposing attack, including all hits. Switching does not restore the shield. With Cursed Collection it blocks 60% and can cover a lethal hit on that ally. Both full unlock one shared finisher. A fallen collector grants a full charge, a cure, 1/4 HP and 10% Speed.",
+				"desc": "Keen Eye. Land a physical and a special hit in either order. Your next hit deals 1.5× damage and ignores resistances, screens and positive defensive stages. Misses, blocks and switching preserve charges. At full charge, Infinity halves one attack. With Cursed Collection it blocks 60% and can cover a lethal hit on that ally. Both full unlock one shared finisher. The first loss of a collector fully charges you, cures status and restores 1/4 HP.",
 				"shortDesc": "Convergence. At full charge, halves one incoming attack before releasing the 1.5× hit.",
 				"rating": 4,
 				"flags": {},
@@ -46035,8 +46117,8 @@
 				"name": "Maximum Output",
 				"num": 33981,
 				"gen": 9,
-				"desc": "Inner Focus prevents flinching and Intimidate. Special moves ignore negative Sp. Atk stages. Beams, pulse moves and blasts have 1.2× power. Taking opposing attack damage readies 1.5× instead for the next such attack, at most every other turn. Focus Blast becomes Granite Blast, which ignores screens and uses the lower defense at Full Output.",
-				"shortDesc": "Inner Focus. Beams, pulses and blasts gain 20%, or 50% after taking a hit.",
+				"desc": "Takes 10% less damage from opposing attacks. Inner Focus prevents flinching and Intimidate. Special moves ignore negative Sp. Atk stages. Beams, pulse moves and blasts have 1.2× power. Taking opposing attack damage readies 1.5× instead for the next such attack, at most every other turn. Focus Blast becomes Granite Blast, which ignores screens and uses the lower defense at Full Output.",
+				"shortDesc": "Take 10% less damage. Beams, pulses and blasts gain 20%, or 50% after a hit.",
 				"rating": 4,
 				"flags": {
 					"breakable": 1
@@ -46193,8 +46275,8 @@
 				"name": "Mind Freeze",
 				"num": 10132,
 				"gen": 9,
-				"desc": "It cannot have this Ability suppressed. It is immune to Ice-type attacks and restores 1/4 of its max HP when hit by one. It has Ice Body's healing and hail immunity. Its damaging Psychic-type moves have a 40% chance to cause frostbite, and Freezing Glare's frostbite chance is doubled. Its Physical Ice-type moves become Special.",
-				"shortDesc": "Cannot be suppressed; Ice immunity heals 1/4; Psychic may frostbite.",
+				"desc": "Psychic hits have a 40% frostbite chance and gain 20% power against frostbitten targets. Transforms eligible users into Auroreon. Immune to Ice attacks, healing 1/4 HP when hit by one. Includes Ice Body. Physical Ice moves become special. Cannot be suppressed.",
+				"shortDesc": "Psychic hits have a 40% frostbite chance and gain 20% power against frostbitten targets.",
 				"rating": 4,
 				"flags": {
 					"cantsuppress": 1
@@ -46267,7 +46349,7 @@
 				"name": "Mirror Armor",
 				"num": 240,
 				"gen": 8,
-				"desc": "Reflects stat drops back to their source. On entry, gains +1 Defense and Sp. Def on Fairy Tale or +1 evasion on Mirror Arena. Blocks opposing priority on Starlight Arena.",
+				"desc": "Reflects stat drops back to their source. On entry, gains +1 Defense and Sp. Def on Fairy Tale. Blocks opposing priority on Starlight Arena.",
 				"shortDesc": "Reflects stat drops back to their source.",
 				"rating": 2,
 				"flags": {
@@ -46935,6 +47017,16 @@
 				},
 				"isNonstandard": null
 			},
+			"oasisthorns": {
+				"name": "Oasis Thorns",
+				"num": 36246,
+				"gen": 9,
+				"desc": "Contact costs the attacker 1/8 HP. Draws in Water moves and absorbs them to raise Attack and Sp. Atk by 1.",
+				"shortDesc": "Iron Barbs + Storm Drain.",
+				"rating": 4,
+				"flags": {},
+				"isNonstandard": null
+			},
 			"oblivious": {
 				"name": "Oblivious",
 				"num": 12,
@@ -47428,8 +47520,8 @@
 				"name": "Perfect Idol",
 				"num": 34206,
 				"gen": 9,
-				"desc": "Dazzling + Wonder Skin. Status moves that check accuracy have 50% accuracy and fail on Rainbow. Damaging sound moves gain STAB. First sound hit per entry marks a foe for 3 turns. Its next attack deals 35% less to the first target and heals them by 1/8 HP. Delcatty also cures status. With both stars active, this covers the whole side. Spent White Stars turn black with a Final Cut partner, even on the bench. If that partner falls, the next star covers the whole side. Alluring Voice becomes Starlit Lie.",
-				"shortDesc": "Dazzling + Wonder Skin. Sound STAB. First sound hit marks a foe. Its next attack deals 35% less.",
+				"desc": "Dazzling + Wonder Skin. Damaging sound moves gain STAB. First sound hit on a foe per entry creates White Star. Alluring Voice becomes Starlit Lie. White Star reduces incoming damage by 25%. Both stars last 3 turns, survive switches and are spent on one attack by a Shattered Stardom member. Using a teammate’s star heals the user by 1/8 HP. Stars do not stack or flip automatically.",
+				"shortDesc": "Dazzling + Wonder Skin. Sound STAB. First sound hit per entry creates White Star.",
 				"rating": 4,
 				"flags": {
 					"breakable": 1
@@ -47711,6 +47803,16 @@
 				"desc": "Battery. Once per turn, an ally damaging a foe with an Electric move heals 1/16 HP. With Negative Circuit active, both take 15% less attack damage and either’s first Electric hit heals both once per turn. Battery applies once.",
 				"shortDesc": "Battery. An ally’s Electric hit heals it by 1/16 once per turn. Pairs with Negative Circuit.",
 				"rating": 3,
+				"flags": {},
+				"isNonstandard": null
+			},
+			"powercell": {
+				"name": "Power Cell",
+				"num": 35632,
+				"gen": 9,
+				"desc": "Battery boosts your and your allies’ special attacks by 30%. Electric Terrain further boosts yours by 50%. Your special Bug and Electric attacks can use your higher Attack against Sp. Def.",
+				"shortDesc": "Battery. Special Bug and Electric attacks use Attack if higher.",
+				"rating": 0,
 				"flags": {},
 				"isNonstandard": null
 			},
@@ -48565,7 +48667,7 @@
 				"name": "Reaper's Grip",
 				"num": 10357,
 				"gen": 9,
-				"desc": "Includes Anticipation. Opposing attacks deal 10% less damage. Remembers each opposing move that hits the holder for the rest of the battle, including across switches. Once per turn, a repeat attack deals half damage and heals 1/4 max HP if the holder survives. The first repeat of a remembered attack after switching back in heals 1/8 instead. New World reduces repeat damage to 1/3. Starlight Arena increases healing to 1/3, or 1/6 on re-entry. A repeat targeted status move is blocked without healing. Each multihit attack counts as one use. Against Ultra Ego and Ultra Instinct, the holder ignores their matchup damage bonuses, protection and positive stat stages they grant. Ultra ability bypass cannot stop the Stars. Entry creates 5-turn Haunted Aura: all Ghost attacks gain 20% power. Its Ghost attacks heal 25% of opposing HP damage dealt. A direct Ghost KO while it survives and Haunted Aura remains attempts to convert the field to Haunted for 5 turns, consuming the Aura only on success. Respects field locks; cannot extend existing Haunted. Later entries can create the Aura again, but ability restarts cannot. Suppression stops new triggers and holder benefits; an existing Aura persists. Cursed Body. Faints and successful Disables add one curse. Direct KOs add two. At two or more, take 15% less damage. At four, Shadow Ball or Dark Pulse becomes Maximum Uzumaki. Limitless charges and shields also add curses. When both are ready, the pair can use one joint finisher per battle.",
+				"desc": "Includes Anticipation. Opposing attacks deal 10% less damage. Remembers each opposing move that hits the holder for the rest of the battle, including across switches. Once per turn, a repeat attack deals half damage and heals 1/4 max HP if the holder survives. The first repeat of a remembered attack after switching back in heals 1/8 instead. New World reduces repeat damage to 1/3. Starlight Arena increases healing to 1/3, or 1/6 on re-entry. A repeat targeted status move is blocked without healing. Each multihit attack counts as one use. Against Ultra Ego and Ultra Instinct, the holder ignores their matchup damage bonuses, protection and positive stat stages they grant. Ultra ability bypass cannot stop the Stars. Entry creates 5-turn Haunted Aura: all Ghost attacks gain 20% power. Its Ghost attacks heal 25% of opposing HP damage dealt. Later entries can create the Aura again, but ability restarts cannot. Suppression stops new triggers and holder benefits; an existing Aura persists. Cursed Body. Faints and successful Disables add one curse. Direct KOs add two. At two or more, take 15% less damage. At four, Shadow Ball or Dark Pulse becomes Maximum Uzumaki. Limitless charges and shields also add curses. Both ready unlock one shared finisher. The first loss of a Limitless partner fills all four curses, cures status and restores 1/4 HP.",
 				"shortDesc": "Misaligned Stars + Cursed Collection. Haunted Aura. Ghost hits drain 25%.",
 				"rating": 5,
 				"flags": {},
@@ -48624,8 +48726,8 @@
 				"name": "Recharge Relay",
 				"num": 10518,
 				"gen": 9,
-				"desc": "Battery, including its Electric Terrain effect. Switching with Volt Switch restores 1/8 of the incoming teammate's max HP.",
-				"shortDesc": "Volt Switch heals the incoming teammate by 1/8 HP.",
+				"desc": "Battery, including its Electric Terrain effect. Switching with Volt Switch or U-turn restores 1/4 of the incoming teammate's max HP.",
+				"shortDesc": "Volt Switch or U-turn heals the incoming teammate by 1/4 HP.",
 				"rating": 0,
 				"flags": {},
 				"isNonstandard": null
@@ -48730,8 +48832,8 @@
 				"name": "Relic Beam",
 				"num": 10164,
 				"gen": 9,
-				"desc": "Beams, pulses and bullets gain 30% power. Special ones use unboosted Defense for Sp. Atk. Other special moves use Sp. Atk. Screens last 6 turns (8 with Light Clay). Rapid Spin clears Defense and Sp. Def drops on hit. See /relicbeam for the list.",
-				"shortDesc": "Beams, pulses and bullets gain 30% power. Special ones use unboosted Defense for Sp. Atk.",
+				"desc": "Beams, pulses and bullets gain 30% power. Special ones use Defense with up to 40% extra. The first two positive Defense stages each add 10% to the attacking stat. Each later stage adds 5%. Defense drops do not lower it. Other special moves use Sp. Atk. Screens last 6 turns (8 with Light Clay). Rapid Spin clears Defense and Sp. Def drops on hit. See /relicbeam for the list.",
+				"shortDesc": "Beams, pulses and bullets gain 30% power. Special ones use Defense with up to 40% extra.",
 				"rating": 4,
 				"flags": {
 					"breakable": 1
@@ -49024,8 +49126,8 @@
 				"name": "Restless Drive",
 				"num": 33307,
 				"gen": 9,
-				"desc": "Once per switch-in, if an opposing attack damages its HP, landing a damaging move on a foe later that turn raises its Speed by one stage.",
-				"shortDesc": "Once per entry, +1 Speed after striking back on the turn a foe hits it.",
+				"desc": "Once per entry, after an opposing attack damages you, hit a foe or its Substitute that turn to gain 1 Speed stage and recover 1/8 HP.",
+				"shortDesc": "Once per entry, taking a hit then striking back that turn gives +1 Speed and 1/8 HP.",
 				"rating": 2.5,
 				"flags": {},
 				"isNonstandard": null
@@ -49248,6 +49350,16 @@
 				"flags": {
 					"breakable": 1
 				},
+				"isNonstandard": null
+			},
+			"riptidegrip": {
+				"name": "Riptide Grip",
+				"num": 36249,
+				"gen": 9,
+				"desc": "A damaging Water move lowers each foe’s Speed by 1 after dealing HP damage, once per target per move.",
+				"shortDesc": "Water attacks lower the target’s Speed by 1.",
+				"rating": 3,
+				"flags": {},
 				"isNonstandard": null
 			},
 			"risingmarksman": {
@@ -50003,6 +50115,16 @@
 				"flags": {},
 				"isNonstandard": null
 			},
+			"sevenfoldgrip": {
+				"name": "Sevenfold Grip",
+				"num": 10147,
+				"gen": 9,
+				"desc": "Water attacks get STAB. Land a Water, Rock or Fighting attack, then land a different one of those types to heal 1/8 HP. Once per move. Switching clears the remembered type.",
+				"shortDesc": "Water STAB. Alternate Water, Rock or Fighting hits to heal 1/8 HP.",
+				"rating": 4,
+				"flags": {},
+				"isNonstandard": null
+			},
 			"seviischooling": {
 				"name": "Sevii Schooling",
 				"num": -9001,
@@ -50478,6 +50600,16 @@
 				},
 				"isNonstandard": null
 			},
+			"silkspinner": {
+				"name": "Silk Spinner",
+				"num": 36248,
+				"gen": 9,
+				"desc": "Once per entry, a Bug attack that damages a foe’s HP lays Sticky Web on that foe’s side. A miss, immunity or Substitute saves the use.",
+				"shortDesc": "The first Bug hit each entry lays Sticky Web.",
+				"rating": 4,
+				"flags": {},
+				"isNonstandard": null
+			},
 			"silkward": {
 				"name": "Silk Ward",
 				"num": 10423,
@@ -50504,8 +50636,8 @@
 				"name": "Simple",
 				"num": 86,
 				"gen": 4,
-				"desc": "When one of its stat stages is raised or lowered, the amount is doubled.",
-				"shortDesc": "When one of its stat stages is raised or lowered, the amount is doubled.",
+				"desc": "Doubles stat changes except positive field and Seed boosts or Z-Power.",
+				"shortDesc": "Doubles stat changes except positive field and Seed boosts or Z-Power.",
 				"rating": 4,
 				"flags": {
 					"breakable": 1
@@ -50948,7 +51080,7 @@
 				"name": "Soul Fire",
 				"num": 10008,
 				"gen": 9,
-				"desc": "Absorbs Fire and Ghost. On certain fields, Fire or Ghost hits raise higher offense once a turn. Haunted, Burning, Volcanic and Bewitched Woods grant the hit bonus. Draws in Fire and Ghost moves. Absorbing them or Will-O-Wisp grants +1 Attack and Sp. Atk. Ignores weather damage. Its burns bypass immunity and mist. Fire and Ghost attacks bypass type immunities, are resisted by Steel and Dark, and deal 4x damage to other Soul Fire users.",
+				"desc": "Absorbs Fire and Ghost. On certain fields, Fire or Ghost hits raise higher offense once a turn. Haunted, Burning, Volcanic and Bewitched Woods grant the hit bonus. Draws in Fire and Ghost moves. Absorbing them or Will-O-Wisp grants +1 Attack and Sp. Atk. Ignores weather damage. Its burns bypass immunity and mist. Fire and Ghost attacks bypass type immunities, are resisted by Steel and Dark, and hit other Soul Fire users without a damage bonus.",
 				"shortDesc": "Absorbs Fire and Ghost. On certain fields, Fire or Ghost hits raise higher offense once a turn.",
 				"rating": 4,
 				"flags": {
@@ -52486,8 +52618,8 @@
 				"name": "Titan Pincer",
 				"num": 10502,
 				"gen": 9,
-				"desc": "Crabhammer and physical Steel-type moves use its Defense instead of Attack when its Defense is higher.",
-				"shortDesc": "Crabhammer and physical Steel moves use Defense when higher than Attack.",
+				"desc": "Crabhammer and physical Steel moves use the higher of Attack or adjusted Defense. For damage, each positive Defense stage adds 15% instead of 50%. Defense drops and incoming damage use normal scaling.",
+				"shortDesc": "Crabhammer and physical Steel moves use the higher of Attack or adjusted Defense.",
 				"rating": 1.5,
 				"flags": {
 					"breakable": 1
@@ -52508,7 +52640,7 @@
 				"name": "Tome of Avarice",
 				"num": 12194,
 				"gen": 9,
-				"desc": "Immutable + Misaligned Stars. Recorded attacks deal 30% less. After 2 records, Forbidden Knowledge drains up to 2 PP per recorded move on a Dark or Ghost hit. Hollow Paradise grants boost theft with Greed Gospel at 4 Revisions. At 5, any hit can trigger it or a lethal hit can leave you at ¼ HP once.",
+				"desc": "Immutable + Misaligned Stars. Recorded attacks deal 30% less. Greed Gospel drains up to 2 PP per recorded move once per entry. Hollow Paradise grants boost theft with Greed Gospel at 4 Revisions. At 5, any hit can trigger it or a lethal hit can leave you at ¼ HP once. After the payoff, the next attack against a member costs 1 extra PP.",
 				"shortDesc": "Immutable + Misaligned Stars. Records attacks for 30% resistance and a PP drain.",
 				"rating": 4,
 				"flags": {
@@ -52626,8 +52758,8 @@
 				"name": "Toxic Renewal",
 				"num": 10155,
 				"gen": 9,
-				"desc": "Strengthens same-type attacks with Adaptability. Once per entry, a single-target Poison attack that damages an unstatused foe poisons it. An immune foe leaves the effect ready.",
-				"shortDesc": "Adaptability. Each entry, the first eligible single-target Poison hit poisons its foe.",
+				"desc": "Stronger STAB. Poison hits poison foes below their normal Speed stage. Dragon attacks gain 25% power against poisoned foes. Ignores Water Surface and Underwater Speed penalties.",
+				"shortDesc": "Adaptability + Blackwater Venom.",
 				"rating": 4.5,
 				"flags": {},
 				"isNonstandard": null
@@ -52693,9 +52825,9 @@
 				"name": "Transfixing Gaze",
 				"num": 11255,
 				"gen": 9,
-				"desc": "Frisk: removes opposing Illusions, reveals their held items, and each revealed item holder has a 30% chance of Embargo. While it remains active with its ability functioning, opposing moves cannot switch their user out. The first pivot it stops each entry is also Disabled through the following turn. Manual, forced and item-triggered switches still work.",
-				"shortDesc": "Opposing moves cannot pivot while it stays active.",
-				"rating": 1.5,
+				"desc": "Once per entry, a Psychic attack that damages a surviving foe disables its last move through the next turn. Only a successful Disable spends the use.",
+				"shortDesc": "First Psychic hit each entry disables the foe’s last move for two turns.",
+				"rating": 4,
 				"flags": {},
 				"isNonstandard": null
 			},
@@ -53302,9 +53434,19 @@
 				"name": "Venom Bastion",
 				"num": 10117,
 				"gen": 9,
-				"desc": "Stamina raises Defense by 1 and heals 1/16 max HP on the first damaging enemy hit each turn. Bug moves receive STAB, without changing typing or stacking with Bug STAB. Once per entry, Poison/Steel HP damage to an already-poisoned surviving foe blocks healing through the next turn. Only a newly applied Heal Block spends the use. Crimson Scorpion: Sniper and Long Reach. Bug and Poison STAB. Once per entry, an ally dropping below half HP primes +1 priority on your next attack. Halve one lethal hit on your Heart partner per entry. In New World, a living Heart prevents grounded Speed loss. Crit items do not stack with the partner bonus. Pin Missile becomes Hell’s Snipe. Reconstruction fires five shots instead of three or adds a 30 BP shot to other attacks. After the last Heart falls, inherit its protection against repeated attacks. Bring both. Each faint adds a page and records its last eligible attack. At 2, take 10% less damage. At 3, spend the book on hit and heal ⅛ HP. Recorded moves stay. In doubles, follow up on the same foe for +1 crit stage. New World keeps two attacks, adds a bonus first page and refunds one on first use.",
-				"shortDesc": "Crimson Scorpion + Stamina. Poison or Steel hits can block a poisoned foe’s healing.",
+				"desc": "Stamina + Barbed Charge. Bug moves receive STAB and a 30% poison chance. Once per entry, a Poison or Steel hit on an already-poisoned surviving foe blocks healing for two turns. Starting with Crimson Scorpion grants Crimson Bastion instead.",
+				"shortDesc": "Stamina + Barbed Charge. Keeps Crimson Scorpion if selected before Mega Evolution.",
 				"rating": 4,
+				"flags": {},
+				"isNonstandard": null
+			},
+			"venombrood": {
+				"name": "Venom Brood",
+				"num": 35633,
+				"gen": 9,
+				"desc": "Bug attacks gain 50% power at one-third HP or less. Contact attackers have a 30% chance to be poisoned, or 60% on Wasteland.",
+				"shortDesc": "Swarm + Poison Point.",
+				"rating": 2,
 				"flags": {},
 				"isNonstandard": null
 			},
@@ -54059,7 +54201,7 @@
 				"name": "Witch's Counsel",
 				"num": 34213,
 				"gen": 9,
-				"desc": "Forewarn. Survive the predicted move to heal the family by ⅛ HP. Revealing the move earns a Revision. Surviving it earns another once per entry. Perfect Outcome cures the family, clears active allies’ stat drops and sets Safeguard. Hollow Paradise • 3 blocks drops and cuts damage 10%. At 5, +25% through screens and Defense boosts. Active members heal ¼ and clear drops.",
+				"desc": "Forewarn. Reveal and survive the predicted move for 1 Revision each. Surviving heals members ⅛ once per entry. Perfect Outcome cures family status and sets Safeguard. Hollow Paradise • 3 blocks drops and cuts damage 10%. At 5, +25% through screens and defense boosts. Active members heal ¼ and clear drops. Next enemy attack on a member costs +1 PP once.",
 				"shortDesc": "Forewarn. Survive the predicted move to heal the family by ⅛ HP.",
 				"rating": 4,
 				"flags": {},
@@ -54129,8 +54271,8 @@
 				"name": "World Axis",
 				"num": 11988,
 				"gen": 9,
-				"desc": "Starts Wonder Room on entry, including Mega Evolution, using its normal duration rules. An existing Wonder Room is not toggled off or refreshed. Successfully using Guard Split, Power Split, Guard Swap, Power Swap, Heart Swap, Speed Swap, Pain Split, Power Trick, or Power Shift charges the next damaging move to 1.5x power. Charges do not stack. The charge is spent when the attack is attempted, including misses and Protect; being unable to move preserves it. All hits and targets of that move receive the bonus. Fixed damage is unchanged. Two-turn attacks spend the charge on their attacking turn; delayed attacks retain the bonus in their queued attack. Switching out or losing the ability clears the charge; Baton Pass cannot transfer it. Orbit Shift Pressure: Ground or Psychic attacks build once per foe damaged per move. Switching banks progress. The first heals 1/16 HP. After two charges the next qualifying hit releases the effect. Set Light Screen for 3 turns and remove hazards from your side.",
-				"shortDesc": "Starts Wonder Room. Ground or Psychic hits build to clear hazards and set Light Screen.",
+				"desc": "Starts Wonder Room on entry without refreshing it. Guard Split, Power Split, Guard Swap, Power Swap, Heart Swap, Speed Swap, Pain Split, Power Trick or Power Shift charge the next attack to 1.5x on success. One charge only. Misses and Protect spend it. Switching or losing the ability clears it. Relic Beam gives beams, pulses and bullets 30% more power. Special ones use Defense with +10% for each of the first two positive stages and +5% for each later stage (40% at +6). Screens last 6 turns (8 with Light Clay). Rapid Spin clears defensive drops. Orbit Shift Pressure: Ground or Psychic attacks build once per foe damaged per move. Switching banks progress. The first heals 1/16 HP. After two charges the next qualifying hit releases the effect. Set Light Screen for 3 turns and remove hazards from your side.",
+				"shortDesc": "Relic Beam + Wonder Room. Ground or Psychic hits build to clear hazards and set Light Screen.",
 				"rating": 4,
 				"flags": {},
 				"isNonstandard": null
@@ -54221,8 +54363,8 @@
 				"name": "Zen Mode",
 				"num": 161,
 				"gen": 5,
-				"desc": "If it is a Darmanitan or Galarian Darmanitan, it changes to Zen Mode if it has 1/2 or less of its max HP at the end of a turn. Galarian Darmanitan heals 1/8 max HP the first time low HP activates Zen Mode in a battle. Standard Darmanitan is also Zen Mode in Ashen Beach or Psychic Terrain. Galarian Darmanitan is also Zen Mode in Icy Terrain, Snowy Mountain, or Cold Eclipse. If Darmanitan's HP is above 1/2 of its max HP and the matching field is not active, it changes back to Standard Mode.",
-				"shortDesc": "Zen at half HP or on matching fields. Galar heals 1/8 on its first low-HP transformation.",
+				"desc": "If it is a Darmanitan or Galarian Darmanitan, it changes to Zen Mode if it has 1/2 or less of its max HP at the end of a turn. Unovan Darmanitan uses its higher offense for Fire and Psychic attacks in both forms. Galarian Darmanitan heals 1/8 max HP the first time low HP activates Zen Mode in a battle. Standard Darmanitan is also Zen Mode in Ashen Beach or Psychic Terrain. Galarian Darmanitan is also Zen Mode in Icy Terrain, Snowy Mountain, or Cold Eclipse. If Darmanitan's HP is above 1/2 of its max HP and the matching field is not active, it changes back to Standard Mode.",
+				"shortDesc": "Zen at half HP or on matching fields. Unova adapts Fire and Psychic. Galar heals 1/8 once.",
 				"rating": 0,
 				"flags": {
 					"failroleplay": 1,
@@ -59395,13 +59537,7 @@
 					"adaptivecategory": 1
 				},
 				"desc": "",
-				"shortDesc": "Adaptive pulse. Clears the highest boosted stat on a Black Star hit.",
-				"secondaries": [
-					{
-						"chance": 20,
-						"volatileStatus": "flinch"
-					}
-				],
+				"shortDesc": "Adaptive pulse. Clears the target’s highest positive stat stage on hit.",
 				"hasSheerForceBoost": false
 			},
 			"cut": {
@@ -59538,6 +59674,27 @@
 				},
 				"desc": "No additional effect.",
 				"shortDesc": "No additional effect. Hits adjacent foes.",
+				"hasSheerForceBoost": false
+			},
+			"deadreckoning": {
+				"name": "Dead Reckoning",
+				"num": 34282,
+				"type": "Psychic",
+				"category": "Special",
+				"basePower": 90,
+				"accuracy": 100,
+				"critRatio": 1,
+				"pp": 10,
+				"priority": 0,
+				"target": "normal",
+				"flags": {
+					"protect": 1,
+					"mirror": 1,
+					"metronome": 1,
+					"adaptivecategory": 1
+				},
+				"desc": "",
+				"shortDesc": "Adaptive. Lowers the higher offensive stat by one stage.",
 				"hasSheerForceBoost": false
 			},
 			"decorate": {
@@ -64877,7 +65034,7 @@
 					"adaptivecategory": 1,
 					"megasignature": 1
 				},
-				"desc": "Uses the higher of the user's Attack and Sp. Atk. Always gets the same-type attack bonus. Starts as Rock. Against a foe that damaged the user since it switched in, it turns Ghost unless the foe resists or is immune to Ghost, or is weak to Rock.",
+				"desc": "Uses the higher of the user's Attack and Sp. Atk. Always gets the same-type attack bonus. Starts as Rock. Against a foe that damaged the user since it switched in, it turns Ghost unless the foe resists or is immune to Ghost, or is weak to Rock. With Tome of Avarice, drains up to 2 PP per recorded move once per entry.",
 				"shortDesc": "Adaptive. Always gets STAB. Can turn Ghost against a foe that damaged the user.",
 				"hasSheerForceBoost": false
 			},
@@ -69752,6 +69909,27 @@
 				"shortDesc": "Picks a random move.",
 				"hasSheerForceBoost": false
 			},
+			"midnightreflection": {
+				"name": "Midnight Reflection",
+				"num": 34505,
+				"type": "Dark",
+				"category": "Special",
+				"basePower": 90,
+				"accuracy": 100,
+				"critRatio": 1,
+				"pp": 15,
+				"priority": 0,
+				"target": "normal",
+				"flags": {
+					"protect": 1,
+					"mirror": 1,
+					"adaptivecategory": 1,
+					"megasignature": 1
+				},
+				"desc": "Uses the higher of the user's Attack and Sp. Atk. On hit sets Reflect for five turns. If Reflect is already up, sets Light Screen instead. Does not refresh either screen.",
+				"shortDesc": "Adaptive. Sets Reflect on hit, or Light Screen if Reflect is active.",
+				"hasSheerForceBoost": false
+			},
 			"mightycleave": {
 				"name": "Mighty Cleave",
 				"num": 910,
@@ -74188,6 +74366,38 @@
 				],
 				"hasSheerForceBoost": false
 			},
+			"resonancecannon": {
+				"name": "Resonance Cannon",
+				"num": 34504,
+				"type": "Bug",
+				"category": "Special",
+				"basePower": 105,
+				"accuracy": 100,
+				"critRatio": 1,
+				"pp": 10,
+				"priority": 0,
+				"target": "normal",
+				"flags": {
+					"protect": 1,
+					"mirror": 1,
+					"sound": 1,
+					"bypasssub": 1,
+					"metronome": 1,
+					"adaptivecategory": 1,
+					"megasignature": 1
+				},
+				"desc": "Uses the higher of the user's Attack and Sp. Atk. Bug-type sound attack. Breaks Reflect, Light Screen and Aurora Veil before damage. 10% chance to lower Sp. Def.",
+				"shortDesc": "Adaptive. Breaks screens before damage. Sound move.",
+				"secondaries": [
+					{
+						"chance": 10,
+						"boosts": {
+							"spd": -1
+						}
+					}
+				],
+				"hasSheerForceBoost": false
+			},
 			"rest": {
 				"name": "Rest",
 				"num": 156,
@@ -74445,6 +74655,27 @@
 						}
 					}
 				],
+				"hasSheerForceBoost": false
+			},
+			"risingstar": {
+				"name": "Rising Star",
+				"num": 34281,
+				"type": "Fairy",
+				"category": "Special",
+				"basePower": 85,
+				"accuracy": 100,
+				"critRatio": 1,
+				"pp": 10,
+				"priority": 0,
+				"target": "allAdjacentFoes",
+				"flags": {
+					"protect": 1,
+					"mirror": 1,
+					"metronome": 1,
+					"adaptivecategory": 1
+				},
+				"desc": "",
+				"shortDesc": "Adaptive. Hits both foes. Heals 1/8 HP on a KO, once per move.",
 				"hasSheerForceBoost": false
 			},
 			"risingvoltage": {
@@ -78288,12 +78519,7 @@
 					"adaptivecategory": 1
 				},
 				"desc": "",
-				"shortDesc": "Adaptive sound. Confuses foes that gained stats this turn. White Star clears user’s stat drops.",
-				"secondaries": [
-					{
-						"chance": 100
-					}
-				],
+				"shortDesc": "Adaptive sound. Clears the user’s negative stat stages on hit.",
 				"hasSheerForceBoost": false
 			},
 			"starverdict": {
@@ -80600,7 +80826,7 @@
 					"megasignature": 1
 				},
 				"desc": "Uses the higher of the user's Attack and Sp. Atk. Adaptive sound move. Hits all adjacent foes, cures their burns and has a 15% chance to lower Sp. Atk by 1.",
-				"shortDesc": "Adaptive. Hits foes only. 15% to lower Sp. Atk (30% with Serene Grace).",
+				"shortDesc": "Adaptive. Hits foes only. 15% to lower Sp. Atk.",
 				"secondaries": [
 					{
 						"chance": 100,
@@ -90353,6 +90579,23 @@
 				"zMove": "Light That Burns the Sky",
 				"zMoveFrom": "Photon Geyser"
 			},
+			"umbreonite": {
+				"name": "Umbreonite",
+				"num": 20006,
+				"desc": "Allows Umbreon to Mega Evolve into Umbreon-Perfect.",
+				"shortDesc": "Allows Umbreon to Mega Evolve into Umbreon-Perfect.",
+				"gen": 9,
+				"isNonstandard": null,
+				"megaStone": {
+					"Umbreon": "Umbreon-Perfect"
+				},
+				"itemUser": [
+					"Umbreon"
+				],
+				"fling": {
+					"basePower": 80
+				}
+			},
 			"unremarkableteacup": {
 				"name": "Unremarkable Teacup",
 				"num": 2403,
@@ -91001,6 +91244,7 @@
 			],
 			"ballastplating": [],
 			"ballfetch": [],
+			"barbedcharge": [],
 			"barbharvest": [
 				"suctioncups"
 			],
@@ -91029,6 +91273,10 @@
 			"beyondfear": [],
 			"bigpecks": [],
 			"bindingchain": [],
+			"blackenedresolve": [
+				"innerfocus",
+				"frisk"
+			],
 			"blackfang": [],
 			"blackviper": [
 				"whiplash",
@@ -91135,10 +91383,7 @@
 				"eartheater"
 			],
 			"byxbysiontouch": [],
-			"cactuschorus": [
-				"waterabsorb",
-				"sandrush"
-			],
+			"cactuschorus": [],
 			"calculatedshot": [
 				"frisk"
 			],
@@ -91226,7 +91471,6 @@
 			],
 			"coldlogic": [
 				"toughclaws",
-				"aftermath",
 				"forewarn",
 				"limitless"
 			],
@@ -91301,6 +91545,10 @@
 				"infiltrator"
 			],
 			"crescentrend": [],
+			"crimsonbastion": [
+				"venombastion",
+				"crimsonscorpion"
+			],
 			"crimsonscorpion": [
 				"sniper",
 				"longreach"
@@ -91442,10 +91690,6 @@
 				"regenerator",
 				"falsememories"
 			],
-			"divinemockery": [
-				"hydrabond",
-				"moldbreaker"
-			],
 			"doomwarning": [
 				"magicbounce",
 				"disastercall"
@@ -91520,6 +91764,7 @@
 			"dunehunter": [
 				"innerfocus"
 			],
+			"dunekeeper": [],
 			"duneterror": [
 				"sandstream",
 				"shedskin",
@@ -91542,6 +91787,9 @@
 				"echofiend"
 			],
 			"eclipse": [],
+			"eclipsemirror": [
+				"magicbounce"
+			],
 			"eclipsevision": [],
 			"effectspore": [],
 			"eject": [],
@@ -91575,7 +91823,8 @@
 				"telepathy"
 			],
 			"encorearia": [
-				"serenegrace"
+				"liquidvoice",
+				"soundproof"
 			],
 			"endlessgullet": [],
 			"endlesspursuit": [
@@ -91649,7 +91898,8 @@
 			"fightingfiend": [],
 			"filter": [],
 			"finalcut": [
-				"infiltrator"
+				"infiltrator",
+				"superluck"
 			],
 			"finalnote": [],
 			"firemane": [],
@@ -91711,7 +91961,7 @@
 			"friendguard": [],
 			"frightfulwings": [
 				"intimidate",
-				"owntempo"
+				"stormdrain"
 			],
 			"frillflash": [
 				"dazzling"
@@ -92047,6 +92297,10 @@
 			"iceface": [],
 			"icemirror": [],
 			"icescales": [],
+			"idolslegacy": [
+				"competitive",
+				"owntempo"
+			],
 			"ilexshrine": [],
 			"illuminate": [],
 			"illusion": [],
@@ -92489,6 +92743,10 @@
 			"noseformation": [
 				"elevate"
 			],
+			"oasisthorns": [
+				"ironbarbs",
+				"stormdrain"
+			],
 			"oblivious": [],
 			"obsidianshell": [],
 			"oceanicwings": [
@@ -92663,6 +92921,9 @@
 				"chlorophyll"
 			],
 			"positivecircuit": [
+				"battery"
+			],
+			"powercell": [
 				"battery"
 			],
 			"powerconstruct": [],
@@ -93004,6 +93265,7 @@
 				"shellarmor",
 				"moldbreaker"
 			],
+			"riptidegrip": [],
 			"risingmarksman": [],
 			"risingrhythm": [],
 			"risingstriker": [],
@@ -93163,6 +93425,7 @@
 				"limber"
 			],
 			"setpiece": [],
+			"sevenfoldgrip": [],
 			"seviischooling": [
 				"schooling",
 				"hydrabond",
@@ -93270,6 +93533,7 @@
 				"compoundeyes",
 				"keeneye"
 			],
+			"silkspinner": [],
 			"silkward": [],
 			"silverwingcanticle": [],
 			"simple": [],
@@ -93716,7 +93980,8 @@
 				"shielddust"
 			],
 			"toxicrenewal": [
-				"adaptability"
+				"adaptability",
+				"blackwatervenom"
 			],
 			"toxicserenity": [
 				"poisonheal"
@@ -93730,9 +93995,7 @@
 				"merciless"
 			],
 			"trace": [],
-			"transfixinggaze": [
-				"frisk"
-			],
+			"transfixinggaze": [],
 			"transistor": [],
 			"treasuretitan": [
 				"eartheater",
@@ -93876,7 +94139,11 @@
 			],
 			"venombastion": [
 				"stamina",
-				"crimsonscorpion"
+				"barbedcharge"
+			],
+			"venombrood": [
+				"swarm",
+				"poisonpoint"
 			],
 			"venomcanticle": [],
 			"venomheal": [
@@ -94067,7 +94334,9 @@
 				"fluffy",
 				"starlens"
 			],
-			"worldaxis": [],
+			"worldaxis": [
+				"relicbeam"
+			],
 			"worldbinder": [
 				"moldbreaker"
 			],
@@ -94849,7 +95118,7 @@
 			],
 			"venombastion": [
 				"stamina",
-				"crimsonscorpion"
+				"barbedcharge"
 			],
 			"rimeknuckle": [
 				"ironfist",
@@ -95133,10 +95402,6 @@
 				"starlens",
 				"misalignedstars"
 			],
-			"divinemockery": [
-				"hydrabond",
-				"moldbreaker"
-			],
 			"truehydra": [
 				"hydrabond",
 				"regenerator",
@@ -95183,7 +95448,7 @@
 			"insomnia": [],
 			"frightfulwings": [
 				"intimidate",
-				"owntempo"
+				"stormdrain"
 			],
 			"intimidate": [],
 			"intrepidsword": [],
@@ -95638,7 +95903,8 @@
 				"drizzle"
 			],
 			"toxicrenewal": [
-				"adaptability"
+				"adaptability",
+				"blackwatervenom"
 			],
 			"stormcircuit": [
 				"electricsurge",
@@ -95746,7 +96012,6 @@
 			],
 			"coldlogic": [
 				"toughclaws",
-				"aftermath",
 				"forewarn",
 				"limitless"
 			],
@@ -95930,7 +96195,8 @@
 				"stamina"
 			],
 			"encorearia": [
-				"serenegrace"
+				"liquidvoice",
+				"soundproof"
 			],
 			"peppersting": [
 				"insomnia"
@@ -96194,9 +96460,7 @@
 				"drought"
 			],
 			"venomignition": [],
-			"transfixinggaze": [
-				"frisk"
-			],
+			"transfixinggaze": [],
 			"freshplumage": [
 				"naturalcure"
 			],
@@ -96377,10 +96641,6 @@
 			],
 			"icebreaker": [
 				"hypercutter"
-			],
-			"cactuschorus": [
-				"waterabsorb",
-				"sandrush"
 			],
 			"crushingvenom": [
 				"strongjaw"
@@ -96986,7 +97246,9 @@
 				"naturalcure",
 				"healer"
 			],
-			"worldaxis": [],
+			"worldaxis": [
+				"relicbeam"
+			],
 			"gravitywell": [],
 			"arcanechamber": [],
 			"mirrorchamber": [],
@@ -97451,7 +97713,16 @@
 				"wonderskin"
 			],
 			"finalcut": [
-				"infiltrator"
+				"infiltrator",
+				"superluck"
+			],
+			"idolslegacy": [
+				"competitive",
+				"owntempo"
+			],
+			"blackenedresolve": [
+				"innerfocus",
+				"frisk"
 			],
 			"endlesspursuit": [
 				"sturdy",
@@ -97488,6 +97759,18 @@
 			],
 			"kingscurse": [
 				"mummy"
+			],
+			"powercell": [
+				"battery"
+			],
+			"venombrood": [
+				"swarm",
+				"poisonpoint"
+			],
+			"barbedcharge": [],
+			"crimsonbastion": [
+				"venombastion",
+				"crimsonscorpion"
 			],
 			"patchworkheart": [],
 			"crimsonscorpion": [
@@ -97527,7 +97810,19 @@
 			"stampede": [
 				"intimidate",
 				"scrappy"
-			]
+			],
+			"eclipsemirror": [
+				"magicbounce"
+			],
+			"oasisthorns": [
+				"ironbarbs",
+				"stormdrain"
+			],
+			"cactuschorus": [],
+			"dunekeeper": [],
+			"silkspinner": [],
+			"riptidegrip": [],
+			"sevenfoldgrip": []
 		},
 		"abilityGuides": {
 			"tyrantdomain": {
@@ -97639,16 +97934,14 @@
 				"summary": "Dazzling and sound STAB. A White Star weakens the next attack and heals the target.",
 				"points": [
 					"☆ White Star. One attack deals 35% less. The target heals ⅛ HP. Delcatty cures status too.",
-					"With both partners active, protect the whole side. Spent White Stars turn black with Final Cut.",
-					"Starlit Lie clears your stat drops."
+					"First sound hit creates White Star. Starlit Lie clears your stat drops."
 				]
 			},
 			"finalcut": {
 				"summary": "Infiltrator. Mark foes that hit you, boost or KO an ally. Strike harder and heal.",
 				"points": [
 					"★ Black Star. The next hit gains 35% and ignores defensive boosts. Heal ⅛ HP.",
-					"Perfect Idol shares the heal, even benched. Return one White Star per entry.",
-					"Curtain Fall clears the highest boosted stat."
+					"First foe boost or hit taken creates Black Star. Curtain Fall clears the highest boost."
 				]
 			},
 			"gildedgrace": {
@@ -97975,6 +98268,13 @@
 			}
 		},
 		"stoneMoveRoutes": [
+			{
+				"form": "umbreonperfect",
+				"species": "umbreon",
+				"stone": "umbreonite",
+				"base": "baddybad",
+				"move": "midnightreflection"
+			},
 			{
 				"form": "charizardmegax",
 				"species": "charizard",
@@ -98981,6 +99281,11 @@
 				"move": "moonlesscut",
 				"component": "shellarmor"
 			},
+			"vikavolt": {
+				"ability": "hovercannon",
+				"base": "bugbuzz",
+				"move": "resonancecannon"
+			},
 			"primarina": {
 				"ability": "encorearia",
 				"base": "sparklingaria",
@@ -99386,6 +99691,76 @@
 				"base": "waterpulse",
 				"move": "abysspulse"
 			},
+			"primarina:idolslegacy": {
+				"ability": "idolslegacy",
+				"base": "dazzlinggleam",
+				"move": "risingstar"
+			},
+			"primarinaalt:idolslegacy": {
+				"ability": "idolslegacy",
+				"base": "dazzlinggleam",
+				"move": "risingstar"
+			},
+			"meowsticf:idolslegacy": {
+				"ability": "idolslegacy",
+				"base": "dazzlinggleam",
+				"move": "risingstar"
+			},
+			"indeedeef:idolslegacy": {
+				"ability": "idolslegacy",
+				"base": "dazzlinggleam",
+				"move": "risingstar"
+			},
+			"bellossom:idolslegacy": {
+				"ability": "idolslegacy",
+				"base": "dazzlinggleam",
+				"move": "risingstar"
+			},
+			"oricorio:idolslegacy": {
+				"ability": "idolslegacy",
+				"base": "dazzlinggleam",
+				"move": "risingstar"
+			},
+			"oricoriopompom:idolslegacy": {
+				"ability": "idolslegacy",
+				"base": "dazzlinggleam",
+				"move": "risingstar"
+			},
+			"oricoriopau:idolslegacy": {
+				"ability": "idolslegacy",
+				"base": "dazzlinggleam",
+				"move": "risingstar"
+			},
+			"oricoriosensu:idolslegacy": {
+				"ability": "idolslegacy",
+				"base": "dazzlinggleam",
+				"move": "risingstar"
+			},
+			"slowking:blackenedresolve": {
+				"ability": "blackenedresolve",
+				"base": "psychic",
+				"move": "deadreckoning"
+			},
+			"meowstic:blackenedresolve": {
+				"ability": "blackenedresolve",
+				"base": "psychic",
+				"move": "deadreckoning"
+			},
+			"indeedee:blackenedresolve": {
+				"ability": "blackenedresolve",
+				"base": "psychic",
+				"move": "deadreckoning"
+			},
+			"inteleon:blackenedresolve": {
+				"ability": "blackenedresolve",
+				"base": "psychic",
+				"move": "deadreckoning"
+			},
+			"zoroark:blackenedresolve": {
+				"ability": "blackenedresolve",
+				"base": "psychic",
+				"move": "deadreckoning"
+			},
 			"delcatty:perfectidol": {
 				"ability": "perfectidol",
 				"base": "alluringvoice",
@@ -99541,13 +99916,13 @@
 				"base": "pinmissile",
 				"move": "hellssnipe"
 			},
-			"scolipedemega:venombastion": {
-				"ability": "venombastion",
+			"scolipedemega:crimsonbastion": {
+				"ability": "crimsonbastion",
 				"base": "pinmissile",
 				"move": "hellssnipe"
 			},
-			"scolipedemegaazzy:venombastion": {
-				"ability": "venombastion",
+			"scolipedemegaazzy:crimsonbastion": {
+				"ability": "crimsonbastion",
 				"base": "pinmissile",
 				"move": "hellssnipe"
 			},

@@ -111,6 +111,7 @@ class ModifiableValue {
 					'scatterbrain',
 					'springstriker', 'summerstriker', 'autumnstriker', 'winterstriker',
 				].includes(activeId) ||
+				(activeId === 'worldaxis' && abilityName === 'Relic Beam') ||
 				(activeId === 'quarrycannon' && abilityName === 'Mega Launcher') ||
 				(['updraft', 'stormsovereign'].includes(activeId) && abilityName === 'Competitive') ||
 				[
@@ -782,7 +783,7 @@ class BattleTooltips {
 	) {
 		const species = pokemon.side.battle.dex.species.get(form);
 		if (!species.exists) return {pokemon, serverPokemon};
-		const ability = species.abilities[0];
+		const ability = Dex.getFormAbility(species, serverPokemon.ability || serverPokemon.baseAbility);
 		const stats = species.id === 'sevipermega' && serverPokemon.megaStats || serverPokemon.stats;
 		serverPokemon = {
 			...serverPokemon, speciesForme: species.name, ability, baseAbility: ability,
@@ -1324,6 +1325,16 @@ class BattleTooltips {
 			'<div class="tooltip-section"><strong>Adaptive Cycle' +
 			(memory.active ? '' : ' (paused)') +
 			'</strong><br />';
+		if (memory.version === 2) {
+			const types = memory.activeTypes.map(esc);
+			text += types.length ? '25% less damage from ' + types.join(' and ') + '.<br />' : 'No types remembered yet.<br />';
+			for (const foe of Object.values(memory.opponents)) {
+				const label = esc(foe.label.replace(/^p[1-4][a-z]?:\s*/, ''));
+				text += '<b>' + label + '</b> · ' + progress(foe.points, 3) + '<br />';
+			}
+			return text + 'Survive 3 attacks from one foe to countertype and deal 20% more to it.' +
+				'<br />Switching keeps progress. Z-Moves do not build it or trigger a type change.</div>';
+		}
 		text += '<b>Z-Move weakness:</b> 4× damage through Protect, weather and type immunity.<br />';
 		[true, false].forEach(active => {
 			const types = Object.entries(memory.types || {}).filter(
@@ -2453,6 +2464,8 @@ class BattleTooltips {
 			).flags['sound'];
 			if (isSound && move.category !== 'Status' && moveType === 'Normal' && value.abilityModify(0,
 				'Venom Canticle')) moveType = 'Poison';
+			if (isSound && move.category !== 'Status' && moveType === 'Normal' && value.abilityModify(0,
+				'Cactus Chorus')) moveType = 'Grass';
 			if (isSound && (value.abilityModify(0, 'Liquid Voice') || value.abilityModify(0, 'Storm Calling'))) {
 				moveType = this.battle.hasPseudoWeather('Icy Terrain') ? 'Ice' : 'Water';
 			} else if (isSound && value.abilityModify(0, 'Tidal Voice')) {
@@ -2473,6 +2486,7 @@ class BattleTooltips {
 			category = stats.atk >= stats.spa ? 'Physical' : 'Special';
 		}
 		const adaptive = !forMaxMove && !move.isZ && !move.isMax && (move.flags.adaptivecategory ||
+			(move.category !== 'Status' && ['Fire', 'Psychic'].includes(moveType) && ['darmanitan', 'darmanitanzen'].includes(pokemon.getSpecies(serverPokemon).id) && value.tryAbility('Zen Mode')) ||
 			(move.id === 'razorwind' && pokemon.getSpecies(serverPokemon).baseSpecies === 'Absol') ||
 			(move.id === 'ancientpower' && pokemon.getSpecies(serverPokemon).passives.includes('relicarmor')));
 		const specialTie = adaptive || [
@@ -2692,7 +2706,9 @@ class BattleTooltips {
 		const modifiedStats = this.calculateModifiedStats(pokemon, serverPokemon);
 
 		// Adaptive signatures select category from staged stats before field previews.
-		if (move.flags.adaptivecategory || (move.id === 'razorwind' && pokemon.getSpecies(serverPokemon).baseSpecies === 'Absol') ||
+		if (move.flags.adaptivecategory || (!move.isZ && !move.isMax && move.category !== 'Status' &&
+			['Fire', 'Psychic'].includes(moveType) && ['darmanitan', 'darmanitanzen'].includes(pokemon.getSpecies(serverPokemon).id) && value.tryAbility('Zen Mode')) ||
+			(move.id === 'razorwind' && pokemon.getSpecies(serverPokemon).baseSpecies === 'Absol') ||
 			(move.id === 'ancientpower' && pokemon.getSpecies(serverPokemon).passives.includes('relicarmor')) || ['swift',
 			'kaboom', 'corrosivestrike', 'feverpitch', 'spectralscream', 'barbedweb', 'bunrakubeatdown', 'lastrespects', 'sheercold', 'queensgambit', 'winddance', 'timeblade', 'crestcleave', 'swarmsnare',
 			'wisteriamaelstrom', 'airstreamassault', 'dragonrend', 'sirenswrath', 'blacktestament', 'shockdoctrine', 'coldshoulder', 'solarpledge', 'lunarpledge', 'rebelanthem', 'laurellash'].includes(move.id) || (move.id === 'aurasphere' && value.tryAbility('Aura Sight'))) {
@@ -3364,6 +3380,18 @@ class BattleTooltips {
 			value.modify(4915 / 4096, 'Wonder Room');
 		}
 		if (pokemon.volatiles['sirensveil'] && move.category !== 'Status') value.modify(1.3, 'Siren’s Veil ready');
+		if (move.category !== 'Status' && attackTypes.includes('Psychic') && target?.status === 'frz') {
+			value.abilityModify(1.2, 'Mind Freeze');
+		}
+		// Relic Beam's Defense stages modify the offensive stat separately from base power.
+		if (move.category !== 'Status' && (move.flags.pulse || move.flags.bullet || move.name === 'Beacon Beam' || [
+			'aurorabeam', 'bubblebeam', 'chargebeam', 'dynamaxcannon', 'eternabeam',
+			'flashcannon', 'fleurcannon', 'icebeam', 'lusterpurge', 'meteorbeam',
+			'moongeistbeam', 'psybeam', 'signalbeam', 'solarbeam', 'steelbeam',
+			'beaconbeam', 'hydropump', 'thunderbolt', 'powergem', 'dazzlinggleam',
+		].includes(move.id)) && value.tryAbility('Relic Beam')) {
+			value.modify(1.3, 'Relic Beam');
+		}
 		if (pokemon.volatiles.worldaxis && move.category !== 'Status' && value.tryAbility('World Axis')) {
 			value.modify(1.5, 'World Axis charge');
 		}

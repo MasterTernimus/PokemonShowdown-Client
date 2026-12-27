@@ -11,7 +11,6 @@ const badges = Sprite.statusTable;
 describe('New Mega meters and mirrored techniques', () => {
 	for (const [ability, title, effect] of [
 		['Void Voice', 'Devotion', 'Safeguard'],
-		['Tome of Avarice', 'Forbidden Knowledge', '2 PP'],
 		['Expiration', 'Threefold Ruin', 'Taunt'],
 		['Astral Core', 'Cosmic Spin', 'hazards'],
 	]) {
@@ -27,7 +26,7 @@ describe('New Mega meters and mirrored techniques', () => {
 		});
 	}
 	for (const [ability, title] of [
-		['Enlightenment', 'Mantra'], ['Atrocity', 'Cinderheart'], ['Street Tyrant', 'Shakedown'],
+		['Tome of Avarice', 'Forbidden Knowledge'], ['Enlightenment', 'Mantra'], ['Atrocity', 'Cinderheart'], ['Street Tyrant', 'Shakedown'],
 		['Rime Knuckle', 'Icebreaker'], ['Bog Body', 'Capacitor'], ['Slow Clamp', 'Slow Boil'],
 	]) {
 		it('removes ' + title + ' from live badges, the bench and help text', () => {
@@ -72,7 +71,7 @@ describe('New Mega meters and mirrored techniques', () => {
 		for (const id of ['infinityready', 'limitlessready']) {
 			const tag = Sprite.getEffectTag(id);
 			assert.equal(tag.replace(/<[^>]+>/g, '').trim(), '∞');
-			assert.match(tag, /aria-label="[^"]*50%/);
+			assert.match(tag, /aria-label="[^"]*1\.5×/);
 			assert.match(tag, /data-tooltip="pressure"/);
 		}
 		assert.match(Sprite.getEffectTag('infinityready'), /halve one incoming/);

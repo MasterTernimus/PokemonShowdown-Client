@@ -16,6 +16,20 @@ describe('Public battle effects rail', () => {
   battle = new Battle({debug: true, log: ['|gen|9', '|gametype|doubles', '|player|p1|One', '|player|p2|Two', ...lines]});
   const r = new Room(); r.battle = battle; r.side = 'p1'; return r;
  }
+ it('counts down team stars, escapes their creator, and removes each side independently', () => {
+  const r = room(['|turn|1', '|-sidestart|p1: One|White Star|[turns] 3|[of] p1a: <Idol>|[silent]',
+   '|-sidestart|p2: Two|Black Star|[turns] 3|[of] p2b: Slowking|[silent]']);
+  const html = r.publicBattleEffectsHTML();
+  for (const text of ['☆ White Star','★ Black Star','25% less','25% power','3 turns','&lt;Idol&gt;','⅛ HP','Slowking']) {
+   assert(html.includes(text),text);
+  }
+  assert(!html.includes('<Idol>'));
+  battle.add('|upkeep');
+  assert.equal(battle.p1.sideConditions.whitestar[2],2);
+  battle.add('|-sideend|p1: One|White Star|[silent]');
+  assert(!r.publicBattleEffectsHTML().includes('White Star'));
+  assert(!battle.p1.starSources.whitestar && battle.p2.sideConditions.blackstar);
+ });
  it('shows fields, all supported room effects and both sides without a collapsed menu', () => {
   const r = room(['|-fieldstart|Rocky Terrain|[turns] 0', '|-fieldstart|Trick Room|[turns] 4', '|-fieldstart|Wonder Room|[turns] 3', '|-fieldstart|Magic Room|[turns] 2', '|-fieldstart|Gravity|[turns] 5', '|-sidestart|p1: One|move: Reflect', '|-sidestart|p1: One|move: Tailwind|[turns] 2', '|-sidestart|p2: Two|move: Light Screen|[turns] 3', '|-sidestart|p2: Two|move: Aurora Veil']);
   const before = JSON.stringify([battle.pseudoWeather, battle.p1.sideConditions, battle.p2.sideConditions]);

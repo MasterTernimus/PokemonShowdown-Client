@@ -47,7 +47,7 @@ describe('Passive tooltip calculations', () => {
   battle.weather = '';
   assert.equal(tips.calculateModifiedStats(p, own).spe, 200);
  });
- for (const ability of ['Sand Rush', 'Cactus Chorus']) it(ability + ' doubles Speed only once and respects suppression', () => {
+ for (const ability of ['Sand Rush']) it(ability + ' doubles Speed only once and respects suppression', () => {
   p.ability = own.ability = own.baseAbility = ability; own.passives = [];
   assert.equal(tips.calculateModifiedStats(p, own).spe, 100);
   battle.weather = 'sandstorm'; assert.equal(tips.calculateModifiedStats(p, own).spe, 200);

@@ -20,6 +20,7 @@ describe('Approved event, Relic Armor and Pulse client parity', () => {
     it('shows each non-Mega family option once in its assigned section', () => {
         const roles = new Set([...teamFamilies.values()].flatMap(family => [...family.abilities]));
         const promoted = {
+            zoroark: {shadowretainer: 'H'},
             scyther: {azureflash: 'H'},
             crobat: {shadowretainer: 'H'},
             crobatalt: {shadowretainer: 'H'},
@@ -76,6 +77,7 @@ describe('Approved event, Relic Armor and Pulse client parity', () => {
             delibird: {merchantofdeath: 'H'},
             mimikyubusted: {patchworkheart: '0'},
             shedinja: {shadowretainer: '0'},
+            scolipede: {crimsonscorpion: '0'}, scolipedeazzy: {crimsonscorpion: '0'},
             kingambit: {colourlessking: 'H'},
             honchkrow: {finalcut: '0', colourlessking: 'H'},
             gardevoir: {lastcolour: '1'}, gardevoirvoid: {lastcolour: '1'}, florges: {lastcolour: '1'}, florgesreborn: {lastcolour: '1'},
@@ -92,7 +94,9 @@ describe('Approved event, Relic Armor and Pulse client parity', () => {
             const hasEvents = ['S', 'E', 'F', 'G'].some(slot => species.abilities[slot]);
             assert.equal(events > 0, hasEvents, id);
             for (const [slot, name] of choices) {
-                const ordinary = promoted[id]?.[toID(name)];
+                const stardom = require('./fixtures/current-roster-approved.json').exactSlots[id];
+                const star = ["Idol's Legacy", "Blackened Resolve"].includes(name) && stardom?.[slot] === name;
+                const ordinary = star ? slot : promoted[id]?.[toID(name)];
                 if (ordinary) assert.equal(slot, ordinary);
                 else assert(['S', 'E', 'F', 'G'].includes(slot), id + '/' + name);
                 const matches = row => row[0] === 'ability' && row[1] === toID(name);

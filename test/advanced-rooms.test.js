@@ -88,14 +88,25 @@ describe('Advanced rooms client parity',()=>{
   battle.runMinor(['-setboost','p1a: Mew','spe','0'],{from:'move: Wonder Room'});
   assert.equal(p.boosts.spe||0,0);assert.equal(q.boosts.spe,-3);assert.equal(p.boosts.def,-2);
  });
+ it('only shows Mind Freeze power against frostbitten targets',()=>{
+  own.ability=own.baseAbility='Mind Freeze';p.ability=p.baseAbility='Mind Freeze';
+  const normal=power('psychic'),ice=power('icebeam');
+  q.status='frz';
+  assert.equal(power('psychic'),normal*1.2);
+  assert.equal(power('icebeam'),ice);
+ });
  it('shows World Axis data, its charge messages, and the next-attack power bonus',()=>{
   const mega=Dex.species.get('claydolmega');
   assert.equal(mega.abilities['0'],'World Axis');assert.equal(mega.baseStats.atk,100);assert.equal(mega.baseStats.spa,100);
   assert(Dex.abilities.get('worldaxis').desc.includes('Guard Split'));
   own.ability=own.baseAbility='World Axis';p.ability=p.baseAbility='World Axis';
+  assert(Dex.getAbilityEffects('worldaxis').has('relicbeam'));
+  assert(Dex.abilities.get('worldaxis').desc.includes('40% at +6'));
+  assert.equal(power('icebeam'),117);
   const before=power('psychic');
   battle.runMinor(['-start','p1a: Mew','ability: World Axis'],{});
   assert.equal(power('psychic'),before*1.5);
+  assert.equal(power('icebeam'),117*1.5);
   battle.runMinor(['-end','p1a: Mew','ability: World Axis'],{});
   assert.equal(power('psychic'),before);
   const parser=new BattleTextParser('p1');

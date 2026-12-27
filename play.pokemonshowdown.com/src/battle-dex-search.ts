@@ -325,7 +325,9 @@ function matchesCustomSearchGroup(species: AnyObject, query: string) {
 }
 
 function isExplicitFurfrouVariantSearch(species: AnyObject, query: string) {
-	return query === 'furfrou' && toID(species?.baseSpecies) === 'furfrou' && toID(species?.name) !== 'furfrou';
+	const id = toID(species?.name);
+	return query.length >= 3 && id.startsWith('furfrou') && id !== 'furfrou' &&
+		(id.startsWith(query) || id.slice(7).startsWith(query));
 }
 
 const CUSTOM_CAN_LEARN_OVERRIDES: {[speciesid: string]: {[moveid: string]: true}} = {
@@ -356,7 +358,7 @@ const teamFamilies = new Map([
 			'uncheckedassault', 'mourningsnow', 'frozenpromise', 'auroradomain', 'lastcolour', 'argentdevotion', 'voidvoice']),
 	}],
 	['shatteredstardom', {
-		name: 'Shattered Stardom', abilities: new Set(['perfectidol', 'finalcut']),
+		name: 'Shattered Stardom', abilities: new Set(['perfectidol', 'finalcut', 'idolslegacy', 'blackenedresolve']),
 	}],
 	['borrowedvoices', {name: 'Borrowed Voices', abilities: new Set([
 		'patchworkheart', 'crimsonscorpion', 'cursedmarionette', 'silkendecoy', 'venombastion',
@@ -812,7 +814,8 @@ class DexSearch {
 				if (isBattleOnlyVisualSpecies(id) || isVariantSelectorOnlySpecies(species)) return false;
 				const isCustomSpecies = isCustomSearchVisualForm(species) ||
 					isExplicitFurfrouVariantSearch(species, customSpeciesQuery);
-				return isCustomSpecies && (customOnly || matchesCustomSearchGroup(species, customSpeciesQuery) ||
+				return isCustomSpecies && (customOnly || isExplicitFurfrouVariantSearch(species, customSpeciesQuery) ||
+					matchesCustomSearchGroup(species, customSpeciesQuery) ||
 					toID(species.name) === customSpeciesQuery ||
 					window.getCustomVisualFamilyId?.(species) === customSpeciesQuery);
 			}) as ID[];
@@ -1023,7 +1026,7 @@ class DexSearch {
 				(VIVILLON_PATTERN_SPECIES.has(id) || isCAPSpecies(id) || isHiddenFakeSpecies(id) || isBattleOnlyVisualSpecies(id) ||
 					isVariantSelectorOnlySpecies(this.dex.species.get(id)) ||
 					(isHiddenTeamBuilderSpecies(id) && id !== query &&
-					!(query === 'furfrou' && id.startsWith('furfrou'))))
+					!isExplicitFurfrouVariantSearch(this.dex.species.get(id), query)))
 			) continue;
 
 			if (searchType && searchTypeIndex !== typeIndex) {
@@ -1503,8 +1506,8 @@ abstract class BattleTypedSearch<T extends SearchType> {
 		if (this.dex.gen >= 9 && speciesid === 'espeon' && moveid === 'icywind') {
 			return toID(this.set?.ability) === 'mindfreeze';
 		}
-		if (this.dex.gen >= 9 && speciesid === 'umbreon' && moveid === 'radiantassault') {
-			return toID(this.set?.ability) === 'ascendance';
+		if (this.dex.gen >= 9 && (speciesid === 'umbreon' || speciesid === 'umbreonperfect') && moveid === 'radiantassault') {
+			return false;
 		}
 		if (this.dex.gen >= 9 && Dex.getGen9MoveRemovals(speciesid).includes(moveid)) return false;
 		const move = this.dex.moves.get(moveid);
@@ -2152,9 +2155,6 @@ class BattleMoveSearch extends BattleTypedSearch<'move'> {
 		) {
 			return true;
 		}
-		if (species.id === 'umbreon' && abilityid === 'ascendance' && id === 'radiantassault') {
-			return true;
-		}
 
 		if (dex.gen === 1) {
 			// Usually not useless for Gen 1
@@ -2575,7 +2575,6 @@ class BattleMoveSearch extends BattleTypedSearch<'move'> {
 			'stabbyswarm', 'ickyinjection', 'scalyscorn',
 		];
 		const isEeveeStarter = ['eeveestarter', 'eeveestarteralt', 'divineon'].includes(species.id);
-		const isUmbreonAscendance = species.id === 'umbreon' && toID(this.set?.ability) === 'ascendance';
 		if (isEeveeStarter && toID(this.set?.ability) === 'sinisterblaze') {
 			// Ability-specific replacement: do not inherit Eevee-Starter's broad pool.
 			moves = [...SINISTER_BLAZE_EEVEE_MOVES];
@@ -2595,7 +2594,7 @@ class BattleMoveSearch extends BattleTypedSearch<'move'> {
 			moves = [...AEVIAN_DISCIPLINE_MOVES] as ID[];
 			sketchMoves = [];
 		}
-		if (species.id === 'umbreon' && !isUmbreonAscendance) {
+		if (species.baseSpecies === 'Umbreon') {
 			moves = moves.filter(id => id !== 'radiantassault');
 		}
 		if (isEeveeStarter && !isHackmons && !['sinisterblaze', 'ascendance'].includes(toID(this.set?.ability))) {
@@ -2616,9 +2615,6 @@ class BattleMoveSearch extends BattleTypedSearch<'move'> {
 			});
 		} else {
 			moves.sort();
-		}
-		if (isUmbreonAscendance) {
-			moves = ['radiantassault', ...moves.filter(id => id !== 'radiantassault')];
 		}
 		const pulseMoves = Dex.getPulseFixedMoves(species.id);
 		if (pulseMoves) {

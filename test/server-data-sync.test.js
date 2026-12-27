@@ -224,7 +224,7 @@ describe('Server data synchronization', () => {
 				assert.deepEqual(plain(dex.species.get('kinglergmax').abilities), {0: 'Crushing Depths'});
 				assert.match(dex.abilities.get('reinflate').desc, /Once per turn.*1\/4 max HP.*sound attack damages a foe directly.*active and alive/);
 				assert.match(dex.abilities.get('reinflate').shortDesc, /1\/4/);
-				assert.match(dex.abilities.get('titanpincer').desc, /Crabhammer and physical Steel-type moves.*Defense.*higher/);
+				assert.match(dex.abilities.get('titanpincer').desc, /Crabhammer and physical Steel moves use the higher of Attack or adjusted Defense.*positive Defense stage adds 15%/);
 				assert(!dex.getAbilityEffects('titanpincer').has('hypercutter'));
 				assert(dex.species.get('kingler').passives.includes('titanpincer'));
 			});

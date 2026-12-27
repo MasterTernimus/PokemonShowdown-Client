@@ -76,7 +76,8 @@ describe('Component-first Team Builder ability rows', () => {
   const html=visible(Dex.abilities.get('voidcrossing'));
   assert(html.includes('class="result abilityresult"'));
   assert(visible(Dex.abilities.get('blazingmane')).includes('Flash Fire'));
-  assert(visible(Dex.abilities.get('cactuschorus')).includes('Water Absorb + Sand Rush'));
+  assert(visible(Dex.abilities.get('cactuschorus')).includes('Grass'));
+  assert(!Dex.getAbilityEffects('cactuschorus').has('soundproof'));
   assert(html.includes('Magic Guard + Infiltrator'));
   assert(html.indexOf('Magic Guard + Infiltrator') < html.indexOf('Ghost hits or Power Gem'));
  });

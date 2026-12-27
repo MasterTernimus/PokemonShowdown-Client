@@ -1300,7 +1300,7 @@
 
 			// icon
 			buf += '<div class="setcol setcol-icon">';
-			if (customFormNames.length > 1 || (species.cosmeticFormes && species.cosmeticFormes.some(function (name) { return !DexSearch.isHiddenCosmeticPattern(name); }))) {
+			if (species.baseSpecies === 'Furfrou' || customFormNames.length > 1 || (species.cosmeticFormes && species.cosmeticFormes.some(function (name) { return !DexSearch.isHiddenCosmeticPattern(name); }))) {
 				buf += '<div class="setcell-sprite changeform"><i class="fa fa-caret-down"></i></div>';
 			} else {
 				buf += '<div class="setcell-sprite"></div>';
@@ -3264,8 +3264,9 @@
 				buf += '</select><small class="formnote">First entry only. Unavailable teammate uses Auto; Auto follows battle order.<br />' + (disguiseEffects.has('perfectillusion') ? 'Perfect Illusion copies STAB, eligible ability and passives until revealed.' : 'Illusion changes appearance only; it copies no traits.') + '</small></div></div>';
 			}
 			buf += '</form>';
-			if (customFormNames.length > 1 || (species.cosmeticFormes && species.cosmeticFormes.some(function (name) { return !DexSearch.isHiddenCosmeticPattern(name); }))) {
-				buf += '<button class="altform button">Change sprite</button>';
+			if (species.baseSpecies === 'Furfrou' || customFormNames.length > 1 || (species.cosmeticFormes && species.cosmeticFormes.some(function (name) { return !DexSearch.isHiddenCosmeticPattern(name); }))) {
+				buf += species.baseSpecies === 'Furfrou' ? '<button class="altform button">Choose trim (10)</button>' :
+					'<button class="altform button">Change sprite</button>';
 			}
 
 			this.$chart.html(buf);
@@ -4072,7 +4073,10 @@
 			if (window.ensureCustomSpecies) window.ensureCustomSpecies();
 			var species = this.room.curTeam.dex.species.get(this.curSet.species);
 			var customFormNames = window.getCustomCosmeticFormes ? window.getCustomCosmeticFormes(species) : [];
-			var formNames = customFormNames.length > 1 ? customFormNames :
+			var trims = species.baseSpecies === 'Furfrou';
+			var furfrou = trims && this.room.curTeam.dex.species.get('Furfrou');
+			var formNames = trims ? (furfrou.formeOrder || ['Furfrou'].concat(furfrou.otherFormes || [])) :
+				customFormNames.length > 1 ? customFormNames :
 				[species.baseSpecies].concat(species.cosmeticFormes || []);
 			var forms = [];
 			var seenForms = {};
@@ -4095,20 +4099,25 @@
 			}
 
 			var buf = '';
-			buf += '<p>Pick a variant or <button name="close" class="button">Cancel</button></p>';
-			buf += '<div class="formlist">';
+			buf += (trims ? '<p>Choose a trim to change type and abilities. ' : '<p>Pick a variant or ') + '<button name="close" class="button">Cancel</button></p>';
+			buf += trims ? '<div class="formlist furfrou-trims">' : '<div class="formlist">';
 
 			var formCount = forms.length;
 			for (var i = 0; i < formCount; i++) {
 				var formSpecies = forms[i];
 				var spriteStyle = Dex.getTeambuilderSprite({
-					species: formSpecies.name,
+					gender: this.curSet.gender, species: formSpecies.name,
 					shiny: this.curSet.shiny,
 					gender: this.curSet.gender,
 				}, gen);
 				buf += '<button name="setForm" value="' + BattleLog.escapeHTML(formSpecies.name) + '" style="';
 				buf += spriteStyle + '; ' + spriteDim + '" title="' + BattleLog.escapeHTML(formSpecies.name) + '" class="option';
-				buf += (formSpecies.id === species.id ? ' cur' : '') + '"></button>';
+				buf += (formSpecies.id === species.id ? ' cur' : '') + '">';
+				if (trims) {
+					buf += '<span>' + BattleLog.escapeHTML(formSpecies.forme || 'Natural') +
+						'<small>' + BattleLog.escapeHTML(formSpecies.types.join(' / ')) + '</small></span>';
+				}
+				buf += '</button>';
 			}
 			buf += '<div style="clear:both"></div>';
 			buf += '</div>';
@@ -4935,7 +4944,7 @@
 		branch.forEach(function (id) {
 			var species = dex.species.get(id);
 			if (!species.exists || Dex.isSpeciesHidden(species.id) || species.id === toID(set.species) || (!species.battleOnly && !species.isMega && !/^Mega(?:-|$)/.test(species.forme) && species.forme !== 'Gmax' && !species.requiredItems.length)) return;
-			options.push({id: species.id, name: species.name, types: species.types, ability: species.abilities['0'], baseStats: species.baseStats});
+			options.push({id: species.id, name: species.name, types: species.types, ability: Dex.getFormAbility(species, set.ability), baseStats: species.baseStats});
 		});
 		if (!options.length) return this.loadFormPreviews(index);
 		var stone = dex.items.get(set.item || '').megaStone;

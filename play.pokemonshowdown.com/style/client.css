@@ -4058,6 +4058,7 @@ a.ilink.yours {
 .movemenu .gilded-battle-profile {display:block;font-size:10px;line-height:12px;}
 .movemenu .move-footer {display:flex;justify-content:space-between;gap:4px;line-height:14px;}
 .movemenu button .move-footer small {float:none;padding:0;white-space:nowrap;}
+.movemenu button .move-footer .technique-origin {font-size:9px;font-weight:700;color:inherit;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
 .movemenu button .move-footer .nature-power-marker {font-size:9px;font-weight:700;letter-spacing:.3px;}
 
 /* Contextual move notes occupy one full-width row after the card columns. */
@@ -5335,3 +5336,39 @@ a.ilink.yours {
 	.calc-focus .calc-primary-matchup .calc-result-details summary {padding:6px;min-height:30px}
 	.calc-focus .calc-center>.calc-status {font-size:11px}
 }
+
+.battle .compact-star-row {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2px;padding:1px 0;}
+.battle .compact-effect-indicators:has(.compact-star-row) {max-height:none;}
+.battle .compact-effect-indicators .compact-star {box-sizing:border-box;justify-content:center;min-width:0;white-space:nowrap;overflow:hidden;background:#142136;color:#c5ebff;border:1px solid #82c9ef;border-radius:4px;padding:0 1px;font:bold 10px/13px Arial,sans-serif;cursor:pointer;}
+.battle .compact-effect-indicators .compact-star[data-effect="blackstar"] {color:#ebd3ff;border-color:#bf96ea;background:#281e38;}
+.battle .compact-star:hover,.battle .compact-star:focus-visible {outline:1px solid white;}
+.battle-effects-side .star-layer {flex-wrap:wrap;}
+.battle-effects-side .star-help {flex-basis:100%;max-width:30em;white-space:normal;line-height:1.35;}
+
+.formlist.furfrou-trims {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(110px, 1fr));
+	width: min(660px, 85vw);
+	max-height: 70vh;
+	overflow: auto;
+	gap: 4px;
+}
+.formlist.furfrou-trims .option {
+	position: relative;
+	width: 100% !important;
+	height: 138px !important;
+	background-position: center top !important;
+	background-size: 96px 96px !important;
+}
+.furfrou-trims .option span {
+	position: absolute;
+	inset: auto 2px 2px;
+	padding: 3px;
+	background: #182536;
+	color: #fff;
+	border-radius: 4px;
+	font-weight: bold;
+}
+.furfrou-trims .option.cur span {background: #086358}
+.furfrou-trims small {display: block; color: #d0e7fa; font-weight: normal}
+.formlist.furfrou-trims > div {display: none}

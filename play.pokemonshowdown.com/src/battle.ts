@@ -38,6 +38,7 @@ export type WeatherState = [string, number, number];
 export type HPColor = 'r' | 'y' | 'g';
 
 export interface AdaptationDisplay {
+	version?: number;
 	active: boolean;
 	types: {[type: string]: {stage: number}};
 	activeTypes: string[];
@@ -588,7 +589,7 @@ export class Pokemon implements PokemonDetails, PokemonHealth {
 			(this.volatiles['transform'] && ability.flags['notransform']) ||
 			(ability.id === 'ragingstorm' && toID(serverPokemon?.item ?? this.item) !== 'abilityshield' &&
 				this.side.battle.ngasActive()) ||
-			(ability.id !== 'adaptivecycle' && !ability.flags['cantsuppress'] && (this.side.battle.ngasActive() ||
+			(!ability.flags['cantsuppress'] && (this.side.battle.ngasActive() ||
 				this.volatiles['gastroacid']))
 		) {
 			return '';
@@ -702,6 +703,7 @@ export class Side {
 	/** [effectName, levels, minDuration, maxDuration] */
 	pendingSlotEffects: {[slot: number]: {[id: string]: number}} = {};
 	pendingAttacks: {[slot: number]: {id: string, due: number, power: number}} = {};
+	starSources: {[id: string]: string} = {};
 	sideConditions: {[id: string]: [string, number, number, number]} = {};
 	faintCounter = 0;
 
@@ -739,6 +741,7 @@ export class Side {
 	reset() {
 		this.clearPokemon();
 		this.sideConditions = {};
+		this.starSources = {};
 		this.pendingSlotEffects = {};
 		this.pendingAttacks = {};
 		this.faintCounter = 0;
@@ -816,6 +819,7 @@ export class Side {
 		const id = toID(condition);
 		if (!this.sideConditions[id]) return;
 		delete this.sideConditions[id];
+		delete this.starSources[id];
 		this.battle.scene.removeSideCondition(this.n, id);
 	}
 	addPokemon(name: string, ident: string, details: string, replaceSlot = -1) {
@@ -2648,7 +2652,7 @@ export class Battle {
 			}
 
 			poke.speciesForme = newSpeciesForme;
-			poke.ability = poke.baseAbility = (species.abilities ? species.abilities['0'] : '');
+			poke.ability = poke.baseAbility = (species.abilities ? Dex.getFormAbility(species, poke.ability || poke.baseAbility) : '');
 
 			poke.details = args[2];
 			poke.searchid = args[1].substr(0, 2) + args[1].substr(3) + '|' + args[2];
@@ -2740,6 +2744,10 @@ export class Battle {
 			try {
 				const memory = JSON.parse(args[2]);
 				if (!memory || typeof memory !== 'object' || !Array.isArray(memory.activeTypes)) break;
+				if (memory.version === 2) {
+					memory.fields = {};
+					memory.weather = {};
+				}
 				poke.adaptation = memory;
 				this.scene.updateStatbar(poke);
 			} catch {}
@@ -3315,6 +3323,10 @@ export class Battle {
 			let side = this.getSide(args[1]);
 			let effect = Dex.getEffect(args[2]);
 			side.addSideCondition(effect, !!kwArgs.persistent);
+			if (effect.id === 'whitestar' || effect.id === 'blackstar') {
+				side.starSources[effect.id] = String(kwArgs.of || '').replace(/^p[1-4][a-z]?: /, '');
+				side.sideConditions[effect.id][0] = effect.id === 'whitestar' ? '☆ White Star' : '★ Black Star';
+			}
 			const turns = Number(kwArgs.turns);
 			if (kwArgs.turns !== undefined && Number.isInteger(turns) && turns >= 0 && side.sideConditions[effect.id]) {
 				side.sideConditions[effect.id][2] = turns;
@@ -3322,6 +3334,8 @@ export class Battle {
 			}
 
 			switch (effect.id) {
+			case 'whitestar':
+			case 'blackstar':
 			case 'tailwind':
 			case 'auroraveil':
 			case 'atlantiswall':
@@ -3350,6 +3364,7 @@ export class Battle {
 			// let from = Dex.getEffect(kwArgs.from);
 			// let ofpoke = this.getPokemon(kwArgs.of);
 			side.removeSideCondition(effect.name);
+			if (effect.id === 'whitestar' || effect.id === 'blackstar') this.scene.updateWeather();
 			this.log(args, kwArgs);
 			break;
 		}
