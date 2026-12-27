@@ -4077,7 +4077,7 @@
 			var furfrou = trims && this.room.curTeam.dex.species.get('Furfrou');
 			var formNames = trims ? (furfrou.formeOrder || ['Furfrou'].concat(furfrou.otherFormes || [])) :
 				customFormNames.length > 1 ? customFormNames :
-				[species.baseSpecies].concat(species.cosmeticFormes || []);
+					[species.baseSpecies].concat(species.cosmeticFormes || []);
 			var forms = [];
 			var seenForms = {};
 			for (var formIndex = 0; formIndex < formNames.length; formIndex++) {
@@ -4106,7 +4106,7 @@
 			for (var i = 0; i < formCount; i++) {
 				var formSpecies = forms[i];
 				var spriteStyle = Dex.getTeambuilderSprite({
-					gender: this.curSet.gender, species: formSpecies.name,
+					species: formSpecies.name,
 					shiny: this.curSet.shiny,
 					gender: this.curSet.gender,
 				}, gen);

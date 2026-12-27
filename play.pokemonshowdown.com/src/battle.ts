@@ -2652,7 +2652,8 @@ export class Battle {
 			}
 
 			poke.speciesForme = newSpeciesForme;
-			poke.ability = poke.baseAbility = (species.abilities ? Dex.getFormAbility(species, poke.ability || poke.baseAbility) : '');
+			poke.ability = poke.baseAbility = (species.abilities ?
+				Dex.getFormAbility(species, poke.ability || poke.baseAbility) : '');
 
 			poke.details = args[2];
 			poke.searchid = args[1].substr(0, 2) + args[1].substr(3) + '|' + args[2];

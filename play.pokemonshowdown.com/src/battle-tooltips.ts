@@ -2486,7 +2486,9 @@ class BattleTooltips {
 			category = stats.atk >= stats.spa ? 'Physical' : 'Special';
 		}
 		const adaptive = !forMaxMove && !move.isZ && !move.isMax && (move.flags.adaptivecategory ||
-			(move.category !== 'Status' && ['Fire', 'Psychic'].includes(moveType) && ['darmanitan', 'darmanitanzen'].includes(pokemon.getSpecies(serverPokemon).id) && value.tryAbility('Zen Mode')) ||
+			(move.category !== 'Status' && ['Fire', 'Psychic'].includes(moveType) &&
+			['darmanitan', 'darmanitanzen'].includes(pokemon.getSpecies(serverPokemon).id) &&
+			value.tryAbility('Zen Mode')) ||
 			(move.id === 'razorwind' && pokemon.getSpecies(serverPokemon).baseSpecies === 'Absol') ||
 			(move.id === 'ancientpower' && pokemon.getSpecies(serverPokemon).passives.includes('relicarmor')));
 		const specialTie = adaptive || [
@@ -2707,7 +2709,9 @@ class BattleTooltips {
 
 		// Adaptive signatures select category from staged stats before field previews.
 		if (move.flags.adaptivecategory || (!move.isZ && !move.isMax && move.category !== 'Status' &&
-			['Fire', 'Psychic'].includes(moveType) && ['darmanitan', 'darmanitanzen'].includes(pokemon.getSpecies(serverPokemon).id) && value.tryAbility('Zen Mode')) ||
+			['Fire', 'Psychic'].includes(moveType) &&
+			['darmanitan', 'darmanitanzen'].includes(pokemon.getSpecies(serverPokemon).id) &&
+			value.tryAbility('Zen Mode')) ||
 			(move.id === 'razorwind' && pokemon.getSpecies(serverPokemon).baseSpecies === 'Absol') ||
 			(move.id === 'ancientpower' && pokemon.getSpecies(serverPokemon).passives.includes('relicarmor')) || ['swift',
 			'kaboom', 'corrosivestrike', 'feverpitch', 'spectralscream', 'barbedweb', 'bunrakubeatdown', 'lastrespects', 'sheercold', 'queensgambit', 'winddance', 'timeblade', 'crestcleave', 'swarmsnare',
