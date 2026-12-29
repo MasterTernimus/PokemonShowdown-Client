@@ -63,6 +63,24 @@ async function noOverflow(page, label) {
 			const label = width + '-' + (dark ? 'dark' : 'light');
 			await page.setViewportSize({width, height:850});
 			await page.evaluate(dark => document.documentElement.classList.toggle('dark', dark), dark);
+			await page.evaluate(() => openPublicFieldGuide('starlightarenaterrain'));
+			const article = page.locator('.field-guide-room .guide-page');
+			assert.equal(await article.locator('.fg-power').count(), 3);
+			const active = await article.innerText();
+			assert.match(active, /Moonblast/);
+			assert(!/Mirror Arena|New World|Fairy Tale|Cold Eclipse/.test(await article.locator('[data-section=Abilities]').textContent()));
+			const searchHere = article.locator('input[name=find-in-guide]');
+			await searchHere.fill('Iron Dominion');
+			assert.equal(await article.locator('.fg-row:visible').count(),1);
+			await searchHere.fill('');
+			await noOverflow(page, 'Starlight/' + label);
+			await searchHere.blur();
+			await article.evaluate(el=>el.scrollIntoView({block:'start'}));
+			await page.screenshot({path:path.join(output, 'starlight-' + label + '.png')});
+			await article.locator('[data-section=Moves] > summary').click();
+			await article.locator('[data-section=Abilities] > summary').click();
+			await article.locator('[data-section=Abilities]').evaluate(el=>el.scrollIntoView({block:'start'}));
+			await page.screenshot({path:path.join(output, 'ability-list-' + label + '.png')});
 			await page.evaluate(() => openPublicFieldGuide('rifteclipseterrain'));
 			const auraTab = page.locator('.field-guide-room [name=guideLayer][value="aura"]');
 			assert(await auraTab.isVisible(), 'Auras navigation is visible: ' + label);
@@ -91,7 +109,7 @@ async function noOverflow(page, label) {
 			assert.equal(await page.locator('.field-guide-room [name=guide-search]').inputValue(), '');
 			assert.equal(await auraTab.getAttribute('aria-pressed'), 'true');
 			assert.equal(await page.locator('.guide-page h2').innerText(), 'Rift Aura');
-			assert.match(await page.locator('.guide-page').innerText(), /Fairy[^\n.]*0\.75|0\.75[^\n]*Fairy/);
+			assert.match((await page.locator('.guide-page').innerText()).replace(/\s+/g,' '), /Fairy[^\n.]*0\.75|0\.75[^\n]*Fairy/);
 			assert.deepEqual(await visibleKeys(page), auraKeys);
 			await noOverflow(page, 'rift-detail/' + label);
 			await page.locator('.guide-page').scrollIntoViewIfNeeded();
@@ -99,7 +117,7 @@ async function noOverflow(page, label) {
 			await page.screenshot({path:path.join(output, 'rift-aura-detail-' + label + '.png')});
 			await page.evaluate(() => openPublicFieldGuide('rifteclipseterrain'));
 			assert.equal(await page.locator('.field-guide-room [name=guideLayer][value="field"]').getAttribute('aria-pressed'), 'true');
-			assert.match(await page.locator('.guide-page').innerText(), /Fairy[^\n.]*0\.5|0\.5[^\n]*Fairy/);
+			assert.match((await page.locator('.guide-page').innerText()).replace(/\s+/g,' '), /Fairy[^\n.]*0\.5|0\.5[^\n]*Fairy/);
 			await noOverflow(page, 'full-rift-detail/' + label);
 			await page.evaluate(() => openPublicFieldGuide('flowergarden3'));
 			assert.deepEqual((await visibleKeys(page)).filter(key => key.startsWith('flowergarden')), ['flowergarden3']);
@@ -112,6 +130,7 @@ async function noOverflow(page, label) {
 			await noOverflow(page, 'garden/' + label);
 			for (const entry of guide.entries.filter(e => e.kind === 'field')) {
 				await page.evaluate(id => openPublicFieldGuide(id), entry.id);
+				assert.equal(await page.locator('.guide-page .fg-sky').count(), 1, entry.id);
 				const transitions = page.locator('.guide-page [data-section="Transitions"]');
 				assert(await transitions.isVisible(), 'Visible transitions: ' + entry.id);
 				assert(await transitions.locator('table, .guide-route-empty').count(), 'Transition routes or explicit empty state: ' + entry.id);
@@ -120,7 +139,7 @@ async function noOverflow(page, label) {
 			await page.evaluate(() => openPublicFieldGuide('dragonsdenterrain'));
 			const routes = page.locator('.guide-transitions');
 			assert.equal(await routes.evaluate(el => el.open), false, 'Transition tables start collapsed');
-			assert.equal(await page.locator('.guide-page [data-section="Moves"]').evaluate(el => el.open), false);
+			assert.equal(await page.locator('.guide-page [data-section="Moves"]').evaluate(el => el.open), true);
 			assert.equal(await page.locator('.guide-page [data-section="Abilities"]').evaluate(el => el.open), false);
 			assert.equal(await page.locator('.guide-shared-rules').count(), 1);
 			await routes.locator('> summary').click();
@@ -131,7 +150,7 @@ async function noOverflow(page, label) {
 			assert.match(await routes.innerText(), /Dragon Pulse/);
 			assert.match(await routes.innerText(), /2 uses total/);
 			await routes.locator('[name=followGuideRoute][value=caveterrain]').first().click();
-			assert.equal(await page.locator('.guide-page h2').innerText(), 'Cave Terrain');
+			assert.equal(await page.locator('.guide-page h2').innerText(), 'Cave');
 			await page.evaluate(() => openPublicFieldGuide('dragonsdenterrain'));
 			const abilities = page.locator('.guide-page [data-section="Abilities"]');
 			const names = await abilities.locator('.guide-effect-name').allTextContents();
@@ -169,6 +188,7 @@ async function noOverflow(page, label) {
 			clearTimeout(popup.calcTimer);
 			popup.metadata = data;
 			popup.renderCalculator();
+			popup.$('.calc-field-panel').prop('open', true);
 			popup.setCalculatorField('flowergarden3');
 			const loaded = popup.scenario().field;
 			popup.$('[name=calc-garden-stage]').val('5').trigger('change');

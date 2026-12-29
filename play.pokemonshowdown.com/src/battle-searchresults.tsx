@@ -78,6 +78,22 @@ class PSSearchResults extends preact.Component<{
 		const pokemon = search.dex.species.get(id);
 		if (!pokemon) return <li class="result">Unrecognized pokemon</li>;
 
+		const choices = search.familyChoices?.get(id);
+		if (choices) {
+			return <li class="result family-member"><a href={`${this.URL_ROOT}pokemon/${id}`} data-target="push" data-entry={`pokemon|${pokemon.name}`}>
+				<span class="family-icon" style={Dex.getPokemonIcon(id)}></span>
+				<span class="family-name">{pokemon.name}</span>
+				<span class="family-types">{pokemon.types.map(t =>
+					<img src={`${Dex.resourcePrefix}sprites/types/${t}.png`} alt={t} height="14" width="32" />
+				)}</span>
+				<span class="family-choice">{choices.map(choice =>
+					<span class="family-source"><small>{choice.slot}</small>{choice.ability}
+						{choices.length > 1 && choice.role !== choice.ability && ' (' + choice.role + ')'}
+					</span>
+				)}</span>
+				{errorMessage}
+			</a></li>;
+		}
 		const hasFormeSuffix = !!pokemon.forme && pokemon.name.endsWith(pokemon.forme);
 		let tagStart = hasFormeSuffix ? pokemon.name.length - pokemon.forme.length - 1 : 0;
 
@@ -366,7 +382,7 @@ class PSSearchResults extends preact.Component<{
 				<p dangerouslySetInnerHTML={{__html: sanitizedHTML}}></p>
 			</li>;
 		case 'header':
-			return <li class="result"><h3>{id.replace(/&eacute;/g, 'é')}</h3></li>;
+			return <li class={search.familyRoles?.length ? 'result family-heading' : 'result'}><h3>{id.replace(/&eacute;/g, 'é')}</h3></li>;
 		case 'sortpokemon':
 			return this.renderPokemonSortRow();
 		case 'sortmove':

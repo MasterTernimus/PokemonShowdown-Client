@@ -102,9 +102,10 @@ describe('FFA protection indicators', () => {
 		assert.match(sprite.getEffectTag('corneredinstinctready'), /Cornered \+1/);
 		assert.match(sprite.getEffectTag('crossfirebrace'), /Quick Guard/);
 	});
-	it('offers Cornered Instinct on Zangoose and Granbull and describes the new move effects', () => {
+	it('offers Cornered Instinct on Zangoose and Ego Breaker on Granbull and describes the new move effects', () => {
 		const {Dex} = require('./helpers/isolated-dex.cjs')();
-		for (const id of ['zangoose', 'granbull']) assert.equal(Dex.species.get(id).abilities[id === 'granbull' ? '1' : 'S'], 'Cornered Instinct');
+		assert.equal(Dex.species.get('zangoose').abilities.S, 'Cornered Instinct');
+		assert.equal(Dex.species.get('granbull').abilities.H, 'Ego Breaker');
 		assert.match(Dex.abilities.get('corneredinstinct').desc, /half HP/);
 		for (const id of ['shelltrap', 'quickguard', 'retaliate']) assert.match(Dex.moves.get(id).shortDesc, /FFA/);
 	});

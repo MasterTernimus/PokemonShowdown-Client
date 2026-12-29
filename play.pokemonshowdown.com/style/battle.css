@@ -1422,3 +1422,65 @@ License: GPLv2
 	height: 100%;
 	background: repeating-linear-gradient(110deg, #0000 0 9px, #94640966 9px 11px), linear-gradient(#fff8bd, #fcb735);
 }
+
+/* Family matches in the classic and Preact team pickers. */
+:is(.utilichart, .dexlist) .result.family-heading > h3 {
+	margin: 6px 4px 0;
+	padding: 6px 10px;
+	border: none;
+	border-left: 3px solid #58b6d2;
+	background: #203548;
+	color: #e0f5ff;
+	text-shadow: none;
+	font: bold 13px/18px Verdana, sans-serif;
+}
+:is(.utilichart, .dexlist) .result.family-member > a[data-entry] {
+	display: grid;
+	grid-template-columns: 40px minmax(0, 1fr) 70px minmax(0, 1.3fr);
+	gap: 2px 8px;
+	align-items: center;
+	box-sizing: border-box;
+	width: auto;
+	height: auto;
+	min-height: 40px;
+	padding: 4px 10px 4px 4px;
+	margin: 0 4px;
+	background: #122331;
+	color: #eaf4ff;
+	font: 12px/16px Verdana, sans-serif;
+	text-shadow: none;
+	white-space: normal;
+	overflow-wrap: anywhere;
+	border: 0;
+	border-bottom: 1px solid #304557;
+	cursor: pointer;
+}
+:is(.utilichart, .dexlist) .result.family-member > a[data-entry]:is(:hover, :focus, .cur, .hover) {
+	background: #24475e;
+	box-shadow: inset 3px 0 #73d3ed;
+}
+.family-member .family-icon {width:40px;height:30px;display:block;}
+.family-member .family-name {font-weight:bold;}
+.family-member .family-types {display:flex;gap:2px;}
+.family-member .family-types img {width:32px;height:14px;}
+.family-member .family-source {display:flex;align-items:center;gap:8px;color:#c9e0f3;}
+.family-member .family-source small {
+	color:#9fe5de;
+	background:#163e47;
+	border-radius:4px;
+	font: bold 10px/18px Verdana, sans-serif;
+	text-align:center;
+	flex:0 0 60px;
+}
+:is(.utilichart, .dexlist) .family-member .col:is(.illegalcol, .filtercol) {
+	grid-column:2/-1;width:auto;height:auto;line-height:16px;text-align:left;color:#ffbaad;
+}
+@media (max-width: 560px) {
+	:is(.utilichart, .dexlist) .result.family-member > a[data-entry] {
+		grid-template-columns: 40px minmax(0, 1fr) 68px;
+		min-height: 52px;
+		gap: 3px 6px;
+	}
+	.family-member .family-icon {grid-row:1/3;}
+	.family-member .family-choice {grid-column:2/-1;}
+}

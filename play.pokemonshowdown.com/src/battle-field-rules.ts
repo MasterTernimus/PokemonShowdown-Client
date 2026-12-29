@@ -4403,21 +4403,6 @@ const BattleFieldMoveRules = {
 		base: {boosts: {spa: -2}, critRatio: 1},
 		uncertain: false,
 	},
-	electroweb: {
-		onModifyMove(move) {
-			if (this.field.isTerrain('electricterrain')) {
-				move.secondaries = [];
-				move.secondaries.push({
-					chance: 100,
-					boosts: {
-						spe: -2,
-					},
-				});
-			}
-		},
-		base: {secondaries: [{chance: 100, boosts: {spe: -1}}], critRatio: 1},
-		uncertain: false,
-	},
 	esperwing: {
 		onModifyMove(move) {
 			if (this.field.isTerrain('psychicterrain')) {
@@ -8267,6 +8252,21 @@ const BattleFieldMoveRules = {
 			}
 		},
 		base: {critRatio: 2},
+		uncertain: false,
+	},
+	bogsurge: {
+		onModifyMove(move) {
+			if (this.field.isTerrain('electricterrain')) {
+				move.secondaries = [];
+				move.secondaries.push({
+					chance: 100,
+					boosts: {
+						spe: -2,
+					},
+				});
+			}
+		},
+		base: {secondaries: [{chance: 100, boosts: {spe: -1}}], critRatio: 1},
 		uncertain: false,
 	},
 	graniteblast: {

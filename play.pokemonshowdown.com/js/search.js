@@ -148,7 +148,7 @@
 		this.exactMatch = this.engine.exactMatch;
 		this.q = this.engine.query;
 		this.resultSet = this.engine.results;
-		if (firstElem && (this.engine.typedSearch.searchType !== 'pokemon' || this.engine.pickerMatches(firstElem))) {
+		if (firstElem && !(this.engine.familyRoles && this.engine.familyRoles.length) && (this.engine.typedSearch.searchType !== 'pokemon' || this.engine.pickerMatches(firstElem))) {
 			if (this.engine.typedSearch.searchType === 'item') {
 				this.resultSet = this.resultSet.filter(function (row) { return row[0] !== 'item' || row[1] !== firstElem; });
 			}
@@ -169,8 +169,9 @@
 				});
 			}
 			this.resultSet = this.rosterFilter(this.resultSet);
+			if (this.engine.groupFamilyRows) this.resultSet = this.engine.groupFamilyRows(this.resultSet);
 		}
-		if (this.engine.typedSearch && this.engine.typedSearch.searchType === 'pokemon' && this.$el && this.$el.closest && this.$el.closest('.teambuilder-results').length && !this.resultSet.some(function (row) {return row[0] === 'sortpokemon';})) {
+		if (!(this.engine.familyRoles && this.engine.familyRoles.length) && this.engine.typedSearch && this.engine.typedSearch.searchType === 'pokemon' && this.$el && this.$el.closest && this.$el.closest('.teambuilder-results').length && !this.resultSet.some(function (row) {return row[0] === 'sortpokemon';})) {
 			this.resultSet = [['sortpokemon', '']].concat(this.resultSet);
 		}
 		if (this.filters) {
@@ -326,6 +327,9 @@
 		case 'html':
 			return '<li class="result">' + id + '</li>';
 		case 'header':
+			if (this.engine && this.engine.familyRoles && this.engine.familyRoles.length) {
+				return '<li class="result family-heading"><h3>' + BattleLog.escapeHTML(id) + '</h3></li>';
+			}
 			return '<li class="result"><h3>' + id + '</h3></li>';
 		case 'sortpokemon':
 			return this.renderPokemonSortRow();
@@ -333,6 +337,20 @@
 			return this.renderMoveSortRow();
 		case 'pokemon':
 			var pokemon = this.engine.dex.species.get(id);
+			var choices = this.engine.familyChoices && this.engine.familyChoices.get(id);
+			if (choices) {
+				var escape = BattleLog.escapeHTML;
+				var info = choices.map(function (choice) {
+					var label = choice.ability;
+					if (choices.length > 1 && choice.role !== label) label += ' (' + choice.role + ')';
+					return '<span class="family-source"><small>' + escape(choice.slot) + '</small>' + escape(label) + '</span>';
+				}).join('');
+				var icons = pokemon.types.map(function (t) {return Dex.getTypeIcon(t);}).join('');
+				return '<li class="result family-member"><a' + attrs + ' data-entry="pokemon|' + escape(pokemon.name) + '">' +
+					'<span class="family-icon" style="' + Dex.getPokemonIcon(id) + '"></span>' +
+					'<span class="family-name">' + escape(pokemon.name) + '</span><span class="family-types">' + icons + '</span>' +
+					'<span class="family-choice">' + info + '</span>' + (errorMessage || '') + '</a></li>';
+			}
 			var battleParent = pokemon.battleOnly || (pokemon.requiredItem && pokemon.changesFrom);
 			if (this.engine.query === '-custom' && battleParent) {
 				var parents = Array.isArray(battleParent) ? battleParent.join(' / ') : battleParent;
@@ -736,7 +754,7 @@
 		if (this.contextualMove) move = this.contextualMove(move);
 		var id = toID(move.name);
 		if (Search.urlRoot) attrs += ' href="' + Search.urlRoot + 'moves/' + id + '" data-target="push"';
-		var buf = '<li class="result' + ((move.signatureCharacters && move.signatureCharacters.length) ? ' signaturemoveresult' : '') + '"><a' + attrs + ' data-entry="move|' + BattleLog.escapeHTML(move.name) + '">';
+		var buf = '<li class="result' + ((move.signatureCharacters && move.signatureCharacters.length || Dex.isCustomSignature(move)) ? ' signaturemoveresult' : '') + '"><a' + attrs + ' data-entry="move|' + BattleLog.escapeHTML(move.name) + '">';
 
 		// name
 		var name = move.name;

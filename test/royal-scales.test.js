@@ -18,10 +18,12 @@ describe('Royal Scales and Sin ability previews', () => {
 		assert(Dex.getAbilityEffects('royalscales').has('dragonize'));
 		assert(!Dex.getAbilityEffects('prismscale').has('dragonize'));
 		assert.match(Dex.abilities.get('memoryfeast').desc, /Dream Eater/);
-		assert.match(Dex.abilities.get('sharedanguish').desc, /40%/);
+		assert.match(Dex.abilities.get('sharedanguish').desc, /50%.*1\/6.*FFA.*60%/);
 		assert.match(Dex.abilities.get('immutable').desc, /25%/);
-		assert.match(Dex.abilities.get('prismscale').desc, /cures status/);
-		assert.equal(Dex.species.get('hypno').baseStats.spa, 108);
+		assert.match(Dex.abilities.get('prismscale').desc, /20%.*cure status/);
+		assert.equal(Dex.species.get('dragalge').abilities.S, 'Mutable Flesh');
+		assert(!Object.values(Dex.species.get('goodra').abilities).includes('Mutable Flesh'));
+		assert.equal(Dex.species.get('hypno').baseStats.spa, 113);
 	});
 	for (const [species, ability, type, bp] of [
 		['Milotic-Mega', 'Royal Scales', 'Dragon', 108],

@@ -70,3 +70,21 @@ describe('Compact signature move rows and default ordering',()=>{
   assert(!s.results.some(row=>row[0]==='header'&&row[1]==='Signature moves'));
  });
 });
+
+describe('Custom moves in the builder', () => {
+ it('shows the user types for Ancestral Wrath and only changes Milk Drink on Miltank', () => {
+  const preview = (id,species) => Dex.getTeambuilderMoveDisplay(Dex.moves.get(id),{species,teraType:'Ground'});
+  const wrath = preview('ancestralwrath','Kingler');
+  assert.equal(wrath.type,'Water');
+  assert.match(wrath.shortDesc,/Water or Steel.*Ground/);
+  assert.equal(preview('ancestralwrath','Machamp').type,'Fighting');
+  assert.equal(preview('milkdrink','Miltank').target,'adjacentAllyOrSelf');
+  assert.equal(preview('milkdrink','Mew').target,'self');
+ });
+ it('keeps custom attacks in the signature group without duplicating them', () => {
+  const s=search('','machamp'), rows=ids(s);
+  assert.equal(rows.filter(id=>id==='chistrike').length,1);
+  const index=s.results.findIndex(r=>r[0]==='move' && r[1]==='chistrike');
+  assert.equal(s.results.slice(0,index).reverse().find(r=>r[0]==='header')[1],'Signature moves');
+ });
+});

@@ -24,10 +24,10 @@ describe('Approved Fire Mane, Armored Shell and Corona Furnace metadata', () => 
 		assert.equal(Dex.species.get('scrafty').abilities[0], 'Shed Skin');
 		assert.deepEqual(Dex.species.get('scrafty').passives, ['gangleader']);
 		assert.equal(Dex.species.get('scraftymega').abilities[0], 'Street Tyrant');
-		assert.deepEqual(Dex.species.get('scraftymega').passives, ['shedskin']);
+		assert.deepEqual(Dex.species.get('scraftymega').passives, ['gangleader']);
 		for (const id of ['shedskin', 'streettyrant']) {
 			assert(Dex.abilities.get('shedskin').desc.includes('1/4 max HP'));
-			if (id === 'streettyrant') {assert(!Dex.getAbilityEffects(id).has('shedskin'));assert.deepEqual(Dex.species.get('scraftymega').passives,['shedskin']);}
+			if (id === 'streettyrant') {assert(Dex.getAbilityEffects(id).has('shedskin'));assert.deepEqual(Dex.species.get('scraftymega').passives,['gangleader']);}
 			assert(!/Scrafty.*1\/8/.test(Dex.abilities.get(id).desc + Dex.abilities.get(id).shortDesc));
 		}
 	});

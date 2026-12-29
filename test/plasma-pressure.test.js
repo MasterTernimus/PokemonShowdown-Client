@@ -20,7 +20,7 @@ describe('Public Pressure PP counts', () => {
 	}
 	afterEach(() => battle.destroy());
 	it('follows public field transitions and charges the native passive once even alongside selected Pressure', () => {
-		start('singles', ['|switch|p1a: Mew|Mew|100/100', '|switch|p2a: Dusclops|Dusclops|100/100']);
+		start('singles', ['|switch|p1a: Mew|Mew|100/100', '|switch|p2a: Weavile|Weavile|100/100']);
 		const user = battle.p1.active[0], foe = battle.p2.active[0];
 		assert.equal(spent(user, 'Tackle', foe), 2);
 		battle.addPseudoWeather('Underwater Terrain', 0, 0);
@@ -34,8 +34,8 @@ describe('Public Pressure PP counts', () => {
 		assert.equal(spent(user, 'Imprison', user), 2);
 	});
 	it('only counts revealed selectable abilities and counts each targeted opposing holder once', () => {
-		start('doubles', ['|switch|p1a: Mew|Mew|100/100', '|switch|p1b: Pal|Dusclops|100/100',
-			'|switch|p2a: Foe|Corviknight|100/100', '|switch|p2b: Foe2|Dusclops|100/100']);
+		start('doubles', ['|switch|p1a: Mew|Mew|100/100', '|switch|p1b: Pal|Weavile|100/100',
+			'|switch|p2a: Foe|Corviknight|100/100', '|switch|p2b: Foe2|Weavile|100/100']);
 		const user = battle.p1.active[0], [foe] = battle.p2.active;
 		assert.equal(spent(user, 'Tackle', foe), 1);
 		foe.ability = 'Moonlight Vigil';
@@ -46,8 +46,8 @@ describe('Public Pressure PP counts', () => {
 		assert.equal(spent(user, 'Tackle', foe), 1);
 	});
 	it('charges only the chosen Pressure holder for Fallen Star arrows in an FFA', () => {
-		start('freeforall', ['|switch|p1a: Owl|Decidueye|100/100', '|switch|p2a: First|Dusclops|100/100',
-			'|switch|p3b: Next|Mew|100/100', '|switch|p4b: Last|Dusclops|100/100']);
+		start('freeforall', ['|switch|p1a: Owl|Decidueye|100/100', '|switch|p2a: First|Weavile|100/100',
+			'|switch|p3b: Next|Mew|100/100', '|switch|p4b: Last|Weavile|100/100']);
 		const user = battle.p1.active[0], [foe, secondFoe] = battle.p2.active;
 		assert(foe && secondFoe);
 		user.ability = 'Fallen Star';

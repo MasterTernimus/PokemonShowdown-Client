@@ -13,9 +13,9 @@ describe('Shellcracker Mold Breaker client data', () => {
 		assert(/100% base accuracy/.test(ability.desc));
 		assert(/Ability Shield/.test(ability.desc));
 	});
-	it('keeps Shellcracker on Kingler without changing its other slots or passive', () => {
+	it('keeps Shellcracker on Kingler alongside Reef Armor and Tough Claws', () => {
 		const species = Dex.species.get('Kingler');
-		assert.deepEqual({...species.abilities}, {0: 'Shell Armor', 1: 'Hyper Cutter', H: 'Shellcracker'});
+		assert.deepEqual({...species.abilities}, {0: 'Reef Armor', 1: 'Tough Claws', H: 'Shellcracker'});
 		assert.deepEqual([...species.passives], ['titanpincer']);
 	});
 });

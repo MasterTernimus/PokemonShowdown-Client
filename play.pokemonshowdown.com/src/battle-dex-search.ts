@@ -347,34 +347,33 @@ const MEGA_ITEM_PICKER_PREFERENCES: {[id: string]: {canonical: ID, species: ID}}
 };
 
 // Filter the current Dex so event slots, form-specific abilities and custom formats stay in sync.
-const teamFamilies = new Map([
-	['hiddeninventory', {
-		name: 'Hidden Inventory',
-		abilities: new Set(['limitless', 'insight', 'coldlogic', 'cursedcollection', 'reapersgrip']),
-	}],
-	['colourlesscourt', {
-		name: 'Colourless Court',
-		abilities: new Set(['colourlessking', 'azureflash', 'shadowretainer', 'loyalattendant',
-			'uncheckedassault', 'mourningsnow', 'frozenpromise', 'auroradomain', 'lastcolour', 'argentdevotion', 'voidvoice']),
-	}],
-	['shatteredstardom', {
-		name: 'Shattered Stardom', abilities: new Set(['perfectidol', 'finalcut', 'idolslegacy', 'blackenedresolve']),
-	}],
-	['borrowedvoices', {name: 'Borrowed Voices', abilities: new Set([
-		'patchworkheart', 'crimsonscorpion', 'cursedmarionette', 'silkendecoy', 'venombastion',
-	])}],
-	['fallensmile', {
-		name: 'Fallen Smile',
-		abilities: new Set(['falsememories', 'divineintervention', 'predestinedend', 'astralwitchcraft',
-			'merchantofdeath', 'worldinashes', 'soulcremation', 'hellfireeclipse', 'bloodstainedsmile',
-			'sirius', 'omenedge', 'cursedarmament', 'witchbeasttamer', 'froststalker']),
-	}],
-	['hollowparadise', {
-		name: 'Hollow Paradise',
-		abilities: new Set(['tomeofavarice', 'alchemistsight', 'endlesspursuit', 'hollowhero',
-			'frozendevotion', 'emptylibrary', 'brokensanctuary', 'witchscounsel']),
-	}],
+// The first ID names the role. Further IDs grant it through a composite or a form.
+const teamFamilies = new Map<string, {name: string, roles: string[][]}>([
+	['hiddeninventory', {name: 'Hidden Inventory', roles: [
+		['limitless', 'insight', 'coldlogic'], ['cursedcollection', 'reapersgrip'],
+	]}],
+	['colourlesscourt', {name: 'Colourless Court', roles: [
+		['colourlessking'], ['azureflash'], ['shadowretainer'], ['frozenpromise', 'mourningsnow', 'auroradomain'],
+		['loyalattendant', 'uncheckedassault'], ['lastcolour', 'argentdevotion', 'voidvoice'],
+	]}],
+	['shatteredstardom', {name: 'Shattered Stardom', roles: [
+		['perfectidol'], ['finalcut'], ['idolslegacy'], ['blackenedresolve'],
+	]}],
+	['borrowedvoices', {name: 'Borrowed Voices', roles: [
+		['patchworkheart', 'cursedmarionette'], ['crimsonscorpion', 'silkendecoy', 'crimsonbastion'],
+	]}],
+	['fallensmile', {name: 'Fallen Smile', roles: [
+		['worldinashes', 'soulcremation', 'hellfireeclipse'],
+		['bloodstainedsmile', 'sirius', 'omenedge', 'cursedarmament'],
+		['witchbeasttamer', 'froststalker'], ['merchantofdeath'],
+		['falsememories', 'divineintervention'], ['predestinedend', 'astralwitchcraft'],
+	]}],
+	['hollowparadise', {name: 'Hollow Paradise', roles: [
+		['tomeofavarice'], ['endlesspursuit'], ['hollowhero'], ['frozendevotion'],
+		['emptylibrary', 'alchemistsight'], ['brokensanctuary'], ['witchscounsel'],
+	]}],
 ]);
+type FamilyChoice = {role: string, ability: string, slot: string};
 
 class DexSearch {
 	static equipNewSetMegaMove(set: PokemonSet, format: ID, dex: ModdedDex) {
@@ -391,10 +390,28 @@ class DexSearch {
 		return Dex.isSpeciesHidden(id) || VIVILLON_PATTERN_SPECIES.has(toID(id));
 	}
 
+	familyChoices = new Map<string, FamilyChoice[]>();
+	familyRoles: string[] = [];
+
+	// Rebuild counts after the picker filters, including the nickname roster in the classic client.
+	groupFamilyRows(rows: SearchRow[]): SearchRow[] {
+		if (!this.familyRoles.length) return rows;
+		const grouped: SearchRow[] = [];
+		for (const role of this.familyRoles) {
+			const matches: SearchRow[] = [];
+			for (const row of rows) {
+				if (row[0] === 'pokemon' && this.familyChoices.get(row[1])?.[0].role === role) matches.push(row);
+			}
+			if (!matches.length) continue;
+			grouped.push(['header', role + ' \u00b7 ' + matches.length], ...matches);
+		}
+		return grouped;
+	}
+
 	prependResults: SearchRow[] | null = null;
 	getDisplayResults(pinned = this.prependResults): SearchRow[] {
 		const rows = this.results || [];
-		if (!pinned?.length) return rows;
+		if (!pinned?.length || this.familyRoles.length) return rows;
 		const moveIds = new Set(pinned.filter(row => row[0] === 'move')
 			.map(row => row[1].replace(/^_\d+_/, '')).filter(Boolean));
 		if (!moveIds.size) return [...pinned, ...rows];
@@ -597,6 +614,8 @@ class DexSearch {
 		if (this.query === query && this.results) {
 			return false;
 		}
+		this.familyChoices.clear();
+		this.familyRoles = [];
 		this.query = query;
 		if (!query) {
 			this.results = this.typedSearch?.getResults(this.filters, this.sortCol, this.reverseSort) || [];
@@ -604,7 +623,7 @@ class DexSearch {
 			this.results = this.textSearch(query);
 		}
 		if (this.typedSearch?.searchType === 'item') this.results = this.dedupeItemResults(this.results, query);
-		this.results = this.filterPokemonPicker(this.results);
+		this.results = this.groupFamilyRows(this.filterPokemonPicker(this.results));
 		if (this.typedSearch instanceof BattleMoveSearch) {
 			const search = this.typedSearch;
 			this.results = this.results.filter(row => row[0] !== 'move' || !search.isLevel100RewardHidden(row[1]));
@@ -647,12 +666,15 @@ class DexSearch {
 				start = end;
 			}
 		}
+		if (this.familyRoles.length) return result;
 		return [[search.searchType === 'pokemon' ? 'sortpokemon' : 'sortmove', ''], ...result];
 	}
 
 	setType(searchType: SearchType | '', format = '' as ID, speciesOrSet: ID | PokemonSet = '' as ID) {
 		// invalidate caches
 		this.results = null;
+		this.familyChoices.clear();
+		this.familyRoles = [];
 
 		if (searchType !== this.typedSearch?.searchType) {
 			this.filters = null;
@@ -757,8 +779,16 @@ class DexSearch {
 			if (this.typedSearch?.species && !this.typedSearch.illegalReasons) this.typedSearch.getResults();
 			const abilities = searchType === 'ability';
 			const rows: SearchRow[] = [];
-			const members = Array.from(family.abilities);
-			const names = new Set(members.map(key => toID(this.dex.abilities.get(key).name)));
+			const members = family.roles.flat();
+			const roleByAbility = new Map<string, string>();
+			for (const group of family.roles) {
+				const role = this.dex.abilities.get(group[0]).name;
+				for (const member of group) {
+					roleByAbility.set(member, role);
+					roleByAbility.set(toID(this.dex.abilities.get(member).name), role);
+				}
+			}
+			if (!abilities) this.familyRoles = family.roles.map(group => roleByAbility.get(group[0])!);
 			const ids = abilities ? members : Object.keys(window.BattlePokedex || {});
 			for (const id of ids) {
 				if (abilities) {
@@ -766,8 +796,23 @@ class DexSearch {
 				} else {
 					const species = this.dex.species.get(id);
 					if (!species.exists || isHiddenTeamBuilderSpecies(id)) continue;
-					const choices = [...Object.values(species.abilities), ...(species.passives || [])];
-					if (!choices.some(a => names.has(toID(a)) || family.abilities.has(toID(a)))) continue;
+					const choices: FamilyChoice[] = [];
+					const slots: [string, string][] = Object.entries(species.abilities);
+					// Scolipede only retains this role if Crimson Scorpion was selected before Mega Evolution.
+					if (roleByAbility.has('crimsonbastion') && species.abilities[0] === 'Venom Bastion') {
+						slots.push(['M', Dex.getFormAbility(species, 'Crimson Scorpion')]);
+					}
+					for (const name of species.passives || []) slots.push(['P', name]);
+					for (const [key, name] of slots) {
+						const role = roleByAbility.get(toID(name));
+						if (!role) continue;
+						const slot = key === 'P' ? 'Passive' : key === 'H' ? 'Hidden' : key.startsWith('S') ? 'Event' :
+							species.isMega ? 'Mega' : 'Ability ' + (Number(key) + 1);
+						const ability = this.dex.abilities.get(name).name;
+						choices.push({role, ability: key === 'M' ? ability + ' (start with Crimson Scorpion)' : ability, slot});
+					}
+					if (!choices.length) continue;
+					this.familyChoices.set(id, choices);
 				}
 				const row: SearchRow = [abilities ? 'ability' : 'pokemon', id as ID];
 				if (!this.typedSearch || this.typedSearch.filter(row, this.filters || [])) rows.push(row);
@@ -2679,14 +2724,21 @@ class BattleMoveSearch extends BattleTypedSearch<'move'> {
 				if (index > 1) megaMoves.splice(1, 0, ...megaMoves.splice(index, 1));
 			}
 		}
-		// Promote only learned Yang/Rejuvenation moves, preserving fixed Pulse pools.
+		// Character signatures come first, then other learnable custom moves. Keep fixed Pulse pools intact.
 		if (!isHackmons && !pulseMoves) {
+			const custom: SearchRow[] = [];
 			moves = moves.filter(id => {
-				if (!(window.BattleMovedex?.[id] as AnyObject)?.signatureCharacters?.length) return true;
+				if (!(window.BattleMovedex?.[id] as AnyObject)?.signatureCharacters?.length) {
+					if (dex.gen !== 9 || !Dex.isCustomSignature(dex.moves.get(id))) return true;
+					custom.push(['move', id as ID]);
+					return false;
+				}
 				if (!signatureMoves.length) signatureMoves.push(['header', 'Signature moves']);
 				signatureMoves.push(['move', id as ID]);
 				return false;
 			});
+			if (custom.length && !signatureMoves.length) signatureMoves.push(['header', 'Signature moves']);
+			signatureMoves.push(...custom);
 		}
 
 		let usableMoves: SearchRow[] = [];

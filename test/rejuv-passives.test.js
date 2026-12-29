@@ -8,7 +8,7 @@ describe('Approved Rejuv passive displays', () => {
 		donphanrejuv: 'heatproof', breloomrejuv: 'owntempo', bronzongrejuv: 'heatproof',
 		drapionrejuv: 'stickyhold', musharnarejuv: 'synchronize', unfezantrejuv: 'rivalry',
 		sigilyphrejuv: 'frisk', galvantularejuv: 'compoundeyes', druddigonrejuv: 'raindish',
-		turtonatorrejuv: 'oblivious', veluzarejuv: 'unnerve',
+		turtonatorrejuv: 'oblivious', veluzarejuv: 'unnerve', roseradeaevian: 'beguilingbouquet', skeledirgeaevian: 'blaze',
 	};
 	for (const [id, passive] of Object.entries(expected)) it(`shows ${passive} for ${id}`, () => {
 		const species = Dex.species.get(id);
@@ -26,7 +26,7 @@ describe('Approved Rejuv passive displays', () => {
 		assert(effects.has('naturalcure')); assert(effects.has('healer'));
 	});
 	it('preserves the ordinary forms’ passives', () => {
-		for (const [id, passive] of Object.entries({parasect: 'mycelialbond', poliwrath: 'reservoir', politoed: 'zen', donphan: 'battlearmor', breloom: 'effectspore', bronzong: 'heatproof', drapion: 'poisontouch', musharna: 'owntempo', unfezant: 'rivalry', sigilyph: 'misalignedstars', galvantula: 'compoundeyes', druddigon: 'roughskin', turtonator: 'aftermath', veluza: 'keeneye'})) {
+		for (const [id, passive] of Object.entries({parasect: 'mycelialbond', poliwrath: 'reservoir', politoed: 'zen', donphan: 'tuskarmor', breloom: 'effectspore', bronzong: 'heatproof', drapion: 'poisontouch', musharna: 'owntempo', unfezant: 'rivalry', sigilyph: 'misalignedstars', galvantula: 'compoundeyes', druddigon: 'roughskin', turtonator: 'aftermath', veluza: 'keeneye'})) {
 			assert.deepEqual([...Dex.species.get(id).passives], [passive], id);
 		}
 	});

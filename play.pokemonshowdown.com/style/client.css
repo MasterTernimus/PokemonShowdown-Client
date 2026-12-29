@@ -5372,3 +5372,98 @@ a.ilink.yours {
 .furfrou-trims .option.cur span {background: #086358}
 .furfrou-trims small {display: block; color: #d0e7fa; font-weight: normal}
 .formlist.furfrou-trims > div {display: none}
+
+/* Family results have no stat columns and fit inside the mobile picker. */
+.teambuilder-results:has(.family-member) {min-width:0;}
+
+/* Battle field handbook */
+.field-guide-room.fg-book {--fg-paper:#fff;--fg-ink:#172d43;--fg-soft:#506781;--fg-line:#d8e2eb;--fg-tint:#f2f6fb;--fg-accent:#1c6684;--fg-stat:#086357;--fg-mint:#def7ef; font:14px/1.45 "Segoe UI",Arial,sans-serif; padding:16px 20px 32px;background:#edf2f7;color:var(--fg-ink);container-type:inline-size}
+.dark .field-guide-room.fg-book {--fg-paper:#192635;--fg-ink:#eef4fc;--fg-soft:#b1c4d6;--fg-line:#35475c;--fg-tint:#223348;--fg-accent:#94d3fc;--fg-stat:#92ecd1;--fg-mint:#163f40;background:#0e1926}
+.fg-book [hidden]{display:none!important}
+.fg-book .guide-layer-note{margin:6px 0;color:var(--fg-soft);font-size:13px}
+.fg-book .guide-layout{grid-template-columns:215px minmax(0,1fr);gap:16px;align-items:start}
+.fg-book .guide-layout>nav{position:sticky;top:0;min-width:0}
+.fg-book .guide-group .button small{display:none}
+.fg-book .guide-group .button {background:transparent;border:0;color:var(--fg-ink);box-shadow:none;text-shadow:none;font-size:14px;font-weight:500;padding:6px 10px;margin:1px 0}
+.fg-book .guide-group .button:is([aria-pressed=true],:hover){background:var(--fg-paper);color:var(--fg-accent);outline:0;box-shadow:inset 3px 0 var(--fg-accent)}
+.fg-book .guide-group>summary,.dark .fg-book .guide-group>summary{border-radius:6px;color:var(--fg-soft);background:var(--fg-tint);font-size:12px;text-transform:uppercase;letter-spacing:.06em}
+.fg-book .guide-group>summary span{background:transparent;color:var(--fg-soft)}
+.fg-book .guide-page,.dark .fg-book .guide-page{color:var(--fg-ink);background:var(--fg-paper);border:1px solid var(--fg-line);border-radius:12px;padding:18px;font:14px/1.5 "Segoe UI",Arial,sans-serif;overflow-wrap:anywhere}
+.fg-book .guide-page>header{border:0;padding:0;margin-bottom:13px}
+.fg-book .guide-page>header small{font-weight:600;letter-spacing:.07em;font-size:11px;text-transform:uppercase;color:var(--fg-soft)}
+.fg-book .guide-page>header h2{margin:1px 0 0;font-weight:700;font-size:25px;color:var(--fg-ink)}
+.fg-book .fg-sky{background:radial-gradient(circle at 86% 23%,#fff 0 1px,transparent 2px),radial-gradient(circle at 80% 37%,#b9afff 0 1px,transparent 2px),radial-gradient(circle at 95% 43%,#b6d3ff 0 1px,transparent 2px),linear-gradient(115deg,#1c2847,#32295e 70%,#4e4180);border-radius:10px;padding:15px 18px 11px;color:#fff;position:relative;isolation:isolate;overflow:hidden}
+.fg-sky:after{content:'✦';position:absolute;right:7%;top:-9px;font-size:64px;z-index:-1;color:#e6d7fa;text-shadow:0 0 22px #d6bbff}
+.fg-book .fg-sky>strong{font-size:12px;text-transform:uppercase;letter-spacing:.1em;color:#ddd5ff}
+.fg-book .fg-sky p{font-size:14px;margin:8px 0 0;line-height:1.5;color:#f4f5ff}
+.fg-book .fg-always{border-top:1px solid #ffffff38;padding-top:9px}
+.fg-always b{color:#a9ecdf;margin-right:9px}
+.fg-book .fg-multipliers,.fg-book .fg-tags{display:flex;flex-wrap:wrap;align-items:flex-start;gap:5px}
+.fg-multipliers{margin:9px 0}
+.fg-type{border-radius:5px;font-size:14px;padding:4px 10px;color:white;font-weight:600;border:1px solid #ffffff35}
+.fg-type b{margin-left:6px}
+.fg-Dark{background:#191b2c}.fg-Psychic{background:#942f68}.fg-Fairy{background:#794599}
+.fg-book .fg-find{display:block;margin:14px 0}
+.fg-book input.textbox,.dark .fg-book input.textbox{border-radius:7px;box-shadow:none;background:var(--fg-paper);border:1px solid var(--fg-line);color:var(--fg-ink);padding:9px 12px;width:100%;font-size:14px}
+.fg-book input.textbox::placeholder{color:var(--fg-soft);opacity:1}
+.fg-book .guide-page>details,.dark .fg-book .guide-page>details{margin:8px 0 0;border:1px solid var(--fg-line);border-radius:8px;background:var(--fg-paper);overflow:hidden}
+.fg-book .guide-page>details>summary,.dark .fg-book .guide-page>details>summary{position:relative;list-style:none;cursor:pointer;background:var(--fg-tint);color:var(--fg-ink);font-size:15px;font-weight:650;padding:11px 32px 11px 14px;display:flex;align-items:center;gap:10px}
+.fg-book .guide-page>details>summary::after{content:'+';position:absolute;right:14px;font-size:20px;font-weight:400;color:var(--fg-accent)}
+.fg-book .guide-page>details[open]>summary::after{content:'−'}
+.fg-book .guide-page>details>summary::before{content:'';background:#8197b3;border-radius:4px;width:4px;height:17px}
+.fg-book .guide-page>details.fg-abilities>summary::before{background:#ab89ee}
+.fg-book .guide-page>details.fg-moves>summary::before{background:#1eb193}
+.fg-book .guide-page>details.fg-items>summary::before{background:#dda548}
+.fg-book .guide-page>details.guide-transitions>summary::before{background:#529fed}
+.fg-book .guide-page details ul.fg-facts,.fg-book .guide-page dl.fg-rows{list-style:none;margin:0;padding:0;max-width:none}
+.fg-book .guide-page details ul.fg-facts>li,.fg-book .fg-row{padding:11px 15px;border-top:1px solid var(--fg-line);margin:0;line-height:1.5}
+.fg-book .fg-row,.fg-book .guide-page .fg-power{display:grid;grid-template-columns:minmax(110px,24%) 1fr;gap:14px}
+.fg-book .fg-row dt,.fg-book .fg-row dd{margin:0;padding:0;min-width:0}
+.fg-book .fg-row dt,.fg-book .fg-lead{font-weight:650;color:var(--fg-accent)}
+.fg-book .fg-lead{display:inline-block;min-width:24%;padding-right:14px}
+.fg-book .fg-value{font-weight:700;color:var(--fg-stat)}
+.fg-book .fg-power strong{background:var(--fg-mint);color:var(--fg-stat);border-radius:5px;display:inline-block;padding:1px 10px;font-size:17px}
+.fg-book .fg-power small{display:block;color:var(--fg-soft);margin-top:3px}
+.fg-book .fg-tags span{display:inline-block;background:var(--fg-tint);border:1px solid var(--fg-line);border-radius:5px;padding:3px 7px;font-size:13px}
+.fg-book .guide-page .guide-component-note,.fg-book .fg-extra summary{color:var(--fg-soft);font-size:13px}
+.fg-book .fg-extra summary{cursor:pointer;margin-top:4px}
+.fg-book .guide-list{max-height:70vh}
+@container (max-width:730px) {
+ .fg-book .guide-layout{display:block}
+ .fg-book .guide-layout>nav{position:static}
+ .fg-book .guide-list{display:block;max-height:145px;margin-bottom:8px;padding:0}
+ .fg-book .guide-group>div{display:grid;grid-template-columns:1fr 1fr}
+ .fg-book .guide-page,.dark .fg-book .guide-page{padding:10px}
+ .fg-book .guide-page>header h2{font-size:22px}
+ .fg-book .fg-row,.fg-book .guide-page .fg-power{display:block}
+ .fg-book .fg-power small{display:inline-block;margin:0 0 8px 8px}
+ .fg-book .fg-row dt{margin-bottom:3px}
+ .fg-book .fg-lead{display:block}
+ .fg-book .fg-sky{padding:12px}
+ .fg-book .fg-type{font-size:13px;padding:3px 6px}
+ .fg-book .fg-type b{margin-left:2px}
+ .fg-book input.textbox{font-size:16px}
+ .fg-book .guide-page>header{display:block}
+}
+@media(max-width:650px){.field-guide-room.fg-book{padding:8px}}
+
+.fg-book .fg-sky.fg-scene{--left:#262c52;--right:#694076;--mark:"✧";background:radial-gradient(ellipse at 98% 140%,#ffffff15 0 32%,transparent 33%),linear-gradient(110deg,var(--left),var(--right))}
+.fg-book .fg-scene.fg-leaf{--left:#103f38;--right:#3f733c;--mark:"❀"}
+.fg-book .fg-scene.fg-ice{--left:#183852;--right:#296581;--mark:"❄"}
+.fg-book .fg-scene.fg-fire{--left:#542338;--right:#9c4123;--mark:"☀"}
+.fg-book .fg-scene.fg-water{--left:#123560;--right:#166171;--mark:"≈"}
+.fg-book .fg-scene.fg-sand{--left:#47302a;--right:#886327;--mark:"◆"}
+.fg-book .fg-sky.fg-scene:after{content:var(--mark);opacity:.45}
+.fg-book .fg-scene .fg-type{background:#11233688;border:1px solid #ffffff40}
+.fg-book .fg-scene .fg-type b{color:#c4ffe7}
+.fg-book .fg-scene .fg-multipliers{padding-right:30px}
+.fg-book .fg-scene p{max-width:95%}
+.fg-book .fg-scene .fg-Grass,.fg-book .fg-scene .fg-Bug{background:#366629}
+.fg-book .fg-scene .fg-Fire{background:#98392c}
+.fg-book .fg-scene .fg-Ice,.fg-book .fg-scene .fg-Flying{background:#23638a}
+.fg-book .fg-scene .fg-Water{background:#264b91}
+.fg-book .fg-scene .fg-Rock,.fg-book .fg-scene .fg-Electric{background:#765526}
+.fg-book .fg-scene .fg-Dragon,.fg-book .fg-scene .fg-Ghost{background:#513687}
+
+.fg-book .fg-scene.fg-air{--left:#183852;--right:#296581;--mark:"☁"}
+.fg-book [data-entry="mountainterrain"] .fg-scene{--mark:"▲"}

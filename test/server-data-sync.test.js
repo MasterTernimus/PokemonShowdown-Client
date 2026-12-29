@@ -32,7 +32,7 @@ describe('Server data synchronization', () => {
 				assert(!dex.getAbilityEffects('radiantmalice').has('illuminate'));
 				assert(!dex.abilities.get('radiantmalice').desc.includes('Illuminate'));
 				assert(dex.abilities.get('radiantmalice').desc.includes('Sublight'));
-				assert.match(dex.abilities.get('radiantmalice').desc, /light spear for 1\/12/);
+				assert.match(dex.abilities.get('radiantmalice').desc, /light spear deals 1\/12/);
 				assert.doesNotMatch(dex.abilities.get('radiantmalice').desc, /Speed/);
 			});
 
@@ -118,11 +118,10 @@ describe('Server data synchronization', () => {
 				assert.equal(dex.species.get('Sylveon').abilities[1], 'Soothing Presence');
 			});
 
-			it('keeps Skeledirge-Aevian and Glimmora-Aevian selectable with current ability slots', () => {
-				for (const name of ['Skeledirge-Aevian', 'Glimmora-Aevian']) {
-					assert.equal(dex.species.get(name).tier, 'OU', name);
-				}
-				assert.equal(dex.species.get('Skeledirge-Aevian').abilities.H, 'Venom Canticle');
+			it('uses Aevian Dirge for Skeledirge while Glimmora-Aevian stays selectable', () => {
+				assert.equal(dex.species.get('Glimmora-Aevian').tier, 'OU');
+				assert(!dex.species.get('Skeledirge-Aevian').battleOnly);
+				assert.equal(dex.species.get('Skeledirge-Aevian').abilities[0], 'Aevian Dirge');
 				assert.equal(dex.species.get('Glimmora-Aevian').abilities[0], 'Memory Leak');
 			});
 
@@ -219,13 +218,13 @@ describe('Server data synchronization', () => {
 				const learns = require(path.join(client, 'data/learnsets')).BattleLearnsets;
 				assert(learns.wigglytuff.learnset.roar.includes('9M'));
 				assert.deepEqual(plain(dex.species.get('kingler').types), ['Water', 'Steel']);
-				assert.deepEqual(plain(dex.species.get('kingler').abilities), {0: 'Shell Armor', 1: 'Hyper Cutter', H: 'Shellcracker'});
+				assert.deepEqual(plain(dex.species.get('kingler').abilities), {0: 'Reef Armor', 1: 'Tough Claws', H: 'Shellcracker'});
 				assert.deepEqual(plain(dex.species.get('kinglergmax').types), ['Water', 'Steel']);
 				assert.deepEqual(plain(dex.species.get('kinglergmax').abilities), {0: 'Crushing Depths'});
 				assert.match(dex.abilities.get('reinflate').desc, /Once per turn.*1\/4 max HP.*sound attack damages a foe directly.*active and alive/);
 				assert.match(dex.abilities.get('reinflate').shortDesc, /1\/4/);
-				assert.match(dex.abilities.get('titanpincer').desc, /Crabhammer and physical Steel moves use the higher of Attack or adjusted Defense.*positive Defense stage adds 15%/);
-				assert(!dex.getAbilityEffects('titanpincer').has('hypercutter'));
+				assert.match(dex.abilities.get('titanpincer').desc, /Crabhammer, Hammer Arm and physical Steel moves.*Attack or Defense, whichever is higher.*positive Defense stage adds 15%/);
+				assert(dex.getAbilityEffects('titanpincer').has('hypercutter'));
 				assert(dex.species.get('kingler').passives.includes('titanpincer'));
 			});
 

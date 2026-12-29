@@ -18,7 +18,7 @@ describe('Approved event, Relic Armor and Pulse client parity', () => {
             assert.equal(rows.some(r => r[0] === 'ability' && r[1] === ability), false);
         });
     it('shows each non-Mega family option once in its assigned section', () => {
-        const roles = new Set([...teamFamilies.values()].flatMap(family => [...family.abilities]));
+        const roles = new Set([...teamFamilies.values()].flatMap(family => family.roles.flat()));
         const promoted = {
             zoroark: {shadowretainer: 'H'},
             scyther: {azureflash: 'H'},

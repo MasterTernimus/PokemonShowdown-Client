@@ -24,7 +24,7 @@ describe('Pokemon picker view filters',()=>{
   for(const id of ['ariados','banette','porygonz','scolipede'])assert(users.includes(id),id);
   assert(!users.includes('zoroark'));
   const s=new DexSearch();s.setType('ability','gen9nofieldsinglesgame','mimikyu');s.find('borrowed voices');
-  assert.deepEqual(s.results.filter(row=>row[0]==='ability').map(row=>row[1]).sort(),['crimsonscorpion','cursedmarionette','patchworkheart','silkendecoy','venombastion']);
+  assert.deepEqual(s.results.filter(row=>row[0]==='ability').map(row=>row[1]).sort(),['crimsonbastion','crimsonscorpion','cursedmarionette','patchworkheart','silkendecoy']);
  });
  it('finds expanded event rosters including members with a second family choice',()=>{
   for(const [family, roster] of [
@@ -42,7 +42,7 @@ describe('Pokemon picker view filters',()=>{
   const court=ids(search({},'Colourless Court'));
   for (const id of ['thievul','froslassmega','ninjask','lopunnymega','sneasler','doublade','purugly']) assert(court.includes(id),id);
   assert.deepEqual(court, ids(search({},'Colorless Court')));
-  assert(!court.includes('sneasleraevian'));
+  assert(court.includes('sneasleraevian'));
   const fallen=ids(search({},'Fallen Smile'));
   const hollow=ids(search({},'HOLLOW paradise'));
   for(const id of ['weavile','persian','delphoxmega','houndoomvoidmega','absolmegaz','audinomega']){
@@ -147,5 +147,55 @@ describe('Totem selection visibility', () => {
   assert(!DexSearch.pokemonPickerTraits({id: 'totemtest', name: 'Totem Test', forme: ''}).totem);
   assert(DexSearch.pokemonPickerTraits({id: 'test', forme: 'Alola-Totem'}).totem);
   assert(DexSearch.pokemonPickerTraits({id: 'test', forme: 'Busted-Totem'}).totem);
+ });
+});
+
+describe('Grouped family searches', () => {
+ it('groups each species once by role and keeps the actual slot and Mega name', () => {
+  for (const [query, roles] of [['Fallen Smile',6],['Hollow Paradise',7],['Colorless Court',6],
+   ['Borrowed Voices',2],['Twin Stars',4],['Hidden Inventory',2]]) {
+   const s = search({}, query);
+   const users = ids(s);
+   assert.equal(new Set(users).size, users.length);
+   assert.equal(s.results.filter(row => row[0] === 'header').length, roles);
+   let role, left = 0;
+   for (const [kind,id] of s.results) {
+    if (kind === 'header') {
+     assert.equal(left,0);
+     const parts = id.split(' · ');
+     role = parts[0];
+     left = Number(parts[1]);
+     assert(left > 0);
+    } else {
+     assert.equal(kind,'pokemon');
+     assert.equal(s.familyChoices.get(id)[0].role,role);
+     left--;
+    }
+   }
+   assert.equal(left,0);
+  }
+  const s = search({},'fallen smile');
+  assert.deepEqual(s.familyChoices.get('absolmegaz'), [{role:'Bloodstained Smile',ability:'Omen Edge',slot:'Mega'}]);
+  assert.equal(s.familyChoices.get('absol')[0].slot,'Event');
+  assert.equal(s.familyChoices.get('chandelure')[0].slot,'Ability 2');
+  const bug = search({},'Borrowed Voices').familyChoices.get('scolipedemega')[0];
+  assert.equal(bug.ability,'Crimson Bastion (start with Crimson Scorpion)');
+  s.find('absol');
+  assert.equal(s.familyChoices.size,0);
+  assert(s.results.some(row=>row[0]==='sortpokemon'));
+ });
+ it('recounts each group after applying a nickname roster', () => {
+  const s = search({},'Fallen Smile');
+  const one = s.results.filter(row => row[0] !== 'pokemon' || row[1] === 'absol');
+  const rows = s.groupFamilyRows(one);
+  assert.deepEqual(rows,[['header','Bloodstained Smile · 1'],['pokemon','absol']]);
+  assert.deepEqual(s.groupFamilyRows([]),[]);
+ });
+ it('exposes only the requested Rejuv components', () => {
+  for(const part of ['serenegrace','prankster','dryskin'])assert(Dex.getAbilityEffects('aevianmask').has(part),part);
+  assert(!Dex.getAbilityEffects('aevianmask').has('technician'));
+  assert(Dex.getAbilityEffects('aeviandirge').has('venomcanticle'));
+  assert(!Dex.getAbilityEffects('aeviandirge').has('punkrock'));
+  assert(Dex.getAbilityEffects('nighthunt').has('illuminate'));
  });
 });

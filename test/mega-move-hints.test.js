@@ -8,7 +8,7 @@ describe('Teambuilder Mega move hints', () => {
 	it('matches both Magearna color forms to the correct stone, ability and Fleur Cannon upgrade', () => {
 		for (const species of ['Magearna', 'Magearna-Original']) {
 			for (const [item, ability, name] of [
-				['Magearnite', 'Clockwork Core', 'Fleur Salvo'],
+				['Magearnite', 'Hallowed Heart', 'Fleur Salvo'],
 				['Magearnite Z', 'Protocol ZGR', 'Fleur Shift'],
 			]) {
 				const previews = Dex.getMegaMovePreviews('Fleur Cannon', {species, item});

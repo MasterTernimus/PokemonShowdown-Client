@@ -28,6 +28,14 @@ describe('Immutable status', () => {
 			battle.myPokemon = [{ability: 'immutable'}];
 			assert.equal(badge(foe), '');
 			assert.match(badge(holder), /25% less attack damage/);
+			assert.match(badge(holder), /critical hits and forced switches/);
+			for (const ability of ['divinefavor', 'sacrededge', 'phalanxform', 'hollowhero']) {
+				battle.myPokemon[0].ability = ability;
+				assert.match(badge(holder), /10% less opposing attack damage/);
+				holder.boosts.accuracy = -1;
+				assert.equal(badge(holder), '');
+				holder.boosts.accuracy = 0;
+			}
 			battle.myPokemon[0].ability = 'tomeofavarice';
 			assert.match(badge(holder), /Immutable/);
 			holder.boosts.spa = -1;

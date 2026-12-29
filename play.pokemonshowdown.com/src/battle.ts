@@ -65,6 +65,7 @@ export class Pokemon implements PokemonDetails, PokemonHealth {
 	transferredPassives?: readonly string[];
 	name = '';
 	speciesForme = '';
+	megaOrigin = '';
 
 	/**
 	 * A string representing information extractable from textual
@@ -1062,6 +1063,7 @@ export interface PokemonHealth {
 export interface ServerPokemon extends PokemonDetails, PokemonHealth {
 	passives?: readonly string[];
 	rageFistBonus?: number;
+	prismLastType?: string;
 	disguise?: {name: string, species: string, mode: 'illusion' | 'perfectillusion'};
 	megaStats?: ServerPokemon['stats'];
 	greedGospelTargets?: string[];
@@ -2651,6 +2653,7 @@ export class Battle {
 				}
 			}
 
+			if (species.isMega && !poke.megaOrigin) poke.megaOrigin = poke.speciesForme;
 			poke.speciesForme = newSpeciesForme;
 			poke.ability = poke.baseAbility = (species.abilities ?
 				Dex.getFormAbility(species, poke.ability || poke.baseAbility) : '');
@@ -2820,6 +2823,9 @@ export class Battle {
 			if (!seedBoost) this.activateAbility(poke, effect);
 			this.activateAbility(ofpoke || poke, fromeffect);
 			switch (effect.id) {
+		case 'hallowedheart':
+			poke.addVolatile('hallowedheart' as ID, args[3]);
+			break;
 		case 'prepared': {
 		const owners = (poke.volatiles.prepared?.[1] || []) as string[];
 		const owner = kwArgs.of || 'revealed Grand Strategy holder';

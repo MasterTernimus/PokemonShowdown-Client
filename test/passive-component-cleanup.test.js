@@ -34,14 +34,20 @@ describe('Passive component separation client parity', () => {
     }
     if (row.id === 'gliscor') { assert.deepEqual(species.passives,['poisonheal']); assert(!Dex.getAbilityEffects('venompincer').has('hypercutter')); continue; }
     if (row.id === 'pinsir') { assert.deepEqual(species.passives,['hypercutter']); assert.equal(species.abilities[0],'Siege Grip'); assert(!Dex.getAbilityEffects('siegegrip').has('hypercutter')); continue; }
-    if (['kingler','fearow'].includes(row.id)) {
-     const passive = {kingler:'titanpincer',fearow:'lancepoint',pinsir:'lockinggrip'}[row.id];
+    if (row.id === 'kingler') {
+     assert.deepEqual(species.passives,['titanpincer']);
+     assert(Dex.getAbilityEffects('titanpincer').has(component));
+     assert(!Dex.getAbilityEffects(species.abilities[slot.slot]).has(component));
+     continue;
+    }
+    if (row.id === 'fearow') {
+     const passive = 'lancepoint';
      assert.deepEqual(species.passives,[passive]);
-     assert.equal(Dex.abilities.get(species.abilities[slot.slot]).id,row.id === 'fearow' ? 'powerdrill' : component);
+     assert.equal(Dex.abilities.get(species.abilities[slot.slot]).id,'powerdrill');
      assert(!Dex.getAbilityEffects(passive).has(component));
      continue;
     }
-    const revised={weezing:{passive:'elevate',ability:'Aftermath'},weezinggalar:{passive:'elevate',ability:'Aftermath'},eelektross:{passive:'elevate',ability:'Motor Drive'},noctowl:{passive:'telepathy',ability:'Sky Fold'},masquerain:{passive:'prismskimmer',ability:'Magic Guard'},swalot:{passive:'accumulation',ability:'Adhesive Armor'},vespiquen:{passive:'royalhive',ability:'Witchbeast Tamer'}}[row.id];
+    const revised={weezing:{passive:'elevate',ability:'Aftermath'},weezinggalar:{passive:'elevate',ability:'Aftermath'},eelektross:{passive:'elevate',ability:'Motor Drive'},noctowl:{passive:'telepathy',ability:'Sky Fold'},masquerain:{passive:'prismskimmer',ability:'Magic Guard'},swalot:{passive:'accumulation',ability:'Cursed Body'},crawdaunt:{passive:'shellarmor',ability:'Siege Claw'},vespiquen:{passive:'royalhive',ability:'Witchbeast Tamer'}}[row.id];
     if(revised){assert.deepEqual(species.passives,[revised.passive]);assert.equal(species.abilities[row.id === 'vespiquen' ? 'S' : slot.slot],revised.ability);assert(!Dex.getAbilityDisplayComponents(revised.ability,Dex,species.passives).includes(revised.passive));continue;}
     assert(species.passives.includes(component));
     const activeId = Dex.abilities.get(species.abilities[slot.slot]).id;

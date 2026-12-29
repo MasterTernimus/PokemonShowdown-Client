@@ -89,11 +89,12 @@ function characterAliases(credit) {
   .replace(/\([^)]*\)/g, '').replace(/^the\s+/i, '').split(/,|\s+and\s+/i);
  return [...new Set(names.map(name => name.toLowerCase().replace(/[^a-z0-9]/g, '')).filter(Boolean))];
 }
+const extraSignatures = require(path.join(server, 'dist/data/stone-signatures')).ExtraStoneSignatures;
 const stoneSignatures = require(path.join(server, 'dist/data/stone-signatures')).MegaSignatureDisplayRoutes;
 const {SkillSignatures, FixedSignatures, StarSignatures, EchoSignatures, VoiceSignatures, CourtSignatures, AzureSeverTypes} = require(path.join(server, 'dist/data/pride-signatures'));
 const pride = {...SkillSignatures, ...FixedSignatures};
 const stars = {...StarSignatures, ...EchoSignatures};
-const signatureMoveIDs = new Set([...Object.values(stoneSignatures), ...Object.values(pride), ...Object.values(stars), ...Object.values(VoiceSignatures)].map(signature => Dex.moves.get(signature.name).id));
+const signatureMoveIDs = new Set([...Object.values(stoneSignatures), ...Object.values(extraSignatures), ...Object.values(pride), ...Object.values(stars), ...Object.values(VoiceSignatures)].map(signature => Dex.moves.get(signature.name).id));
 for (const id of [...groups.moves].sort()) {
 	const data = Dex.moves.get(id);
 	snapshot.moves[id] = select(data, ['name', 'num', 'type', 'category', 'basePower', 'accuracy', 'critRatio', 'overrideOffensiveStat', 'overrideOffensivePokemon', 'ignorePositiveEvasion', 'pp', 'priority', 'target', 'flags', 'desc', 'shortDesc', 'secondaries', 'hasSheerForceBoost']);
@@ -130,11 +131,14 @@ block('GEN 8 SPECIES', 'const CUSTOM_SPECIES_UPDATE_IDS =', 'const GEN8_SPECIES_
 const formerMoves = require(path.join(server, 'dist/data/form-move-aliases')).FormerFormMoves;
 block('FORM MOVE ALIASES', 'const Dex = new class', 'const FORMER_FORM_MOVES: Partial<Record<string, string>> = ' + json(formerMoves) + ';');
 snapshot.stoneMoveRoutes = [
+	...Object.entries(extraSignatures),
 	...Object.entries(stoneSignatures).filter(([form, route]) => pride[form]?.base !== route.base),
 	...Object.entries(pride).filter(([form]) => Dex.species.get(form).isMega),
 ].flatMap(([form, signature]) => {
 	const species = Dex.species.get(form);
 	const origins = form === 'magearnamegaz' ? ['Magearna', 'Magearna-Original'] :
+		form === 'roserademega' ? ['Roserade', 'Roserade-Aevian'] :
+		form === 'mismagiusmega' ? ['Mismagius', 'Mismagius-Aevian'] :
 		Array.isArray(species.battleOnly) ? species.battleOnly : [species.battleOnly || species.baseSpecies];
 	const items = species.requiredItems || (species.requiredMove ? [''] : []);
 	return origins.flatMap(origin => items.map(item => ({
@@ -145,7 +149,7 @@ snapshot.stoneMoveRoutes = [
 block('STONE MOVE ROUTES', 'const Dex = new class', 'const STONE_MOVE_ROUTES = ' + json(snapshot.stoneMoveRoutes) + ';');
 snapshot.stanceMoveRoutes = Object.fromEntries([...Object.entries(require(path.join(server, 'dist/data/form-signatures')).FormSignatures), ...Object.entries(pride)]
 	.filter(([form, route]) => (route === pride[form] && !Dex.species.get(form).isMega) ||
-		['shogunstance', 'wraithprocession', 'hovercannon', 'encorearia', 'ringmaster', 'canopyarcher', 'maximumoutput', 'skyfold', 'thundergod'].includes(route.ability))
+		['shogunstance', 'wraithprocession', 'mudflatdynamo', 'ironclamp', 'apexflytrap', 'hovercannon', 'encorearia', 'ringmaster', 'canopyarcher', 'maximumoutput', 'skyfold', 'thundergod'].includes(route.ability))
 	.map(([species, route]) => [pride[species] && route !== pride[species] ? species + ':' + route.ability : species,
 		{ability: route.ability, base: route.base, move: Dex.moves.get(route.name).id, component: route.component}]));
 // One species may have multiple conversions of the same move, e.g. Electivire's Thunder Punch.

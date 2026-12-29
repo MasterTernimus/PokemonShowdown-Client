@@ -1,3 +1,4 @@
+/* global Map */
 (function ($) {
 
 	this.MainMenuRoom = this.Room.extend({
@@ -2609,7 +2610,7 @@
 	window.openPublicFieldGuide = function (id) {var origin = app.curRoom && app.curRoom.id; if (!app.rooms.fieldguide)app.addRoom('fieldguide', window.FieldGuideRoom, true, 'Field Guide'); var room = app.rooms.fieldguide; if (origin && origin !== 'fieldguide')room.returnRoom = origin; if (id)room.openGuideEntry(id); else if (!room.selected)room.openGuideEntry('hauntedterrain'); app.focusRoom('fieldguide'); app.topbar.updateTabbar();};
 	window.FieldGuideRoom = Room.extend({
 		type:'fieldguide', title:'Field Guide', minWidth:780, bestWidth:1000, maxWidth:1200,
-		events:{'input [name=guide-search]':'filterGuide', 'change [name=guide-kind]':'filterGuide'},
+		events:{'input [name=find-in-guide]':'findHere', 'input [name=guide-search]':'filterGuide', 'change [name=guide-kind]':'filterGuide'},
 		initialize:function () {this.$el.addClass('field-guide-room'); this.listenTo(app, 'response:fieldguide', this.receiveGuide); this.$el.html('<h2>Field Guide</h2><p role="status">Loading this server’s public field reference…</p><button class="button" name="retryGuide">Retry</button>'); app.send('/fieldguide');},
 		retryGuide:function () {app.send('/fieldguide');},
 		receiveGuide:function (data) {
@@ -2635,34 +2636,73 @@
 			if (!['', 'field', 'aura', 'effect'].includes(kind)) return;
 			this.guideKind = kind; this.$('[name=guide-kind]').val(kind); this.filterGuide();
 		},
-		filterGuide:function () {var self = this, q = toID(this.$('[name=guide-search]').val()), kind = this.$('[name=guide-kind]').val(); var list = this.data.entries.filter(function (e) {return (!kind || e.kind === kind) && (!q || toID(e.name + ' ' + JSON.stringify(e.sections) + ' ' + JSON.stringify(e.references) + ' ' + JSON.stringify(e.referenceDetails) + ' ' + JSON.stringify(e.transitions)).includes(q));}); this.$('.guide-list').html(list.map(function (e) {var key = (e.kind === 'aura' ? 'aura/' : e.kind === 'effect' ? 'effect/' : '') + e.id; return '<button class="button" name="chooseGuide" value="' + escape(key) + '" aria-pressed="' + (key === self.selected) + '">' + escape(e.name) + '<small>' + (e.kind === 'aura' ? 'Aura' : 'Full field') + '</small></button>';}).join('') || '<p>No matching entries.</p>');},
+		filterGuide:function () {var self = this, q = toID(this.$('[name=guide-search]').val()), kind = this.$('[name=guide-kind]').val(); var list = this.data.entries.filter(function (e) {return (!kind || e.kind === kind) && (!q || toID(e.name + ' ' + JSON.stringify(e.sections) + ' ' + JSON.stringify(e.references) + ' ' + JSON.stringify(e.referenceDetails, function (k, v) {return k === 'fieldEffects' && this.localEffects ? undefined : v;}) + ' ' + JSON.stringify(e.transitions)).includes(q));}); this.$('.guide-list').html(list.map(function (e) {var key = (e.kind === 'aura' ? 'aura/' : e.kind === 'effect' ? 'effect/' : '') + e.id; return '<button class="button" name="chooseGuide" value="' + escape(key) + '" aria-pressed="' + (key === self.selected) + '">' + escape(e.name) + '<small>' + (e.kind === 'aura' ? 'Aura' : 'Full field') + '</small></button>';}).join('') || '<p>No matching entries.</p>');},
 		chooseGuide:function (id) {this.selected = id; var kind = this.guideKeyKind(id); if (this.guideKind && this.guideKind !== kind) {this.guideKind = kind; this.$('[name=guide-kind]').val(kind); this.$('[name=guide-search]').val('');} this.renderPage(); this.filterGuide(true); if (window.innerWidth <= 650) this.$('.guide-page')[0].scrollIntoView({block:'start'});},
 		followGuideRoute:function (id) {this.openGuideEntry(id); this.$('.guide-page')[0].scrollIntoView({block:'start'});},
 		renderPage:function () {
 			if (!this.data) return; var key = this.selected || 'hauntedterrain', aura = key.startsWith('aura/'), id = aura ? key.slice(5) : key, e = this.data.entries.find(function (e) {return e.id === id && e.kind === (aura ? 'aura' : 'field');}); if (!e) {this.$('.guide-page').html('<p>This entry is not registered on the connected server.</p>'); return;}
-			var html = '<header><div><small>' + (aura ? 'TEMPORARY AURA' : 'FULL FIELD / TERRAIN') + '</small><h2>' + escape(e.name) + '</h2></div>' + (!aura ? '<button class="button" name="calculateGuideField" value="' + escape(e.id) + '">Use in calculator</button>' : '') + '</header>';
+			var html = '<header><div><small>' + (aura ? 'TEMPORARY AURA' : 'FULL FIELD / TERRAIN') + '</small><h2>' + escape(e.name.replace(/ Terrain$/, '')) + '</h2></div>' + (!aura ? '<button class="button" name="calculateGuideField" value="' + escape(e.id) + '">Use in calculator</button>' : '') + '</header>';
 
+			if (e.kind === 'field' && e.id === 'starlightarenaterrain') {
+				html += '<section class="fg-sky" aria-label="Starlight power bonuses"><strong>With no weather</strong>' +
+					'<div class="fg-multipliers">' + [['Dark', '1.5'], ['Psychic', '1.5'], ['Fairy', '1.3']].map(function (pair) {
+					return '<span class="fg-type fg-' + pair[0] + '">' + pair[0] + ' <b>×' + pair[1] + '</b></span>';
+				}).join('') + '</div><p>Nostra’s Wish gets <b>2×</b> instead. Moonblast gets <b>1.95×</b> from Fairy and its own move bonus.</p>' +
+					'<p class="fg-always"><b>Any weather</b> Dark attacks also count as Fairy.</p></section>';
+			}
+			html += '<label class="fg-find"><input type="search" class="textbox" name="find-in-guide" aria-label="Search this page" placeholder="Find a move, ability or rule on this page" /></label><p class="fg-nothing" hidden>No matching rules on this page.</p>';
 			var sections = e.sections || {}, order = ['Boosts and general effects', 'Transitions', 'Moves', 'Abilities', 'Seeds and other effects', 'Shared move and ability mappings', 'Duration', 'Weather, rooms and Gravity', 'End-of-turn damage', 'Shared rules and limitations', 'Battle messages'];
 			var labels = {'Boosts and general effects':'General effects', 'Transitions':'Field transitions', 'Moves':'Affected moves', 'Abilities':'Affected abilities', 'Seeds and other effects':'Seeds and items', 'Shared move and ability mappings':'Nature Power & type changes', 'Shared rules and limitations':'Other rules'};
+			function rich(text) {
+				return escape(text).replace(/(\d+(?:\.\d+)?×|×\d+(?:\.\d+)?|[+-]\d+|\d+%|\d+ turns?|\d+ BP|[¼½¾⅛⅓⅙])/g, '<b class="fg-value">$1</b>');
+			}
 			function bullets(lines) {
-				return '<ul>' + Array.from(new Set(lines)).map(function (line) {
-					var colon = line.indexOf(':');
-					if (line.length > 280 && colon > 0 && colon < 100 && line.slice(colon).split(',').length > 6) {
-						return '<li class="guide-long-list"><details><summary>' + escape(line.slice(0, colon)) + '</summary><p>' + escape(line.slice(colon + 1).trim()) + '</p></details></li>';
+				var bonuses = new Map();
+				var unique = Array.from(new Set(lines)).filter(function (line) {
+					var named = /^([^:]+): ([\d.]+\u00d7) power from its named move bonus\.$/.exec(line);
+					if (!named) return true;
+					if (!bonuses.has(named[2])) bonuses.set(named[2], []);
+					bonuses.get(named[2]).push(named[1]);
+					return false;
+				});
+				bonuses.forEach(function (moves, power) {
+					unique.unshift(power + ' power for ' + moves.join(', ') + '.');
+				});
+				if (!unique.length) return '';
+				return '<ul class="fg-facts">' + unique.map(function (line) {
+					var named = /^([A-Za-z0-9 \-,'’.:]+?) (?:gains?|receive[sd]?) (?:a named )?([\d.]+×)(?: power(?: modifier)?)?\.$/.exec(line);
+					if (named && named[1].includes(',') && !/moves|attacks|:|users|types/i.test(named[1])) {
+						return '<li class="fg-power"><div><strong>' + escape(named[2]) + '</strong><small>Power</small></div><div class="fg-tags">' + named[1].split(/, | and /).map(function (m) {return '<span>' + escape(m) + '</span>';}).join('') + '</div></li>';
 					}
-					return '<li>' + escape(line) + '</li>';
+					var list = /^(?:No weather: )?([\d.]+×) power for (.*)\.$/.exec(line);
+					if (list) {
+						var names = list[2].split(/, | and /);
+						return '<li class="fg-power"><div><strong>' + escape(list[1]) + '</strong><small>' + (line.startsWith('No weather: ') ? 'No weather' : 'Power') + '</small></div><div class="fg-tags">' +
+							names.map(function (name) {return '<span>' + escape(name) + '</span>';}).join('') + '</div></li>';
+					}
+					if (line.length > 220 && line.split(',').length > 6) {
+						var cut = line.indexOf(':');
+						if (cut < 0 || cut > 90) cut = line.indexOf(',');
+						return '<li class="guide-long-list"><details><summary>' + rich(line.slice(0, cut)) + ' …</summary>' + rich(line.slice(cut + 1).trim()) + '</details></li>';
+					}
+					var lead = /^([^:]{2,36}): (.+)$/.exec(line);
+					return '<li>' + (lead ? '<strong class="fg-lead">' + escape(lead[1]) + '</strong>' + rich(lead[2]) : rich(line)) + '</li>';
 				}).join('') + '</ul>';
 			}
 			function references(kind, rows) {
-				if (!rows.length) return '';
 				var groups = [];
 				rows.forEach(function (row) {
-					var key = JSON.stringify(row.fieldEffects), group = groups.find(function (g) {return g.key === key;});
-					if (group) group.names.push(row.name); else groups.push({key:key, names:[row.name], fieldEffects:row.fieldEffects});
+					var facts = row.localEffects || row.fieldEffects;
+					var key = JSON.stringify(facts), group = groups.find(function (g) {return g.key === key;});
+					if (group) group.names.push(row.name); else groups.push({key:key, names:[row.name], fieldEffects:facts});
 				});
-				return '<table class="guide-effects-table"><thead><tr><th>' + (kind === 'abilities' ? 'Ability / component' : kind === 'items' ? 'Item' : 'Move') + '</th><th>Field effect</th></tr></thead><tbody>' + groups.map(function (row) {
-					return '<tr><th scope="row">' + row.names.map(function (name) {return '<span class="guide-effect-name">' + escape(name) + '</span>';}).join('') + '</th><td>' + bullets(row.fieldEffects) + '</td></tr>';
-				}).join('') + '</tbody></table>';
+				groups.sort(function (a, b) {return a.names[0].localeCompare(b.names[0]);});
+				return '<dl class="fg-rows">' + groups.map(function (row) {
+					var lines = row.fieldEffects, rest = lines.length > 2 || (lines.length > 1 && lines.join(' ').length > 155);
+					return '<div class="fg-row"><dt>' + row.names.map(function (name) {return '<span class="guide-effect-name">' + escape(name) + '</span>';}).join('') +
+						'</dt><dd>' + (lines[0].length > 220 ? bullets([lines[0]]) : rich(lines[0])) + (rest ? '<details class="fg-extra"><summary>Conditions</summary>' + bullets(lines.slice(1)) + '</details>' :
+						(lines.length > 1 ? ' ' + rich(lines[1]) : '')) + '</dd></div>';
+				}).join('') + '</dl>';
 			}
 
 			var guideEntries = this.data.entries, sharedRules = this.data.sharedRules || [];
@@ -2697,18 +2737,61 @@
 				}
 				var lines = sections[section] || [], kind = section === 'Moves' ? 'moves' : section === 'Abilities' ? 'abilities' : section === 'Seeds and other effects' ? 'items' : '';
 				if (section === 'Shared rules and limitations') lines = lines.filter(function (line) {return !sharedRules.includes(line);});
-				var rows = ((e.referenceDetails || {})[kind] || []).filter(function (row) {return row.reviewed && row.fieldEffects.length;});
-				var rowFacts = rows.reduce(function (facts, row) {return facts.concat(row.fieldEffects);}, []);
-				lines = lines.filter(function (line) {return !rowFacts.includes(line);});
+				var rows = ((e.referenceDetails || {})[kind] || []).filter(function (row) {
+					if (e.id === 'starlightarenaterrain' && ['meteorbeam', 'solarbeam', 'doomdesire'].includes(row.id)) return false;
+					return row.reviewed && (row.localEffects || row.fieldEffects).length;
+				});
+				if (e.id === 'starlightarenaterrain' && kind === 'abilities' && lines[0] && lines[0].startsWith('Misaligned Stars: ')) {
+					rows.push({name:'Misaligned Stars', localEffects:[lines.join(' ').slice('Misaligned Stars: '.length)]});
+					lines = [];
+				}
+				// Promote shared power lists out of individual move rows before deduplication.
+				if (kind === 'moves') {
+					rows = rows.map(function (row) {
+						var facts = (row.localEffects || row.fieldEffects).filter(function (fact) {
+							if (!/^([A-Za-z0-9 .,']+ and [A-Za-z0-9 .']+) gain [\d.]+\u00d7(?: power)?\.$/.test(fact) || !fact.includes(',')) return true;
+							if (!lines.includes(fact)) lines.unshift(fact);
+							return false;
+						});
+						return {name:row.name, localEffects:facts};
+					}).filter(function (row) {return row.localEffects.length;});
+				}
+				var rowFacts = new Set();
+				rows.forEach(function (row) {
+					(row.localEffects || row.fieldEffects).forEach(function (fact) {rowFacts.add(toID(fact)); rowFacts.add(toID(row.name + fact));});
+				});
+				lines = lines.filter(function (line) {return !rowFacts.has(toID(line));});
+				if (e.id === 'starlightarenaterrain' && ['Boosts and general effects', 'Seeds and other effects', 'Shared rules and limitations'].includes(section)) lines = [];
 				if (!lines.length && !rows.length) return;
-				var open = section === 'Boosts and general effects' || section === 'Duration';
-				html += '<details class="guide-section" data-section="' + escape(section) + '"' + (open ? ' open' : '') + '><summary>' + escape(labels[section] || section) + '</summary>';
-				if (kind === 'abilities') html += '<p class="guide-component-note">Also applies when this component is part of a combined ability.</p>';
-				html += (lines.length ? bullets(lines) : '');
-				if (rows.length) html += kind === 'moves' && lines.length ? '<details class="guide-move-details"><summary>Individual move effects</summary>' + references(kind, rows) + '</details>' : references(kind, rows);
+				var open = section === 'Duration' || section === 'Moves' || (section === 'Boosts and general effects' && !sections.Moves);
+				var badge = {Moves:'moves', Abilities:'abilities', 'Seeds and other effects':'items', 'Battle messages':'messages'}[section] || 'notes';
+				html += '<details class="guide-section fg-' + badge + '" data-section="' + escape(section) + '"' + (open ? ' open' : '') + '><summary>' + escape(labels[section] || section) + '</summary>';
+				if (kind === 'abilities') html += '<p class="guide-component-note">These effects also apply inside combined abilities.</p>';
+				html += bullets(lines);
+				if (rows.length) html += references(kind, rows);
 				html += '</details>';
 			});
 			this.$('.guide-page').html(html);
+		},
+		findHere:function (event) {
+			var page = this.$('.guide-page')[0], query = toID(event.target.value);
+			if (!page) return;
+			var found = false;
+			page.querySelectorAll(':scope > details').forEach(function (part) {
+				if (!part.hasAttribute('data-was-open')) part.dataset.wasOpen = String(part.open);
+				var heading = toID(part.querySelector('summary').textContent).includes(query);
+				part.hidden = !!query && !toID(part.textContent).includes(query);
+				if (!part.hidden) found = true;
+				part.querySelectorAll('.fg-facts > li, .fg-row, .guide-transition-table tbody tr').forEach(function (row) {
+					row.hidden = !!query && !heading && !toID(row.textContent).includes(query);
+				});
+				if (query && !part.hidden) {
+					part.open = true;
+					part.querySelectorAll('details').forEach(function (d) {if (toID(d.textContent).includes(query)) d.open = true;});
+				}
+				if (!query) {part.open = part.dataset.wasOpen === 'true'; delete part.dataset.wasOpen;}
+			});
+			page.querySelector('.fg-nothing').hidden = found || !query;
 		},
 		calculateGuideField:function (id) {app.pendingCalculatorField = id; app.rooms[''].customCalculator(); var r = app.rooms.calculator; if (r.metadata) {r.setCalculatorField(id); r.scenarioEdited(); app.pendingCalculatorField = null;}},
 		close:function () {var origin = this.returnRoom; app.leaveRoom(this.id); if (origin && app.rooms[origin])app.focusRoom(origin);}
@@ -2756,9 +2839,9 @@
 		if (!this.data) return;
 		var id = this.selected.slice(7), entry = this.data.entries.find(function (e) {return e.kind === 'effect' && e.id === id;});
 		if (!entry) {this.$('.guide-page').html('<p>This effect is not listed by the connected server.</p>'); return;}
-		var html = '<header><div><small>ROOMS &amp; GRAVITY</small><h2>' + escape(entry.name) + '</h2></div></header><p class="guide-effect-summary">' + escape(entry.summary) + '</p>';
+		var html = '<header><div><small>ROOMS &amp; GRAVITY</small><h2>' + escape(entry.name) + '</h2></div></header><label class="fg-find"><input type="search" class="textbox" name="find-in-guide" aria-label="Search this page" placeholder="Find a rule on this page" /></label><p class="fg-nothing" hidden>No matching rules on this page.</p>';
 		Object.keys(entry.sections).forEach(function (title) {
-			html += '<details' + (title === 'How it works' || title === 'Duration' || title === 'Eclipse interactions' ? ' open' : '') + '><summary>' + escape(title) + '</summary><ul>' + entry.sections[title].map(function (line) {return '<li>' + escape(line) + '</li>';}).join('') + '</ul></details>';
+			html += '<details class="guide-section fg-notes"' + (title === 'How it works' || title === 'Duration' || title === 'Eclipse interactions' ? ' open' : '') + '><summary>' + escape(title) + '</summary><ul class="fg-facts">' + entry.sections[title].map(function (line) {return '<li>' + escape(line) + '</li>';}).join('') + '</ul></details>';
 		});
 		this.$('.guide-page').html(html);
 	};
@@ -2796,13 +2879,391 @@
 			var entries = list.filter(function (e) {return group === 'Auras' ? e.kind === 'aura' : e.kind !== 'aura' && e.group === group;}).sort(function (a, b) {return a.name.localeCompare(b.name, undefined, {numeric:true});});
 			if (!entries.length) return;
 			html += '<details class="guide-group" data-group="' + escape(group) + '" open><summary>' + escape(group) + '<span>' + entries.length + '</span></summary><div>';
-			entries.forEach(function (e) {var key = (e.kind === 'aura' ? 'aura/' : e.kind === 'effect' ? 'effect/' : '') + e.id, reviewed = Object.keys(e.sections).length > 0; html += '<button class="button" name="chooseGuide" value="' + escape(key) + '" aria-pressed="' + (key === self.selected) + '"><span>' + escape(e.name) + '</span><small>' + (e.kind === 'aura' ? 'Temporary aura' : e.kind === 'effect' ? 'Battle effect' : reviewed ? 'Checked sections' : 'Details pending') + '</small></button>';}); html += '</div></details>';
+			entries.forEach(function (e) {var key = (e.kind === 'aura' ? 'aura/' : e.kind === 'effect' ? 'effect/' : '') + e.id, reviewed = Object.keys(e.sections).length > 0; html += '<button class="button" name="chooseGuide" value="' + escape(key) + '" aria-pressed="' + (key === self.selected) + '"><span>' + escape(e.name.replace(/ Terrain$/, '')) + '</span><small>' + (e.kind === 'aura' ? 'Temporary aura' : e.kind === 'effect' ? 'Battle effect' : reviewed ? 'Checked sections' : 'Details pending') + '</small></button>';}); html += '</div></details>';
 		}); this.$('.guide-list').html(html || '<p class="guide-empty">No matching entries.</p>');
 	};
+	// Compact summaries use separate keys for a full terrain and its temporary Aura.
+	var guideHighlights = {
+		"ashenbeach": [
+			"sand",
+			"Confusion shield",
+			"Fighting,Inner Focus",
+			"Fighting types and Inner Focus holders cannot be confused."
+		],
+		"bewitchedwoods": [
+			"leaf",
+			"Attack power",
+			"Grass ×1.5,Fairy ×1.5,Dark ×1.3",
+			"Grass attacks get their bonus even when airborne."
+		],
+		"bigtop": [
+			"violet",
+			"On stage",
+			"Sound ×1.5,Drum Beating ×1.5",
+			"Striking moves can roll from half to triple damage."
+		],
+		"burning": [
+			"fire",
+			"Attack power",
+			"Fire ×1.5,Grass ×0.5,Ice ×0.5",
+			"Fire needs a grounded attacker. Grass needs a grounded target."
+		],
+		"cave": [
+			"sand",
+			"Attack power",
+			"Rock ×1.5,Sound ×1.5,Flying ×0.5",
+			"Only noncontact Flying attacks are weakened."
+		],
+		"chessboard": [
+			"violet",
+			"Opening roles",
+			"Pawn · lead,Queen · last",
+			"With assigned roles, both leads are Pawns in doubles."
+		],
+		"coldeclipse": [
+			"ice",
+			"Attack power",
+			"Ice ×1.2,Dark ×1.5,Dragon ×2",
+			"Ice and Ghost types gain 20% in both defenses."
+		],
+		"rifteclipse": [
+			"violet",
+			"Attack power",
+			"Dark ×1.5,Ghost ×1.2,Fairy ×0.5",
+			"Ghost types gain 20% in both defenses."
+		],
+		"infernaleclipse": [
+			"fire",
+			"Attack power",
+			"Fire ×1.5,Dark ×1.5,Dragon ×2,Water ×0.5,Ice ×0.5,Fairy ×0.5",
+			"Spirit Break avoids the Fairy penalty."
+		],
+		"corrosivemist": [
+			"violet",
+			"Attack power",
+			"Fire ×1.5",
+			"Special Flying moves also hit as Poison."
+		],
+		"corrosive": [
+			"violet",
+			"Entry damage",
+			"¼ HP × Poison matchup",
+			"Grounded entrants take damage unless protected. Poison and Steel types are safe."
+		],
+		"crystalcavern": [
+			"ice",
+			"Attack power",
+			"Rock ×1.5,Dragon ×1.5",
+			"Rock attacks also use the current crystal type."
+		],
+		"darkcrystalcavern": [
+			"violet",
+			"Defensive bonuses",
+			"Defense ×1.5,Sp. Def ×1.5",
+			"Both bonuses apply to Dark and Ghost types."
+		],
+		"desert": [
+			"sand",
+			"Ground types",
+			"Sp. Def ×1.5",
+			"Water aimed at another Grass or Water type can heal it instead."
+		],
+		"dragonsden": [
+			"fire",
+			"Attack power",
+			"Fire ×1.5,Dragon ×1.5,Ice ×0.5,Water ×0.5",
+			"Dragon types gain 30% in both defenses."
+		],
+		"factory": [
+			"sand",
+			"Attack power",
+			"Electric ×1.2,Flash Cannon ×2",
+			"Move bonuses can stack with the type bonus."
+		],
+		"fairytale": [
+			"violet",
+			"Attack power",
+			"Dragon ×2,Fairy ×1.5,Steel ×1.5",
+			"Fire moves also hit as Dragon."
+		],
+		"forest": [
+			"leaf",
+			"Attack power",
+			"Grass ×1.5,Special Bug ×1.5",
+			"Physical Bug attacks miss out on the special bonus."
+		],
+		"glitch": [
+			"violet",
+			"Category by type",
+			"Fire · special,Ghost · physical",
+			"A move’s type determines which offensive stat it uses."
+		],
+		"haunted": [
+			"violet",
+			"Attack power",
+			"Ghost ×1.5",
+			"Ghost attacks can hit Normal types."
+		],
+		"holy": [
+			"sand",
+			"Team protection",
+			"No friendly fire",
+			"Damaging attacks cannot hit an ally. Normal can hit Ghost."
+		],
+		"icy": [
+			"ice",
+			"Grounded non-Ice users",
+			"Speed ×0.75",
+			"Abilities such as Slush Rush and Limber prevent the slowdown."
+		],
+		"inverse": [
+			"violet",
+			"Type chart",
+			"Weak → resisted,Resisted → weak,Immune → weak",
+			"Freeze-Dry keeps its special Water matchup."
+		],
+		"mirrorarena": [
+			"ice",
+			"Critical hits",
+			"Accuracy ↑,Evasion ↑",
+			"Positive stages on the attacker and negative stages on the target raise critical-hit chance."
+		],
+		"sky": [
+			"air",
+			"Attack power",
+			"Flying ×1.5,Weather · 8 turns",
+			"Dive and Twister also hit as Flying."
+		],
+		"volcanictop": [
+			"fire",
+			"Attack power",
+			"Fire ×1.5,Rock ×1.5,Flying ×1.5,Water ×0.9,Ice ×0.5",
+			"Rock also hits as Fire. Hail ends immediately."
+		],
+		"mountain": [
+			"air",
+			"Attack power",
+			"Rock ×1.5,Flying ×1.5",
+			"Tailwind brings 6 turns of Strong Winds. Type, move and wind bonuses can stack."
+		],
+		"murkwatersurface": [
+			"water",
+			"Attack power",
+			"Water ×1.5,Poison ×1.5",
+			"Most grounded non-Water types lose 25% Speed."
+		],
+		"newworld": [
+			"violet",
+			"Gravity shifts",
+			"Grounded Speed ×0.75",
+			"Several abilities prevent the Speed reduction. Check the ability list below."
+		],
+		"rainbow": [
+			"violet",
+			"Secondary effects",
+			"Chance ×2",
+			"Excludes Secret Power and users with Serene Grace."
+		],
+		"rocky": [
+			"sand",
+			"Attack power",
+			"Rock ×1.5",
+			"Positive Defense stages prevent flinching and block bullet and pulse moves."
+		],
+		"shortcircuit": [
+			"sand",
+			"Electric power cycle",
+			"×0.8,×1.5,×0.5,×1.2,×2",
+			"The cycle advances on damage calculations."
+		],
+		"snowymountain": [
+			"ice",
+			"Attack power",
+			"Rock ×1.5,Ice ×1.5,Flying ×1.5,Fire ×0.5",
+			"Rock attacks also hit as Ice."
+		],
+		"snowy": [
+			"ice",
+			"Attack power",
+			"Ice ×1.5,Fire ×0.5",
+			"Snowscape creates this field for 5 turns without starting hail."
+		],
+		"superheated": [
+			"fire",
+			"Attack power",
+			"Fire ×1.1,Ice ×0.5,Water ×0.9",
+			"Some Water moves create steam instead."
+		],
+		"swamp": [
+			"leaf",
+			"Attack power",
+			"Poison ×1.5,Bug ×1.3,Grass ×1.3,Water ×1.3,Fire ×0.8",
+			"Poison needs a grounded target."
+		],
+		"midnightzone": [
+			"water",
+			"Non-Water penalties",
+			"Speed ×0.25,Physical ×0.33",
+			"Check ability exceptions before choosing an attacker."
+		],
+		"underwater": [
+			"water",
+			"Non-Water penalty",
+			"Speed ×0.5",
+			"Swift Swim and other listed abilities avoid the slowdown."
+		],
+		"volcanic": [
+			"fire",
+			"Attack power",
+			"Fire ×1.5,Grass ×0.5,Ice ×0.5",
+			"Fire needs a grounded attacker. Grass needs a grounded target."
+		],
+		"wasteland": [
+			"sand",
+			"End of turn",
+			"Hazard eruptions",
+			"Recorded hazards can damage Pokémon already in battle."
+		],
+		"watersurface": [
+			"water",
+			"Attack power",
+			"Water ×1.5,Electric ×1.5,Fire ×0.5",
+			"Electric and Fire modifiers need a grounded target."
+		],
+		"adrienn": [
+			"violet",
+			"Two layers",
+			"Fairy Tale,Misty Terrain",
+			"Misty Terrain starts above Fairy Tale."
+		],
+		"electric": [
+			"sand",
+			"Grounded users",
+			"Electric ×1.5",
+			"Protects grounded Pokémon from sleep and Yawn."
+		],
+		"grassy": [
+			"leaf",
+			"Attack power",
+			"Grass ×1.5,Fire ×1.5",
+			"Grass needs a grounded attacker. Fire needs a grounded target."
+		],
+		"misty": [
+			"violet",
+			"Attack power",
+			"Fairy ×1.5,Dragon ×0.5",
+			"Fairy types gain 50% Sp. Def. Grounded Pokémon resist status and confusion."
+		],
+		"psychic": [
+			"violet",
+			"Grounded users",
+			"Psychic ×1.5",
+			"Opposing priority moves are blocked against grounded targets."
+		],
+		"riftaura": [
+			"violet",
+			"Aura power",
+			"Dark ×1.3,Ghost ×1.2,Fairy ×0.75",
+			"Also applies to airborne users."
+		],
+		"ashenaura": [
+			"fire",
+			"Aura power",
+			"Fire ×1.3",
+			"Also applies to airborne users."
+		],
+		"frozenaura": [
+			"ice",
+			"Aura power",
+			"Ice ×1.3",
+			"Also applies to airborne users."
+		],
+		"electricaura": [
+			"sand",
+			"Grounded users",
+			"Electric ×1.3",
+			"No extra type bonus on Short-Circuit."
+		],
+		"grassyaura": [
+			"leaf",
+			"Grounded users",
+			"Grass ×1.3",
+			"Matching field and Aura bonuses do not multiply."
+		],
+		"mistyaura": [
+			"violet",
+			"Aura power",
+			"Fairy ×1.3",
+			"Also applies to airborne users."
+		],
+		"rainbowaura": [
+			"violet",
+			"Special attacks",
+			"Normal ×1.3",
+			"Physical Normal moves do not gain this bonus."
+		],
+		"psychicaura": [
+			"violet",
+			"Grounded users",
+			"Psychic ×1.3",
+			"Matching field and Aura bonuses do not multiply."
+		],
+		"hauntedaura": [
+			"violet",
+			"Aura power",
+			"Ghost ×1.2",
+			"Also applies to airborne users."
+		],
+		"bewitchedaura": [
+			"leaf",
+			"Aura power",
+			"Psychic ×1.2,Fairy ×1.2",
+			"Also applies to airborne users."
+		],
+		"trickroom": [
+			"violet",
+			"Turn order",
+			"Slowest first,Usually 5 turns",
+			"Priority still applies. Using Trick Room again ends it."
+		],
+		"wonderroom": [
+			"violet",
+			"Defensive swap",
+			"Defense ↔ Sp. Def,No critical hits",
+			"Stat stages stay with their original stats."
+		],
+		"magicroom": [
+			"violet",
+			"Items suppressed",
+			"Psychic ×1.2,Ghost ×1.2,Fairy ×1.2",
+			"Held items stop working for everyone."
+		],
+		"gravity": [
+			"ice",
+			"Grounded battle",
+			"Accuracy ×1.67,Weight ×2",
+			"Fly, Bounce and High Jump Kick are disabled."
+		]
+	};
+	function highlight(e) {
+		var key = e.id.replace(/terrain$/, e.kind === 'aura' ? 'aura' : '');
+		var info = guideHighlights[key];
+		if (/^flowergarden[1-5]$/.test(key)) {
+			var n = Number(key.slice(-1));
+			info = ['leaf', 'Garden stage ' + n + ' of 5', 'Grass ×' + [0, 1, 1.1, 1.3, 1.5, 2][n] + ',Bug ×' +
+				[0, 1, 1, 1.5, 2, 2][n], n === 5 ? 'Fully grown. Choose a lower stage to compare.' : 'Select another stage to compare power and effects.'];
+		}
+		if (!info) return '';
+		return '<section class="fg-sky fg-scene fg-' + info[0] + '" aria-label="Field highlights"><strong>' + escape(info[1]) +
+			'</strong><div class="fg-multipliers">' + info[2].split(',').map(function (label) {
+			return '<span class="fg-type fg-' + label.split(' ')[0].replace(/[^a-zA-Z]/g, '') + '">' +
+					escape(label).replace(/(×[0-9.]+)/g, '<b>$1</b>') + '</span>';
+		}).join('') + '</div><p>' + escape(info[3]) + '</p></section>';
+	}
 	var render = p.renderPage; p.renderPage = function () {
 		var out; if (this.selected && this.selected.startsWith('effect/')) this.renderRoomEffect(); else out = render.apply(this, arguments); if (!this.data) return out;
 		var key = this.selected || 'hauntedterrain', e = this.data.entries.find(function (e) {return ((e.kind === 'aura' ? 'aura/' : e.kind === 'effect' ? 'effect/' : '') + e.id) === key;}); if (!e) return out;
-		this.$el.addClass('guide-organized'); this.$('.guide-page').attr('data-group', e.group);
+		this.$el.addClass('guide-organized fg-book'); this.$('.guide-page').attr('data-group', e.group).attr('data-entry', e.id).scrollTop(0);
 		this.$('.guide-page > header small').text(e.group + ' · ' + (e.kind === 'aura' ? 'Temporary aura' : e.kind === 'effect' ? 'Battle effect' : 'Full field'));
 		if (/^flowergarden[1-5]$/.test(e.id)) {
 			var levels = '<nav class="guide-garden-stages" aria-label="Flower Garden stage">Stage ';
@@ -2812,7 +3273,8 @@
 			}
 			this.$('.guide-page > header').after(levels + '</nav>');
 		}
-		if (e.kind === 'field' && e.groupingNote) this.$('.guide-page > header').after('<p class="guide-group-note">' + escape(e.groupingNote) + '</p>');
+		if (e.id !== 'starlightarenaterrain') this.$('.guide-page > header').after(highlight(e));
+		if (e.kind === 'field' && e.groupingNote && !/^flowergarden/.test(e.id)) this.$('.guide-page > header').after('<p class="guide-group-note">' + escape(e.groupingNote) + '</p>');
 		var titles = {'Transitions':e.kind === 'aura' ? 'Developing the aura' : 'When the field changes', 'Boosts and general effects':e.kind === 'aura' ? 'What the aura does' : 'What the field does', 'Shared rules and limitations':'Timing and restrictions', 'Implementation reference index':'Related moves, abilities and items'};
 		this.$('.guide-page > details > summary').each(function () {var text = $(this).text(); Object.keys(titles).forEach(function (from) {if (text.startsWith(from))text = text.replace(from, titles[from]);}); $(this).text(text);});
 		var query = toID(this.$('[name=guide-search]').val());

@@ -5,9 +5,9 @@ require('./battle.test');
 const {BattlePokemonSearch} = new Function(fs.readFileSync('play.pokemonshowdown.com/js/battle-dex-search.js', 'utf8') + '\nreturn {BattlePokemonSearch};')();
 describe('Approved dancer Own Tempo UI metadata', () => {
  for (const id of ['ludicolo','oricorio','oricoriopompom','oricoriopau','oricoriosensu','quaquaval','lilligant','lilliganthisui','bellossom','meloetta','meloettapirouette']) it(id + ' exposes only its exact form passives', () => {
-  const expected = {ludicolo: 'raindish', quaquaval: 'torrent', bellossom: 'petalrhythm', meloetta: 'serenegrace', meloettapirouette: 'serenegrace'}[id] || 'owntempo';
+  const expected = {ludicolo: 'raindish', quaquaval: 'torrent', bellossom: 'petalrhythm', meloetta: 'serenegrace', meloettapirouette: 'serenegrace'}[id] || (id.startsWith('oricorio') ? 'idolslegacy' : 'owntempo');
   assert.deepEqual(Dex.species.get(id).passives, [expected]);
-  assert.equal(!!BattlePokemonSearch.prototype.filter.call({dex: Dex}, ['pokemon',id], [['ability','owntempo']]), expected === 'owntempo' || id === 'bellossom');
+  assert.equal(!!BattlePokemonSearch.prototype.filter.call({dex: Dex}, ['pokemon',id], [['ability','owntempo']]), expected === 'owntempo' || expected === 'idolslegacy' || id === 'bellossom');
  });
  it('publishes Rain Dish and retained Dancer/Hospitality without a ward', () => {
   assert.equal(Dex.species.get('ludicolo').abilities.H, 'Rain Revel');

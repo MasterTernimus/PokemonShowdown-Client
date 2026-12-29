@@ -1901,7 +1901,7 @@ const pressurePayoffs = {
 	bedrockready: 'Next Ground or Steel hit — Set Reflect for 3 turns.',
 	feverready: 'Next Fire or Poison hit — Badly poison a healthy foe. Against a poisoned foe, block healing for 3 turns and heal 1/8 HP.',
 	pincerready: 'Next Dark, Poison, Bug or biting hit — Lower one foe’s Defense and Speed by 1.',
-	kiaiready: 'Next Fighting or punching hit — Heal 1/8 HP and gain Laser Focus for your next attack.',
+	kiaiready: 'Next Fighting or punching hit — Guaranteed critical hit and heals 1/8 HP.',
 	titanchiready: 'Next Fighting or punching hit — Set Reflect and Mist for 3 turns and recover 1/8 HP.',
 	dynamoready: 'Next Electric or Fighting hit — Paralyze one foe and set Light Screen for 3 turns.',
 	furnaceready: 'Next Fire or Fighting hit — Burn one foe and set Reflect for 3 turns.',
@@ -1964,9 +1964,14 @@ function immutableBadge(pokemon: Pokemon) {
 	const battle = pokemon.side.battle;
 	const slot = battle.sides.length > 2 ? 0 : pokemon.slot;
 	const own = pokemon.side === battle.mySide ? battle.myPokemon?.[slot] : undefined;
-	if (!pokemon.hasKnownAbilityEffect('immutable' as ID, own) ||
-		Object.values(pokemon.boosts).some(stage => !!stage)) return '';
-	return pressureBadge('steel', '◈', 'Immutable', 'Takes 25% less attack damage while all stat stages are zero. Self-inflicted drops disable this guard. Divine Favor bypasses it.');
+	if (Object.values(pokemon.boosts).some(stage => !!stage)) return '';
+	if (pokemon.hasKnownAbilityEffect('immutable' as ID, own)) {
+		return pressureBadge('steel', '◈', 'Immutable', 'Takes 25% less attack damage and blocks critical hits and forced switches while all stat stages are zero. Divine Favor and Hollow Hero bypass the damage reduction.');
+	}
+	const guard = pokemon.hasKnownAbilityEffect('divinefavor' as ID, own) ? 'Divine Favor' :
+		pokemon.hasKnownAbilityEffect('hollowhero' as ID, own) ? 'Hollow Hero' : '';
+	if (!guard) return '';
+	return pressureBadge('steel', '◈', guard, 'Takes 10% less opposing attack damage while all stat stages are zero. Immutable bypasses this guard.', false, '', true);
 }
 
 function pressureBadge(
@@ -2050,6 +2055,10 @@ function familyField(pokemon?: Pokemon) {
 	return battle?.pseudoWeather?.map(state => battle.getTerrainId(state[0])).find(Boolean) || '';
 }
 const sanctuaryGuardHelp = 'Guarded. Take 25% less from the next opposing attack within 2 turns.';
+function heroCounterHelp(priority: boolean) {
+	return (priority ? 'A fallen member grants +1 priority on your next attack. ' : '') +
+		'Counterattack with 30% more power and ignore offensive drops. On hit, clear them and earn 1 Revision. Survive another hit to recharge.';
+}
 function revisionBadge(stage: number, pokemon?: Pokemon) {
 	const active = pokemon?.volatiles;
 	const selected = toID(pokemon?.ability);
@@ -2058,6 +2067,8 @@ function revisionBadge(stage: number, pokemon?: Pokemon) {
 	const greed = ability === 'tomeofavarice' && pokemon?.getSpecies().id === 'sableyemega';
 	const payoff = 'your hit gains 25% power through screens and defensive boosts. Active members heal ¼ and clear drops.';
 	const extra = [];
+	const counter = active?.heropriority ? 'Priority +1' : active?.heroanswer ? 'Counter' : '';
+	if (counter) extra.push(heroCounterHelp(!!active?.heropriority));
 	if (active?.sanctuaryguard) extra.push(sanctuaryGuardHelp);
 	else if (active?.paradiseguard) extra.push('Guarded. Take 20% less from the next attack.');
 	if (active?.revisiontoll) extra.push('PP +1 ready. The next opposing attack on a member costs 1 extra PP for the whole move. Does not stack with Pressure.');
@@ -2074,7 +2085,8 @@ function revisionBadge(stage: number, pokemon?: Pokemon) {
 	help.push((ready ? 'At full charge, ' : 'At 5/5, ') + payoff, 'Keep two Revisions. Arm one extra PP cost for the next enemy attack on a member.', revisionPerks[ability] || '');
 	const icon = active?.sanctuaryguard || active?.paradiseguard ? '⬟' : '✎';
 	const label = ready ? 'Perfect Outcome' : (stage >= 3 ? 'Guard ' : 'Revisions ') + stage + '/5';
-	return pressureBadge('mind', icon, label + (active?.revisiontoll ? ' · PP+1' : ''), help.join(' ').trim(), ready, next);
+	const suffix = (counter ? ' · ' + counter : '') + (active?.revisiontoll ? ' · PP+1' : '');
+	return pressureBadge('mind', icon, label + suffix, help.join(' ').trim(), ready, next);
 }
 const smileInheritance: Record<string, string> = {
 	pride: '30% burn chance', smile: '+1 crit stage', tamer: 'All foes Hunted',
@@ -2477,7 +2489,7 @@ export class PokemonSprite extends Sprite {
 			pressurePayoffs.pincerready, false, 'Land another Dark, Poison, Bug or biting hit. Switching saves charges.'),
 		pincerready: pressureBadge('shadow', '✧', 'Pincer ready', pressurePayoffs.pincerready, true),
 		kiaicharge: pressureBadge('forge', '✦', 'Kiai 1/2',
-			pressurePayoffs.kiaiready, false, 'Land another Fighting or punching hit. Switching saves charges.'),
+			pressurePayoffs.kiaiready, false, 'One more Fighting or punching hit readies Kiai. Switching saves progress.'),
 		kiaiready: pressureBadge('forge', '✦', 'Kiai ready', pressurePayoffs.kiaiready, true),
 		// Replay support for the retired second G-Max Machamp meter.
 		titanchicharge: pressureBadge('forge', '✦', 'Titan Chi 1/2',
@@ -2555,14 +2567,14 @@ export class PokemonSprite extends Sprite {
 		shrineready: pressureBadge('forge', '✦', 'Shrine ready', pressurePayoffs.shrineready, true),
 		constructioncharge: pressureBadge('steel', '⬡', 'Forge 1/2',
 			'Armor blocks critical hits and cuts damage by 20%.', false,
-			'Hit one more foe to turn Flash Cannon into Perfect Sphere. Armor stays active until you fire.'),
+			'Hit a foe or survive an opposing hit to ready Perfect Sphere. Taking hits gives one charge per turn.'),
 		sphereready: pressureBadge('steel', '●', 'Sphere',
-			'120 BP adaptive. Bypasses screens and defensive boosts. A hit restores 1/8 HP. Damage reduction pauses through the next turn. Critical hits stay blocked.', true),
+			'120 BP adaptive. Bypasses screens and defensive boosts. A hit restores 1/4 HP. Construction pauses through the next turn. Forretress keeps Shell Armor.', true),
 		killingintent: pressureBadge('plasma', '✧', 'Intent 1/2',
 			'Switching keeps the mark.', false,
 			'Hit the marked foe again to pierce it for 1/12 max HP and ready Sublight.'),
 		sublight: pressureBadge('plasma', '✦', 'Sublight',
-			'Next non-Z, non-Max attack gets +1 priority and 30% more power. Lightfall starts at 105 BP. A hit costs 1/8 HP once. Two turns to recharge.', true),
+			'Next non-Z, non-Max attack gets +1 priority and 30% more power. Lightfall starts at 105 BP. A hit costs 1/8 HP once and spears one foe for 1/12 HP. One turn to recharge.', true),
 		orbitshiftcharge: pressureBadge('mind', '◉', 'Orbit Shift 1/2',
 			pressurePayoffs.orbitshiftready, false, 'Land another Ground or Psychic attack to get ready.'),
 		orbitshiftready: pressureBadge('mind', '◉', 'Orbit Shift ready', pressurePayoffs.orbitshiftready, true),
@@ -2600,7 +2612,7 @@ export class PokemonSprite extends Sprite {
 			pressurePayoffs.envyready, false, 'Another Dark or Fairy hit readies Void Volley.'),
 		envyready: pressureBadge('shadow', '☾', 'Envy ready', pressurePayoffs.envyready, true),
 		knellcharge: pressureBadge('mind', '♪', 'Knell 1/2',
-			pressurePayoffs.knellready, false, 'Another Ghost or Fairy hit readies Witch Moon.'),
+			pressurePayoffs.knellready, false, 'Ghost or Fairy hits ready Witch Moon. Aevian uses Grass instead of Fairy.'),
 		knellready: pressureBadge('mind', '♪', 'Knell ready', pressurePayoffs.knellready, true),
 		lanterncharge: pressureBadge('forge', '✦', 'Lantern 1/2',
 			pressurePayoffs.lanternready, false, 'Another Fire or Ghost hit readies Lantern Wake. Burns fill both charges.'),
@@ -2715,7 +2727,7 @@ export class PokemonSprite extends Sprite {
 		frenzyready: pressureBadge('forge', '◆', 'Frenzy', 'Next hit adds one 50-power adaptive Dark strike.', true),
 		positivecharge: pressureBadge('plasma', '⚡', 'Charge 1/2',
 			'Switching preserves marks. Once polarized, the next Electric hit from that user ' +
-			'discharges for 50% more power.', false, 'Another contact hit from the same Thunder God polarizes this foe.'),
+			'discharges for 50% more power.', false, 'Another hit from the same Thunder God polarizes this foe.'),
 		polarized: pressureBadge('plasma', '⚡', 'Polarized',
 			'The marking user’s next Electric hit cannot miss, gains 50% power and has a 30% paralysis chance.', true),
 		amberearned: pressureBadge('forge', '◆', 'Amber earned',
@@ -2746,11 +2758,11 @@ export class PokemonSprite extends Sprite {
 		crossfireguard70: pressureBadge('steel', '⬟', 'Crossfire −70%',
 			'The third opposing player to damage this Pokémon this turn deals 70% less damage.'),
 		blessing1: pressureBadge('steel', '✦', 'Blessing 1/3',
-			'Earn a blessing for resisting a super-effective hit, healing below half HP or hitting a boosted foe with a slice. Each works once per entry. Blessings survive switching.'),
+			'Start with 1 blessing once per battle. Slices grant 1 per foe or 2 against a boosted foe. Your guard and low-HP heal each grant 1. Switching keeps blessings.'),
 		blessing2: pressureBadge('steel', '✦', 'Blessing 2/3',
-			'One more blessing readies Heaven’s Verdict. Each protection works once per entry. Blessings survive switching.'),
+			'One more blessing readies Heaven’s Verdict. Land a slice or trigger your super-effective guard or low-HP heal. Switching keeps blessings.'),
 		verdictready: pressureBadge('steel', '⚔', 'Verdict Ready',
-			'The next slice to damage a foe gains 50% power instead of 20%, bypasses screens, clears positive stages and heals 1/4 HP. Once per battle. Does not stack with Sharpness.', true),
+			'Your next successful slice gains 50% power instead of 20%, bypasses screens, clears boosts and heals 1/4 HP once. Restores your 25% guard against the next super-effective attack. Earn 3 more blessings to repeat. Does not stack with Sharpness.', true),
 		crossfireguard60: pressureBadge('steel', '⬟', 'Crossfire −60%',
 			'Quick Guard reduces damage from the second and third opposing players by 60% this turn.'),
 		corneredinstinctready: pressureBadge('forge', '!', 'Cornered +1',
@@ -3830,6 +3842,13 @@ export class PokemonSprite extends Sprite {
 		status += '<span class="bad" title="' + BattleLog.escapeHTML('Prepared for: ' + owners.join(', ') + '. Only its owner can use this opening; ends when this foe switches.') + '">Prepared</span> ';
 		continue;
 		}
+		if (i === 'hallowedheart') {
+			const type = BattleLog.escapeHTML(String(pokemon.volatiles[i][1] || ''));
+			status += '<span class="good" title="Hallowed Heart resists the next ' + type +
+				' attack or blocks it if already resisted. Another damaging type replaces this one.">' +
+				type + ' guard</span> ';
+			continue;
+		}
 		if (i === 'gmaxchistrike') {
 			status += PokemonSprite.chiStrikeBadge(pokemon.volatiles[i][1] || 1, pokemon.side.battle.gen);
 			continue;
@@ -3926,6 +3945,12 @@ export class PokemonSprite extends Sprite {
 		}
 		const stage = revisionStages.indexOf(id) + 1;
 		if (stage) return revisionBadge(stage, pokemon);
+		if (id === 'heroanswer' || id === 'heropriority') {
+			if (revisionStages.some(key => pokemon?.volatiles?.[key])) return '';
+			if (id === 'heroanswer' && pokemon?.volatiles?.heropriority) return '';
+			const priority = id === 'heropriority';
+			return pressureBadge('mind', '⚔', priority ? 'Priority +1' : 'Counter', heroCounterHelp(priority), true);
+		}
 		if (id === 'forbiddenknowledgecharge' || id === 'forbiddenknowledgeready') return '';
 		if (id === 'revisiontoll') {
 			if (revisionStages.some(key => pokemon?.volatiles?.[key])) return '';

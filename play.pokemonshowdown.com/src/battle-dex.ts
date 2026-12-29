@@ -66358,9 +66358,9 @@ const CUSTOM_SPECIES: {[id: string]: {base: string, data: AnyObject}} = {
 		data: {
 			num: 911, name: 'Skeledirge-Aevian', baseSpecies: 'Skeledirge-Aevian', forme: 'Aevian',
 			spriteid: 'skeledirge-aevian', types: ['Fairy', 'Poison'],
-			baseStats: {hp: 90, atk: 50, def: 110, spa: 100, spd: 105, spe: 77},
-			abilities: {0: 'Unaware', 1: 'Misty Surge', H: 'Flash Fire'}, replaceAbilities: true,
-			prevo: '', standalone: true, gen: 9, isNonstandard: 'Custom', tier: 'OU',
+			baseStats: {hp: 90, atk: 50, def: 110, spa: 103, spd: 105, spe: 77},
+			abilities: {0: 'Aevian Dirge'}, replaceAbilities: true, standalone: true,
+			prevo: '', gen: 9, isNonstandard: 'Custom', tier: 'OU',
 		},
 	},
 	tsareenaalt: {
@@ -67574,8 +67574,8 @@ const CUSTOM_SPECIES: {[id: string]: {base: string, data: AnyObject}} = {
 			name: 'Roserade-Aevian', baseSpecies: 'Roserade-Aevian', forme: 'Aevian',
 			types: ['Ground', 'Fighting'],
 			baseStats: {hp: 75, atk: 60, def: 75, spa: 125, spd: 115, spe: 90},
-			abilities: {0: 'Dry Skin', 1: 'Technician', H: 'False Devotion'},
-			spriteid: 'roserade-aevian', standalone: true, isNonstandard: 'Custom',
+			abilities: {0: 'Aevian Mask'}, replaceAbilities: true, standalone: true,
+			spriteid: 'roserade-aevian', isNonstandard: 'Custom',
 		},
 	},
 	donphanrejuv: {
@@ -87461,7 +87461,7 @@ for (const [id, update] of Object.entries({
 	"amoonguss": {
 		"abilities": {
 			"0": "Sticky Hold",
-			"1": "Spore Shroud",
+			"1": "Dry Skin",
 			"H": "Regenerator",
 		},
 		"baseStats": {
@@ -87477,7 +87477,7 @@ for (const [id, update] of Object.entries({
 			"Poison",
 		],
 		"passives": [
-			"dryskin",
+			"sporeshroud",
 		],
 		"replaceAbilities": true,
 	},
@@ -88590,16 +88590,16 @@ for (const [id, update] of Object.entries({
 	"aromatisse": {
 		"abilities": {
 			"0": "Invigorate",
-			"1": "Healer",
+			"1": "Regenerator",
 			"H": "Triage",
 			"S": "False Memories",
 		},
 		"baseStats": {
-			"hp": 101,
+			"hp": 111,
 			"atk": 72,
-			"def": 72,
-			"spa": 99,
-			"spd": 89,
+			"def": 88,
+			"spa": 109,
+			"spd": 111,
 			"spe": 29,
 		},
 		"types": [
@@ -88849,17 +88849,17 @@ for (const [id, update] of Object.entries({
 	},
 	"avalugg": {
 		"abilities": {
-			"0": "Scrappy",
+			"0": "Glacial Plow",
 			"1": "Noble Armor",
 			"H": "Sturdy",
 			"S": "Frozen Promise",
 		},
 		"baseStats": {
-			"hp": 95,
-			"atk": 117,
+			"hp": 105,
+			"atk": 120,
 			"def": 184,
 			"spa": 44,
-			"spd": 71,
+			"spd": 79,
 			"spe": 28,
 		},
 		"types": [
@@ -88874,14 +88874,14 @@ for (const [id, update] of Object.entries({
 		"abilities": {
 			"0": "Strong Jaw",
 			"1": "Noble Armor",
-			"H": "Crumbling Shell",
+			"H": "Calving Armor",
 		},
 		"baseStats": {
-			"hp": 95,
-			"atk": 127,
+			"hp": 105,
+			"atk": 135,
 			"def": 184,
 			"spa": 34,
-			"spd": 61,
+			"spd": 64,
 			"spe": 38,
 		},
 		"types": [
@@ -89175,13 +89175,14 @@ for (const [id, update] of Object.entries({
 			"0": "Swift Swim",
 			"1": "Pursuit Wake",
 			"H": "Breakwater",
+			"S": "Infiltrator",
 		},
 		"baseStats": {
-			"hp": 61,
+			"hp": 71,
 			"atk": 123,
-			"def": 60,
+			"def": 65,
 			"spa": 60,
-			"spd": 50,
+			"spd": 55,
 			"spe": 136,
 		},
 		"types": [
@@ -89400,11 +89401,11 @@ for (const [id, update] of Object.entries({
 			"S": "Frozen Promise",
 		},
 		"baseStats": {
-			"hp": 100,
-			"atk": 130,
-			"def": 86,
+			"hp": 110,
+			"atk": 135,
+			"def": 95,
 			"spa": 70,
-			"spd": 83,
+			"spd": 94,
 			"spe": 56,
 		},
 		"types": [
@@ -89912,7 +89913,7 @@ for (const [id, update] of Object.entries({
 			"Normal",
 		],
 		"passives": [
-			"healer",
+			"friendguard",
 		],
 		"replaceAbilities": true,
 	},
@@ -90497,22 +90498,24 @@ for (const [id, update] of Object.entries({
 	},
 	"buneary": {
 		"abilities": {
-			"0": "Run Away",
+			"0": "Prankster",
 			"1": "Klutz",
 			"H": "Limber",
 		},
 		"baseStats": {
-			"hp": 55,
-			"atk": 66,
-			"def": 44,
+			"hp": 65,
+			"atk": 76,
+			"def": 59,
 			"spa": 44,
-			"spd": 56,
-			"spe": 85,
+			"spd": 66,
+			"spe": 90,
 		},
 		"types": [
 			"Normal",
 		],
-		"passives": [],
+		"passives": [
+			"fluffy",
+		],
 		"replaceAbilities": true,
 	},
 	"bunnelby": {
@@ -90836,7 +90839,7 @@ for (const [id, update] of Object.entries({
 	"camerupt": {
 		"abilities": {
 			"0": "Magma Armor",
-			"1": "Solid Rock",
+			"1": "Lava Reservoir",
 			"H": "Sheer Force",
 			"S": "Ashen Seeds",
 		},
@@ -90853,7 +90856,7 @@ for (const [id, update] of Object.entries({
 			"Ground",
 		],
 		"passives": [
-			"soundproof",
+			"solidrock",
 		],
 		"replaceAbilities": true,
 	},
@@ -90920,23 +90923,23 @@ for (const [id, update] of Object.entries({
 	"carbink": {
 		"abilities": {
 			"0": "Arcane Chamber",
-			"1": "Sturdy",
+			"1": "Crown Jewel",
 			"H": "Filter",
 		},
 		"baseStats": {
-			"hp": 50,
-			"atk": 50,
+			"hp": 65,
+			"atk": 75,
 			"def": 150,
-			"spa": 50,
+			"spa": 75,
 			"spd": 150,
-			"spe": 50,
+			"spe": 45,
 		},
 		"types": [
 			"Rock",
 			"Fairy",
 		],
 		"passives": [
-			"overcoat",
+			"sturdy",
 		],
 		"replaceAbilities": true,
 	},
@@ -90988,11 +90991,11 @@ for (const [id, update] of Object.entries({
 			"H": "Regenerator",
 		},
 		"baseStats": {
-			"hp": 75,
-			"atk": 114,
-			"def": 84,
+			"hp": 90,
+			"atk": 120,
+			"def": 95,
 			"spa": 90,
-			"spd": 75,
+			"spd": 88,
 			"spe": 57,
 		},
 		"types": [
@@ -91442,7 +91445,7 @@ for (const [id, update] of Object.entries({
 	},
 	"chandelureaevian": {
 		"abilities": {
-			"0": "Illuminate",
+			"0": "Volt Siphon",
 			"1": "Levitate",
 			"H": "Magic Guard",
 		},
@@ -91459,7 +91462,7 @@ for (const [id, update] of Object.entries({
 			"Electric",
 		],
 		"passives": [
-			"static",
+			"illuminate",
 		],
 		"replaceAbilities": true,
 	},
@@ -91486,7 +91489,7 @@ for (const [id, update] of Object.entries({
 	},
 	"chansey": {
 		"abilities": {
-			"0": "Natural Cure",
+			"0": "Friend Guard",
 			"1": "Serene Grace",
 			"H": "Invigorate",
 		},
@@ -91501,7 +91504,9 @@ for (const [id, update] of Object.entries({
 		"types": [
 			"Normal",
 		],
-		"passives": [],
+		"passives": [
+			"naturalcure",
+		],
 		"replaceAbilities": true,
 	},
 	"charcadet": {
@@ -92507,7 +92512,7 @@ for (const [id, update] of Object.entries({
 			"Ground",
 		],
 		"passives": [
-			"limber",
+			"steadybank",
 		],
 		"replaceAbilities": true,
 	},
@@ -92542,10 +92547,10 @@ for (const [id, update] of Object.entries({
 		},
 		"baseStats": {
 			"hp": 110,
-			"atk": 80,
+			"atk": 95,
 			"def": 120,
-			"spa": 80,
-			"spd": 90,
+			"spa": 95,
+			"spd": 95,
 			"spe": 30,
 		},
 		"types": [
@@ -92563,10 +92568,10 @@ for (const [id, update] of Object.entries({
 		},
 		"baseStats": {
 			"hp": 165,
-			"atk": 80,
+			"atk": 95,
 			"def": 120,
-			"spa": 80,
-			"spd": 90,
+			"spa": 95,
+			"spd": 95,
 			"spe": 30,
 		},
 		"types": [
@@ -92691,14 +92696,14 @@ for (const [id, update] of Object.entries({
 		"abilities": {
 			"0": "Garland Gift",
 			"1": "Triage",
-			"H": "Natural Cure",
+			"H": "Regenerator",
 		},
 		"baseStats": {
-			"hp": 51,
+			"hp": 71,
 			"atk": 52,
-			"def": 90,
-			"spa": 82,
-			"spd": 110,
+			"def": 95,
+			"spa": 92,
+			"spd": 115,
 			"spe": 100,
 		},
 		"types": [
@@ -92833,7 +92838,7 @@ for (const [id, update] of Object.entries({
 			"Rock",
 		],
 		"passives": [
-			"naturalrecovery",
+			"reefguard",
 		],
 		"replaceAbilities": true,
 	},
@@ -92856,21 +92861,21 @@ for (const [id, update] of Object.entries({
 			"Rock",
 		],
 		"passives": [
-			"naturalrecovery",
+			"reefguard",
 		],
 		"replaceAbilities": true,
 	},
 	"corsolagalar": {
 		"abilities": {
-			"0": "Weak Armor",
+			"0": "Pale Reef",
 			"1": "Cursed Body",
 			"H": "Misaligned Stars",
 		},
 		"baseStats": {
-			"hp": 60,
+			"hp": 70,
 			"atk": 55,
 			"def": 100,
-			"spa": 65,
+			"spa": 85,
 			"spd": 100,
 			"spe": 30,
 		},
@@ -92901,7 +92906,7 @@ for (const [id, update] of Object.entries({
 			"Rock",
 		],
 		"passives": [
-			"naturalrecovery",
+			"reefguard",
 		],
 		"replaceAbilities": true,
 	},
@@ -93125,12 +93130,12 @@ for (const [id, update] of Object.entries({
 			"H": "Scatterbrain",
 		},
 		"baseStats": {
-			"hp": 76,
+			"hp": 90,
 			"atk": 85,
-			"def": 70,
-			"spa": 85,
-			"spd": 102,
-			"spe": 87,
+			"def": 85,
+			"spa": 105,
+			"spd": 105,
+			"spe": 90,
 		},
 		"types": [
 			"Flying",
@@ -93149,9 +93154,9 @@ for (const [id, update] of Object.entries({
 		},
 		"baseStats": {
 			"hp": 90,
-			"atk": 45,
+			"atk": 85,
 			"def": 95,
-			"spa": 85,
+			"spa": 105,
 			"spd": 115,
 			"spe": 90,
 		},
@@ -93172,9 +93177,9 @@ for (const [id, update] of Object.entries({
 		},
 		"baseStats": {
 			"hp": 90,
-			"atk": 45,
+			"atk": 85,
 			"def": 95,
-			"spa": 85,
+			"spa": 105,
 			"spd": 115,
 			"spe": 90,
 		},
@@ -93209,8 +93214,8 @@ for (const [id, update] of Object.entries({
 	"crawdaunt": {
 		"abilities": {
 			"0": "Adaptability",
-			"1": "Swift Swim",
-			"H": "Cruel Shell",
+			"1": "Unburden",
+			"H": "Siege Claw",
 		},
 		"baseStats": {
 			"hp": 75,
@@ -93225,7 +93230,7 @@ for (const [id, update] of Object.entries({
 			"Dark",
 		],
 		"passives": [
-			"hypercutter",
+			"shellarmor",
 		],
 		"replaceAbilities": true,
 	},
@@ -93267,7 +93272,7 @@ for (const [id, update] of Object.entries({
 			"Psychic",
 		],
 		"passives": [
-			"healer",
+			"crescentmoon",
 		],
 		"replaceAbilities": true,
 	},
@@ -93423,9 +93428,9 @@ for (const [id, update] of Object.entries({
 			"H": "Weak Armor",
 		},
 		"baseStats": {
-			"hp": 85,
-			"atk": 115,
-			"def": 130,
+			"hp": 95,
+			"atk": 125,
+			"def": 135,
 			"spa": 45,
 			"spd": 95,
 			"spe": 50,
@@ -93689,7 +93694,7 @@ for (const [id, update] of Object.entries({
 			"Dark",
 		],
 		"passives": [
-			"earlybird",
+			"moonlessnight",
 		],
 		"replaceAbilities": true,
 	},
@@ -93954,16 +93959,16 @@ for (const [id, update] of Object.entries({
 	"dedenne": {
 		"abilities": {
 			"0": "Volt Absorb",
-			"1": "Pickup",
+			"1": "Electric Surge",
 			"H": "Symbiosis",
 		},
 		"baseStats": {
-			"hp": 67,
+			"hp": 82,
 			"atk": 58,
-			"def": 57,
-			"spa": 81,
-			"spd": 67,
-			"spe": 101,
+			"def": 72,
+			"spa": 106,
+			"spd": 82,
+			"spe": 110,
 		},
 		"types": [
 			"Electric",
@@ -94089,8 +94094,8 @@ for (const [id, update] of Object.entries({
 		},
 		"baseStats": {
 			"hp": 90,
-			"atk": 70,
-			"def": 75,
+			"atk": 60,
+			"def": 85,
 			"spa": 100,
 			"spd": 100,
 			"spe": 105,
@@ -94368,7 +94373,7 @@ for (const [id, update] of Object.entries({
 			"Dragon",
 		],
 		"passives": [
-			"oblivious",
+			"timekeeper",
 		],
 		"replaceAbilities": true,
 	},
@@ -94390,7 +94395,7 @@ for (const [id, update] of Object.entries({
 			"Dragon",
 		],
 		"passives": [
-			"oblivious",
+			"timekeeper",
 		],
 		"replaceAbilities": true,
 	},
@@ -94398,6 +94403,7 @@ for (const [id, update] of Object.entries({
 		"abilities": {
 			"0": "Clear Body",
 			"1": "Sturdy",
+			"H": "Competitive",
 		},
 		"baseStats": {
 			"hp": 50,
@@ -94672,7 +94678,7 @@ for (const [id, update] of Object.entries({
 	},
 	"donphan": {
 		"abilities": {
-			"0": "Sturdy",
+			"0": "Technician",
 			"1": "Rolling Fortress",
 			"H": "Siege Tusks",
 			"S": "Aevian Frost",
@@ -94690,7 +94696,7 @@ for (const [id, update] of Object.entries({
 			"Fighting",
 		],
 		"passives": [
-			"battlearmor",
+			"tuskarmor",
 		],
 		"replaceAbilities": true,
 	},
@@ -94831,6 +94837,7 @@ for (const [id, update] of Object.entries({
 			"0": "Swift Swim",
 			"1": "Blackwater Venom",
 			"H": "Adaptability",
+			"S": "Mutable Flesh",
 		},
 		"baseStats": {
 			"hp": 82,
@@ -95139,16 +95146,16 @@ for (const [id, update] of Object.entries({
 	},
 	"drednaw": {
 		"abilities": {
-			"0": "Emergency Shell",
+			"0": "Reef Breaker",
 			"1": "Brute Force",
 			"H": "River Shell",
 		},
 		"baseStats": {
-			"hp": 90,
-			"atk": 120,
-			"def": 105,
+			"hp": 95,
+			"atk": 125,
+			"def": 110,
 			"spa": 48,
-			"spd": 73,
+			"spd": 83,
 			"spe": 74,
 		},
 		"types": [
@@ -95166,10 +95173,10 @@ for (const [id, update] of Object.entries({
 		},
 		"baseStats": {
 			"hp": 153,
-			"atk": 125,
-			"def": 110,
+			"atk": 135,
+			"def": 115,
 			"spa": 48,
-			"spd": 78,
+			"spd": 90,
 			"spe": 74,
 		},
 		"types": [
@@ -95315,11 +95322,11 @@ for (const [id, update] of Object.entries({
 			"S": "Aevian Bolt",
 		},
 		"baseStats": {
-			"hp": 96,
-			"atk": 124,
-			"def": 98,
+			"hp": 101,
+			"atk": 132,
+			"def": 103,
 			"spa": 65,
-			"spd": 90,
+			"spd": 92,
 			"spe": 57,
 		},
 		"types": [
@@ -95336,12 +95343,12 @@ for (const [id, update] of Object.entries({
 			"0": "Aevian Bolt",
 		},
 		"baseStats": {
-			"hp": 96,
+			"hp": 101,
 			"atk": 54,
-			"def": 86,
-			"spa": 130,
-			"spd": 90,
-			"spe": 74,
+			"def": 91,
+			"spa": 132,
+			"spd": 96,
+			"spe": 76,
 		},
 		"types": [
 			"Dragon",
@@ -95487,7 +95494,7 @@ for (const [id, update] of Object.entries({
 	"dunsparce": {
 		"abilities": {
 			"0": "Serene Grace",
-			"1": "Run Away",
+			"1": "Shed Skin",
 			"H": "Rattled",
 		},
 		"baseStats": {
@@ -95615,7 +95622,7 @@ for (const [id, update] of Object.entries({
 	},
 	"dusclops": {
 		"abilities": {
-			"0": "Frisk",
+			"0": "Prankster",
 			"1": "Cursed Body",
 			"H": "Misaligned Stars",
 		},
@@ -95631,7 +95638,7 @@ for (const [id, update] of Object.entries({
 			"Ghost",
 		],
 		"passives": [
-			"pressure",
+			"frisk",
 		],
 		"replaceAbilities": true,
 	},
@@ -96798,18 +96805,18 @@ for (const [id, update] of Object.entries({
 			"H": "Defiant",
 		},
 		"baseStats": {
-			"hp": 65,
-			"atk": 100,
+			"hp": 75,
+			"atk": 110,
 			"def": 100,
 			"spa": 70,
-			"spd": 60,
+			"spd": 75,
 			"spe": 75,
 		},
 		"types": [
 			"Fighting",
 		],
 		"passives": [
-			"steadfast",
+			"battlearmor",
 		],
 		"replaceAbilities": true,
 	},
@@ -96818,11 +96825,11 @@ for (const [id, update] of Object.entries({
 			"0": "Phalanx Form",
 		},
 		"baseStats": {
-			"hp": 65,
-			"atk": 135,
+			"hp": 75,
+			"atk": 145,
 			"def": 135,
 			"spa": 70,
-			"spd": 65,
+			"spd": 80,
 			"spe": 100,
 		},
 		"types": [
@@ -97520,9 +97527,10 @@ for (const [id, update] of Object.entries({
 	},
 	"florges": {
 		"abilities": {
-			"0": "Reborn Flower",
+			"0": "Garden Grace",
 			"1": "Last Colour",
 			"H": "Symbiosis",
+			"S": "Reborn Flower",
 		},
 		"baseStats": {
 			"hp": 78,
@@ -97542,9 +97550,10 @@ for (const [id, update] of Object.entries({
 	},
 	"florgesreborn": {
 		"abilities": {
-			"0": "Reborn Flower",
+			"0": "Garden Grace",
 			"1": "Last Colour",
 			"H": "Symbiosis",
+			"S": "Reborn Flower",
 		},
 		"baseStats": {
 			"hp": 74,
@@ -97692,16 +97701,16 @@ for (const [id, update] of Object.entries({
 	},
 	"forretress": {
 		"abilities": {
-			"0": "Sturdy",
-			"1": "Heatproof",
+			"0": "Caltrop Case",
+			"1": "Kiln Shell",
 			"H": "Perfect Construction",
 		},
 		"baseStats": {
 			"hp": 85,
 			"atk": 105,
 			"def": 145,
-			"spa": 60,
-			"spd": 85,
+			"spa": 85,
+			"spd": 90,
 			"spe": 20,
 		},
 		"types": [
@@ -98592,15 +98601,15 @@ for (const [id, update] of Object.entries({
 	"garganacl": {
 		"abilities": {
 			"0": "Purifying Salt",
-			"1": "Inner Focus",
+			"1": "Solid Rock",
 			"H": "Salt Crust",
 		},
 		"baseStats": {
-			"hp": 100,
-			"atk": 100,
+			"hp": 105,
+			"atk": 110,
 			"def": 130,
 			"spa": 45,
-			"spd": 90,
+			"spd": 95,
 			"spe": 35,
 		},
 		"types": [
@@ -99134,7 +99143,7 @@ for (const [id, update] of Object.entries({
 			"Dragon",
 		],
 		"passives": [
-			"infiltrator",
+			"distortionlord",
 		],
 		"replaceAbilities": true,
 	},
@@ -99155,7 +99164,7 @@ for (const [id, update] of Object.entries({
 			"Dragon",
 		],
 		"passives": [
-			"infiltrator",
+			"distortionlord",
 		],
 		"replaceAbilities": true,
 	},
@@ -99627,11 +99636,11 @@ for (const [id, update] of Object.entries({
 			"H": "Brute Force",
 		},
 		"baseStats": {
-			"hp": 93,
-			"atk": 120,
+			"hp": 98,
+			"atk": 138,
 			"def": 130,
 			"spa": 55,
-			"spd": 65,
+			"spd": 72,
 			"spe": 57,
 		},
 		"types": [
@@ -99650,11 +99659,11 @@ for (const [id, update] of Object.entries({
 			"H": "Rock Head",
 		},
 		"baseStats": {
-			"hp": 93,
-			"atk": 120,
+			"hp": 98,
+			"atk": 138,
 			"def": 130,
 			"spa": 55,
-			"spd": 65,
+			"spd": 72,
 			"spe": 57,
 		},
 		"types": [
@@ -100162,8 +100171,9 @@ for (const [id, update] of Object.entries({
 	"granbull": {
 		"abilities": {
 			"0": "Loyal Guard",
-			"1": "Cornered Instinct",
-			"H": "Strong Jaw",
+			"1": "Guts",
+			"H": "Ego Breaker",
+			"S": "Broken Sanctuary",
 		},
 		"baseStats": {
 			"hp": 90,
@@ -100185,8 +100195,8 @@ for (const [id, update] of Object.entries({
 	"granbullalt": {
 		"abilities": {
 			"0": "Loyal Guard",
-			"1": "Violent Rush",
-			"H": "Strong Jaw",
+			"1": "Guts",
+			"H": "Ego Breaker",
 		},
 		"baseStats": {
 			"hp": 100,
@@ -100208,8 +100218,8 @@ for (const [id, update] of Object.entries({
 	"granbullreborn": {
 		"abilities": {
 			"0": "Loyal Guard",
-			"1": "Violent Rush",
-			"H": "Strong Jaw",
+			"1": "Guts",
+			"H": "Ego Breaker",
 		},
 		"baseStats": {
 			"hp": 100,
@@ -101142,7 +101152,7 @@ for (const [id, update] of Object.entries({
 			"Flying",
 		],
 		"passives": [
-			"bigpecks",
+			"innerfocus",
 		],
 		"replaceAbilities": true,
 	},
@@ -101939,15 +101949,15 @@ for (const [id, update] of Object.entries({
 		"abilities": {
 			"0": "Pendulum Swing",
 			"1": "Neutralizing Gas",
-			"H": "Inner Focus",
+			"H": "Magic Guard",
 			"S": "Witch's Counsel",
 		},
 		"baseStats": {
-			"hp": 90,
+			"hp": 100,
 			"atk": 50,
-			"def": 80,
-			"spa": 108,
-			"spd": 115,
+			"def": 85,
+			"spa": 113,
+			"spd": 125,
 			"spe": 67,
 		},
 		"types": [
@@ -102002,7 +102012,7 @@ for (const [id, update] of Object.entries({
 	"illumise": {
 		"abilities": {
 			"0": "Guiding Beacon",
-			"1": "Tinted Lens",
+			"1": "Regenerator",
 			"H": "Prankster",
 		},
 		"baseStats": {
@@ -102955,15 +102965,15 @@ for (const [id, update] of Object.entries({
 	},
 	"kecleon": {
 		"abilities": {
-			"0": "Shed Skin",
+			"0": "Shed and Seek",
 			"1": "Adaptive Cycle",
 			"H": "Protean",
 		},
 		"baseStats": {
-			"hp": 85,
-			"atk": 105,
-			"def": 85,
-			"spa": 50,
+			"hp": 95,
+			"atk": 120,
+			"def": 95,
+			"spa": 60,
 			"spd": 125,
 			"spe": 45,
 		},
@@ -102971,7 +102981,7 @@ for (const [id, update] of Object.entries({
 			"Normal",
 		],
 		"passives": [
-			"stickyhold",
+			"prismskin",
 		],
 		"replaceAbilities": true,
 	},
@@ -103113,16 +103123,16 @@ for (const [id, update] of Object.entries({
 	},
 	"kingler": {
 		"abilities": {
-			"0": "Shell Armor",
-			"1": "Hyper Cutter",
+			"0": "Reef Armor",
+			"1": "Tough Claws",
 			"H": "Shellcracker",
 		},
 		"baseStats": {
-			"hp": 73,
+			"hp": 85,
 			"atk": 130,
-			"def": 115,
+			"def": 120,
 			"spa": 59,
-			"spd": 68,
+			"spd": 81,
 			"spe": 75,
 		},
 		"types": [
@@ -103139,11 +103149,11 @@ for (const [id, update] of Object.entries({
 			"0": "Crushing Depths",
 		},
 		"baseStats": {
-			"hp": 120,
-			"atk": 135,
-			"def": 115,
+			"hp": 130,
+			"atk": 145,
+			"def": 125,
 			"spa": 60,
-			"spd": 80,
+			"spd": 90,
 			"spe": 75,
 		},
 		"types": [
@@ -103151,7 +103161,7 @@ for (const [id, update] of Object.entries({
 			"Steel",
 		],
 		"passives": [
-			"swiftswim",
+			"titanpincer",
 		],
 		"replaceAbilities": true,
 	},
@@ -103352,7 +103362,7 @@ for (const [id, update] of Object.entries({
 	},
 	"komala": {
 		"abilities": {
-			"0": "Thick Fat",
+			"0": "Battle Armor",
 			"1": "Sap Sipper",
 			"H": "Sleepwalker",
 		},
@@ -103717,21 +103727,23 @@ for (const [id, update] of Object.entries({
 		"abilities": {
 			"0": "Sturdy",
 			"1": "Rock Head",
-			"H": "Heavy Metal",
+			"H": "Filter",
 		},
 		"baseStats": {
-			"hp": 60,
-			"atk": 90,
+			"hp": 75,
+			"atk": 100,
 			"def": 140,
 			"spa": 50,
-			"spd": 50,
+			"spd": 65,
 			"spe": 40,
 		},
 		"types": [
 			"Steel",
 			"Rock",
 		],
-		"passives": [],
+		"passives": [
+			"battlearmor",
+		],
 		"replaceAbilities": true,
 	},
 	"lampent": {
@@ -104161,7 +104173,7 @@ for (const [id, update] of Object.entries({
 		},
 		"baseStats": {
 			"hp": 85,
-			"atk": 50,
+			"atk": 75,
 			"def": 50,
 			"spa": 55,
 			"spd": 110,
@@ -104182,7 +104194,7 @@ for (const [id, update] of Object.entries({
 		},
 		"baseStats": {
 			"hp": 85,
-			"atk": 65,
+			"atk": 100,
 			"def": 90,
 			"spa": 95,
 			"spd": 90,
@@ -104222,7 +104234,7 @@ for (const [id, update] of Object.entries({
 		"abilities": {
 			"0": "Memory Feast",
 			"1": "Accumulation",
-			"H": "Gluttony",
+			"H": "Unaware",
 		},
 		"baseStats": {
 			"hp": 125,
@@ -104236,28 +104248,30 @@ for (const [id, update] of Object.entries({
 			"Normal",
 		],
 		"passives": [
-			"oblivious",
+			"stickyhold",
 		],
 		"replaceAbilities": true,
 	},
 	"lickitung": {
 		"abilities": {
-			"0": "Own Tempo",
-			"1": "Oblivious",
+			"0": "Thick Fat",
+			"1": "Gluttony",
 			"H": "Cloud Nine",
 		},
 		"baseStats": {
-			"hp": 90,
-			"atk": 55,
-			"def": 75,
+			"hp": 100,
+			"atk": 75,
+			"def": 80,
 			"spa": 60,
-			"spd": 75,
+			"spd": 85,
 			"spe": 30,
 		},
 		"types": [
 			"Normal",
 		],
-		"passives": [],
+		"passives": [
+			"owntempo",
+		],
 		"replaceAbilities": true,
 	},
 	"liepard": {
@@ -104425,7 +104439,7 @@ for (const [id, update] of Object.entries({
 			"Normal",
 		],
 		"passives": [
-			"gluttony",
+			"trailguard",
 		],
 		"replaceAbilities": true,
 	},
@@ -104978,10 +104992,10 @@ for (const [id, update] of Object.entries({
 		"baseStats": {
 			"hp": 85,
 			"atk": 160,
-			"def": 91,
-			"spa": 90,
+			"def": 96,
+			"spa": 75,
 			"spd": 104,
-			"spe": 105,
+			"spe": 115,
 		},
 		"types": [
 			"Electric",
@@ -105086,47 +105100,47 @@ for (const [id, update] of Object.entries({
 	},
 	"machamp": {
 		"abilities": {
-			"0": "Guts",
-			"1": "Inner Focus",
-			"H": "Perfect Form",
+			"0": "Grit and Glory",
+			"1": "Fourthhold Guard",
+			"H": "No Guard",
 		},
 		"baseStats": {
-			"hp": 94,
+			"hp": 100,
 			"atk": 130,
-			"def": 89,
-			"spa": 69,
-			"spd": 85,
-			"spe": 63,
+			"def": 95,
+			"spa": 70,
+			"spd": 90,
+			"spe": 65,
 		},
 		"types": [
 			"Fighting",
 			"Dragon",
 		],
 		"passives": [
-			"noguard",
+			"perfectform",
 		],
 		"replaceAbilities": true,
 	},
 	"machampalt": {
 		"abilities": {
-			"0": "Guts",
-			"1": "Inner Focus",
-			"H": "Perfect Form",
+			"0": "Grit and Glory",
+			"1": "Fourthhold Guard",
+			"H": "No Guard",
 		},
 		"baseStats": {
-			"hp": 94,
+			"hp": 100,
 			"atk": 130,
-			"def": 89,
-			"spa": 69,
-			"spd": 85,
-			"spe": 63,
+			"def": 95,
+			"spa": 70,
+			"spd": 90,
+			"spe": 65,
 		},
 		"types": [
 			"Fighting",
 			"Dragon",
 		],
 		"passives": [
-			"noguard",
+			"perfectform",
 		],
 		"replaceAbilities": true,
 	},
@@ -105136,10 +105150,10 @@ for (const [id, update] of Object.entries({
 		},
 		"baseStats": {
 			"hp": 150,
-			"atk": 130,
-			"def": 90,
+			"atk": 140,
+			"def": 100,
 			"spa": 70,
-			"spd": 85,
+			"spd": 95,
 			"spe": 65,
 		},
 		"types": [
@@ -105147,7 +105161,7 @@ for (const [id, update] of Object.entries({
 			"Dragon",
 		],
 		"passives": [
-			"innerfocus",
+			"perfectform",
 		],
 		"replaceAbilities": true,
 	},
@@ -105157,10 +105171,10 @@ for (const [id, update] of Object.entries({
 		},
 		"baseStats": {
 			"hp": 150,
-			"atk": 130,
-			"def": 90,
+			"atk": 140,
+			"def": 100,
 			"spa": 70,
-			"spd": 85,
+			"spd": 95,
 			"spe": 65,
 		},
 		"types": [
@@ -105168,7 +105182,7 @@ for (const [id, update] of Object.entries({
 			"Dragon",
 		],
 		"passives": [
-			"innerfocus",
+			"perfectform",
 		],
 		"replaceAbilities": true,
 	},
@@ -105282,7 +105296,7 @@ for (const [id, update] of Object.entries({
 	},
 	"magearnamega": {
 		"abilities": {
-			"0": "Clockwork Core",
+			"0": "Hallowed Heart",
 		},
 		"baseStats": {
 			"hp": 80,
@@ -105347,7 +105361,7 @@ for (const [id, update] of Object.entries({
 	},
 	"magearnaoriginalmega": {
 		"abilities": {
-			"0": "Clockwork Core",
+			"0": "Hallowed Heart",
 		},
 		"baseStats": {
 			"hp": 80,
@@ -105752,7 +105766,7 @@ for (const [id, update] of Object.entries({
 			"Flying",
 		],
 		"passives": [
-			"waterveil",
+			"multiscale",
 		],
 		"replaceAbilities": true,
 	},
@@ -106233,7 +106247,9 @@ for (const [id, update] of Object.entries({
 	},
 	"melmetal": {
 		"abilities": {
-			"0": "Iron Fist",
+			"0": "Filter",
+			"1": "Clear Body",
+			"H": "Forge Heart",
 		},
 		"baseStats": {
 			"hp": 135,
@@ -106247,7 +106263,7 @@ for (const [id, update] of Object.entries({
 			"Steel",
 		],
 		"passives": [
-			"stickyhold",
+			"ironfist",
 		],
 		"replaceAbilities": true,
 	},
@@ -106832,10 +106848,10 @@ for (const [id, update] of Object.entries({
 		},
 		"baseStats": {
 			"hp": 85,
-			"atk": 105,
-			"def": 75,
-			"spa": 90,
-			"spd": 75,
+			"atk": 115,
+			"def": 90,
+			"spa": 75,
+			"spd": 90,
 			"spe": 85,
 		},
 		"types": [
@@ -106856,10 +106872,10 @@ for (const [id, update] of Object.entries({
 		},
 		"baseStats": {
 			"hp": 85,
-			"atk": 105,
-			"def": 75,
-			"spa": 90,
-			"spd": 75,
+			"atk": 115,
+			"def": 90,
+			"spa": 75,
+			"spd": 90,
 			"spe": 85,
 		},
 		"types": [
@@ -106880,10 +106896,10 @@ for (const [id, update] of Object.entries({
 		},
 		"baseStats": {
 			"hp": 85,
-			"atk": 105,
-			"def": 75,
-			"spa": 90,
-			"spd": 75,
+			"atk": 115,
+			"def": 90,
+			"spa": 75,
+			"spd": 90,
 			"spe": 85,
 		},
 		"types": [
@@ -107051,9 +107067,10 @@ for (const [id, update] of Object.entries({
 	},
 	"miltank": {
 		"abilities": {
-			"0": "Holy Cow",
-			"1": "Scrappy",
-			"H": "Stamina",
+			"0": "Dairy Duty",
+			"1": "Barnstormer",
+			"H": "Pasture Guard",
+			"S": "Holy Cow",
 		},
 		"baseStats": {
 			"hp": 98,
@@ -107067,7 +107084,7 @@ for (const [id, update] of Object.entries({
 			"Normal",
 		],
 		"passives": [
-			"sapsipper",
+			"moomoomagic",
 		],
 		"replaceAbilities": true,
 	},
@@ -107392,7 +107409,7 @@ for (const [id, update] of Object.entries({
 		"abilities": {
 			"0": "Negative Circuit",
 			"1": "Lightning Rod",
-			"H": "Symbiosis",
+			"H": "Frisk",
 		},
 		"baseStats": {
 			"hp": 70,
@@ -107483,7 +107500,7 @@ for (const [id, update] of Object.entries({
 		"abilities": {
 			"0": "Sharpness",
 			"1": "Magic Bounce",
-			"H": "Levitate",
+			"H": "Briar Hex",
 		},
 		"baseStats": {
 			"hp": 70,
@@ -107498,7 +107515,7 @@ for (const [id, update] of Object.entries({
 			"Grass",
 		],
 		"passives": [
-			"owntempo",
+			"levitate",
 		],
 		"replaceAbilities": true,
 	},
@@ -107740,10 +107757,10 @@ for (const [id, update] of Object.entries({
 		},
 		"baseStats": {
 			"hp": 80,
-			"atk": 60,
-			"def": 60,
+			"atk": 75,
+			"def": 65,
 			"spa": 120,
-			"spd": 60,
+			"spd": 65,
 			"spe": 95,
 		},
 		"types": [
@@ -108791,20 +108808,22 @@ for (const [id, update] of Object.entries({
 		"abilities": {
 			"0": "Sturdy",
 			"1": "Magnet Pull",
-			"H": "Sand Force",
+			"H": "Sand Stream",
 		},
 		"baseStats": {
-			"hp": 30,
+			"hp": 60,
 			"atk": 45,
 			"def": 135,
-			"spa": 45,
-			"spd": 90,
+			"spa": 65,
+			"spd": 100,
 			"spe": 30,
 		},
 		"types": [
 			"Rock",
 		],
-		"passives": [],
+		"passives": [
+			"levitate",
+		],
 		"replaceAbilities": true,
 	},
 	"numel": {
@@ -108870,7 +108889,7 @@ for (const [id, update] of Object.entries({
 	},
 	"obstagoon": {
 		"abilities": {
-			"0": "Violent Rush",
+			"0": "Scrappy",
 			"1": "Guts",
 			"H": "Riot Stance",
 		},
@@ -108887,7 +108906,7 @@ for (const [id, update] of Object.entries({
 			"Normal",
 		],
 		"passives": [
-			"owntempo",
+			"bruteforce",
 		],
 		"replaceAbilities": true,
 	},
@@ -109213,22 +109232,24 @@ for (const [id, update] of Object.entries({
 	"onix": {
 		"abilities": {
 			"0": "Rock Head",
-			"1": "Sturdy",
+			"1": "Sand Rush",
 			"H": "Weak Armor",
 		},
 		"baseStats": {
-			"hp": 35,
-			"atk": 45,
+			"hp": 55,
+			"atk": 75,
 			"def": 160,
 			"spa": 30,
-			"spd": 45,
+			"spd": 65,
 			"spe": 70,
 		},
 		"types": [
 			"Rock",
 			"Ground",
 		],
-		"passives": [],
+		"passives": [
+			"sturdy",
+		],
 		"replaceAbilities": true,
 	},
 	"oranguru": {
@@ -109304,7 +109325,7 @@ for (const [id, update] of Object.entries({
 		"abilities": {
 			"0": "Dancer",
 			"1": "Opportunist",
-			"H": "Idol's Legacy",
+			"H": "Dance of Dawn",
 		},
 		"baseStats": {
 			"hp": 79,
@@ -109319,7 +109340,7 @@ for (const [id, update] of Object.entries({
 			"Flying",
 		],
 		"passives": [
-			"owntempo",
+			"idolslegacy",
 		],
 		"replaceAbilities": true,
 	},
@@ -109327,7 +109348,7 @@ for (const [id, update] of Object.entries({
 		"abilities": {
 			"0": "Dancer",
 			"1": "Opportunist",
-			"H": "Idol's Legacy",
+			"H": "Dance of Dawn",
 		},
 		"baseStats": {
 			"hp": 79,
@@ -109342,7 +109363,7 @@ for (const [id, update] of Object.entries({
 			"Flying",
 		],
 		"passives": [
-			"owntempo",
+			"idolslegacy",
 		],
 		"replaceAbilities": true,
 	},
@@ -109350,7 +109371,7 @@ for (const [id, update] of Object.entries({
 		"abilities": {
 			"0": "Dancer",
 			"1": "Opportunist",
-			"H": "Idol's Legacy",
+			"H": "Dance of Dawn",
 		},
 		"baseStats": {
 			"hp": 79,
@@ -109365,7 +109386,7 @@ for (const [id, update] of Object.entries({
 			"Flying",
 		],
 		"passives": [
-			"owntempo",
+			"idolslegacy",
 		],
 		"replaceAbilities": true,
 	},
@@ -109373,7 +109394,7 @@ for (const [id, update] of Object.entries({
 		"abilities": {
 			"0": "Dancer",
 			"1": "Opportunist",
-			"H": "Idol's Legacy",
+			"H": "Dance of Dawn",
 		},
 		"baseStats": {
 			"hp": 79,
@@ -109388,7 +109409,7 @@ for (const [id, update] of Object.entries({
 			"Flying",
 		],
 		"passives": [
-			"owntempo",
+			"idolslegacy",
 		],
 		"replaceAbilities": true,
 	},
@@ -109560,7 +109581,7 @@ for (const [id, update] of Object.entries({
 			"Dragon",
 		],
 		"passives": [
-			"suctioncups",
+			"spaceweaver",
 		],
 		"replaceAbilities": true,
 	},
@@ -109582,7 +109603,7 @@ for (const [id, update] of Object.entries({
 			"Dragon",
 		],
 		"passives": [
-			"suctioncups",
+			"spaceweaver",
 		],
 		"replaceAbilities": true,
 	},
@@ -109987,7 +110008,7 @@ for (const [id, update] of Object.entries({
 	"pawmot": {
 		"abilities": {
 			"0": "Volt Absorb",
-			"1": "Thunder God",
+			"1": "Emergency Response",
 			"H": "Iron Fist",
 		},
 		"baseStats": {
@@ -110003,7 +110024,7 @@ for (const [id, update] of Object.entries({
 			"Fighting",
 		],
 		"passives": [
-			"static",
+			"thundergod",
 		],
 		"replaceAbilities": true,
 	},
@@ -110230,6 +110251,7 @@ for (const [id, update] of Object.entries({
 		"abilities": {
 			"0": "Sea Blessing",
 			"1": "Hydration",
+			"H": "Rain Crown",
 		},
 		"baseStats": {
 			"hp": 80,
@@ -110789,22 +110811,24 @@ for (const [id, update] of Object.entries({
 	"piloswine": {
 		"abilities": {
 			"0": "Oblivious",
-			"1": "Snow Cloak",
-			"H": "Thick Fat",
+			"1": "Snow Warning",
+			"H": "Scrappy",
 		},
 		"baseStats": {
 			"hp": 100,
-			"atk": 100,
+			"atk": 105,
 			"def": 80,
 			"spa": 60,
-			"spd": 60,
+			"spd": 70,
 			"spe": 50,
 		},
 		"types": [
 			"Ice",
 			"Ground",
 		],
-		"passives": [],
+		"passives": [
+			"thickfat",
+		],
 		"replaceAbilities": true,
 	},
 	"pincurchin": {
@@ -110955,7 +110979,7 @@ for (const [id, update] of Object.entries({
 	"plusle": {
 		"abilities": {
 			"0": "Positive Circuit",
-			"1": "Lightning Rod",
+			"1": "Competitive",
 			"H": "Friend Guard",
 		},
 		"baseStats": {
@@ -111486,13 +111510,13 @@ for (const [id, update] of Object.entries({
 		"abilities": {
 			"0": "Temporal Shift",
 			"1": "Weak Armor",
-			"H": "Hospitality",
+			"H": "Second Pour",
 			"S": "Cursed Collection",
 		},
 		"baseStats": {
-			"hp": 60,
+			"hp": 80,
 			"atk": 65,
-			"def": 65,
+			"def": 77,
 			"spa": 134,
 			"spd": 114,
 			"spe": 70,
@@ -111502,19 +111526,21 @@ for (const [id, update] of Object.entries({
 			"Psychic",
 		],
 		"passives": [
-			"liquidooze",
+			"hospitality",
 		],
 		"replaceAbilities": true,
 	},
 	"polteageistantique": {
 		"abilities": {
 			"0": "Temporal Shift",
-			"H": "Hospitality",
+			"1": "Weak Armor",
+			"H": "Second Pour",
+			"S": "Cursed Collection",
 		},
 		"baseStats": {
-			"hp": 60,
+			"hp": 80,
 			"atk": 65,
-			"def": 65,
+			"def": 77,
 			"spa": 134,
 			"spd": 114,
 			"spe": 70,
@@ -111524,7 +111550,7 @@ for (const [id, update] of Object.entries({
 			"Psychic",
 		],
 		"passives": [
-			"liquidooze",
+			"hospitality",
 		],
 		"replaceAbilities": true,
 	},
@@ -112098,7 +112124,7 @@ for (const [id, update] of Object.entries({
 			"Ground",
 		],
 		"passives": [
-			"oblivious",
+			"steadybank",
 		],
 		"replaceAbilities": true,
 	},
@@ -112220,7 +112246,7 @@ for (const [id, update] of Object.entries({
 			"Poison",
 		],
 		"passives": [
-			"spinyhide",
+			"quillguard",
 		],
 		"replaceAbilities": true,
 	},
@@ -112270,14 +112296,14 @@ for (const [id, update] of Object.entries({
 		"abilities": {
 			"0": "Cradle Ward",
 			"1": "Elevate",
-			"H": "Telepathy",
+			"H": "Astral Orb",
 		},
 		"baseStats": {
-			"hp": 92,
+			"hp": 105,
 			"atk": 50,
-			"def": 90,
-			"spa": 115,
-			"spd": 100,
+			"def": 100,
+			"spa": 120,
+			"spd": 112,
 			"spe": 53,
 		},
 		"types": [
@@ -112285,7 +112311,7 @@ for (const [id, update] of Object.entries({
 			"Psychic",
 		],
 		"passives": [
-			"owntempo",
+			"broodkeeper",
 		],
 		"replaceAbilities": true,
 	},
@@ -112521,9 +112547,9 @@ for (const [id, update] of Object.entries({
 	},
 	"rapidash": {
 		"abilities": {
-			"0": "Fire Mane",
+			"0": "Blazing Lance",
 			"1": "Speed Boost",
-			"H": "Power Drill",
+			"H": "Home Stretch",
 		},
 		"baseStats": {
 			"hp": 78,
@@ -112546,7 +112572,7 @@ for (const [id, update] of Object.entries({
 		"abilities": {
 			"0": "Psychic Surge",
 			"1": "Speed Boost",
-			"H": "Rapid Response",
+			"H": "Dreamstride",
 			"S": "False Memories",
 		},
 		"baseStats": {
@@ -112569,36 +112595,36 @@ for (const [id, update] of Object.entries({
 	"raticate": {
 		"abilities": {
 			"0": "Cornered Fang",
-			"1": "Strong Jaw",
-			"H": "Hustle",
+			"1": "Plunder Fang",
+			"H": "Scrap Fighter",
 			"S": "Witchbeast Tamer",
 		},
 		"baseStats": {
-			"hp": 75,
-			"atk": 115,
-			"def": 75,
+			"hp": 80,
+			"atk": 120,
+			"def": 80,
 			"spa": 50,
-			"spd": 75,
+			"spd": 80,
 			"spe": 90,
 		},
 		"types": [
 			"Normal",
 		],
 		"passives": [
-			"gluttony",
+			"streetrunner",
 		],
 		"replaceAbilities": true,
 	},
 	"raticatealola": {
 		"abilities": {
-			"0": "Pickup",
+			"0": "Plunder Fang",
 			"1": "Night Hoard",
-			"H": "Thick Fat",
+			"H": "Scrap Fighter",
 		},
 		"baseStats": {
-			"hp": 90,
-			"atk": 105,
-			"def": 80,
+			"hp": 100,
+			"atk": 110,
+			"def": 85,
 			"spa": 40,
 			"spd": 90,
 			"spe": 75,
@@ -112608,7 +112634,7 @@ for (const [id, update] of Object.entries({
 			"Normal",
 		],
 		"passives": [
-			"gluttony",
+			"hoardinstinct",
 		],
 		"replaceAbilities": true,
 	},
@@ -112901,7 +112927,7 @@ for (const [id, update] of Object.entries({
 			"atk": 103,
 			"def": 134,
 			"spa": 45,
-			"spd": 69,
+			"spd": 84,
 			"spe": 64,
 		},
 		"types": [
@@ -113018,24 +113044,24 @@ for (const [id, update] of Object.entries({
 	},
 	"revavroom": {
 		"abilities": {
-			"0": "Filter",
+			"0": "Levitate",
 			"1": "Motor Drive",
-			"H": "Reckless",
+			"H": "Redline",
 		},
 		"baseStats": {
-			"hp": 80,
-			"atk": 119,
-			"def": 90,
+			"hp": 90,
+			"atk": 125,
+			"def": 95,
 			"spa": 54,
-			"spd": 67,
-			"spe": 90,
+			"spd": 80,
+			"spe": 96,
 		},
 		"types": [
 			"Steel",
 			"Poison",
 		],
 		"passives": [
-			"overcoat",
+			"filter",
 		],
 		"replaceAbilities": true,
 	},
@@ -113213,22 +113239,24 @@ for (const [id, update] of Object.entries({
 	},
 	"riolu": {
 		"abilities": {
-			"0": "Steadfast",
+			"0": "Scrappy",
 			"1": "Inner Focus",
 			"H": "Prankster",
 		},
 		"baseStats": {
-			"hp": 40,
-			"atk": 70,
-			"def": 40,
-			"spa": 35,
-			"spd": 40,
-			"spe": 60,
+			"hp": 55,
+			"atk": 85,
+			"def": 55,
+			"spa": 40,
+			"spd": 55,
+			"spe": 75,
 		},
 		"types": [
 			"Fighting",
 		],
-		"passives": [],
+		"passives": [
+			"vitalspirit",
+		],
 		"replaceAbilities": true,
 	},
 	"roaringmoon": {
@@ -113399,9 +113427,7 @@ for (const [id, update] of Object.entries({
 	},
 	"roseradeaevian": {
 		"abilities": {
-			"0": "Dry Skin",
-			"1": "Technician",
-			"H": "False Devotion",
+			"0": "Aevian Mask",
 		},
 		"baseStats": {
 			"hp": 75,
@@ -113416,7 +113442,7 @@ for (const [id, update] of Object.entries({
 			"Fighting",
 		],
 		"passives": [
-			"poisonpoint",
+			"beguilingbouquet",
 		],
 		"replaceAbilities": true,
 	},
@@ -114210,7 +114236,7 @@ for (const [id, update] of Object.entries({
 			"Fighting",
 		],
 		"passives": [
-			"owntempo",
+			"scrappy",
 		],
 		"replaceAbilities": true,
 	},
@@ -114648,7 +114674,7 @@ for (const [id, update] of Object.entries({
 			"Fighting",
 		],
 		"passives": [
-			"shedskin",
+			"gangleader",
 		],
 		"replaceAbilities": true,
 	},
@@ -115423,8 +115449,8 @@ for (const [id, update] of Object.entries({
 	},
 	"shuckle": {
 		"abilities": {
-			"0": "Sturdy",
-			"1": "Gluttony",
+			"0": "Sticky Hold",
+			"1": "Berry Cask",
 			"H": "Contrary",
 		},
 		"baseStats": {
@@ -115440,7 +115466,7 @@ for (const [id, update] of Object.entries({
 			"Rock",
 		],
 		"passives": [
-			"stickyhold",
+			"sturdy",
 		],
 		"replaceAbilities": true,
 	},
@@ -115929,7 +115955,7 @@ for (const [id, update] of Object.entries({
 		"abilities": {
 			"0": "Primal Tactics",
 			"1": "Drizzle",
-			"H": "Scrappy",
+			"H": "Monkey Business",
 		},
 		"baseStats": {
 			"hp": 75,
@@ -115944,7 +115970,7 @@ for (const [id, update] of Object.entries({
 			"Normal",
 		],
 		"passives": [
-			"owntempo",
+			"scrappy",
 		],
 		"replaceAbilities": true,
 	},
@@ -115952,7 +115978,7 @@ for (const [id, update] of Object.entries({
 		"abilities": {
 			"0": "Primal Tactics",
 			"1": "Grassy Surge",
-			"H": "Scrappy",
+			"H": "Monkey Business",
 		},
 		"baseStats": {
 			"hp": 75,
@@ -115967,7 +115993,7 @@ for (const [id, update] of Object.entries({
 			"Normal",
 		],
 		"passives": [
-			"owntempo",
+			"scrappy",
 		],
 		"replaceAbilities": true,
 	},
@@ -115975,7 +116001,7 @@ for (const [id, update] of Object.entries({
 		"abilities": {
 			"0": "Primal Tactics",
 			"1": "Drought",
-			"H": "Scrappy",
+			"H": "Monkey Business",
 		},
 		"baseStats": {
 			"hp": 75,
@@ -115990,7 +116016,7 @@ for (const [id, update] of Object.entries({
 			"Normal",
 		],
 		"passives": [
-			"owntempo",
+			"scrappy",
 		],
 		"replaceAbilities": true,
 	},
@@ -116141,7 +116167,7 @@ for (const [id, update] of Object.entries({
 			"Flying",
 		],
 		"passives": [
-			"thorntempered",
+			"ironbarbs",
 		],
 		"replaceAbilities": true,
 	},
@@ -116191,9 +116217,7 @@ for (const [id, update] of Object.entries({
 	},
 	"skeledirgeaevian": {
 		"abilities": {
-			"0": "Unaware",
-			"1": "Misty Surge",
-			"H": "Venom Canticle",
+			"0": "Aevian Dirge",
 		},
 		"baseStats": {
 			"hp": 90,
@@ -116666,14 +116690,14 @@ for (const [id, update] of Object.entries({
 		"abilities": {
 			"0": "Unburden",
 			"1": "Violent Rush",
-			"H": "Scent Scout",
+			"H": "Cheek Pouch",
 		},
 		"baseStats": {
-			"hp": 96,
+			"hp": 105,
 			"atk": 82,
-			"def": 93,
+			"def": 98,
 			"spa": 90,
-			"spd": 87,
+			"spd": 93,
 			"spe": 72,
 		},
 		"types": [
@@ -116902,6 +116926,7 @@ for (const [id, update] of Object.entries({
 			"0": "Wind Rider",
 			"1": "Inner Focus",
 			"H": "Aevian Oath",
+			"S": "Shadow Retainer",
 		},
 		"baseStats": {
 			"hp": 80,
@@ -117334,7 +117359,7 @@ for (const [id, update] of Object.entries({
 	"spinda": {
 		"abilities": {
 			"0": "Drunken Master",
-			"1": "Own Tempo",
+			"1": "Regenerator",
 			"H": "Contrary",
 		},
 		"baseStats": {
@@ -117804,23 +117829,23 @@ for (const [id, update] of Object.entries({
 	},
 	"stonjourner": {
 		"abilities": {
-			"0": "Power Spot",
+			"0": "Stone Circle",
 			"1": "Sturdy",
 			"H": "Solid Rock",
 		},
 		"baseStats": {
-			"hp": 100,
-			"atk": 125,
-			"def": 135,
+			"hp": 115,
+			"atk": 140,
+			"def": 145,
 			"spa": 20,
-			"spd": 50,
+			"spd": 90,
 			"spe": 70,
 		},
 		"types": [
 			"Rock",
 		],
 		"passives": [
-			"rockypayload",
+			"powerspot",
 		],
 		"replaceAbilities": true,
 	},
@@ -117897,9 +117922,9 @@ for (const [id, update] of Object.entries({
 		"baseStats": {
 			"hp": 109,
 			"atk": 66,
-			"def": 99,
-			"spa": 95,
-			"spd": 109,
+			"def": 105,
+			"spa": 115,
+			"spd": 113,
 			"spe": 32,
 		},
 		"types": [
@@ -117919,10 +117944,10 @@ for (const [id, update] of Object.entries({
 		},
 		"baseStats": {
 			"hp": 109,
-			"atk": 95,
-			"def": 109,
+			"atk": 115,
+			"def": 113,
 			"spa": 66,
-			"spd": 99,
+			"spd": 105,
 			"spe": 32,
 		},
 		"types": [
@@ -117957,16 +117982,16 @@ for (const [id, update] of Object.entries({
 	},
 	"sudowoodo": {
 		"abilities": {
-			"0": "Rattled",
-			"1": "Brute Force",
-			"H": "Mold Breaker",
+			"0": "Rock Head",
+			"1": "Forest Mimic",
+			"H": "Sap Sipper",
 		},
 		"baseStats": {
 			"hp": 110,
-			"atk": 120,
+			"atk": 130,
 			"def": 125,
 			"spa": 30,
-			"spd": 85,
+			"spd": 95,
 			"spe": 30,
 		},
 		"types": [
@@ -118127,7 +118152,7 @@ for (const [id, update] of Object.entries({
 	},
 	"swalot": {
 		"abilities": {
-			"0": "Adhesive Armor",
+			"0": "Cursed Body",
 			"1": "Memory Feast",
 			"H": "Caustic Ooze",
 		},
@@ -118514,7 +118539,7 @@ for (const [id, update] of Object.entries({
 	"tangela": {
 		"abilities": {
 			"0": "Chlorophyll",
-			"1": "Invigorate",
+			"1": "Stamina",
 			"H": "Regenerator",
 		},
 		"baseStats": {
@@ -118528,7 +118553,9 @@ for (const [id, update] of Object.entries({
 		"types": [
 			"Grass",
 		],
-		"passives": [],
+		"passives": [
+			"overcoat",
+		],
 		"replaceAbilities": true,
 	},
 	"tangrowth": {
@@ -118555,8 +118582,9 @@ for (const [id, update] of Object.entries({
 	},
 	"tapubulu": {
 		"abilities": {
-			"0": "Grassy Surge",
-			"H": "Telepathy",
+			"0": "Island Watch",
+			"1": "Sap Sipper",
+			"H": "Island Chorus",
 		},
 		"baseStats": {
 			"hp": 70,
@@ -118571,14 +118599,15 @@ for (const [id, update] of Object.entries({
 			"Fairy",
 		],
 		"passives": [
-			"islandwatch",
+			"grassysurge",
 		],
 		"replaceAbilities": true,
 	},
 	"tapufini": {
 		"abilities": {
-			"0": "Misty Surge",
-			"H": "Telepathy",
+			"0": "Island Watch",
+			"1": "Water Absorb",
+			"H": "Island Chorus",
 		},
 		"baseStats": {
 			"hp": 70,
@@ -118593,14 +118622,15 @@ for (const [id, update] of Object.entries({
 			"Fairy",
 		],
 		"passives": [
-			"islandwatch",
+			"mistysurge",
 		],
 		"replaceAbilities": true,
 	},
 	"tapukoko": {
 		"abilities": {
-			"0": "Electric Surge",
-			"H": "Telepathy",
+			"0": "Island Watch",
+			"1": "Lightning Rod",
+			"H": "Island Chorus",
 		},
 		"baseStats": {
 			"hp": 70,
@@ -118615,14 +118645,15 @@ for (const [id, update] of Object.entries({
 			"Fairy",
 		],
 		"passives": [
-			"islandwatch",
+			"electricsurge",
 		],
 		"replaceAbilities": true,
 	},
 	"tapulele": {
 		"abilities": {
-			"0": "Psychic Surge",
-			"H": "Telepathy",
+			"0": "Island Watch",
+			"1": "Competitive",
+			"H": "Island Chorus",
 		},
 		"baseStats": {
 			"hp": 70,
@@ -118637,7 +118668,7 @@ for (const [id, update] of Object.entries({
 			"Fairy",
 		],
 		"passives": [
-			"islandwatch",
+			"psychicsurge",
 		],
 		"replaceAbilities": true,
 	},
@@ -119137,7 +119168,7 @@ for (const [id, update] of Object.entries({
 			"Fighting",
 		],
 		"passives": [
-			"owntempo",
+			"stamina",
 		],
 		"replaceAbilities": true,
 	},
@@ -119483,7 +119514,7 @@ for (const [id, update] of Object.entries({
 	},
 	"togetic": {
 		"abilities": {
-			"0": "Healer",
+			"0": "Friend Guard",
 			"1": "Sweet Veil",
 			"H": "Super Luck",
 		},
@@ -120088,7 +120119,7 @@ for (const [id, update] of Object.entries({
 		"abilities": {
 			"0": "Fruitful Bough",
 			"1": "Hospitality",
-			"H": "Windy Surge",
+			"H": "Harvest",
 		},
 		"baseStats": {
 			"hp": 105,
@@ -120304,7 +120335,7 @@ for (const [id, update] of Object.entries({
 		"abilities": {
 			"0": "Hyper Cutter",
 			"1": "Steadfast",
-			"H": "Rattled",
+			"H": "Unbound Crown",
 		},
 		"baseStats": {
 			"hp": 95,
@@ -120867,17 +120898,17 @@ for (const [id, update] of Object.entries({
 	},
 	"vanilluxe": {
 		"abilities": {
-			"0": "Weak Armor",
+			"0": "Twin Scoops",
 			"1": "Snow Warning",
 			"H": "Slush Rush",
 			"S": "Frozen Devotion",
 		},
 		"baseStats": {
-			"hp": 71,
-			"atk": 95,
-			"def": 85,
-			"spa": 110,
-			"spd": 95,
+			"hp": 91,
+			"atk": 85,
+			"def": 90,
+			"spa": 124,
+			"spd": 100,
 			"spe": 90,
 		},
 		"types": [
@@ -121265,17 +121296,17 @@ for (const [id, update] of Object.entries({
 		},
 		"baseStats": {
 			"hp": 80,
-			"atk": 95,
+			"atk": 100,
 			"def": 80,
 			"spa": 55,
-			"spd": 55,
+			"spd": 65,
 			"spe": 95,
 		},
 		"types": [
 			"Normal",
 		],
 		"passives": [
-			"vitalspirit",
+			"vigorguard",
 		],
 		"replaceAbilities": true,
 	},
@@ -122645,8 +122676,8 @@ for (const [id, update] of Object.entries({
 	},
 	"wobbuffet": {
 		"abilities": {
-			"0": "Shadow Tag",
-			"1": "Oblivious",
+			"0": "Aroma Veil",
+			"1": "Counterbalance",
 			"H": "Shared Anguish",
 			"S": "Endless Pursuit",
 		},
@@ -122662,7 +122693,7 @@ for (const [id, update] of Object.entries({
 			"Psychic",
 		],
 		"passives": [
-			"aromaveil",
+			"shadowtag",
 		],
 		"replaceAbilities": true,
 	},
@@ -123627,8 +123658,9 @@ for (const [id, update] of Object.entries({
 	},
 	"zygarde": {
 		"abilities": {
-			"0": "Aura Break",
+			"0": "Shed Skin",
 			"1": "Power Construct",
+			"H": "Sand Force",
 		},
 		"baseStats": {
 			"hp": 108,
@@ -123643,14 +123675,15 @@ for (const [id, update] of Object.entries({
 			"Ground",
 		],
 		"passives": [
-			"suctioncups",
+			"aurabreak",
 		],
 		"replaceAbilities": true,
 	},
 	"zygarde10": {
 		"abilities": {
-			"0": "Aura Break",
+			"0": "Infiltrator",
 			"1": "Power Construct",
+			"H": "Strong Jaw",
 		},
 		"baseStats": {
 			"hp": 54,
@@ -123665,7 +123698,7 @@ for (const [id, update] of Object.entries({
 			"Ground",
 		],
 		"passives": [
-			"suctioncups",
+			"aurabreak",
 		],
 		"replaceAbilities": true,
 	},
@@ -123686,13 +123719,13 @@ for (const [id, update] of Object.entries({
 			"Ground",
 		],
 		"passives": [
-			"suctioncups",
+			"aurabreak",
 		],
 		"replaceAbilities": true,
 	},
 	"zygardemega": {
 		"abilities": {
-			"0": "Aura Break",
+			"0": "Core Authority",
 		},
 		"baseStats": {
 			"hp": 216,
@@ -123707,7 +123740,7 @@ for (const [id, update] of Object.entries({
 			"Ground",
 		],
 		"passives": [
-			"suctioncups",
+			"aurabreak",
 		],
 		"replaceAbilities": true,
 	},
@@ -128246,6 +128279,7 @@ const CUSTOM_ABILITY_DISPLAY_COMPONENTS: {[id: string]: string[]} = {
 		"hydrabond",
 		"friendguard",
 		"divinefavor",
+		"rearguard",
 	],
 	"windchime": [
 		"armorize",
@@ -128676,6 +128710,7 @@ const CUSTOM_ABILITY_DISPLAY_COMPONENTS: {[id: string]: string[]} = {
 	"streettyrant": [
 		"intimidate",
 		"moldbreaker",
+		"shedskin",
 	],
 	"vitalsigns": [
 		"invigorate",
@@ -128708,6 +128743,7 @@ const CUSTOM_ABILITY_DISPLAY_COMPONENTS: {[id: string]: string[]} = {
 	"warship": [
 		"swiftswim",
 		"strongjaw",
+		"reefbreaker",
 	],
 	"furnaceengine": [
 		"steamengine",
@@ -128861,7 +128897,7 @@ const CUSTOM_ABILITY_DISPLAY_COMPONENTS: {[id: string]: string[]} = {
 	"forewarn": [],
 	"searescuer": [],
 	"holycow": [
-		"thickfat",
+		"aromaveil",
 	],
 	"dreepyvanguard": [
 		"stalwart",
@@ -129262,6 +129298,9 @@ const CUSTOM_ABILITY_DISPLAY_COMPONENTS: {[id: string]: string[]} = {
 	"solidrock": [],
 	"sinisterblaze": [],
 	"soulfire": [],
+	"voltsiphon": [
+		"voltabsorb",
+	],
 	"soulsiphon": [
 		"flashfire",
 	],
@@ -129397,8 +129436,8 @@ const CUSTOM_ABILITY_DISPLAY_COMPONENTS: {[id: string]: string[]} = {
 	],
 	"strikersmomentum": [],
 	"nighthunt": [
-		"strongjaw",
 		"intimidate",
+		"infiltrator",
 		"illuminate",
 	],
 	"strongjaw": [],
@@ -129672,7 +129711,9 @@ const CUSTOM_ABILITY_DISPLAY_COMPONENTS: {[id: string]: string[]} = {
 	"corneredfang": [
 		"guts",
 	],
-	"nighthoard": [],
+	"nighthoard": [
+		"thickfat",
+	],
 	"broodguard": [
 		"thickfat",
 		"friendguard",
@@ -129762,7 +129803,9 @@ const CUSTOM_ABILITY_DISPLAY_COMPONENTS: {[id: string]: string[]} = {
 	"pollenengine": [
 		"chlorophyll",
 	],
-	"titanpincer": [],
+	"titanpincer": [
+		"hypercutter",
+	],
 	"shellcracker": [
 		"moldbreaker",
 	],
@@ -130176,6 +130219,7 @@ const CUSTOM_ABILITY_DISPLAY_COMPONENTS: {[id: string]: string[]} = {
 	],
 	"guidinggallop": [
 		"pastelveil",
+		"innerfocus",
 	],
 	"carrionwatch": [
 		"frisk",
@@ -130280,7 +130324,13 @@ const CUSTOM_ABILITY_DISPLAY_COMPONENTS: {[id: string]: string[]} = {
 	"apophyllmind": [
 		"innerfocus",
 	],
-	"crushingdepths": [],
+	"reefarmor": [
+		"shellarmor",
+	],
+	"crushingdepths": [
+		"swiftswim",
+		"shellarmor",
+	],
 	"afterlifegate": [
 		"shadowshield",
 	],
@@ -130925,7 +130975,7 @@ const CUSTOM_ABILITY_DISPLAY_COMPONENTS: {[id: string]: string[]} = {
 		"cursedbody",
 		"frisk",
 	],
-	"spinyhide": [
+	"quillguard": [
 		"roughskin",
 		"poisonpoint",
 	],
@@ -130957,12 +131007,14 @@ const CUSTOM_ABILITY_DISPLAY_COMPONENTS: {[id: string]: string[]} = {
 	"gritandglory": [
 		"guts",
 	],
-	"fourthholdguard": [],
+	"fourthholdguard": [
+		"innerfocus",
+	],
 	"perfectform": [
 		"ironfist",
 	],
 	"titansknuckles": [
-		"ironfist",
+		"innerfocus",
 	],
 	"mourningmist": [],
 	"shelteringbreeze": [
@@ -131064,6 +131116,7 @@ const CUSTOM_ABILITY_DISPLAY_COMPONENTS: {[id: string]: string[]} = {
 	"flyingstab": [],
 	"petalrhythm": [],
 	"splintershell": [
+		"shellarmor",
 		"aftermath",
 	],
 	"ballastplating": [],
@@ -131247,16 +131300,37 @@ const CUSTOM_ABILITY_DISPLAY_COMPONENTS: {[id: string]: string[]} = {
 	"spiritknight": [
 		"innerfocus",
 	],
-	"memoryfeast": [],
-	"sharedanguish": [],
-	"mutableflesh": [],
+	"memoryfeast": [
+		"gluttony",
+	],
+	"sharedanguish": [
+		"synchronize",
+	],
+	"mutableflesh": [
+		"stickyhold",
+	],
+	"moomoomagic": [
+		"sapsipper",
+		"scrappy",
+	],
+	"dairyduty": [
+		"thickfat",
+	],
+	"barnstormer": [
+		"rockhead",
+	],
+	"pastureguard": [
+		"stamina",
+	],
 	"cloakweave": [
 		"overcoat",
 	],
 	"perfectconstruction": [
 		"battlearmor",
 	],
-	"radiantmalice": [],
+	"radiantmalice": [
+		"infiltrator",
+	],
 	"perfectidol": [
 		"dazzling",
 		"wonderskin",
@@ -131321,13 +131395,17 @@ const CUSTOM_ABILITY_DISPLAY_COMPONENTS: {[id: string]: string[]} = {
 		"venombastion",
 		"crimsonscorpion",
 	],
-	"patchworkheart": [],
+	"patchworkheart": [
+		"oblivious",
+	],
 	"crimsonscorpion": [
 		"sniper",
 		"longreach",
 	],
 	"huskecho": [],
-	"lastcolour": [],
+	"lastcolour": [
+		"clearbody",
+	],
 	"colourlessking": [
 		"frisk",
 	],
@@ -131367,11 +131445,138 @@ const CUSTOM_ABILITY_DISPLAY_COMPONENTS: {[id: string]: string[]} = {
 		"ironbarbs",
 		"stormdrain",
 	],
-	"cactuschorus": [],
+	"cactuschorus": [
+		"windpower",
+	],
 	"dunekeeper": [],
 	"silkspinner": [],
 	"riptidegrip": [],
 	"sevenfoldgrip": [],
+	"siegeclaw": [],
+	"egobreaker": [],
+	"counterbalance": [],
+	"berrycask": [
+		"gluttony",
+	],
+	"briarhex": [],
+	"forgeheart": [],
+	"danceofdawn": [],
+	"redline": [],
+	"reefguard": [
+		"naturalrecovery",
+	],
+	"trailguard": [
+		"gluttony",
+	],
+	"vigorguard": [
+		"vitalspirit",
+	],
+	"blazinglance": [
+		"firemane",
+		"powerdrill",
+	],
+	"homestretch": [],
+	"dreamstride": [],
+	"forestmimic": [],
+	"steadybank": [],
+	"tuskarmor": [
+		"battlearmor",
+		"sturdy",
+	],
+	"lavareservoir": [],
+	"monkeybusiness": [],
+	"gardengrace": [
+		"flowerveil",
+	],
+	"emergencyresponse": [],
+	"aevianmask": [
+		"dryskin",
+		"falsedevotion",
+	],
+	"aeviandirge": [
+		"venomcanticle",
+	],
+	"hallowedheart": [],
+	"timekeeper": [
+		"oblivious",
+	],
+	"spaceweaver": [
+		"suctioncups",
+	],
+	"distortionlord": [
+		"infiltrator",
+	],
+	"crescentmoon": [
+		"healer",
+	],
+	"moonlessnight": [
+		"earlybird",
+	],
+	"secondpour": [
+		"naturalcure",
+	],
+	"raincrown": [],
+	"unboundcrown": [],
+	"stonecircle": [
+		"rockypayload",
+	],
+	"glacialplow": [
+		"scrappy",
+	],
+	"calvingarmor": [
+		"rockhead",
+		"crumblingshell",
+	],
+	"crownjewel": [
+		"selfsufficient",
+	],
+	"reefbreaker": [],
+	"islandchorus": [
+		"telepathy",
+	],
+	"coreauthority": [
+		"suctioncups",
+	],
+	"caltropcase": [
+		"sturdy",
+	],
+	"kilnshell": [
+		"heatproof",
+	],
+	"streetrunner": [
+		"quickfeet",
+	],
+	"hoardinstinct": [
+		"gluttony",
+		"ripen",
+	],
+	"plunderfang": [
+		"strongjaw",
+	],
+	"scrapfighter": [
+		"hustle",
+		"scrappy",
+	],
+	"prismskin": [
+		"stickyhold",
+	],
+	"shedandseek": [
+		"shedskin",
+		"technician",
+	],
+	"broodkeeper": [
+		"owntempo",
+		"aromaveil",
+	],
+	"astralorb": [
+		"telepathy",
+	],
+	"palereef": [
+		"waterabsorb",
+	],
+	"twinscoops": [
+		"competitive",
+	],
 };
 // END SERVER WORKING SYNC DISPLAY COMPONENTS
 // BEGIN SERVER WORKING SYNC PASSIVE COMPONENT EXCLUSIONS
@@ -131434,6 +131639,23 @@ const CUSTOM_SIGNATURE_PASSIVE_REMOVED_COMPONENTS: {[id: string]: readonly strin
 	],
 };
 const CUSTOM_SIGNATURE_PASSIVE_COMPONENTS: {[id: string]: readonly string[]} = {
+	"splintershell": [
+		"shellarmor",
+		"aftermath",
+	],
+	"streetrunner": [
+		"quickfeet",
+	],
+	"hoardinstinct": [
+		"gluttony",
+		"ripen",
+	],
+	"prismskin": [
+		"stickyhold",
+	],
+	"memoryfeast": [
+		"gluttony",
+	],
 	"hovercannon": [
 		"levitate",
 	],
@@ -131490,9 +131712,17 @@ const CUSTOM_SIGNATURE_PASSIVE_COMPONENTS: {[id: string]: readonly string[]} = {
 		"cursedbody",
 		"frisk",
 	],
-	"spinyhide": [
+	"quillguard": [
 		"roughskin",
 		"poisonpoint",
+	],
+	"reefguard": [
+		"naturalrecovery",
+		"naturalcure",
+		"regenerator",
+	],
+	"trailguard": [
+		"gluttony",
 	],
 	"omensight": [
 		"misalignedstars",
@@ -131526,7 +131756,9 @@ const CUSTOM_SIGNATURE_PASSIVE_COMPONENTS: {[id: string]: readonly string[]} = {
 	"freeflight": [
 		"moxie",
 	],
-	"cactuschorus": [],
+	"cactuschorus": [
+		"windpower",
+	],
 	"naturalrecovery": [
 		"naturalcure",
 		"regenerator",
@@ -131574,6 +131806,7 @@ const CUSTOM_SIGNATURE_PASSIVE_COMPONENTS: {[id: string]: readonly string[]} = {
 	],
 	"guidinggallop": [
 		"pastelveil",
+		"innerfocus",
 	],
 	"racingspirit": [
 		"rockhead",
@@ -131684,6 +131917,31 @@ const CUSTOM_SIGNATURE_PASSIVE_COMPONENTS: {[id: string]: readonly string[]} = {
 	"doublestrike": [
 		"skilllink",
 		"technician",
+	],
+	"tuskarmor": [
+		"battlearmor",
+		"sturdy",
+	],
+	"vigorguard": [
+		"vitalspirit",
+	],
+	"timekeeper": [
+		"oblivious",
+	],
+	"spaceweaver": [
+		"suctioncups",
+	],
+	"distortionlord": [
+		"infiltrator",
+	],
+	"crescentmoon": [
+		"healer",
+	],
+	"moonlessnight": [
+		"earlybird",
+	],
+	"sporeshroud": [
+		"effectspore",
 	],
 	"rivalmalice": [
 		"shedskin",
@@ -131871,9 +132129,6 @@ const CUSTOM_ABILITY_COMPONENT_EXCLUSIONS: {[id: string]: readonly string[]} = {
 	"highnoon": [
 		"proficient",
 	],
-	"titanpincer": [
-		"hypercutter",
-	],
 	"lockinggrip": [
 		"hypercutter",
 	],
@@ -131924,9 +132179,6 @@ const CUSTOM_ABILITY_COMPONENT_EXCLUSIONS: {[id: string]: readonly string[]} = {
 	],
 	"ironwill": [
 		"secondwind",
-	],
-	"streettyrant": [
-		"shedskin",
 	],
 	"ange": [],
 	"stormfright": [
@@ -132028,7 +132280,6 @@ const CUSTOM_ABILITY_COMPONENT_EXCLUSIONS: {[id: string]: readonly string[]} = {
 	],
 	"nighthunt": [
 		"frisk",
-		"infiltrator",
 	],
 	"heavyartillery": [
 		"shellarmor",
@@ -132399,9 +132650,6 @@ const CUSTOM_SHARED_PASSIVE_COMPONENTS: {[id: string]: readonly string[]} = {
 	"reapersgrip": [
 		"unaware",
 	],
-	"streettyrant": [
-		"shedskin",
-	],
 	"stormcircuit": [
 		"elevate",
 	],
@@ -132554,9 +132802,9 @@ const CUSTOM_SHARED_PASSIVE_DESCRIPTIONS: {[id: string]: {passive: string; desc:
 		"shortDesc": "Contact frostbite chance; Ice Body, Water Absorb and field healing.",
 	},
 	"witheringshell": {
-		"passive": "naturalrecovery",
-		"desc": "Physical HP hits set opposing Stealth Rock except on water fields.",
-		"shortDesc": "Physical hits set Stealth Rock outside water fields.",
+		"passive": "reefguard",
+		"desc": "Crumbling Shell sets opposing Stealth Rock on physical hits outside water fields. Surviving the first special hit from a foe each turn lowers its Speed by one stage, including on water fields.",
+		"shortDesc": "Physical hits set Stealth Rock outside water fields. First special hit each turn slows the attacker.",
 	},
 	"razorreach": {
 		"passive": "keeneye",
@@ -132830,8 +133078,8 @@ const CUSTOM_SHARED_PASSIVE_DESCRIPTIONS: {[id: string]: {passive: string; desc:
 	},
 	"voidcraft": {
 		"passive": "elevate",
-		"shortDesc": "Temporal Shift, Shadow Shield and Fairy STAB. Ghost/Fairy hits charge Witch Moon to block healing.",
-		"desc": "Temporal Shift queues a 100-power Future Sight of the user’s primary type on the turn after a damaging move and prevents opposing stat drops. Includes Anticipation. Opposing attacks deal 10% less damage. Remembers each opposing move that hits the holder for the rest of the battle, including across switches. Once per turn, a repeat attack deals half damage and heals 1/4 max HP if the holder survives. The first repeat of a remembered attack after switching back in heals 1/8 instead. New World reduces repeat damage to 1/3. Starlight Arena increases healing to 1/3, or 1/6 on re-entry. A repeat targeted status move is blocked without healing. Each multihit attack counts as one use. Against Ultra Ego and Ultra Instinct, the holder ignores their matchup damage bonuses, protection and positive stat stages they grant. Ultra ability bypass cannot stop the Stars. Fairy attacks gain STAB. Shadow Shield halves attack damage at full HP and protects against hail on Cold Eclipse. Ghost or Fairy attacks that damage opposing HP build Knell once per foe per move, excluding delayed attacks. The first charge heals 1/16 max HP. At two charges, the next Witch Moon hit blocks healing for three turns and restores 1/8 max HP. Switching banks charges.",
+		"shortDesc": "Temporal Shift + Shadow Shield. Ghost + Fairy charge Witch Moon. Aevian uses Grass over Fairy.",
+		"desc": "Temporal Shift queues a 100-power Future Sight of the user’s primary type on the turn after a damaging move and prevents opposing stat drops. Includes Anticipation. Opposing attacks deal 10% less damage. Remembers each opposing move that hits the holder for the rest of the battle, including across switches. Once per turn, a repeat attack deals half damage and heals 1/4 max HP if the holder survives. The first repeat of a remembered attack after switching back in heals 1/8 instead. New World reduces repeat damage to 1/3. Starlight Arena increases healing to 1/3, or 1/6 on re-entry. A repeat targeted status move is blocked without healing. Each multihit attack counts as one use. Against Ultra Ego and Ultra Instinct, the holder ignores their matchup damage bonuses, protection and positive stat stages they grant. Ultra ability bypass cannot stop the Stars. Fairy attacks gain STAB. For Aevian Mismagius, Grass replaces Fairy for STAB, Witch Moon and Knell. Shadow Shield halves attack damage at full HP and protects against hail on Cold Eclipse. Ghost or Fairy attacks that damage opposing HP build Knell once per foe per move, excluding delayed attacks. The first charge heals 1/16 max HP. At two charges, the next Witch Moon hit blocks healing for three turns and restores 1/8 max HP. Switching banks charges.",
 	},
 	"stormbell": {
 		"passive": "mirrorarmor",
@@ -132849,7 +133097,7 @@ const CUSTOM_SHARED_PASSIVE_DESCRIPTIONS: {[id: string]: {passive: string; desc:
 		"desc": "Has Self Sufficient, Dark Aura and its unique Haunted Terrain triggers.",
 	},
 	"streettyrant": {
-		"passive": "shedskin",
+		"passive": "gangleader",
 		"shortDesc": "Intimidate + Mold Breaker.",
 		"desc": "On entry, lowers adjacent foes' Attack by 1 with normal Substitute and Intimidate protections. Moves ignore bypassable opposing abilities.",
 	},
@@ -133316,6 +133564,16 @@ Object.assign(CUSTOM_ABILITY_UPDATES, {
 		},
 		"isNonstandard": null,
 	},
+	"aeviandirge": {
+		"name": "Aevian Dirge",
+		"num": 36523,
+		"gen": 9,
+		"desc": "Venom Canticle turns damaging Normal sound moves into Poison and boosts damaging sound moves by 20%. Takes half damage from sound moves.",
+		"shortDesc": "Venom Canticle + half damage from sound moves.",
+		"rating": 3.5,
+		"flags": {},
+		"isNonstandard": null,
+	},
 	"aeviandiscipline": {
 		"name": "Aevian Discipline",
 		"num": 12060,
@@ -133384,6 +133642,16 @@ Object.assign(CUSTOM_ABILITY_UPDATES, {
 		"flags": {
 			"breakable": 1,
 		},
+		"isNonstandard": null,
+	},
+	"aevianmask": {
+		"name": "Aevian Mask",
+		"num": 36522,
+		"gen": 9,
+		"desc": "Dry Skin absorbs Water and reacts to weather and fields. False Devotion grants Prankster and Serene Grace. Roseradite still allows Mega Evolution.",
+		"shortDesc": "Dry Skin + False Devotion. Can still Mega Evolve.",
+		"rating": 3.5,
+		"flags": {},
 		"isNonstandard": null,
 	},
 	"aevianoath": {
@@ -133742,8 +134010,8 @@ Object.assign(CUSTOM_ABILITY_UPDATES, {
 		"name": "Apex Flytrap",
 		"num": 10425,
 		"gen": 9,
-		"desc": "Levitate grants Ground immunity. A foe that damages it with contact is trapped through the end of the following turn while the holder remains active. Further qualifying hits refresh the short duration. Switching out or fainting releases the trap. Normal trapping immunities and escape effects apply; allied hits and Substitute-only damage do not qualify.",
-		"shortDesc": "Levitate; damaging contact traps foes through the following turn.",
+		"desc": "Levitate grants Ground immunity. Carnivine turns Snap Trap into Pitcher Trap (85 BP Grass, binds for 4-5 turns and heals half the initial damage). A foe that damages it with contact is trapped through the end of the following turn while the holder remains active. Further qualifying hits refresh the short duration. Switching out or fainting releases the trap. Normal trapping immunities and escape effects apply; allied hits and Substitute-only damage do not qualify.",
+		"shortDesc": "Levitate. Traps contact attackers. Snap Trap becomes Pitcher Trap.",
 		"rating": 4,
 		"flags": {
 			"breakable": 1,
@@ -133830,7 +134098,7 @@ Object.assign(CUSTOM_ABILITY_UPDATES, {
 		"name": "Argent Devotion",
 		"num": 10199,
 		"gen": 9,
-		"desc": "Includes Inner Focus. Once per entry, damaging a foe with a slicing move guards through the following turn. The next physical contact hit from a foe deals 30% less damage. Through the following turn, the next Veil Slash against that attacker ignores positive defensive stages. Mega Evolution puts Slash in the fourth move slot. Spirit Knight: Inner Focus. Slicing attacks gain 20% power. Spirit Harmony adds two spirits for the first damaging attack against a foe and each change of attack type. Repeats and switches keep progress. At two, heal 1/16 HP. At four, clear Attack and Sp. Atk drops. At six, Rainbow Sword empowers the next successful slice. It gains 50% power instead, ignores positive defensive stages and uses the best type among its own and the last two charged types, keeping original STAB. Then the cycle resets. Last Colour: Fairy Wind becomes Severing Gale. Damaging winds bypass screens and Substitute. After an ally faints, the next wind hit gains 30% power. This does not stack. With a living King, heal 1/16 HP each turn. Once per turn, a wind hit on a marked foe lowers its higher offense by 1. When the last King falls, that wind hit also ignores defensive boosts and gains 10% power per remaining Loyalty. When the King falls, one Last Colour user heals ¼ and gains +1 to its higher offense. Purge lowers both enemy offenses by 1.",
+		"desc": "Includes Inner Focus. Once per entry, damaging a foe with a slicing move guards through the following turn. The next physical contact hit from a foe deals 30% less damage. Through the following turn, the next Veil Slash against that attacker ignores positive defensive stages. Mega Evolution puts Slash in the fourth move slot. Spirit Knight: Inner Focus. Slicing attacks gain 20% power. Spirit Harmony adds two spirits for the first damaging attack against a foe and each change of attack type. Repeats and switches keep progress. At two, heal 1/16 HP. At four, clear Attack and Sp. Atk drops. At six, Rainbow Sword empowers the next successful slice. It gains 50% power instead, ignores positive defensive stages and uses the best type among its own and the last two charged types, keeping original STAB. Then the cycle resets. Last Colour: Clear Body. Fairy Wind becomes Severing Gale. Damaging winds bypass screens and Substitute. After an ally faints, the next wind hit gains 30% power. This does not stack. With a living King, heal 1/16 HP each turn. Once per turn, a wind hit on a marked foe lowers its higher offense by 1. When the last King falls, that wind hit also ignores defensive boosts and gains 10% power per remaining Loyalty. When the King falls, one Last Colour user heals ¼ and gains +1 to its higher offense. Purge lowers both enemy offenses by 1.",
 		"shortDesc": "Spirit Knight + Last Colour. First slicing hit readies a 30% contact parry and Veil Slash riposte.",
 		"rating": 4.5,
 		"flags": {
@@ -133984,6 +134252,18 @@ Object.assign(CUSTOM_ABILITY_UPDATES, {
 		},
 		"isNonstandard": null,
 	},
+	"astralorb": {
+		"name": "Astral Orb",
+		"num": 36634,
+		"gen": 9,
+		"desc": "Avoids allied attacks. Doubles Speed on Psychic Terrain or Psychic Aura. Bug and Psychic attacks gain 30% power in Trick Room.",
+		"shortDesc": "Telepathy. Bug and Psychic attacks gain 30% power during Trick Room.",
+		"rating": 4,
+		"flags": {
+			"breakable": 1,
+		},
+		"isNonstandard": null,
+	},
 	"astralward": {
 		"name": "Astral Ward",
 		"num": 11145,
@@ -134034,8 +134314,8 @@ Object.assign(CUSTOM_ABILITY_UPDATES, {
 		"name": "Aura Break",
 		"num": 188,
 		"gen": 6,
-		"desc": "While it is active, the effects of the Dark Aura and Fairy Aura Abilities are reversed, multiplying the power of Dark- and Fairy-type moves, respectively, by 3/4 instead of 1.33.",
-		"shortDesc": "While it is active, the Dark Aura and Fairy Aura power modifier is 0.75x.",
+		"desc": "Dark Aura and Fairy Aura give 0.75× power. Deal 20% more damage to foes with a positive stat stage and take 20% less from them.",
+		"shortDesc": "Reverses Fairy and Dark Aura. Against boosted foes, deal 20% more and take 20% less.",
 		"rating": 1,
 		"flags": {
 			"breakable": 1,
@@ -134254,6 +134534,16 @@ Object.assign(CUSTOM_ABILITY_UPDATES, {
 		},
 		"isNonstandard": null,
 	},
+	"barnstormer": {
+		"name": "Barnstormer",
+		"num": 36631,
+		"gen": 9,
+		"desc": "Rock Head prevents recoil from attacks such as Double-Edge. Normal attacks gain 30% power.",
+		"shortDesc": "Rock Head. Normal attacks gain 30% power.",
+		"rating": 4,
+		"flags": {},
+		"isNonstandard": null,
+	},
 	"baskingscales": {
 		"name": "Basking Scales",
 		"num": 32627,
@@ -134363,6 +134653,16 @@ Object.assign(CUSTOM_ABILITY_UPDATES, {
 		"flags": {
 			"breakable": 1,
 		},
+		"isNonstandard": null,
+	},
+	"berrycask": {
+		"name": "Berry Cask",
+		"num": 36508,
+		"gen": 9,
+		"desc": "Low-HP Berries activate at half HP. After eating a held Berry, recover it at the end of the next turn if still in battle and empty-handed. Once per entry.",
+		"shortDesc": "Gluttony. Recover the first Berry eaten each entry at the end of the following turn.",
+		"rating": 4,
+		"flags": {},
 		"isNonstandard": null,
 	},
 	"berserk": {
@@ -134510,6 +134810,16 @@ Object.assign(CUSTOM_ABILITY_UPDATES, {
 		"desc": "Striker boosts its qualifying moves, Flying-type moves receive STAB, and contact attackers can be burned by Flame Body.",
 		"shortDesc": "Striker + Flying STAB + Flame Body.",
 		"rating": 3,
+		"flags": {},
+		"isNonstandard": null,
+	},
+	"blazinglance": {
+		"name": "Blazing Lance",
+		"num": 36512,
+		"gen": 9,
+		"desc": "Fire Mane + Power Drill. Fire and drill attacks gain their respective boosts.",
+		"shortDesc": "Fire Mane + Power Drill. Fire and drill attacks gain their respective boosts.",
+		"rating": 3.5,
 		"flags": {},
 		"isNonstandard": null,
 	},
@@ -134687,6 +134997,16 @@ Object.assign(CUSTOM_ABILITY_UPDATES, {
 		"flags": {},
 		"isNonstandard": null,
 	},
+	"briarhex": {
+		"name": "Briar Hex",
+		"num": 36503,
+		"gen": 9,
+		"desc": "Each damaging Grass or Ghost hit on a foe restores 20% of the damage dealt.",
+		"shortDesc": "Heals 20% of damage dealt to foes with Grass or Ghost attacks.",
+		"rating": 3.5,
+		"flags": {},
+		"isNonstandard": null,
+	},
 	"brokensanctuary": {
 		"name": "Broken Sanctuary",
 		"num": 34212,
@@ -134706,6 +135026,18 @@ Object.assign(CUSTOM_ABILITY_UPDATES, {
 		"desc": "Incoming Fire and Ice attacks use half the attacker's offensive stat. Immune to hail damage. Allies take 25% less attack damage; this does not protect the holder. Once per switch-in, when an adjacent ally survives an opposing hit that takes it from above half HP to half or less, it gains +1 Defense.",
 		"shortDesc": "An ally dropping below half HP grants +1 Defense.",
 		"rating": 0,
+		"flags": {
+			"breakable": 1,
+		},
+		"isNonstandard": null,
+	},
+	"broodkeeper": {
+		"name": "Brood Keeper",
+		"num": 36633,
+		"gen": 9,
+		"desc": "Own Tempo blocks confusion and Intimidate. Aroma Veil protects the user and its allies from Taunt, Encore, Disable, Heal Block, Torment and infatuation.",
+		"shortDesc": "Own Tempo + Aroma Veil. Protects the team from Taunt, Encore and similar effects.",
+		"rating": 4,
 		"flags": {
 			"breakable": 1,
 		},
@@ -134853,9 +135185,9 @@ Object.assign(CUSTOM_ABILITY_UPDATES, {
 		"name": "Cactus Chorus",
 		"num": 11295,
 		"gen": 9,
-		"desc": "Your damaging Normal sound moves become Grass, including Hyper Voice.",
-		"shortDesc": "Normal sound attacks become Grass.",
-		"rating": 3,
+		"desc": "Wind Power absorbs wind moves for +1 Sp. Atk and boosts Sp. Atk under Tailwind. Sound attacks gain 30% power. Damaging Normal sound moves become Grass. Only the strongest sound bonus applies.",
+		"shortDesc": "Wind Power. Sound attacks gain 30% power. Normal sound attacks become Grass.",
+		"rating": 4,
 		"flags": {},
 		"isNonstandard": null,
 	},
@@ -134889,6 +135221,28 @@ Object.assign(CUSTOM_ABILITY_UPDATES, {
 		"flags": {
 			"breakable": 1,
 		},
+		"isNonstandard": null,
+	},
+	"caltropcase": {
+		"name": "Caltrop Case",
+		"num": 36620,
+		"gen": 9,
+		"desc": "Sturdy prevents a knockout from full HP. Once per entry, taking physical damage from a foe places one layer of Spikes on their side.",
+		"shortDesc": "Sturdy. The first physical hit from a foe each entry sets Spikes on their side.",
+		"rating": 4,
+		"flags": {
+			"breakable": 1,
+		},
+		"isNonstandard": null,
+	},
+	"calvingarmor": {
+		"name": "Calving Armor",
+		"num": 36615,
+		"gen": 9,
+		"desc": "Rock Head + Crumbling Shell. Physical hits set Stealth Rock unless a water field prevents it.",
+		"shortDesc": "Rock Head + Crumbling Shell. Physical hits set Stealth Rock unless a water field prevents it.",
+		"rating": 3,
+		"flags": {},
 		"isNonstandard": null,
 	},
 	"canopyarcher": {
@@ -135512,12 +135866,24 @@ Object.assign(CUSTOM_ABILITY_UPDATES, {
 		"flags": {},
 		"isNonstandard": null,
 	},
+	"coreauthority": {
+		"name": "Core Authority",
+		"num": 36603,
+		"gen": 9,
+		"desc": "Suction Cups. Mega Evolution removes one layer of Spikes from your side.",
+		"shortDesc": "Suction Cups. Mega Evolution removes one layer of Spikes from your side.",
+		"rating": 3,
+		"flags": {
+			"breakable": 1,
+		},
+		"isNonstandard": null,
+	},
 	"corneredfang": {
 		"name": "Cornered Fang",
 		"num": 10438,
 		"gen": 9,
-		"desc": "Attack is 1.5x while statused, and burn does not weaken physical attacks. Once per switch-in, the first biting move selected while at half HP or less has +1 priority. Using that move spends the priority effect even if it misses or is blocked.",
-		"shortDesc": "At half HP, the first biting move each entry gains +1 priority.",
+		"desc": "Guts raises Attack by 50% while statused and ignores burn’s Attack penalty. Bites restore 25% of damage dealt to foes. Once per entry, the first bite selected at half HP or less gains +1 priority, even if it misses or is blocked.",
+		"shortDesc": "Bites heal 25% of damage dealt. The first bite at half HP or less each entry gets +1 priority.",
 		"rating": 3.5,
 		"flags": {},
 		"isNonstandard": null,
@@ -135556,7 +135922,7 @@ Object.assign(CUSTOM_ABILITY_UPDATES, {
 		"name": "Corrosive Burn",
 		"num": 10406,
 		"gen": 9,
-		"desc": "Corrosion allows poisoning Poison/Steel types and Poison attacks to hit Steel; newly poisoned foes lose 1 Defense and Sp. Def stage, with field effects retained. Oblivious blocks and cures attraction/Taunt, blocks Captivate and prevents Intimidate. Fire damaging attacks deal 1.2x damage if the target is poisoned or badly poisoned when damage is calculated, once per hit. Fever Pressure: Fire or Poison attacks build once per foe damaged per move. Switching banks progress. The first heals 1/16 HP. After two charges the next qualifying hit releases the effect. Badly poison one healthy foe. Against a poisoned foe, block healing for 3 turns and recover 1/8 HP. Mutable Flesh: Once per entry, after surviving a super-effective enemy attack, cure status and recover 1/4 max HP. Further attacks of that type deal half damage to the user until it switches out. On Corrosive or Wasteland, also clear Defense and Sp. Def drops.",
+		"desc": "Corrosion allows poisoning Poison/Steel types and Poison attacks to hit Steel; newly poisoned foes lose 1 Defense and Sp. Def stage, with field effects retained. Oblivious blocks and cures attraction/Taunt, blocks Captivate and prevents Intimidate. Fire damaging attacks deal 1.2x damage if the target is poisoned or badly poisoned when damage is calculated, once per hit. Fever Pressure: Fire or Poison attacks build once per foe damaged per move. Switching banks progress. The first heals 1/16 HP. After two charges the next qualifying hit releases the effect. Badly poison one healthy foe. Against a poisoned foe, block healing for 3 turns and recover 1/8 HP. Mutable Flesh: Sticky Hold. The first super-effective enemy attack each entry deals 20% less. Survive it to cure status and recover 1/4 max HP. Further attacks of that type deal half damage to the user until it switches out. On Corrosive or Wasteland, also clear Defense and Sp. Def drops.",
 		"shortDesc": "Corrosion + Venom Ignition + Mutable Flesh. Fever badly poisons or blocks healing and heals.",
 		"rating": 5,
 		"flags": {
@@ -135568,8 +135934,8 @@ Object.assign(CUSTOM_ABILITY_UPDATES, {
 		"name": "Corrosive Touch",
 		"num": 11103,
 		"gen": 9,
-		"desc": "Contact hits have a 30% chance to poison the target. Shield Dust and Covert Cloak block this effect. Grass attacks receive a 1.5x same-type attack bonus.",
-		"shortDesc": "Poison Touch and Grass STAB.",
+		"desc": "Grass STAB + Poison Touch. Poisoning a foe with Poison Touch clears your stat drops.",
+		"shortDesc": "Grass STAB + Poison Touch. Poisoning a foe with Poison Touch clears your stat drops.",
 		"rating": 4.5,
 		"flags": {},
 		"isNonstandard": null,
@@ -135604,6 +135970,16 @@ Object.assign(CUSTOM_ABILITY_UPDATES, {
 		"flags": {},
 		"isNonstandard": null,
 	},
+	"counterbalance": {
+		"name": "Counterbalance",
+		"num": 36507,
+		"gen": 9,
+		"desc": "Restore 1/6 max HP after dealing damage to a foe with Counter or Mirror Coat. Failed counters do not heal.",
+		"shortDesc": "Counter and Mirror Coat heal 1/6 HP when they damage a foe.",
+		"rating": 3.5,
+		"flags": {},
+		"isNonstandard": null,
+	},
 	"counterclaw": {
 		"name": "Counterclaw",
 		"num": 47621,
@@ -135633,6 +136009,16 @@ Object.assign(CUSTOM_ABILITY_UPDATES, {
 		"desc": "Infiltrator: moves bypass Substitute, Reflect, Light Screen, Aurora Veil, Safeguard and Mist. Once per entry, the first Poison attack to damage a foe also attempts regular poison on each opposing target damaged by that same move, once per target. Damage spends the charge even if poison is blocked or the foe already has status; misses, protection and damage immunity do not. Bonus ability poison respects normal poison immunities, Safeguard and status protection. Allies are never poisoned by this bonus, and normal move secondaries are unchanged.",
 		"shortDesc": "First Poison attack to damage a foe each entry also attempts poison on all foes it damages.",
 		"rating": 4,
+		"flags": {},
+		"isNonstandard": null,
+	},
+	"crescentmoon": {
+		"name": "Crescent Moon",
+		"num": 36527,
+		"gen": 9,
+		"desc": "Healer. Lunar Blessing also clears negative Defense and Sp. Def stages on its targets.",
+		"shortDesc": "Healer. Lunar Blessing also clears negative Defense and Sp. Def stages on its targets.",
+		"rating": 3.5,
 		"flags": {},
 		"isNonstandard": null,
 	},
@@ -135708,6 +136094,20 @@ Object.assign(CUSTOM_ABILITY_UPDATES, {
 		"flags": {},
 		"isNonstandard": null,
 	},
+	"crownjewel": {
+		"name": "Crown Jewel",
+		"num": 36600,
+		"gen": 9,
+		"desc": "Self Sufficient. A direct KO turns Carbink into Diancie with Clear Body for the battle.",
+		"shortDesc": "Self Sufficient. A direct KO turns Carbink into Diancie with Clear Body for the battle.",
+		"rating": 4,
+		"flags": {
+			"failroleplay": 1,
+			"notrace": 1,
+			"noreceiver": 1,
+		},
+		"isNonstandard": null,
+	},
 	"crowntending": {
 		"name": "Crown Tending",
 		"num": 33534,
@@ -135752,8 +136152,8 @@ Object.assign(CUSTOM_ABILITY_UPDATES, {
 		"name": "Crushing Depths",
 		"num": 11427,
 		"gen": 9,
-		"desc": "Once per turn after a whole physical Water attack damages an opposing Pokemon's HP, lowers one surviving active target's Defense by 1. Normal stat-drop prevention and reflection apply. Physical Steel attacks deal 1.3x damage to targets whose Defense stage is already negative. Multi-hit and spread attacks do not repeat the Defense drop. Substitute-only damage, protection, misses and immunities do not qualify.",
-		"shortDesc": "Physical Water HP hits lower Defense once per turn; Steel hits exploit lowered Defense.",
+		"desc": "Swift Swim and Shell Armor. Once per turn, a physical Water attack lowers one surviving foe's Defense by 1. Physical Steel hits deal 30% more damage to foes with lowered Defense and restore 1/8 max HP once per turn.",
+		"shortDesc": "Swift Swim + Shell Armor. Physical Water lowers Defense. Steel exploits drops to heal.",
 		"rating": 4,
 		"flags": {},
 		"isNonstandard": null,
@@ -135784,8 +136184,8 @@ Object.assign(CUSTOM_ABILITY_UPDATES, {
 		"name": "Crystal Facet",
 		"num": 33526,
 		"gen": 9,
-		"desc": "Once per entry, a Rock attack that damages its HP clears its negative Defense stages.",
-		"shortDesc": "Once per entry, a Rock attack that damages its HP clears its negative Defense stages.",
+		"desc": "Each entry, reduce the first super-effective hit by 25%. The first Diamond Storm to damage a foe heals active allies and the user by 1/8 HP. Taking Rock damage clears Defense drops once.",
+		"shortDesc": "First weakness hit deals 25% less. Diamond Storm heals your side once per entry.",
 		"rating": 2,
 		"flags": {},
 		"isNonstandard": null,
@@ -135910,7 +136310,7 @@ Object.assign(CUSTOM_ABILITY_UPDATES, {
 		"name": "Cursed Marionette",
 		"num": 10104,
 		"gen": 9,
-		"desc": "Once per entry per foe, a successful status move curses that foe. This Curse deals 1/8 max HP each turn. Attacks deal 1.3x damage to cursed foes. On entry and opposing switch-ins, reveals foes' Illusions and a super-effective or OHKO move. Takes 25% less damage from the latest warned move until switching out, excluding OHKO moves. On Psychic Terrain, gains +2 Sp. Atk for each foe with no threat. Includes Anticipation. Opposing attacks deal 10% less damage. Remembers each opposing move that hits the holder for the rest of the battle, including across switches. Once per turn, a repeat attack deals half damage and heals 1/4 max HP if the holder survives. The first repeat of a remembered attack after switching back in heals 1/8 instead. New World reduces repeat damage to 1/3. Starlight Arena increases healing to 1/3, or 1/6 on re-entry. A repeat targeted status move is blocked without healing. Each multihit attack counts as one use. Against Ultra Ego and Ultra Instinct, the holder ignores their matchup damage bonuses, protection and positive stat stages they grant. Ultra ability bypass cannot stop the Stars. Grudge Pressure: Ghost or Normal attacks build once per foe damaged per move. Switching banks progress. The first heals 1/16 HP. After two charges the next qualifying hit releases the effect. A cursed foe fills both charges. Curse the foe or disable its last move if already cursed. Patchwork Heart: Remember attacks that hit you or your active Crimson Scorpion partner. Repeats deal 20% less to you and 10% less to them. Mimic becomes Stolen Identity, copying the latest eligible attack recorded on a faint. Reconstruction hits 25% harder, steals boosts and borrows the target’s ability for three turns. If the last Scorpion falls, inherit Sniper and Long Reach. Bring both. Each faint adds a page and records its last eligible attack. At 2, take 10% less damage. At 3, spend the book on hit and heal ⅛ HP. Recorded moves stay. In doubles, follow up on the same foe for +1 crit stage. New World keeps two attacks, adds a bonus first page and refunds one on first use.",
+		"desc": "Once per entry per foe, a successful status move curses that foe. This Curse deals 1/8 max HP each turn. Attacks deal 1.3x damage to cursed foes. On entry and opposing switch-ins, reveals foes' Illusions and a super-effective or OHKO move. Takes 25% less damage from the latest warned move until switching out, excluding OHKO moves. On Psychic Terrain, gains +2 Sp. Atk for each foe with no threat. Includes Anticipation. Opposing attacks deal 10% less damage. Remembers each opposing move that hits the holder for the rest of the battle, including across switches. Once per turn, a repeat attack deals half damage and heals 1/4 max HP if the holder survives. The first repeat of a remembered attack after switching back in heals 1/8 instead. New World reduces repeat damage to 1/3. Starlight Arena increases healing to 1/3, or 1/6 on re-entry. A repeat targeted status move is blocked without healing. Each multihit attack counts as one use. Against Ultra Ego and Ultra Instinct, the holder ignores their matchup damage bonuses, protection and positive stat stages they grant. Ultra ability bypass cannot stop the Stars. Grudge Pressure: Ghost or Normal attacks build once per foe damaged per move. Switching banks progress. The first heals 1/16 HP. After two charges the next qualifying hit releases the effect. A cursed foe fills both charges. Curse the foe or disable its last move if already cursed. Patchwork Heart: Oblivious. Remember attacks that hit you or your active Crimson Scorpion partner. Repeats deal 20% less to you and 10% less to them. Mimic becomes Stolen Identity, copying the latest eligible attack recorded on a faint. Reconstruction hits 25% harder, steals boosts and borrows the target’s ability for three turns. If the last Scorpion falls, inherit Sniper and Long Reach. Bring both. Each faint adds a page and records its last eligible attack. At 2, take 10% less damage. At 3, spend the book on hit and heal ⅛ HP. Recorded moves stay. In doubles, follow up on the same foe for +1 crit stage. New World keeps two attacks, adds a bonus first page and refunds one on first use.",
 		"shortDesc": "Patchwork Heart + Misaligned Stars. Curses foes and deals 30% more to them.",
 		"rating": 4,
 		"flags": {},
@@ -135960,6 +136360,18 @@ Object.assign(CUSTOM_ABILITY_UPDATES, {
 		"flags": {},
 		"isNonstandard": null,
 	},
+	"dairyduty": {
+		"name": "Dairy Duty",
+		"num": 36630,
+		"gen": 9,
+		"desc": "Thick Fat halves Fire and Ice damage and prevents hail damage. When Milk Drink restores HP, all other active teammates, including the user if it healed an ally, recover 1/8 max HP.",
+		"shortDesc": "Thick Fat. When Milk Drink heals, the other active teammates recover 1/8 HP.",
+		"rating": 4,
+		"flags": {
+			"breakable": 1,
+		},
+		"isNonstandard": null,
+	},
 	"damp": {
 		"name": "Damp",
 		"num": 6,
@@ -135970,6 +136382,16 @@ Object.assign(CUSTOM_ABILITY_UPDATES, {
 		"flags": {
 			"breakable": 1,
 		},
+		"isNonstandard": null,
+	},
+	"danceofdawn": {
+		"name": "Dance of Dawn",
+		"num": 36505,
+		"gen": 9,
+		"desc": "Damaging dance moves have 1.2x power. The first one to damage a foe each turn restores 1/8 max HP.",
+		"shortDesc": "Dance attacks gain 20% power. Damaging a foe with one heals 1/8 HP once a turn.",
+		"rating": 3.5,
+		"flags": {},
 		"isNonstandard": null,
 	},
 	"dancer": {
@@ -136301,6 +136723,16 @@ Object.assign(CUSTOM_ABILITY_UPDATES, {
 		"flags": {},
 		"isNonstandard": null,
 	},
+	"distortionlord": {
+		"name": "Distortion Lord",
+		"num": 36526,
+		"gen": 9,
+		"desc": "Infiltrator. The first Shadow Force each entry strikes immediately.",
+		"shortDesc": "Infiltrator. The first Shadow Force each entry strikes immediately.",
+		"rating": 3.5,
+		"flags": {},
+		"isNonstandard": null,
+	},
 	"divefisher": {
 		"name": "Dive Fisher",
 		"num": 11505,
@@ -136317,8 +136749,8 @@ Object.assign(CUSTOM_ABILITY_UPDATES, {
 		"name": "Divine Favor",
 		"num": 33992,
 		"gen": 9,
-		"desc": "Inner Focus. Slices gain 20% power and ignore defensive boosts. Take 25% less from the first super-effective attack and heal 1/4 HP the first time damage drops you below half HP each entry. Each earns a blessing, as does the first slice to hit a boosted foe each entry. Switching keeps blessings. At three, the next slice that damages a foe gets 50% instead, bypasses screens, clears positive stages and heals 1/4 HP once per battle. Immutable and Divine Favor bypass each other’s personal damage guards. In FFAs, the second and third opposing players deal 50% and 70% less damage that turn.",
-		"shortDesc": "Inner Focus. Stronger slices ignore defensive boosts. Three blessings ready Heaven’s Verdict.",
+		"desc": "Inner Focus. Take 10% less attack damage while all stat stages are zero. Start with 1 blessing once per battle. Switching keeps progress. Slices gain 20% power, ignore defensive boosts and earn 1 blessing per foe hit, or 2 if boosted. On entry and after each Verdict, take 25% less from the next super-effective attack. Once per entry, heal 1/4 HP when damage drops you below half HP. Each protection earns 1 blessing. At 3, the next slice to damage a foe spends all blessings. It gains 50% power instead, bypasses screens, clears foes’ boosts and heals 1/4 HP once. Rebuild with later attacks. Immutable and Divine Favor bypass each other’s personal damage guards. In FFAs, the second and third opposing players deal 50% and 70% less damage that turn.",
+		"shortDesc": "Start with 1 blessing. Slices earn 1 blessing per foe, 2 if boosted. Spend 3 for Heaven’s Verdict.",
 		"rating": 4,
 		"flags": {
 			"breakable": 1,
@@ -136520,6 +136952,16 @@ Object.assign(CUSTOM_ABILITY_UPDATES, {
 		"desc": "Once per entry, damaging a sleeping foe restores 1/8 max HP.",
 		"shortDesc": "Once per entry, damaging a sleeping foe restores 1/8 max HP.",
 		"rating": 2,
+		"flags": {},
+		"isNonstandard": null,
+	},
+	"dreamstride": {
+		"name": "Dreamstride",
+		"num": 36514,
+		"gen": 9,
+		"desc": "The first Psychic or Fairy hit each entry sets Mist for three turns.",
+		"shortDesc": "The first Psychic or Fairy hit each entry sets Mist for three turns.",
+		"rating": 3.5,
 		"flags": {},
 		"isNonstandard": null,
 	},
@@ -136788,8 +137230,8 @@ Object.assign(CUSTOM_ABILITY_UPDATES, {
 		"name": "Eclipse Mirror",
 		"num": 36250,
 		"gen": 9,
-		"desc": "Magic Bounce reflects eligible status moves and hazards. Each reflection clears your negative Defense and Sp. Def stages. Mega Umbreon upgrades Baddy Bad to Midnight Reflection.",
-		"shortDesc": "Magic Bounce. Reflecting a move clears your Defense and Sp. Def drops.",
+		"desc": "Magic Bounce reflects eligible status moves and hazards. Each reflection clears your negative Defense and Sp. Def stages. The first reflection each turn restores 1/8 HP. Mega Umbreon upgrades Baddy Bad to Midnight Reflection.",
+		"shortDesc": "Magic Bounce. Reflect to clear defensive drops and heal 1/8 HP once a turn.",
 		"rating": 4,
 		"flags": {
 			"breakable": 1,
@@ -136815,6 +137257,16 @@ Object.assign(CUSTOM_ABILITY_UPDATES, {
 		"desc": "Damaging hits have separate 10% chances to inflict sleep, paralysis or poison on the attacker; powder immunity blocks this. If Sleep Clause blocks sleep, a further roll can inflict paralysis or poison instead.",
 		"shortDesc": "Damaging attackers may sleep, be paralyzed or poisoned.",
 		"rating": 2,
+		"flags": {},
+		"isNonstandard": null,
+	},
+	"egobreaker": {
+		"name": "Ego Breaker",
+		"num": 36502,
+		"gen": 9,
+		"desc": "Opposing Ultra Ego cannot raise Attack or Sp. Atk. Take 20% less attack damage from foes with Ultra Ego or raised Attack or Sp. Atk. Fairy and Ground hits clear the foe’s positive Attack and Sp. Atk stages.",
+		"shortDesc": "Stops Ultra Ego boosts. Fairy/Ground hits clear Attack and Sp. Atk boosts.",
+		"rating": 4,
 		"flags": {},
 		"isNonstandard": null,
 	},
@@ -136967,6 +137419,16 @@ Object.assign(CUSTOM_ABILITY_UPDATES, {
 		"desc": "When it has more than 1/2 its max HP and takes damage bringing it to 1/2 or less of its max HP, it immediately switches out to a chosen ally. This effect applies after all hits from a multi-hit move. This effect is prevented if the move had a secondary effect removed by the Sheer Force Ability. This effect applies to both direct and indirect damage, except Curse and Substitute on use, Belly Drum, Pain Split, and confusion damage.",
 		"shortDesc": "It switches out when it reaches 1/2 or less of its max HP.",
 		"rating": 1,
+		"flags": {},
+		"isNonstandard": null,
+	},
+	"emergencyresponse": {
+		"name": "Emergency Response",
+		"num": 36521,
+		"gen": 9,
+		"desc": "Punching moves gain +1 priority at half HP or less.",
+		"shortDesc": "Punching moves gain +1 priority at half HP or less.",
+		"rating": 3.5,
 		"flags": {},
 		"isNonstandard": null,
 	},
@@ -137433,8 +137895,8 @@ Object.assign(CUSTOM_ABILITY_UPDATES, {
 		"name": "Floe Hunter",
 		"num": 10511,
 		"gen": 9,
-		"desc": "Full local Slush Rush doubles Speed in hail or snow and on Icy, Snowy Mountain and Cold Eclipse fields. Physical Ice attacks ignore only the Water type’s Ice resistance; the target’s other defensive types still apply.",
-		"shortDesc": "Slush Rush; physical Ice attacks ignore Water’s Ice resistance.",
+		"desc": "Full local Slush Rush doubles Speed in hail or snow and on Icy, Snowy Mountain and Cold Eclipse fields. Physical Ice attacks ignore only the Water type’s Ice resistance; the target’s other defensive types still apply. The first such attack to damage any foe while injured restores 1/6 max HP once per entry.",
+		"shortDesc": "Slush Rush. Physical Ice hits ignore Water resistance and heal 1/6 HP once per entry.",
 		"rating": 3,
 		"flags": {},
 		"isNonstandard": null,
@@ -137516,6 +137978,16 @@ Object.assign(CUSTOM_ABILITY_UPDATES, {
 		},
 		"isNonstandard": null,
 	},
+	"forestmimic": {
+		"name": "Forest Mimic",
+		"num": 36515,
+		"gen": 9,
+		"desc": "Grass moves heal 1/4 HP instead of hitting. Grass attacks gain STAB.",
+		"shortDesc": "Grass moves heal 1/4 HP instead of hitting. Grass attacks gain STAB.",
+		"rating": 3.5,
+		"flags": {},
+		"isNonstandard": null,
+	},
 	"forestsurge": {
 		"name": "Forest Surge",
 		"num": 10026,
@@ -137542,6 +138014,16 @@ Object.assign(CUSTOM_ABILITY_UPDATES, {
 		"gen": 9,
 		"desc": "Attack is 1.5x while statused, and burn does not weaken physical attacks. Once per switch-in, the first damaging move it takes from a foe while statused raises its Defense by one stage.",
 		"shortDesc": "First opposing HP hit while statused each entry gives +1 Defense.",
+		"rating": 4,
+		"flags": {},
+		"isNonstandard": null,
+	},
+	"forgeheart": {
+		"name": "Forge Heart",
+		"num": 36504,
+		"gen": 9,
+		"desc": "The first punch each turn to damage an opponent restores 1/12 max HP and clears negative Attack stages. Multi-hit punches trigger it once.",
+		"shortDesc": "Once a turn, landing a punch on a foe heals 1/12 HP and clears Attack drops.",
 		"rating": 4,
 		"flags": {},
 		"isNonstandard": null,
@@ -137579,8 +138061,8 @@ Object.assign(CUSTOM_ABILITY_UPDATES, {
 		"name": "Fortunate Wing",
 		"num": 10460,
 		"gen": 9,
-		"desc": "Super Luck raises critical-hit rate. Active allies gain Serene Grace. Foes use the lower of two damage rolls against the holder. Once per entry, a critical hit damaging a foe grants at least five turns of Safeguard and cures active allies’ confusion.",
-		"shortDesc": "Allies gain Serene Grace. Foes roll damage twice, using the lower roll. First crit sets Safeguard.",
+		"desc": "Super Luck. Active allies gain Serene Grace. The first eligible team attack each turn gets +10 accuracy and the better of two rolls. Incoming attacks use the lower roll. The first crit each entry grants 5 turns of Safeguard and cures team confusion.",
+		"shortDesc": "Allies gain Serene Grace. First team attack per turn gets +10 accuracy and the better roll.",
 		"rating": 1.5,
 		"flags": {},
 		"isNonstandard": null,
@@ -137611,8 +138093,8 @@ Object.assign(CUSTOM_ABILITY_UPDATES, {
 		"name": "Fourthhold Guard",
 		"num": 12084,
 		"gen": 9,
-		"desc": "Cannot be critically hit. The first opposing attack to damage its HP each turn deals 25% less damage across all hits. Switching or changing abilities does not refresh this protection.",
-		"shortDesc": "Critical-hit immunity. First foe attack each turn deals 25% less damage.",
+		"desc": "Prevents flinching and Intimidate. The first opposing attack to damage its HP each turn deals 25% less damage across all hits. Switching or changing abilities does not refresh this protection.",
+		"shortDesc": "Inner Focus. First foe attack each turn deals 25% less damage.",
 		"rating": 4,
 		"flags": {
 			"breakable": 1,
@@ -137917,12 +138399,22 @@ Object.assign(CUSTOM_ABILITY_UPDATES, {
 		"flags": {},
 		"isNonstandard": null,
 	},
+	"gardengrace": {
+		"name": "Garden Grace",
+		"num": 36520,
+		"gen": 9,
+		"desc": "Flower Veil. The first Fairy hit each entry heals you and active allies by 1/8 HP.",
+		"shortDesc": "Flower Veil. The first Fairy hit each entry heals you and active allies by 1/8 HP.",
+		"rating": 3.5,
+		"flags": {},
+		"isNonstandard": null,
+	},
 	"garlandgift": {
 		"name": "Garland Gift",
 		"num": 11305,
 		"gen": 9,
-		"desc": "Flower Veil, including its field effects. Once per entry, successful Floral Healing also clears the recipient's confusion and negative accuracy stages. Positive accuracy remains; failed healing does not spend the use.",
-		"shortDesc": "First successful Floral Healing each entry clears recipient confusion and negative accuracy.",
+		"desc": "Flower Veil. First Floral Healing each entry clears status, confusion and stat drops.",
+		"shortDesc": "Flower Veil. First Floral Healing each entry clears status, confusion and stat drops.",
 		"rating": 4,
 		"flags": {
 			"breakable": 1,
@@ -138047,6 +138539,16 @@ Object.assign(CUSTOM_ABILITY_UPDATES, {
 		"flags": {
 			"breakable": 1,
 		},
+		"isNonstandard": null,
+	},
+	"glacialplow": {
+		"name": "Glacial Plow",
+		"num": 36614,
+		"gen": 9,
+		"desc": "Scrappy. Removes one layer of Spikes from your side on entry.",
+		"shortDesc": "Scrappy. Removes one layer of Spikes from your side on entry.",
+		"rating": 3,
+		"flags": {},
 		"isNonstandard": null,
 	},
 	"glacialprime": {
@@ -138293,8 +138795,8 @@ Object.assign(CUSTOM_ABILITY_UPDATES, {
 		"name": "Grit and Glory",
 		"num": 12083,
 		"gen": 9,
-		"desc": "Attack is 1.5x while statused; burn does not weaken physical attacks. Knocking out an opponent with an attack restores 1/8 max HP.",
-		"shortDesc": "Guts. Attack KOs against foes restore 1/8 max HP.",
+		"desc": "Attack is 1.5x while statused; burn does not weaken physical attacks. Burn and poison damage are halved. Knocking out an opponent with an attack restores 1/8 max HP.",
+		"shortDesc": "Guts. Halves burn and poison damage. Attack KOs restore 1/8 HP.",
 		"rating": 3.5,
 		"flags": {},
 		"isNonstandard": null,
@@ -138367,8 +138869,8 @@ Object.assign(CUSTOM_ABILITY_UPDATES, {
 		"name": "Guiding Gallop",
 		"num": 11290,
 		"gen": 9,
-		"desc": "Pastel Veil, including poison prevention/cures for itself and allies, opposing Poison-move Attack/Sp. Atk drops and field effects. A successful status move directly targeting another ally also clears that ally's negative Speed stages, preserving positive Speed. Self-targeting and side-wide or field moves do not trigger it.",
-		"shortDesc": "Successful status moves directly targeting an ally clear that ally's negative Speed.",
+		"desc": "Pastel Veil + Inner Focus. Targeting an ally with a status move clears its Speed drops.",
+		"shortDesc": "Pastel Veil + Inner Focus. Targeting an ally with a status move clears its Speed drops.",
 		"rating": 4,
 		"flags": {
 			"breakable": 1,
@@ -138403,8 +138905,8 @@ Object.assign(CUSTOM_ABILITY_UPDATES, {
 		"name": "Gulp Missile",
 		"num": 241,
 		"gen": 8,
-		"desc": "If it is a Cramorant, it changes forme when it hits a target with Surf or uses the first turn of Dive successfully. It becomes Gulping Form with an Arrokuda in its mouth if it has more than 1/2 of its max HP remaining, or Gorging Form with a Pikachu in its mouth if it has 1/2 or less of its max HP remaining. If Cramorant gets hit in Gulping or Gorging Form, it spits the Arrokuda or Pikachu at its attacker, even if it has no HP remaining. The projectile deals damage equal to 1/4 of the target's max HP, rounded down; this damage is blocked by the Magic Guard Ability but not by a substitute. An Arrokuda also lowers the target's Defense by 1 stage, and a Pikachu paralyzes the target. Cramorant will return to normal if it spits out a projectile, switches out, or Dynamaxes. Species passive on all three Cramorant forms, replacing Gluttony; works independently of the selected ability and preserves it through loading and discharge. Water Surface/Underwater force Gulping on entry or terrain change; Electric/Factory/Short-Circuit make Surf load Gorging. Underwater projectile damage is quarter target max HP multiplied by ordinary Water effectiveness (zero if Water-immune); other fields keep the ordinary quarter-HP projectile.",
-		"shortDesc": "Surf/Dive loads a counterattack: 1/4 attacker HP plus -1 Defense or paralysis. Field variants.",
+		"desc": "Surf or Dive loads a projectile. When hit, fire it for 1/4 of the attacker’s max HP. Survive to heal 1/8 max HP once per turn. Arrokuda lowers Defense by one stage. At half HP or less, load Pikachu instead to paralyze. Water Surface and Underwater load Arrokuda on entry. Electric, Factory and Short-Circuit make Surf load Pikachu. Underwater applies Water effectiveness to damage.",
+		"shortDesc": "Surf/Dive loads a counterattack. Firing heals 1/8 HP once a turn and damages the attacker.",
 		"rating": 2.5,
 		"flags": {
 			"cantsuppress": 1,
@@ -138430,6 +138932,18 @@ Object.assign(CUSTOM_ABILITY_UPDATES, {
 		"shortDesc": "On switch-in, summons Electric Terrain. During Electric Terrain, Sp. Atk is 1.3333x.",
 		"rating": 4.5,
 		"flags": {},
+		"isNonstandard": null,
+	},
+	"hallowedheart": {
+		"name": "Hallowed Heart",
+		"num": 36542,
+		"gen": 9,
+		"desc": "Remember the last type that damaged you. The next matching attack is resisted or blocked if already resisted, then forgotten. On a direct KO, gain +1 in the stat dropped furthest on the foe or gain a bonus from its status, once per move. Toxic gives both defenses, burn/confusion Attack, curse Sp. Atk, paralysis/freeze Speed. Steel Beam becomes Null Burst.",
+		"shortDesc": "Resist the next repeat type, or block it if resisted. Harvest a boost on KO.",
+		"rating": 3.5,
+		"flags": {
+			"breakable": 1,
+		},
 		"isNonstandard": null,
 	},
 	"hardyskin": {
@@ -138774,6 +139288,16 @@ Object.assign(CUSTOM_ABILITY_UPDATES, {
 		},
 		"isNonstandard": null,
 	},
+	"hoardinstinct": {
+		"name": "Hoard Instinct",
+		"num": 36623,
+		"gen": 9,
+		"desc": "Gluttony lets Berries that normally trigger at 25% HP activate at 50%. Ripen doubles their effects.",
+		"shortDesc": "Gluttony + Ripen. Pinch Berries activate at half HP and Berry effects double.",
+		"rating": 4,
+		"flags": {},
+		"isNonstandard": null,
+	},
 	"holdtheline": {
 		"name": "Hold the Line",
 		"num": -4502,
@@ -138790,8 +139314,8 @@ Object.assign(CUSTOM_ABILITY_UPDATES, {
 		"name": "Hollow Hero",
 		"num": 34209,
 		"gen": 9,
-		"desc": "Inner Focus. Strike back once per entry to clear offensive drops and earn 1 Revision. Each fallen member grants one +1 priority attack. Perfect Outcome raises your higher offense. Hollow Paradise • 3 blocks drops and cuts damage 10%. At 5, +25% through screens and defense boosts. Active members heal ¼ and clear drops. Next enemy attack on a member costs +1 PP once.",
-		"shortDesc": "Inner Focus. Strike back to clear offensive drops. Fallen Hollow Paradise allies grant priority.",
+		"desc": "Inner Focus. At neutral stages, take 10% less except vs Immutable. Endure once above 1 HP. After a hit, counter at +30% and clear attack drops for 1 Revision. Each fallen member gives one +1 priority counter. Hollow Paradise at 3 stops drops and cuts 10%. At 5, +25% through screens and defense boosts, boost best offense, heal 25%, clear drops and tax the next enemy hit 1 PP.",
+		"shortDesc": "Inner Focus. Survive a KO once and hit back at +30%. Fallen Hollow Paradise allies give priority.",
 		"rating": 4,
 		"flags": {
 			"breakable": 1,
@@ -138802,9 +139326,19 @@ Object.assign(CUSTOM_ABILITY_UPDATES, {
 		"name": "Holy Cow",
 		"num": 11226,
 		"gen": 9,
-		"desc": "Thick Fat. Gain one charge per foe damaged per attack. Switching keeps charges. At two, the next damaging hit sets Holy Field for five turns. Cannot charge during Holy or replace protected fields. Once per entry, Milk Drink cures status if it restores HP.",
-		"shortDesc": "Thick Fat. Two charges let the next hit set Holy. Milk Drink can cure status.",
+		"desc": "Aroma Veil. Gain one charge per foe damaged per attack. Switching keeps charges. At two, the next damaging hit sets Holy Field for five turns. Cannot charge during Holy or replace protected fields. Once per entry, Milk Drink cures its recipient's status if it restores HP.",
+		"shortDesc": "Aroma Veil. Two charges let the next hit set Holy. Milk Drink can cure status.",
 		"rating": 3,
+		"flags": {},
+		"isNonstandard": null,
+	},
+	"homestretch": {
+		"name": "Home Stretch",
+		"num": 36513,
+		"gen": 9,
+		"desc": "After a damaging Fire hit, clear Speed drops and gain +1 Speed once per entry.",
+		"shortDesc": "After a damaging Fire hit, clear Speed drops and gain +1 Speed once per entry.",
+		"rating": 3.5,
 		"flags": {},
 		"isNonstandard": null,
 	},
@@ -139132,8 +139666,8 @@ Object.assign(CUSTOM_ABILITY_UPDATES, {
 		"name": "Immutable",
 		"num": 33991,
 		"gen": 9,
-		"desc": "Clear Body blocks stat drops from other Pokémon. Attacks ignore positive Defense and Sp. Def stages. Takes 25% less attack damage while all seven stat stages are at zero. Even self-inflicted drops disable this protection until all stages return to zero. Divine Favor and Immutable bypass each other’s personal damage guards. In FFAs, the second and third opposing players deal 50% and 70% less damage that turn.",
-		"shortDesc": "Clear Body. Ignores Defense and Sp. Def boosts. Takes 25% less attack damage at neutral stages.",
+		"desc": "Clear Body. Attacks ignore Defense and Sp. Def boosts. While all seven stat stages are zero, take 25% less attack damage and block critical hits and forced switches. Any stat change, even a self-inflicted drop, disables these protections until all stages return to zero. Divine Favor and Hollow Hero bypass the damage reduction and vice versa. In FFAs, the second and third opposing players deal 50% and 70% less damage that turn.",
+		"shortDesc": "Clear Body. At neutral stages, take 25% less damage and block critical hits and forced switches.",
 		"rating": 4,
 		"flags": {
 			"breakable": 1,
@@ -139327,8 +139861,8 @@ Object.assign(CUSTOM_ABILITY_UPDATES, {
 		"name": "Iron Clamp",
 		"num": 11531,
 		"gen": 9,
-		"desc": "Full local Battle Armor. After an opposing contact move damages its HP, lowers the attacker’s Speed by 1 once after the whole move. Normal stat-drop protections apply.",
-		"shortDesc": "Battle Armor; opposing contact HP damage lowers attacker Speed once per move.",
+		"desc": "Battle Armor. Galarian Stunfisk turns Snap Trap into Steel Maw (85 BP Steel, binds for 4-5 turns). After an opposing contact move damages its HP, lowers the attacker’s Speed by 1 once after the whole move. Normal stat-drop protections apply.",
+		"shortDesc": "Battle Armor. Contact attackers lose Speed. Snap Trap becomes Steel Maw.",
 		"rating": 4,
 		"flags": {
 			"breakable": 1,
@@ -139405,7 +139939,7 @@ Object.assign(CUSTOM_ABILITY_UPDATES, {
 		"name": "Iron Vise",
 		"num": 10283,
 		"gen": 9,
-		"desc": "Contact moves gain 30%. The first opposing hit per entry deals 25% less and lowers Attack by 1. Blocks critical hits. Takes 20% less attack damage while charging or ready. Gain one charge per foe damaged per move. At two, Flash Cannon becomes Perfect Sphere and heals 1/8 max HP on hit. After firing, damage reduction and charging pause through the next turn. Switching keeps charges.",
+		"desc": "Contact moves gain 30%. The first opposing hit per entry deals 25% less and lowers Attack by 1. Blocks critical hits. Takes 20% less attack damage while charging or ready. Gain one charge per foe damaged per move and one for surviving an opposing attack each turn. At two, Flash Cannon becomes Perfect Sphere and heals 1/4 HP on hit. After firing, damage reduction and charging pause through the next turn. Switching keeps charges.",
 		"shortDesc": "Tough Claws + Decoy Pincers + Perfect Construction.",
 		"rating": 4.5,
 		"flags": {},
@@ -139419,6 +139953,18 @@ Object.assign(CUSTOM_ABILITY_UPDATES, {
 		"shortDesc": "Prism Armor + Whiplash. Iron Pressure anchors Steelix and heals on release.",
 		"rating": 4.5,
 		"flags": {},
+		"isNonstandard": null,
+	},
+	"islandchorus": {
+		"name": "Island Chorus",
+		"num": 36602,
+		"gen": 9,
+		"desc": "Telepathy. In your Tapu’s terrain or Aura, active teammates and you heal 1/16 HP each turn.",
+		"shortDesc": "Telepathy. In your Tapu’s terrain or Aura, active teammates and you heal 1/16 HP each turn.",
+		"rating": 0,
+		"flags": {
+			"breakable": 1,
+		},
 		"isNonstandard": null,
 	},
 	"islandcurrent": {
@@ -139437,8 +139983,8 @@ Object.assign(CUSTOM_ABILITY_UPDATES, {
 		"name": "Island Watch",
 		"num": 33529,
 		"gen": 9,
-		"desc": "Once per entry, another teammate recovering from a major status heals the holder by 1/16 max HP.",
-		"shortDesc": "Once per entry, another teammate recovering from a major status heals the holder by 1/16 max HP.",
+		"desc": "Starts the full matching terrain for 5 turns, or 8 with Amplifield Rock. Field locks still apply. The first ally cured each entry heals the holder by 1/16 HP.",
+		"shortDesc": "Starts the Tapu’s full terrain instead of an Aura. An ally’s status cure heals 1/16 once.",
 		"rating": 2,
 		"flags": {},
 		"isNonstandard": null,
@@ -139525,6 +140071,18 @@ Object.assign(CUSTOM_ABILITY_UPDATES, {
 		"shortDesc": "Striker + Limber.",
 		"rating": 4,
 		"flags": {},
+		"isNonstandard": null,
+	},
+	"kilnshell": {
+		"name": "Kiln Shell",
+		"num": 36621,
+		"gen": 9,
+		"desc": "Heatproof halves Fire damage and burn damage. Each Fire hit survived from a foe grants +1 Attack and Sp. Atk.",
+		"shortDesc": "Heatproof. Surviving a Fire attack from a foe raises Attack and Sp. Atk by one.",
+		"rating": 4,
+		"flags": {
+			"breakable": 1,
+		},
 		"isNonstandard": null,
 	},
 	"kindledfury": {
@@ -139641,8 +140199,8 @@ Object.assign(CUSTOM_ABILITY_UPDATES, {
 		"name": "Last Colour",
 		"num": 34405,
 		"gen": 9,
-		"desc": "Fairy Wind becomes Severing Gale. Damaging winds bypass screens and Substitute. After an ally faints, the next wind hit gains 30% power. This does not stack. With a living King, heal 1/16 HP each turn. Once per turn, a wind hit on a marked foe lowers its higher offense by 1. When the last King falls, that wind hit also ignores defensive boosts and gains 10% power per remaining Loyalty. When the King falls, one Last Colour user heals ¼ and gains +1 to its higher offense. Purge lowers both enemy offenses by 1.",
-		"shortDesc": "Wind attacks pierce screens and Substitute. After an ally falls, the next gains 30% power.",
+		"desc": "Clear Body. Fairy Wind becomes Severing Gale. Damaging winds bypass screens and Substitute. After an ally faints, the next wind hit gains 30% power. This does not stack. With a living King, heal 1/16 HP each turn. Once per turn, a wind hit on a marked foe lowers its higher offense by 1. When the last King falls, that wind hit also ignores defensive boosts and gains 10% power per remaining Loyalty. When the King falls, one Last Colour user heals ¼ and gains +1 to its higher offense. Purge lowers both enemy offenses by 1.",
+		"shortDesc": "Clear Body. Wind attacks pierce screens and Substitute. After an ally falls, the next gets +30%.",
 		"rating": 4,
 		"flags": {},
 		"isNonstandard": null,
@@ -139696,6 +140254,16 @@ Object.assign(CUSTOM_ABILITY_UPDATES, {
 		"desc": "Fire moves gain 20% power.",
 		"shortDesc": "Fire moves gain 20% power.",
 		"rating": 3,
+		"flags": {},
+		"isNonstandard": null,
+	},
+	"lavareservoir": {
+		"name": "Lava Reservoir",
+		"num": 36518,
+		"gen": 9,
+		"desc": "Halves Water damage. Surviving a Water attack raises Sp. Atk once per turn.",
+		"shortDesc": "Halves Water damage. Surviving a Water attack raises Sp. Atk once per turn.",
+		"rating": 3.5,
 		"flags": {},
 		"isNonstandard": null,
 	},
@@ -140416,8 +140984,8 @@ Object.assign(CUSTOM_ABILITY_UPDATES, {
 		"name": "Memory Feast",
 		"num": 33998,
 		"gen": 9,
-		"desc": "Once per entry, after damaging a foe, disable its last move for two turns and heal 1/5 max HP. Only a successful Disable spends the effect. Spread attacks affect one eligible foe. Dream Eater also works on awake targets with a disabled move. On Psychic or Haunted, it takes one positive stage.",
-		"shortDesc": "Once per entry, disable the foe’s last move and heal 1/5 HP. Dream Eater hits disabled foes.",
+		"desc": "Gluttony. Once per entry, after damaging a foe, disable its last move for two turns and heal 1/4 max HP. Only a successful Disable spends the effect. Spread attacks affect one eligible foe. Dream Eater also works on awake targets with a disabled move. On Psychic or Haunted, it takes one positive stage.",
+		"shortDesc": "Gluttony. Once per entry, disable a move and heal 1/4 HP. Dream Eater hits disabled foes.",
 		"rating": 3.5,
 		"flags": {},
 		"isNonstandard": null,
@@ -140684,6 +141252,16 @@ Object.assign(CUSTOM_ABILITY_UPDATES, {
 		"flags": {},
 		"isNonstandard": null,
 	},
+	"monkeybusiness": {
+		"name": "Monkey Business",
+		"num": 36519,
+		"gen": 9,
+		"desc": "If empty-handed, steal on your first same-type Grass, Fire or Water hit each entry.",
+		"shortDesc": "If empty-handed, steal on your first same-type Grass, Fire or Water hit each entry.",
+		"rating": 3.5,
+		"flags": {},
+		"isNonstandard": null,
+	},
 	"moody": {
 		"name": "Moody",
 		"num": 141,
@@ -140691,6 +141269,26 @@ Object.assign(CUSTOM_ABILITY_UPDATES, {
 		"desc": "It has a random stat, other than accuracy or evasiveness, raised by 2 stages and another stat lowered by 1 stage at turn end.",
 		"shortDesc": "Boosts a random stat (except accuracy/evasion) +2 and another stat -1 every turn.",
 		"rating": 5,
+		"flags": {},
+		"isNonstandard": null,
+	},
+	"moomoomagic": {
+		"name": "Moomoo Magic",
+		"num": 36629,
+		"gen": 9,
+		"desc": "Sap Sipper and Scrappy. Milk Drink restores half the maximum HP of the user or a chosen adjacent ally.",
+		"shortDesc": "Sap Sipper + Scrappy. Milk Drink can heal the user or an adjacent ally.",
+		"rating": 4,
+		"flags": {},
+		"isNonstandard": null,
+	},
+	"moonlessnight": {
+		"name": "Moonless Night",
+		"num": 36528,
+		"gen": 9,
+		"desc": "Early Bird. Dark Void has 85% accuracy. Dark Pulse gains 20% power against sleeping foes.",
+		"shortDesc": "Early Bird. Dark Void has 85% accuracy. Dark Pulse gains 20% power against sleeping foes.",
+		"rating": 3.5,
 		"flags": {},
 		"isNonstandard": null,
 	},
@@ -140896,8 +141494,8 @@ Object.assign(CUSTOM_ABILITY_UPDATES, {
 		"name": "Mudflat Dynamo",
 		"num": 11530,
 		"gen": 9,
-		"desc": "Full local Battle Armor, including critical-hit immunity, 20% incoming damage reduction and field callbacks. After surviving an opposing direct HP-damaging move, stores one charge. The next attempted damaging Electric move uses 1.5x power across its whole move and spends the charge, even on a miss, protection or immunity. Electric status moves do not spend it. Charges cannot stack; switching clears them. Allied, recoil, residual and Substitute-only damage do not qualify.",
-		"shortDesc": "Battle Armor; surviving an opposing attack stores one 1.5x Electric attack.",
+		"desc": "Battle Armor. Stunfisk turns Electroweb into Bog Surge (75 BP, 100% accurate, lowers opposing Speed). After surviving an opposing direct HP-damaging move, stores one charge. The next attempted damaging Electric move uses 1.5x power across its whole move and spends the charge, even on a miss, protection or immunity. Electric status moves do not spend it. Charges cannot stack; switching clears them. Allied, recoil, residual and Substitute-only damage do not qualify.",
+		"shortDesc": "Battle Armor. Survive a hit for 1.5x on the next Electric attack. Electroweb becomes Bog Surge.",
 		"rating": 4,
 		"flags": {
 			"breakable": 1,
@@ -140957,8 +141555,8 @@ Object.assign(CUSTOM_ABILITY_UPDATES, {
 		"name": "Mutable Flesh",
 		"num": 34000,
 		"gen": 9,
-		"desc": "Once per entry, after surviving a super-effective enemy attack, cure status and recover 1/4 max HP. Further attacks of that type deal half damage to the user until it switches out. On Corrosive or Wasteland, also clear Defense and Sp. Def drops.",
-		"shortDesc": "Survive a super-effective hit to cure status, heal 1/4 HP and halve later damage of that type.",
+		"desc": "Sticky Hold. The first super-effective enemy attack each entry deals 20% less. Survive it to cure status and recover 1/4 max HP. Further attacks of that type deal half damage to the user until it switches out. On Corrosive or Wasteland, also clear Defense and Sp. Def drops.",
+		"shortDesc": "Sticky Hold. First weakness hit deals 20% less. Survive to heal 1/4, cure status and resist it.",
 		"rating": 4,
 		"flags": {
 			"breakable": 1,
@@ -141112,18 +141710,20 @@ Object.assign(CUSTOM_ABILITY_UPDATES, {
 		"name": "Night Hoard",
 		"num": 10439,
 		"gen": 9,
-		"desc": "Eating a Berry restores an additional 1/8 max HP and primes the next Dark-type biting attack that damages a foe to apply Taunt for 2 turns. Misses and blocked attacks preserve the charge.",
-		"shortDesc": "Eating a Berry heals 1/8 more and charges the next Dark bite to Taunt.",
-		"rating": 4,
-		"flags": {},
+		"desc": "Thick Fat halves Fire and Ice damage and prevents hail damage. Eating a Berry heals an extra 25% of max HP. The next bite to damage a foe Taunts it for two turns. Misses and blocks keep the charge.",
+		"shortDesc": "Berries heal an extra 25% of max HP. The next bite to hit a foe Taunts for two turns.",
+		"rating": 3.5,
+		"flags": {
+			"breakable": 1,
+		},
 		"isNonstandard": null,
 	},
 	"nighthunt": {
 		"name": "Night Hunt",
 		"num": 11101,
 		"gen": 9,
-		"desc": "Biting moves have 1.5x power. On entry, lowers adjacent foes' Attack by 1. Substitute and Intimidate protections still apply. Prevents other Pokemon's accuracy drops and ignores evasion boosts. Reveals opposing Illusions on activation. Mirror Arena entry lowers foes' accuracy by 1. Starlight Arena entry gives +2 Sp. Atk and puts Spotlight on its first adjacent ally. Shared Illusion reveals occur once.",
-		"shortDesc": "Intimidate + Illuminate.",
+		"desc": "Intimidate + Infiltrator + Illuminate. Bites ignore positive defensive stages.",
+		"shortDesc": "Intimidate + Infiltrator + Illuminate. Bites ignore positive defensive stages.",
 		"rating": 4.5,
 		"flags": {
 			"breakable": 1,
@@ -141474,6 +142074,18 @@ Object.assign(CUSTOM_ABILITY_UPDATES, {
 		},
 		"isNonstandard": null,
 	},
+	"palereef": {
+		"name": "Pale Reef",
+		"num": 36635,
+		"gen": 9,
+		"desc": "Water attacks restore 1/4 maximum HP instead of dealing damage. Once per turn, taking contact damage from a foe lowers its Speed by 1.",
+		"shortDesc": "Water Absorb. The first foe to deal contact damage each turn loses 1 Speed stage.",
+		"rating": 4,
+		"flags": {
+			"breakable": 1,
+		},
+		"isNonstandard": null,
+	},
 	"palmmastery": {
 		"name": "Palm Mastery",
 		"num": 10542,
@@ -141586,12 +142198,22 @@ Object.assign(CUSTOM_ABILITY_UPDATES, {
 		},
 		"isNonstandard": null,
 	},
+	"pastureguard": {
+		"name": "Pasture Guard",
+		"num": 36632,
+		"gen": 9,
+		"desc": "The first enemy hit each turn raises Defense by 1 and restores 1/16 HP. Body Press gains same-type attack bonus.",
+		"shortDesc": "Stamina. Body Press gains STAB.",
+		"rating": 4,
+		"flags": {},
+		"isNonstandard": null,
+	},
 	"patchworkheart": {
 		"name": "Patchwork Heart",
 		"num": 34301,
 		"gen": 9,
-		"desc": "Remember attacks that hit you or your active Crimson Scorpion partner. Repeats deal 20% less to you and 10% less to them. Mimic becomes Stolen Identity, copying the latest eligible attack recorded on a faint. Reconstruction hits 25% harder, steals boosts and borrows the target’s ability for three turns. If the last Scorpion falls, inherit Sniper and Long Reach. Bring both. Each faint adds a page and records its last eligible attack. At 2, take 10% less damage. At 3, spend the book on hit and heal ⅛ HP. Recorded moves stay. In doubles, follow up on the same foe for +1 crit stage. New World keeps two attacks, adds a bonus first page and refunds one on first use.",
-		"shortDesc": "Repeated attacks deal 20% less. Mimic copies a fallen Pokémon’s attack.",
+		"desc": "Oblivious. Remember attacks that hit you or your active Crimson Scorpion partner. Repeats deal 20% less to you and 10% less to them. Mimic becomes Stolen Identity, copying the latest eligible attack recorded on a faint. Reconstruction hits 25% harder, steals boosts and borrows the target’s ability for three turns. If the last Scorpion falls, inherit Sniper and Long Reach. Bring both. Each faint adds a page and records its last eligible attack. At 2, take 10% less damage. At 3, spend the book on hit and heal ⅛ HP. Recorded moves stay. In doubles, follow up on the same foe for +1 crit stage. New World keeps two attacks, adds a bonus first page and refunds one on first use.",
+		"shortDesc": "Oblivious. Repeated attacks deal 20% less. Mimic copies a fallen Pokémon’s attack.",
 		"rating": 4,
 		"flags": {},
 		"isNonstandard": null,
@@ -141664,8 +142286,8 @@ Object.assign(CUSTOM_ABILITY_UPDATES, {
 		"name": "Pendulum Swing",
 		"num": 10256,
 		"gen": 9,
-		"desc": "Prevents and cures sleep, blocks Yawn, and gives Dark and Ghost attacks 1.3x power. Its damaging moves cannot miss.",
-		"shortDesc": "Insomnia; its damaging moves cannot miss.",
+		"desc": "Insomnia. Attacks cannot miss and deal 25% more damage to sleeping or Disabled foes.",
+		"shortDesc": "Insomnia. Attacks cannot miss and deal 25% more damage to sleeping or Disabled foes.",
 		"rating": 4.5,
 		"flags": {},
 		"isNonstandard": null,
@@ -141696,8 +142318,8 @@ Object.assign(CUSTOM_ABILITY_UPDATES, {
 		"name": "Perfect Construction",
 		"num": 34202,
 		"gen": 9,
-		"desc": "Blocks critical hits. Takes 20% less attack damage while charging or ready. Gain one charge per foe damaged per move. At two, Flash Cannon becomes Perfect Sphere and heals 1/8 max HP on hit. After firing, damage reduction and charging pause through the next turn. Switching keeps charges.",
-		"shortDesc": "Battle Armor. Takes 20% less damage until firing Perfect Sphere. A hit restores 1/8 HP.",
+		"desc": "Blocks critical hits. Takes 20% less attack damage while charging or ready. Gain one charge per foe damaged per move and one for surviving an opposing attack each turn. At two, Flash Cannon becomes Perfect Sphere and heals 1/4 HP on hit. After firing, damage reduction and charging pause through the next turn. Switching keeps charges.",
+		"shortDesc": "Deal or take hits to charge Perfect Sphere. A hit heals 1/4 HP.",
 		"rating": 4,
 		"flags": {
 			"breakable": 1,
@@ -141755,8 +142377,8 @@ Object.assign(CUSTOM_ABILITY_UPDATES, {
 		"name": "Perfect Form",
 		"num": 12085,
 		"gen": 9,
-		"desc": "Punching attacks gain 40% power and ignore the target’s positive Defense stages. Accuracy checks still apply. Kiai Pressure: Fighting or punching attacks build once per foe damaged per move. Switching banks progress. The first heals 1/16 HP. After two charges the next qualifying hit releases the effect. Gain Laser Focus for the next attack and heal 1/8 HP. Signature move: Fourfold Chi.",
-		"shortDesc": "Punches gain 40% power and bypass Defense boosts. Kiai heals 1/8 HP and grants Laser Focus.",
+		"desc": "Punching attacks gain 40% power and ignore the target’s positive Defense stages. G-Max Chi Strike gains 20% instead of 40%. Kiai Pressure: Fighting or punching attacks build once per foe damaged per move. Switching banks progress. The first heals 1/16 HP and clears Attack drops. After two charges the next qualifying hit releases the effect. The hit is a guaranteed critical hit and heals 1/8 HP. Signature move: Fourfold Chi.",
+		"shortDesc": "Punches bypass Defense boosts. Kiai makes the next qualifying hit crit and heal 1/8 HP.",
 		"rating": 3,
 		"flags": {},
 		"isNonstandard": null,
@@ -141855,8 +142477,8 @@ Object.assign(CUSTOM_ABILITY_UPDATES, {
 		"name": "Phalanx Form",
 		"num": 10284,
 		"gen": 9,
-		"desc": "Eligible single-target attacks hit three times. In singles and doubles, native variable multi-hit moves use their maximum hit count, keeping native per-hit accuracy and damage. Remaining native hits can continue into another living opposing active Pokemon after a KO at 70% damage. Excludes non-FFA spread, charge, delayed, Z/Max and extra-hit-barred moves. Follow-ups deal 30% damage, retargeting another living opposing active Pokemon after a KO. In FFA, single-target moves hit all foes at 1.3x power; spread moves hit all foes three times with 30% follow-ups. Full-power spread stays full power. Moves have 1.2x power on Dragon's Den. Allies take 25% less attack damage; this does not protect the holder. Cannot be trapped. Formation Pressure: Fighting or Steel attacks build once per foe damaged per move. Switching banks progress. The first heals 1/16 HP. After two charges the next qualifying hit releases the effect. Set Reflect for 3 turns and clear the user’s Defense and Sp. Def drops. Divine Favor: Inner Focus. Slices gain 20% power and ignore defensive boosts. Take 25% less from the first super-effective attack and heal 1/4 HP the first time damage drops you below half HP each entry. Each earns a blessing, as does the first slice to hit a boosted foe each entry. Switching keeps blessings. At three, the next slice that damages a foe gets 50% instead, bypasses screens, clears positive stages and heals 1/4 HP once per battle. Immutable and Divine Favor bypass each other’s personal damage guards. In FFAs, the second and third opposing players deal 50% and 70% less damage that turn.",
-		"shortDesc": "Hydra Bond + Friend Guard. Fighting or Steel hits charge a 3-turn Reflect. Includes Divine Favor.",
+		"desc": "Eligible single-target attacks hit three times. In singles and doubles, native variable multi-hit moves use their maximum hit count, keeping native per-hit accuracy and damage. Remaining native hits can continue into another living opposing active Pokemon after a KO at 70% damage. Excludes non-FFA spread, charge, delayed, Z/Max and extra-hit-barred moves. Follow-ups deal 30% damage, retargeting another living opposing active Pokemon after a KO. In FFA, single-target moves hit all foes at 1.3x power; spread moves hit all foes three times with 30% follow-ups. Full-power spread stays full power. Moves have 1.2x power on Dragon's Den. Allies take 25% less attack damage; this does not protect the holder. Cannot be trapped. Formation Pressure: Fighting or Steel attacks build once per foe damaged per move. Switching banks progress. The first heals 1/16 HP. After two charges the next qualifying hit releases the effect. Set Reflect for 3 turns and clear the user’s Defense and Sp. Def drops. Rear Guard reduces the first attack by 30% on a manual switch for an ally at half HP or less. Divine Favor: Inner Focus. Take 10% less attack damage while all stat stages are zero. Start with 1 blessing once per battle. Switching keeps progress. Slices gain 20% power, ignore defensive boosts and earn 1 blessing per foe hit, or 2 if boosted. On entry and after each Verdict, take 25% less from the next super-effective attack. Once per entry, heal 1/4 HP when damage drops you below half HP. Each protection earns 1 blessing. At 3, the next slice to damage a foe spends all blessings. It gains 50% power instead, bypasses screens, clears foes’ boosts and heals 1/4 HP once. Rebuild with later attacks. Immutable and Divine Favor bypass each other’s personal damage guards. In FFAs, the second and third opposing players deal 50% and 70% less damage that turn.",
+		"shortDesc": "Hydra Bond + Friend Guard + Rear Guard. Fighting/Steel hits charge Reflect. Includes Divine Favor.",
 		"rating": 4.5,
 		"flags": {},
 		"isNonstandard": null,
@@ -141938,6 +142560,16 @@ Object.assign(CUSTOM_ABILITY_UPDATES, {
 		"desc": "Galvanize converts eligible Normal moves to Electric. They keep its power bonus when Plasma Eruption changes them to Fire. Fire/Electric attacks have a 50% chance to swap types, avoiding immunity on the first opponent when possible. The final type stays fixed: Electric adds 30% burn; Fire adds 30% paralysis. The holder is immune to both statuses. Outside its airborne phase, Fire and Electric attacks charge the core once per distinct target damaged, including Substitutes. An ally hit by a spread move counts if the same move also hits a foe. Each charging stage restores 1/16 max HP. The first gives +1 to the higher of Attack and Sp. Atk (Sp. Atk on ties). The second gives +1 Speed and readies the core. The next Fire or Electric attack has 1.30× power and restores 1/8 max HP if it damages a foe or its Substitute. A spread move reaching the third hit discharges immediately after damage. Its aftershock deals 30% of the primary foe’s actual HP loss to it and the other foes instead of boosting the initial hit. Discharge healing occurs once. Discharge resets Pressure and its remaining stat boosts. When the core was already ready before the attack, other foes take extra damage equal to 75% of the primary foe’s actual HP loss. All affected foes receive the opposite status if possible. After discharge, flies for two end-of-turn ticks: Ground immunity, +20% Electric power, and no Pressure gain. Iron Ball, Gravity, Smack Down and Ingrain prevent flight. Landing powers up the next Fire attack by 30%. Discharge and landing bonuses are spent even on a miss or block. Switching banks Pressure, but clears stat stages, flight and the landing bonus. Returning restores only the charge count. Losing the ability clears active Pressure. Strongest field bonus only: Fire +15% on Volcanic, Burning, Superheated or Dragon's Den; Electric +15% on Electric Terrain/Aura, Factory or Short Circuit; both +10% on Mountain, Cave, Crystal Cavern, Desert, Ashen Beach or effective sun; both +5% on Haunted, New World, Inverse, Big Top or Fairy Tale.",
 		"shortDesc": "Fire and Electric attacks can swap types. Charge hits heal. Discharge adds damage and flight.",
 		"rating": 5,
+		"flags": {},
+		"isNonstandard": null,
+	},
+	"plunderfang": {
+		"name": "Plunder Fang",
+		"num": 36624,
+		"gen": 9,
+		"desc": "Bites gain 50% power. The first bite each entry that can remove a foe’s item knocks it off. Misses, protected hits and locked items do not spend the effect.",
+		"shortDesc": "Strong Jaw. Once per entry, a bite knocks off a foe’s removable item.",
+		"rating": 4,
 		"flags": {},
 		"isNonstandard": null,
 	},
@@ -142065,8 +142697,8 @@ Object.assign(CUSTOM_ABILITY_UPDATES, {
 		"name": "Power Construct",
 		"num": 211,
 		"gen": 7,
-		"desc": "If it is a Zygarde in its 10% or 50% Forme, it changes to Complete Forme when it has 1/2 or less of its max HP at the end of the turn.",
-		"shortDesc": "If Zygarde 10%/50%, changes to Complete if at 1/2 max HP or less at end of turn.",
+		"desc": "At turn end, 10% Forme becomes 50% Forme at 75% HP or less. At half HP or less, either form goes straight to Complete, clears negative stat stages and resists forced switches. Missing HP stays the same. Only Complete can Mega Evolve with Zygardite.",
+		"shortDesc": "End of turn: 10% becomes 50% at 75% HP. At half HP, either form becomes Complete.",
 		"rating": 5,
 		"flags": {
 			"failroleplay": 1,
@@ -142147,8 +142779,8 @@ Object.assign(CUSTOM_ABILITY_UPDATES, {
 		"name": "Predestined End",
 		"num": 34205,
 		"gen": 9,
-		"desc": "Magician. Take 30% less from a repeated attack once per foe per entry. After that repeat, your next neutral hit on that foe is super effective. Future Sight becomes Written Fate. Fallen Smile • 2 roles share 4 Obsession. Hits and follow-ups build Great Fire (+20% damage for 4 turns).",
-		"shortDesc": "Magician. Take 30% less from a repeated attack once per foe per entry.",
+		"desc": "Magician. Take 40% less from a repeat until you earn a counter. Your next neutral hit on that foe becomes super effective, then tracking restarts. Future Sight becomes Written Fate. Fallen Smile • 2 roles share 4 Obsession. Hits and follow-ups build Great Fire (+20% damage for 4 turns).",
+		"shortDesc": "Magician. Take 40% less from a repeat until you earn a counter.",
 		"rating": 4,
 		"flags": {},
 		"isNonstandard": null,
@@ -142299,7 +142931,7 @@ Object.assign(CUSTOM_ABILITY_UPDATES, {
 		"name": "Prism Scale",
 		"num": 10257,
 		"gen": 9,
-		"desc": "Friend Guard reduces attack damage to allies by 25%. Swift Swim boosts Speed in rain and its supported water fields. Mutable Flesh cures status and heals 1/4 HP after surviving a super-effective hit once per entry, then halves damage from that type until switching.",
+		"desc": "Friend Guard reduces attack damage to allies by 25%. Swift Swim boosts Speed in rain and its supported water fields. Mutable Flesh reduces the first super-effective attack each entry by 20%. Survive it to cure status, heal 1/4 HP and halve damage from that type until switching.",
 		"shortDesc": "Friend Guard + Swift Swim + Mutable Flesh.",
 		"rating": 4,
 		"flags": {
@@ -142315,6 +142947,18 @@ Object.assign(CUSTOM_ABILITY_UPDATES, {
 		"shortDesc": "Water STAB and resistances; Laser Focus on entry or after surviving a hit.",
 		"rating": 4,
 		"flags": {},
+		"isNonstandard": null,
+	},
+	"prismskin": {
+		"name": "Prism Skin",
+		"num": 36626,
+		"gen": 9,
+		"desc": "Sticky Hold protects the item. Attacks gain 25% power if their type differs from the last attack to damage a foe. Status moves and misses do not count. Switching resets the comparison.",
+		"shortDesc": "Sticky Hold. Switching attack types gives 25% more power.",
+		"rating": 4,
+		"flags": {
+			"breakable": 1,
+		},
 		"isNonstandard": null,
 	},
 	"prismwings": {
@@ -142676,6 +143320,16 @@ Object.assign(CUSTOM_ABILITY_UPDATES, {
 		"flags": {},
 		"isNonstandard": null,
 	},
+	"quillguard": {
+		"name": "Quill Guard",
+		"num": 12067,
+		"gen": 9,
+		"desc": "Defense and Sp. Def are 50% higher without stacking with Eviolite. Contact attackers lose 1/8 max HP and have a 30% chance to be poisoned, or 60% on Wasteland. Rough Skin's Thorn Tempered exception and normal contact protections apply.",
+		"shortDesc": "Defense and Sp. Def are 50% higher. Rough Skin + Poison Point.",
+		"rating": 4,
+		"flags": {},
+		"isNonstandard": null,
+	},
 	"quillreservoir": {
 		"name": "Quill Reservoir",
 		"num": 10529,
@@ -142702,8 +143356,8 @@ Object.assign(CUSTOM_ABILITY_UPDATES, {
 		"name": "Radiant Malice",
 		"num": 34203,
 		"gen": 9,
-		"desc": "Mark the first foe damaged. A second attack on it fires a light spear for 1/12 of its max HP and readies Sublight. The next non-Z, non-Max attack gains +1 priority and 30% power, costing 1/8 max HP on hit. Two-turn cooldown. Switching keeps progress. Swift becomes Lightfall.",
-		"shortDesc": "Hit a foe twice to pierce it for 1/12 HP. Your next attack gains +1 priority and 30% power.",
+		"desc": "Infiltrator. Dealing attack damage readies Sublight, even on a KO. Your next non-Z, non-Max attack gains +1 priority and 30% power. On hit, a light spear deals 1/12 max HP to one surviving foe and costs you 1/8 HP once. One turn of cooldown. Switching keeps progress. Swift becomes Lightfall.",
+		"shortDesc": "Infiltrator. Hit a foe to ready Sublight. The next attack gets +1 priority and 30% power.",
 		"rating": 4,
 		"flags": {},
 		"isNonstandard": null,
@@ -142804,6 +143458,21 @@ Object.assign(CUSTOM_ABILITY_UPDATES, {
 		"shortDesc": "Once per entry, successfully setting Tailwind clears own-side entry hazards.",
 		"rating": 3,
 		"flags": {},
+		"isNonstandard": null,
+	},
+	"raincrown": {
+		"name": "Rain Crown",
+		"num": 36610,
+		"gen": 9,
+		"desc": "Damage foes in rain on two different turns to become Manaphy with Heart Current.",
+		"shortDesc": "Damage foes in rain on two different turns to become Manaphy with Heart Current.",
+		"rating": 4,
+		"flags": {
+			"failroleplay": 1,
+			"notrace": 1,
+			"noreceiver": 1,
+			"noentrain": 1,
+		},
 		"isNonstandard": null,
 	},
 	"raindish": {
@@ -142984,6 +143653,48 @@ Object.assign(CUSTOM_ABILITY_UPDATES, {
 		"desc": "Recoil and crash moves, Explosion, Self-Destruct and Misty Explosion have 1.2x power; Struggle is excluded. On Chessboard, all moves gain a further 1.2x power and incoming attacks gain one critical-hit stage.",
 		"shortDesc": "Recoil/crash and explosion moves have 1.2x power.",
 		"rating": 3,
+		"flags": {},
+		"isNonstandard": null,
+	},
+	"redline": {
+		"name": "Redline",
+		"num": 36506,
+		"gen": 9,
+		"desc": "Gain one Speed stage the first time each turn a Steel or Poison attack damages a foe. Spin Out skips its own Speed drop.",
+		"shortDesc": "Steel or Poison hits on foes raise Speed once a turn. Spin Out no longer lowers Speed.",
+		"rating": 4,
+		"flags": {},
+		"isNonstandard": null,
+	},
+	"reefarmor": {
+		"name": "Reef Armor",
+		"num": 36628,
+		"gen": 9,
+		"desc": "Shell Armor prevents critical hits and reduces attack damage by 20%. Surviving a physical hit from a foe raises Defense by 1 once per entry.",
+		"shortDesc": "Shell Armor. The first physical hit survived each entry raises Defense by 1.",
+		"rating": 1,
+		"flags": {
+			"breakable": 1,
+		},
+		"isNonstandard": null,
+	},
+	"reefbreaker": {
+		"name": "Reef Breaker",
+		"num": 36601,
+		"gen": 9,
+		"desc": "Water or Rock hits break opposing screens after damage.",
+		"shortDesc": "Water or Rock hits break opposing screens after damage.",
+		"rating": 3.5,
+		"flags": {},
+		"isNonstandard": null,
+	},
+	"reefguard": {
+		"name": "Reef Guard",
+		"num": 36509,
+		"gen": 9,
+		"desc": "Defense and Sp. Def are 50% higher without stacking with Eviolite. Switching out cures status and restores 1/3 max HP, plus 1/8 if a status was cured. Bewitched Woods cures status at turn end without healing.",
+		"shortDesc": "Natural Recovery + 1.5× Defense and Sp. Def. Does not stack with Eviolite.",
+		"rating": 4.5,
 		"flags": {},
 		"isNonstandard": null,
 	},
@@ -143221,8 +143932,8 @@ Object.assign(CUSTOM_ABILITY_UPDATES, {
 		"name": "Relic Scale",
 		"num": 35615,
 		"gen": 9,
-		"desc": "Water Veil. Takes 40% less super-effective damage at full HP. The first such hit each entry heals 1/8 HP.",
-		"shortDesc": "Water Veil. At full HP, super-effective hits deal 40% less. First such hit per entry heals 1/8 HP.",
+		"desc": "Water Veil. Takes 40% less super-effective damage above half HP. The first weakness hit each entry heals 1/6 HP.",
+		"shortDesc": "Water Veil. Above half HP, super-effective hits deal 40% less. First weakness hit heals 1/6 HP.",
 		"rating": 4,
 		"flags": {
 			"breakable": 1,
@@ -143569,8 +144280,8 @@ Object.assign(CUSTOM_ABILITY_UPDATES, {
 		"name": "Riot Stance",
 		"num": 11306,
 		"gen": 9,
-		"desc": "Defiant. First damaging Obstruct block heals 1/8 HP and readies a priority Dark attack. Once per entry, block a damaging move from a foe to give the next damaging Dark move +1 priority.",
-		"shortDesc": "Defiant. First damaging Obstruct block heals 1/8 HP and readies a priority Dark attack.",
+		"desc": "Defiant. Obstruct heals 1/6 HP and readies a priority Dark or Normal attack. Once a turn, block a damaging move from a foe with Obstruct to heal 1/6 HP and give the next Dark or Normal attack +1 priority. Charges do not stack.",
+		"shortDesc": "Defiant. Obstruct heals 1/6 HP and readies a priority Dark or Normal attack.",
 		"rating": 4,
 		"flags": {},
 		"isNonstandard": null,
@@ -143730,8 +144441,8 @@ Object.assign(CUSTOM_ABILITY_UPDATES, {
 		"name": "Rolling Fortress",
 		"num": 10508,
 		"gen": 9,
-		"desc": "Full Rock Head prevents move recoil except Struggle. Its own damaging moves cannot lower its Defense or Sp. Def. Crash damage and other costs remain.",
-		"shortDesc": "Rock Head; own damaging moves cannot lower Defense or Sp. Def.",
+		"desc": "Rock Head. Blocks self-defense drops. Rollout has 90 BP, full accuracy and no lock-in.",
+		"shortDesc": "Rock Head. Blocks self-defense drops. Rollout has 90 BP, full accuracy and no lock-in.",
 		"rating": 3,
 		"flags": {},
 		"isNonstandard": null,
@@ -143844,7 +144555,7 @@ Object.assign(CUSTOM_ABILITY_UPDATES, {
 		"name": "Royal Scales",
 		"num": 11122,
 		"gen": 9,
-		"desc": "Mutable Flesh: Once per entry, after surviving a super-effective enemy attack, cure status and recover 1/4 max HP. Further attacks of that type deal half damage to the user until it switches out. On Corrosive or Wasteland, also clear Defense and Sp. Def drops. Friend Guard cuts ally damage by 25%. Swift Swim doubles Speed in rain and supported water fields. Dragonize converts eligible Normal moves to Dragon with 1.2x power, or 1.5x in Dragon’s Den and Fairy Tale.",
+		"desc": "Mutable Flesh: Sticky Hold. The first super-effective enemy attack each entry deals 20% less. Survive it to cure status and recover 1/4 max HP. Further attacks of that type deal half damage to the user until it switches out. On Corrosive or Wasteland, also clear Defense and Sp. Def drops. Friend Guard cuts ally damage by 25%. Swift Swim doubles Speed in rain and supported water fields. Dragonize converts eligible Normal moves to Dragon with 1.2x power, or 1.5x in Dragon’s Den and Fairy Tale.",
 		"shortDesc": "Prism Scale + Dragonize. Normal attacks become Dragon and gain 20% power.",
 		"rating": 5,
 		"flags": {
@@ -143945,7 +144656,7 @@ Object.assign(CUSTOM_ABILITY_UPDATES, {
 		"name": "Sacred Edge",
 		"num": 10101,
 		"gen": 9,
-		"desc": "Dual Wield. Sharpness replaces the slicing multiplier while active. Inner Focus. Slices gain 20% power and ignore defensive boosts. Take 25% less from the first super-effective attack and heal 1/4 HP the first time damage drops you below half HP each entry. Each earns a blessing, as does the first slice to hit a boosted foe each entry. Switching keeps blessings. At three, the next slice that damages a foe gets 50% instead, bypasses screens, clears positive stages and heals 1/4 HP once per battle. Immutable and Divine Favor bypass each other’s personal damage guards. In FFAs, the second and third opposing players deal 50% and 70% less damage that turn.",
+		"desc": "Dual Wield. Sharpness replaces the slicing multiplier while active. Inner Focus. Take 10% less attack damage while all stat stages are zero. Start with 1 blessing once per battle. Switching keeps progress. Slices gain 20% power, ignore defensive boosts and earn 1 blessing per foe hit, or 2 if boosted. On entry and after each Verdict, take 25% less from the next super-effective attack. Once per entry, heal 1/4 HP when damage drops you below half HP. Each protection earns 1 blessing. At 3, the next slice to damage a foe spends all blessings. It gains 50% power instead, bypasses screens, clears foes’ boosts and heals 1/4 HP once. Rebuild with later attacks. Immutable and Divine Favor bypass each other’s personal damage guards. In FFAs, the second and third opposing players deal 50% and 70% less damage that turn.",
 		"shortDesc": "Dual Wield + Divine Favor. Sharpness replaces the slicing multiplier.",
 		"rating": 4,
 		"flags": {
@@ -144196,6 +144907,16 @@ Object.assign(CUSTOM_ABILITY_UPDATES, {
 		"flags": {},
 		"isNonstandard": null,
 	},
+	"scrapfighter": {
+		"name": "Scrap Fighter",
+		"num": 36625,
+		"gen": 9,
+		"desc": "Attack rises by 50%, but physical accuracy falls by 20%. Normal and Fighting attacks hit Ghosts. Immune to Intimidate.",
+		"shortDesc": "Hustle + Scrappy. More Attack, lower physical accuracy. Normal and Fighting hit Ghosts.",
+		"rating": 4,
+		"flags": {},
+		"isNonstandard": null,
+	},
 	"scrappy": {
 		"name": "Scrappy",
 		"num": 113,
@@ -144267,6 +144988,16 @@ Object.assign(CUSTOM_ABILITY_UPDATES, {
 		"desc": "Once per turn, after it actually recovers positive HP from draining-move healing, heals its lowest-HP adjacent ally by 1/8 of that ally's max HP. HP, Heal Block, Liquid Ooze and zero healing do not grant the ally reward or spend the turn's use.",
 		"shortDesc": "Actual positive draining-move healing also heals its lowest-HP adjacent ally by 1/8, once per turn.",
 		"rating": 4,
+		"flags": {},
+		"isNonstandard": null,
+	},
+	"secondpour": {
+		"name": "Second Pour",
+		"num": 36599,
+		"gen": 9,
+		"desc": "Switching out cures status. Teatime heals the user and its active allies by 1/4 max HP before all active Pokémon eat their Berries.",
+		"shortDesc": "Natural Cure. Teatime also heals your active side by 25%, even without Berries.",
+		"rating": 3.5,
 		"flags": {},
 		"isNonstandard": null,
 	},
@@ -144364,8 +145095,8 @@ Object.assign(CUSTOM_ABILITY_UPDATES, {
 		"name": "Sevenfold Grip",
 		"num": 10147,
 		"gen": 9,
-		"desc": "Water attacks get STAB. Land a Water, Rock or Fighting attack, then land a different one of those types to heal 1/8 HP. Once per move. Switching clears the remembered type.",
-		"shortDesc": "Water STAB. Alternate Water, Rock or Fighting hits to heal 1/8 HP.",
+		"desc": "Water STAB. Alternate Water, Rock or Fighting hits to heal 1/8 or clear Speed drops at full HP.",
+		"shortDesc": "Water STAB. Alternate Water, Rock or Fighting hits to heal 1/8 or clear Speed drops at full HP.",
 		"rating": 4,
 		"flags": {},
 		"isNonstandard": null,
@@ -144492,8 +145223,8 @@ Object.assign(CUSTOM_ABILITY_UPDATES, {
 		"name": "Shared Anguish",
 		"num": 33999,
 		"gen": 9,
-		"desc": "Once per turn after surviving a direct enemy attack, each foe takes 40% of the HP lost to that attack, capped at 1/8 of that foe’s max HP. In FFA, share half the loss, capped at 1/5 per foe. Multi-hit moves count once. On Haunted, Infernal Eclipse or New World, the attacker also loses 1 PP from that move.",
-		"shortDesc": "Once a turn, share 40% of HP lost with each foe (50% in FFA).",
+		"desc": "Synchronize. Once per turn after surviving a direct enemy attack, each foe takes 50% of the HP lost to that attack, capped at 1/6 of that foe’s max HP. In FFA, share 60% of the loss, capped at 1/5 per foe. Multi-hit moves count once. On Haunted, Infernal Eclipse or New World, the attacker also loses 1 PP from that move.",
+		"shortDesc": "Synchronize. Once a turn, share half the HP lost with each foe (60% in FFA).",
 		"rating": 3.5,
 		"flags": {
 			"breakable": 1,
@@ -144526,6 +145257,16 @@ Object.assign(CUSTOM_ABILITY_UPDATES, {
 		"gen": 9,
 		"desc": "Blocks OHKO moves and survives a lethal hit at full HP with 1 HP. Physical hits set Stealth Rock on the attacker's side unless a water field is active.",
 		"shortDesc": "Sturdy + Crumbling Shell. Physical hits set Stealth Rock outside water fields.",
+		"rating": 4,
+		"flags": {},
+		"isNonstandard": null,
+	},
+	"shedandseek": {
+		"name": "Shed and Seek",
+		"num": 36627,
+		"gen": 9,
+		"desc": "Shed Skin can clear status at the end of a turn. Technician boosts moves of 60 power or less by 50%, or up to 80 power on Factory Field.",
+		"shortDesc": "Shed Skin + Technician. Can shed status at turn end. Boosts weaker attacks by 50%.",
 		"rating": 4,
 		"flags": {},
 		"isNonstandard": null,
@@ -144693,6 +145434,16 @@ Object.assign(CUSTOM_ABILITY_UPDATES, {
 		"flags": {},
 		"isNonstandard": null,
 	},
+	"siegeclaw": {
+		"name": "Siege Claw",
+		"num": 36501,
+		"gen": 9,
+		"desc": "Water and Dark attacks ignore defensive boosts and screens. They gain 20% power, rising to 50% if the foe has raised Defense or Sp. Def or is behind Reflect, Light Screen or Aurora Veil. Damaging a foe removes all three screens.",
+		"shortDesc": "Water/Dark attacks gain 20% power, or 50% against screens or boosted defenses. Breaks screens.",
+		"rating": 4,
+		"flags": {},
+		"isNonstandard": null,
+	},
 	"siegegrip": {
 		"name": "Siege Grip",
 		"num": 32598,
@@ -144791,7 +145542,7 @@ Object.assign(CUSTOM_ABILITY_UPDATES, {
 		"name": "Silent Reprisal",
 		"num": 11268,
 		"gen": 9,
-		"desc": "Misaligned Stars: On entry and opposing switch-ins, reveals foes' Illusions and a super-effective or OHKO move. Takes 25% less damage from the latest warned move until switching out, excluding OHKO moves. On Psychic Terrain, gains +2 Sp. Atk for each foe with no threat. Includes Anticipation. Opposing attacks deal 10% less damage. Remembers each opposing move that hits the holder for the rest of the battle, including across switches. Once per turn, a repeat attack deals half damage and heals 1/4 max HP if the holder survives. The first repeat of a remembered attack after switching back in heals 1/8 instead. New World reduces repeat damage to 1/3. Starlight Arena increases healing to 1/3, or 1/6 on re-entry. A repeat targeted status move is blocked without healing. Each multihit attack counts as one use. Against Ultra Ego and Ultra Instinct, the holder ignores their matchup damage bonuses, protection and positive stat stages they grant. Ultra ability bypass cannot stop the Stars. Shared Anguish: Once per turn after surviving a direct enemy attack, each foe takes 40% of the HP lost to that attack, capped at 1/8 of that foe’s max HP. In FFA, share half the loss, capped at 1/5 per foe. Multi-hit moves count once. On Haunted, Infernal Eclipse or New World, the attacker also loses 1 PP from that move.",
+		"desc": "Misaligned Stars: On entry and opposing switch-ins, reveals foes' Illusions and a super-effective or OHKO move. Takes 25% less damage from the latest warned move until switching out, excluding OHKO moves. On Psychic Terrain, gains +2 Sp. Atk for each foe with no threat. Includes Anticipation. Opposing attacks deal 10% less damage. Remembers each opposing move that hits the holder for the rest of the battle, including across switches. Once per turn, a repeat attack deals half damage and heals 1/4 max HP if the holder survives. The first repeat of a remembered attack after switching back in heals 1/8 instead. New World reduces repeat damage to 1/3. Starlight Arena increases healing to 1/3, or 1/6 on re-entry. A repeat targeted status move is blocked without healing. Each multihit attack counts as one use. Against Ultra Ego and Ultra Instinct, the holder ignores their matchup damage bonuses, protection and positive stat stages they grant. Ultra ability bypass cannot stop the Stars. Shared Anguish: Synchronize. Once per turn after surviving a direct enemy attack, each foe takes 50% of the HP lost to that attack, capped at 1/6 of that foe’s max HP. In FFA, share 60% of the loss, capped at 1/5 per foe. Multi-hit moves count once. On Haunted, Infernal Eclipse or New World, the attacker also loses 1 PP from that move.",
 		"shortDesc": "Misaligned Stars + Shared Anguish. Remembers moves and shares damage with foes.",
 		"rating": 4,
 		"flags": {
@@ -145421,6 +146172,16 @@ Object.assign(CUSTOM_ABILITY_UPDATES, {
 		"flags": {},
 		"isNonstandard": null,
 	},
+	"spaceweaver": {
+		"name": "Space Weaver",
+		"num": 36525,
+		"gen": 9,
+		"desc": "Suction Cups. Spacial Rend ignores positive defensive stages.",
+		"shortDesc": "Suction Cups. Spacial Rend ignores positive defensive stages.",
+		"rating": 3.5,
+		"flags": {},
+		"isNonstandard": null,
+	},
 	"speedboost": {
 		"name": "Speed Boost",
 		"num": 3,
@@ -145463,16 +146224,6 @@ Object.assign(CUSTOM_ABILITY_UPDATES, {
 		},
 		"isNonstandard": null,
 	},
-	"spinyhide": {
-		"name": "Spiny Hide",
-		"num": 12067,
-		"gen": 9,
-		"desc": "Defense and Sp. Def are 20% higher. Contact attackers lose 1/8 max HP and have a 30% chance to be poisoned, or 60% on Wasteland. Rough Skin's Thorn Tempered exception and normal contact protections apply.",
-		"shortDesc": "Defense and Sp. Def are 20% higher. Rough Skin + Poison Point.",
-		"rating": 4,
-		"flags": {},
-		"isNonstandard": null,
-	},
 	"spiralevolution": {
 		"name": "Spiral Evolution",
 		"num": 10206,
@@ -145499,9 +146250,9 @@ Object.assign(CUSTOM_ABILITY_UPDATES, {
 		"name": "Splinter Shell",
 		"num": 32600,
 		"gen": 9,
-		"desc": "Prevents critical hits. A foe that knocks out the holder with a contact move loses 1/4 of its maximum HP, or 1/2 on Corrosive Mist. Damp prevents this damage.",
-		"shortDesc": "Blocks critical hits. Contact KOs trigger Aftermath.",
-		"rating": 3,
+		"desc": "Shell Armor blocks critical hits and cuts attack damage by 20%. Rapid Spin hits Ghost types and heals 1/6 max HP if it clears any entry hazards. A foe that knocks out the holder with a contact move loses 1/4 of its maximum HP, or 1/2 on Corrosive Mist. Damp prevents this damage.",
+		"shortDesc": "Shell Armor + Aftermath. Rapid Spin hits Ghosts and heals 1/6 HP when clearing hazards.",
+		"rating": 4,
 		"flags": {},
 		"isNonstandard": null,
 	},
@@ -145738,6 +146489,16 @@ Object.assign(CUSTOM_ABILITY_UPDATES, {
 		},
 		"isNonstandard": null,
 	},
+	"steadybank": {
+		"name": "Steady Bank",
+		"num": 36516,
+		"gen": 9,
+		"desc": "Take 15% less attack damage from foes with any positive stat stage.",
+		"shortDesc": "Take 15% less attack damage from foes with any positive stat stage.",
+		"rating": 3.5,
+		"flags": {},
+		"isNonstandard": null,
+	},
 	"steadyswimmer": {
 		"name": "Steady Swimmer",
 		"num": 11344,
@@ -145890,6 +146651,16 @@ Object.assign(CUSTOM_ABILITY_UPDATES, {
 		"flags": {},
 		"isNonstandard": null,
 	},
+	"stonecircle": {
+		"name": "Stone Circle",
+		"num": 36616,
+		"gen": 9,
+		"desc": "Rocky Payload. Opposing spread attacks deal 25% less damage to you and your allies.",
+		"shortDesc": "Rocky Payload. Opposing spread attacks deal 25% less damage to you and your allies.",
+		"rating": 4,
+		"flags": {},
+		"isNonstandard": null,
+	},
 	"stonewall": {
 		"name": "Stonewall",
 		"num": 10464,
@@ -145918,8 +146689,8 @@ Object.assign(CUSTOM_ABILITY_UPDATES, {
 		"name": "Stormcall",
 		"num": 10602,
 		"gen": 9,
-		"desc": "The first successful Dragon Dance each entry sets Mist on the user’s side for 5 turns. Mist blocks opposing stat drops, reduces attack damage by 10% (25% for spread hits), and heals active Ice or Fairy allies by 1/16 max HP each turn.",
-		"shortDesc": "First successful Dragon Dance each entry sets Mist for 5 turns.",
+		"desc": "Once per entry, Dragon Dance or landing a Water or Flying attack sets Mist on the user’s side for 5 turns. Mist blocks opposing stat drops, reduces attack damage by 10% (25% for spread hits), and heals active Ice or Fairy allies by 1/16 max HP each turn.",
+		"shortDesc": "Dragon Dance or a Water/Flying hit sets 5-turn Mist once per entry.",
 		"rating": 4,
 		"flags": {},
 		"isNonstandard": null,
@@ -146046,12 +146817,22 @@ Object.assign(CUSTOM_ABILITY_UPDATES, {
 		"flags": {},
 		"isNonstandard": null,
 	},
+	"streetrunner": {
+		"name": "Street Runner",
+		"num": 36622,
+		"gen": 9,
+		"desc": "Cannot flinch. Speed rises by 50% while statused, or doubles on Electric Terrain. Ignores paralysis speed loss.",
+		"shortDesc": "Quick Feet. Cannot flinch.",
+		"rating": 4,
+		"flags": {},
+		"isNonstandard": null,
+	},
 	"streettyrant": {
 		"name": "Street Tyrant",
 		"num": 10119,
 		"gen": 9,
-		"desc": "On entry, lowers adjacent foes' Attack by 1 with normal Substitute and Intimidate protections. Moves ignore bypassable opposing abilities.",
-		"shortDesc": "Intimidate + Mold Breaker.",
+		"desc": "Intimidate + Mold Breaker + Shed Skin. Shedding cures status, clears drops and heals 1/4 HP.",
+		"shortDesc": "Intimidate + Mold Breaker + Shed Skin. Shedding cures status, clears drops and heals 1/4 HP.",
 		"rating": 4.5,
 		"flags": {
 			"breakable": 1,
@@ -146743,8 +147524,8 @@ Object.assign(CUSTOM_ABILITY_UPDATES, {
 		"name": "Thunder God",
 		"num": 33983,
 		"gen": 9,
-		"desc": "Static. Contact gains 15% power and marks each foe once per move. Two marks polarize a foe (one if paralyzed). Both sides keep progress through switches. The next Electric hit on that foe cannot miss, gains 50% instead, resets marks and has a 30% paralysis chance. Thunder Punch becomes Lightning Rend and ignores Defense boosts on discharge. Once per battle after a discharge, at or below half HP, Mythical Beast Amber cures status and grants +1 Speed and higher offense for three turns. Electric moves cannot miss and gain 30% power (50% on discharge). No healing. Lose 1/8 HP each turn. Switching ends Amber.",
-		"shortDesc": "Static. Contact builds charge. Discharge, then reach half HP for Mythical Beast Amber.",
+		"desc": "Static. Contact gains 15% power. Polarize each foe with one contact hit or two other attacks (one if paralyzed). Both sides keep progress through switches. The next Electric hit on that foe cannot miss, gains 50% instead, resets marks and has a 30% paralysis chance. Thunder Punch becomes Lightning Rend and ignores Defense boosts on discharge. Once per battle after a discharge, at or below half HP, Mythical Beast Amber cures status and grants +1 Speed and higher offense for three turns. Electric moves cannot miss and gain 30% power (50% on discharge). No healing. Lose 1/8 HP each turn. Switching ends Amber.",
+		"shortDesc": "Static. Contact instantly polarizes. Two ranged hits also work. Discharge to unlock Amber.",
 		"rating": 4,
 		"flags": {},
 		"isNonstandard": null,
@@ -146829,6 +147610,16 @@ Object.assign(CUSTOM_ABILITY_UPDATES, {
 		},
 		"isNonstandard": null,
 	},
+	"timekeeper": {
+		"name": "Timekeeper",
+		"num": 36524,
+		"gen": 9,
+		"desc": "Oblivious. Roar of Time skips its first recharge each entry after dealing direct damage.",
+		"shortDesc": "Oblivious. Roar of Time skips its first recharge each entry after dealing direct damage.",
+		"rating": 3.5,
+		"flags": {},
+		"isNonstandard": null,
+	},
 	"timeslip": {
 		"name": "Time Slip",
 		"num": 32708,
@@ -146863,8 +147654,8 @@ Object.assign(CUSTOM_ABILITY_UPDATES, {
 		"name": "Titan Pincer",
 		"num": 10502,
 		"gen": 9,
-		"desc": "Crabhammer and physical Steel moves use the higher of Attack or adjusted Defense. For damage, each positive Defense stage adds 15% instead of 50%. Defense drops and incoming damage use normal scaling.",
-		"shortDesc": "Crabhammer and physical Steel moves use the higher of Attack or adjusted Defense.",
+		"desc": "Hyper Cutter. Crabhammer, Hammer Arm and physical Steel moves use the higher offense. Uses Attack or Defense, whichever is higher. For damage, each positive Defense stage adds 15% instead of 50%. Defense drops and incoming damage use normal scaling.",
+		"shortDesc": "Hyper Cutter. Crabhammer, Hammer Arm and physical Steel moves use the higher offense.",
 		"rating": 1.5,
 		"flags": {
 			"breakable": 1,
@@ -146875,17 +147666,19 @@ Object.assign(CUSTOM_ABILITY_UPDATES, {
 		"name": "Titan's Knuckles",
 		"num": 12086,
 		"gen": 9,
-		"desc": "Punching moves gain 40% power and break Reflect, Light Screen and Aurora Veil before damage.",
-		"shortDesc": "Punches gain 40% power and break screens.",
-		"rating": 3,
-		"flags": {},
+		"desc": "Prevents flinching and Intimidate. Punches break Reflect, Light Screen and Aurora Veil before damage.",
+		"shortDesc": "Inner Focus. Punches break screens before damage.",
+		"rating": 1,
+		"flags": {
+			"breakable": 1,
+		},
 		"isNonstandard": null,
 	},
 	"tomeofavarice": {
 		"name": "Tome of Avarice",
 		"num": 12194,
 		"gen": 9,
-		"desc": "Immutable + Misaligned Stars. Recorded attacks deal 30% less. Greed Gospel drains up to 2 PP per recorded move once per entry. Hollow Paradise grants boost theft with Greed Gospel at 4 Revisions. At 5, any hit can trigger it or a lethal hit can leave you at ¼ HP once. After the payoff, the next attack against a member costs 1 extra PP.",
+		"desc": "Immutable + Misaligned Stars. At neutral stages, take 25% less attack damage and block critical hits and forced switches. Recorded attacks deal 30% less. Greed Gospel drains up to 2 PP per recorded move once per entry. Hollow Paradise at 4 lets Greed Gospel steal boosts. At 5, any hit can steal or survive a KO at ¼ HP once. The next attack on a member costs +1 PP.",
 		"shortDesc": "Immutable + Misaligned Stars. Records attacks for 30% resistance and a PP drain.",
 		"rating": 4,
 		"flags": {
@@ -147066,6 +147859,16 @@ Object.assign(CUSTOM_ABILITY_UPDATES, {
 		},
 		"isNonstandard": null,
 	},
+	"trailguard": {
+		"name": "Trail Guard",
+		"num": 36510,
+		"gen": 9,
+		"desc": "Defense and Sp. Def are 50% higher without stacking with Eviolite. Low-HP Berries activate at half HP.",
+		"shortDesc": "Gluttony + 1.5× Defense and Sp. Def. Does not stack with Eviolite.",
+		"rating": 1.5,
+		"flags": {},
+		"isNonstandard": null,
+	},
 	"transfixinggaze": {
 		"name": "Transfixing Gaze",
 		"num": 11255,
@@ -147234,6 +148037,16 @@ Object.assign(CUSTOM_ABILITY_UPDATES, {
 		"flags": {},
 		"isNonstandard": null,
 	},
+	"tuskarmor": {
+		"name": "Tusk Armor",
+		"num": 36517,
+		"gen": 9,
+		"desc": "Battle Armor + Sturdy. Blocks critical hits and survives a KO from full HP.",
+		"shortDesc": "Battle Armor + Sturdy. Blocks critical hits and survives a KO from full HP.",
+		"rating": 3.5,
+		"flags": {},
+		"isNonstandard": null,
+	},
 	"twilightinstinct": {
 		"name": "Twilight Instinct",
 		"num": 10522,
@@ -147301,6 +148114,16 @@ Object.assign(CUSTOM_ABILITY_UPDATES, {
 		"desc": "Psychic attacks gain 15% power per hit and ignore the target’s positive Defense and Sp. Def stages. Screens still apply.",
 		"shortDesc": "Psychic attacks gain 15% power and ignore Defense and Sp. Def boosts.",
 		"rating": 3,
+		"flags": {},
+		"isNonstandard": null,
+	},
+	"twinscoops": {
+		"name": "Twin Scoops",
+		"num": 36636,
+		"gen": 9,
+		"desc": "Competitive raises Sp. Atk by 2 when a foe lowers a stat. The first Ice attack to damage a foe each entry sets Mist, protecting the team from opposing stat drops for five turns.",
+		"shortDesc": "Competitive. First damaging Ice hit each entry sets Mist for five turns.",
+		"rating": 4,
 		"flags": {},
 		"isNonstandard": null,
 	},
@@ -147380,6 +148203,21 @@ Object.assign(CUSTOM_ABILITY_UPDATES, {
 		},
 		"isNonstandard": null,
 	},
+	"unboundcrown": {
+		"name": "Unbound Crown",
+		"num": 36612,
+		"gen": 9,
+		"desc": "Hold a Memory and survive a super-effective attack from a foe. Become the matching Silvally with RKS System after the attack. Multi-Attack replaces the first move, or swaps places with it if already known.",
+		"shortDesc": "Survive a super-effective hit with a Memory to become Silvally. Slot 1 gains Multi-Attack.",
+		"rating": 4,
+		"flags": {
+			"failroleplay": 1,
+			"notrace": 1,
+			"noreceiver": 1,
+			"noentrain": 1,
+		},
+		"isNonstandard": null,
+	},
 	"unboundspirit": {
 		"name": "Unbound Spirit",
 		"num": 11693,
@@ -147408,8 +148246,8 @@ Object.assign(CUSTOM_ABILITY_UPDATES, {
 		"name": "Unbridled Flight",
 		"num": 12082,
 		"gen": 9,
-		"desc": "Flying attacks do not make contact, including moves converted by Aerilate. Opponents cannot lower its Speed stages.",
-		"shortDesc": "Flying attacks make no contact. Opponents cannot lower its Speed.",
+		"desc": "Flying moves avoid contact. First Flying hit clears one Spikes layer. Blocks Speed drops.",
+		"shortDesc": "Flying moves avoid contact. First Flying hit clears one Spikes layer. Blocks Speed drops.",
 		"rating": 3,
 		"flags": {
 			"breakable": 1,
@@ -147857,6 +148695,18 @@ Object.assign(CUSTOM_ABILITY_UPDATES, {
 		"flags": {},
 		"isNonstandard": null,
 	},
+	"vigorguard": {
+		"name": "Vigor Guard",
+		"num": 36511,
+		"gen": 9,
+		"desc": "Vital Spirit + 1.5× Defense and Sp. Def. Does not stack with Eviolite.",
+		"shortDesc": "Vital Spirit + 1.5× Defense and Sp. Def. Does not stack with Eviolite.",
+		"rating": 1.5,
+		"flags": {
+			"breakable": 1,
+		},
+		"isNonstandard": null,
+	},
 	"vinerelay": {
 		"name": "Vine Relay",
 		"num": 33533,
@@ -147937,8 +148787,8 @@ Object.assign(CUSTOM_ABILITY_UPDATES, {
 		"name": "Void Craft",
 		"num": 10121,
 		"gen": 9,
-		"desc": "Temporal Shift queues a 100-power Future Sight of the user’s primary type on the turn after a damaging move and prevents opposing stat drops. Includes Anticipation. Opposing attacks deal 10% less damage. Remembers each opposing move that hits the holder for the rest of the battle, including across switches. Once per turn, a repeat attack deals half damage and heals 1/4 max HP if the holder survives. The first repeat of a remembered attack after switching back in heals 1/8 instead. New World reduces repeat damage to 1/3. Starlight Arena increases healing to 1/3, or 1/6 on re-entry. A repeat targeted status move is blocked without healing. Each multihit attack counts as one use. Against Ultra Ego and Ultra Instinct, the holder ignores their matchup damage bonuses, protection and positive stat stages they grant. Ultra ability bypass cannot stop the Stars. Fairy attacks gain STAB. Shadow Shield halves attack damage at full HP and protects against hail on Cold Eclipse. Ghost or Fairy attacks that damage opposing HP build Knell once per foe per move, excluding delayed attacks. The first charge heals 1/16 max HP. At two charges, the next Witch Moon hit blocks healing for three turns and restores 1/8 max HP. Switching banks charges.",
-		"shortDesc": "Temporal Shift, Shadow Shield and Fairy STAB. Ghost/Fairy hits charge Witch Moon to block healing.",
+		"desc": "Temporal Shift queues a 100-power Future Sight of the user’s primary type on the turn after a damaging move and prevents opposing stat drops. Includes Anticipation. Opposing attacks deal 10% less damage. Remembers each opposing move that hits the holder for the rest of the battle, including across switches. Once per turn, a repeat attack deals half damage and heals 1/4 max HP if the holder survives. The first repeat of a remembered attack after switching back in heals 1/8 instead. New World reduces repeat damage to 1/3. Starlight Arena increases healing to 1/3, or 1/6 on re-entry. A repeat targeted status move is blocked without healing. Each multihit attack counts as one use. Against Ultra Ego and Ultra Instinct, the holder ignores their matchup damage bonuses, protection and positive stat stages they grant. Ultra ability bypass cannot stop the Stars. Fairy attacks gain STAB. For Aevian Mismagius, Grass replaces Fairy for STAB, Witch Moon and Knell. Shadow Shield halves attack damage at full HP and protects against hail on Cold Eclipse. Ghost or Fairy attacks that damage opposing HP build Knell once per foe per move, excluding delayed attacks. The first charge heals 1/16 max HP. At two charges, the next Witch Moon hit blocks healing for three turns and restores 1/8 max HP. Switching banks charges.",
+		"shortDesc": "Temporal Shift + Shadow Shield. Ghost + Fairy charge Witch Moon. Aevian uses Grass over Fairy.",
 		"rating": 4,
 		"flags": {
 			"breakable": 1,
@@ -148056,7 +148906,7 @@ Object.assign(CUSTOM_ABILITY_UPDATES, {
 		"name": "Void Voice",
 		"num": 10113,
 		"gen": 9,
-		"desc": "Queenly Majesty + Void Veil. Deals 1.5x damage on Fairy Tale and on Chess Board unless the Queen. Devotion charges per foe hit by Fairy or Psychic attacks. First hit heals 1/16 HP. After two charges, the next hit heals active allies and the user by 1/8 and sets Safeguard for three turns. Switching saves charges. Last Colour: Fairy Wind becomes Severing Gale. Damaging winds bypass screens and Substitute. After an ally faints, the next wind hit gains 30% power. This does not stack. With a living King, heal 1/16 HP each turn. Once per turn, a wind hit on a marked foe lowers its higher offense by 1. When the last King falls, that wind hit also ignores defensive boosts and gains 10% power per remaining Loyalty. When the King falls, one Last Colour user heals ¼ and gains +1 to its higher offense. Purge lowers both enemy offenses by 1.",
+		"desc": "Queenly Majesty + Void Veil. Deals 1.5x damage on Fairy Tale and on Chess Board unless the Queen. Devotion charges per foe hit by Fairy or Psychic attacks. First hit heals 1/16 HP. After two charges, the next hit heals active allies and the user by 1/8 and sets Safeguard for three turns. Switching saves charges. Last Colour: Clear Body. Fairy Wind becomes Severing Gale. Damaging winds bypass screens and Substitute. After an ally faints, the next wind hit gains 30% power. This does not stack. With a living King, heal 1/16 HP each turn. Once per turn, a wind hit on a marked foe lowers its higher offense by 1. When the last King falls, that wind hit also ignores defensive boosts and gains 10% power per remaining Loyalty. When the King falls, one Last Colour user heals ¼ and gains +1 to its higher offense. Purge lowers both enemy offenses by 1.",
 		"shortDesc": "Void Veil + priority protection + Last Colour. Fairy and Psychic hits build Devotion.",
 		"rating": 5,
 		"flags": {
@@ -148078,9 +148928,21 @@ Object.assign(CUSTOM_ABILITY_UPDATES, {
 		"name": "Volt Absorb",
 		"num": 10,
 		"gen": 3,
-		"desc": "Absorbs other Pokemon's Electric moves, healing 1/4 max HP instead of being hit. Heals 1/16 max HP each turn on Electric Terrain and Short-Circuit.",
+		"desc": "Absorbs other Pokemon's Electric moves, healing 1/4 max HP instead of being hit. Heals 1/16 max HP each turn on Electric Terrain and Short-Circuit. Mega Zeraora also clears its Speed drops when absorbing an Electric move.",
 		"shortDesc": "Absorbs Electric for 1/4 HP; electric-field healing.",
 		"rating": 3.5,
+		"flags": {
+			"breakable": 1,
+		},
+		"isNonstandard": null,
+	},
+	"voltsiphon": {
+		"name": "Volt Siphon",
+		"num": 12984,
+		"gen": 9,
+		"desc": "Volt Absorb. Electric and Ghost hits block foe healing through the next turn and drain 1/3 of HP damage, up to 1/6 max HP per turn. No extra drain on draining moves. Once per turn, a Ghost hit lowers a paralyzed foe's Sp. Def by 1.",
+		"shortDesc": "Volt Absorb. Electric/Ghost hits drain HP and block healing. Ghost hits punish paralysis.",
+		"rating": 4,
 		"flags": {
 			"breakable": 1,
 		},
@@ -148110,8 +148972,8 @@ Object.assign(CUSTOM_ABILITY_UPDATES, {
 		"name": "War Ship",
 		"num": 10055,
 		"gen": 9,
-		"desc": "Doubles Speed in rain or on Water Surface, Murkwater Surface, Underwater and Midnight Zone. Biting moves have 1.5x power.",
-		"shortDesc": "Swift Swim + Strong Jaw.",
+		"desc": "Swift Swim + Reef Breaker. Water or Rock hits break screens after damage.",
+		"shortDesc": "Swift Swim + Reef Breaker. Water or Rock hits break screens after damage.",
 		"rating": 4,
 		"flags": {
 			"breakable": 1,
@@ -148456,8 +149318,8 @@ Object.assign(CUSTOM_ABILITY_UPDATES, {
 		"name": "Withering Shell",
 		"num": 10369,
 		"gen": 9,
-		"desc": "Physical HP hits set opposing Stealth Rock except on water fields.",
-		"shortDesc": "Physical hits set Stealth Rock outside water fields.",
+		"desc": "Crumbling Shell sets opposing Stealth Rock on physical hits outside water fields. Surviving the first special hit from a foe each turn lowers its Speed by one stage, including on water fields.",
+		"shortDesc": "Physical hits set Stealth Rock outside water fields. First special hit each turn slows the attacker.",
 		"rating": 4.5,
 		"flags": {},
 		"isNonstandard": null,
@@ -148516,7 +149378,7 @@ Object.assign(CUSTOM_ABILITY_UPDATES, {
 		"name": "World Axis",
 		"num": 11988,
 		"gen": 9,
-		"desc": "Starts Wonder Room on entry without refreshing it. Guard Split, Power Split, Guard Swap, Power Swap, Heart Swap, Speed Swap, Pain Split, Power Trick or Power Shift charge the next attack to 1.5x on success. One charge only. Misses and Protect spend it. Switching or losing the ability clears it. Relic Beam gives beams, pulses and bullets 30% more power. Special ones use Defense with +10% for each of the first two positive stages and +5% for each later stage (40% at +6). Screens last 6 turns (8 with Light Clay). Rapid Spin clears defensive drops. Orbit Shift Pressure: Ground or Psychic attacks build once per foe damaged per move. Switching banks progress. The first heals 1/16 HP. After two charges the next qualifying hit releases the effect. Set Light Screen for 3 turns and remove hazards from your side.",
+		"desc": "Starts Wonder Room without refreshing it. Beams, pulses and bullets gain 30% power. Special ones use Defense with +10% for each of the first two positive stages and +5% thereafter. Orbit Shift Pressure: Ground or Psychic attacks build once per foe damaged per move. Switching banks progress. After two charges the next qualifying hit releases the effect. Set Light Screen for 3 turns and remove hazards from your side.",
 		"shortDesc": "Relic Beam + Wonder Room. Ground or Psychic hits build to clear hazards and set Light Screen.",
 		"rating": 4,
 		"flags": {},
@@ -150697,9 +151559,9 @@ CUSTOM_SIGNATURE_PASSIVE_COMPONENTS.tatteredmemory = ['cursedbody', 'frisk'];
 Object.assign(CUSTOM_ABILITY_COMPONENT_OVERRIDES, {
 	keenhunt: ['keeneye'],
 	bloodchallenge: [],
-	spinyhide: ['roughskin', 'poisonpoint'],
+	quillguard: ['roughskin', 'poisonpoint'],
 });
-CUSTOM_SIGNATURE_PASSIVE_COMPONENTS.spinyhide = ['roughskin', 'poisonpoint'];
+CUSTOM_SIGNATURE_PASSIVE_COMPONENTS.quillguard = ['roughskin', 'poisonpoint'];
 // Approved Dodrio and middle-stage metadata.
 Object.assign(CUSTOM_ABILITY_COMPONENT_OVERRIDES, {
 	triplethreat: ['innerfocus', 'keeneye', 'earlybird'],
@@ -151663,6 +152525,7 @@ Object.assign(CUSTOM_MOVE_UPDATES, {
 			"mirror": 1,
 			"metronome": 1,
 			"contact": 1,
+			"punch": 1,
 			"adaptivecategory": 1,
 			"megasignature": 1,
 		},
@@ -153146,6 +154009,34 @@ Object.assign(CUSTOM_MOVE_UPDATES, {
 		],
 		"hasSheerForceBoost": false,
 	},
+	"bogsurge": {
+		"name": "Bog Surge",
+		"num": 34506,
+		"type": "Electric",
+		"category": "Special",
+		"basePower": 75,
+		"accuracy": 100,
+		"critRatio": 1,
+		"pp": 15,
+		"priority": 0,
+		"target": "allAdjacentFoes",
+		"flags": {
+			"protect": 1,
+			"mirror": 1,
+			"metronome": 1,
+		},
+		"desc": "",
+		"shortDesc": "Hits adjacent foes and lowers their Speed by 1.",
+		"secondaries": [
+			{
+				"chance": 100,
+				"boosts": {
+					"spe": -1,
+				},
+			},
+		],
+		"hasSheerForceBoost": false,
+	},
 	"boltbeak": {
 		"name": "Bolt Beak",
 		"num": 754,
@@ -154369,8 +155260,9 @@ Object.assign(CUSTOM_MOVE_UPDATES, {
 			"mirror": 1,
 			"metronome": 1,
 			"contact": 1,
+			"punch": 1,
 		},
-		"desc": "Kiki's move. Always hits. Critical hits deal 2x damage; does not raise critical-hit chance. Field effects: Ashen Beach: 1.3× power. Additional field effects: Ashen Beach, Holy, Big Top, Rocky or Psychic Field/Aura: ignores the user’s negative Attack stages for this attack; opposing HP damage cures its confusion.",
+		"desc": "Kiki's move. Punch. Always hits. Critical hits deal 2x damage. Field effects: Ashen Beach: 1.3× power. Additional field effects: Ashen Beach, Holy, Big Top, Rocky or Psychic Field/Aura: ignores the user’s negative Attack stages for this attack; opposing HP damage cures its confusion.",
 		"shortDesc": "Kiki's move. Always hits; critical hits deal 2x damage.",
 		"hasSheerForceBoost": false,
 		"signatureCharacters": [
@@ -155429,6 +156321,8 @@ Object.assign(CUSTOM_MOVE_UPDATES, {
 		"flags": {
 			"protect": 1,
 			"mirror": 1,
+			"contact": 1,
+			"slicing": 1,
 		},
 		"desc": "Titania's move. Uses higher staged Attack or Sp. Atk with the corresponding defense (Special on ties). Drains 1/3 of damage dealt. Additional field effects: Desert or Fairy Tale: drains 1/2 damage instead.",
 		"shortDesc": "Titania's move. Adaptive; drains 1/3 damage.",
@@ -157905,7 +158799,7 @@ Object.assign(CUSTOM_MOVE_UPDATES, {
 		"num": 10004,
 		"type": "Flying",
 		"category": "Special",
-		"basePower": 100,
+		"basePower": 85,
 		"accuracy": 100,
 		"critRatio": 1,
 		"pp": 15,
@@ -157917,16 +158811,12 @@ Object.assign(CUSTOM_MOVE_UPDATES, {
 			"distance": 1,
 			"metronome": 1,
 		},
-		"desc": "A 100-power Flying-type special move with a 30% chance to paralyze and a 10% chance to flinch the target. It is 1.5x in Volcanic Terrain, Mountain, and Snowy Mountain, and 0.5x in Cave.",
-		"shortDesc": "100 BP; 30% paralysis; 10% flinch; field-modified.",
+		"desc": "An 85-power Flying-type special move with a 20% chance to paralyze. It is 1.5x in Volcanic Terrain, Mountain, and Snowy Mountain, and 0.5x in Cave.",
+		"shortDesc": "85 BP; 20% paralysis; field-modified.",
 		"secondaries": [
 			{
-				"chance": 30,
+				"chance": 20,
 				"status": "par",
-			},
-			{
-				"chance": 10,
-				"volatileStatus": "flinch",
 			},
 		],
 		"hasSheerForceBoost": false,
@@ -159528,7 +160418,7 @@ Object.assign(CUSTOM_MOVE_UPDATES, {
 		"num": 33372,
 		"type": "Fighting",
 		"category": "Physical",
-		"basePower": 85,
+		"basePower": 90,
 		"accuracy": true,
 		"critRatio": 1,
 		"pp": 15,
@@ -160572,9 +161462,11 @@ Object.assign(CUSTOM_MOVE_UPDATES, {
 		"pp": 5,
 		"priority": 0,
 		"target": "adjacentFoe",
-		"flags": {},
-		"desc": "Uses the base move's Max power. The user and active allies gain one critical-hit stage until they switch out. Repeated uses do not stack.",
-		"shortDesc": "User and active allies gain +1 crit stage until switching. Does not stack.",
+		"flags": {
+			"punch": 1,
+		},
+		"desc": "Punch. Clears Attack drops for the user and active allies and grants one critical-hit stage until switching. The stage does not stack.",
+		"shortDesc": "Punch. Clears team Attack drops and grants one non-stacking crit stage.",
 		"hasSheerForceBoost": false,
 	},
 	"gmaxcuddle": {
@@ -160606,6 +161498,7 @@ Object.assign(CUSTOM_MOVE_UPDATES, {
 		"target": "adjacentFoe",
 		"flags": {
 			"contact": 1,
+			"bite": 1,
 		},
 		"desc": "Dark-type, 140 Base Power. Always hits one selected foe at full power. After a successful hit, each opposing active Pokemon independently has a 30% chance to flinch; the other foes take no damage from this move.",
 		"shortDesc": "140 BP Dark to one foe; 30% flinch chance for each foe.",
@@ -160638,7 +161531,10 @@ Object.assign(CUSTOM_MOVE_UPDATES, {
 		"pp": 5,
 		"priority": 0,
 		"target": "adjacentFoe",
-		"flags": {},
+		"flags": {
+			"sound": 1,
+			"bypasssub": 1,
+		},
 		"desc": "Power is 160 regardless of the base move's Max Move power. This move and its effects ignore the Abilities of other Pokemon.",
 		"shortDesc": "Always 160 power. Ignores Abilities.",
 		"hasSheerForceBoost": false,
@@ -160654,7 +161550,10 @@ Object.assign(CUSTOM_MOVE_UPDATES, {
 		"pp": 5,
 		"priority": 0,
 		"target": "adjacentFoe",
-		"flags": {},
+		"flags": {
+			"sound": 1,
+			"bypasssub": 1,
+		},
 		"desc": "Psychic-type. Sets Aurora Veil on the user's side.",
 		"shortDesc": "Sets Aurora Veil on the user's side.",
 		"hasSheerForceBoost": false,
@@ -160686,7 +161585,9 @@ Object.assign(CUSTOM_MOVE_UPDATES, {
 		"pp": 5,
 		"priority": 0,
 		"target": "adjacentFoe",
-		"flags": {},
+		"flags": {
+			"slicing": 1,
+		},
 		"desc": "Steel-type, 130 Base Power. This move uses the user's higher offensive stat. After it hits, all opposing Pokemon at or below 20% HP faint.",
 		"shortDesc": "130 BP Steel. Uses higher offense. Then executes foes at 20% HP or less.",
 		"hasSheerForceBoost": false,
@@ -160702,7 +161603,9 @@ Object.assign(CUSTOM_MOVE_UPDATES, {
 		"pp": 5,
 		"priority": 0,
 		"target": "adjacentFoe",
-		"flags": {},
+		"flags": {
+			"kick": 1,
+		},
 		"desc": "Power is 160 regardless of the base move's Max Move power. This move and its effects ignore the Abilities of other Pokemon.",
 		"shortDesc": "Always 160 power. Ignores Abilities.",
 		"hasSheerForceBoost": false,
@@ -160718,7 +161621,10 @@ Object.assign(CUSTOM_MOVE_UPDATES, {
 		"pp": 5,
 		"priority": 0,
 		"target": "adjacentFoe",
-		"flags": {},
+		"flags": {
+			"sound": 1,
+			"bypasssub": 1,
+		},
 		"desc": "Fire-type. Poisons or burns each opposing Pokemon at random.",
 		"shortDesc": "Poisons or burns each foe at random.",
 		"hasSheerForceBoost": false,
@@ -160735,8 +161641,8 @@ Object.assign(CUSTOM_MOVE_UPDATES, {
 		"priority": 0,
 		"target": "adjacentFoe",
 		"flags": {},
-		"desc": "Power is equal to the base move's Max Move power. If this move is successful, the Speed of each Pokemon on the opposing side is lowered by 2 stages, even if they have a substitute.",
-		"shortDesc": "Base move affects power. Foes: -2 Speed.",
+		"desc": "Lowers all foes' Speed by 2 stages (3 on Water Surface, 4 on Murkwater Surface). Grants Aqua Ring and removes opposing Reflect and Aurora Veil after damage.",
+		"shortDesc": "Slows foes, grants Aqua Ring and removes opposing Reflect and Aurora Veil.",
 		"hasSheerForceBoost": false,
 	},
 	"gmaxgoldrush": {
@@ -160832,7 +161738,9 @@ Object.assign(CUSTOM_MOVE_UPDATES, {
 		"pp": 5,
 		"priority": 0,
 		"target": "adjacentFoe",
-		"flags": {},
+		"flags": {
+			"punch": 1,
+		},
 		"desc": "Power is equal to the base move's Max Move power. This move bypasses all protection effects, including Max Guard.",
 		"shortDesc": "Base move affects power. Bypasses Max Guard.",
 		"hasSheerForceBoost": false,
@@ -160848,7 +161756,9 @@ Object.assign(CUSTOM_MOVE_UPDATES, {
 		"pp": 5,
 		"priority": 0,
 		"target": "adjacentFoe",
-		"flags": {},
+		"flags": {
+			"punch": 1,
+		},
 		"desc": "Power is equal to the base move's Max Move power. This move bypasses all protection effects, including Max Guard.",
 		"shortDesc": "Base move affects power. Bypasses Max Guard.",
 		"hasSheerForceBoost": false,
@@ -160880,7 +161790,10 @@ Object.assign(CUSTOM_MOVE_UPDATES, {
 		"pp": 5,
 		"priority": 0,
 		"target": "adjacentFoe",
-		"flags": {},
+		"flags": {
+			"sound": 1,
+			"bypasssub": 1,
+		},
 		"desc": "Power is equal to the base move's Max Move power. If this move is successful, the effect of Aurora Veil begins on the user's side.",
 		"shortDesc": "Base move affects power. Allies: Aurora Veil.",
 		"hasSheerForceBoost": false,
@@ -160944,7 +161857,9 @@ Object.assign(CUSTOM_MOVE_UPDATES, {
 		"pp": 5,
 		"priority": 0,
 		"target": "adjacentFoe",
-		"flags": {},
+		"flags": {
+			"bullet": 1,
+		},
 		"desc": "Ghost-type, 100 Base Power. Uses the user's higher offensive stat. Hits the selected foe, then makes a separate 50 Base Power Ghost-type hit against another living adjacent foe if present, otherwise the original target if it is still alive. The follow-up checks its own type immunity and protection and cannot trigger another follow-up.",
 		"shortDesc": "100 BP Ghost; 50 BP follow-up to another foe, or the surviving target.",
 		"hasSheerForceBoost": false,
@@ -160992,7 +161907,10 @@ Object.assign(CUSTOM_MOVE_UPDATES, {
 		"pp": 5,
 		"priority": 0,
 		"target": "adjacentFoe",
-		"flags": {},
+		"flags": {
+			"sound": 1,
+			"bypasssub": 1,
+		},
 		"desc": "Amped Toxtricity paralyzes the target. Low Key poisons it. Each other foe is randomly poisoned or paralyzed. These effects reach through Substitute and respect status immunities.",
 		"shortDesc": "Amped paralyzes its target, Low Key poisons it. Other foes get either status.",
 		"hasSheerForceBoost": false,
@@ -161142,7 +162060,9 @@ Object.assign(CUSTOM_MOVE_UPDATES, {
 		"pp": 5,
 		"priority": 0,
 		"target": "adjacentFoe",
-		"flags": {},
+		"flags": {
+			"wind": 1,
+		},
 		"desc": "Power is equal to the base move's Max Move power. If this move is successful, the effects of Electric Terrain, Grassy Terrain, Misty Terrain, and Psychic Terrain end, the effects of Reflect, Light Screen, Aurora Veil, Safeguard, Mist, G-Max Steelsurge, Spikes, Toxic Spikes, Stealth Rock, and Sticky Web end for the target's side, and the effects of G-Max Steelsurge, Spikes, Toxic Spikes, Stealth Rock, and Sticky Web end for the user's side.",
 		"shortDesc": "Base move affects power. Ends Terrain, hazards.",
 		"hasSheerForceBoost": false,
@@ -166027,7 +166947,7 @@ Object.assign(CUSTOM_MOVE_UPDATES, {
 			"pulse": 1,
 		},
 		"desc": "",
-		"shortDesc": "Heals an ally by half and cures burn. Against foes, drains 1/8 max HP and blocks healing for 3 turns.",
+		"shortDesc": "Heals an ally by half and cures status. Against foes, drains 1/8 max HP and blocks healing for 3 turns.",
 		"hasSheerForceBoost": false,
 	},
 	"metalburst": {
@@ -167404,9 +168324,10 @@ Object.assign(CUSTOM_MOVE_UPDATES, {
 			"protect": 1,
 			"mirror": 1,
 			"metronome": 1,
+			"adaptivecategory": 1,
 		},
-		"desc": "Hits all adjacent foes, ignoring their evasion and defensive stat changes. Fairy-type targets remain immune to this Dragon-type move.",
-		"shortDesc": "Hits adjacent foes; ignores evasion and defensive stat changes.",
+		"desc": "Uses the stronger attacking category. Hits adjacent foes, including Fairy types, ignoring evasion and defensive stages.",
+		"shortDesc": "Adaptive. Hits Fairy types and ignores evasion and defensive stages.",
 		"hasSheerForceBoost": false,
 	},
 	"nobleroar": {
@@ -167525,6 +168446,25 @@ Object.assign(CUSTOM_MOVE_UPDATES, {
 				"status": "psn",
 			},
 		],
+		"hasSheerForceBoost": false,
+	},
+	"nullburst": {
+		"name": "Null Burst",
+		"num": 36544,
+		"type": "Steel",
+		"category": "Special",
+		"basePower": 140,
+		"accuracy": 95,
+		"critRatio": 1,
+		"pp": 5,
+		"priority": 0,
+		"target": "normal",
+		"flags": {
+			"protect": 1,
+			"mirror": 1,
+		},
+		"desc": "Uses the target’s weaker defense. Keeps Steel Beam’s HP cost.",
+		"shortDesc": "Uses the target’s weaker defense. Keeps Steel Beam’s HP cost.",
 		"hasSheerForceBoost": false,
 	},
 	"nullpulse": {
@@ -168220,7 +169160,7 @@ Object.assign(CUSTOM_MOVE_UPDATES, {
 			"bullet": 1,
 		},
 		"desc": "",
-		"shortDesc": "Adaptive. Ignores screens and defensive boosts. Heals 1/8 HP on hit.",
+		"shortDesc": "Adaptive. Ignores screens and defensive boosts. Heals 1/4 HP on hit.",
 		"hasSheerForceBoost": false,
 	},
 	"perishsong": {
@@ -168483,6 +169423,26 @@ Object.assign(CUSTOM_MOVE_UPDATES, {
 		},
 		"desc": "Hits two to five times. If the user has the Skill Link Ability, this move will always hit five times. If the user is holding Loaded Dice, this move will hit 5-6 times.",
 		"shortDesc": "Hits 2-5 times.",
+		"hasSheerForceBoost": false,
+	},
+	"pitchertrap": {
+		"name": "Pitcher Trap",
+		"num": 34508,
+		"type": "Grass",
+		"category": "Physical",
+		"basePower": 85,
+		"accuracy": 100,
+		"critRatio": 1,
+		"pp": 15,
+		"priority": 0,
+		"target": "normal",
+		"flags": {
+			"contact": 1,
+			"protect": 1,
+			"mirror": 1,
+		},
+		"desc": "",
+		"shortDesc": "Binds for 4-5 turns. Heals half the initial damage.",
 		"hasSheerForceBoost": false,
 	},
 	"pivotkick": {
@@ -172251,7 +173211,7 @@ Object.assign(CUSTOM_MOVE_UPDATES, {
 		"num": 34406,
 		"type": "Fairy",
 		"category": "Special",
-		"basePower": 80,
+		"basePower": 90,
 		"accuracy": 100,
 		"critRatio": 1,
 		"pp": 30,
@@ -174987,6 +175947,26 @@ Object.assign(CUSTOM_MOVE_UPDATES, {
 		"shortDesc": "User loses 50% max HP.",
 		"hasSheerForceBoost": false,
 	},
+	"steelmaw": {
+		"name": "Steel Maw",
+		"num": 34507,
+		"type": "Steel",
+		"category": "Physical",
+		"basePower": 85,
+		"accuracy": 100,
+		"critRatio": 1,
+		"pp": 15,
+		"priority": 0,
+		"target": "normal",
+		"flags": {
+			"contact": 1,
+			"protect": 1,
+			"mirror": 1,
+		},
+		"desc": "",
+		"shortDesc": "Binds the target for 4-5 turns.",
+		"hasSheerForceBoost": false,
+	},
 	"steelroller": {
 		"name": "Steel Roller",
 		"num": 798,
@@ -175127,7 +176107,7 @@ Object.assign(CUSTOM_MOVE_UPDATES, {
 		"num": 34301,
 		"type": "Ghost",
 		"category": "Special",
-		"basePower": 85,
+		"basePower": 95,
 		"accuracy": 100,
 		"critRatio": 1,
 		"pp": 10,
@@ -179485,7 +180465,7 @@ Object.assign(CUSTOM_MOVE_UPDATES, {
 			"adaptivecategory": 1,
 		},
 		"desc": "",
-		"shortDesc": "Adaptive. Strikes next turn. Ignores screens and Substitute against burned foes.",
+		"shortDesc": "Adaptive. Strikes next turn. Ignores screens and bypasses Substitute on statused foes.",
 		"hasSheerForceBoost": false,
 	},
 	"xscissor": {
@@ -179705,6 +180685,9 @@ Object.assign(CUSTOM_ABILITY_COMPONENT_OVERRIDES, {
 		"static",
 		"voltabsorb",
 	],
+	"aeviandirge": [
+		"venomcanticle",
+	],
 	"aeviandiscipline": [
 		"ironfist",
 		"owntempo",
@@ -179733,6 +180716,10 @@ Object.assign(CUSTOM_ABILITY_COMPONENT_OVERRIDES, {
 		"guardianpresence",
 		"soundproof",
 		"waterabsorb",
+	],
+	"aevianmask": [
+		"dryskin",
+		"falsedevotion",
 	],
 	"aevianoath": [],
 	"aevianrocket": [
@@ -179876,6 +180863,9 @@ Object.assign(CUSTOM_ABILITY_COMPONENT_OVERRIDES, {
 	"astralengine": [
 		"powerspot",
 	],
+	"astralorb": [
+		"telepathy",
+	],
 	"astralward": [],
 	"astralwatcher": [
 		"prankster",
@@ -179945,6 +180935,9 @@ Object.assign(CUSTOM_ABILITY_COMPONENT_OVERRIDES, {
 	"barbharvest": [
 		"suctioncups",
 	],
+	"barnstormer": [
+		"rockhead",
+	],
 	"baskingscales": [],
 	"battery": [],
 	"battlearmor": [],
@@ -179960,6 +180953,9 @@ Object.assign(CUSTOM_ABILITY_COMPONENT_OVERRIDES, {
 	"beastboost": [],
 	"beguilingbouquet": [
 		"aromaveil",
+	],
+	"berrycask": [
+		"gluttony",
 	],
 	"berserk": [],
 	"bewitchingmajesty": [
@@ -179992,6 +180988,10 @@ Object.assign(CUSTOM_ABILITY_COMPONENT_OVERRIDES, {
 		"striker",
 		"flyingstab",
 		"flamebody",
+	],
+	"blazinglance": [
+		"firemane",
+		"powerdrill",
 	],
 	"blazingmane": [
 		"flashfire",
@@ -180042,12 +181042,17 @@ Object.assign(CUSTOM_ABILITY_COMPONENT_OVERRIDES, {
 	"breakwater": [
 		"propellertail",
 	],
+	"briarhex": [],
 	"brokensanctuary": [
 		"battlearmor",
 	],
 	"broodguard": [
 		"thickfat",
 		"friendguard",
+	],
+	"broodkeeper": [
+		"owntempo",
+		"aromaveil",
 	],
 	"bruteforce": [],
 	"bulletproof": [],
@@ -180080,7 +181085,9 @@ Object.assign(CUSTOM_ABILITY_COMPONENT_OVERRIDES, {
 		"eartheater",
 	],
 	"byxbysiontouch": [],
-	"cactuschorus": [],
+	"cactuschorus": [
+		"windpower",
+	],
 	"calculatedshot": [
 		"frisk",
 	],
@@ -180088,6 +181095,13 @@ Object.assign(CUSTOM_ABILITY_COMPONENT_OVERRIDES, {
 	"calderacore": [
 		"solidrock",
 		"magmaarmor",
+	],
+	"caltropcase": [
+		"sturdy",
+	],
+	"calvingarmor": [
+		"rockhead",
+		"crumblingshell",
 	],
 	"canopyarcher": [
 		"scrappy",
@@ -180210,6 +181224,9 @@ Object.assign(CUSTOM_ABILITY_COMPONENT_OVERRIDES, {
 	"convergence": [
 		"keeneye",
 	],
+	"coreauthority": [
+		"suctioncups",
+	],
 	"corneredfang": [
 		"guts",
 	],
@@ -180234,12 +181251,16 @@ Object.assign(CUSTOM_ABILITY_COMPONENT_OVERRIDES, {
 	],
 	"costar": [],
 	"cottondown": [],
+	"counterbalance": [],
 	"counterclaw": [],
 	"cradleward": [
 		"sweetveil",
 	],
 	"creepingbloom": [
 		"infiltrator",
+	],
+	"crescentmoon": [
+		"healer",
 	],
 	"crescentrend": [],
 	"crimsonbastion": [
@@ -180259,6 +181280,9 @@ Object.assign(CUSTOM_ABILITY_COMPONENT_OVERRIDES, {
 		"ironfist",
 		"innerfocus",
 	],
+	"crownjewel": [
+		"selfsufficient",
+	],
 	"crowntending": [],
 	"cruelshell": [],
 	"crueltag": [
@@ -180267,7 +181291,10 @@ Object.assign(CUSTOM_ABILITY_COMPONENT_OVERRIDES, {
 		"baddreams",
 	],
 	"crumblingshell": [],
-	"crushingdepths": [],
+	"crushingdepths": [
+		"swiftswim",
+		"shellarmor",
+	],
 	"crushingvenom": [
 		"strongjaw",
 	],
@@ -180316,7 +181343,11 @@ Object.assign(CUSTOM_ABILITY_COMPONENT_OVERRIDES, {
 	"cyclonerhythm": [
 		"unseenfist",
 	],
+	"dairyduty": [
+		"thickfat",
+	],
 	"damp": [],
+	"danceofdawn": [],
 	"dancer": [],
 	"darkaura": [],
 	"darkdominion": [
@@ -180375,6 +181406,9 @@ Object.assign(CUSTOM_ABILITY_COMPONENT_OVERRIDES, {
 	],
 	"dissonantchime": [],
 	"dissonantecho": [],
+	"distortionlord": [
+		"infiltrator",
+	],
 	"divefisher": [
 		"waterveil",
 	],
@@ -180433,6 +181467,7 @@ Object.assign(CUSTOM_ABILITY_COMPONENT_OVERRIDES, {
 		"telepathy",
 	],
 	"dreamstalker": [],
+	"dreamstride": [],
 	"dredger": [],
 	"dreepyvanguard": [
 		"stalwart",
@@ -180489,6 +181524,7 @@ Object.assign(CUSTOM_ABILITY_COMPONENT_OVERRIDES, {
 	],
 	"eclipsevision": [],
 	"effectspore": [],
+	"egobreaker": [],
 	"eject": [],
 	"elasticbelly": [],
 	"eldritchremedy": [
@@ -180508,6 +181544,7 @@ Object.assign(CUSTOM_ABILITY_COMPONENT_OVERRIDES, {
 		"cheekpouch",
 	],
 	"emergencyexit": [],
+	"emergencyresponse": [],
 	"emergencyshell": [],
 	"emperorsresolve": [
 		"competitive",
@@ -180617,11 +181654,13 @@ Object.assign(CUSTOM_ABILITY_COMPONENT_OVERRIDES, {
 	],
 	"flyingstab": [],
 	"forecast": [],
+	"forestmimic": [],
 	"forestsurge": [],
 	"forewarn": [],
 	"forgegrit": [
 		"guts",
 	],
+	"forgeheart": [],
 	"forsakensleeper": [
 		"comatose",
 		"soundproof",
@@ -180641,7 +181680,9 @@ Object.assign(CUSTOM_ABILITY_COMPONENT_OVERRIDES, {
 	"fossilram": [
 		"rockhead",
 	],
-	"fourthholdguard": [],
+	"fourthholdguard": [
+		"innerfocus",
+	],
 	"frameperfect": [
 		"innerfocus",
 	],
@@ -180718,6 +181759,9 @@ Object.assign(CUSTOM_ABILITY_COMPONENT_OVERRIDES, {
 		"moxie",
 		"turnabout",
 	],
+	"gardengrace": [
+		"flowerveil",
+	],
 	"garlandgift": [
 		"flowerveil",
 	],
@@ -180757,6 +181801,9 @@ Object.assign(CUSTOM_ABILITY_COMPONENT_OVERRIDES, {
 	"glacialmass": [
 		"heavymetal",
 		"thickfat",
+	],
+	"glacialplow": [
+		"scrappy",
 	],
 	"glacialprime": [
 		"slushrush",
@@ -180838,6 +181885,7 @@ Object.assign(CUSTOM_ABILITY_COMPONENT_OVERRIDES, {
 	],
 	"guidinggallop": [
 		"pastelveil",
+		"innerfocus",
 	],
 	"guidingglow": [
 		"illuminate",
@@ -180850,6 +181898,7 @@ Object.assign(CUSTOM_ABILITY_COMPONENT_OVERRIDES, {
 	"gulpmissile": [],
 	"guts": [],
 	"hadronengine": [],
+	"hallowedheart": [],
 	"hardyskin": [
 		"dryskin",
 		"vitalspirit",
@@ -180947,13 +181996,18 @@ Object.assign(CUSTOM_ABILITY_COMPONENT_OVERRIDES, {
 		"sweetveil",
 		"friendguard",
 	],
+	"hoardinstinct": [
+		"gluttony",
+		"ripen",
+	],
 	"holdtheline": [],
 	"hollowhero": [
 		"innerfocus",
 	],
 	"holycow": [
-		"thickfat",
+		"aromaveil",
 	],
+	"homestretch": [],
 	"honeygather": [],
 	"hospitality": [],
 	"hotstreak": [
@@ -181065,6 +182119,9 @@ Object.assign(CUSTOM_ABILITY_COMPONENT_OVERRIDES, {
 		"prismarmor",
 		"whiplash",
 	],
+	"islandchorus": [
+		"telepathy",
+	],
 	"islandcurrent": [
 		"swiftswim",
 		"windrider",
@@ -181090,6 +182147,9 @@ Object.assign(CUSTOM_ABILITY_COMPONENT_OVERRIDES, {
 	"kickfiend": [
 		"striker",
 		"limber",
+	],
+	"kilnshell": [
+		"heatproof",
 	],
 	"kindledfury": [
 		"fluffy",
@@ -181119,7 +182179,9 @@ Object.assign(CUSTOM_ABILITY_COMPONENT_OVERRIDES, {
 	"lastbrood": [
 		"swarm",
 	],
-	"lastcolour": [],
+	"lastcolour": [
+		"clearbody",
+	],
 	"lastfirework": [],
 	"lastingpromise": [
 		"friendguard",
@@ -181131,6 +182193,7 @@ Object.assign(CUSTOM_ABILITY_COMPONENT_OVERRIDES, {
 		"naturalcure",
 	],
 	"launchchamber": [],
+	"lavareservoir": [],
 	"layeredcoat": [],
 	"layeredshell": [
 		"shellarmor",
@@ -181269,7 +182332,9 @@ Object.assign(CUSTOM_ABILITY_COMPONENT_OVERRIDES, {
 	"medicinalscales": [],
 	"megalauncher": [],
 	"megasol": [],
-	"memoryfeast": [],
+	"memoryfeast": [
+		"gluttony",
+	],
 	"memoryleak": [],
 	"merchantofdeath": [
 		"frisk",
@@ -181317,7 +182382,15 @@ Object.assign(CUSTOM_ABILITY_COMPONENT_OVERRIDES, {
 	"mistysurge": [],
 	"moldbreaker": [],
 	"monarchofice": [],
+	"monkeybusiness": [],
 	"moody": [],
+	"moomoomagic": [
+		"sapsipper",
+		"scrappy",
+	],
+	"moonlessnight": [
+		"earlybird",
+	],
 	"moonlightvigil": [
 		"innerfocus",
 		"pressure",
@@ -181374,7 +182447,9 @@ Object.assign(CUSTOM_ABILITY_COMPONENT_OVERRIDES, {
 	"multiscale": [],
 	"multitype": [],
 	"mummy": [],
-	"mutableflesh": [],
+	"mutableflesh": [
+		"stickyhold",
+	],
 	"mycelialbond": [
 		"dryskin",
 	],
@@ -181402,10 +182477,12 @@ Object.assign(CUSTOM_ABILITY_COMPONENT_OVERRIDES, {
 	"neutralization": [],
 	"neutralizinggas": [],
 	"nightforager": [],
-	"nighthoard": [],
+	"nighthoard": [
+		"thickfat",
+	],
 	"nighthunt": [
-		"strongjaw",
 		"intimidate",
+		"infiltrator",
 		"illuminate",
 	],
 	"nightmarepulse": [
@@ -181490,6 +182567,9 @@ Object.assign(CUSTOM_ABILITY_COMPONENT_OVERRIDES, {
 	"overcoat": [],
 	"overgrow": [],
 	"owntempo": [],
+	"palereef": [
+		"waterabsorb",
+	],
 	"palmmastery": [
 		"thickfat",
 	],
@@ -181506,7 +182586,12 @@ Object.assign(CUSTOM_ABILITY_COMPONENT_OVERRIDES, {
 		"pastelveil",
 	],
 	"pastelveil": [],
-	"patchworkheart": [],
+	"pastureguard": [
+		"stamina",
+	],
+	"patchworkheart": [
+		"oblivious",
+	],
 	"patientmarksman": [
 		"sniper",
 	],
@@ -181578,6 +182663,7 @@ Object.assign(CUSTOM_ABILITY_COMPONENT_OVERRIDES, {
 		"hydrabond",
 		"friendguard",
 		"divinefavor",
+		"rearguard",
 	],
 	"phantombarrage": [
 		"clearbody",
@@ -181597,6 +182683,9 @@ Object.assign(CUSTOM_ABILITY_COMPONENT_OVERRIDES, {
 	],
 	"pixilate": [],
 	"plasmaeruption": [],
+	"plunderfang": [
+		"strongjaw",
+	],
 	"plus": [],
 	"plushwhiplash": [
 		"whiplash",
@@ -181663,6 +182752,9 @@ Object.assign(CUSTOM_ABILITY_COMPONENT_OVERRIDES, {
 		"mutableflesh",
 	],
 	"prismskimmer": [],
+	"prismskin": [
+		"stickyhold",
+	],
 	"prismwings": [
 		"tintedlens",
 	],
@@ -181737,6 +182829,10 @@ Object.assign(CUSTOM_ABILITY_COMPONENT_OVERRIDES, {
 	"queenvenom": [],
 	"quickdraw": [],
 	"quickfeet": [],
+	"quillguard": [
+		"roughskin",
+		"poisonpoint",
+	],
 	"quillreservoir": [
 		"waterabsorb",
 	],
@@ -181744,7 +182840,9 @@ Object.assign(CUSTOM_ABILITY_COMPONENT_OVERRIDES, {
 		"rockhead",
 		"flashfire",
 	],
-	"radiantmalice": [],
+	"radiantmalice": [
+		"infiltrator",
+	],
 	"ragingbeast": [
 		"guts",
 		"moldbreaker",
@@ -181773,6 +182871,7 @@ Object.assign(CUSTOM_ABILITY_COMPONENT_OVERRIDES, {
 	"raincourier": [
 		"raindish",
 	],
+	"raincrown": [],
 	"raindish": [],
 	"rainlitgrowth": [
 		"raindish",
@@ -181811,6 +182910,14 @@ Object.assign(CUSTOM_ABILITY_COMPONENT_OVERRIDES, {
 		"battery",
 	],
 	"reckless": [],
+	"redline": [],
+	"reefarmor": [
+		"shellarmor",
+	],
+	"reefbreaker": [],
+	"reefguard": [
+		"naturalrecovery",
+	],
 	"reflector": [],
 	"refrigerate": [],
 	"regenerator": [],
@@ -182093,6 +183200,10 @@ Object.assign(CUSTOM_ABILITY_COMPONENT_OVERRIDES, {
 	],
 	"scrapbreaker": [],
 	"scrapcollector": [],
+	"scrapfighter": [
+		"hustle",
+		"scrappy",
+	],
 	"scrappy": [],
 	"screencleaner": [],
 	"seablessing": [
@@ -182107,6 +183218,9 @@ Object.assign(CUSTOM_ABILITY_COMPONENT_OVERRIDES, {
 		"overcoat",
 	],
 	"secondbrew": [],
+	"secondpour": [
+		"naturalcure",
+	],
 	"secondwind": [],
 	"seedcourier": [],
 	"seedsower": [],
@@ -182151,7 +183265,9 @@ Object.assign(CUSTOM_ABILITY_COMPONENT_OVERRIDES, {
 	"shadowshield": [],
 	"shadowstep": [],
 	"shadowtag": [],
-	"sharedanguish": [],
+	"sharedanguish": [
+		"synchronize",
+	],
 	"sharpness": [],
 	"shattercrust": [
 		"crumblingshell",
@@ -182159,6 +183275,10 @@ Object.assign(CUSTOM_ABILITY_COMPONENT_OVERRIDES, {
 	"shatterguard": [
 		"sturdy",
 		"crumblingshell",
+	],
+	"shedandseek": [
+		"shedskin",
+		"technician",
 	],
 	"sheddecoy": [],
 	"shedscales": [],
@@ -182187,6 +183307,7 @@ Object.assign(CUSTOM_ABILITY_COMPONENT_OVERRIDES, {
 	"siegebeak": [
 		"rockhead",
 	],
+	"siegeclaw": [],
 	"siegegrip": [
 		"moldbreaker",
 	],
@@ -182340,16 +183461,15 @@ Object.assign(CUSTOM_ABILITY_COMPONENT_OVERRIDES, {
 	"soulstrike": [],
 	"soundproof": [],
 	"sovereignarsenal": [],
+	"spaceweaver": [
+		"suctioncups",
+	],
 	"speedboost": [],
 	"spentforce": [],
 	"spicyspray": [],
 	"spinfiend": [
 		"technician",
 		"steadfast",
-	],
-	"spinyhide": [
-		"roughskin",
-		"poisonpoint",
 	],
 	"spiralevolution": [
 		"powerdrill",
@@ -182359,6 +183479,7 @@ Object.assign(CUSTOM_ABILITY_COMPONENT_OVERRIDES, {
 		"innerfocus",
 	],
 	"splintershell": [
+		"shellarmor",
 		"aftermath",
 	],
 	"spoonbend": [],
@@ -182410,6 +183531,7 @@ Object.assign(CUSTOM_ABILITY_COMPONENT_OVERRIDES, {
 	],
 	"steadfast": [],
 	"steadyaim": [],
+	"steadybank": [],
 	"steadyswimmer": [],
 	"steamengine": [],
 	"steamforge": [
@@ -182440,6 +183562,9 @@ Object.assign(CUSTOM_ABILITY_COMPONENT_OVERRIDES, {
 	],
 	"stokebelly": [
 		"gluttony",
+	],
+	"stonecircle": [
+		"rockypayload",
 	],
 	"stonewall": [
 		"sturdy",
@@ -182478,9 +183603,13 @@ Object.assign(CUSTOM_ABILITY_COMPONENT_OVERRIDES, {
 		"infiltrator",
 	],
 	"stratosphericforce": [],
+	"streetrunner": [
+		"quickfeet",
+	],
 	"streettyrant": [
 		"intimidate",
 		"moldbreaker",
+		"shedskin",
 	],
 	"striker": [],
 	"strikerfrenzy": [],
@@ -182642,14 +183771,19 @@ Object.assign(CUSTOM_ABILITY_COMPONENT_OVERRIDES, {
 		"hydration",
 		"raindish",
 	],
+	"timekeeper": [
+		"oblivious",
+	],
 	"timeslip": [],
 	"tintedlens": [],
 	"tirelessmuscle": [
 		"innerfocus",
 	],
-	"titanpincer": [],
+	"titanpincer": [
+		"hypercutter",
+	],
 	"titansknuckles": [
-		"ironfist",
+		"innerfocus",
 	],
 	"tomeofavarice": [
 		"misalignedstars",
@@ -182692,6 +183826,9 @@ Object.assign(CUSTOM_ABILITY_COMPONENT_OVERRIDES, {
 		"merciless",
 	],
 	"trace": [],
+	"trailguard": [
+		"gluttony",
+	],
 	"transfixinggaze": [],
 	"transistor": [],
 	"treasuretitan": [
@@ -182735,6 +183872,10 @@ Object.assign(CUSTOM_ABILITY_COMPONENT_OVERRIDES, {
 	],
 	"turboblaze": [],
 	"turnabout": [],
+	"tuskarmor": [
+		"battlearmor",
+		"sturdy",
+	],
 	"twilightinstinct": [
 		"ultrainstinct",
 		"opportunist",
@@ -182748,6 +183889,9 @@ Object.assign(CUSTOM_ABILITY_COMPONENT_OVERRIDES, {
 		"powerdrill",
 	],
 	"twinfocus": [],
+	"twinscoops": [
+		"competitive",
+	],
 	"twintails": [],
 	"tyrantdomain": [
 		"reliccrown",
@@ -182766,6 +183910,7 @@ Object.assign(CUSTOM_ABILITY_COMPONENT_OVERRIDES, {
 		"dragonize",
 		"berserk",
 	],
+	"unboundcrown": [],
 	"unboundspirit": [
 		"vitalspirit",
 	],
@@ -182880,6 +184025,9 @@ Object.assign(CUSTOM_ABILITY_COMPONENT_OVERRIDES, {
 	"vesselofruin": [],
 	"victorylap": [],
 	"victorystar": [],
+	"vigorguard": [
+		"vitalspirit",
+	],
 	"vinerelay": [],
 	"violentrush": [],
 	"vitalcircuit": [],
@@ -182941,11 +184089,15 @@ Object.assign(CUSTOM_ABILITY_COMPONENT_OVERRIDES, {
 		"infiltrator",
 	],
 	"voltabsorb": [],
+	"voltsiphon": [
+		"voltabsorb",
+	],
 	"wailingsnow": [],
 	"wanderingspirit": [],
 	"warship": [
 		"swiftswim",
 		"strongjaw",
+		"reefbreaker",
 	],
 	"wastingsurge": [],
 	"waterabsorb": [],
@@ -183132,6 +184284,9 @@ const SERVER_ABILITY_COMPONENTS: {[id: string]: readonly string[]} = {
 		"static",
 		"voltabsorb",
 	],
+	"aeviandirge": [
+		"venomcanticle",
+	],
 	"aeviandiscipline": [
 		"ironfist",
 		"owntempo",
@@ -183160,6 +184315,10 @@ const SERVER_ABILITY_COMPONENTS: {[id: string]: readonly string[]} = {
 		"guardianpresence",
 		"soundproof",
 		"waterabsorb",
+	],
+	"aevianmask": [
+		"dryskin",
+		"falsedevotion",
 	],
 	"aevianoath": [],
 	"aevianrocket": [
@@ -183303,6 +184462,9 @@ const SERVER_ABILITY_COMPONENTS: {[id: string]: readonly string[]} = {
 	"astralengine": [
 		"powerspot",
 	],
+	"astralorb": [
+		"telepathy",
+	],
 	"astralward": [],
 	"astralwatcher": [
 		"prankster",
@@ -183372,6 +184534,9 @@ const SERVER_ABILITY_COMPONENTS: {[id: string]: readonly string[]} = {
 	"barbharvest": [
 		"suctioncups",
 	],
+	"barnstormer": [
+		"rockhead",
+	],
 	"baskingscales": [],
 	"battery": [],
 	"battlearmor": [],
@@ -183387,6 +184552,9 @@ const SERVER_ABILITY_COMPONENTS: {[id: string]: readonly string[]} = {
 	"beastboost": [],
 	"beguilingbouquet": [
 		"aromaveil",
+	],
+	"berrycask": [
+		"gluttony",
 	],
 	"berserk": [],
 	"bewitchingmajesty": [
@@ -183419,6 +184587,10 @@ const SERVER_ABILITY_COMPONENTS: {[id: string]: readonly string[]} = {
 		"striker",
 		"flyingstab",
 		"flamebody",
+	],
+	"blazinglance": [
+		"firemane",
+		"powerdrill",
 	],
 	"blazingmane": [
 		"flashfire",
@@ -183469,12 +184641,17 @@ const SERVER_ABILITY_COMPONENTS: {[id: string]: readonly string[]} = {
 	"breakwater": [
 		"propellertail",
 	],
+	"briarhex": [],
 	"brokensanctuary": [
 		"battlearmor",
 	],
 	"broodguard": [
 		"thickfat",
 		"friendguard",
+	],
+	"broodkeeper": [
+		"owntempo",
+		"aromaveil",
 	],
 	"bruteforce": [],
 	"bulletproof": [],
@@ -183507,7 +184684,9 @@ const SERVER_ABILITY_COMPONENTS: {[id: string]: readonly string[]} = {
 		"eartheater",
 	],
 	"byxbysiontouch": [],
-	"cactuschorus": [],
+	"cactuschorus": [
+		"windpower",
+	],
 	"calculatedshot": [
 		"frisk",
 	],
@@ -183515,6 +184694,13 @@ const SERVER_ABILITY_COMPONENTS: {[id: string]: readonly string[]} = {
 	"calderacore": [
 		"solidrock",
 		"magmaarmor",
+	],
+	"caltropcase": [
+		"sturdy",
+	],
+	"calvingarmor": [
+		"rockhead",
+		"crumblingshell",
 	],
 	"canopyarcher": [
 		"scrappy",
@@ -183637,6 +184823,9 @@ const SERVER_ABILITY_COMPONENTS: {[id: string]: readonly string[]} = {
 	"convergence": [
 		"keeneye",
 	],
+	"coreauthority": [
+		"suctioncups",
+	],
 	"corneredfang": [
 		"guts",
 	],
@@ -183661,12 +184850,16 @@ const SERVER_ABILITY_COMPONENTS: {[id: string]: readonly string[]} = {
 	],
 	"costar": [],
 	"cottondown": [],
+	"counterbalance": [],
 	"counterclaw": [],
 	"cradleward": [
 		"sweetveil",
 	],
 	"creepingbloom": [
 		"infiltrator",
+	],
+	"crescentmoon": [
+		"healer",
 	],
 	"crescentrend": [],
 	"crimsonbastion": [
@@ -183686,6 +184879,9 @@ const SERVER_ABILITY_COMPONENTS: {[id: string]: readonly string[]} = {
 		"ironfist",
 		"innerfocus",
 	],
+	"crownjewel": [
+		"selfsufficient",
+	],
 	"crowntending": [],
 	"cruelshell": [],
 	"crueltag": [
@@ -183694,7 +184890,10 @@ const SERVER_ABILITY_COMPONENTS: {[id: string]: readonly string[]} = {
 		"baddreams",
 	],
 	"crumblingshell": [],
-	"crushingdepths": [],
+	"crushingdepths": [
+		"swiftswim",
+		"shellarmor",
+	],
 	"crushingvenom": [
 		"strongjaw",
 	],
@@ -183743,7 +184942,11 @@ const SERVER_ABILITY_COMPONENTS: {[id: string]: readonly string[]} = {
 	"cyclonerhythm": [
 		"unseenfist",
 	],
+	"dairyduty": [
+		"thickfat",
+	],
 	"damp": [],
+	"danceofdawn": [],
 	"dancer": [],
 	"darkaura": [],
 	"darkdominion": [
@@ -183802,6 +185005,9 @@ const SERVER_ABILITY_COMPONENTS: {[id: string]: readonly string[]} = {
 	],
 	"dissonantchime": [],
 	"dissonantecho": [],
+	"distortionlord": [
+		"infiltrator",
+	],
 	"divefisher": [
 		"waterveil",
 	],
@@ -183860,6 +185066,7 @@ const SERVER_ABILITY_COMPONENTS: {[id: string]: readonly string[]} = {
 		"telepathy",
 	],
 	"dreamstalker": [],
+	"dreamstride": [],
 	"dredger": [],
 	"dreepyvanguard": [
 		"stalwart",
@@ -183916,6 +185123,7 @@ const SERVER_ABILITY_COMPONENTS: {[id: string]: readonly string[]} = {
 	],
 	"eclipsevision": [],
 	"effectspore": [],
+	"egobreaker": [],
 	"eject": [],
 	"elasticbelly": [],
 	"eldritchremedy": [
@@ -183935,6 +185143,7 @@ const SERVER_ABILITY_COMPONENTS: {[id: string]: readonly string[]} = {
 		"cheekpouch",
 	],
 	"emergencyexit": [],
+	"emergencyresponse": [],
 	"emergencyshell": [],
 	"emperorsresolve": [
 		"competitive",
@@ -184044,11 +185253,13 @@ const SERVER_ABILITY_COMPONENTS: {[id: string]: readonly string[]} = {
 	],
 	"flyingstab": [],
 	"forecast": [],
+	"forestmimic": [],
 	"forestsurge": [],
 	"forewarn": [],
 	"forgegrit": [
 		"guts",
 	],
+	"forgeheart": [],
 	"forsakensleeper": [
 		"comatose",
 		"soundproof",
@@ -184068,7 +185279,9 @@ const SERVER_ABILITY_COMPONENTS: {[id: string]: readonly string[]} = {
 	"fossilram": [
 		"rockhead",
 	],
-	"fourthholdguard": [],
+	"fourthholdguard": [
+		"innerfocus",
+	],
 	"frameperfect": [
 		"innerfocus",
 	],
@@ -184145,6 +185358,9 @@ const SERVER_ABILITY_COMPONENTS: {[id: string]: readonly string[]} = {
 		"moxie",
 		"turnabout",
 	],
+	"gardengrace": [
+		"flowerveil",
+	],
 	"garlandgift": [
 		"flowerveil",
 	],
@@ -184184,6 +185400,9 @@ const SERVER_ABILITY_COMPONENTS: {[id: string]: readonly string[]} = {
 	"glacialmass": [
 		"heavymetal",
 		"thickfat",
+	],
+	"glacialplow": [
+		"scrappy",
 	],
 	"glacialprime": [
 		"slushrush",
@@ -184265,6 +185484,7 @@ const SERVER_ABILITY_COMPONENTS: {[id: string]: readonly string[]} = {
 	],
 	"guidinggallop": [
 		"pastelveil",
+		"innerfocus",
 	],
 	"guidingglow": [
 		"illuminate",
@@ -184277,6 +185497,7 @@ const SERVER_ABILITY_COMPONENTS: {[id: string]: readonly string[]} = {
 	"gulpmissile": [],
 	"guts": [],
 	"hadronengine": [],
+	"hallowedheart": [],
 	"hardyskin": [
 		"dryskin",
 		"vitalspirit",
@@ -184374,13 +185595,18 @@ const SERVER_ABILITY_COMPONENTS: {[id: string]: readonly string[]} = {
 		"sweetveil",
 		"friendguard",
 	],
+	"hoardinstinct": [
+		"gluttony",
+		"ripen",
+	],
 	"holdtheline": [],
 	"hollowhero": [
 		"innerfocus",
 	],
 	"holycow": [
-		"thickfat",
+		"aromaveil",
 	],
+	"homestretch": [],
 	"honeygather": [],
 	"hospitality": [],
 	"hotstreak": [
@@ -184492,6 +185718,9 @@ const SERVER_ABILITY_COMPONENTS: {[id: string]: readonly string[]} = {
 		"prismarmor",
 		"whiplash",
 	],
+	"islandchorus": [
+		"telepathy",
+	],
 	"islandcurrent": [
 		"swiftswim",
 		"windrider",
@@ -184517,6 +185746,9 @@ const SERVER_ABILITY_COMPONENTS: {[id: string]: readonly string[]} = {
 	"kickfiend": [
 		"striker",
 		"limber",
+	],
+	"kilnshell": [
+		"heatproof",
 	],
 	"kindledfury": [
 		"fluffy",
@@ -184546,7 +185778,9 @@ const SERVER_ABILITY_COMPONENTS: {[id: string]: readonly string[]} = {
 	"lastbrood": [
 		"swarm",
 	],
-	"lastcolour": [],
+	"lastcolour": [
+		"clearbody",
+	],
 	"lastfirework": [],
 	"lastingpromise": [
 		"friendguard",
@@ -184558,6 +185792,7 @@ const SERVER_ABILITY_COMPONENTS: {[id: string]: readonly string[]} = {
 		"naturalcure",
 	],
 	"launchchamber": [],
+	"lavareservoir": [],
 	"layeredcoat": [],
 	"layeredshell": [
 		"shellarmor",
@@ -184696,7 +185931,9 @@ const SERVER_ABILITY_COMPONENTS: {[id: string]: readonly string[]} = {
 	"medicinalscales": [],
 	"megalauncher": [],
 	"megasol": [],
-	"memoryfeast": [],
+	"memoryfeast": [
+		"gluttony",
+	],
 	"memoryleak": [],
 	"merchantofdeath": [
 		"frisk",
@@ -184744,7 +185981,15 @@ const SERVER_ABILITY_COMPONENTS: {[id: string]: readonly string[]} = {
 	"mistysurge": [],
 	"moldbreaker": [],
 	"monarchofice": [],
+	"monkeybusiness": [],
 	"moody": [],
+	"moomoomagic": [
+		"sapsipper",
+		"scrappy",
+	],
+	"moonlessnight": [
+		"earlybird",
+	],
 	"moonlightvigil": [
 		"innerfocus",
 		"pressure",
@@ -184801,7 +186046,9 @@ const SERVER_ABILITY_COMPONENTS: {[id: string]: readonly string[]} = {
 	"multiscale": [],
 	"multitype": [],
 	"mummy": [],
-	"mutableflesh": [],
+	"mutableflesh": [
+		"stickyhold",
+	],
 	"mycelialbond": [
 		"dryskin",
 	],
@@ -184829,10 +186076,12 @@ const SERVER_ABILITY_COMPONENTS: {[id: string]: readonly string[]} = {
 	"neutralization": [],
 	"neutralizinggas": [],
 	"nightforager": [],
-	"nighthoard": [],
+	"nighthoard": [
+		"thickfat",
+	],
 	"nighthunt": [
-		"strongjaw",
 		"intimidate",
+		"infiltrator",
 		"illuminate",
 	],
 	"nightmarepulse": [
@@ -184917,6 +186166,9 @@ const SERVER_ABILITY_COMPONENTS: {[id: string]: readonly string[]} = {
 	"overcoat": [],
 	"overgrow": [],
 	"owntempo": [],
+	"palereef": [
+		"waterabsorb",
+	],
 	"palmmastery": [
 		"thickfat",
 	],
@@ -184933,7 +186185,12 @@ const SERVER_ABILITY_COMPONENTS: {[id: string]: readonly string[]} = {
 		"pastelveil",
 	],
 	"pastelveil": [],
-	"patchworkheart": [],
+	"pastureguard": [
+		"stamina",
+	],
+	"patchworkheart": [
+		"oblivious",
+	],
 	"patientmarksman": [
 		"sniper",
 	],
@@ -185005,6 +186262,7 @@ const SERVER_ABILITY_COMPONENTS: {[id: string]: readonly string[]} = {
 		"hydrabond",
 		"friendguard",
 		"divinefavor",
+		"rearguard",
 	],
 	"phantombarrage": [
 		"clearbody",
@@ -185024,6 +186282,9 @@ const SERVER_ABILITY_COMPONENTS: {[id: string]: readonly string[]} = {
 	],
 	"pixilate": [],
 	"plasmaeruption": [],
+	"plunderfang": [
+		"strongjaw",
+	],
 	"plus": [],
 	"plushwhiplash": [
 		"whiplash",
@@ -185090,6 +186351,9 @@ const SERVER_ABILITY_COMPONENTS: {[id: string]: readonly string[]} = {
 		"mutableflesh",
 	],
 	"prismskimmer": [],
+	"prismskin": [
+		"stickyhold",
+	],
 	"prismwings": [
 		"tintedlens",
 	],
@@ -185164,6 +186428,10 @@ const SERVER_ABILITY_COMPONENTS: {[id: string]: readonly string[]} = {
 	"queenvenom": [],
 	"quickdraw": [],
 	"quickfeet": [],
+	"quillguard": [
+		"roughskin",
+		"poisonpoint",
+	],
 	"quillreservoir": [
 		"waterabsorb",
 	],
@@ -185171,7 +186439,9 @@ const SERVER_ABILITY_COMPONENTS: {[id: string]: readonly string[]} = {
 		"rockhead",
 		"flashfire",
 	],
-	"radiantmalice": [],
+	"radiantmalice": [
+		"infiltrator",
+	],
 	"ragingbeast": [
 		"guts",
 		"moldbreaker",
@@ -185200,6 +186470,7 @@ const SERVER_ABILITY_COMPONENTS: {[id: string]: readonly string[]} = {
 	"raincourier": [
 		"raindish",
 	],
+	"raincrown": [],
 	"raindish": [],
 	"rainlitgrowth": [
 		"raindish",
@@ -185238,6 +186509,14 @@ const SERVER_ABILITY_COMPONENTS: {[id: string]: readonly string[]} = {
 		"battery",
 	],
 	"reckless": [],
+	"redline": [],
+	"reefarmor": [
+		"shellarmor",
+	],
+	"reefbreaker": [],
+	"reefguard": [
+		"naturalrecovery",
+	],
 	"reflector": [],
 	"refrigerate": [],
 	"regenerator": [],
@@ -185520,6 +186799,10 @@ const SERVER_ABILITY_COMPONENTS: {[id: string]: readonly string[]} = {
 	],
 	"scrapbreaker": [],
 	"scrapcollector": [],
+	"scrapfighter": [
+		"hustle",
+		"scrappy",
+	],
 	"scrappy": [],
 	"screencleaner": [],
 	"seablessing": [
@@ -185534,6 +186817,9 @@ const SERVER_ABILITY_COMPONENTS: {[id: string]: readonly string[]} = {
 		"overcoat",
 	],
 	"secondbrew": [],
+	"secondpour": [
+		"naturalcure",
+	],
 	"secondwind": [],
 	"seedcourier": [],
 	"seedsower": [],
@@ -185578,7 +186864,9 @@ const SERVER_ABILITY_COMPONENTS: {[id: string]: readonly string[]} = {
 	"shadowshield": [],
 	"shadowstep": [],
 	"shadowtag": [],
-	"sharedanguish": [],
+	"sharedanguish": [
+		"synchronize",
+	],
 	"sharpness": [],
 	"shattercrust": [
 		"crumblingshell",
@@ -185586,6 +186874,10 @@ const SERVER_ABILITY_COMPONENTS: {[id: string]: readonly string[]} = {
 	"shatterguard": [
 		"sturdy",
 		"crumblingshell",
+	],
+	"shedandseek": [
+		"shedskin",
+		"technician",
 	],
 	"sheddecoy": [],
 	"shedscales": [],
@@ -185614,6 +186906,7 @@ const SERVER_ABILITY_COMPONENTS: {[id: string]: readonly string[]} = {
 	"siegebeak": [
 		"rockhead",
 	],
+	"siegeclaw": [],
 	"siegegrip": [
 		"moldbreaker",
 	],
@@ -185767,16 +187060,15 @@ const SERVER_ABILITY_COMPONENTS: {[id: string]: readonly string[]} = {
 	"soulstrike": [],
 	"soundproof": [],
 	"sovereignarsenal": [],
+	"spaceweaver": [
+		"suctioncups",
+	],
 	"speedboost": [],
 	"spentforce": [],
 	"spicyspray": [],
 	"spinfiend": [
 		"technician",
 		"steadfast",
-	],
-	"spinyhide": [
-		"roughskin",
-		"poisonpoint",
 	],
 	"spiralevolution": [
 		"powerdrill",
@@ -185786,6 +187078,7 @@ const SERVER_ABILITY_COMPONENTS: {[id: string]: readonly string[]} = {
 		"innerfocus",
 	],
 	"splintershell": [
+		"shellarmor",
 		"aftermath",
 	],
 	"spoonbend": [],
@@ -185837,6 +187130,7 @@ const SERVER_ABILITY_COMPONENTS: {[id: string]: readonly string[]} = {
 	],
 	"steadfast": [],
 	"steadyaim": [],
+	"steadybank": [],
 	"steadyswimmer": [],
 	"steamengine": [],
 	"steamforge": [
@@ -185867,6 +187161,9 @@ const SERVER_ABILITY_COMPONENTS: {[id: string]: readonly string[]} = {
 	],
 	"stokebelly": [
 		"gluttony",
+	],
+	"stonecircle": [
+		"rockypayload",
 	],
 	"stonewall": [
 		"sturdy",
@@ -185905,9 +187202,13 @@ const SERVER_ABILITY_COMPONENTS: {[id: string]: readonly string[]} = {
 		"infiltrator",
 	],
 	"stratosphericforce": [],
+	"streetrunner": [
+		"quickfeet",
+	],
 	"streettyrant": [
 		"intimidate",
 		"moldbreaker",
+		"shedskin",
 	],
 	"striker": [],
 	"strikerfrenzy": [],
@@ -186069,14 +187370,19 @@ const SERVER_ABILITY_COMPONENTS: {[id: string]: readonly string[]} = {
 		"hydration",
 		"raindish",
 	],
+	"timekeeper": [
+		"oblivious",
+	],
 	"timeslip": [],
 	"tintedlens": [],
 	"tirelessmuscle": [
 		"innerfocus",
 	],
-	"titanpincer": [],
+	"titanpincer": [
+		"hypercutter",
+	],
 	"titansknuckles": [
-		"ironfist",
+		"innerfocus",
 	],
 	"tomeofavarice": [
 		"misalignedstars",
@@ -186119,6 +187425,9 @@ const SERVER_ABILITY_COMPONENTS: {[id: string]: readonly string[]} = {
 		"merciless",
 	],
 	"trace": [],
+	"trailguard": [
+		"gluttony",
+	],
 	"transfixinggaze": [],
 	"transistor": [],
 	"treasuretitan": [
@@ -186162,6 +187471,10 @@ const SERVER_ABILITY_COMPONENTS: {[id: string]: readonly string[]} = {
 	],
 	"turboblaze": [],
 	"turnabout": [],
+	"tuskarmor": [
+		"battlearmor",
+		"sturdy",
+	],
 	"twilightinstinct": [
 		"ultrainstinct",
 		"opportunist",
@@ -186175,6 +187488,9 @@ const SERVER_ABILITY_COMPONENTS: {[id: string]: readonly string[]} = {
 		"powerdrill",
 	],
 	"twinfocus": [],
+	"twinscoops": [
+		"competitive",
+	],
 	"twintails": [],
 	"tyrantdomain": [
 		"reliccrown",
@@ -186193,6 +187509,7 @@ const SERVER_ABILITY_COMPONENTS: {[id: string]: readonly string[]} = {
 		"dragonize",
 		"berserk",
 	],
+	"unboundcrown": [],
 	"unboundspirit": [
 		"vitalspirit",
 	],
@@ -186307,6 +187624,9 @@ const SERVER_ABILITY_COMPONENTS: {[id: string]: readonly string[]} = {
 	"vesselofruin": [],
 	"victorylap": [],
 	"victorystar": [],
+	"vigorguard": [
+		"vitalspirit",
+	],
 	"vinerelay": [],
 	"violentrush": [],
 	"vitalcircuit": [],
@@ -186368,11 +187688,15 @@ const SERVER_ABILITY_COMPONENTS: {[id: string]: readonly string[]} = {
 		"infiltrator",
 	],
 	"voltabsorb": [],
+	"voltsiphon": [
+		"voltabsorb",
+	],
 	"wailingsnow": [],
 	"wanderingspirit": [],
 	"warship": [
 		"swiftswim",
 		"strongjaw",
+		"reefbreaker",
 	],
 	"wastingsurge": [],
 	"waterabsorb": [],
@@ -188582,6 +189906,16 @@ for (const id of ['raichu', 'raichualola', 'raichumegax', 'raichumegay']) { CUST
 for (const id of ['pidgey', 'pidgeotto']) CUSTOM_LEARNSET_REMOVALS[id] = [...(CUSTOM_LEARNSET_REMOVALS[id] || []), 'sing'];
 // BEGIN SERVER WORKING SYNC LEARNSET EXCLUSIONS
 const SERVER_GEN9_LEARNSET_EXCLUSIONS: {[id: string]: readonly string[]} = {
+	"dusknoir": [
+		"partingshot",
+		"naturalgift",
+		"seedflare",
+	],
+	"dusknoirmega": [
+		"partingshot",
+		"naturalgift",
+		"seedflare",
+	],
 	"umbreon": [
 		"cosmicpower",
 		"naturalgift",
@@ -192565,14 +193899,6 @@ const SERVER_GEN9_LEARNSET_EXCLUSIONS: {[id: string]: readonly string[]} = {
 		"naturalgift",
 		"seedflare",
 		"cometpunch",
-	],
-	"dusknoirmega": [
-		"naturalgift",
-		"seedflare",
-	],
-	"dusknoir": [
-		"naturalgift",
-		"seedflare",
 	],
 	"rotom": [
 		"naturalgift",
@@ -198897,10 +200223,12 @@ Object.assign(CUSTOM_ITEM_UPDATES, {
 		"isNonstandard": "Future",
 		"megaStone": {
 			"Mismagius": "Mismagius-Mega",
+			"Mismagius-Aevian": "Mismagius-Mega",
 			"Gardevoir": "Gardevoir-Void-Mega",
 		},
 		"itemUser": [
 			"Mismagius",
+			"Mismagius-Aevian",
 			"Gardevoir",
 		],
 		"fling": {
@@ -202316,9 +203644,11 @@ Object.assign(CUSTOM_ITEM_UPDATES, {
 		"isNonstandard": null,
 		"megaStone": {
 			"Roserade": "Roserade-Mega",
+			"Roserade-Aevian": "Roserade-Mega",
 		},
 		"itemUser": [
 			"Roserade",
+			"Roserade-Aevian",
 		],
 		"fling": {
 			"basePower": 80,
@@ -206829,7 +208159,7 @@ const ABILITY_GUIDES: Record<string, {summary: string, points?: string[]}> = {
 		"summary": "+10% power per loss (max 50%). Bypass screens at 2, block flinches at 4, heal 25% once at 5.",
 	},
 	"relicscale": {
-		"summary": "Water Veil. At full HP take 40% less super-effective damage. First such hit heals ⅛ per entry.",
+		"summary": "Water Veil. Above half HP take 40% less super-effective damage. First such hit heals ⅙ per entry.",
 	},
 	"relicimpact": {
 		"summary": "Sturdy. Survive at half HP or less to clear Attack drops and gain +1 Speed once per entry.",
@@ -207003,13 +208333,13 @@ const ABILITY_GUIDES: Record<string, {summary: string, points?: string[]}> = {
 		],
 	},
 	"sharedanguish": {
-		"summary": "Once per turn share ⅓ of damage survived, capped at ⅛ per foe. In FFA, share ½ capped at ⅙.",
+		"summary": "Once per turn share ½ of damage survived, capped at ⅙ per foe. In FFA, share 60% capped at ⅕.",
 	},
 	"memoryfeast": {
-		"summary": "Once per entry, hit a foe to disable its last move for two turns and heal ⅛ HP.",
+		"summary": "Once per entry, hit a foe to disable its last move for two turns and heal ¼ HP.",
 	},
 	"mutableflesh": {
-		"summary": "Survive a super-effective hit to heal ¼ HP and halve that type’s damage until switching.",
+		"summary": "First weakness hit deals 20% less. Survive to cure status, heal 25% and resist that type.",
 	},
 	"royalscales": {
 		"summary": "Adapts to a weakness, doubles Speed in rain and turns Normal moves into Dragon.",
@@ -207138,7 +208468,7 @@ const ABILITY_GUIDES: Record<string, {summary: string, points?: string[]}> = {
 		],
 	},
 	"voidcraft": {
-		"summary": "Gains Fairy STAB. Ghost and Fairy hits charge Witch Moon to block healing.",
+		"summary": "Ghost + Fairy charge Witch Moon. Aevian uses Grass instead of Fairy for STAB, Knell and charge.",
 	},
 	"phalanxform": {
 		"summary": "Eligible attacks hit three times. Fighting and Steel hits charge Reflect.",
@@ -207367,6 +208697,20 @@ const FORMER_FORM_MOVES: Partial<Record<string, string>> = {
 // END SERVER WORKING SYNC FORM MOVE ALIASES
 // BEGIN SERVER WORKING SYNC STONE MOVE ROUTES
 const STONE_MOVE_ROUTES = [
+	{
+		"form": "magearnamega",
+		"species": "magearna",
+		"stone": "magearnite",
+		"base": "steelbeam",
+		"move": "nullburst",
+	},
+	{
+		"form": "magearnaoriginalmega",
+		"species": "magearnaoriginal",
+		"stone": "magearnite",
+		"base": "steelbeam",
+		"move": "nullburst",
+	},
 	{
 		"form": "umbreonperfect",
 		"species": "umbreon",
@@ -207998,6 +209342,13 @@ const STONE_MOVE_ROUTES = [
 		"move": "witchmoon",
 	},
 	{
+		"form": "mismagiusmega",
+		"species": "mismagiusaevian",
+		"stone": "duskstone",
+		"base": "moonblast",
+		"move": "witchmoon",
+	},
+	{
 		"form": "noctowlmega",
 		"species": "noctowl",
 		"stone": "noctowlite",
@@ -208063,6 +209414,13 @@ const STONE_MOVE_ROUTES = [
 	{
 		"form": "roserademega",
 		"species": "roserade",
+		"stone": "roseradite",
+		"base": "gigadrain",
+		"move": "briardrain",
+	},
+	{
+		"form": "roserademega",
+		"species": "roseradeaevian",
 		"stone": "roseradite",
 		"base": "gigadrain",
 		"move": "briardrain",
@@ -208428,6 +209786,21 @@ const STANCE_MOVE_ROUTES: Record<string, {
 		"ability": "canopyarcher",
 		"base": "spiritshackle",
 		"move": "phantomquill",
+	},
+	"stunfisk": {
+		"ability": "mudflatdynamo",
+		"base": "electroweb",
+		"move": "bogsurge",
+	},
+	"stunfiskgalar": {
+		"ability": "ironclamp",
+		"base": "snaptrap",
+		"move": "steelmaw",
+	},
+	"carnivine": {
+		"ability": "apexflytrap",
+		"base": "snaptrap",
+		"move": "pitchertrap",
 	},
 	"clawitzer": {
 		"ability": "maximumoutput",
@@ -209958,6 +211331,7 @@ const Dex = new class implements ModdedDex {
 
 	getBankedPressureLabel(pokemon: {
 		active?: boolean, fainted?: boolean, bankedPressure?: number, ability?: string, baseAbility?: string,
+		passives?: readonly string[], speciesForme?: string,
 	}) {
 		const stage = pokemon.bankedPressure;
 		if (pokemon.active || pokemon.fainted || !stage) return '';
@@ -209966,6 +211340,8 @@ const Dex = new class implements ModdedDex {
 			return stage === 3 ? 'Rainbow Sword ready' : 'Harmony ' + (stage * 2) + '/6';
 		}
 		if (stage !== 1 && stage !== 2) return '';
+		const passives = pokemon.passives || (pokemon.speciesForme ? this.species.get(pokemon.speciesForme).passives : []);
+		if (passives.some(id => toID(id) === 'perfectform')) return stage === 2 ? 'Kiai ready' : 'Kiai 1/2';
 		// Ignore banked counters from battles started before these meters were retired.
 		if (['enlightenment', 'atrocity', 'streettyrant', 'rimeknuckle', 'bogbody', 'slowclamp',
 			'titansknuckles', 'royalsun', 'tomeofavarice'].includes(ability)) return '';
@@ -211041,8 +212417,13 @@ const Dex = new class implements ModdedDex {
 		const id = toID(species);
 		const abilityID = ability ? this.abilities.get(ability).id : '';
 		const route = STANCE_MOVE_ROUTES[id + ':' + abilityID] || STANCE_MOVE_ROUTES[id];
-		if (!route) return null;
-		return route.ability === abilityID || this.species.get(species).passives.includes(route.ability) ? route : null;
+		if (route?.ability === abilityID) return route;
+		for (const passive of this.species.get(species).passives) {
+			if (route?.ability === passive) return route;
+			const inherited = STANCE_MOVE_ROUTES[id + ':' + passive];
+			if (inherited) return inherited;
+		}
+		return null;
 	}
 
 	getMegaMovePreviews(moveName: string, set?: Partial<PokemonSet> | null, dex: ModdedDex = this) {
@@ -211077,6 +212458,7 @@ const Dex = new class implements ModdedDex {
 			if (!signature) continue;
 			const label = form.match(/-Mega-([XYZ])(?:-Alt)?$/i);
 			let converted = dex.moves.get(signature);
+			if (signature === 'witchmoon' && species.id === 'mismagiusaevian') converted = {...converted, type: 'Grass'};
 			if (converted.flags.adaptivecategory) {
 				const category = this.adaptiveSetCategory(converted, set, dex.species.get(form));
 				if (category !== converted.category) converted = {...converted, category};
@@ -211257,6 +212639,11 @@ const Dex = new class implements ModdedDex {
 		const {species} = this.getAbilityFormPreview(set, dex);
 		return species.exists ? this.adaptiveSetCategory(move, set, species) : move.category;
 	}
+	isCustomSignature(move: Move) {
+		// Custom move numbers begin above the Max Move range. Never promote battle-only conversions.
+		return move.num > 1000 && !move.isZ && !move.isMax && !move.flags.megasignature;
+	}
+
 	getTeambuilderMoveDisplay(move: Move, set: PokemonSet | null | undefined, dex: ModdedDex = this) {
 		const category = this.getTeambuilderMoveCategory(move, set, dex);
 		if (category !== move.category) move = {...move, category};
@@ -211268,6 +212655,21 @@ const Dex = new class implements ModdedDex {
 				return {...move, type, basePower, accuracy, shortDesc};
 			}
 			return move;
+		}
+		if (dex.gen === 9 && set?.species && (move.id === 'ancestralwrath' || move.id === 'milkdrink')) {
+			const species = this.getAbilityFormPreview(set, dex).species;
+			if (!species.exists) return move;
+			if (move.id === 'ancestralwrath') {
+				// No defender in the builder. Show the normal fallback and the actual matchup choices.
+				const choices = Array.from(new Set(species.types));
+				const tera = set.teraType;
+				const extra = tera && tera !== 'Stellar' && !choices.includes(tera as TypeName) ? ' (or ' + tera + ' after Tera)' : '';
+				return {...move, type: choices[0], shortDesc: 'Uses ' + choices.join(' or ') + extra +
+					' by matchup. 130 power when outnumbered.'};
+			}
+			if (species.passives.includes('moomoomagic')) {
+				return {...move, target: 'adjacentAllyOrSelf' as const, shortDesc: 'Heals the user or an adjacent ally by 50% of its max HP.'};
+			}
 		}
 		if (!set?.species || !['gildedarrow', 'gildedhelix', 'blacktestament'].includes(move.id)) return move;
 		const display = this.getAbilityFormPreviewSet(set, dex);
@@ -211340,6 +212742,7 @@ const Dex = new class implements ModdedDex {
 						['politoed', 'politoedrejuv', 'aevianking'], ['poliwrath', 'poliwrathrejuv', 'aevianascendance'],
 						['galvantula', 'galvantularejuv', 'aevianweb'],
 						['unfezant', 'unfezantrejuv', 'aevianwing'], ['musharna', 'musharnarejuv', 'aeviandream'],
+
 						['donphan', 'donphanrejuv', 'aevianfrost'], ['drapion', 'drapionrejuv', 'aeviantoxin'],
 						['breloom', 'breloomrejuv', 'aevianspark'], ['sigilyph', 'sigilyphrejuv', 'aeviangrief'],
 						['veluza', 'veluzarejuv', 'aevianrocket'], ['turtonator', 'turtonatorrejuv', 'aevianglacier'],

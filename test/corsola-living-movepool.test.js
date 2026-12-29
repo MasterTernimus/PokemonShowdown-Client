@@ -14,7 +14,7 @@ describe('Living Corsola client selection pools', () => {
 			}
 		});
 		it(id + ' retains established coral support', () => {
-			for (const move of ['surf', 'ancientpower', 'confuseray', 'curse']) {
+			for (const move of ['surf', 'ancientpower', 'confuseray', 'curse', 'chillingwater', 'muddywater', 'haze', 'helpinghand']) {
 				assert(raw[id].learnset[move], id + ': ' + move);
 				assert(encoded[id][move], id + ': ' + move);
 			}

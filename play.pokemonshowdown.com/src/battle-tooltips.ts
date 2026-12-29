@@ -86,8 +86,8 @@ class ModifiableValue {
 			(this.dualWieldPower ||
 				[
 					'perfectform',
-					'titansknuckles',
-					'blazemastery',
+					'gritandglory', 'crushingdepths',
+					'blazemastery', 'grandstriker',
 					'plushwhiplash',
 					'tidalpoise',
 					'abyssalclaws',
@@ -110,7 +110,9 @@ class ModifiableValue {
 					'divefisher',
 					'scatterbrain',
 					'springstriker', 'summerstriker', 'autumnstriker', 'winterstriker',
+					'plunderfang', 'scrapfighter', 'shedandseek',
 				].includes(activeId) ||
+				(activeId === 'stonecircle' && abilityName === 'Rocky Payload') ||
 				(activeId === 'worldaxis' && abilityName === 'Relic Beam') ||
 				(activeId === 'quarrycannon' && abilityName === 'Mega Launcher') ||
 				(['updraft', 'stormsovereign'].includes(activeId) && abilityName === 'Competitive') ||
@@ -799,6 +801,10 @@ class BattleTooltips {
 		move: Move, isZOrMax: string, pokemon: Pokemon, serverPokemon: ServerPokemon,
 		gmaxMove?: Move, requestTarget?: MoveTarget
 	) {
+		if (!isZOrMax && move.id === 'rollout' &&
+			new ModifiableValue(this.battle, pokemon, serverPokemon).tryAbility('Rolling Fortress')) {
+			move = {...move, basePower: 90, accuracy: 100, desc: 'No forced repeats. Defense Curl doubles the power.'};
+		}
 		if (!isZOrMax && move.id === 'extremespeed' && toID(pokemon.getSpeciesForme()) === 'arcaninebattlebond' &&
 			new ModifiableValue(this.battle, pokemon, serverPokemon).tryAbility('Sacred Bond')) {
 			move = this.battle.dex.moves.get('sacredrush');
@@ -1254,8 +1260,9 @@ class BattleTooltips {
 			if (move.flags.contact) {
 				text += `<p class="movetag">&#x2713; Contact <small>(triggers Iron Barbs, Spiky Shield, etc)</small></p>`;
 			}
+			const piercesGuard = this.battle.gen === 9 && move.id.startsWith('gmax');
 			if (move.flags.sound) {
-				text += `<p class="movetag">&#x2713; Sound <small>(doesn't affect Soundproof pokemon)</small></p>`;
+				text += `<p class="movetag">&#x2713; Sound <small>${piercesGuard ? (move.id === 'gmaxdrumsolo' ? 'Ignores breakable abilities' : '25% damage through sound immunity') : 'Blocked by Soundproof'}</small></p>`;
 			}
 			if (move.flags.powder && this.battle.gen > 5) {
 				text += `<p class="movetag">&#x2713; Powder <small>(doesn't affect Grass, Overcoat, Safety Goggles)</small></p>`;
@@ -1273,7 +1280,7 @@ class BattleTooltips {
 				text += `<p class="movetag">&#x2713; Recoil <small>(boosted by Reckless)</small></p>`;
 			}
 			if (move.flags.bullet) {
-				text += `<p class="movetag">&#x2713; Bullet-like <small>(doesn't affect Bulletproof pokemon)</small></p>`;
+				text += `<p class="movetag">&#x2713; Bullet-like <small>${piercesGuard ? '25% damage through bullet immunity' : 'Blocked by Bulletproof'}</small></p>`;
 			}
 			if (move.flags.arrow) {
 				text += `<p class="movetag">&#x2713; Arrow <small>(Fallen Star / Dual Wield)</small></p>`;
@@ -1288,7 +1295,7 @@ class BattleTooltips {
 				text += `<p class="movetag">&#x2713; Slicing <small>(boosted by Sharpness)</small></p>`;
 			}
 			if (move.flags.wind) {
-				text += `<p class="movetag">&#x2713; Wind <small>(activates Wind Power and Wind Rider)</small></p>`;
+				text += `<p class="movetag">&#x2713; Wind <small>${piercesGuard ? '25% damage through wind immunity' : 'Activates Wind Power and Wind Rider'}</small></p>`;
 			}
 		}
 		return text;
@@ -1771,7 +1778,7 @@ class BattleTooltips {
 		else stats.atk *= 2;
 	}
 	 if (ability === 'hugepower') stats.atk *= 2;
-		if (ability === 'hustle' || (ability === 'gorillatactics' && !clientPokemon?.volatiles['dynamax'])) {
+		if (ability === 'hustle' || ability === 'scrapfighter' || (ability === 'gorillatactics' && !clientPokemon?.volatiles['dynamax'])) {
 			stats.atk = Math.floor(stats.atk * 1.5);
 		}
 		if (weather) {
@@ -1931,7 +1938,9 @@ class BattleTooltips {
 					// Pokemon with Hisui evolutions
 					evoSpecies.isNonstandard === "Unobtainable";
 		});
-		if (fieldAbilityEffects.has(toID('leekguard')) ||
+		const hasGuard = ['leekguard', 'vigorguard', 'quillguard', 'reefguard', 'trailguard']
+			.some(id => fieldAbilityEffects.has(toID(id)));
+		if (hasGuard ||
 			(item === 'eviolite' && (isNFE || this.battle.dex.species.get(serverPokemon.speciesForme).id === 'dipplin')) ||
 			(item === 'eeviumz' && eeviumZBoostsDefenses(serverPokemon.speciesForme,
 				clientPokemon?.getSpeciesForme(serverPokemon) || serverPokemon.speciesForme))) {
@@ -2055,7 +2064,7 @@ class BattleTooltips {
 
 	/** Mirrors verified server Speed hooks, not merely component labels. */
 	swiftSwimSpeedBoost(ability: string, weather: string, item = ''): boolean {
-		const fullSwiftSwim = ['swiftswim', 'swiftvenom', 'islandcurrent', 'noblerider', 'warship', 'aevianrocket',
+		const fullSwiftSwim = ['swiftswim', 'crushingdepths', 'swiftvenom', 'islandcurrent', 'noblerider', 'warship', 'aevianrocket',
 			'swiftdrill', 'emperorsresolve', 'ragingcurrent', 'crosscurrent', 'prismscale', 'royalscales',
 			'tidaljaw', 'helios', 'tidaldominion', 'currentcoil', 'stormcircuit'].includes(ability);
 		const rain = item !== 'utilityumbrella' && ['raindance', 'primordialsea'].includes(weather);
@@ -2285,6 +2294,9 @@ class BattleTooltips {
 		if (!pokemon) return [moveType, category];
 
 		let pokemonTypes = pokemon.getTypeList(serverPokemon);
+		if (move.id === 'witchmoon' && toID(pokemon.megaOrigin || pokemon.speciesForme) === 'mismagiusaevian') {
+			moveType = 'Grass';
+		}
 		const azureTypes = move.id === 'azuresever' ?
 			Dex.getStanceMoveRoute(pokemon.speciesForme, 'Azure Flash')?.azureTypes : undefined;
 		if (move.id === 'lightfall' || move.id === 'azuresever') moveType = azureTypes?.[0] || pokemonTypes[0];
@@ -2734,9 +2746,9 @@ class BattleTooltips {
 			pokemon, serverPokemon, target);
 		if (fieldPower) move = {...move, category: fieldPower.result.move.category};
 		value.reset(fieldPower ? fieldPower.result.move.basePower : move.basePower);
-		if (moveType === 'Rock' && move.category !== 'Status' && (this.battle.hasPseudoWeather('Mountain Terrain') ||
-			this.battle.hasPseudoWeather('Snowy Mountain Terrain') || this.battle.hasPseudoWeather('Volcanic Top Terrain'))) {
-			value.abilityModify(2, 'Rocky Payload');
+		if (moveType === 'Rock' && move.category !== 'Status') {
+			const mountains = ['Mountain Terrain', 'Snowy Mountain Terrain', 'Volcanic Top Terrain'];
+			value.abilityModify(mountains.some(field => this.battle.hasPseudoWeather(field)) ? 2 : 1.5, 'Rocky Payload');
 		}
 		if (move.id === Dex.megaMoveConversions.watershuriken?.greninjamega && value.tryAbility('Aegis Tide')) {
 			value.set(hit === 1 ? 90 : 20, 'Aegis Tide');
@@ -3039,8 +3051,19 @@ class BattleTooltips {
 		if (this.battle.hasPseudoWeather('Chessboard Terrain') && value.tryAbility('Competitive')) {
 			value.abilityModify(Math.max(1, Math.min((1 - serverPokemon.hp / serverPokemon.maxhp) / 0.8 + 1, 2)), 'Competitive');
 		}
+		if (moveType === 'Normal' && move.category !== 'Status') value.abilityModify(1.3, 'Barnstormer');
+		if ((moveType === 'Bug' || moveType === 'Psychic') && this.battle.hasPseudoWeather('Trick Room')) {
+			value.abilityModify(1.3, 'Astral Orb');
+		}
+		if (moveType === 'Steel' && move.category === 'Physical' && (target?.boosts.def || 0) < 0) {
+			value.abilityModify(1.3, 'Crushing Depths');
+		}
 		if (move.flags['punch']) {
-			value.abilityModify(1.4, 'Iron Fist');
+			if (move.id === 'gmaxchistrike' && value.tryAbility('Perfect Form')) {
+				value.abilityModify(1.2, 'Perfect Form');
+			} else {
+				value.abilityModify(1.4, 'Iron Fist');
+			}
 		}
 		if (!drillProfile && (move.flags['pulse'] || move.flags['bullet'])) {
 			value.abilityModify(1.5, "Mega Launcher");
@@ -3060,6 +3083,8 @@ class BattleTooltips {
 		if (value.value <= value.technicianThreshold()) {
 			value.abilityModify(1.5, "Technician");
 		}
+		if (serverPokemon.prismLastType && serverPokemon.prismLastType !== moveType && move.category !== 'Status' &&
+			(!target || target.side !== pokemon.side)) value.abilityModify(1.25, 'Prism Skin');
 		if ((move.flags as any).kick) value.abilityModify(1.1, 'Tripwire Kick');
 		if ((move.flags as any).kick && !value.abilityModify(1.4, 'Striker')) value.abilityModify(1.4, 'Long Stride');
 		if (moveType === 'Grass' || move.flags.slicing) value.abilityModify(1.3, 'Canopy Mastery');
@@ -3128,6 +3153,10 @@ class BattleTooltips {
 			if (value.tryAbility('Hydra Bond') || Dex.getAbilityEffects(toID(pokemon.effectiveAbility(serverPokemon))).has('hydrabond' as ID)) {
 				value.powerAbilityModify(1.2, 'Hydra Bond');
 			}
+		}
+		if ((pokemon.volatiles.heroanswer || pokemon.volatiles.heropriority) &&
+			move.category !== 'Status' && !move.ohko && !move.flags.futuremove) {
+			value.abilityModify(1.3, 'Hollow Hero');
 		}
 		if (move.flags.slicing && move.category !== 'Status') {
 			const cold = drillField === 'coldeclipseterrain';
@@ -3216,13 +3245,21 @@ class BattleTooltips {
 					if (!auraBoosted) ownAura = active === pokemon;
 					auraBoosted = 'Dark Aura';
 				}
-				if (effects.has('aurabreak' as ID)) auraBroken = true;
+				if (effects.has('aurabreak' as ID)) {
+					auraBroken = true;
+					if (active === pokemon && target && target.side !== pokemon.side &&
+						!(this.battle.gameType === 'multi' && target.side.n % 2 === pokemon.side.n % 2) &&
+						Object.values(target.boosts).some(stage => stage > 0)) {
+						value.modify(1.2, 'Aura Break');
+					}
+				}
 				const allied = active.side === pokemon.side || this.battle.gameType === 'multi' &&
 					active.side.n % 2 === pokemon.side.n % 2;
 				if (!allied) continue;
 				if (move.flags.sound) {
 					if (effects.has('resonanceforce' as ID)) offerSound(active === pokemon ? 1.5 : 1.3, 'Resonance Force', active);
 					if (active === pokemon) {
+						if (effects.has('cactuschorus' as ID)) offerSound(1.3, 'Cactus Chorus', active);
 						if (effects.has('punkrock' as ID)) {
 							offerSound(['bigtopterrain', 'caveterrain'].includes(drillField) ? 1.5 : 1.3, 'Punk Rock', active);
 						}
@@ -3396,8 +3433,11 @@ class BattleTooltips {
 		].includes(move.id)) && value.tryAbility('Relic Beam')) {
 			value.modify(1.3, 'Relic Beam');
 		}
-		if (pokemon.volatiles.worldaxis && move.category !== 'Status' && value.tryAbility('World Axis')) {
-			value.modify(1.5, 'World Axis charge');
+		if (target && target.side !== pokemon.side && move.category !== 'Status' &&
+			['Water', 'Dark'].includes(moveType) && value.tryAbility('Siege Claw')) {
+			const fortified = target.boosts.def > 0 || target.boosts.spd > 0 ||
+				['reflect', 'lightscreen', 'auroraveil'].some(id => target.side.sideConditions[id]);
+			value.modify(fortified ? 1.5 : 1.2, 'Siege Claw');
 		}
 		if (pokemon.volatiles.sublight && move.category !== 'Status' && !move.isZ && !move.isMax) {
 			value.modify(1.3, 'Sublight');

@@ -44,7 +44,8 @@ describe('Approved shortlist and Burning Rage presentation', () => {
     assert(Dex.getAbilityComponentExclusions(passive,row.passives,species).includes(component));
    }
   }
-  for(const [id, removed] of [['chargedtail','static'],['lancepoint','keeneye'],['titanpincer','hypercutter']]) {
+  assert(Dex.getAbilityEffects('titanpincer').has('hypercutter'));
+  for(const [id, removed] of [['chargedtail','static'],['lancepoint','keeneye']]) {
    assert(!Dex.getAbilityEffects(id).has(removed),id);
   }
  });

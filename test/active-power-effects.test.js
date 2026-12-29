@@ -19,6 +19,57 @@ describe('Active aura and team power displays', () => {
 			stats: {atk: 100, def: 100, spa: 100, spd: 100, spe: 100}};
 		tips = new BattleTooltips(battle);
 	});
+	it('applies Prism Skin after the Technician threshold and only against foes', () => {
+		own.speciesForme = 'Kecleon';
+		own.passives = ['prismskin'];
+		own.ability = own.baseAbility = 'Shed and Seek';
+		const move = Dex.moves.get('trailblaze');
+		const power = target => tips.getMoveBasePower(move, 'Grass', new ModifiableValue(battle, p, own), target).value;
+		assert.equal(power(q), 75);
+		own.prismLastType = 'Fire';
+		assert.equal(power(q), 93.75);
+		assert.equal(power(battle.p1.active[1]), 75);
+		own.prismLastType = 'Grass';
+		assert.equal(power(q), 75);
+	});
+	it('recognizes the Strong Jaw boost in Plunder Fang', () => {
+		own.speciesForme = 'Raticate';
+		own.ability = own.baseAbility = 'Plunder Fang';
+		assert.equal(tips.getMoveBasePower(Dex.moves.get('crunch'), 'Dark', new ModifiableValue(battle, p, own), q).value, 120);
+	});
+	it('shows Rocky Payload from Stone Circle and reserves passive Power Spot for the partner', () => {
+		own.speciesForme = 'Stonjourner';
+		own.ability = own.baseAbility = 'Stone Circle';
+		own.passives = ['powerspot'];
+		const move = Dex.moves.get('rockslide');
+		const power = () => tips.getMoveBasePower(move, 'Rock', new ModifiableValue(battle, p, own), q).value;
+		assert.equal(power(), move.basePower * 1.5);
+		own.ability = own.baseAbility = 'Sturdy';
+		assert.equal(power(), move.basePower);
+	});
+	it('shows the Cactus Chorus sound bonus once for Maractus', () => {
+		own.speciesForme = 'Maractus';
+		own.passives = ['cactuschorus'];
+		own.ability = own.baseAbility = 'Solar Rush';
+		const power = id => tips.getMoveBasePower(Dex.moves.get(id), 'Grass',
+			new ModifiableValue(battle, p, own), q).value;
+		assert.equal(power('hypervoice'), Dex.moves.get('hypervoice').basePower * 1.3);
+		assert.equal(power('energyball'), Dex.moves.get('energyball').basePower);
+	});
+	it('applies passive Aura Break only against a foe with positive stages', () => {
+		own.speciesForme = 'Zygarde';
+		own.passives = ['aurabreak'];
+		own.ability = own.baseAbility = 'Power Construct';
+		const power = target => tips.getMoveBasePower(Dex.moves.get('earthquake'), 'Ground',
+			new ModifiableValue(battle, p, own), target).value;
+		const base = power(q);
+		q.boosts.atk = -1;
+		assert.equal(power(q), base);
+		q.boosts.def = 1;
+		assert.equal(power(q), base * 1.2);
+		battle.p1.active[1].boosts.def = 1;
+		assert.equal(power(battle.p1.active[1]), base);
+	});
 	it('shows only Technician power on Ambipom with Twin Tails', () => {
 		own.speciesForme = 'Ambipom';
 		own.passives = ['twintails'];

@@ -59,14 +59,14 @@ describe('Composite description client parity', () => {
   assert.deepEqual(monkey.abilities, {0:'Whiplash', 1:'Technician', H:'Scrappy'});
   assert.deepEqual(monkey.passives, ['twintails']);
   const cow = Dex.species.get('miltank');
-  assert.deepEqual(cow.abilities, {0:'Holy Cow', 1:'Scrappy', H:'Stamina'});
-  assert.deepEqual(cow.passives, ['sapsipper']);
+  assert.deepEqual(cow.abilities, {0:'Dairy Duty', 1:'Barnstormer', H:'Pasture Guard', S:'Holy Cow'});
+  assert.deepEqual(cow.passives, ['moomoomagic']);
   const zebra = Dex.species.get('zebstrika');
   assert.deepEqual(zebra.abilities, {0:'Solar Power', 1:'Lightning Rod', H:'Speed Boost'});
   assert.deepEqual(zebra.passives, ['thundergod']);
   assert(Dex.getAbilityEffects('thundergod').has('static'));
   assert.equal(Dex.species.get('araquanid').bst, 485);
-  assert.deepEqual([...Dex.getAbilityEffects('corrosiveburn')].sort(), ['corrosion', 'corrosiveburn', 'mutableflesh', 'oblivious', 'venomignition']);
+  assert.deepEqual([...Dex.getAbilityEffects('corrosiveburn')].sort(), ['corrosion', 'corrosiveburn', 'mutableflesh', 'oblivious', 'stickyhold', 'venomignition']);
   assert(Dex.getAbilityEffects('aeviantoxin').has('merciless'));
   assert(Dex.getAbilityEffects('verdantdrake').has('regenerator'));
   assert(Dex.getAbilityEffects('greatmarsh').has('toxicchain'));

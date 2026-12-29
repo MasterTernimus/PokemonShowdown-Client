@@ -21,6 +21,31 @@ describe('Sacred Edge and Divine Favor tooltips', () => {
 		new BattleTooltips(battle).getMoveBasePower(Dex.moves.get('sacredsword'), 'Fighting', value, q);
 		return [value.value, value.secondHitPower];
 	}
+	it('shows Hollow Hero once even when a direct hit and family priority overlap', () => {
+		p.ability = own.ability = own.baseAbility = 'Hollow Hero';
+		own.passives = [];
+		assert.deepEqual(power(), [90, undefined]);
+		p.volatiles.heroanswer = ['heroanswer'];
+		assert.deepEqual(power(), [117, undefined]);
+		p.volatiles.heropriority = ['heropriority'];
+		assert.deepEqual(power(), [117, undefined]);
+	});
+	it('shows Siege Claw once for screens and raised defenses together', () => {
+		p.speciesForme = own.speciesForme = 'Crawdaunt';
+		p.ability = own.ability = own.baseAbility = 'Siege Claw';
+		own.passives = ['shellarmor'];
+		const move = Dex.moves.get('crunch');
+		const preview = () => new BattleTooltips(battle).getMoveBasePower(
+			move, 'Dark', new ModifiableValue(battle, p, own), q
+		).value;
+		assert.equal(preview(), move.basePower * 1.2);
+		q.side.sideConditions.reflect = ['reflect'];
+		assert.equal(preview(), move.basePower * 1.5);
+		q.boosts.def = 2;
+		assert.equal(preview(), move.basePower * 1.5);
+		delete q.side.sideConditions.reflect;
+		assert.equal(preview(), move.basePower * 1.5);
+	});
 	it('shows both hits with Sharpness only on the first', () => {
 		assert.deepEqual(power(), [135, 13.5]);
 		p.volatiles.verdictready = ['verdictready'];

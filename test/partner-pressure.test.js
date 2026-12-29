@@ -7,6 +7,23 @@ const sprite = new Function('$', 'window', fs.readFileSync('play.pokemonshowdown
 const dex = require('./helpers/isolated-dex.cjs')().Dex;
 
 describe('Partner Pressure previews and badges', () => {
+	it('shows the new recovery and passive choices', () => {
+		assert.match(dex.abilities.get('gulpmissile').desc, /heal 1\/8 max HP once per turn/);
+		assert.match(dex.abilities.get('splintershell').desc, /Rapid Spin hits Ghost types and heals 1\/6/);
+		assert.equal(dex.species.get('wobbuffet').passives[0], 'shadowtag');
+		assert.equal(dex.species.get('wobbuffet').abilities[1], 'Counterbalance');
+		assert.equal(dex.species.get('shuckle').passives[0], 'sturdy');
+		assert(dex.getAbilityEffects('berrycask').has('gluttony'));
+	});
+	it('shows the correct Witch Moon for each Dusk Stone origin and Rising Star from a passive', () => {
+		for (const species of ['Mismagius', 'Mismagius-Aevian']) {
+			const move = dex.getMegaMovePreview('Moonblast', {species, item: 'Dusk Stone'}).move;
+			assert.equal(move.id, 'witchmoon');
+			assert.equal(move.type, species === 'Mismagius' ? 'Fairy' : 'Grass');
+		}
+		assert.equal(dex.getMegaMovePreview('Moonblast', {species: 'Mismagius-Aevian', item: 'Leaf Stone'}), null);
+		assert.equal(dex.getMegaMovePreview('Dazzling Gleam', {species: 'Oricorio', ability: 'Dancer'}).move.id, 'risingstar');
+	});
 	it('previews passive Bug Buzz and the selected Scorpion path', () => {
 		for (const ability of ['Recharge Relay', 'Speed Boost', 'Analytic']) {
 			const preview = dex.getMegaMovePreview('Bug Buzz', {species: 'Vikavolt', ability});
@@ -291,6 +308,14 @@ describe('Partner Pressure previews and badges', () => {
 		assert.doesNotMatch(tag, /20% less|heals 1\/8 HP/);
 		assert.match(sprite.getEffectTag('sanctuaryguard', {volatiles: {sanctuaryguard: []}}), /25% less/);
 		assert.match(sprite.getEffectTag('blessing1'), /boosted foe/);
+		assert.match(sprite.getEffectTag('blessing1'), /Start with 1 blessing/);
+		assert.match(sprite.getEffectTag('verdictready'), /25% guard/);
+		assert.match(sprite.getEffectTag('verdictready'), /3 more blessings/);
+		assert.match(sprite.getEffectTag('heroanswer'), /30% more power/);
+		const counter = {ability: 'Hollow Hero', volatiles: {heroanswer: [], heropriority: [], revisionone: []}};
+		const counterTag = Object.keys(counter.volatiles).map(id => sprite.getEffectTag(id, counter)).join('');
+		assert.equal(counterTag.match(/<button/g).length, 1);
+		assert.match(counterTag, /Priority \+1.*30% more power/);
 		assert.match(dex.abilities.get('brokensanctuary').desc, /20% less physical damage/);
 		assert.match(sprite.getEffectTag('thegreatfire'), /persists through switches/);
 	});
@@ -352,8 +377,8 @@ describe('Partner Pressure previews and badges', () => {
 		assert.equal(dex.species.get('zoroark').abilities.H, 'Shadow Retainer');
 		assert.match(dex.abilities.get('goldentalons').desc, /Razor Plume Pressure.*Spikes/);
 		for (const [ability, users, effect] of [
-			['Memory Feast', ['guzzlord'], /disable.*1\/5/i],
-			['Shared Anguish', ['annihilape', 'wobbuffet'], /40%.*1\/8/],
+			['Memory Feast', ['guzzlord'], /disable.*1\/4/i],
+			['Shared Anguish', ['annihilape', 'wobbuffet'], /50%.*1\/6/],
 			['Blackened Resolve', ['zoroark'], /Black Star/i],
 		]) {
 			for (const user of users) assert.equal(dex.species.get(user).abilities[{guzzlord: '0', annihilape: '0', wobbuffet: 'H', zoroark: '1'}[user]], ability);
@@ -417,7 +442,7 @@ describe('Partner Pressure previews and badges', () => {
 	}
 	for (const [species, ability, base, id, power] of [
 		['Drapion', 'Crushing Venom', 'Crunch', 'visecrunch', 90],
-		['Machamp', 'Perfect Form', 'Chi Strike', 'fourfoldchi', 85],
+		['Machamp', 'No Guard', 'Chi Strike', 'fourfoldchi', 90],
 		['Electivire', 'Dynamo Heart', 'Thunder Punch', 'voltagefist', 80],
 		['Wigglytuff', 'Perfect Idol', 'Alluring Voice', 'starlitlie', 90],
 		['Altaria', 'Perfect Idol', 'Alluring Voice', 'starlitlie', 90],
@@ -452,7 +477,13 @@ describe('Partner Pressure previews and badges', () => {
 			assert.equal(preview.move.id, id);
 			assert.equal(preview.move.basePower, power);
 			assert.equal(dex.signatureFieldBases[id], dex.moves.get(base).id);
-			if (!species.includes('Mega')) assert(!dex.getStanceMoveRoute(species, 'No Ability'));
+			if (species === 'Machamp') {
+				assert.equal(dex.getStanceMoveRoute(species, 'Grit and Glory').move, id);
+			} else if (species.startsWith('Oricorio')) {
+				assert.equal(dex.getStanceMoveRoute(species, 'Dance of Dawn').move, id);
+			} else if (!species.includes('Mega')) {
+				assert(!dex.getStanceMoveRoute(species, 'No Ability'));
+			}
 		});
 	}
 	for (const [ability, title] of [
@@ -509,7 +540,7 @@ describe('Partner Pressure previews and badges', () => {
 		assert.match(sprite.chiStrikeBadge(1, 8), /Caps at \+3/);
 		assert(!dex.getBankedPressureLabel({ability: 'titansknuckles', bankedPressure: 2}));
 		assert.doesNotMatch(dex.abilities.get('titansknuckles').desc, /Titan Chi|heal/i);
-		assert.match(dex.moves.get('gmaxchistrike').shortDesc, /does not stack/i);
+		assert.match(dex.moves.get('gmaxchistrike').shortDesc, /non-stacking|does not stack/i);
 	});
 	it('retains stacked crit stages from older replays and clears them on switching', () => {
 		const battle = new Battle({debug: true, log: ['|gen|9', '|switch|p1a: Mew|Mew|100/100',

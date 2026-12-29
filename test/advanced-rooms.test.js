@@ -95,18 +95,18 @@ describe('Advanced rooms client parity',()=>{
   assert.equal(power('psychic'),normal*1.2);
   assert.equal(power('icebeam'),ice);
  });
- it('shows World Axis data, its charge messages, and the next-attack power bonus',()=>{
+ it('shows Orbit Shift and preserves older replay messages without applying a second multiplier',()=>{
   const mega=Dex.species.get('claydolmega');
   assert.equal(mega.abilities['0'],'World Axis');assert.equal(mega.baseStats.atk,100);assert.equal(mega.baseStats.spa,100);
-  assert(Dex.abilities.get('worldaxis').desc.includes('Guard Split'));
+  assert(Dex.abilities.get('worldaxis').desc.includes('Orbit Shift'));
   own.ability=own.baseAbility='World Axis';p.ability=p.baseAbility='World Axis';
   assert(Dex.getAbilityEffects('worldaxis').has('relicbeam'));
-  assert(Dex.abilities.get('worldaxis').desc.includes('40% at +6'));
+  assert(Dex.abilities.get('worldaxis').desc.includes('+5% thereafter'));
   assert.equal(power('icebeam'),117);
   const before=power('psychic');
   battle.runMinor(['-start','p1a: Mew','ability: World Axis'],{});
-  assert.equal(power('psychic'),before*1.5);
-  assert.equal(power('icebeam'),117*1.5);
+  assert.equal(power('psychic'),before);
+  assert.equal(power('icebeam'),117);
   battle.runMinor(['-end','p1a: Mew','ability: World Axis'],{});
   assert.equal(power('psychic'),before);
   const parser=new BattleTextParser('p1');
