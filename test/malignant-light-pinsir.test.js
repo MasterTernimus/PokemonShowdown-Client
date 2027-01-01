@@ -19,6 +19,9 @@ describe('Star Lens and Pinsir client data', () => {
 			assert(components.includes('illuminate')); assert(!components.includes('relicbeam'));
 			assert(Dex.abilities.get(id).desc.includes('/relicbeam'));
 		}
+		const core = Dex.abilities.get('astralcore');
+		assert.match(core.desc, /Star Lens.*Illuminate.*lower Defense.*Cosmic Spin.*hazards.*Speed/i);
+		assert.doesNotMatch(core.shortDesc + core.desc, /Misaligned Stars|Anticipation|repeat attack|remembers moves|Natural Cure/i);
 		assert(Dex.getAbilityEffects('astralcore').has('starlens'));
 		assert(!Dex.getAbilityEffects('astralcore').has('misalignedstars'));
 		assert(!Dex.getAbilityEffects('astralcore').has('naturalcure'));

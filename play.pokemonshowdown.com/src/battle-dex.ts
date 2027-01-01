@@ -78374,8 +78374,8 @@ const CUSTOM_ABILITY_UPDATES: {[id: string]: AnyObject} = {
 	},
 	astralcore: {
 		name: "Astral Core",
-		desc: "This Pokemon has Pure Power, Natural Cure, and Illuminate's effects.",
-		shortDesc: "Pure Power + Natural Cure + Illuminate.",
+		desc: "Star Lens includes Illuminate. Eligible special attacks use the target’s lower defense. Water and Psychic hits charge Cosmic Spin to clear entry hazards and raise Speed.",
+		shortDesc: "Star Lens. Cosmic Spin clears hazards and raises Speed.",
 	},
 	lunarorbit: {
 		name: 'Lunar Orbit',
@@ -134265,7 +134265,7 @@ Object.assign(CUSTOM_ABILITY_UPDATES, {
 		"name": "Astral Core",
 		"num": 10261,
 		"gen": 9,
-		"desc": "Prevents other Pokemon's accuracy drops and ignores evasion boosts. Reveals opposing Illusions on activation. Mirror Arena entry lowers foes' accuracy by 1. Starlight Arena entry gives +2 Sp. Atk and puts Spotlight on its first adjacent ally. Lumina Crash, special Photon Geyser and special moves in the /relicbeam list use the target’s lower Defense or Sp. Def. They still use the holder’s Sp. Atk and retain their type, category and other effects. This effect adds no power multiplier. On entry and opposing switch-ins, reveals foes' Illusions and a super-effective or OHKO move. Takes 25% less damage from the latest warned move until switching out, excluding OHKO moves. On Psychic Terrain, gains +2 Sp. Atk for each foe with no threat. Anticipation. Opposing attacks deal 10% less. Remembers moves that hit you across switches. Once per turn, a repeat attack deals half damage and heals 1/8 max HP if you survive, or a repeat status move is blocked without healing. Multi-hit moves count once. New World reduces repeat damage to 1/3. Starlight Arena increases healing to 1/6. Against Ultra Ego and Ultra Instinct, the holder ignores their matchup damage bonuses, protection and positive stat stages they grant. Ultra ability bypass cannot stop the Stars. Cosmic Spin Pressure: Water or Psychic attacks build once per foe damaged per move. Switching banks progress. The first heals 1/16 HP. After two charges the next qualifying hit releases the effect. Clear entry hazards from the user’s side and raise Speed by one stage.",
+		"desc": "Star Lens includes Illuminate. Prevents other Pokemon's accuracy drops and ignores evasion boosts. Reveals opposing Illusions on activation. Mirror Arena entry lowers foes' accuracy by 1. Starlight Arena entry gives +2 Sp. Atk and puts Spotlight on its first adjacent ally. Lumina Crash, special Photon Geyser and special moves in the /relicbeam list use the target’s lower Defense or Sp. Def. They still use the holder’s Sp. Atk and retain their type, category and other effects. This effect adds no power multiplier. Cosmic Spin Pressure: Water or Psychic attacks build once per foe damaged per move. Switching banks progress. The first heals 1/16 HP. After two charges the next qualifying hit releases the effect. Clear entry hazards from the user’s side and raise Speed by one stage.",
 		"shortDesc": "Star Lens. Cosmic Spin clears hazards and raises Speed.",
 		"rating": 5,
 		"flags": {},
@@ -149812,7 +149812,7 @@ const CUSTOM_ABILITY_COMPONENT_OVERRIDES: {[id: string]: readonly ID[]} = {
 	voidcommand: ['insomnia' as ID, 'superluck' as ID],
 	ancientbloom: ['effectspore' as ID, 'pollenbloom' as ID, 'proficient' as ID],
 	fortressshell: ['shellarmor' as ID, 'waterbarrage' as ID, 'proficient' as ID],
-	astralcore: ['purepower' as ID, 'naturalcure' as ID, 'illuminate' as ID],
+	astralcore: ['starlens' as ID],
 	bloomingsun: ['megasol' as ID, 'invigorate' as ID, 'naturalcure' as ID, 'proficient' as ID],
 	burningspirit: ['selfsufficient' as ID, 'opportunist' as ID, 'magmaarmor' as ID, 'proficient' as ID],
 	burningcrown: [
@@ -150266,9 +150266,7 @@ Object.assign(CUSTOM_ABILITY_COMPONENT_OVERRIDES, {
 		"battlearmor",
 	],
 	"astralcore": [
-		"purepower",
-		"naturalcure",
-		"illuminate",
+		"starlens",
 	],
 	"doomwarning": [
 		"magicbounce",
@@ -215013,9 +215011,7 @@ const AUDITED_DESCRIPTION_COMPONENTS: {[id: string]: string[]} = {
 		"levitate",
 	],
 	"astralcore": [
-		"illuminate",
-		"naturalcure",
-		"purepower",
+		"starlens",
 	],
 	"divinemockery": [
 		"hydrabond",
