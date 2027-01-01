@@ -128805,9 +128805,7 @@ const CUSTOM_ABILITY_DISPLAY_COMPONENTS: {[id: string]: string[]} = {
 	"embodyaspectteal": [],
 	"embodyaspectwellspring": [],
 	"emergencyexit": [],
-	"eternalflower": [
-		"moldbreaker",
-	],
+	"eternalflower": [],
 	"ange": [
 		"fairyaura",
 	],
@@ -137631,7 +137629,7 @@ Object.assign(CUSTOM_ABILITY_UPDATES, {
 		"name": "Eternal Flower",
 		"num": 276,
 		"gen": 9,
-		"desc": "Mold Breaker. Deals 2x damage to Pulse forms. Grass moves use 1.5x Attack and Sp. Atk. Resists Grass and Poison. Holy Field multiplies Attack and Sp. Atk by 1.5. Flower Garden neutralizes its weaknesses. Each Flower Garden stage reduces attack damage by 4% for the holder and 2% for allies. Multiple holders do not stack. Opposing Mega, G-Max, Terastallized, Stellar and Ultra Beast Pokemon have their five non-HP stats reduced to 0.7x while it is active. Once per battle, fainting heals its immediate replacement by 25% of its max HP after entry hazards. A fainted, full-HP or heal-blocked replacement consumes the gift.",
+		"desc": "Deals 2x damage to Pulse forms. Grass moves use 1.5x Attack and Sp. Atk. Resists Grass and Poison. Holy Field multiplies Attack and Sp. Atk by 1.5. Flower Garden neutralizes its weaknesses. Each Flower Garden stage reduces attack damage by 4% for the holder and 2% for allies. Multiple holders do not stack. Opposing Mega, G-Max, Terastallized, Stellar and Ultra Beast Pokemon have their five non-HP stats reduced to 0.7x while it is active. Once per battle, fainting heals its immediate replacement by 25% of its max HP after entry hazards. A fainted, full-HP or heal-blocked replacement consumes the gift.",
 		"shortDesc": "Resists Grass and Poison. No weaknesses in Flower Garden. Stronger on Holy Field.",
 		"rating": 3.5,
 		"flags": {},
@@ -151647,7 +151645,7 @@ Object.assign(CUSTOM_ABILITY_COMPONENT_OVERRIDES, {
 	tatteredmemory: ['cursedbody', 'frisk'],
 	curseddoll: ['toughclaws', 'shadowshield'],
 	requiem: ['cursedbody', 'filter'],
-	eternalflower: ['moldbreaker'],
+	eternalflower: [],
 	auroradomain: ['refrigerate', 'snowwarning'],
 	duneterror: ['sandstream', 'shedskin', 'sandspit'],
 	tyrantdomain: ['supremeoverlord', 'sandstream'],
@@ -181721,9 +181719,7 @@ Object.assign(CUSTOM_ABILITY_COMPONENT_OVERRIDES, {
 		"aromaveil",
 		"infiltrator",
 	],
-	"eternalflower": [
-		"moldbreaker",
-	],
+	"eternalflower": [],
 	"eternalice": [],
 	"evaporate": [],
 	"evergreen": [
@@ -185344,9 +185340,7 @@ const SERVER_ABILITY_COMPONENTS: {[id: string]: readonly string[]} = {
 		"aromaveil",
 		"infiltrator",
 	],
-	"eternalflower": [
-		"moldbreaker",
-	],
+	"eternalflower": [],
 	"eternalice": [],
 	"evaporate": [],
 	"evergreen": [
@@ -214832,9 +214826,7 @@ const AUDITED_DESCRIPTION_COMPONENTS: {[id: string]: string[]} = {
 	"embodyaspectteal": [],
 	"embodyaspectwellspring": [],
 	"emergencyexit": [],
-	"eternalflower": [
-		"moldbreaker",
-	],
+	"eternalflower": [],
 	"ange": ["fairyaura"],
 	"fairyaura": [],
 	"filter": [],

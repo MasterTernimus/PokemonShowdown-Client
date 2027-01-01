@@ -8,6 +8,10 @@ describe('Eternal Floette ability displays', () => {
 		assert(abilities.includes('Natural Cure'));
 		assert(!abilities.includes('Magic Guard'));
 	});
+	it('does not show Mold Breaker on Eternal Flower', () => {
+		assert(!Dex.getAbilityEffects('eternalflower').has('moldbreaker'));
+		assert.doesNotMatch(Dex.abilities.get('eternalflower').desc, /Mold Breaker/i);
+	});
 	it('shows Ange with Fairy Aura and its limited flower strike', () => {
 		const ability = Dex.abilities.get('ange');
 		assert.match(ability.shortDesc, /Fairy Aura/);

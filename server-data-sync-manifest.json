@@ -1,22 +1,25 @@
 {
-	"sourceHead": "73b23b3e5ed91dd436f48aa095c578b8b1f9a8b7",
+	"sourceHead": "81bfdc9dfcab9eb8871cd06b10ac7a52dbc39268",
 	"base": "7bb2f3c91cd328e6f8b8726a0a461d7ef93f5a98",
-	"builtSourceFingerprint": "11a1a063c410b3c16d5ef9f8497d926919f88756e6b355000e988bdd0a18fbe3",
-	"sourceDataSHA256": "0be5837c64ac8d4130e0262fc03520611ee1a6b43be1a027e947fd4aaee215e3",
+	"builtSourceFingerprint": "70793286130444395e65a60089fba4494cabfd7f8ac0894aac64e6215f8967a8",
+	"sourceDataSHA256": "c091be1232c0a941bfc7d9c1a20512b79eda79a14969ce588b57beeed323844c",
 	"files": [
 		"data/abilities.ts",
 		"data/ability-components.ts",
 		"data/ability-descriptions.ts",
 		"data/ability-display-summaries.ts",
+		"data/ability-prose-audit.ts",
 		"data/aevian-minor-passives.ts",
 		"data/arboliva-aevian.ts",
 		"data/conditions.ts",
+		"data/field-setter-reductions.ts",
 		"data/kalos-ripostes.ts",
 		"data/learnsets.ts",
 		"data/moves.ts",
 		"data/ordinary-approved-reductions.ts",
 		"data/pokedex.ts",
 		"data/pride-if.ts",
+		"data/selected-mega-simplifications.ts",
 		"data/species-passives.ts",
 		"data/text/abilities.ts",
 		"sim/dex-species.ts"
@@ -43141,7 +43144,7 @@
 				"name": "Eternal Flower",
 				"num": 276,
 				"gen": 9,
-				"desc": "Mold Breaker. Deals 2x damage to Pulse forms. Grass moves use 1.5x Attack and Sp. Atk. Resists Grass and Poison. Holy Field multiplies Attack and Sp. Atk by 1.5. Flower Garden neutralizes its weaknesses. Each Flower Garden stage reduces attack damage by 4% for the holder and 2% for allies. Multiple holders do not stack. Opposing Mega, G-Max, Terastallized, Stellar and Ultra Beast Pokemon have their five non-HP stats reduced to 0.7x while it is active. Once per battle, fainting heals its immediate replacement by 25% of its max HP after entry hazards. A fainted, full-HP or heal-blocked replacement consumes the gift.",
+				"desc": "Deals 2x damage to Pulse forms. Grass moves use 1.5x Attack and Sp. Atk. Resists Grass and Poison. Holy Field multiplies Attack and Sp. Atk by 1.5. Flower Garden neutralizes its weaknesses. Each Flower Garden stage reduces attack damage by 4% for the holder and 2% for allies. Multiple holders do not stack. Opposing Mega, G-Max, Terastallized, Stellar and Ultra Beast Pokemon have their five non-HP stats reduced to 0.7x while it is active. Once per battle, fainting heals its immediate replacement by 25% of its max HP after entry hazards. A fainted, full-HP or heal-blocked replacement consumes the gift.",
 				"shortDesc": "Resists Grass and Poison. No weaknesses in Flower Garden. Stronger on Holy Field.",
 				"rating": 3.5,
 				"flags": {},
@@ -92787,9 +92790,7 @@
 				"aromaveil",
 				"infiltrator"
 			],
-			"eternalflower": [
-				"moldbreaker"
-			],
+			"eternalflower": [],
 			"eternalice": [],
 			"evaporate": [],
 			"evergreen": [
@@ -96294,9 +96295,7 @@
 			"embodyaspectteal": [],
 			"embodyaspectwellspring": [],
 			"emergencyexit": [],
-			"eternalflower": [
-				"moldbreaker"
-			],
+			"eternalflower": [],
 			"ange": [
 				"fairyaura"
 			],
