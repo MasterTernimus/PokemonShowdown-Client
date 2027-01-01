@@ -1925,7 +1925,7 @@ const pressurePayoffs = {
 	threefoldruinready: 'Next Dark or Dragon hit — Threefold Ruin removes Reflect, Light Screen and Aurora Veil after damage and Taunts one surviving foe for 2 turns.',
 	riptideready: 'The next Water or Dark hit lowers one foe’s Attack and Sp. Atk by 1 stage.',
 	cosmicspinready: 'Next Water or Psychic hit — Cosmic Spin clears entry hazards on your side and raises Speed by 1 stage.',
-	limitlessready: 'Next hit deals 1.5× and ignores screens, resistances and positive defensive stages. Misses and blocks keep the charge.',
+	limitlessready: 'Next hit deals 1.3× and ignores screens, resistances and positive defensive stages. Misses and blocks keep the charge.',
 	shrineready: 'The next attack deals 50% more damage and bypasses accuracy, Substitute and positive defensive stages.',
 	orbitshiftready: 'Next Ground or Psychic hit — Start or renew Wonder Room for 5 turns.',
 	salvoready: 'Next Pulse or bullet hit — Lower the foe’s higher attacking stat by one stage and heal 1/8 HP.',
@@ -2146,7 +2146,7 @@ function techniqueBadge(state: Record<string, string>) {
 	return pressureBadge('mind', '∞', joint ? 'Hollow Purple' : 'Limitless',
 		shield + (state.honoured === '1' ? 'Partner bonus used. ' : '') +
 		(joint ? 'Next hit deals 1.75×, pierces Substitute and clears screens. Shares one use with Unbound.' :
-			'Land physical and special hits for a 1.5× hit. Misses and blocks keep the charge.'), joint || state.shield === '1', '', true);
+			'Land physical and special hits for a 1.3× hit. Misses and blocks keep the charge.'), joint || state.shield === '1', '', true);
 }
 
 function courtBadge(state: Record<string, string>, field = '') {

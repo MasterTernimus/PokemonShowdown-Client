@@ -71,7 +71,7 @@ describe('New Mega meters and mirrored techniques', () => {
 		for (const id of ['infinityready', 'limitlessready']) {
 			const tag = Sprite.getEffectTag(id);
 			assert.equal(tag.replace(/<[^>]+>/g, '').trim(), '∞');
-			assert.match(tag, /aria-label="[^"]*1\.5×/);
+			assert.match(tag, /aria-label="[^"]*1\.3×/);
 			assert.match(tag, /data-tooltip="pressure"/);
 		}
 		assert.match(Sprite.getEffectTag('infinityready'), /halve one incoming/);
