@@ -342,7 +342,7 @@ exports.effects=(id,f)=>id==='exalt'?['defiant','imperialedge','moldbreaker','sh
 
 // Approved Eclipse event slots and Aevian Discipline; ordinary choices remain unchanged.
 {const prior=exports.abilities;const events={froslass:'Bad Seeds',glalie:'Bad Seeds',weavile:'Bad Seeds',arbolivaaevian:'Bad Seeds',typhlosionhisui:'Ashen Seeds',ninetales:'Ashen Seeds',camerupt:'Ashen Seeds',torkoal:'Ashen Seeds',hoopa:'Rift Herald',bronzong:'Rift Herald',mismagius:'Rift Herald',alakazam:'Aevian Discipline'};
-exports.abilities=(id,f)=>({...prior(id,f),...(events[id]?{S:events[id]}:{}),...(id==='arbolivaaevian'?{1:'Arena Trap'}:{})});}
+exports.abilities=(id,f)=>({...prior(id,f),...(events[id]?{S:events[id]}:{}),...(id==='arbolivaaevian'?{0:'Hospitality',1:'Arena Trap'}:{})});}
 
 // Merged middle-stage, armor, Lapras, Absol and Machamp approvals supersede older snapshots.
 {

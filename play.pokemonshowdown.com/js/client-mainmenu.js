@@ -917,9 +917,6 @@
 
 			$challenge = this.openChallenge(name);
 			var buf = '<form class="battleform"><p>Challenge ' + BattleLog.escapeHTML(name) + '?</p>';
-			if (userid === 'aoleaf') {
-				buf += '<p><small>Leaf may read your moves, targets and switches once confirmed. Undo is disabled in those battles. Use <strong>/leafmode off</strong> during team preview to opt out.</small></p>';
-			}
 			buf += '<p><label class="label">Format:</label>' + this.renderFormats(format) + '</p>';
 			buf += '<p><label class="label">Team:</label>' + this.renderTeams(format) + '</p>';
 			buf += '<p><label class="checkbox"><input type="checkbox" name="private" ' + (Storage.prefs('disallowspectators') ? 'checked' : '') + ' /><abbr title="You can still invite spectators by giving them the URL or using the /invite command">Don\'t allow spectators</abbr></label></p>';

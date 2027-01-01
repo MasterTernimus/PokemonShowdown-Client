@@ -87807,7 +87807,7 @@ for (const [id, update] of Object.entries({
 	},
 	"arbolivaaevian": {
 		"abilities": {
-			"0": "Harvest",
+			"0": "Hospitality",
 			"1": "Arena Trap",
 			"H": "Winter's Malice",
 			"S": "Bad Seeds",
@@ -87825,7 +87825,7 @@ for (const [id, update] of Object.entries({
 			"Dark",
 		],
 		"passives": [
-			"earlybird",
+			"harvest",
 		],
 		"replaceAbilities": true,
 	},
@@ -96802,7 +96802,7 @@ for (const [id, update] of Object.entries({
 		"abilities": {
 			"0": "Scrappy",
 			"1": "Defiant",
-			"H": "United Front",
+			"H": "Battle Armor",
 		},
 		"baseStats": {
 			"hp": 75,
@@ -96816,7 +96816,7 @@ for (const [id, update] of Object.entries({
 			"Fighting",
 		],
 		"passives": [
-			"battlearmor",
+			"unitedfront",
 		],
 		"replaceAbilities": true,
 	},
@@ -128274,7 +128274,7 @@ const CUSTOM_ABILITY_DISPLAY_COMPONENTS: {[id: string]: string[]} = {
 		"toxicchain",
 	],
 	"phalanxform": [
-		"friendguard",
+		"guardianpresence",
 	],
 	"windchime": [
 		"armorize",
@@ -134323,8 +134323,8 @@ Object.assign(CUSTOM_ABILITY_UPDATES, {
 		"name": "Aegis Flame",
 		"num": 10034,
 		"gen": 9,
-		"desc": "Magic Guard + Predestined End. Status and Hexfire drops build Hex Pressure. Two hits on afflicted foes or Hexfire drops prime a 30% boost to your next special Fire, Psychic or Ghost attack. A charged Hexfire drops the higher offense by 2. Fallen Smile • 2+ roles unlock healing and a guard. Only all 6 roles can ignite Great Fire at 4 Obsession, once per team.",
-		"shortDesc": "Magic Guard + Predestined End. Status and Hexfire drops build Hex Pressure.",
+		"desc": "Magic Guard + Predestined End. Spite → Disable → Witchfire. Hits on afflicted foes or Hexfire drops punish the last move and heal 1/16 HP per foe. Next special Fire, Psychic or Ghost hit heals ⅛ and curses foes hit for ⅛ HP this turn and next. Switch to clear. Fallen Smile • 2+ roles unlock healing and a guard. Only all 6 roles can ignite Great Fire at 4 Obsession, once per team.",
+		"shortDesc": "Magic Guard + Predestined End. Spite → Disable → Witchfire.",
 		"rating": 5,
 		"flags": {
 			"breakable": 1,
@@ -142528,8 +142528,8 @@ Object.assign(CUSTOM_ABILITY_UPDATES, {
 		"name": "Phalanx Form",
 		"num": 10284,
 		"gen": 9,
-		"desc": "Allies take 25% less attack damage. Eligible single-target attacks hit three times at 60%, 15% and 15% damage. Remaining hits can retarget after a KO. No Retreat clears negative stat stages before boosting.",
-		"shortDesc": "Friend Guard. Single-target attacks hit at 60%, 15%, 15%. No Retreat clears stat drops.",
+		"desc": "Allies take 25% less attack damage and deal 30% more (50% on Haunted, Bewitched Woods, Holy and Psychic fields). Blocks forced switches. Eligible single-target attacks hit at 60%, 15% and 15%. Remaining hits can retarget after a KO. No Retreat clears negative stat stages before boosting.",
+		"shortDesc": "Guardian Presence. Three strikes. Cannot be forced out. No Retreat clears drops.",
 		"rating": 4.5,
 		"flags": {},
 		"isNonstandard": null,
@@ -149851,7 +149851,7 @@ const CUSTOM_ABILITY_COMPONENT_OVERRIDES: {[id: string]: readonly ID[]} = {
 	hisuianoath: ['swornduty' as ID, 'toughclaws' as ID, 'corrosion' as ID],
 	aevianoath: ['swornduty' as ID, 'dualwield' as ID, 'battlearmor' as ID],
 	moonlitwings: ['serenegrace' as ID],
-	phalanxform: ['friendguard' as ID],
+	phalanxform: ['guardianpresence' as ID],
 	riotamp: ['galvanize' as ID, 'resonanceforce' as ID, 'voltabsorb' as ID],
 	tremor: ['levitate' as ID, 'resonanceforce' as ID, 'sandforce' as ID],
 	waterbubble: ['waterveil' as ID],
@@ -150261,9 +150261,7 @@ Object.assign(CUSTOM_ABILITY_COMPONENT_OVERRIDES, {
 		"serenegrace",
 	],
 	"phalanxform": [
-		"hydrabond",
-		"friendguard",
-		"battlearmor",
+		"guardianpresence",
 	],
 	"astralcore": [
 		"starlens",
@@ -163223,7 +163221,7 @@ Object.assign(CUSTOM_MOVE_UPDATES, {
 			"adaptivecategory": 1,
 			"megasignature": 1,
 		},
-		"desc": "Uses the higher of the user's Attack and Sp. Atk. Lowers the target’s higher Attack or Sp. Atk by 1 stage (Sp. Atk on ties). At full Hex Pressure, it lowers that stat by 2 instead. Fully blocking a foe’s damaging move with Protect or Spiky Shield stores one Aegis Flame charge. Your next Fire attack spends it for 1.2× power, even if it misses. If Hexfire spends it and damages a foe, that side’s Light Screen breaks after the damage. Switching clears the Aegis Flame charge.",
+		"desc": "Uses the higher of the user's Attack and Sp. Atk. Lowers the target’s higher Attack or Sp. Atk by 1 stage (Sp. Atk on ties). At full Hex Pressure, it also inflicts Witchfire (1/8 max HP damage at the end of this turn and the next, cleared by switching). Fully blocking a foe’s damaging move with Protect or Spiky Shield stores one Aegis Flame charge. Your next Fire attack spends it for 1.2× power, even if it misses. If Hexfire spends it and damages a foe, that side’s Light Screen breaks after the damage. Switching clears the Aegis Flame charge.",
 		"shortDesc": "Adaptive. Lowers the target’s higher Attack or Sp. Atk; an Aegis Flame-charged hit clears Light Screen.",
 		"secondaries": [
 			{
@@ -182802,7 +182800,7 @@ Object.assign(CUSTOM_ABILITY_COMPONENT_OVERRIDES, {
 	"persistent": [],
 	"petalrhythm": [],
 	"phalanxform": [
-		"friendguard",
+		"guardianpresence",
 	],
 	"phantombarrage": [
 		"clearbody",
@@ -186425,7 +186423,7 @@ const SERVER_ABILITY_COMPONENTS: {[id: string]: readonly string[]} = {
 	"persistent": [],
 	"petalrhythm": [],
 	"phalanxform": [
-		"friendguard",
+		"guardianpresence",
 	],
 	"phantombarrage": [
 		"clearbody",
@@ -208654,7 +208652,7 @@ const ABILITY_GUIDES: Record<string, {summary: string, points?: string[]}> = {
 		"summary": "Ghost + Fairy charge Witch Moon. Aevian uses Grass instead of Fairy for STAB, Knell and charge.",
 	},
 	"phalanxform": {
-		"summary": "Eligible attacks hit three times. Fighting and Steel hits charge Reflect.",
+		"summary": "Guardian Presence. Eligible attacks hit three times. Blocks forced switches.",
 	},
 	"omensight": {
 		"summary": "Scouts threats, weakens repeated attacks and blocks repeated status moves.",
@@ -214288,9 +214286,7 @@ const AUDITED_DESCRIPTION_COMPONENTS: {[id: string]: string[]} = {
 		"toxicchain",
 	],
 	"phalanxform": [
-		"battlearmor",
-		"friendguard",
-		"hydrabond",
+		"guardianpresence",
 	],
 	"windchime": [
 		"armorize",

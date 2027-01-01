@@ -21,10 +21,10 @@ function form(name) {
 }
 
 describe('Leaf practice notice', () => {
-	it('only explains locked reads in the Leaf challenge, without adding a picker', () => {
+	it('keeps all ordinary bot challenges free of training controls', () => {
 		const text = form('AoLeaf');
-		assert.match(text, /may read your moves/);
-		assert.match(text, /\/leafmode off/);
+		assert.doesNotMatch(text, /leafmode|read your moves/i);
+		assert.doesNotMatch(form('Infellible'), /leafmode|read your moves/i);
 		assert.doesNotMatch(text, /roll mood|choose a difficulty|read chance/i);
 		assert.doesNotMatch(form('AnotherPlayer'), /leafmode|read your moves/i);
 	});

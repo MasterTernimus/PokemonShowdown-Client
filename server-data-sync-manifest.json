@@ -1,9 +1,24 @@
 {
-	"sourceHead": "65b0015fa1d566e1b965ef6553ff453633552b25",
+	"sourceHead": "73b23b3e5ed91dd436f48aa095c578b8b1f9a8b7",
 	"base": "7bb2f3c91cd328e6f8b8726a0a461d7ef93f5a98",
-	"builtSourceFingerprint": "64de11e857158aa54f76dbb4a68f958bea7ea57d7e5ae0f375de812860b8b8b1",
-	"sourceDataSHA256": "c9868ba068e3f8de7f236672049deb2666fe436830362082ed492a9cfe016f44",
+	"builtSourceFingerprint": "11a1a063c410b3c16d5ef9f8497d926919f88756e6b355000e988bdd0a18fbe3",
+	"sourceDataSHA256": "0be5837c64ac8d4130e0262fc03520611ee1a6b43be1a027e947fd4aaee215e3",
 	"files": [
+		"data/abilities.ts",
+		"data/ability-components.ts",
+		"data/ability-descriptions.ts",
+		"data/ability-display-summaries.ts",
+		"data/aevian-minor-passives.ts",
+		"data/arboliva-aevian.ts",
+		"data/conditions.ts",
+		"data/kalos-ripostes.ts",
+		"data/learnsets.ts",
+		"data/moves.ts",
+		"data/ordinary-approved-reductions.ts",
+		"data/pokedex.ts",
+		"data/pride-if.ts",
+		"data/species-passives.ts",
+		"data/text/abilities.ts",
 		"sim/dex-species.ts"
 	],
 	"deletedFiles": [],
@@ -2897,7 +2912,7 @@
 			},
 			"arbolivaaevian": {
 				"abilities": {
-					"0": "Harvest",
+					"0": "Hospitality",
 					"1": "Arena Trap",
 					"H": "Winter's Malice",
 					"S": "Bad Seeds"
@@ -2915,7 +2930,7 @@
 					"Dark"
 				],
 				"passives": [
-					"earlybird"
+					"harvest"
 				],
 				"replaceAbilities": true
 			},
@@ -11892,7 +11907,7 @@
 				"abilities": {
 					"0": "Scrappy",
 					"1": "Defiant",
-					"H": "United Front"
+					"H": "Battle Armor"
 				},
 				"baseStats": {
 					"hp": 75,
@@ -11906,7 +11921,7 @@
 					"Fighting"
 				],
 				"passives": [
-					"battlearmor"
+					"unitedfront"
 				],
 				"replaceAbilities": true
 			},
@@ -39818,8 +39833,8 @@
 				"name": "Aegis Flame",
 				"num": 10034,
 				"gen": 9,
-				"desc": "Magic Guard + Predestined End. Status and Hexfire drops build Hex Pressure. Two hits on afflicted foes or Hexfire drops prime a 30% boost to your next special Fire, Psychic or Ghost attack. A charged Hexfire drops the higher offense by 2. Fallen Smile • 2+ roles unlock healing and a guard. Only all 6 roles can ignite Great Fire at 4 Obsession, once per team.",
-				"shortDesc": "Magic Guard + Predestined End. Status and Hexfire drops build Hex Pressure.",
+				"desc": "Magic Guard + Predestined End. Spite → Disable → Witchfire. Hits on afflicted foes or Hexfire drops punish the last move and heal 1/16 HP per foe. Next special Fire, Psychic or Ghost hit heals ⅛ and curses foes hit for ⅛ HP this turn and next. Switch to clear. Fallen Smile • 2+ roles unlock healing and a guard. Only all 6 roles can ignite Great Fire at 4 Obsession, once per team.",
+				"shortDesc": "Magic Guard + Predestined End. Spite → Disable → Witchfire.",
 				"rating": 5,
 				"flags": {
 					"breakable": 1
@@ -48023,8 +48038,8 @@
 				"name": "Phalanx Form",
 				"num": 10284,
 				"gen": 9,
-				"desc": "Allies take 25% less attack damage. Eligible single-target attacks hit three times at 60%, 15% and 15% damage. Remaining hits can retarget after a KO. No Retreat clears negative stat stages before boosting.",
-				"shortDesc": "Friend Guard. Single-target attacks hit at 60%, 15%, 15%. No Retreat clears stat drops.",
+				"desc": "Allies take 25% less attack damage and deal 30% more (50% on Haunted, Bewitched Woods, Holy and Psychic fields). Blocks forced switches. Eligible single-target attacks hit at 60%, 15% and 15%. Remaining hits can retarget after a KO. No Retreat clears negative stat stages before boosting.",
+				"shortDesc": "Guardian Presence. Three strikes. Cannot be forced out. No Retreat clears drops.",
 				"rating": 4.5,
 				"flags": {},
 				"isNonstandard": null
@@ -66629,7 +66644,7 @@
 					"adaptivecategory": 1,
 					"megasignature": 1
 				},
-				"desc": "Uses the higher of the user's Attack and Sp. Atk. Lowers the target’s higher Attack or Sp. Atk by 1 stage (Sp. Atk on ties). At full Hex Pressure, it lowers that stat by 2 instead. Fully blocking a foe’s damaging move with Protect or Spiky Shield stores one Aegis Flame charge. Your next Fire attack spends it for 1.2× power, even if it misses. If Hexfire spends it and damages a foe, that side’s Light Screen breaks after the damage. Switching clears the Aegis Flame charge.",
+				"desc": "Uses the higher of the user's Attack and Sp. Atk. Lowers the target’s higher Attack or Sp. Atk by 1 stage (Sp. Atk on ties). At full Hex Pressure, it also inflicts Witchfire (1/8 max HP damage at the end of this turn and the next, cleared by switching). Fully blocking a foe’s damaging move with Protect or Spiky Shield stores one Aegis Flame charge. Your next Fire attack spends it for 1.2× power, even if it misses. If Hexfire spends it and damages a foe, that side’s Light Screen breaks after the damage. Switching clears the Aegis Flame charge.",
 				"shortDesc": "Adaptive. Lowers the target’s higher Attack or Sp. Atk; an Aegis Flame-charged hit clears Light Screen.",
 				"secondaries": [
 					{
@@ -93851,7 +93866,7 @@
 			"persistent": [],
 			"petalrhythm": [],
 			"phalanxform": [
-				"friendguard"
+				"guardianpresence"
 			],
 			"phantombarrage": [
 				"clearbody",
@@ -95748,7 +95763,7 @@
 				"toxicchain"
 			],
 			"phalanxform": [
-				"friendguard"
+				"guardianpresence"
 			],
 			"windchime": [
 				"armorize",
@@ -99397,7 +99412,7 @@
 				"summary": "Ghost + Fairy charge Witch Moon. Aevian uses Grass instead of Fairy for STAB, Knell and charge."
 			},
 			"phalanxform": {
-				"summary": "Eligible attacks hit three times. Fighting and Steel hits charge Reflect."
+				"summary": "Guardian Presence. Eligible attacks hit three times. Blocks forced switches."
 			},
 			"omensight": {
 				"summary": "Scouts threats, weakens repeated attacks and blocks repeated status moves."
