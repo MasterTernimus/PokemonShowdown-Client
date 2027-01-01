@@ -1,8 +1,8 @@
 {
-	"sourceHead": "81bfdc9dfcab9eb8871cd06b10ac7a52dbc39268",
+	"sourceHead": "7f3914e0df33ea8559f7bfc4f36fde2fa1bb43a3",
 	"base": "7bb2f3c91cd328e6f8b8726a0a461d7ef93f5a98",
-	"builtSourceFingerprint": "70793286130444395e65a60089fba4494cabfd7f8ac0894aac64e6215f8967a8",
-	"sourceDataSHA256": "c091be1232c0a941bfc7d9c1a20512b79eda79a14969ce588b57beeed323844c",
+	"builtSourceFingerprint": "b9170591ddeba99afa07c1db826b1aaf4b5386ea77ec91d9dae989e33ff3b4ad",
+	"sourceDataSHA256": "402c0a2ead6bd225ed519065c2df8ca553fba3217419e2f99c156dfaae0bd5f0",
 	"files": [
 		"data/abilities.ts",
 		"data/ability-components.ts",
@@ -21,6 +21,7 @@
 		"data/pride-if.ts",
 		"data/selected-mega-simplifications.ts",
 		"data/species-passives.ts",
+		"data/stat-balance-approved.ts",
 		"data/text/abilities.ts",
 		"sim/dex-species.ts"
 	],
@@ -22227,7 +22228,7 @@
 					"hp": 55,
 					"atk": 90,
 					"def": 80,
-					"spa": 75,
+					"spa": 90,
 					"spd": 105,
 					"spe": 96
 				},
@@ -22250,7 +22251,7 @@
 					"hp": 55,
 					"atk": 90,
 					"def": 80,
-					"spa": 75,
+					"spa": 90,
 					"spd": 105,
 					"spe": 96
 				},
