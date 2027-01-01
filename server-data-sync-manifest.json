@@ -1,10 +1,9 @@
 {
-	"sourceHead": "7bb2f3c91cd328e6f8b8726a0a461d7ef93f5a98",
-	"base": "21279e374c049578f7c7c6dc75ad00567ce1b32b",
+	"sourceHead": "65b0015fa1d566e1b965ef6553ff453633552b25",
+	"base": "7bb2f3c91cd328e6f8b8726a0a461d7ef93f5a98",
 	"builtSourceFingerprint": "64de11e857158aa54f76dbb4a68f958bea7ea57d7e5ae0f375de812860b8b8b1",
-	"sourceDataSHA256": "c57bbc85b193baf225cee932ddb7a6fd4f354a958a53af7e3d788ec2d1fadccd",
+	"sourceDataSHA256": "c9868ba068e3f8de7f236672049deb2666fe436830362082ed492a9cfe016f44",
 	"files": [
-		"data/ability-descriptions.ts",
 		"sim/dex-species.ts"
 	],
 	"deletedFiles": [],
