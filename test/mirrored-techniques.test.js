@@ -9,6 +9,14 @@ const Sprite = new Function('$', 'window',
 const badges = Sprite.statusTable;
 
 describe('New Mega meters and mirrored techniques', () => {
+	it('shows three Reboot stages and describes rearming only on the next entry', () => {
+		assert.match(Dex.abilities.get('Adaptive Core').desc, /Three charges rearm/);
+		assert.match(badges.rebootcharge, /Reboot 1\/3/);
+		assert.match(badges.rebootsecondcharge, /Reboot 2\/3/);
+		assert(!badges.rebootsecondcharge.includes('pressure-ready'));
+		assert.match(badges.rebootready, /pressure-ready/);
+		assert.match(badges.rebootready, /next entry renews Laser Focus and Lock-On/);
+	});
 	for (const [ability, title, effect] of [
 		['Void Voice', 'Devotion', 'Safeguard'],
 		['Expiration', 'Threefold Ruin', 'Taunt'],

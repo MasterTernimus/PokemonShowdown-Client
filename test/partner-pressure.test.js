@@ -159,7 +159,7 @@ describe('Partner Pressure previews and badges', () => {
 			for (const id of ['shadowclone', 'courtmark', 'colourlessend']) assert.match(sprite.getEffectTag(id, p), /data-help/);
 		} finally { b.destroy(); }
 	});
-	it('updates one Fallen Smile badge through buildup, both fires and Last Smile', () => {
+	it('updates one Fallen Smile badge through buildup, expiry and Last Smile', () => {
 		const battle = new Battle({debug: true, log: ['|init|battle', '|gen|9', '|switch|p1a: Houndoom|Houndoom, L100|100/100',
 			'|switch|p2a: Mew|Mew, L100|100/100',
 			'|-start|p1a: Houndoom|Fallen Smile|[silent]|[count] 2|[role] pride|[full] 1',
@@ -184,13 +184,16 @@ describe('Partner Pressure previews and badges', () => {
 			assert.doesNotMatch(tag(), /Ignore their defensive boosts|Burned foes lose 1\/8/);
 			assert.doesNotMatch(tag(), /1 HP|crit stage|drain/i);
 			Object.assign(state, {turns: '0', count: '1', wishused: '1'});
-			assert.match(tag(), /Obsession 1\/4.*Last Wish spent/);
+			assert.match(tag(), /Fire spent.*Last Wish spent/);
+			assert.doesNotMatch(tag(), /Rebuild|Next —/);
 			Object.assign(state, {turns: '2', rekindle: '3', last: '1'});
 			assert.match(tag(), /Great Fire · 2.*Last Smile/);
 			state.turns = '0';
 			assert.match(tag(), /Last Smile triggered/);
 			state.last = '0';
-			assert.match(tag(), /Obsession 1\/4/);
+			Object.assign(state, {full: '0', spent: '0', count: '2'});
+			assert.match(tag(), /Smile Guard.*requires all six different roles/);
+			assert.doesNotMatch(tag(), /Next —|Obsession/);
 			state.critwish = '1';
 			assert.match(tag(), /Last Wish.*critical hit/);
 			state.critwish = '0';
@@ -340,6 +343,8 @@ describe('Partner Pressure previews and badges', () => {
 		}
 		assert.match(dex.abilities.get('Frost Stalker').desc, /extra hit blocks healing for 3 turns/);
 		assert.match(dex.abilities.get('Hellfire Eclipse').desc, /extra Obsession/);
+		assert.match(tag('hunted', 'persianalola'), /15% damage next turn.*switch ends/);
+		assert.doesNotMatch(tag('frenzycharge', 'weavilemega'), /40%/);
 		assert.match(tag('frenzyready', 'weavilemega'), /blocks healing for 3 turns/);
 		assert.doesNotMatch(tag('frenzyready', 'weavile'), /blocks healing/);
 		assert.match(tag('obsessionguard', 'houndoomvoidmega'), /sun or New World/);
@@ -465,7 +470,7 @@ describe('Partner Pressure previews and badges', () => {
 		['Rapidash-Galar', 'False Memories', 'Heal Pulse', 'mercysdebt', 0],
 		['Lunatone', 'Predestined End', 'Future Sight', 'writtenfate', 120],
 		['Swoobat', 'Predestined End', 'Future Sight', 'writtenfate', 120],
-		['Raticate', 'Witchbeast Tamer', 'Beat Up', 'witchbeastparade', 30],
+		['Raticate', 'Witchbeast Tamer', 'Beat Up', 'witchbeastparade', 25],
 		['Lurantis', 'Bloodstained Smile', 'Night Slash', 'crimsoncarve', 85],
 		['Kricketune', 'Bloodstained Smile', 'Night Slash', 'crimsoncarve', 85],
 		['Farfetchd', 'Azure Flash', 'Night Slash', 'azuresever', 85],

@@ -137,6 +137,11 @@ describe('Tidal Poise client parity', () => {
 		assert.deepEqual(Array.from(species.passives), ['marvelscale']);
 		assert(!Object.values(Dex.species.get('Milotic').abilities).includes('Tidal Poise'));
 		const ability = Dex.abilities.get('Tidal Poise');
+		const preview = Dex.getMegaMovePreview('Aqua Tail', {species:'Milotic-Terajuma', ability:'Tidal Poise'});
+		assert.equal(preview.move.name, 'Tidal Lash');
+		assert.equal(preview.move.basePower, 100);
+		assert.equal(preview.move.type, 'Water');
+		assert(!Dex.getMegaMovePreview('Aqua Tail', {species:'Milotic-Terajuma', ability:'Whiplash'}));
 		assert.equal(ability.num, 12062);
 		assert(ability.exists);
 		assert.deepEqual(Array.from(Dex.getAbilityDisplayComponents('tidalpoise')), ['whiplash', 'owntempo']);

@@ -10,7 +10,7 @@ function popup() {
 	const code = read('mainmenu');
 	const formats = {};
 	for (const [mode, section] of [['Singles', 'AllGen Singles'], ['Doubles', 'AllGen Doubles'],
-		['Free-For-All 3P', 'All Gen FFAs'], ['Multi', 'Multi Battles']]) {
+		['Free-For-All 3P', 'All Gen FFAs'], ['Free-For-All 4P', 'All Gen FFAs'], ['Multi', 'Multi Battles']]) {
 		const name = '[Gen 9] ' + mode + ' Flower Garden';
 		const id = toID(name);
 		formats[id] = {id, name, section, subsection: 'Synthetic', effectType: 'Format', challengeShow: true};
@@ -46,6 +46,17 @@ describe('Format picker and team library', () => {
 		p.selectType = 'search';
 		assert.match(p.renderFormats(), /No formats found/);
 	});
+	it('keeps 3P and 4P pickers separate with one field name and a separate favorite button', () => {
+		const p = popup();
+		for (const n of [3, 4]) {
+			p.modeFilter = 'ffa' + n;
+			const html = p.renderFormats();
+			assert.equal(html.match(/name="selectFormat"/g).length, 1);
+			assert(html.includes('value="gen9freeforall' + n + 'pflowergarden"'));
+			assert.match(html, />Flower Garden<\/button><button name="toggleStar"/);
+			assert.match(html, /<details open/);
+		}
+	});
 	it('combines format, folder, name, nickname, species, item, ability and move without changing team indices', () => {
 		const code = read('teambuilder');
 		const teams = [
@@ -74,5 +85,61 @@ describe('Format picker and team library', () => {
 		view.filterTeamList();
 		assert.equal(count, '(2)');
 		assert.deepEqual(rows.map(row => row.parentNode.hidden), [false, false]);
+	});
+});
+
+function teamPicker() {
+	const code = read('mainmenu');
+	const definition = code.slice(code.indexOf('var TeamPopup ='), code.indexOf('}, {\n\t\trenderTeam: function', code.indexOf('var TeamPopup =')));
+	const formats = {
+		gen9newworld: {name: '[Gen 9] New World', id: 'gen9newworld', isTeambuilderFormat: true, canUseRandomTeam: true},
+		gen9garden: {name: '[Gen 9] Flower Garden'},
+	};
+	const teams = [
+		{name: 'Other', team: '', format: 'gen9garden'},
+		{name: 'New World Singles – Cut the Power vs Add', team: 'Blissey', format: 'gen9newworld'},
+		{name: 'New World Singles - Safe Switches', team: 'Mew', format: 'gen9newworld'},
+		{name: 'New World Singles - Both Clocks vs Enma', team: 'Hitmonchan', format: 'gen9newworld'},
+		{name: 'My Plan - Round 2', team: '', format: 'gen9newworld', folder: 'A "test" <folder>'},
+	];
+	const escapeHTML = s => s.replace(/"/g, '&quot;').replace(/</g, '&lt;');
+	const picker = new Function('Storage', 'BattleFormats', 'BattleLog', 'toID', definition + '});return TeamPopup;')
+		.call({Popup: {extend: data => data}}, {teams}, formats, {escapeHTML, escapeFormat: id => formats[id].name}, toID);
+	picker.$el = {html: value => { picker.html = value; }};
+	picker.refreshTeams = function () { this.results = this.renderTeams(); };
+	picker.initialize({format: 'gen9newworld@@@custom', team: '3'});
+	return {picker, teams};
+}
+
+describe('Battle team picker', () => {
+	it('shows the selection first, separates opponents and keeps the real storage indices', () => {
+		const {picker, teams} = teamPicker();
+		assert.match(picker.html, /This format <small>4/);
+		assert.match(picker.html, /name="selectTeam" value="-1"/);
+		assert.match(picker.results, /Matchups <small>2/);
+		assert.match(picker.results, /General teams <small>1/);
+		assert.match(picker.results, /value="3" aria-pressed="true".*Both Clocks<\/span><em>vs Enma/);
+		assert(picker.results.indexOf('value="3"') < picker.results.indexOf('value="1"'));
+		assert.match(picker.results, /A &quot;test&quot; &lt;folder>/);
+		assert.doesNotMatch(picker.results, />Other<|>New World Singles/);
+		assert(teams.every(t => !('id' in t)));
+		assert.equal(teams[3].name, 'New World Singles - Both Clocks vs Enma');
+	});
+	it('keeps searches while changing scope, searches species and restores collapsed sections', () => {
+		const {picker} = teamPicker();
+		picker.collapsed.matches = true;
+		picker.filterTeams({currentTarget: {value: 'enma hitmonchan'}});
+		assert.match(picker.results, /data-key="matches" open/);
+		assert.equal(picker.results.match(/name="selectTeam"/g).length, 1);
+		picker.filterTeams({currentTarget: {value: 'garden'}});
+		assert.match(picker.results, /No teams match/);
+		picker.pickScope('all');
+		assert.match(picker.results, /value="0".*Other/);
+		picker.pickScope('format');
+		picker.filterTeams({currentTarget: {value: ''}});
+		assert.match(picker.results, /data-key="matches">/);
+		picker.foldersToggle({currentTarget: {checked: false}});
+		assert.doesNotMatch(picker.results, /folder:/);
+		assert.match(picker.results, /My Plan - Round 2/);
 	});
 });

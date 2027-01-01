@@ -39,7 +39,7 @@ describe('Teambuilder Mega move hints', () => {
 			['Houndoom', 'World in Ashes', 'Will-O-Wisp', 'Capital Ablaze', 100],
 			['Houndoom-Void', 'World in Ashes', 'Will-O-Wisp', 'Capital Ablaze', 100],
 			['Seviper', 'Bloodstained Smile', 'Night Slash', 'Crimson Carve', 85],
-			['Weavile', 'Witchbeast Tamer', 'Beat Up', 'Witchbeast Parade', 30],
+			['Weavile', 'Witchbeast Tamer', 'Beat Up', 'Witchbeast Parade', 25],
 		]) {
 			const preview = Dex.getMegaMovePreview(base, {species, ability}).move;
 			assert.equal(preview.name, name);

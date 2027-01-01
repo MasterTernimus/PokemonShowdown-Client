@@ -22,13 +22,29 @@ describe('Hitmon client parity', () => {
    const species=Dex.species.get(id);assert.equal(species.abilities.H,ability);assert.deepEqual(Array.from(species.passives),[passive]);
    assert(Dex.abilities.get(ability).desc.includes('1/4 damage'));
   }
-  assert.equal(Dex.abilities.get('punchfiend').shortDesc,'Iron Fist + Keen Eye.');
+  const fiend = Dex.abilities.get('punchfiend');
+  assert.match(fiend.shortDesc, /Iron Fist/);
+  assert.match(fiend.desc, /half damage from punches and 25% less from other priority attacks/);
+  assert.match(fiend.desc, /first opposing punch.*raises Attack by 1/i);
+  assert(Dex.getAbilityEffects('punchfiend').has('ironfist'));
+  assert(!Dex.getAbilityEffects('punchfiend').has('keeneye'));
   assert.equal(Dex.abilities.get('kickfiend').shortDesc,'Striker + Limber.');
-  assert.equal(Dex.abilities.get('spinfiend').shortDesc,'Technician + Steadfast.');
+  assert.equal(Dex.abilities.get('spinfiend').shortDesc,'Steadfast. Prevents confusion.');
+  assert(Dex.getAbilityEffects('spinfiend').has('steadfast'));
+  assert(!Dex.getAbilityEffects('spinfiend').has('technician'));
  });
  it('applies Iron Fist once with Check Hook and Punch Fiend',()=>{
   setup('Hitmonchan','Check Hook','punchfiend'); assert(Math.abs(power('firepunch')-119)<1e-9);
   p.addVolatile('gastroacid');assert(Math.abs(power('firepunch')-119)<1e-9);
+ });
+ it('shows Sucker Punch as a punch only while Check Hook is active',()=>{
+  setup('Hitmonchan','Check Hook','punchfiend');
+  assert.equal(power('suckerpunch'),98);
+  assert(tips.showMoveTooltip(Dex.moves.get('suckerpunch'),'',p,own).includes('Check Hook, 1.4'));
+  own.item='punchingglove';
+  assert(Math.abs(power('suckerpunch')-137.2)<1e-9);
+  p.addVolatile('gastroacid');
+  assert.equal(power('suckerpunch'),70);
  });
  it('shows Striker and the Springheel kick rules',()=>{
   setup('Hitmonlee','Springheel','kickfiend');assert.equal(power('axekick'),168);assert(Dex.moves.get('jumpkick').flags.kick);
@@ -36,9 +52,9 @@ describe('Hitmon client parity', () => {
   p.addVolatile('gastroacid');assert.equal(power('axekick'),168);
   assert(!tips.showMoveTooltip(Dex.moves.get('highjumpkick'),'',p,own).includes('Springheel:'));
  });
- it('combines Technician and Cyclone Rhythm once and honors suppression',()=>{
-  setup('Hitmontop','Cyclone Rhythm','spinfiend');assert.equal(power('rapidspin'),90);assert.equal(power('icespinner'),96);
-  p.addVolatile('gastroacid');assert.equal(power('rapidspin'),75);assert.equal(power('icespinner'),80);
+ it('uses only Cyclone Rhythm for spin power and honors suppression',()=>{
+  setup('Hitmontop','Cyclone Rhythm','spinfiend');assert.equal(power('rapidspin'),60);assert.equal(power('icespinner'),96);
+  p.addVolatile('gastroacid');assert.equal(power('rapidspin'),50);assert.equal(power('icespinner'),80);
  });
  it('exports Oracle’s Refrain and previews Psychic STAB and sound power',()=>{
   setup('Politoed','Damp','zen');

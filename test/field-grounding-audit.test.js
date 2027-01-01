@@ -31,6 +31,19 @@ describe('Field Speed grounding audit', () => {
   battle.p1.active[0].volatiles.gastroacid = ['gastroacid'];
   assert.equal(tips.calculateModifiedStats(battle.p1.active[0], own).spe, 75);
  });
+ it('keeps Mothborn airborne unless grounded and lists both components', () => {
+  own.speciesForme = 'Venomoth';
+  own.ability = own.baseAbility = 'Prism Wings';
+  own.passives = Dex.species.get('venomoth').passives;
+  for (const component of ['levitate', 'shielddust']) {
+   assert(Dex.getPassiveAbilityEffects('mothborn').has(component));
+  }
+  assert.match(Dex.abilities.get('mothborn').desc, /Levitate/);
+  assert.equal(battle.p1.active[0].isGrounded(own), false);
+  assert.equal(tips.calculateModifiedStats(null, own).spe, 100);
+  own.item = 'Iron Ball';
+  assert.equal(battle.p1.active[0].isGrounded(own), true);
+ });
  it('recognizes composite passives and their grounding overrides', () => {
   own.ability = own.baseAbility = 'No Ability'; own.passives = ['hydraflight'];
   const active = battle.p1.active[0];

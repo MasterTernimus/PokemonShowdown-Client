@@ -2120,7 +2120,7 @@ function revisionBadge(stage: number, pokemon?: Pokemon) {
 }
 const smileInheritance: Record<string, string> = {
 	pride: '30% burn chance', smile: '+1 crit stage', tamer: 'All foes Hunted',
-	merchant: 'First hit on each oiled foe +25%', healer: 'Recover 1/8 each turn', oracle: 'Repeats deal 30% less',
+	merchant: 'First hit on each oiled foe +25%', healer: 'Recover 1/16 each turn', oracle: 'Repeats deal 30% less',
 };
 const courtPurge: Record<string, string> = {
 	king: 'Hit a mark to clear its positive stat changes.',
@@ -2225,9 +2225,12 @@ function smileBadge(state: Record<string, string>) {
 	const turns = Math.max(0, Math.floor(Number(state.turns) || 0));
 	const last = state.last === '1';
 	const wish = state.critwish === '1' || state.powerwish === '1';
-	const label = turns ? 'Great Fire · ' + turns + 'T' : 'Obsession ' + n + '/4';
+	const full = state.full === '1';
+	const spent = !turns && state.spent === '1';
+	const label = turns ? 'Great Fire · ' + turns + 'T' : spent ? 'Fire spent' :
+		full ? 'Obsession ' + n + '/4' : n >= 2 ? 'Smile Guard' : 'Fallen Smile ' + n + '/2';
 	const lines = [state.wishused === '1' ? 'Last Wish spent.' : 'One Last Wish per team when a role is lost.'];
-	if (!turns) lines.push('Ignites Forest, Grassy, Superheated and Garden 3+ unless protected.');
+	if (full && !spent && !turns) lines.push('Ignites Forest, Grassy, Superheated and Garden 3+ unless protected.');
 	if (state.critwish === '1') lines.push('Last Wish: the next family hit is a critical hit.');
 	if (state.powerwish === '1') lines.push('Last Wish: the next family hit deals 30% more damage.');
 	if (last) lines.push('Last Smile triggered. Cured status, healed half and raised the higher offense.');
@@ -2235,16 +2238,20 @@ function smileBadge(state: Record<string, string>) {
 		lines.push('Family hits deal 20% more. Foes lose 1/16 each turn. Burned foes cannot heal. Hunted foes cannot boost.');
 		lines.push((state.roles || '').split(',').filter(key => Object.prototype.hasOwnProperty.call(smileInheritance, key))
 			.map(key => smileInheritance[key]).join(' · '));
+	} else if (spent) {
+		lines.push('This team has used its one shared Great Fire.');
 	} else {
-		lines.push('First hit per member each turn +1. Another role hitting the same foe this turn or next adds 1 per turn. A loss adds 2.');
+		if (full || n < 2) {
+			lines.push('First hit per member each turn +1. Another role hitting the same foe this turn or next adds 1 per turn. A loss adds 2.');
+		}
+		lines.push(full ? 'All six roles. At 4, start Great Fire for 5 turns once per team.' :
+			'Shared Great Fire requires all six different roles.');
 	}
-	lines.push(state.full === '1' ? 'All six roles. Fire lasts 5 turns, then restart at 1/4.' :
-		'At 4, gain 20% damage for 4 turns. Rebuild when the fire ends.');
 	if (n >= 2) {
 		lines.push('Burned, Hunted or oiled foes deal 10% less.');
 	}
 	return pressureBadge('forge', wish ? '&#10022;' : turns ? '♨' : '♦', label, lines.join(' '), !!turns || wish,
-		!turns && n < 4 ? 'Next — ' + smileNext[n] : 'Fallen Smile');
+		!turns && !spent && n < (full ? 4 : 2) ? 'Next — ' + smileNext[n] : 'Fallen Smile');
 }
 
 const greatFireHelp = 'For 3 turns, Fallen Smile deals 20% more. Burned foes cannot heal. Hunted foes cannot boost. ' +
@@ -2635,8 +2642,10 @@ export class PokemonSprite extends Sprite {
 		sunflarecharge: pressureBadge('sun', '☀', 'Sunflare 1/2',
 			pressurePayoffs.sunflareready, false, 'Land another Fire or Dragon attack to get ready.'),
 		sunflareready: pressureBadge('sun', '☀', 'Sunflare ready', pressurePayoffs.sunflareready, true),
-		rebootcharge: pressureBadge('steel', '↻', 'Reboot 1/2',
-			pressurePayoffs.rebootready, false, 'One more damaging attack readies Reboot for the next switch-in.'),
+		rebootcharge: pressureBadge('steel', '↻', 'Reboot 1/3',
+			pressurePayoffs.rebootready, false, '2 more charges needed. Gain 1 per foe damaged per move.'),
+		rebootsecondcharge: pressureBadge('steel', '↻', 'Reboot 2/3',
+			pressurePayoffs.rebootready, false, 'Damage a foe once more to ready Reboot.'),
 		rebootready: pressureBadge('steel', '↻', 'Reboot ready', pressurePayoffs.rebootready, true),
 		grudgecharge: pressureBadge('shadow', '☾', 'Grudge 1/2',
 			pressurePayoffs.grudgeready, false, 'Land another Ghost or Normal attack to get ready.'),
@@ -2756,11 +2765,11 @@ export class PokemonSprite extends Sprite {
 			'The merchant’s teammate deals 25% more damage on the next hit and heals 1/8 max HP. ' +
 			'Great Fire Oil instead boosts the first family hit by 25% without healing. Switching clears Oil.', false, '', true),
 		dollrevenge: pressureBadge('forge', '✦', 'Cursed Doll', 'Next slicing hit will be critical.', true),
-		hunted: pressureBadge('forge', '◎', 'Hunted', 'Cannot boost during Great Fire. The Tamer deals 20% more and takes 20% less against its personal target.'),
+		hunted: pressureBadge('forge', '◎', 'Hunted', 'Personal Hunt gives the Tamer +15% damage next turn. Either switch ends it. Great Fire blocks boosts.'),
 		packfear: pressureBadge('forge', '▼', 'Pack Fear', 'Next attack deals 40% less damage.'),
 		frenzycharge: pressureBadge('forge', '◆', 'Frenzy 1/2', 'Each foe damaged adds one charge.',
-			false, 'Next charge weakens the Hunted foe’s next attack by 40%.'),
-		frenzyready: pressureBadge('forge', '◆', 'Frenzy', 'Next hit adds one 50-power adaptive Dark strike.', true),
+			false, 'One more charge readies a 50 BP Dark follow-up.'),
+		frenzyready: pressureBadge('forge', '◆', 'Frenzy', 'Next hit adds one 50-power adaptive Dark strike. A ready Parade also lowers the higher offense on hit three.', true),
 		positivecharge: pressureBadge('plasma', '⚡', 'Charge 1/2',
 			'Switching preserves marks. Once polarized, the next Electric hit from that user ' +
 			'discharges for 50% more power.', false, 'Another hit from the same Thunder God polarizes this foe.'),
@@ -4069,7 +4078,7 @@ export class PokemonSprite extends Sprite {
 			const ready = id === 'frenzyready';
 			return pressureBadge('forge', '◆', ready ? 'Frenzy' : 'Frenzy 1/2',
 				'Feeding Frenzy adds a 50-power adaptive Dark hit that blocks healing for 3 turns.', ready,
-				ready ? 'Damage a foe to release it.' : 'One more charge weakens the Hunted foe’s next attack by 40%.');
+				ready ? 'Damage a foe to release it.' : 'One more charge readies Feeding Frenzy.');
 		}
 		if (pokemon && ['obsessioncharge', 'obsessionguard', 'thegreatfire'].includes(id)) {
 			const species = pokemon.getSpecies().id;

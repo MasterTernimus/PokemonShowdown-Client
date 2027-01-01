@@ -1271,7 +1271,9 @@ class BattleTooltips {
 			if (move.flags.powder && this.battle.gen > 5) {
 				text += `<p class="movetag">&#x2713; Powder <small>(doesn't affect Grass, Overcoat, Safety Goggles)</small></p>`;
 			}
-			if (move.flags.punch && ability === 'ironfist') {
+			if (move.id === 'suckerpunch' && value.tryAbility('Check Hook')) {
+				text += `<p class="movetag">&#x2713; Punch <small>(Check Hook, 1.4× power)</small></p>`;
+			} else if (move.flags.punch && ability === 'ironfist') {
 				text += `<p class="movetag">&#x2713; Fist <small>(boosted by Iron Fist)</small></p>`;
 			}
 			if (move.flags.pulse && ability === 'megalauncher') {
@@ -3069,7 +3071,9 @@ class BattleTooltips {
 		if (moveType === 'Steel' && move.category === 'Physical' && (target?.boosts.def || 0) < 0) {
 			value.abilityModify(1.3, 'Crushing Depths');
 		}
-		if (move.flags['punch']) {
+		if (move.id === 'suckerpunch' && value.tryAbility('Check Hook')) {
+			value.abilityModify(1.4, 'Check Hook');
+		} else if (move.flags['punch']) {
 			if (move.id === 'gmaxchistrike' && value.tryAbility('Perfect Form')) {
 				value.abilityModify(1.2, 'Perfect Form');
 			} else if (value.tryAbility('Unseen Fist')) {
@@ -3646,9 +3650,12 @@ class BattleTooltips {
 		}
 
 		if (itemName === 'Muscle Band' && move.category === 'Physical' ||
-			itemName === 'Wise Glasses' && move.category === 'Special' ||
-			itemName === 'Punching Glove' && move.flags['punch']) {
+			itemName === 'Wise Glasses' && move.category === 'Special') {
 			value.itemModify(1.1);
+		}
+		if (itemName === 'Punching Glove' && (move.flags.punch ||
+			move.id === 'suckerpunch' && value.tryAbility('Check Hook'))) {
+			value.itemModify(this.battle.gen === 9 ? 1.4 : 1.1);
 		}
 
 		return value;

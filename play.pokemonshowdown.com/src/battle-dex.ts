@@ -87522,7 +87522,7 @@ for (const [id, update] of Object.entries({
 			"Electric",
 		],
 		"passives": [
-			"static",
+			"polarfleece",
 		],
 		"replaceAbilities": true,
 	},
@@ -87543,7 +87543,7 @@ for (const [id, update] of Object.entries({
 			"Electric",
 		],
 		"passives": [
-			"static",
+			"polarfleece",
 		],
 		"replaceAbilities": true,
 	},
@@ -110127,9 +110127,9 @@ for (const [id, update] of Object.entries({
 			"hp": 75,
 			"atk": 95,
 			"def": 65,
-			"spa": 115,
+			"spa": 110,
 			"spd": 65,
-			"spe": 120,
+			"spe": 115,
 		},
 		"types": [
 			"Normal",
@@ -110148,12 +110148,12 @@ for (const [id, update] of Object.entries({
 			"S": "Witchbeast Tamer",
 		},
 		"baseStats": {
-			"hp": 95,
+			"hp": 90,
 			"atk": 70,
 			"def": 80,
-			"spa": 95,
+			"spa": 90,
 			"spd": 90,
-			"spe": 110,
+			"spe": 105,
 		},
 		"types": [
 			"Dark",
@@ -128134,14 +128134,12 @@ const CUSTOM_ABILITY_DISPLAY_COMPONENTS: {[id: string]: string[]} = {
 	],
 	"punchfiend": [
 		"ironfist",
-		"keeneye",
 	],
 	"doublestrike": [
 		"skilllink",
 		"technician",
 	],
 	"spinfiend": [
-		"technician",
 		"steadfast",
 	],
 	"terragift": [
@@ -130779,6 +130777,7 @@ const CUSTOM_ABILITY_DISPLAY_COMPONENTS: {[id: string]: string[]} = {
 	"nightforager": [],
 	"mothborn": [
 		"shielddust",
+		"levitate",
 	],
 	"pastelsanctuary": [
 		"pastelveil",
@@ -131594,6 +131593,10 @@ const CUSTOM_ABILITY_DISPLAY_COMPONENTS: {[id: string]: string[]} = {
 		"liquidooze",
 		"aftermath",
 	],
+	"polarfleece": [
+		"static",
+		"icebody",
+	],
 	"crackback": [
 		"angershell",
 		"shellarmor",
@@ -131673,6 +131676,10 @@ const CUSTOM_SIGNATURE_PASSIVE_COMPONENTS: {[id: string]: readonly string[]} = {
 	],
 	"prismskin": [
 		"stickyhold",
+	],
+	"polarfleece": [
+		"static",
+		"icebody",
 	],
 	"crackback": [
 		"angershell",
@@ -131772,14 +131779,12 @@ const CUSTOM_SIGNATURE_PASSIVE_COMPONENTS: {[id: string]: readonly string[]} = {
 	],
 	"punchfiend": [
 		"ironfist",
-		"keeneye",
 	],
 	"kickfiend": [
 		"striker",
 		"limber",
 	],
 	"spinfiend": [
-		"technician",
 		"steadfast",
 	],
 	"royalremedy": [
@@ -131989,6 +131994,7 @@ const CUSTOM_SIGNATURE_PASSIVE_COMPONENTS: {[id: string]: readonly string[]} = {
 	"twincrests": [],
 	"mothborn": [
 		"shielddust",
+		"levitate",
 	],
 	"moonlitprowl": [
 		"infiltrator",
@@ -133114,7 +133120,7 @@ const CUSTOM_SHARED_PASSIVE_DESCRIPTIONS: {[id: string]: {passive: string; desc:
 	"froststalker": {
 		"passive": "stakeout",
 		"shortDesc": "Stakeout + Sharpness + Refrigerate + Witchbeast Tamer. Feeding Frenzy blocks healing.",
-		"desc": "Stakeout + Sharpness + Refrigerate + Witchbeast Tamer. Feeding Frenzy blocks healing. Hunt one foe for +20% damage dealt and −20% taken. After 2 charges, add a 50-power Dark hit. This extra hit blocks healing for 3 turns. Fallen Smile • 2 roles share 4 Obsession. Hits and follow-ups build Great Fire (+20% damage for 4 turns).",
+		"desc": "Stakeout + Sharpness + Refrigerate + Witchbeast Tamer. Feeding Frenzy blocks healing. Hunt the first foe hit for +15% damage next turn. Switching ends Hunt. After 2 charges, add a 50-power Dark hit. This extra hit blocks healing for 3 turns. Fallen Smile • 2+ roles unlock healing and a guard. Only all 6 roles can ignite Great Fire at 4 Obsession, once per team.",
 	},
 	"reapersgrip": {
 		"passive": "unaware",
@@ -133139,7 +133145,7 @@ const CUSTOM_SHARED_PASSIVE_DESCRIPTIONS: {[id: string]: {passive: string; desc:
 	"soulcremation": {
 		"passive": "infiltrator",
 		"shortDesc": "Soul Siphon + Flame Body + World in Ashes.",
-		"desc": "Soul Siphon + Flame Body + World in Ashes. Absorb Fire. Contact has a 30% burn chance. Fire and Ghost hits drain ⅓ of damage, capped at ⅙ HP per turn, and block healing. Ghost hits lower burned foes’ Sp. Def once per turn. Fallen Smile • 2 roles share 4 Obsession. Hits and follow-ups build Great Fire (+20% damage for 4 turns).",
+		"desc": "Soul Siphon + Flame Body + World in Ashes. Absorb Fire. Contact has a 30% burn chance. Fire and Ghost hits drain ⅓ of damage, capped at ⅙ HP per turn, and block healing. Ghost hits lower burned foes’ Sp. Def once per turn. Fallen Smile • 2+ roles unlock healing and a guard. Only all 6 roles can ignite Great Fire at 4 Obsession, once per team.",
 	},
 	"phantomfist": {
 		"passive": "noguard",
@@ -133318,7 +133324,7 @@ const CUSTOM_SHARED_PASSIVE_DESCRIPTIONS: {[id: string]: {passive: string; desc:
 	},
 	"sirius": {
 		"passive": "rivalmalice",
-		"desc": "Whiplash, Venam’s Strike and Bloodstained Smile. Poison Fang becomes Drake Fang. Drake Fang has 85 power, 30% bad poison and 10% flinch. It gets Venam’s Strike’s Steel matchup, drain and Heal Block. Fallen Smile • 2 roles share 4 Obsession. Hits and follow-ups build Great Fire (+20% damage for 4 turns).",
+		"desc": "Whiplash, Venam’s Strike and Bloodstained Smile. Poison Fang becomes Drake Fang. Drake Fang has 85 power, 30% bad poison and 10% flinch. It gets Venam’s Strike’s Steel matchup, drain and Heal Block. Fallen Smile • 2+ roles unlock healing and a guard. Only all 6 roles can ignite Great Fire at 4 Obsession, once per team.",
 		"shortDesc": "Whiplash, Venam’s Strike and Bloodstained Smile. Poison Fang becomes Drake Fang.",
 	},
 	"supremeoverlord": {
@@ -133511,8 +133517,8 @@ Object.assign(CUSTOM_ABILITY_UPDATES, {
 		"name": "Adaptive Core",
 		"num": 10417,
 		"gen": 9,
-		"desc": "Download grants an attacking-stat boost on entry and a critical hit on its first damaging move. Defragment raises a defense on entry and locks onto active foes. Laser Focus and Lock-On are once per battle unless rearmed. Retains their field effects. Reboot Pressure: Any damaging attacks build once per foe damaged per move. Switching banks progress. Two attacks rearm Download’s Laser Focus and Defragment’s Lock-On for the next entry.",
-		"shortDesc": "Download + Defragment. Two damaging hits rearm Laser Focus and Lock-On for the next entry.",
+		"desc": "Download grants an attacking-stat boost on entry and a critical hit on its first damaging move. Defragment raises a defense on entry and locks onto active foes. Laser Focus and Lock-On are once per battle unless rearmed. Retains their field effects. Reboot Pressure: Gain 1 charge per foe damaged per move. Switching banks progress. Three charges rearm Laser Focus and Lock-On on the next switch-in.",
+		"shortDesc": "Download + Defragment. Reboot at 3 charges restores Laser Focus and Lock-On on re-entry.",
 		"rating": 5,
 		"flags": {
 			"breakable": 1,
@@ -134317,7 +134323,7 @@ Object.assign(CUSTOM_ABILITY_UPDATES, {
 		"name": "Aegis Flame",
 		"num": 10034,
 		"gen": 9,
-		"desc": "Magic Guard + Predestined End. Status and Hexfire drops build Hex Pressure. Two hits on afflicted foes or Hexfire drops prime a 30% boost to your next special Fire, Psychic or Ghost attack. A charged Hexfire drops the higher offense by 2. Fallen Smile • 2 roles share 4 Obsession. Hits and follow-ups build Great Fire (+20% damage for 4 turns).",
+		"desc": "Magic Guard + Predestined End. Status and Hexfire drops build Hex Pressure. Two hits on afflicted foes or Hexfire drops prime a 30% boost to your next special Fire, Psychic or Ghost attack. A charged Hexfire drops the higher offense by 2. Fallen Smile • 2+ roles unlock healing and a guard. Only all 6 roles can ignite Great Fire at 4 Obsession, once per team.",
 		"shortDesc": "Magic Guard + Predestined End. Status and Hexfire drops build Hex Pressure.",
 		"rating": 5,
 		"flags": {
@@ -134908,7 +134914,7 @@ Object.assign(CUSTOM_ABILITY_UPDATES, {
 		"name": "Bloodstained Smile",
 		"num": 33985,
 		"gen": 9,
-		"desc": "Super Luck. Slices drain ¼ damage, or ⅓ on a critical hit. Night Slash becomes Crimson Carve. Once per battle below ¼ HP, cure status, heal half and guarantee your next slicing crit. Fallen Smile • 2 roles share 4 Obsession. Hits and follow-ups build Great Fire (+20% damage for 4 turns).",
+		"desc": "Super Luck. Slices drain ¼ damage, or ⅓ on a critical hit. Night Slash becomes Crimson Carve. Once per battle below ¼ HP, cure status, heal half and guarantee your next slicing crit. Fallen Smile • 2+ roles unlock healing and a guard. Only all 6 roles can ignite Great Fire at 4 Obsession, once per team.",
 		"shortDesc": "Super Luck. Slices drain ¼ damage, or ⅓ on a critical hit.",
 		"rating": 4,
 		"flags": {},
@@ -135435,8 +135441,8 @@ Object.assign(CUSTOM_ABILITY_UPDATES, {
 		"name": "Check Hook",
 		"num": 12000,
 		"gen": 9,
-		"desc": "Contact moves pierce protection at 1/4 damage, except Max Guard; punches have 1.4x power. Before an opposing damaging attack hits, has a fixed 50% chance to counter with Sucker Punch if it is in the moveset. Costs double its usual PP, including Pressure, and requires the full cost. Uses no normal action. Rolls once per attack; Serene Grace does not affect the chance. Priority blockers apply; counters cannot chain. A KO stops the incoming attack.",
-		"shortDesc": "Unseen Fist; 50% pre-hit Sucker Punch counter if known, at double PP.",
+		"desc": "Contact moves pierce protection at 1/4 damage, except Max Guard; punches, including Sucker Punch, have 1.4x power. Before an opposing damaging attack hits, has a fixed 50% chance to counter with Sucker Punch if it is in the moveset. Costs double its usual PP, including Pressure, and requires the full cost. A successful counter counts as moving first against Fishious Rend and Bolt Beak. You still take your normal action. Rolls once per attack; Serene Grace does not affect the chance. Priority blockers apply; counters cannot chain. A KO stops the incoming attack.",
+		"shortDesc": "Unseen Fist. Sucker Punch counts as a punch and can counter before a hit (50%, double PP).",
 		"rating": 4,
 		"flags": {},
 		"isNonstandard": null,
@@ -136293,7 +136299,7 @@ Object.assign(CUSTOM_ABILITY_UPDATES, {
 		"name": "Cursed Armament",
 		"num": 10122,
 		"gen": 9,
-		"desc": "Bloodstained Smile + Misaligned Stars. Ghost/Steel hits gain 20%. Once per turn, steal 2 PP from a surviving foe’s queued, last or entry attack. The next gets 40% instead and drains 3 PP there and 1 elsewhere. Switching loses the charge. Fallen Smile • 2 roles share 4 Obsession. Hits and follow-ups build Great Fire (+20% damage for 4 turns).",
+		"desc": "Bloodstained Smile + Misaligned Stars. Ghost/Steel hits gain 20%. Once per turn, steal 2 PP from a surviving foe’s queued, last or entry attack. The next gets 40% instead and drains 3 PP there and 1 elsewhere. Switching loses the charge. Fallen Smile • 2+ roles unlock healing and a guard. Only all 6 roles can ignite Great Fire at 4 Obsession, once per team.",
 		"shortDesc": "Bloodstained Smile + Misaligned Stars. Ghost/Steel hits steal PP to charge the next hit.",
 		"rating": 4.5,
 		"flags": {
@@ -136796,7 +136802,7 @@ Object.assign(CUSTOM_ABILITY_UPDATES, {
 		"name": "Divine Intervention",
 		"num": 10120,
 		"gen": 9,
-		"desc": "Vital Signs + False Salvation + Regenerator + False Memories. Boosts healing by 30%. Once per teammate, surviving a foe’s hit at half HP or less cures status and restores ¼ HP. Fallen Smile • 2 roles share 4 Obsession. Hits and follow-ups build Great Fire (+20% damage for 4 turns).",
+		"desc": "Vital Signs + False Salvation + Regenerator + False Memories. Boosts healing by 30%. Once per teammate, surviving a foe’s hit at half HP or less cures status and restores ¼ HP. Fallen Smile • 2+ roles unlock healing and a guard. Only all 6 roles can ignite Great Fire at 4 Obsession, once per team.",
 		"shortDesc": "Vital Signs + False Salvation + Regenerator + False Memories.",
 		"rating": 5,
 		"flags": {
@@ -137770,7 +137776,7 @@ Object.assign(CUSTOM_ABILITY_UPDATES, {
 		"name": "False Memories",
 		"num": 34204,
 		"gen": 9,
-		"desc": "Natural Cure + Water STAB. A fallen teammate triggers recovery. Heal Pulse becomes Mercy’s Debt. Heals give ⅛ more below half HP. Once per battle, a fallen member cures you and restores ¼ HP. The next switch-in heals ⅛. Fallen Smile • 2 roles share 4 Obsession. Hits and follow-ups build Great Fire (+20% damage for 4 turns).",
+		"desc": "Natural Cure + Water STAB. A fallen teammate triggers recovery. Heal Pulse becomes Mercy’s Debt. Heals give ⅛ more below half HP. Once per battle, a fallen member cures you and restores ¼ HP. The next switch-in heals ⅛. Fallen Smile • 2+ roles unlock healing and a guard. Only all 6 roles can ignite Great Fire at 4 Obsession, once per team.",
 		"shortDesc": "Natural Cure + Water STAB. A fallen teammate triggers recovery.",
 		"rating": 4,
 		"flags": {},
@@ -138258,7 +138264,7 @@ Object.assign(CUSTOM_ABILITY_UPDATES, {
 		"name": "Frost Stalker",
 		"num": 11096,
 		"gen": 9,
-		"desc": "Stakeout + Sharpness + Refrigerate + Witchbeast Tamer. Feeding Frenzy blocks healing. Hunt one foe for +20% damage dealt and −20% taken. After 2 charges, add a 50-power Dark hit. This extra hit blocks healing for 3 turns. Fallen Smile • 2 roles share 4 Obsession. Hits and follow-ups build Great Fire (+20% damage for 4 turns).",
+		"desc": "Stakeout + Sharpness + Refrigerate + Witchbeast Tamer. Feeding Frenzy blocks healing. Hunt the first foe hit for +15% damage next turn. Switching ends Hunt. After 2 charges, add a 50-power Dark hit. This extra hit blocks healing for 3 turns. Fallen Smile • 2+ roles unlock healing and a guard. Only all 6 roles can ignite Great Fire at 4 Obsession, once per team.",
 		"shortDesc": "Stakeout + Sharpness + Refrigerate + Witchbeast Tamer. Feeding Frenzy blocks healing.",
 		"rating": 5,
 		"flags": {},
@@ -139211,7 +139217,7 @@ Object.assign(CUSTOM_ABILITY_UPDATES, {
 		"name": "Hellfire Eclipse",
 		"num": 10100,
 		"gen": 9,
-		"desc": "Agony Flame + World in Ashes. Sun speeds up solo Obsession. Fire and Dark hits block healing for 2 turns and can burn. Solo, sun gives 1 extra Obsession on your first hit each turn. Void also gets this on New World. Fallen Smile • 2 roles share 4 Obsession. Hits and follow-ups build Great Fire (+20% damage for 4 turns).",
+		"desc": "Agony Flame + World in Ashes. Sun speeds up solo Obsession. Fire and Dark hits block healing for 2 turns and can burn. Solo, sun gives 1 extra Obsession on your first hit each turn. Void also gets this on New World. Fallen Smile • 2+ roles unlock healing and a guard. Only all 6 roles can ignite Great Fire at 4 Obsession, once per team.",
 		"shortDesc": "Agony Flame + World in Ashes. Sun speeds up solo Obsession.",
 		"rating": 4.5,
 		"flags": {},
@@ -141051,7 +141057,7 @@ Object.assign(CUSTOM_ABILITY_UPDATES, {
 		"name": "Merchant of Death",
 		"num": 33987,
 		"gen": 9,
-		"desc": "Frisk. Mark a foe for an ally to hit 25% harder and heal ⅛ HP. Once per entry, oil the first foe that survives your hit. A teammate can cash in the mark once before the foe switches. Fallen Smile • 2 roles share 4 Obsession. Hits and follow-ups build Great Fire (+20% damage for 4 turns).",
+		"desc": "Frisk. Mark a foe for an ally to hit 25% harder and heal ⅛ HP. Once per entry, oil the first foe that survives your hit. A teammate can cash in the mark once before the foe switches. Fallen Smile • 2+ roles unlock healing and a guard. Only all 6 roles can ignite Great Fire at 4 Obsession, once per team.",
 		"shortDesc": "Frisk. Mark a foe for an ally to hit 25% harder and heal ⅛ HP.",
 		"rating": 3.5,
 		"flags": {},
@@ -141401,8 +141407,8 @@ Object.assign(CUSTOM_ABILITY_UPDATES, {
 		"name": "Mothborn",
 		"num": 11968,
 		"gen": 9,
-		"desc": "Shield Dust blocks incoming secondary effects. Gains Bug STAB and resists Grass, Ground and Fighting without gaining Bug weaknesses. Does not stack with Bug typing.",
-		"shortDesc": "Shield Dust. Gains Bug STAB and Bug resistances without changing type.",
+		"desc": "Levitate grants Ground immunity while airborne. Shield Dust blocks opposing secondary effects. Gains Bug STAB and Bug resistances without extra weaknesses. When grounded, Bug resistance still halves Ground damage.",
+		"shortDesc": "Levitate + Shield Dust. Gains Bug STAB and resistances.",
 		"rating": 3.5,
 		"flags": {},
 		"isNonstandard": null,
@@ -141977,7 +141983,7 @@ Object.assign(CUSTOM_ABILITY_UPDATES, {
 		"name": "Omen Edge",
 		"num": 10102,
 		"gen": 9,
-		"desc": "Disaster Call + Bloodstained Smile. Razor Wind, bites and slices build Ill Omen. Target the lower defense. After 2 qualifying hits, the next one applies Embargo for two turns and queues a 60-power Steel attack. Fainting strengthens pending omens. Fallen Smile • 2 roles share 4 Obsession. Hits and follow-ups build Great Fire (+20% damage for 4 turns).",
+		"desc": "Disaster Call + Bloodstained Smile. Razor Wind, bites and slices build Ill Omen. Target the lower defense. After 2 qualifying hits, the next one applies Embargo for two turns and queues a 60-power Steel attack. Fainting strengthens pending omens. Fallen Smile • 2+ roles unlock healing and a guard. Only all 6 roles can ignite Great Fire at 4 Obsession, once per team.",
 		"shortDesc": "Disaster Call + Bloodstained Smile. Razor Wind, bites and slices build Ill Omen.",
 		"rating": 4,
 		"flags": {
@@ -142686,6 +142692,16 @@ Object.assign(CUSTOM_ABILITY_UPDATES, {
 		"flags": {},
 		"isNonstandard": null,
 	},
+	"polarfleece": {
+		"name": "Polar Fleece",
+		"num": 47967,
+		"gen": 9,
+		"desc": "Static can paralyze contact attackers. Ice Body can inflict frostbite and restores 1/16 HP each turn in hail or on Icy, Snowy Mountain or Cold Eclipse. Hail on Cold Eclipse restores 1/8 instead.",
+		"shortDesc": "Static + Ice Body. Heals 1/16 HP in hail. Contact can paralyze or cause frostbite.",
+		"rating": 4,
+		"flags": {},
+		"isNonstandard": null,
+	},
 	"polarrest": {
 		"name": "Polar Rest",
 		"num": 11514,
@@ -142824,7 +142840,7 @@ Object.assign(CUSTOM_ABILITY_UPDATES, {
 		"name": "Predestined End",
 		"num": 34205,
 		"gen": 9,
-		"desc": "Magician. Take 40% less from a repeat until you earn a counter. Your next neutral hit on that foe becomes super effective, then tracking restarts. Future Sight becomes Written Fate. Fallen Smile • 2 roles share 4 Obsession. Hits and follow-ups build Great Fire (+20% damage for 4 turns).",
+		"desc": "Magician. Take 40% less from a repeat until you earn a counter. Your next neutral hit on that foe becomes super effective, then tracking restarts. Future Sight becomes Written Fate. Fallen Smile • 2+ roles unlock healing and a guard. Only all 6 roles can ignite Great Fire at 4 Obsession, once per team.",
 		"shortDesc": "Magician. Take 40% less from a repeat until you earn a counter.",
 		"rating": 4,
 		"flags": {},
@@ -143198,8 +143214,8 @@ Object.assign(CUSTOM_ABILITY_UPDATES, {
 		"name": "Punch Fiend",
 		"num": 10354,
 		"gen": 9,
-		"desc": "Punching moves have 1.4x power. Prevents opposing accuracy drops, ignores evasion boosts, and reveals opposing Illusions. Mirror Arena entry grants +1 accuracy and Laser Focus.",
-		"shortDesc": "Iron Fist + Keen Eye.",
+		"desc": "Iron Fist boosts punching moves by 40%. Takes half damage from punches and 25% less from other priority attacks. The first opposing punch to damage this Pokémon each turn raises Attack by 1.",
+		"shortDesc": "Iron Fist. Takes 50% less from punches, 25% less from other priority. +1 Atk on a punch once/turn.",
 		"rating": 4,
 		"flags": {
 			"breakable": 1,
@@ -145715,7 +145731,7 @@ Object.assign(CUSTOM_ABILITY_UPDATES, {
 		"name": "Sirius",
 		"num": 10404,
 		"gen": 9,
-		"desc": "Whiplash, Venam’s Strike and Bloodstained Smile. Poison Fang becomes Drake Fang. Drake Fang has 85 power, 30% bad poison and 10% flinch. It gets Venam’s Strike’s Steel matchup, drain and Heal Block. Fallen Smile • 2 roles share 4 Obsession. Hits and follow-ups build Great Fire (+20% damage for 4 turns).",
+		"desc": "Whiplash, Venam’s Strike and Bloodstained Smile. Poison Fang becomes Drake Fang. Drake Fang has 85 power, 30% bad poison and 10% flinch. It gets Venam’s Strike’s Steel matchup, drain and Heal Block. Fallen Smile • 2+ roles unlock healing and a guard. Only all 6 roles can ignite Great Fire at 4 Obsession, once per team.",
 		"shortDesc": "Whiplash, Venam’s Strike and Bloodstained Smile. Poison Fang becomes Drake Fang.",
 		"rating": 5,
 		"flags": {
@@ -146099,7 +146115,7 @@ Object.assign(CUSTOM_ABILITY_UPDATES, {
 		"name": "Soul Cremation",
 		"num": 11259,
 		"gen": 9,
-		"desc": "Soul Siphon + Flame Body + World in Ashes. Absorb Fire. Contact has a 30% burn chance. Fire and Ghost hits drain ⅓ of damage, capped at ⅙ HP per turn, and block healing. Ghost hits lower burned foes’ Sp. Def once per turn. Fallen Smile • 2 roles share 4 Obsession. Hits and follow-ups build Great Fire (+20% damage for 4 turns).",
+		"desc": "Soul Siphon + Flame Body + World in Ashes. Absorb Fire. Contact has a 30% burn chance. Fire and Ghost hits drain ⅓ of damage, capped at ⅙ HP per turn, and block healing. Ghost hits lower burned foes’ Sp. Def once per turn. Fallen Smile • 2+ roles unlock healing and a guard. Only all 6 roles can ignite Great Fire at 4 Obsession, once per team.",
 		"shortDesc": "Soul Siphon + Flame Body + World in Ashes.",
 		"rating": 5,
 		"flags": {
@@ -146261,8 +146277,8 @@ Object.assign(CUSTOM_ABILITY_UPDATES, {
 		"name": "Spin Fiend",
 		"num": 10355,
 		"gen": 9,
-		"desc": "Moves with effective power of 60 or less gain 50% power (80 or less on Factory Field). Flinching raises Speed by 1; entering Electric Terrain also raises Speed by 1.",
-		"shortDesc": "Technician + Steadfast.",
+		"desc": "Prevents confusion. Raises Speed by 1 when flinched or on entry in Electric Terrain.",
+		"shortDesc": "Steadfast. Prevents confusion.",
 		"rating": 4,
 		"flags": {
 			"breakable": 1,
@@ -147623,8 +147639,8 @@ Object.assign(CUSTOM_ABILITY_UPDATES, {
 		"name": "Tidal Poise",
 		"num": 12062,
 		"gen": 9,
-		"desc": "Raises the critical-hit rate by one stage; tail moves have 1.5x power. Prevents and cures confusion, and blocks Intimidate's Attack drop.",
-		"shortDesc": "Whiplash + Own Tempo.",
+		"desc": "Raises the critical-hit rate by one stage. Tail moves gain 50% power. The first tail hit on a foe each turn restores 1/16 HP. Milotic-Terajuma turns Aqua Tail into Tidal Lash. Prevents confusion and Intimidate’s Attack drop.",
+		"shortDesc": "Whiplash + Own Tempo. Aqua Tail becomes Tidal Lash. Tail hits heal 1/16 HP once per turn.",
 		"rating": 4,
 		"flags": {
 			"breakable": 1,
@@ -149385,8 +149401,8 @@ Object.assign(CUSTOM_ABILITY_UPDATES, {
 		"name": "Witchbeast Tamer",
 		"num": 33986,
 		"gen": 9,
-		"desc": "Unnerve. Deal 20% more to your quarry and take 20% less from it. Hunt the first foe that survives a hit. KO it to clear drops and heal ¼ HP once per entry. Beat Up becomes Witchbeast Parade. At 2 charges, your next attack adds a 50-power Dark hit. Fallen Smile • 2 roles share 4 Obsession. Hits and follow-ups build Great Fire (+20% damage for 4 turns).",
-		"shortDesc": "Unnerve. Hunts one foe for 20% more damage dealt and 20% less taken.",
+		"desc": "Unnerve. Hunt the first foe hit for +15% damage next turn. Switching ends Hunt. KO your quarry to heal ¼ and clear drops once per entry. Beat Up becomes Witchbeast Parade. No consecutive uses. At 2 charges, the next attack adds a 50 BP Dark hit. Fallen Smile • 2+ roles unlock healing and a guard. Only all 6 roles can ignite Great Fire at 4 Obsession, once per team.",
+		"shortDesc": "Unnerve. Hunt the first foe hit for +15% damage next turn. Switching ends Hunt.",
 		"rating": 4,
 		"flags": {},
 		"isNonstandard": null,
@@ -149495,7 +149511,7 @@ Object.assign(CUSTOM_ABILITY_UPDATES, {
 		"name": "World in Ashes",
 		"num": 33984,
 		"gen": 9,
-		"desc": "Infiltrator. Will-O-Wisp becomes Capital Ablaze. Solo hits and burns build Obsession. Solo, 3 charges start Great Fire for 3 turns. Fire attacks gain STAB and 30% power. Foes take chip damage. You lose 1/16 HP per turn. Fallen Smile • 2 roles share 4 Obsession. Hits and follow-ups build Great Fire (+20% damage for 4 turns).",
+		"desc": "Infiltrator. Will-O-Wisp becomes Capital Ablaze. Solo hits and burns build Obsession. Solo, 3 charges start Great Fire for 3 turns. Fire attacks gain STAB and 30% power. Foes take chip damage. You lose 1/16 HP per turn. Fallen Smile • 2+ roles unlock healing and a guard. Only all 6 roles can ignite Great Fire at 4 Obsession, once per team.",
 		"shortDesc": "Infiltrator. Hits and burns build Obsession. Will-O-Wisp becomes Capital Ablaze.",
 		"rating": 4,
 		"flags": {},
@@ -178208,6 +178224,38 @@ Object.assign(CUSTOM_MOVE_UPDATES, {
 		"shortDesc": "Lowers the target's Attack and Defense by 1.",
 		"hasSheerForceBoost": false,
 	},
+	"tidallash": {
+		"name": "Tidal Lash",
+		"num": 33382,
+		"type": "Water",
+		"category": "Physical",
+		"basePower": 100,
+		"accuracy": true,
+		"critRatio": 1,
+		"pp": 10,
+		"priority": 0,
+		"target": "normal",
+		"flags": {
+			"tail": 1,
+			"contact": 1,
+			"protect": 1,
+			"mirror": 1,
+			"metronome": 1,
+			"adaptivecategory": 1,
+			"megasignature": 1,
+		},
+		"desc": "Uses the higher of the user's Attack and Sp. Atk. This tail attack bypasses accuracy checks and lowers the target’s Defense by 1 stage.",
+		"shortDesc": "Adaptive. Never misses. Lowers Defense by 1.",
+		"secondaries": [
+			{
+				"chance": 100,
+				"boosts": {
+					"def": -1,
+				},
+			},
+		],
+		"hasSheerForceBoost": false,
+	},
 	"tidearia": {
 		"name": "Tide Aria",
 		"num": 32963,
@@ -180314,7 +180362,7 @@ Object.assign(CUSTOM_MOVE_UPDATES, {
 		"num": 33976,
 		"type": "Dark",
 		"category": "Physical",
-		"basePower": 30,
+		"basePower": 25,
 		"accuracy": 100,
 		"critRatio": 1,
 		"pp": 10,
@@ -180324,9 +180372,10 @@ Object.assign(CUSTOM_MOVE_UPDATES, {
 			"protect": 1,
 			"mirror": 1,
 			"adaptivecategory": 1,
+			"cantusetwice": 1,
 		},
-		"desc": "Uses the higher offense. Hits three times at 30 power. The third hit lowers the higher attack stat by 1.",
-		"shortDesc": "Adaptive. 3 hits at 30 power each. Last hit lowers higher offense.",
+		"desc": "Uses the higher offense for three 25-power hits. Cannot be selected twice in a row. If Feeding Frenzy was ready, hit three lowers the target’s higher offense by 1.",
+		"shortDesc": "3 adaptive hits. No consecutive uses. Frenzy adds an offense drop.",
 		"hasSheerForceBoost": false,
 		"multihit": 3,
 	},
@@ -182508,6 +182557,7 @@ Object.assign(CUSTOM_ABILITY_COMPONENT_OVERRIDES, {
 	],
 	"mothborn": [
 		"shielddust",
+		"levitate",
 	],
 	"motordrive": [],
 	"mountainbreaker": [],
@@ -182786,6 +182836,10 @@ Object.assign(CUSTOM_ABILITY_COMPONENT_OVERRIDES, {
 	"poisonpoint": [],
 	"poisonpuppeteer": [],
 	"poisontouch": [],
+	"polarfleece": [
+		"static",
+		"icebody",
+	],
 	"polarrest": [
 		"earlybird",
 		"icebody",
@@ -182894,7 +182948,6 @@ Object.assign(CUSTOM_ABILITY_COMPONENT_OVERRIDES, {
 	],
 	"punchfiend": [
 		"ironfist",
-		"keeneye",
 	],
 	"punkrock": [],
 	"puppetstrings": [],
@@ -183559,7 +183612,6 @@ Object.assign(CUSTOM_ABILITY_COMPONENT_OVERRIDES, {
 	"spentforce": [],
 	"spicyspray": [],
 	"spinfiend": [
-		"technician",
 		"steadfast",
 	],
 	"spiralevolution": [
@@ -186128,6 +186180,7 @@ const SERVER_ABILITY_COMPONENTS: {[id: string]: readonly string[]} = {
 	],
 	"mothborn": [
 		"shielddust",
+		"levitate",
 	],
 	"motordrive": [],
 	"mountainbreaker": [],
@@ -186406,6 +186459,10 @@ const SERVER_ABILITY_COMPONENTS: {[id: string]: readonly string[]} = {
 	"poisonpoint": [],
 	"poisonpuppeteer": [],
 	"poisontouch": [],
+	"polarfleece": [
+		"static",
+		"icebody",
+	],
 	"polarrest": [
 		"earlybird",
 		"icebody",
@@ -186514,7 +186571,6 @@ const SERVER_ABILITY_COMPONENTS: {[id: string]: readonly string[]} = {
 	],
 	"punchfiend": [
 		"ironfist",
-		"keeneye",
 	],
 	"punkrock": [],
 	"puppetstrings": [],
@@ -187179,7 +187235,6 @@ const SERVER_ABILITY_COMPONENTS: {[id: string]: readonly string[]} = {
 	"spentforce": [],
 	"spicyspray": [],
 	"spinfiend": [
-		"technician",
 		"steadfast",
 	],
 	"spiralevolution": [
@@ -208322,32 +208377,31 @@ const ABILITY_GUIDES: Record<string, {summary: string, points?: string[]}> = {
 	"worldinashes": {
 		"summary": "Infiltrator. Hits and burns charge Great Fire. Will-O-Wisp becomes Capital Ablaze.",
 		"points": [
-			"♦ Two roles share Obsession. At 4, gain 20% damage for 4 turns.",
-			"Each member’s first hit per turn adds 1. Follow up on the same foe for 1 more per turn. A loss adds 2. Great Fire keeps role bonuses and chips foes for 1/16 each turn. Last Wish triggers once per team. After Great Fire, rebuild from zero or one with all six roles.",
-			"Solo, each hit or burn adds one. At 3, ignite for 3 turns. With other roles, 4 points ignite for 4 turns.",
-			"All six roles grant 5 turns and restart at 1. Last Smile remains separate from Last Wish.",
+			"♦ Two roles unlock support. All six unlock shared Great Fire once per team.",
+			"Each member’s first hit per turn adds 1. Follow up on the same foe for 1 more per turn. A loss adds 2. Two roles unlock healing and guard. Only all six can ignite at 4, once per team. For 5 turns, members deal 20% more and heal 1/16 each turn. Foes lose 1/16.",
+			"Solo, each hit or burn adds one. At 3, ignite for 3 turns. Last Smile remains separate from Last Wish.",
 		],
 	},
 	"bloodstainedsmile": {
 		"summary": "Super Luck. Slices heal. Hits build shared Obsession.",
 		"points": [
-			"♦ Two roles share Obsession. At 4, gain 20% damage for 4 turns.",
-			"Each member’s first hit per turn adds 1. Follow up on the same foe for 1 more per turn. A loss adds 2. Great Fire keeps role bonuses and chips foes for 1/16 each turn. Last Wish triggers once per team. After Great Fire, rebuild from zero or one with all six roles.",
+			"♦ Two roles unlock support. All six unlock shared Great Fire once per team.",
+			"Each member’s first hit per turn adds 1. Follow up on the same foe for 1 more per turn. A loss adds 2. Two roles unlock healing and guard. Only all six can ignite at 4, once per team. For 5 turns, members deal 20% more and heal 1/16 each turn. Foes lose 1/16.",
 		],
 	},
 	"witchbeasttamer": {
-		"summary": "Unnerve. Hunt one foe to deal 20% more and take 20% less against it.",
+		"summary": "Unnerve. The first foe you damage takes 15% more from you next turn. Either switch ends Hunt.",
 		"points": [
-			"♦ Two roles share Obsession. At 4, gain 20% damage for 4 turns.",
-			"Each member’s first hit per turn adds 1. Follow up on the same foe for 1 more per turn. A loss adds 2. Great Fire keeps role bonuses and chips foes for 1/16 each turn. Last Wish triggers once per team. After Great Fire, rebuild from zero or one with all six roles.",
-			"Mark or hit your quarry for +1. Defeat it to heal ¼ HP and clear stat drops once per entry.",
+			"♦ Two roles unlock support. All six unlock shared Great Fire once per team.",
+			"Each member’s first hit per turn adds 1. Follow up on the same foe for 1 more per turn. A loss adds 2. Two roles unlock healing and guard. Only all six can ignite at 4, once per team. For 5 turns, members deal 20% more and heal 1/16 each turn. Foes lose 1/16.",
+			"Each foe hit adds 1 charge per move. At 2, your next attack adds a 50 BP Dark hit. Defeat your quarry to heal ¼ HP and clear drops once per entry. Witchbeast Parade hits 3 times at 25 BP. No consecutive uses.",
 		],
 	},
 	"merchantofdeath": {
 		"summary": "Frisk. Oil empowers an ally’s next hit. Hits build shared Obsession.",
 		"points": [
-			"♦ Two roles share Obsession. At 4, gain 20% damage for 4 turns.",
-			"Each member’s first hit per turn adds 1. Follow up on the same foe for 1 more per turn. A loss adds 2. Great Fire keeps role bonuses and chips foes for 1/16 each turn. Last Wish triggers once per team. After Great Fire, rebuild from zero or one with all six roles.",
+			"♦ Two roles unlock support. All six unlock shared Great Fire once per team.",
+			"Each member’s first hit per turn adds 1. Follow up on the same foe for 1 more per turn. A loss adds 2. Two roles unlock healing and guard. Only all six can ignite at 4, once per team. For 5 turns, members deal 20% more and heal 1/16 each turn. Foes lose 1/16.",
 		],
 	},
 	"perfectconstruction": {
@@ -208377,16 +208431,16 @@ const ABILITY_GUIDES: Record<string, {summary: string, points?: string[]}> = {
 	"falsememories": {
 		"summary": "Natural Cure, Water STAB and a one-time team heal when a Fallen Smile ally faints.",
 		"points": [
-			"♦ Two roles share Obsession. At 4, gain 20% damage for 4 turns.",
-			"Each member’s first hit per turn adds 1. Follow up on the same foe for 1 more per turn. A loss adds 2. Great Fire keeps role bonuses and chips foes for 1/16 each turn. Last Wish triggers once per team. After Great Fire, rebuild from zero or one with all six roles.",
+			"♦ Two roles unlock support. All six unlock shared Great Fire once per team.",
+			"Each member’s first hit per turn adds 1. Follow up on the same foe for 1 more per turn. A loss adds 2. Two roles unlock healing and guard. Only all six can ignite at 4, once per team. For 5 turns, members deal 20% more and heal 1/16 each turn. Foes lose 1/16.",
 			"Heal Pulse becomes Mercy’s Debt. Heal an ally by half or drain ⅛ from a foe and block healing for three turns.",
 		],
 	},
 	"predestinedend": {
 		"summary": "Magician. Once per foe per entry, a repeated attack deals 30% less and primes a counter.",
 		"points": [
-			"♦ Two roles share Obsession. At 4, gain 20% damage for 4 turns.",
-			"Each member’s first hit per turn adds 1. Follow up on the same foe for 1 more per turn. A loss adds 2. Great Fire keeps role bonuses and chips foes for 1/16 each turn. Last Wish triggers once per team. After Great Fire, rebuild from zero or one with all six roles.",
+			"♦ Two roles unlock support. All six unlock shared Great Fire once per team.",
+			"Each member’s first hit per turn adds 1. Follow up on the same foe for 1 more per turn. A loss adds 2. Two roles unlock healing and guard. Only all six can ignite at 4, once per team. For 5 turns, members deal 20% more and heal 1/16 each turn. Foes lose 1/16.",
 			"Your next neutral hit is super effective. Written Fate bypasses screens and Substitute on burned foes.",
 		],
 	},
@@ -208580,22 +208634,22 @@ const ABILITY_GUIDES: Record<string, {summary: string, points?: string[]}> = {
 	"froststalker": {
 		"summary": "Feeding Frenzy adds a 50-power adaptive Dark hit that blocks healing for 3 turns.",
 		"points": [
-			"♦ Two roles share Obsession. At 4, gain 20% damage for 4 turns.",
+			"♦ Two roles unlock support. All six unlock shared Great Fire once per team.",
 			"Each foe damaged adds one charge per move. Build two charges. The next damaging move triggers Feeding Frenzy.",
 		],
 	},
 	"hellfireeclipse": {
-		"summary": "Sun speeds up solo Obsession. Great Fire starts at 3 solo charges or 4 shared charges.",
+		"summary": "Sun speeds up solo Obsession. Great Fire needs 3 solo charges or 4 with all six roles.",
 		"points": [
-			"♦ Two roles share Obsession. At 4, gain 20% damage for 4 turns.",
-			"Three solo charges or four shared charges ignite The Great Fire.",
+			"♦ Two roles unlock support. All six unlock shared Great Fire once per team.",
+			"Three solo charges ignite Great Fire. All six roles can ignite it once at 4 shared charges.",
 			"Solo, earn one extra charge per turn on a hit in sun. Void Mega also gets this bonus on New World.",
 		],
 	},
 	"soulcremation": {
 		"summary": "Fire and Ghost hits drain HP and block healing. Solo burns build Obsession.",
 		"points": [
-			"♦ Two roles share Obsession. At 4, gain 20% damage for 4 turns.",
+			"♦ Two roles unlock support. All six unlock shared Great Fire once per team.",
 		],
 	},
 	"voidcraft": {
@@ -210238,6 +210292,11 @@ const STANCE_MOVE_ROUTES: Record<string, {
 		"base": "icywind",
 		"move": "frostsquall",
 	},
+	"miloticterajuma:tidalpoise": {
+		"ability": "tidalpoise",
+		"base": "aquatail",
+		"move": "tidallash",
+	},
 	"nidoking:patriarchswrath": {
 		"ability": "patriarchswrath",
 		"base": "poisonjab",
@@ -211477,6 +211536,7 @@ const Dex = new class implements ModdedDex {
 		const stage = pokemon.bankedPressure;
 		if (pokemon.active || pokemon.fainted || !stage) return '';
 		const ability = this.abilities.get(pokemon.ability || pokemon.baseAbility || '').id;
+		if (ability === 'adaptivecore') return stage === 3 ? 'Reboot ready' : 'Reboot ' + stage + '/3';
 		if (ability === 'spiritknight' || ability === 'argentdevotion') {
 			return stage === 3 ? 'Rainbow Sword ready' : 'Harmony ' + (stage * 2) + '/6';
 		}
@@ -211512,7 +211572,7 @@ const Dex = new class implements ModdedDex {
 			heavyartillery: 'Salvo', worldaxis: 'Orbit Shift',
 			familyguardian: 'Kinship', absolutezero: 'Whiteout',
 			stormcalling: 'Monsoon', desertshell: 'Sandwall', helios: 'Sunflare',
-			adaptivecore: 'Reboot', dunecarver: 'Fault Line',
+			dunecarver: 'Fault Line',
 		};
 		if (ability === 'heartofthefurnace' && stage === 2) return 'Meltdown';
 		return (labels[ability] || 'Pressure') + (stage === 2 ? ' ready' : ' 1/2');
