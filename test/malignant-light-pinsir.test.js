@@ -19,7 +19,8 @@ describe('Star Lens and Pinsir client data', () => {
 			assert(components.includes('illuminate')); assert(!components.includes('relicbeam'));
 			assert(Dex.abilities.get(id).desc.includes('/relicbeam'));
 		}
-		for (const part of ['starlens', 'misalignedstars']) assert(Dex.getAbilityEffects('astralcore').has(part));
+		assert(Dex.getAbilityEffects('astralcore').has('starlens'));
+		assert(!Dex.getAbilityEffects('astralcore').has('misalignedstars'));
 		assert(!Dex.getAbilityEffects('astralcore').has('naturalcure'));
 		assert(!Dex.getAbilityEffects('astralcore').has('victorystar'));
 		assert(!Dex.getAbilityEffects('cosmicanalysis').has('download'));

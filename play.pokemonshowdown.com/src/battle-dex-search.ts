@@ -360,7 +360,7 @@ const teamFamilies = new Map<string, {name: string, roles: string[][]}>([
 		['perfectidol'], ['finalcut'], ['idolslegacy'], ['blackenedresolve'],
 	]}],
 	['borrowedvoices', {name: 'Borrowed Voices', roles: [
-		['patchworkheart', 'cursedmarionette'], ['crimsonscorpion', 'silkendecoy', 'crimsonbastion'],
+		['patchworkheart', 'cursedmarionette'], ['crimsonscorpion', 'silkendecoy', 'crimsonbastion', 'aeviantoxin'],
 	]}],
 	['fallensmile', {name: 'Fallen Smile', roles: [
 		['worldinashes', 'soulcremation', 'hellfireeclipse'],

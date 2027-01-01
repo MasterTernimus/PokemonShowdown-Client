@@ -123,7 +123,7 @@ describe('Partner Pressure previews and badges', () => {
 			assert.equal(p.ability, 'Husk Echo');
 		} finally { b.destroy(); }
 	});
-	it('updates one Court badge with live bonuses, sword stance and role-specific Purge', () => {
+	it('updates one Court badge with live bonuses, Loyalty and role-specific Purge', () => {
 		const b = new Battle({debug: true, log: ['|init|battle', '|gen|9', '|switch|p1a: Thievul|Thievul, L100|100/100',
 			'|switch|p2a: Mew|Mew, L100|100/100',
 			'|-start|p1a: Thievul|Colourless Court|[silent]|[points] 1|[role] king|[live] king,ice',
@@ -148,14 +148,14 @@ describe('Partner Pressure previews and badges', () => {
 			state.live = 'king,ice,shadow,attendant';
 			delete state.relay;
 			for (const [role, description] of Object.entries({
-				king: /clear its positive/, ice: /inflict frostbite/, azure: /both swords/, shadow: /disable/, attendant: /1\/4/,
+				king: /clear its positive/, ice: /inflict frostbite/, azure: /ignore screens/, shadow: /disable/, attendant: /1\/4/,
 			})) {
-				Object.assign(state, {points: '4', role, sword: 'Masayume'});
+				Object.assign(state, {points: '4', role});
 				assert.match(tag(), /Purge ready/);
 				assert.match(tag(), description);
 			}
-			Object.assign(state, {live: 'azure', points: '0', role: 'azure'});
-			assert.match(tag(), /Masayume.*always hits/);
+			assert.match(tag(), /25% power/);
+			assert.doesNotMatch(tag(), /Masayume|Murasame/);
 			for (const id of ['shadowclone', 'courtmark', 'colourlessend']) assert.match(sprite.getEffectTag(id, p), /data-help/);
 		} finally { b.destroy(); }
 	});
@@ -180,6 +180,8 @@ describe('Partner Pressure previews and badges', () => {
 			assert.doesNotMatch(dex.abilities.get('worldinashes').desc, /4: drain/i);
 			Object.assign(state, {turns: '4', count: '4', spent: '1', guard: '0', roles: 'pride,tamer'});
 			assert.match(tag(), /Great Fire · 4.*30% burn chance.*All foes Hunted/);
+			assert.match(tag(), /1\/16 each turn/);
+			assert.doesNotMatch(tag(), /Ignore their defensive boosts|Burned foes lose 1\/8/);
 			assert.doesNotMatch(tag(), /1 HP|crit stage|drain/i);
 			Object.assign(state, {turns: '0', count: '1', wishused: '1'});
 			assert.match(tag(), /Obsession 1\/4.*Last Wish spent/);
@@ -222,6 +224,10 @@ describe('Partner Pressure previews and badges', () => {
 		const state = {role: 'crimsonscorpion', pages: '0', quick: '0'};
 		const tag = () => sprite.getEffectTag('borrowedvoices', {volatiles: {borrowedvoices: ['borrowedvoices', state]}});
 		assert.match(tag(), /0\/3.*Each faint adds a page.*Record an attack/);
+		assert.match(tag(), /Scorpion guard.*25%/);
+		state.opened = '1';
+		assert.doesNotMatch(tag(), /Scorpion guard/);
+		assert.match(tag(), /Repeats deal 20% less/);
 		state.pages = '2';
 		state.quick = '1';
 		assert.match(tag(), /10% less.*Only the strongest.*\+1 2\/3/);
@@ -260,6 +266,9 @@ describe('Partner Pressure previews and badges', () => {
 			assert.equal(dex.getMegaMovePreview('Mimic', {species, ability: 'Patchwork Heart'})?.move.id, 'stolenidentity');
 		}
 		assert.equal(dex.getMegaMovePreview('Mimic', {species: 'Mimikyu', ability: 'Unconditional Love'})?.move.id, 'purelove');
+		for (const species of ['Drapion', 'Drapion-Rejuv']) {
+			assert.equal(dex.getMegaMovePreview('Pin Missile', {species, ability: 'Aevian Toxin'})?.move.id, 'hellssnipe');
+		}
 		for (const species of ['Gliscor', 'Drapion']) {
 			const shot = dex.getMegaMovePreview('Pin Missile', {species, ability: 'Crimson Scorpion'})?.move;
 			assert.equal(shot.id, 'hellssnipe');
@@ -377,8 +386,8 @@ describe('Partner Pressure previews and badges', () => {
 		assert.equal(dex.species.get('zoroark').abilities.H, 'Shadow Retainer');
 		assert.match(dex.abilities.get('goldentalons').desc, /Razor Plume Pressure.*Spikes/);
 		for (const [ability, users, effect] of [
-			['Memory Feast', ['guzzlord'], /disable.*1\/4/i],
-			['Shared Anguish', ['annihilape', 'wobbuffet'], /50%.*1\/6/],
+			['Memory Feast', ['guzzlord'], /disable.*30%/i],
+			['Shared Anguish', ['annihilape', 'wobbuffet'], /55%.*1\/6/],
 			['Blackened Resolve', ['zoroark'], /Black Star/i],
 		]) {
 			for (const user of users) assert.equal(dex.species.get(user).abilities[{guzzlord: '0', annihilape: '0', wobbuffet: 'H', zoroark: '1'}[user]], ability);

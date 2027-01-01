@@ -9,7 +9,7 @@ const badge = new Function('$', 'window',
 
 describe('Immutable status', () => {
 	it('shows the new slots, description and Clear Body component', () => {
-		assert.deepEqual(Dex.species.get('gholdengo').abilities, {0: 'Rattled', 1: 'Magician', H: 'Immutable'});
+		assert.deepEqual(Dex.species.get('gholdengo').abilities, {0: 'Rattled', 1: 'Magician', H: 'Clear Body'});
 		assert.equal(Dex.species.get('persian').abilities[0], 'Merchant of Death');
 		assert.equal(Dex.species.get('cryogonal').abilities.H, 'Immutable');
 		assert.equal(Dex.species.get('klefki').abilities[1], 'Immutable');
@@ -20,7 +20,7 @@ describe('Immutable status', () => {
 	it('shows only known, unsuppressed protection and tracks changes in either direction', () => {
 		const battle = new Battle({debug: true, log: [
 			'|init|battle', '|gen|9', '|gametype|singles', '|start',
-			'|switch|p1a: Test|Gholdengo|100/100', '|switch|p2a: Foe|Klefki|100/100',
+			'|switch|p1a: Test|Cryogonal|100/100', '|switch|p2a: Foe|Klefki|100/100',
 		]});
 		try {
 			battle.seekTurn(Infinity);
@@ -29,7 +29,7 @@ describe('Immutable status', () => {
 			assert.equal(badge(foe), '');
 			assert.match(badge(holder), /25% less attack damage/);
 			assert.match(badge(holder), /critical hits and forced switches/);
-			for (const ability of ['divinefavor', 'sacrededge', 'phalanxform', 'hollowhero']) {
+			for (const ability of ['divinefavor', 'sacrededge', 'hollowhero']) {
 				battle.myPokemon[0].ability = ability;
 				assert.match(badge(holder), /10% less opposing attack damage/);
 				holder.boosts.accuracy = -1;

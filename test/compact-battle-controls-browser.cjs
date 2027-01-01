@@ -138,6 +138,55 @@ try {
  assert(await page.evaluate(id=>app.rooms[id].battle.sides[0].sideConditions.mudbank[2]>0,id));
  console.log('PASS real Mega Swampert charge, ready badge and release to Mudbank');
 } finally { levee.destroy(); }
+// Replay public effects together so badges are measured with the real client fonts.
+{
+ const id='battle-gen9newworlddoubles-1099';
+ const log=['|gen|9','|gametype|doubles','|player|p1|Blue|1','|player|p2|Red|2','|start',
+  '|switch|p1a: Scizor|Scizor|54/100','|switch|p1b: Lapras|Lapras|100/100',
+  '|switch|p2a: Gardevoir|Gardevoir-Void-Mega|100/100','|switch|p2b: Omastar|Omastar|100/100',
+  '|-fieldstart|move: New World Terrain','|turn|15','|-boost|p2a: Gardevoir|def|1',
+  '|-boost|p2a: Gardevoir|spd|1','|-unboost|p2a: Gardevoir|spa|1',
+  '|-start|p2a: Gardevoir|relicarmorfield|[silent]','|-start|p2a: Gardevoir|envycharge|[silent]',
+  "|-start|p1a: Scizor|move: Siren's Wrath"];
+ await page.evaluate(({id,log})=>{
+  app.receive('>'+id+'\n|init|battle\n'+log.join('\n'));
+  app.focusRoom(id);
+  app.rooms[id].battle.seekTurn(Infinity);
+  app.rooms[id].updateControls();
+ },{id,log});
+ const arena=page.locator('#room-'+id+' .battle').first();
+ for(const width of [1280,390]){
+  await page.setViewportSize({width,height:850});
+  await page.evaluate(id=>app.rooms[id].updateLayout(),id);
+  const bars=await arena.locator('.lstatbar:visible').evaluateAll(elements=>elements.map(el=>{
+   const r=el.querySelector('.hpbar').getBoundingClientRect();
+   return {left:r.left,right:r.right,height:el.querySelector('.status').offsetHeight};
+  }).sort((a,b)=>a.left-b.left));
+  assert.equal(bars.length,2);
+  assert(bars[0].right < bars[1].left && bars.every(bar=>bar.height<=35));
+  assert.equal(await arena.locator('.stat-stage').count(),3);
+  assert.equal(await arena.locator('.compact-effect-line span').first().innerText(),'New World');
+ }
+ const checkTip=async (selector,expected)=>{
+  await arena.locator(selector).first().tap();
+  const tip=page.locator('#tooltipwrapper .tooltip').first();
+  assert.match(await tip.innerText(),expected);
+  assert((await tip.boundingBox()).height>20);
+  await tip.tap({position:{x:6,y:6}});
+ };
+ await checkTip('.pressure-tide',/Siren.*Wrath[\s\S]*25%/);
+ await checkTip('.relic-armor-badge',/Rock typing/);
+ await checkTip('.stat-stage.bad',/0.67x SpA/);
+ await page.evaluate(id=>{
+  const battle=app.rooms[id].battle;
+  for(const effect of ['ingrain','snarevine','motherguard','powershift','sirensveil']){
+   battle.runMinor(['-start','p2a: Gardevoir',effect],{silent:'.'});
+  }
+ },id);
+ await checkTip('.status-more',/Mother Guard/);
+ assert(await arena.locator('.status-more').evaluate(el=>el.parentElement.offsetHeight<=35));
+ console.log('PASS doubles HP spacing, status overflow and mobile badge details');
+}
 const cocoonBattle=new Battle({formatid:'gen9nofieldsinglesgame',p1:{name:'Preview',team:[{species:'Ariados',ability:'Insomnia',item:'Aridiate',moves:['splash']}]},p2:{name:'Opponent',team:[{species:'Mew',ability:'No Ability',moves:['splash','tackle']}]}});
 cocoonBattle.makeChoices('team 1','team 1');cocoonBattle.makeChoices('move splash mega','move splash');
 const cocoonRoom='battle-gen9nofieldsinglesgame-1004';

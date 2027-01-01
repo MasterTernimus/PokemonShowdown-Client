@@ -112,8 +112,8 @@ describe('FFA protection indicators', () => {
 	it('offers the new response abilities and shows both components on Bastiodon and Scrafty', () => {
 		const {Dex} = require('./helpers/isolated-dex.cjs')();
 		for (const [species, slot, name] of [
-			['stoutland', '1', 'Rear Guard'], ['falinks', '1', 'Rear Guard'],
-			['throh', '1', 'Turnabout'], ['grapploct', '1', 'Turnabout'],
+			['stoutland', '1', 'Rear Guard'], ['falinks', 'H', 'United Front'],
+			['throh', '1', 'Turnabout'], ['grapploct', '1', 'Unseen Hands'],
 			['bastiodon', '1', 'Rampart Watch'], ['scrafty', '1', 'Hot Streak'],
 		]) assert.equal(Dex.species.get(species).abilities[slot], name);
 		assert(Dex.getAbilityEffects('rampartwatch').has('stalwart'));

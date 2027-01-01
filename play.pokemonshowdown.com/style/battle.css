@@ -325,6 +325,7 @@ License: GPLv2
 	left: -3px;
 }
 .statbar .status {
+	position: relative;
 	min-height: 14px;
 	max-width: 100%;
 	margin-top: 2px;
@@ -936,10 +937,16 @@ License: GPLv2
 	background: #009AA4;
 }
 .battle .abilityresult strong {
+	display: inline-block;
+	max-width: 144px;
+	box-sizing: border-box;
+	font: bold 11px/14px Arial, sans-serif;
 	color: #FFFFFF;
-	background: #0088AA;
-	border-radius: 0;
-	padding: 2px 6px;
+	background: #105366;
+	border: 1px solid #87d1dc;
+	border-radius: 5px;
+	padding: 1px 6px;
+	overflow-wrap: anywhere;
 }
 .sidecondition-auroraveil {
 	background: #88EEFF;
@@ -1244,9 +1251,10 @@ License: GPLv2
 }
 
 /* Keep narration off the arena while preserving keyboard-scrollable detail. */
-.messagebar-heading { font-size: 10px; line-height: 16px; color: #ddd; }
+.messagebar-heading { font-size: 10px; line-height: 16px; color: #ddd; display: flow-root; }
 .messagebar-toggle { float: right; color: white; background: transparent; border: 1px solid #999; border-radius: 3px; font: inherit; cursor: pointer; }
-.messagebar-content { max-height: 3.6em; overflow-y: auto; overflow-wrap: anywhere; line-height: 1.2; scrollbar-width: thin; }
+.messagebar-content { max-height: 40px; overflow-y: auto; overflow-wrap: anywhere; line-height: 16px; scrollbar-width: thin; }
+.messagebar-content strong { font-size: inherit; }
 .messagebar.expanded .messagebar-content { max-height: 10.8em; }
 .messagebar-content:focus-visible, .messagebar-toggle:focus-visible { outline: 2px solid #8ddcff; outline-offset: -2px; }
 
@@ -1367,6 +1375,49 @@ License: GPLv2
 }
 .statbar .status .pressure-ready { background: var(--ink); color: #fff; border-color: var(--paper); }
 .statbar .status .pressure-badge b { font: bold 12px/1 "Segoe UI Symbol", sans-serif; }
+.statbar .status .pressure-badge b:has(svg) { display: flex; }
+.statbar .status .pressure-badge.rks-type {
+	--ink: #bde6ff;
+	--paper: #172e48;
+	padding: 0 2px;
+	vertical-align: middle;
+}
+.statbar .status .rks-type b { gap: 2px; align-items: center; }
+.statbar .status .rks-type img { display: block; margin: 0; }
+.statbar .status .relic-armor-badge,
+.statbar .status .ability-active,
+.statbar .status .effect-guard,
+.statbar .status .pressure-badge,
+.statbar .status .stat-stage {
+	display: inline-flex;
+	align-items: center;
+	gap: 2px;
+	margin: 0;
+	padding: 0 3px;
+	font: 600 11px/13px Arial, sans-serif;
+	white-space: nowrap;
+}
+.statbar .status .relic-armor-badge { position: relative; z-index: 2; }
+.statbar .status .stat-stage.good { color: #145338; border-color: #50946d; background: #dff8e5; }
+.statbar .status .stat-stage.bad { color: #8c2922; border-color: #c57868; background: #ffe8de; }
+.statbar .status .status-more { justify-content: center; min-width: 24px; }
+#tooltipwrapper .tooltip-voices {
+	max-height: 70vh;
+	overflow-y: auto;
+	overscroll-behavior: contain;
+}
+#tooltipwrapper .tooltip-voices p + p { border-top: 1px solid rgba(128,128,128,.3); }
+
+/* Keep doubles percentages inside each column without covering the HP fill. */
+.doubles-statbar > strong { margin: 0 35px 0 0; justify-content: flex-start; }
+.doubles-statbar .hpbar .hptext {
+	top: -16px;
+	left: auto;
+	right: 0;
+	background: #293644;
+	border-radius: 3px;
+}
+.doubles-statbar .hpbar .hptextborder { visibility: hidden; }
 .statbar .status .pressure-tide { --ink: #18526a; --paper: #e0f6ff; }
 .statbar .status .pressure-forge { --ink: #793d25; --paper: #ffe9d8; }
 .statbar .status .pressure-plasma, .statbar .status .pressure-sun { --ink: #715118; --paper: #fff1b9; }

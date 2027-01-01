@@ -24,7 +24,7 @@ describe('Pokemon picker view filters',()=>{
   for(const id of ['ariados','banette','porygonz','scolipede'])assert(users.includes(id),id);
   assert(!users.includes('zoroark'));
   const s=new DexSearch();s.setType('ability','gen9nofieldsinglesgame','mimikyu');s.find('borrowed voices');
-  assert.deepEqual(s.results.filter(row=>row[0]==='ability').map(row=>row[1]).sort(),['crimsonbastion','crimsonscorpion','cursedmarionette','patchworkheart','silkendecoy']);
+  assert.deepEqual(s.results.filter(row=>row[0]==='ability').map(row=>row[1]).sort(),['aeviantoxin','crimsonbastion','crimsonscorpion','cursedmarionette','patchworkheart','silkendecoy']);
  });
  it('finds expanded event rosters including members with a second family choice',()=>{
   for(const [family, roster] of [

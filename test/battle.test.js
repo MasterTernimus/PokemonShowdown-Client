@@ -158,7 +158,7 @@ describe('Battle', () => {
 		global.BattleItems = require('../play.pokemonshowdown.com/data/items.js').BattleItems;
 		const mega = Dex.species.get('Claydol-Mega');
 		assert.deepEqual(mega.types, ['Ground', 'Psychic']);
-		assert.deepEqual(mega.baseStats, {hp: 60, atk: 100, def: 135, spa: 100, spd: 150, spe: 55});
+		assert.deepEqual(mega.baseStats, {hp: 75, atk: 70, def: 135, spa: 130, spd: 135, spe: 70});
 		assert.equal(mega.abilities[0], 'World Axis');
 		assert(Dex.species.get('Claydol').otherFormes.includes('Claydol-Mega'));
 		assert.equal(Dex.items.get('Claydolite').megaStone.Claydol, 'Claydol-Mega');

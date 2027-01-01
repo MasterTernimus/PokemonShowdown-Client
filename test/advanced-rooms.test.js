@@ -95,13 +95,13 @@ describe('Advanced rooms client parity',()=>{
   assert.equal(power('psychic'),normal*1.2);
   assert.equal(power('icebeam'),ice);
  });
- it('shows Orbit Shift and preserves older replay messages without applying a second multiplier',()=>{
+ it('shows World Axis hazard removal and preserves older replay messages without applying a second multiplier',()=>{
   const mega=Dex.species.get('claydolmega');
-  assert.equal(mega.abilities['0'],'World Axis');assert.equal(mega.baseStats.atk,100);assert.equal(mega.baseStats.spa,100);
-  assert(Dex.abilities.get('worldaxis').desc.includes('Orbit Shift'));
+  assert.equal(mega.abilities['0'],'World Axis');assert.equal(mega.baseStats.atk,70);assert.equal(mega.baseStats.spa,130);
+  assert(Dex.abilities.get('worldaxis').desc.includes('entry hazards'));
   own.ability=own.baseAbility='World Axis';p.ability=p.baseAbility='World Axis';
   assert(Dex.getAbilityEffects('worldaxis').has('relicbeam'));
-  assert(Dex.abilities.get('worldaxis').desc.includes('+5% thereafter'));
+  assert(Dex.abilities.get('worldaxis').desc.includes('Wonder Room'));
   assert.equal(power('icebeam'),117);
   const before=power('psychic');
   battle.runMinor(['-start','p1a: Mew','ability: World Axis'],{});

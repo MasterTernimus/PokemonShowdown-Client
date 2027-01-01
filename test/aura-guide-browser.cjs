@@ -134,7 +134,18 @@ async function noOverflow(page, label) {
 				const transitions = page.locator('.guide-page [data-section="Transitions"]');
 				assert(await transitions.isVisible(), 'Visible transitions: ' + entry.id);
 				assert(await transitions.locator('table, .guide-route-empty').count(), 'Transition routes or explicit empty state: ' + entry.id);
+				const summary = page.locator('.guide-page .fg-sky');
+				const headline = await summary.innerText();
+				const rules = (entry.sections['Boosts and general effects'] || []).join(' ');
+				for (const match of rules.matchAll(/(\d+(?:\.\d+)?)×/g)) {
+					if (entry.id === 'bigtopterrain' || entry.id === 'starlightarenaterrain') continue;
+					assert(headline.includes('×' + match[1]) || headline.includes(match[1] + '×'),
+						entry.id + ' missing ' + match[1] + '× in ' + headline);
+				}
 				await noOverflow(page, entry.id + '/' + label);
+				if (['hauntedterrain', 'chessboardterrain', 'flowergarden5', 'dragonsdenterrain', 'mountainterrain', 'swampterrain'].includes(entry.id)) {
+					await summary.screenshot({path:path.join(output, entry.id + '-' + label + '.png')});
+				}
 			}
 			await page.evaluate(() => openPublicFieldGuide('dragonsdenterrain'));
 			const routes = page.locator('.guide-transitions');
@@ -172,6 +183,12 @@ async function noOverflow(page, label) {
 			await page.locator('.field-guide-room [name=guide-search]').fill('Magma Armor');
 			assert.equal(await page.locator('.guide-page [data-section="Abilities"]').evaluate(el => el.open), true, 'Search reveals ability effects');
 			await page.evaluate(() => openPublicFieldGuide('newworldterrain'));
+			const world = page.locator('.guide-page .fg-scene');
+			assert.deepEqual(await world.locator('.fg-type').allTextContents(),
+				['Dark ×1.5', 'Grounded Speed ×0.75', 'Airborne Def & Sp. Def ×0.9']);
+			assert.match(await world.innerText(), /Heavenfall.*×2\.25/);
+			await noOverflow(page, 'New World/' + label);
+			await world.screenshot({path:path.join(output, 'new-world-' + label + '.png')});
 			assert(await page.locator('.guide-long-list').count(), 'Large move lists are expandable');
 			for (const effect of guide.entries.filter(e => e.kind === 'effect')) {
 				await page.evaluate(id => openPublicFieldGuide('effect/' + id), effect.id);

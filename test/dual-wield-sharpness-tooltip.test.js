@@ -46,14 +46,16 @@ describe('Sacred Edge and Divine Favor tooltips', () => {
 		delete q.side.sideConditions.reflect;
 		assert.equal(preview(), move.basePower * 1.5);
 	});
-	it('shows both hits with Sharpness only on the first', () => {
-		assert.deepEqual(power(), [135, 13.5]);
+	it('only shows Dual Wield on a ready Verdict, and never in FFA', () => {
+		assert.deepEqual(power(), [135, undefined]);
 		p.volatiles.verdictready = ['verdictready'];
 		assert.deepEqual(power(), [135, 13.5]);
+		battle.gameType = 'freeforall';
+		assert.deepEqual(power(), [135, undefined]);
 	});
 	it('uses Favor instead when Cold Eclipse disables Sharpness', () => {
 		battle.addPseudoWeather('Cold Eclipse Terrain', 0, 0);
-		assert.deepEqual(power(), [108, 13.5]);
+		assert.deepEqual(power(), [108, undefined]);
 		p.volatiles.verdictready = ['verdictready'];
 		assert.deepEqual(power(), [135, 13.5]);
 	});

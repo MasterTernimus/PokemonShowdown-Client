@@ -165,9 +165,9 @@ describe('Reborn character move presentation', () => {
 		const {p, own, tips, value} = setup(); battle.pseudoWeather = [['New World Terrain', 0, 0]];
 		const move = Dex.moves.get('heavenfall');
 		const preview = BattleFieldTooltips.preview(battle, move, p, own, battle.p2.active[0]);
-		assert.equal(preview.result.factor, 3); assert.equal(preview.result.move.accuracy, true);
+		assert.equal(preview.result.factor, 2.25); assert.equal(preview.result.move.accuracy, true);
 		assert.deepEqual(preview.result.move.self.boosts, {spa: -1});
-		assert.equal(tips.getMoveBasePower(move, 'Dark', value(), battle.p2.active[0]).value, 390);
+		assert.equal(tips.getMoveBasePower(move, 'Dark', value(), battle.p2.active[0]).value, 292.5);
 	});
 	for (const id of ['coldshoulder', 'steadfaststrike', 'ancestralwrath']) it(id + ' honestly displays conditional power as a range', () => {
 		const {tips, value} = setup(), move = Dex.moves.get(id);

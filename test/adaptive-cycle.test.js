@@ -33,7 +33,7 @@ describe('Adaptive Cycle client', () => {
   battle.seekTurn(Infinity);
   const text = new BattleTooltips(battle).renderAdaptation(battle.p1.active[0].adaptation);
   assert(text.includes('25% less damage from Fire and Ice'));
-  assert(text.includes('2/3') && text.includes('Ready') && text.includes('20% more'));
+  assert(text.includes('2/3') && text.includes('Ready') && !text.includes('20% more') && text.includes('resist'));
   assert(!text.includes('<Mewtwo>') && !text.includes('4×'));
  });
  it('offers Adaptive Cycle in its selected slots and Recover for both Stunfisks', () => {

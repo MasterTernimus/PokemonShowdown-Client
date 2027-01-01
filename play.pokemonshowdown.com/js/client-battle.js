@@ -2002,6 +2002,8 @@ BattleRoom.prototype.showPassives = function (pos) {
 			var node = $(element), name = node.find('b').text(), time = node.find('.effect-turns').text();
 			var wonder = node.attr('data-effect') === 'wonderroom';
 			var title = name + (wonder ? ', Defense and Special Defense swapped' : '') + (time ? ', ' + time : '');
+			// Keep the full name in the accessible label and field guide.
+			if (node.hasClass('field-layer')) name = name.replace(/ Terrain$/i, '');
 			var compactTime = /^(Persistent|Active)$/.test(time) ? '' : time.replace(/ turns?$/, '').replace(' or ', '–').replace('Up to ', '≤');
 			var action = node.hasClass('field-layer') ? 'name="toggleFieldPreview" value="' + escape(node.val()) + '" aria-expanded="' + node.attr('aria-expanded') + '"' : 'name="showBattleEffectsDetails"';
 			return '<button type="button" ' + action + ' data-effect="' + escape(node.attr('data-effect')) + '" class="compact-effect-line" title="' + escape(title) + '" aria-label="' + escape(title) + '"><span>' + escape(name) + '</span>' + (compactTime ? '<small>' + escape(compactTime) + '</small>' : '') + (wonder ? '<em>Def ↔ SpD</em>' : '') + '</button>';

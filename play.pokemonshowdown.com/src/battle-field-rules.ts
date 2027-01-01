@@ -2511,7 +2511,8 @@ const BattleFieldRules = [
 		notes: [
 			'Borrowed Voices keeps four Memories and offers two attacks through Mimic. First faint adds two pages. First Reconstruction keeps one. Crimson Scorpion with a living Heart ignores the grounded Speed penalty.',
 			'Hollow Paradise clears drops and keeps three on its first payoff. Empty Library and Witch’s Counsel record a hit to weaken its next use by 25%. The last King gets four turns and avoids the grounded Speed penalty.',
-			'Rejects weather and Auras. Grounded Pokémon lose 25% Speed unless protected by Duskilate, Limber, Web Assassin or Spiral Evolution. Airborne Pokémon normally lose 10% Defense and Sp. Def. Gravity-exempt Pokémon and Void Crossing avoid this penalty. Fortress Shell grants +1 Defense and Sp. Def once per qualifying field. Terrain Pulse chooses a random type.',
+			'Rejects weather and Auras. Silvally with RKS System changes to a different random type on entry and at turn end. Grounded Pokémon lose 25% Speed unless protected by Duskilate, Limber, Web Assassin or Spiral Evolution. Airborne Pokémon normally lose 10% Defense and Sp. Def. Gravity-exempt Pokémon and Void Crossing avoid this penalty. Fortress Shell grants +1 Defense and Sp. Def once per qualifying field. Terrain Pulse chooses a random type.',
+			'Dark attacks gain 1.5× power. Heavenfall and Voidfall gain another 1.5× (2.25× total), never miss and lower the user’s attacking stat by one stage.',
 			'Misaligned Stars reduces a repeat attack to 1/3 damage instead of half, once per turn.',
 		],
 		onBasePower(basePower, source, target, move) {
@@ -2603,11 +2604,11 @@ const BattleFieldRules = [
 				'thunderouskick',
 				'wickedblow',
 				'mirrorbeam',
+				'heavenfall',
 			];
 			const strongBoost = [
 				'vacuumwave',
 				'dracometeor',
-				'heavenfall',
 				'meteormash',
 				'moonblast',
 				'cometpunch',
@@ -3036,7 +3037,7 @@ const BattleFieldRules = [
 		notes: [
 			'Hollow Paradise clears one negative stage on a path change. First qualifying weakness hit adds an extra Revision.',
 			'Weather can suppress starlight attack bonuses. Fortress Shell grants +1 Defense and Special Defense once per qualifying field. Cosmic and beam move modifiers are listed below.',
-			'Misaligned Stars heals 1/3 max HP after surviving a repeat attack, or 1/6 on the first repeat of that move after switching back in. Once per turn.',
+			'Misaligned Stars heals 1/6 max HP instead of 1/8 after surviving a repeat attack, once per turn.',
 		],
 		onBasePower(basePower, source, target, move) {
 			let modifier = 1;

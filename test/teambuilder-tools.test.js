@@ -237,7 +237,7 @@ describe('Team Builder profile performance', () => {
   const room=new Room();let saves=0,label='';
   room.toolsData=()=>({selectedNickname:'old',nicknames:[{id:'new',name:'Stars'}]});
   room.saveToolsData=data=>{saves++;assert.equal(data.selectedNickname,'new');};
-  room.$=()=>({text:value=>{label=value;}});room.update=()=>{throw Error('Unnecessary editor rebuild');};
+  room.$=()=>({prop:(key,v)=>assert.equal(v,false),text:value=>{label=value;}});room.update=()=>{throw Error('Unnecessary editor rebuild');};
   let refreshed = false; room.refreshLibraryControls = () => {refreshed = true;};
   room.changeTeamNicknameProfile({currentTarget:{value:'new'}}); assert.equal(refreshed, true);
   assert.equal(saves,1);assert.equal(label,'Names: Stars');
@@ -245,6 +245,26 @@ describe('Team Builder profile performance', () => {
 });
 
 describe('Team Builder navigation placement', () => {
+ it('copies just mapped names on import and export, without changing appearances or the original team', () => {
+  const room = new Room();
+  room.curTeam = {dex:Dex};
+  room.toolsData = () => ({nicknames:[{id:'ren',name:'Ren',entries:{pikachu:'Pika'},shiny:'yes'}]});
+  storage.cloneTeam = T.clone;
+  const sets = [{name:'A',species:'Pikachu',moves:['Surf']},{name:'B',species:'Gastly'}];
+  const after = room.withProfileNames(sets,'ren');
+  assert.equal(sets[0].name,'A');
+  assert.deepEqual(after,[{...sets[0],name:'Pika'},sets[1]]);
+  assert.equal(room.withProfileNames(sets,''),sets);
+  assert.equal(room.withProfileNames(sets,'missing'),sets);
+  assert.match(room.pasteNamePicker('import'),/Keep pasted names/);
+  assert.match(room.pasteNamePicker('export'),/Use team names/);
+  assert.match(room.nameProfileSelect('team-profile-filter','Teams','All profiles','ren',room.toolsData().nicknames),/value="ren" selected/);
+ });
+ it('indexes selected and passive components for the updated roster', () => {
+  for (const [id, component] of [['crackback','shellarmor'],['crackback','angershell'],['causticooze','accumulation'],['causticooze','liquidooze'],['toxicfallout','aftermath'],['toxicfallout','liquidooze'],['siegeclaw','hypercutter'],['unbridledflight','limber'],['verdantsanctuary','thickfat']]) {
+   assert(Dex.getAbilityEffects(id).has(component), id+'/'+component);
+  }
+ });
  it('mounts profile controls in the content rather than above the List/Team navigation', () => {
   assert(source.includes("this.$('.teamchartbox').first().prepend(html)"));
   assert(!source.includes("this.$('.team-profile-toolbar').remove(); this.$el.prepend(html)"));

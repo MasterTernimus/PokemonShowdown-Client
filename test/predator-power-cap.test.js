@@ -21,7 +21,7 @@ describe("Predator and Raptor's Grip", () => {
   ['Aipom', 'Sticky Fingers', 'covet', 'snatchanddash', 65, 'Physical'],
   ['Ambipom', 'Whiplash', 'doublehit', 'sleightofhand', 40, 'Physical'],
   ['Ambipom', 'Technician', 'doublehit', 'sleightofhand', 40, 'Physical'],
-  ['Ambipom', 'Scrappy', 'doublehit', 'sleightofhand', 40, 'Physical'],
+  ['Ambipom', 'Unseen Hands', 'doublehit', 'sleightofhand', 40, 'Physical'],
   ['Poliwrath', 'Clinch', 'submission', 'breakerthrow', 95, 'Physical'],
   ['Politoed', 'Storm Song', 'icywind', 'frostsquall', 70, 'Special'],
  ]) {

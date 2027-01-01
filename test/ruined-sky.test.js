@@ -2,7 +2,7 @@
 describe('Ruined Sky generated client data',()=>{
  it('gives Escavalier the new selection and preserves Overcoat',()=>{
   const mon=Dex.species.get('escavalier');
-  assert.deepEqual(mon.abilities,{0:'Tough Claws',1:'Divine Favor',H:'Lanceguard',S:'Hollow Hero'});
+  assert.deepEqual(mon.abilities,{0:'Tough Claws',1:'Sharpness',H:'Lanceguard',S:'Hollow Hero'});
   assert.deepEqual(mon.passives,['overcoat']);
  });
  it('leaves Ruined Sky on Sirfetch’d only',()=>{

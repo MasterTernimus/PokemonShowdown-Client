@@ -87,6 +87,13 @@ describe('Approved event, Relic Armor and Pulse client parity', () => {
         for (const id of Object.keys(BattlePokedex)) {
             const species = Dex.species.get(id);
             if (species.isMega) continue;
+            // Aevian Toxin transforms the base set. Both views share the selectable event slot.
+            const pair = Dex.getRegionalAbilityPair(species.name, Dex);
+            if (pair && id !== toID(pair.base)) {
+                const rows = name => BattleAbilitySearch.prototype.getBaseResults.call({dex: Dex, species: name, format: 'gen9nofieldsinglesgame'});
+                assert.deepEqual(rows(id), rows(pair.base), id);
+                continue;
+            }
             const choices = Object.entries(species.abilities).filter(([, name]) => roles.has(toID(name)));
             if (!choices.length) continue;
             const rows = BattleAbilitySearch.prototype.getBaseResults.call({dex: Dex, species: id, format: 'gen9nofieldsinglesgame'});

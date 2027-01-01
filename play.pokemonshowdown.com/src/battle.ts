@@ -2841,7 +2841,7 @@ export class Battle {
 				} else {
 					const types = Dex.sanitizeName(args[3] || '???');
 					poke.removeVolatile('typeadd' as ID);
-					poke.addVolatile('typechange' as ID, types);
+					poke.addVolatile('typechange' as ID, types, fromeffect.id);
 					if (!kwArgs.silent) {
 						this.scene.typeAnim(poke, types);
 					}

@@ -113,15 +113,17 @@ class ModifiableValue {
 					'plunderfang', 'scrapfighter', 'shedandseek',
 				].includes(activeId) ||
 				(activeId === 'stonecircle' && abilityName === 'Rocky Payload') ||
-				(activeId === 'worldaxis' && abilityName === 'Relic Beam') ||
 				(activeId === 'quarrycannon' && abilityName === 'Mega Launcher') ||
 				(['updraft', 'stormsovereign'].includes(activeId) && abilityName === 'Competitive') ||
 				[
 					'Guts',
+					'Unseen Fist',
 					'Rivalry',
 					'Pure Power',
 					'Sharpness',
 					'Divine Favor',
+					'Duskilate',
+					'Relic Beam',
 					'Dual Wield',
 					'Power Drill',
 					'Tyrant Stream',
@@ -485,7 +487,7 @@ class BattleTooltips {
 			break;
 		case 'relicarmor': {
 			if (args[1] !== 'field') return false;
-			buf = '<div class="tooltip"><h2>Relic Armor</h2><p>Rock typing adds no Fighting, Ground, Steel, Water or Grass weakness.</p></div>';
+			buf = '<h2>Relic Armor</h2><p>Rock typing adds no Fighting, Ground, Steel, Water or Grass weakness.</p>';
 			break;
 		}
 		case 'move':
@@ -1235,7 +1237,9 @@ class BattleTooltips {
 					text += '<p>&#x25ce; Can target distant Pok&eacute;mon in Triples.</p>';
 				}
 			} else if (this.battle.gameType === 'freeforall') {
-				if (move.flags.arrow && value.tryAbility('Fallen Star')) {
+				if (move.flags.slicing && pokemon.volatiles.verdictready && value.tryAbility('Sacred Edge')) {
+					text += '<p>&#x25ce; Heaven’s Verdict hits every foe once. Healing applies once.</p>';
+				} else if (move.flags.arrow && value.tryAbility('Fallen Star')) {
 					text += '<p>&#x25ce; Hits one chosen foe twice.</p>';
 				} else if (move.target === 'allAdjacent' || move.target === 'allAdjacentFoes') {
 					text += '<p>&#x25ce; Hits all foes.</p>';
@@ -1339,7 +1343,7 @@ class BattleTooltips {
 				const label = esc(foe.label.replace(/^p[1-4][a-z]?:\s*/, ''));
 				text += '<b>' + label + '</b> · ' + progress(foe.points, 3) + '<br />';
 			}
-			return text + 'Survive 3 attacks from one foe to countertype and deal 20% more to it.' +
+			return text + 'Survive 3 attacks from one foe to resist its next attack type when possible.' +
 				'<br />Switching keeps progress. Z-Moves do not build it or trigger a type change.</div>';
 		}
 		text += '<b>Z-Move weakness:</b> 4× damage through Protect, weather and type immunity.<br />';
@@ -2456,6 +2460,10 @@ class BattleTooltips {
 
 			if (category !== 'Status' && !move.isZ && !move.id.startsWith('hiddenpower')) {
 				if (moveType === 'Normal') {
+					if (!move.isMax && value.abilityModify(0, 'Duskilate')) {
+						moveType = this.battle.hasPseudoWeather('Holy Terrain') || this.battle.hasPseudoWeather('Rainbow Terrain') ?
+							'Fairy' : 'Dark';
+					}
 					if (value.abilityModify(0, 'Aerilate')) moveType = 'Flying';
 					if (value.abilityModify(0, 'Galvanize')) moveType = 'Electric';
 					if (value.abilityModify(0, 'Pixilate')) moveType = 'Fairy';
@@ -2767,8 +2775,11 @@ class BattleTooltips {
 			// Preview cannot reliably see every damage event or the opposing bench's survival state.
 			value.setRange(move.basePower, 120, 'conditional power');
 		}
+	 const verdictPair = !!move.flags.slicing && !!pokemon.volatiles.verdictready &&
+			this.battle.gameType !== 'freeforall' && value.tryAbility('Sacred Edge');
+	 const hasPairAbility = (name: string) => (name === 'Dual Wield' && verdictPair) || value.tryAbility(name);
 	 const pairPreview = Dex.getDrillPowerProfile(
-			{...move, type: moveType}, name => value.tryAbility(name), '', this.battle.gameType
+			{...move, type: moveType}, hasPairAbility, '', this.battle.gameType
 		);
 	 value.dualWieldPower = !!pairPreview?.dual;
 	 value.dualWieldHit = hit;
@@ -3026,7 +3037,7 @@ class BattleTooltips {
 			drillActive).has('powerdrill' as ID) ? 1 : 0);
 	 const drillProfile = Dex.getDrillPowerProfile(
 		{...move, type: moveType},
-		name => value.tryAbility(name),
+		hasPairAbility,
 		drillField,
 		this.battle.gameType,
 		drillCopies
@@ -3061,6 +3072,8 @@ class BattleTooltips {
 		if (move.flags['punch']) {
 			if (move.id === 'gmaxchistrike' && value.tryAbility('Perfect Form')) {
 				value.abilityModify(1.2, 'Perfect Form');
+			} else if (value.tryAbility('Unseen Fist')) {
+				value.abilityModify(1.4, 'Unseen Fist');
 			} else {
 				value.abilityModify(1.4, 'Iron Fist');
 			}
@@ -3195,6 +3208,12 @@ class BattleTooltips {
 			const typedGilded = ['gildedarrow', 'gildedhelix', 'blacktestament'].includes(move.id) &&
 				Dex.getGildedMoveType(move, pokemon.getTypeList(serverPokemon)) !== 'Normal';
 			if (move.type === 'Normal' && !typedMultipulse && !typedGilded) {
+				if ((moveType === 'Dark' || moveType === 'Fairy') && value.tryAbility('Duskilate')) {
+					const enhanced = ['Dark Crystal Cavern', 'New World', 'Starlight Arena', 'Cold Eclipse',
+						'Short Circuit', 'Haunted', 'Bewitched Woods', 'Holy', 'Rainbow']
+						.some(name => this.battle.hasPseudoWeather(name + ' Terrain'));
+					value.powerAbilityModify(enhanced ? 1.5 : 1.3, 'Duskilate');
+				}
 				if (moveType === 'Dragon' && (value.tryAbility('unboundblaze') || value.tryAbility('Dragonize'))) {
 					const enhanced = this.battle.pseudoWeather.some(([field]) =>
 						['dragonsdenterrain', 'fairytaleterrain'].includes(this.battle.getTerrainId(field)));
@@ -3432,6 +3451,19 @@ class BattleTooltips {
 			'beaconbeam', 'hydropump', 'thunderbolt', 'powergem', 'dazzlinggleam',
 		].includes(move.id)) && value.tryAbility('Relic Beam')) {
 			value.modify(1.3, 'Relic Beam');
+		} else if (move.category !== 'Status' && ['Psychic', 'Ground'].includes(moveType) &&
+			this.battle.hasPseudoWeather('Wonder Room')) {
+			value.abilityModify(1.3, 'World Axis');
+		}
+		if (move.category !== 'Status' && moveType !== '???' && value.tryAbility('United Front')) {
+			const stabTypes = [...pokemon.getTypeList(serverPokemon), ...pokemon.getTypeList(serverPokemon, true)];
+			if ((move as any).forceSTAB || stabTypes.some(type => type === moveType || attackTypes.includes(type))) {
+				value.abilityModify(1.2, 'United Front');
+			}
+		}
+		if (move.category !== 'Status' && attackTypes.some(type => type === 'Ghost' || type === 'Dark') &&
+			value.tryAbility('Insomnia')) {
+			value.powerAbilityModify(1.3, 'Insomnia');
 		}
 		if (target && target.side !== pokemon.side && move.category !== 'Status' &&
 			['Water', 'Dark'].includes(moveType) && value.tryAbility('Siege Claw')) {
@@ -3452,6 +3484,7 @@ class BattleTooltips {
 		if (move.category !== 'Status' && ['Fire', 'Electric'].includes(moveType) && value.tryAbility('Plasma Eruption')) {
 			if (pokemon.volatiles.plasmacoreready) value.modify(1.3, 'Plasma Eruption: core ready');
 			else if (pokemon.volatiles.plasmapressure3) value.modify(1.6, 'Plasma Eruption: core ready');
+			// Legacy replays can still carry these two retired phases.
 			if (pokemon.volatiles.plasmaairborne && moveType === 'Electric') value.modify(1.2, 'Plasma Airborne');
 			if (pokemon.volatiles.plasmalanding && moveType === 'Fire') value.modify(1.3, 'Plasma Landing');
 			const fieldIs = (ids: string[]) => ids.some(id => this.battle.hasPseudoWeather(id));

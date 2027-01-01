@@ -47,7 +47,7 @@ describe('Passive component separation client parity', () => {
      assert(!Dex.getAbilityEffects(passive).has(component));
      continue;
     }
-    const revised={weezing:{passive:'elevate',ability:'Aftermath'},weezinggalar:{passive:'elevate',ability:'Aftermath'},eelektross:{passive:'elevate',ability:'Motor Drive'},noctowl:{passive:'telepathy',ability:'Sky Fold'},masquerain:{passive:'prismskimmer',ability:'Magic Guard'},swalot:{passive:'accumulation',ability:'Cursed Body'},crawdaunt:{passive:'shellarmor',ability:'Siege Claw'},vespiquen:{passive:'royalhive',ability:'Witchbeast Tamer'}}[row.id];
+    const revised={weezing:{passive:'elevate',ability:'Aftermath'},weezinggalar:{passive:'elevate',ability:'Aftermath'},eelektross:{passive:'elevate',ability:'Motor Drive'},noctowl:{passive:'telepathy',ability:'Sky Fold'},masquerain:{passive:'prismskimmer',ability:'Magic Guard'},swalot:{passive:'causticooze',ability:'Cursed Body'},crawdaunt:{passive:'crackback',ability:'Siege Claw'},vespiquen:{passive:'royalhive',ability:'Witchbeast Tamer'}}[row.id];
     if(revised){assert.deepEqual(species.passives,[revised.passive]);assert.equal(species.abilities[row.id === 'vespiquen' ? 'S' : slot.slot],revised.ability);assert(!Dex.getAbilityDisplayComponents(revised.ability,Dex,species.passives).includes(revised.passive));continue;}
     assert(species.passives.includes(component));
     const activeId = Dex.abilities.get(species.abilities[slot.slot]).id;

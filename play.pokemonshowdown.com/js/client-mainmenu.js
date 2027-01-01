@@ -2898,9 +2898,9 @@
 		],
 		"bigtop": [
 			"violet",
-			"On stage",
-			"Sound ×1.5,Drum Beating ×1.5",
-			"Striking moves can roll from half to triple damage."
+			"Attack power",
+			"Sound ×1.5,Drum Beating ×1.5,Striker roll ×0.5 to ×3",
+			"Eligible strikes and physical Fighting attacks roll for power."
 		],
 		"burning": [
 			"fire",
@@ -2911,32 +2911,36 @@
 		"cave": [
 			"sand",
 			"Attack power",
-			"Rock ×1.5,Sound ×1.5,Flying ×0.5",
+			"Rock ×1.5,Sound ×1.5,Noncontact Flying ×0.5",
 			"Only noncontact Flying attacks are weakened."
 		],
 		"chessboard": [
 			"violet",
-			"Opening roles",
-			"Pawn · lead,Queen · last",
-			"With assigned roles, both leads are Pawns in doubles."
+			"Piece power",
+			"Queen ×1.5,Knight vs Queen ×3,Knight vs all adjacent foes ×1.25",
+			"The King gets +1 priority. Entry boosts apply when roles are assigned.",
+			"Rook & Queen +1 Def and Sp. Def,Bishop +1 Atk and Sp. Atk"
 		],
 		"coldeclipse": [
 			"ice",
 			"Attack power",
 			"Ice ×1.2,Dark ×1.5,Dragon ×2",
-			"Ice and Ghost types gain 20% in both defenses."
+			"Dragon types resist Ice. Each listed defense bonus affects both defenses.",
+			"Ice or Ghost defenses ×1.2,Ice/Ghost defenses ×1.44,Fire defenses ×0.8"
 		],
 		"rifteclipse": [
 			"violet",
 			"Attack power",
 			"Dark ×1.5,Ghost ×1.2,Fairy ×0.5",
-			"Ghost types gain 20% in both defenses."
+			"Sleeping Pokémon and Comatose users lose 1/16 HP each turn unless immune to indirect damage.",
+			"Ghost Def & Sp. Def ×1.2"
 		],
 		"infernaleclipse": [
 			"fire",
 			"Attack power",
 			"Fire ×1.5,Dark ×1.5,Dragon ×2,Water ×0.5,Ice ×0.5,Fairy ×0.5",
-			"Spirit Break avoids the Fairy penalty."
+			"Spirit Break avoids the Fairy penalty.",
+			"Fire or Ghost defenses ×1.2,Fire/Ghost defenses ×1.44,Ice defenses ×0.8"
 		],
 		"corrosivemist": [
 			"violet",
@@ -2958,27 +2962,29 @@
 		],
 		"darkcrystalcavern": [
 			"violet",
-			"Defensive bonuses",
-			"Defense ×1.5,Sp. Def ×1.5",
-			"Both bonuses apply to Dark and Ghost types."
+			"Stat changes",
+			"Dark Def & Sp. Def ×1.5,Ghost Def & Sp. Def ×1.5",
+			"The bonus applies once, even with both types."
 		],
 		"desert": [
 			"sand",
-			"Ground types",
-			"Sp. Def ×1.5",
-			"Water aimed at another Grass or Water type can heal it instead."
+			"Attack power",
+			"Water ×0.5,Electric ×0.5",
+			"Water needs a grounded user. Scald, Steam Eruption and Hydro Steam avoid the penalty. Electric needs a grounded target.",
+			"Ground Sp. Def ×1.5"
 		],
 		"dragonsden": [
 			"fire",
 			"Attack power",
 			"Fire ×1.5,Dragon ×1.5,Ice ×0.5,Water ×0.5",
-			"Dragon types gain 30% in both defenses."
+			"Multiscale cancels weaknesses from Dragon typing.",
+			"Dragon Def & Sp. Def ×1.3"
 		],
 		"factory": [
 			"sand",
 			"Attack power",
-			"Electric ×1.2,Flash Cannon ×2",
-			"Move bonuses can stack with the type bonus."
+			"Electric ×1.2,Five moves ×2",
+			"Double Iron Bash, Flash Cannon, Gear Grind, Gyro Ball and Magnet Bomb get the move bonus."
 		],
 		"fairytale": [
 			"violet",
@@ -2994,27 +3000,30 @@
 		],
 		"glitch": [
 			"violet",
-			"Category by type",
-			"Fire · special,Ghost · physical",
-			"A move’s type determines which offensive stat it uses."
+			"Attack power",
+			"Psychic ×1.2,Ghost vs Psychic fails",
+			"Move type decides the damage category. Fairy attacks become Normal.",
+			"Faster attacker +1 crit stage"
 		],
 		"haunted": [
 			"violet",
 			"Attack power",
 			"Ghost ×1.5",
-			"Ghost attacks can hit Normal types."
+			"Ghost attacks can hit Normal types.",
+			"Ghost Def & Sp. Def ×1.3"
 		],
 		"holy": [
 			"sand",
-			"Team protection",
-			"No friendly fire",
-			"Damaging attacks cannot hit an ally. Normal can hit Ghost."
+			"Attack power",
+			"Special Fairy ×1.5,Special Normal ×1.5,Dragon ×1.2,Psychic ×1.2,Ghost ×0.5,Special Dark ×0.5",
+			"Allies are safe from friendly fire. Normal hits Ghost and Dark super effectively."
 		],
 		"icy": [
 			"ice",
-			"Grounded non-Ice users",
-			"Speed ×0.75",
-			"Abilities such as Slush Rush and Limber prevent the slowdown."
+			"Attack power",
+			"Ice ×1.5,Fire ×0.5",
+			"Abilities such as Slush Rush and Limber prevent the slowdown.",
+			"Grounded non-Ice Speed ×0.75,Ice Defense in hail ×1.5"
 		],
 		"inverse": [
 			"violet",
@@ -3025,14 +3034,14 @@
 		"mirrorarena": [
 			"ice",
 			"Critical hits",
-			"Accuracy ↑,Evasion ↑",
-			"Positive stages on the attacker and negative stages on the target raise critical-hit chance."
+			"+1 crit stage per qualifying stage",
+			"Count the attacker’s raised accuracy or evasion and the target’s lowered accuracy or evasion. Missed contact can cost ¼ HP."
 		],
 		"sky": [
 			"air",
 			"Attack power",
-			"Flying ×1.5,Weather · 8 turns",
-			"Dive and Twister also hit as Flying."
+			"Flying ×1.5",
+			"Weather lasts 8 turns. The two Strong Winds bonuses stack."
 		],
 		"volcanictop": [
 			"fire",
@@ -3049,20 +3058,22 @@
 		"murkwatersurface": [
 			"water",
 			"Attack power",
-			"Water ×1.5,Poison ×1.5",
-			"Most grounded non-Water types lose 25% Speed."
+			"Water ×1.5,Poison ×1.5,Electric ×1.3",
+			"Electric needs a grounded target.",
+			"Grounded non-Water Speed ×0.75"
 		],
 		"newworld": [
 			"violet",
-			"Gravity shifts",
-			"Grounded Speed ×0.75",
-			"Several abilities prevent the Speed reduction. Check the ability list below."
+			"Attack power",
+			"Dark ×1.5",
+			"Heavenfall and Voidfall gain another ×1.5 for ×2.25 total. Gravity exemptions and Void Crossing prevent the defense penalty.",
+			"Grounded Speed ×0.75,Airborne Def & Sp. Def ×0.9"
 		],
 		"rainbow": [
 			"violet",
 			"Secondary effects",
-			"Chance ×2",
-			"Excludes Secret Power and users with Serene Grace."
+			"Chance ×2,Special Normal power ×1.5",
+			"Secret Power and Serene Grace skip the chance bonus. Special Normal moves gain a random extra type."
 		],
 		"rocky": [
 			"sand",
@@ -3086,7 +3097,8 @@
 			"ice",
 			"Attack power",
 			"Ice ×1.5,Fire ×0.5",
-			"Snowscape creates this field for 5 turns without starting hail."
+			"Snowscape creates this field for 5 turns without starting hail.",
+			"Grounded non-Ice Speed ×0.75,Ice Sp. Def in hail ×1.5"
 		],
 		"superheated": [
 			"fire",
@@ -3098,43 +3110,49 @@
 			"leaf",
 			"Attack power",
 			"Poison ×1.5,Bug ×1.3,Grass ×1.3,Water ×1.3,Fire ×0.8",
-			"Poison needs a grounded target."
+			"Poison needs a grounded target.",
+			"Grounded Speed −1 per turn,Trapped instead −2"
 		],
 		"midnightzone": [
 			"water",
-			"Non-Water penalties",
-			"Speed ×0.25,Physical ×0.33",
-			"Check ability exceptions before choosing an attacker."
+			"Attack power",
+			"Water ×1.5,Ice ×1.5,Dark ×1.5,Electric ×1.2,Physical from non-Water ×0.33,Converted Ground & Ground bone moves ×1.2",
+			"Limber prevents the Speed loss only. Check abilities for other exceptions.",
+			"Non-Water Speed ×0.25"
 		],
 		"underwater": [
 			"water",
-			"Non-Water penalty",
-			"Speed ×0.5",
-			"Swift Swim and other listed abilities avoid the slowdown."
+			"Attack power",
+			"Water ×1.5,Electric ×2,Physical from non-Water ×0.5",
+			"Water types avoid the physical penalty. Electric attacks bypass normal accuracy checks.",
+			"Non-Water Speed ×0.5"
 		],
 		"volcanic": [
 			"fire",
 			"Attack power",
-			"Fire ×1.5,Grass ×0.5,Ice ×0.5",
+			"Fire ×1.5,Grass ×0.5,Ice ×0.5,Water ×0.75",
 			"Fire needs a grounded attacker. Grass needs a grounded target."
 		],
 		"wasteland": [
 			"sand",
-			"End of turn",
-			"Hazard eruptions",
-			"Recorded hazards can damage Pokémon already in battle."
+			"Hazard damage at turn end",
+			"Spikes ⅓ HP,Toxic Spikes ⅛ HP,Stealth Rock ¼ HP × Rock matchup",
+			"Spikes and Toxic Spikes require grounded targets. Sticky Web and Stealth Rock reach airborne targets.",
+			"Sticky Web −4 Speed"
 		],
 		"watersurface": [
 			"water",
 			"Attack power",
 			"Water ×1.5,Electric ×1.5,Fire ×0.5",
-			"Electric and Fire modifiers need a grounded target."
+			"Electric and Fire modifiers need a grounded target.",
+			"Grounded non-Water Speed ×0.75"
 		],
 		"adrienn": [
 			"violet",
-			"Two layers",
-			"Fairy Tale,Misty Terrain",
-			"Misty Terrain starts above Fairy Tale."
+			"While Misty Terrain is active",
+			"Fairy ×1.5,Dragon ×0.5",
+			"When Misty Terrain ends, Fairy Tale takes over.",
+			"Fairy Sp. Def ×1.5"
 		],
 		"electric": [
 			"sand",
@@ -3152,7 +3170,8 @@
 			"violet",
 			"Attack power",
 			"Fairy ×1.5,Dragon ×0.5",
-			"Fairy types gain 50% Sp. Def. Grounded Pokémon resist status and confusion."
+			"Grounded Pokémon are protected from major status and confusion.",
+			"Fairy Sp. Def ×1.5"
 		],
 		"psychic": [
 			"violet",
@@ -3199,7 +3218,7 @@
 		"rainbowaura": [
 			"violet",
 			"Special attacks",
-			"Normal ×1.3",
+			"Special Normal ×1.3",
 			"Physical Normal moves do not gain this bonus."
 		],
 		"psychicaura": [
@@ -3251,14 +3270,23 @@
 		if (/^flowergarden[1-5]$/.test(key)) {
 			var n = Number(key.slice(-1));
 			info = ['leaf', 'Garden stage ' + n + ' of 5', 'Grass ×' + [0, 1, 1.1, 1.3, 1.5, 2][n] + ',Bug ×' +
-				[0, 1, 1, 1.5, 2, 2][n], n === 5 ? 'Fully grown. Choose a lower stage to compare.' : 'Select another stage to compare power and effects.'];
+				[0, 1, 1, 1.5, 2, 2][n] + (n >= 3 ? ',Fire ×1.5' : ''),
+			n >= 4 ? 'Grass weaknesses become neutral. A second type can still be weak.' +
+				(n === 5 ? ' Grassy Glide gets +1 priority.' : '') : 'Select another stage to compare power and effects.'];
 		}
 		if (!info) return '';
-		return '<section class="fg-sky fg-scene fg-' + info[0] + '" aria-label="Field highlights"><strong>' + escape(info[1]) +
-			'</strong><div class="fg-multipliers">' + info[2].split(',').map(function (label) {
-			return '<span class="fg-type fg-' + label.split(' ')[0].replace(/[^a-zA-Z]/g, '') + '">' +
+		function properties(title, values) {
+			return '<strong>' + escape(title) + '</strong><div class="fg-multipliers">' + values.split(',').map(function (label) {
+				var type = label.split(' ')[0].replace(/[^a-zA-Z]/g, '');
+				return '<span class="fg-type fg-' + type + '">' +
 					escape(label).replace(/(×[0-9.]+)/g, '<b>$1</b>') + '</span>';
-		}).join('') + '</div><p>' + escape(info[3]) + '</p></section>';
+			}).join('') + '</div>';
+		}
+		return '<section class="fg-sky fg-scene fg-' + info[0] + '" aria-label="Field highlights">' +
+			properties(info[1], info[2]) +
+			(/^(mountain|snowymountain|volcanictop|sky)$/.test(key) ? properties('During Strong Winds', 'Special Flying ×1.5,Listed moves ×1.5,Both ×2.25') : '') +
+			(info[4] ? properties('Stat changes', info[4]) : '') +
+			'<p>' + escape(info[3]) + '</p></section>';
 	}
 	var render = p.renderPage; p.renderPage = function () {
 		var out; if (this.selected && this.selected.startsWith('effect/')) this.renderRoomEffect(); else out = render.apply(this, arguments); if (!this.data) return out;

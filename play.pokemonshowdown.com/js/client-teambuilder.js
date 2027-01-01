@@ -1,3 +1,4 @@
+/* global Map */
 (function (exports, $) {
 
 	// this is a useful global
@@ -332,6 +333,7 @@
 			}
 			folders.sort();
 			var gen = '';
+			var groups = new Map(), current = this.curFolder;
 			var formatFolderBuf = '<div class="foldersep"></div>';
 			formatFolderBuf += '<div class="folder"><div class="selectFolder" data-value="+"><i class="fa fa-plus"></i><em>(add format folder)</em></div></div>';
 			for (var i = 0; i < folders.length; i++) {
@@ -353,14 +355,10 @@
 				if (gen !== newGen) {
 					gen = newGen;
 					if (gen === '/') {
-						buf += formatFolderBuf;
+						buf += this.formatFolderGroups(groups) + formatFolderBuf;
 						formatFolderBuf = '';
 						buf += '<div class="foldersep"></div>';
 						buf += '<div class="folder"><h3>Folders</h3></div>';
-					} else if (gen === 'X') {
-						buf += '<div class="folder"><h3>???</h3></div>';
-					} else {
-						buf += '<div class="folder"><h3>Gen ' + gen + '</h3></div>';
 					}
 				}
 				var formatName;
@@ -373,24 +371,44 @@
 					} else {
 						formatName = BattleLog.escapeHTML(formatName);
 					}
-					buf += '<div class="folder' + (this.curFolder === format ? ' cur"><div class="folderhack3"><div class="folderhack1"></div><div class="folderhack2"></div>' : '">') + '<div class="selectFolder" data-value="' + format + '"><i class="fa ' + (this.curFolder === format ? 'fa-folder-open' : 'fa-folder') + (format === '/' ? '-o' : '') + '"></i>' + formatName + '</div></div>' + (this.curFolder === format ? '</div>' : '');
+					buf += '<div class="folder' + (this.curFolder === format ? ' cur"><div class="folderhack3"><div class="folderhack1"></div><div class="folderhack2"></div>' : '">') + '<div class="selectFolder" data-value="' + BattleLog.escapeHTML(format) + '"><i class="fa ' + (this.curFolder === format ? 'fa-folder-open' : 'fa-folder') + (format === '/' ? '-o' : '') + '"></i>' + formatName + '</div></div>' + (this.curFolder === format ? '</div>' : '');
 					continue;
 				}
 				formatName = format.slice(1);
 				if (formatName === '~') formatName = '';
 				format = 'gen' + newGen + formatName;
 				if (format.length === 4) formatName = '(uncategorized)';
-				// folders are <div>s rather than <button>s because in theory it has
-				// less weird interactions with HTML5 drag-and-drop
-				buf += '<div class="folder' + (this.curFolder === format ? ' cur"><div class="folderhack3"><div class="folderhack1"></div><div class="folderhack2"></div>' : '">') + '<div class="selectFolder" data-value="' + format + '"><i class="fa ' + (this.curFolder === format ? 'fa-folder-open-o' : 'fa-folder-o') + '"></i>' + formatName + '</div></div>' + (this.curFolder === format ? '</div>' : '');
+				var info = window.BattleFormats && window.BattleFormats[format];
+				var label = info && info.name ? info.name.replace(/^\[Gen \d+\]\s*/i, '') : formatName;
+				var kind = /doubles/i.test(format) || info && info.gameType === 'doubles' ? 'Doubles' :
+					/ffa|freeforall|multi/i.test(format) ? 'Other' : 'Singles';
+				var heading = gen === '9' ? kind : (gen === 'X' ? 'Other formats' : 'Gen ' + gen);
+				if (!groups.has(heading)) groups.set(heading, []);
+				var group = groups.get(heading);
+				group.push({id:format, name:label || format, current:current === format});
 			}
-			buf += formatFolderBuf;
+			if (formatFolderBuf) buf += this.formatFolderGroups(groups) + formatFolderBuf;
 			buf += '<div class="foldersep"></div>';
 			buf += '<div class="folder"><div class="selectFolder" data-value="++"><i class="fa fa-plus"></i><em>(add folder)</em></div></div>';
 
 			buf += '<div class="folderlistafter"></div></div>';
 
 			this.$('.folderpane').html(buf);
+		},
+		formatFolderGroups: function (groups) {
+			var html = '', esc = BattleLog.escapeHTML;
+			groups.forEach(function (rows, heading) {
+				var active = rows.some(function (row) { return row.current; });
+				html += '<details class="team-format-group"' + (active ? ' open' : '') + '><summary>' +
+					esc(heading) + ' <small>' + rows.length + '</small></summary>';
+				rows.forEach(function (row) {
+					html += '<div class="folder' + (row.current ? ' cur' : '') + '">' +
+						'<div class="selectFolder" data-value="' + esc(row.id) + '" title="' + esc(row.name) + '">' +
+						esc(row.name) + '</div></div>';
+				});
+				html += '</details>';
+			});
+			return html;
 		},
 		updateTeamList: function (resetScroll) {
 			var teams = Storage.teams;
@@ -428,11 +446,18 @@
 			if (filterFormat && filterFormat !== 'gen9') {
 				newTeamButtonText = "New " + BattleLog.escapeFormat(filterFormat) + " Team";
 			}
+			var profileData = this.toolsData(true);
+			if (!profileData.nicknames.length || (this.teamProfileFilter !== '-' &&
+				!profileData.nicknames.some(function (p) { return p.id === this.teamProfileFilter; }, this))) {
+				this.teamProfileFilter = '';
+			}
 			buf += '<p class="team-list-toolbar"><button name="newTop" value="team" class="button"><i class="fa fa-plus-circle"></i> ' + newTeamButtonText + '</button> ' +
 				'<button name="newTop" value="box" class="button big"><i class="fa fa-archive"></i> New Box</button> ' +
 				'<input type="search" id="teamSearchBar" name="search" class="textbox searchinput" value="' +
 				BattleLog.escapeHTML(this.curSearchVal) + '" placeholder="Team, Pokémon, move, folder…" ' +
-				'aria-label="Search teams by name, format, folder, Pokémon, item, ability or move"/></p>';
+				'aria-label="Search teams by name, format, folder, Pokémon, item, ability or move"/>' +
+				(profileData.nicknames.length ? this.nameProfileSelect('team-profile-filter', 'Filter teams by profile',
+					'All profiles', this.teamProfileFilter, profileData.nicknames) : '') + '</p>';
 
 			buf += '<ul class="teamlist">';
 			var atLeastOne = false;
@@ -534,6 +559,7 @@
 			// Keep original row indices, the search caret and the backup controls intact.
 			var terms = this.curSearchVal.split(/[\s,]+/).map(function (word) { return toID(word); }).filter(Boolean);
 			var visible = 0;
+			var filter = this.teamProfileFilter, data = filter && this.toolsData(true);
 			var rows = this.$('.teampane .teamlist .team[data-value]');
 			rows.each(function () {
 				var team = Storage.teams[this.getAttribute('data-value')];
@@ -547,10 +573,15 @@
 					var index = fields.map(function (field) { return toID(field || ''); }).join(' ');
 					match = terms.every(function (term) { return index.includes(term); });
 				}
+				if (match && filter) {
+					var settings = data.teamProfiles && data.teamProfiles[window.TeambuilderTools.teamKey(team)];
+					match = filter === '-' ? !settings || !data.nicknames.some(function (p) { return p.id === settings.id; }) :
+						!!settings && settings.id === filter;
+				}
 				this.parentNode.hidden = !match;
 				if (match) visible++;
 			});
-			this.$('.team-result-count').text('(' + visible + (terms.length ? ' of ' + rows.length : '') + ')');
+			this.$('.team-result-count').text('(' + visible + (terms.length || filter ? ' of ' + rows.length : '') + ')');
 			this.$('.no-team-matches').prop('hidden', !rows.length || !!visible);
 		},
 		updatePersistence: function (state) {
@@ -910,7 +941,8 @@
 			$('label[name=editMessage]').hide();
 		},
 		pokepasteExport: function (type) {
-			var team = Storage.exportTeam(this.curSetList, this.curTeam.gen, type === 'openteamsheet');
+			var sets = this.withProfileNames(this.curSetList, this.$('.paste-name-profile').val());
+			var team = Storage.exportTeam(sets, this.curTeam.gen, type === 'openteamsheet');
 			if (!team) return app.addPopupMessage("Add a Pokémon to your team before uploading it!");
 			document.getElementById("pasteData").value = team;
 			document.getElementById("pasteTitle").value = this.curTeam.name;
@@ -1196,7 +1228,7 @@
 
 			var buf = '';
 			if (this.exportMode) {
-				buf = '<div class="pad team-import-toolbar"><button name="back" class="button"><i aria-hidden="true" class="fa fa-chevron-left"></i> List</button> <input class="textbox teamnameedit" type="text" size="30" aria-label="Team name" value="' + BattleLog.escapeHTML(this.curTeam.name) + '" /> <button name="saveImport" class="savebutton button"><i aria-hidden="true" class="fa fa-floppy-o"></i> Save</button></div>';
+				buf = '<div class="pad team-import-toolbar"><button name="back" class="button"><i aria-hidden="true" class="fa fa-chevron-left"></i> List</button> <input class="textbox teamnameedit" type="text" size="30" aria-label="Team name" value="' + BattleLog.escapeHTML(this.curTeam.name) + '" /> <button name="saveImport" class="savebutton button"><i aria-hidden="true" class="fa fa-floppy-o"></i> Save</button>' + this.pasteNamePicker('import') + '</div>';
 				buf += '<div class="teamedit"><textarea class="textbox" aria-label="Team import text" rows="17">' + BattleLog.escapeHTML(Storage.exportTeam(this.curSetList, this.curTeam.gen)) + '</textarea></div>';
 			} else {
 				buf = '<div class="pad team-view"><div class="team-editor-header"><button name="back" class="button"><i class="fa fa-chevron-left"></i> List</button> ';
@@ -1266,6 +1298,7 @@
 				var privacy = (Storage.prefs('uploadprivacy') || typeof Storage.prefs('uploadprivacy') !== 'boolean') ? 'checked' : '';
 				buf += ' <label><small>(Private:</small> <input type="checkbox" name="teamprivacy" ' + privacy + ' /><small>)</small></label>';
 				buf += '</p>';
+				buf += this.pasteNamePicker('export');
 				buf += '<p><button name="pokepasteExport" type="submit" class="button exportbutton"><i class="fa fa-upload"></i> Upload to PokePaste</button></p>';
 				if (this.curTeam.format.includes('vgc')) {
 					buf += '<p><button name="pokepasteExport" value="openteamsheet" type="submit" class="button exportbutton"><i class="fa fa-upload"></i> Upload to PokePaste (Open Team Sheet)</button></p>';
@@ -1443,6 +1476,21 @@
 		saveImport: function () {
 			var text = this.$('.teamedit textarea').val();
 			var url = this.importableUrl(text);
+			var targetTeam = this.curTeam, profileId = this.$('.paste-name-profile').val();
+			var room = this;
+			function finishImport(paste) {
+				var sets = Storage.importTeam(paste);
+				Storage.activeSetList = room.curSetList = room.withProfileNames(sets, profileId);
+				room.back();
+				if (profileId) {
+					var data = room.toolsData();
+					data.selectedNickname = profileId;
+					room.saveToolsData(data);
+					room.update();
+				} else {
+					room.saveTeamToolBindings();
+				}
+			}
 
 			if (url) {
 				this.$('.team-import-editor textarea, .team-import-editor .savebutton').prop('disabled', true);
@@ -1451,9 +1499,10 @@
 					type: 'GET',
 					url: url,
 					success: function (data) {
+						if (self.curTeam !== targetTeam || !self.exportMode) return;
 						if (/^https?:\/\/pokepast\.es\/.*\/json\s*$/.test(url)) {
 
-							var notes = data.notes.split('\n');
+							var notes = (data.notes || '').split('\n');
 							if (notes[0].startsWith('Format: ')) {
 								var formatid = toID(notes[0].slice(8));
 								var format = window.BattleFormats && window.BattleFormats[formatid];
@@ -1468,12 +1517,10 @@
 								self.$('.teamnameedit').val(title).change();
 							}
 
-							Storage.activeSetList = self.curSetList = Storage.importTeam(data.paste);
+							finishImport(data.paste);
 						} else {
-							Storage.activeSetList = self.curSetList = Storage.importTeam(data);
+							finishImport(data);
 						}
-						self.$('.team-import-editor textarea, .team-import-editor .savebutton').prop('disabled', false);
-						self.back();
 					},
 					error: function () {
 						app.addPopupMessage("Could not fetch a team from this URL. Make sure you copied the full link, or paste the team in by hand.");
@@ -1481,8 +1528,7 @@
 					}
 				});
 			} else {
-				Storage.activeSetList = this.curSetList = Storage.importTeam(text);
-				this.back();
+				finishImport(text);
 			}
 		},
 		importableUrl: function (value) {
@@ -4607,6 +4653,46 @@
 		this.saveToolsData(data); this.showToolsManager();
 		var choice = this.$('.nickname-profile-choice')[0]; if (choice) choice.focus({preventScroll:true});
 	};
+	proto.nameProfileSelect = function (cls, label, blank, selected, profiles) {
+		var html = '<select class="' + cls + '" aria-label="' + escape(label) + '"><option value="">' + escape(blank) + '</option>';
+		if (cls === 'team-profile-filter') html += '<option value="-"' + (selected === '-' ? ' selected' : '') + '>Unassigned</option>';
+		profiles.forEach(function (profile) {
+			html += '<option value="' + escape(profile.id) + '"' + (selected === profile.id ? ' selected' : '') + '>' + escape(profile.name) + '</option>';
+		});
+		return html + '</select>';
+	};
+	proto.pasteNamePicker = function (mode) {
+		var profiles = this.toolsData(true).nicknames;
+		if (!profiles.length) return '';
+		return '<label class="paste-profile-label">' + (mode === 'import' ? 'Import names' : 'PokéPaste names') + ' ' +
+			this.nameProfileSelect('paste-name-profile', 'Nickname profile for ' + mode,
+				mode === 'import' ? 'Keep pasted names' : 'Use team names', '', profiles) + '</label>';
+	};
+	proto.withProfileNames = function (sets, id) {
+		if (!id) return sets;
+		var profile = this.toolsData(true).nicknames.find(function (p) { return p.id === id; });
+		if (!profile) return sets;
+		var copy = Storage.cloneTeam(sets), dex = this.curTeam.dex;
+		copy.forEach(function (set) {
+			var name = T.nickname(set, profile, dex);
+			if (name) set.name = name;
+		});
+		return copy;
+	};
+	proto.quickTeamNames = function () {
+		var before = Storage.cloneTeam(this.curSetList);
+		var after = this.withProfileNames(before, this.toolsData(true).selectedNickname);
+		var count = after.filter(function (s, i) { return s.name !== before[i].name; }).length;
+		if (!count) return this.$('.quick-name-status').text('No matching changes.');
+		this.pendingProfileApply = {team:this.curTeam, before:before, after:after};
+		this.confirmProfileApply();
+	};
+	proto.filterProfileTeams = function (event) {
+		this.teamProfileFilter = event.currentTarget.value;
+		this.filterTeamList();
+		this.$('.teampane').scrollTop(0);
+	};
+	proto.events['change .team-profile-filter'] = 'filterProfileTeams';
 	proto.applyNicknameProfile = function (index) {
 		if (!this.curTeam || !this.curSetList[Number(index)]) return;
 		var data = this.toolsData(), profile = data.nicknames.find(function (p) { return p.id === data.selectedNickname; });
@@ -4637,17 +4723,23 @@
 		if (!pending || pending.team !== this.curTeam || Storage.packTeam(pending.before) !== Storage.packTeam(this.curSetList)) return app.addPopupMessage('The team changed. Preview these changes again.');
 		this.profileApplyUndo = pending;
 		this.curSetList = Storage.cloneTeam(pending.after); Storage.activeSetList = this.curSetList;
-		if (this.curSetLoc >= 0) this.curSet = this.curSetList[this.curSetLoc];
+		if (this.curSet && this.curSetLoc >= 0) this.curSet = this.curSetList[this.curSetLoc];
 		this.pendingProfileApply = null; this.toolsCommit();
 		this.profileApplyUndo.after = Storage.cloneTeam(this.curSetList);
-		this.$el.prepend('<div class="pad profile-apply-preview">Profile applied. ' + button('undoProfileApply', 'Undo profile changes') + '</div>');
+		var toolbar = this.$('.quick-team-names').first();
+		if (toolbar.length) {
+			toolbar.find('.quick-name-status').text('Applied.');
+			toolbar.append(button('undoProfileApply', 'Undo'));
+		} else {
+			this.$el.prepend('<div class="pad profile-apply-preview">Profile applied. ' + button('undoProfileApply', 'Undo profile changes') + '</div>');
+		}
 	};
 	proto.cancelProfileApply = function () { this.pendingProfileApply = null; this.$('.profile-apply-preview').not('.build-comparison').remove(); var trigger = this.$('[name=applyNicknameToTeam]:visible')[0]; if (trigger) trigger.focus({preventScroll:true}); };
 	proto.undoProfileApply = function () {
 		var undo = this.profileApplyUndo;
 		if (!undo || undo.team !== this.curTeam || Storage.packTeam(undo.after) !== Storage.packTeam(this.curSetList)) return app.addPopupMessage('The team changed after applying. Undo would overwrite those edits.');
 		this.curSetList = Storage.cloneTeam(undo.before); Storage.activeSetList = this.curSetList;
-		if (this.curSetLoc >= 0) this.curSet = this.curSetList[this.curSetLoc];
+		if (this.curSet && this.curSetLoc >= 0) this.curSet = this.curSetList[this.curSetLoc];
 		this.profileApplyUndo = null; this.toolsCommit();
 	};
 	var originalRosterManager = proto.showRosterProfiles;
@@ -4755,10 +4847,13 @@
 		var result = update.apply(this, arguments);
 		if (this.curTeam && !this.profilesView && !this.validationView && !this.exportMode) {
 			var data = this.toolsData(true);
-			var html = '<details class="team-profile-drawer"><summary>Names &amp; saved sets</summary><div class="pad team-profile-toolbar"><label>Name profile <select class="team-profile-choice"><option value="">None</option>';
-			data.nicknames.forEach(function (p) { html += '<option value="' + escape(p.id) + '"' + (data.selectedNickname === p.id ? ' selected' : '') + '>' + escape(p.name) + '</option>'; });
-			html += '</select></label> ' + button('showToolsManager', 'Open library') + button('applyNicknameToTeam', 'Preview changes') + '<small class="team-profile-help">Name profiles save nicknames and appearance; saved sets save moves, items and stats.</small></div></details>';
-			this.$('.team-profile-drawer, .team-profile-toolbar').remove();
+			var html = '<div class="quick-team-names"><label>Names ' +
+				this.nameProfileSelect('team-profile-choice', 'Team name profile', 'None', data.selectedNickname, data.nicknames) +
+				'</label><button type="button" name="quickTeamNames" class="button" title="Replace matching nicknames only"' +
+				(data.selectedNickname ? '' : ' disabled') + '>Apply names</button> ' +
+				button('applyNicknameToTeam', 'Preview') + button('showToolsManager', 'Library') +
+				'<span class="quick-name-status" role="status"></span></div>';
+			this.$('.team-profile-drawer, .team-profile-toolbar, .quick-team-names').remove();
 			// Keep List/Team and the Pokémon tabs first; tools belong in the content flow.
 			this.$('.teamchartbox').first().prepend(html);
 		}
@@ -4768,6 +4863,8 @@
 		var data = this.toolsData(), id = event.currentTarget.value;
 		if (data.selectedNickname === id) return;
 		data.selectedNickname = id; this.saveToolsData(data);
+		this.$('[name=quickTeamNames]').prop('disabled', !id);
+		this.$('.quick-name-status').text('');
 		var profile = data.nicknames.find(function (entry) { return entry.id === id; });
 		this.$('.active-name-profile').text('Names: ' + (profile ? profile.name : 'None'));
 		this.refreshLibraryControls();
@@ -5792,10 +5889,6 @@ function renderStarterPassives(species) {
 		// A removed editor must not retain a profile transaction for a previous card.
 		this.profileAddition = null;
 		var result = setView.apply(this, arguments);
-		var toolbar = this.$('.team-profile-toolbar');
-		if (toolbar.length && !toolbar.parent().hasClass('team-profile-drawer')) {
-			var drawer = $('<details class="team-profile-drawer"><summary>Names &amp; saved sets</summary></details>').insertBefore(toolbar); drawer.append(toolbar);
-		}
 		this.$el.toggleClass('compact-ev-workflow', this.curChartType === 'stats');
 		return result;
 	};

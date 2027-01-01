@@ -167,7 +167,7 @@ describe('Mega signature battle forecasts', () => {
 				assert.equal(result.move.accuracy, true);
 				assert.deepEqual(result.move.self.boosts, {spa: -1});
 				assert.equal(accuracy(id), 0);
-				assert.equal(power(id).value, 390);
+				assert.equal(power(id).value, 292.5);
 			}
 			battle.pseudoWeather = [['Infernal Eclipse Terrain', 0, 0]];
 			const fieldOnly = power('witchinghex').value;
